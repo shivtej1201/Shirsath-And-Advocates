@@ -1,0 +1,222 @@
+{
+  "project": "Shirsath & Advocates",
+  "principalIdentity": "Adv. Chandan D. Shirsath",
+  "location": "Dhule, Maharashtra, India",
+  "stage": "Stage 17",
+  "lastAudited": "2026-11-26",
+  "statusLegend": ["APPROVED", "NEEDS_VERIFICATION", "PLACEHOLDER", "OPTIONAL"],
+  "fields": {
+    "advocateParticulars": [
+      {
+        "key": "advocate.name",
+        "label": "Full professional name",
+        "currentValueEn": "Adv. Chandan D. Shirsath",
+        "currentValueMr": "अ‍ॅड. चंदन डी. शिरसाठ",
+        "status": "NEEDS_VERIFICATION",
+        "notes": "Confirm exact initials, middle initial expansion if desired, and Marathi spelling."
+      },
+      {
+        "key": "advocate.enrolmentNumberValue",
+        "label": "Enrolment number",
+        "currentValueEn": "Enrolment number pending final chamber verification prior to launch.",
+        "currentValueMr": "अधिवक्ता नोंदणी क्रमांक प्रकाशनापूर्वी चेंबरच्या अंतिम पडताळणीच्या अधीन आहे.",
+        "status": "PLACEHOLDER",
+        "notes": "Requires verified Bar Council enrolment number."
+      },
+      {
+        "key": "advocate.enrolmentDateValue",
+        "label": "Enrolment date",
+        "currentValueEn": "Enrolment date pending final chamber verification prior to launch.",
+        "currentValueMr": "नोंदणी दिनांक प्रकाशनापूर्वी चेंबरच्या अंतिम पडताळणीच्या अधीन आहे.",
+        "status": "PLACEHOLDER",
+        "notes": "Requires verified Bar Council enrolment date."
+      },
+      {
+        "key": "advocate.barCouncilValue",
+        "label": "Bar Council",
+        "currentValueEn": "Bar Council registration particulars pending chamber confirmation.",
+        "currentValueMr": "बार कौन्सिल नोंदणी तपशील चेंबरच्या अंतिम पुष्टीच्या अधीन आहेत.",
+        "status": "PLACEHOLDER",
+        "notes": "Confirm exact Bar Council name (e.g. Bar Council of Maharashtra & Goa)."
+      },
+      {
+        "key": "advocate.barAssociationValue",
+        "label": "Bar Association",
+        "currentValueEn": "Bar Association membership details pending chamber confirmation.",
+        "currentValueMr": "बार असोसिएशन सदस्यत्व तपशील चेंबरच्या अंतिम पुष्टीच्या अधीन आहेत.",
+        "status": "PLACEHOLDER",
+        "notes": "Confirm local Bar Association membership(s)."
+      },
+      {
+        "key": "advocate.qualificationsValue",
+        "label": "Qualifications",
+        "currentValueEn": "Verified academic and legal degrees will be published upon final chamber confirmation.",
+        "currentValueMr": "प्रमाणित शैक्षणिक व विधी पदव्या चेंबरच्या अंतिम पुष्टीनंतर अद्ययावत केल्या जातील.",
+        "status": "PLACEHOLDER",
+        "notes": "Confirm verified degrees (e.g. B.A. LL.B., Diploma in Taxation Law) before publishing."
+      },
+      {
+        "key": "advocate.llmStatusValue",
+        "label": "LL.M. status",
+        "currentValueEn": "LL.M. degree status pending final chamber confirmation.",
+        "currentValueMr": "एलएल.एम. पदवी स्थिती चेंबरच्या अंतिम पुष्टीच्या अधीन आहे.",
+        "status": "PLACEHOLDER",
+        "notes": "Publish only if confirmed complete/verified; remove or state exact status otherwise."
+      },
+      {
+        "key": "advocate.languagesValue",
+        "label": "Working languages",
+        "currentValueEn": "English and Marathi (subject to final chamber confirmation).",
+        "currentValueMr": "इंग्रजी आणि मराठी (चेंबरच्या अंतिम पुष्टीच्या अधीन).",
+        "status": "NEEDS_VERIFICATION",
+        "notes": "Confirm whether Hindi or additional languages should be listed."
+      },
+      {
+        "key": "advocate.addressValue",
+        "label": "Professional address",
+        "currentValueEn": "Dhule, Maharashtra (Specific chamber street address pending final confirmation prior to launch).",
+        "currentValueMr": "धुळे, महाराष्ट्र (चेंबरचा नेमका पत्ता प्रकाशनापूर्वी अद्ययावत केला जाईल).",
+        "status": "PLACEHOLDER",
+        "notes": "Requires verified chamber address."
+      }
+    ],
+    "officeParticulars": [
+      {
+        "key": "office.location",
+        "label": "City / State",
+        "currentValueEn": "Dhule, Maharashtra, India",
+        "currentValueMr": "धुळे, महाराष्ट्र, भारत",
+        "status": "APPROVED",
+        "notes": "Confirmed baseline location."
+      },
+      {
+        "key": "office.addressValue",
+        "label": "Full chamber address",
+        "currentValueEn": "Dhule, Maharashtra (Exact chamber street address and suite details to be updated upon final confirmation).",
+        "currentValueMr": "धुळे, महाराष्ट्र (कार्यालयाचा नेमका रस्ता व इमारत तपशील अंतिम पुष्टीनंतर अद्ययावत केला जाईल).",
+        "status": "PLACEHOLDER",
+        "notes": "Requires full building/street/PIN code address."
+      },
+      {
+        "key": "office.phoneValue",
+        "label": "Telephone",
+        "currentValueEn": "Chamber telephone number to be updated prior to publication.",
+        "currentValueMr": "चेंबर दूरध्वनी क्रमांक प्रकाशनापूर्वी अद्ययावत केला जाईल.",
+        "status": "PLACEHOLDER",
+        "notes": "Requires verified official telephone number."
+      },
+      {
+        "key": "office.emailValue",
+        "label": "Official email",
+        "currentValueEn": "Official chamber email to be updated prior to publication.",
+        "currentValueMr": "चेंबरचा अधिकृत ईमेल पत्ता प्रकाशनापूर्वी अद्ययावत केला जाईल.",
+        "status": "PLACEHOLDER",
+        "notes": "Requires confirmed domain email and Resend sender/destination verification."
+      },
+      {
+        "key": "office.timingsValue",
+        "label": "Office timings",
+        "currentValueEn": "Office timings to be confirmed prior to publication.",
+        "currentValueMr": "कार्यालयीन वेळा अंतिम पुष्टीनंतर प्रकाशित केल्या जातील.",
+        "status": "PLACEHOLDER",
+        "notes": "Publish only confirmed chamber visiting hours."
+      },
+      {
+        "key": "office.mapUrl",
+        "label": "Google Maps URL",
+        "currentValueEn": "https://www.google.com/maps/search/?api=1&query=Dhule,+Maharashtra",
+        "currentValueMr": "https://www.google.com/maps/search/?api=1&query=Dhule,+Maharashtra",
+        "status": "NEEDS_VERIFICATION",
+        "notes": "Configure exact chamber Google Maps pin URL via NEXT_PUBLIC_GOOGLE_MAPS_URL."
+      }
+    ],
+    "practiceAndCopy": [
+      {
+        "key": "practice.areas",
+        "label": "Approved 6 practice categories & factual scope",
+        "currentValueEn": "Civil Law, Criminal Law, Family Law, Property Law, Legal Drafting, Banking & Finance",
+        "currentValueMr": "दिवाणी कायदा, फौजदारी कायदा, कौटुंबिक कायदा, मालमत्ता कायदा, कायदेशीर मसुदा लेखन, बँकिंग व वित्त कायदा",
+        "status": "NEEDS_VERIFICATION",
+        "notes": "Owner to confirm factual descriptions and Marathi legal terminology in content/en.ts and content/mr.ts."
+      },
+      {
+        "key": "about.identityItems",
+        "label": "Chamber background & factual history",
+        "currentValueEn": "Independent Legal Practice Chamber (Factual history pending chamber confirmation)",
+        "currentValueMr": "स्वतंत्र विधी चेंबर (तपशीलवार पार्श्वभूमी चेंबरच्या अंतिम पुष्टीच्या अधीन)",
+        "status": "NEEDS_VERIFICATION",
+        "notes": "Optional founding year or chamber history only if verified."
+      }
+    ],
+    "media": [
+      {
+        "key": "advocate.portraitSrc",
+        "label": "Advocate photograph",
+        "currentValueEn": "/images/advocate/advocate-placeholder.png",
+        "currentValueMr": "/images/advocate/advocate-placeholder.png",
+        "status": "PLACEHOLDER",
+        "notes": "Temporary architectural frame placeholder; supply final optimized portrait."
+      },
+      {
+        "key": "office.imageSrc",
+        "label": "Office photograph",
+        "currentValueEn": "/images/office/office-placeholder.png",
+        "currentValueMr": "/images/office/office-placeholder.png",
+        "status": "PLACEHOLDER",
+        "notes": "Temporary architectural frame placeholder; supply final optimized chamber photo."
+      },
+      {
+        "key": "public/logo",
+        "label": "Logo & monogram SVG",
+        "currentValueEn": "/logo/sa-monogram.svg, /logo/logo.svg",
+        "currentValueMr": "/logo/sa-monogram.svg, /logo/logo.svg",
+        "status": "NEEDS_VERIFICATION",
+        "notes": "Confirm SVG monogram and wordmark or supply final chamber brand mark."
+      },
+      {
+        "key": "public/favicon",
+        "label": "Favicon",
+        "currentValueEn": "/favicon/favicon.svg",
+        "currentValueMr": "/favicon/favicon.svg",
+        "status": "NEEDS_VERIFICATION",
+        "notes": "Derived from S&A monogram; confirm alongside final logo."
+      },
+      {
+        "key": "public/images/og-default.png",
+        "label": "Open Graph social image",
+        "currentValueEn": "/images/og-default.png",
+        "currentValueMr": "/images/og-default.png",
+        "status": "NEEDS_VERIFICATION",
+        "notes": "Confirm social preview card or regenerate after final logo approval."
+      }
+    ],
+    "legalDeclaration": [
+      {
+        "key": "declaration.en",
+        "label": "English declaration / disclaimer",
+        "currentValueEn": "Provisional draft banner + 4 informational statements",
+        "currentValueMr": "-",
+        "status": "PLACEHOLDER",
+        "notes": "Marked Draft Notice — Pending Final Chamber Approval; replace with owner-approved legal text."
+      },
+      {
+        "key": "declaration.mr",
+        "label": "Marathi declaration / disclaimer",
+        "currentValueEn": "-",
+        "currentValueMr": "मसुदा सूचना — चेंबरच्या अंतिम मंजुरीच्या अधीन + ४ माहितीपर मुद्दे",
+        "status": "PLACEHOLDER",
+        "notes": "Marked pending approval; replace with owner-approved Marathi legal text."
+      }
+    ],
+    "optionalConfiguration": [
+      {
+        "key": "NEXT_PUBLIC_GA_MEASUREMENT_ID",
+        "label": "Google Analytics 4 measurement ID",
+        "currentValueEn": "",
+        "currentValueMr": "",
+        "status": "OPTIONAL",
+        "notes": "Enable only after chamber privacy policy approval."
+      }
+    ]
+  }
+}

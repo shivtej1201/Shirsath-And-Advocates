@@ -1,0 +1,77 @@
+export const LOCALES = ['en', 'mr'] as const;
+export type Locale = (typeof LOCALES)[number];
+
+export const DEFAULT_LOCALE: Locale = 'en';
+
+export const LOCALE_HTML_LANG: Record<Locale, string> = {
+  en: 'en-IN',
+  mr: 'mr-IN',
+};
+
+export const LOCALE_OG: Record<Locale, string> = {
+  en: 'en_IN',
+  mr: 'mr_IN',
+};
+
+export const PRACTICE_SLUGS = [
+  'civil-law',
+  'criminal-law',
+  'family-law',
+  'property-law',
+  'legal-drafting',
+  'banking-finance',
+] as const;
+
+export type PracticeSlug = (typeof PRACTICE_SLUGS)[number];
+
+export const STATIC_PAGE_PATHS = [
+  '',
+  '/about',
+  '/advocate',
+  '/practice',
+  '/office',
+  '/contact',
+  '/declaration',
+] as const;
+
+export function getSiteUrl(): string {
+  const explicitUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicitUrl) {
+    return explicitUrl.replace(/\/+$/, '');
+  }
+
+  const vercelUrl =
+    process.env.VERCEL_URL?.trim() || process.env.NEXT_PUBLIC_VERCEL_URL?.trim();
+  if (vercelUrl) {
+    const normalized = vercelUrl.startsWith('http')
+      ? vercelUrl
+      : `https://${vercelUrl}`;
+    return normalized.replace(/\/+$/, '');
+  }
+
+  return 'http://localhost:3000';
+}
+
+export function isIndexingAllowed(): boolean {
+  if (process.env.VERCEL_ENV === 'preview') {
+    return false;
+  }
+  if (process.env.NEXT_PUBLIC_ALLOW_INDEXING === 'false') {
+    return false;
+  }
+  return true;
+}
+
+export const SITE_CONFIG = {
+  siteName: 'Shirsath & Advocates',
+  siteNameMr: 'शिरसाठ अँड अ‍ॅडव्होकेट्स',
+  principalAdvocate: 'Adv. Chandan D. Shirsath',
+  principalAdvocateMr: 'अ‍ॅड. चंदन डी. शिरसाठ',
+  city: 'Dhule',
+  state: 'Maharashtra',
+  country: 'India',
+  defaultOgImage: '/images/og-default.png',
+  googleMapsUrl:
+    process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL?.trim() ||
+    'https://www.google.com/maps/search/?api=1&query=Dhule,+Maharashtra',
+} as const;

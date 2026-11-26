@@ -1,0 +1,187 @@
+import Link from 'next/link';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { getContent, getPracticeArea, getRelatedPracticeAreas } from '@/content';
+import { LOCALES, PRACTICE_SLUGS } from '@/lib/constants';
+import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import { isValidLocale, localizedPath } from '@/lib/utils';
+import { Breadcrumb } from '@/components/common/Breadcrumb';
+import { JsonLd } from '@/components/common/JsonLd';
+import { Section } from '@/components/common/Section';
+import { SectionHeading } from '@/components/common/SectionHeading';
+
+export function generateStaticParams() {
+  return LOCALES.flatMap((locale) =>
+    PRACTICE_SLUGS.map((slug) => ({ locale, slug }))
+  );
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  if (!isValidLocale(locale)) {
+    return {};
+  }
+  const area = getPracticeArea(locale, slug);
+  if (!area) {
+    return {};
+  }
+
+  return buildPageMetadata({
+    locale,
+    subpath: `practice/${area.slug}`,
+    title: area.seoTitle,
+    description: area.seoDescription,
+  });
+}
+
+export default async function PracticeDetailPage({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
+  const { locale, slug } = await params;
+  if (!isValidLocale(locale)) {
+    notFound();
+  }
+
+  const area = getPracticeArea(locale, slug);
+  if (!area) {
+    notFound();
+  }
+
+  const content = getContent(locale);
+  const { practice, breadcrumbs } = content;
+  const relatedAreas = getRelatedPracticeAreas(locale, area.relatedSlugs);
+
+  const homePath = localizedPath(locale);
+  const practicePath = localizedPath(locale, 'practice');
+  const detailPath = localizedPath(locale, `practice/${area.slug}`);
+
+  return (
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: breadcrumbs.home, path: homePath },
+          { name: breadcrumbs.practice, path: practicePath },
+          { name: area.title, path: detailPath },
+        ])}
+      />
+
+      <Section surface="ivory" spacing="hero">
+        <Breadcrumb
+          ariaLabel={breadcrumbs.ariaLabel}
+          items={[
+            { label: breadcrumbs.home, href: homePath },
+            { label: breadcrumbs.practice, href: practicePath },
+            { label: area.title },
+          ]}
+        />
+        <SectionHeading
+          as="h1"
+          eyebrow={`${practice.eyebrow} · ${area.number}`}
+          title={area.title}
+          description={area.shortSummary}
+        />
+      </Section>
+
+      <Section surface="white">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="space-y-10 lg:col-span-8">
+            <article>
+              <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
+                {practice.overviewHeading}
+              </h2>
+              <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
+              <p className="mt-5 font-sans text-base leading-relaxed text-charcoal/85">
+                {area.overview}
+              </p>
+            </article>
+
+            <article>
+              <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
+                {area.natureOfWorkHeading}
+              </h2>
+              <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
+              <ul className="mt-5 space-y-3 border-l border-gold/55 pl-5 font-sans text-base leading-relaxed text-charcoal/85">
+                {area.natureOfWork.map((item, index) => (
+                  <li key={index}>{item}</li>
+                ))}
+              </ul>
+            </article>
+
+            <article>
+              <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
+                {area.servicesHeading}
+              </h2>
+              <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
+              <ul className="mt-5 space-y-3 border-l border-charcoal/20 pl-5 font-sans text-base leading-relaxed text-charcoal/85">
+                {area.servicesProvided.map((item, index) => (
+                  <li key={index}>{item}</li>
+                ))}
+              </ul>
+            </article>
+
+            <div className="border-t border-charcoal/12 pt-6">
+              <Link
+                href={practicePath}
+                className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+              >
+                <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+                {practice.backToAllLabel}
+              </Link>
+            </div>
+          </div>
+
+          <aside className="space-y-8 lg:col-span-4">
+            <div className="border border-charcoal/14 bg-ivory/65 p-7">
+              <h2 className="font-serif text-xl font-medium text-charcoal">
+                {practice.relatedHeading}
+              </h2>
+              <ul className="mt-5 divide-y divide-charcoal/12 border-t border-charcoal/12">
+                {relatedAreas.map((related) => (
+                  <li key={related.slug} className="py-3.5">
+                    <Link
+                      href={localizedPath(locale, `practice/${related.slug}`)}
+                      className="group flex items-center justify-between gap-2 font-sans text-sm font-medium text-charcoal hover:text-gold-accessible"
+                    >
+                      <span>{related.title}</span>
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="h-4 w-4 shrink-0 text-gold-accessible transition-transform group-hover:translate-x-0.5"
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="border border-charcoal/14 bg-white p-7">
+              <p className="font-sans text-xs leading-relaxed text-muted">
+                {practice.complianceNote}
+              </p>
+              <div className="mt-5 flex flex-col gap-3">
+                <Link
+                  href={localizedPath(locale, 'office')}
+                  className="font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                >
+                  {content.home.officeLinkLabel}
+                </Link>
+                <Link
+                  href={localizedPath(locale, 'contact')}
+                  className="font-sans text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 hover:decoration-charcoal"
+                >
+                  {practice.contactLinkLabel}
+                </Link>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </Section>
+    </>
+  );
+}

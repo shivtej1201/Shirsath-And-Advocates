@@ -1,0 +1,114 @@
+import Link from 'next/link';
+import Image from 'next/image';
+import type { SiteContent } from '@/lib/types';
+import { localizedPath } from '@/lib/utils';
+import { Container } from '@/components/layout/Container';
+import { Divider } from '@/components/common/Divider';
+
+interface FooterProps {
+  content: SiteContent;
+}
+
+export function Footer({ content }: FooterProps) {
+  const { locale, navigation, footer } = content;
+  const currentYear = new Date().getFullYear();
+  const declarationHref = localizedPath(locale, 'declaration');
+
+  return (
+    <footer className="border-t border-gold/30 bg-charcoal text-ivory">
+      <Container>
+        <div className="grid gap-10 py-14 md:grid-cols-12 md:py-16">
+          <div className="md:col-span-5">
+            <div className="flex items-center gap-3.5">
+              <Image
+                src="/logo/sa-monogram.svg"
+                alt=""
+                width={44}
+                height={44}
+                className="h-11 w-11 border border-gold/50"
+              />
+              <div>
+                <p className="font-serif text-xl font-medium tracking-tight text-ivory">
+                  {footer.chamberName}
+                </p>
+                <p className="font-sans text-xs uppercase tracking-[0.2em] text-gold">
+                  {footer.location}
+                </p>
+              </div>
+            </div>
+            <p className="mt-5 font-sans text-sm text-ivory/85">
+              {footer.principalAdvocate}
+            </p>
+            <p className="mt-4 max-w-md font-sans text-xs leading-relaxed text-ivory/65">
+              {footer.disclaimerNote}
+            </p>
+          </div>
+
+          <div className="md:col-span-4 md:col-start-7">
+            <p className="font-sans text-xs font-medium uppercase tracking-[0.22em] text-gold">
+              {footer.navigationHeading}
+            </p>
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
+              {navigation.map((item) => (
+                <li key={item.id}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex min-h-[36px] items-center font-sans text-sm text-ivory/80 transition-colors hover:text-ivory"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link
+                  href={declarationHref}
+                  className="inline-flex min-h-[36px] items-center font-sans text-sm text-ivory/80 transition-colors hover:text-ivory"
+                >
+                  {footer.declarationLinkLabel}
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="flex flex-col justify-between md:col-span-2">
+            <div>
+              <p className="font-sans text-xs font-medium uppercase tracking-[0.22em] text-gold">
+                {content.brand.languageLabel}
+              </p>
+              <div className="mt-4 flex flex-col gap-2 font-sans text-sm">
+                <Link
+                  href={localizedPath('en')}
+                  hrefLang="en-IN"
+                  className="text-ivory/80 transition-colors hover:text-ivory"
+                >
+                  English
+                </Link>
+                <Link
+                  href={localizedPath('mr')}
+                  hrefLang="mr-IN"
+                  className="text-ivory/80 transition-colors hover:text-ivory"
+                >
+                  मराठी
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <Divider tone="dark" />
+
+        <div className="flex flex-col gap-3 py-6 font-sans text-xs text-ivory/65 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {currentYear} {footer.copyrightOwner}
+          </p>
+          <Link
+            href={declarationHref}
+            className="text-ivory/75 underline decoration-gold/60 underline-offset-4 transition-colors hover:text-ivory"
+          >
+            {footer.declarationLinkLabel}
+          </Link>
+        </div>
+      </Container>
+    </footer>
+  );
+}

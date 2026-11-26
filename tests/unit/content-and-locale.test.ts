@@ -1,0 +1,92 @@
+import { describe, expect, it } from 'vitest';
+import { getContent, getPracticeArea, getRelatedPracticeAreas } from '@/content';
+import { PRACTICE_SLUGS } from '@/lib/constants';
+import { isValidLocale, localizedPath, switchLocaleInPath } from '@/lib/utils';
+
+const BANNED_PROMOTIONAL_PHRASES = [
+  'best lawyer',
+  'no. 1',
+  'no.1',
+  'number one',
+  'guaranteed results',
+  '100% success',
+  'top-rated',
+  'best legal solution',
+  'free consultation',
+  'book now',
+  'hire us',
+  'get started',
+  'limited time',
+  'call now',
+  'client satisfaction',
+];
+
+function collectKeyShape(obj: unknown, prefix = ''): string[] {
+  if (Array.isArray(obj)) {
+    return [`${prefix}[]`, ...obj.flatMap((item, idx) => collectKeyShape(item, `${prefix}[${idx}]`))];
+  }
+  if (obj && typeof obj === 'object') {
+    return Object.keys(obj as Record<string, unknown>)
+      .sort()
+      .flatMap((key) => {
+        const nextPrefix = prefix ? `${prefix}.${key}` : key;
+        const val = (obj as Record<string, unknown>)[key];
+        if (val && typeof val === 'object') {
+          return [nextPrefix, ...collectKeyShape(val, nextPrefix)];
+        }
+        return [nextPrefix];
+      });
+  }
+  return [];
+}
+
+describe('Bilingual content, structural parity, and compliance checks', () => {
+  it('validates locales and transforms localized paths accurately', () => {
+    expect(isValidLocale('en')).toBe(true);
+    expect(isValidLocale('mr')).toBe(true);
+    expect(isValidLocale('fr')).toBe(false);
+
+    expect(localizedPath('en')).toBe('/en/');
+    expect(localizedPath('mr', 'advocate')).toBe('/mr/advocate/');
+    expect(switchLocaleInPath('/en/practice/civil-law/', 'mr')).toBe(
+      '/mr/practice/civil-law/'
+    );
+    expect(switchLocaleInPath('/mr/office/', 'en')).toBe('/en/office/');
+  });
+
+  it('maintains identical structural keys across English and Marathi dictionaries', () => {
+    const enContent = getContent('en');
+    const mrContent = getContent('mr');
+
+    expect(collectKeyShape(enContent)).toEqual(collectKeyShape(mrContent));
+    expect(enContent.practice.areas.map((a) => a.slug)).toEqual(
+      mrContent.practice.areas.map((a) => a.slug)
+    );
+  });
+
+  it('resolves all 6 practice areas in both English and Marathi', () => {
+    for (const locale of ['en', 'mr'] as const) {
+      const content = getContent(locale);
+      expect(content.practice.areas).toHaveLength(6);
+
+      for (const slug of PRACTICE_SLUGS) {
+        const area = getPracticeArea(locale, slug);
+        expect(area).toBeDefined();
+        expect(area?.natureOfWork.length).toBeGreaterThan(0);
+        expect(area?.servicesProvided.length).toBeGreaterThan(0);
+
+        const related = getRelatedPracticeAreas(locale, area!.relatedSlugs);
+        expect(related.length).toBe(area!.relatedSlugs.length);
+      }
+    }
+  });
+
+  it('contains zero prohibited promotional or advertising-style claims', () => {
+    for (const locale of ['en', 'mr'] as const) {
+      const serialized = JSON.stringify(getContent(locale)).toLowerCase();
+      for (const phrase of BANNED_PROMOTIONAL_PHRASES) {
+        expect(serialized).not.toContain(phrase);
+      }
+    }
+  });
+});

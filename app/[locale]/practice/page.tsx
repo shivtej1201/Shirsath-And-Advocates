@@ -1,0 +1,108 @@
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { getContent } from '@/content';
+import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import { isValidLocale, localizedPath } from '@/lib/utils';
+import { Breadcrumb } from '@/components/common/Breadcrumb';
+import { JsonLd } from '@/components/common/JsonLd';
+import { Section } from '@/components/common/Section';
+import { SectionHeading } from '@/components/common/SectionHeading';
+import { PracticeCard } from '@/components/practice/PracticeCard';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isValidLocale(locale)) {
+    return {};
+  }
+  const content = getContent(locale);
+  return buildPageMetadata({
+    locale,
+    subpath: 'practice',
+    title: content.seo.pages.practice.title,
+    description: content.seo.pages.practice.description,
+  });
+}
+
+export default async function PracticeIndexPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!isValidLocale(locale)) {
+    notFound();
+  }
+
+  const content = getContent(locale);
+  const { practice, breadcrumbs } = content;
+  const homePath = localizedPath(locale);
+  const practicePath = localizedPath(locale, 'practice');
+
+  return (
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: breadcrumbs.home, path: homePath },
+          { name: breadcrumbs.practice, path: practicePath },
+        ])}
+      />
+
+      <Section surface="ivory" spacing="hero">
+        <Breadcrumb
+          ariaLabel={breadcrumbs.ariaLabel}
+          items={[
+            { label: breadcrumbs.home, href: homePath },
+            { label: breadcrumbs.practice },
+          ]}
+        />
+        <SectionHeading
+          as="h1"
+          eyebrow={practice.eyebrow}
+          title={practice.title}
+          description={practice.lead}
+        />
+
+        <div className="mt-8 max-w-3xl border-l-2 border-gold bg-white/80 px-5 py-4">
+          <p className="font-sans text-xs leading-relaxed text-muted">
+            {practice.complianceNote}
+          </p>
+        </div>
+      </Section>
+
+      <Section surface="white">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {practice.areas.map((area) => (
+            <PracticeCard
+              key={area.slug}
+              area={area}
+              href={localizedPath(locale, `practice/${area.slug}`)}
+              linkLabel={practice.detailLinkLabel}
+            />
+          ))}
+        </div>
+
+        <div className="mt-14 flex flex-wrap items-center gap-6 border-t border-charcoal/12 pt-8">
+          <Link
+            href={localizedPath(locale, 'advocate')}
+            className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+          >
+            {practice.advocateLinkLabel}
+            <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </Link>
+          <Link
+            href={localizedPath(locale, 'contact')}
+            className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-8 hover:decoration-charcoal"
+          >
+            {practice.contactLinkLabel}
+          </Link>
+        </div>
+      </Section>
+    </>
+  );
+}

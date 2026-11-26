@@ -1,0 +1,128 @@
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { getContent } from '@/content';
+import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import { isValidLocale, localizedPath } from '@/lib/utils';
+import { Breadcrumb } from '@/components/common/Breadcrumb';
+import { JsonLd } from '@/components/common/JsonLd';
+import { Section } from '@/components/common/Section';
+import { SectionHeading } from '@/components/common/SectionHeading';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isValidLocale(locale)) {
+    return {};
+  }
+  const content = getContent(locale);
+  return buildPageMetadata({
+    locale,
+    subpath: 'about',
+    title: content.seo.pages.about.title,
+    description: content.seo.pages.about.description,
+  });
+}
+
+export default async function AboutPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!isValidLocale(locale)) {
+    notFound();
+  }
+
+  const content = getContent(locale);
+  const { about, breadcrumbs } = content;
+  const homePath = localizedPath(locale);
+  const aboutPath = localizedPath(locale, 'about');
+
+  return (
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: breadcrumbs.home, path: homePath },
+          { name: breadcrumbs.about, path: aboutPath },
+        ])}
+      />
+
+      <Section surface="ivory" spacing="hero">
+        <Breadcrumb
+          ariaLabel={breadcrumbs.ariaLabel}
+          items={[
+            { label: breadcrumbs.home, href: homePath },
+            { label: breadcrumbs.about },
+          ]}
+        />
+        <SectionHeading
+          as="h1"
+          eyebrow={about.eyebrow}
+          title={about.title}
+          description={about.lead}
+        />
+      </Section>
+
+      <Section surface="white">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="space-y-12 lg:col-span-7">
+            {about.sections.map((section) => (
+              <article key={section.heading}>
+                <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
+                  {section.heading}
+                </h2>
+                <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
+                <div className="mt-5 space-y-4 font-sans text-base leading-relaxed text-charcoal/85">
+                  {section.paragraphs.map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <aside className="space-y-8 lg:col-span-5">
+            <div className="border border-charcoal/14 bg-ivory/70 p-7">
+              <h2 className="font-serif text-2xl font-medium text-charcoal">
+                {about.identityHeading}
+              </h2>
+              <dl className="mt-6 divide-y divide-charcoal/12 border-t border-charcoal/12">
+                {about.identityItems.map((item) => (
+                  <div key={item.label} className="py-4">
+                    <dt className="font-sans text-xs font-medium uppercase tracking-[0.16em] text-muted">
+                      {item.label}
+                    </dt>
+                    <dd className="mt-1 font-sans text-sm leading-relaxed text-charcoal">
+                      {item.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="border-l-2 border-gold bg-ivory/50 p-6">
+              <h2 className="font-serif text-xl font-medium text-charcoal">
+                {about.disclaimerHeading}
+              </h2>
+              <p className="mt-2 font-sans text-sm leading-relaxed text-muted">
+                {about.disclaimerText}
+              </p>
+              <Link
+                href={localizedPath(locale, 'declaration')}
+                className="mt-4 inline-flex min-h-[36px] items-center gap-2 font-sans text-xs font-medium uppercase tracking-[0.14em] text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+              >
+                {about.disclaimerLinkLabel}
+                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </aside>
+        </div>
+      </Section>
+    </>
+  );
+}

@@ -1,0 +1,45 @@
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import type { SiteContent } from '@/lib/types';
+import { localizedPath } from '@/lib/utils';
+import { Section } from '@/components/common/Section';
+import { SectionHeading } from '@/components/common/SectionHeading';
+import { PracticeCard } from '@/components/practice/PracticeCard';
+
+interface PracticeOverviewProps {
+  content: SiteContent;
+}
+
+export function PracticeOverview({ content }: PracticeOverviewProps) {
+  const { locale, home, practice } = content;
+
+  return (
+    <Section surface="ivory">
+      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <SectionHeading
+          eyebrow={home.practiceEyebrow}
+          title={home.practiceHeading}
+          description={home.practiceDescription}
+        />
+        <Link
+          href={localizedPath(locale, 'practice')}
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 transition-colors hover:text-gold-accessible"
+        >
+          {home.practiceViewAllLabel}
+          <ArrowRight aria-hidden="true" className="h-4 w-4" />
+        </Link>
+      </div>
+
+      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {practice.areas.map((area) => (
+          <PracticeCard
+            key={area.slug}
+            area={area}
+            href={localizedPath(locale, `practice/${area.slug}`)}
+            linkLabel={home.practiceItemLinkLabel}
+          />
+        ))}
+      </div>
+    </Section>
+  );
+}

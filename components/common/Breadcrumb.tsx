@@ -1,0 +1,67 @@
+import Link from 'next/link';
+import { ChevronRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface BreadcrumbProps {
+  items: BreadcrumbItem[];
+  ariaLabel?: string;
+  tone?: 'light' | 'dark';
+  className?: string;
+}
+
+export function Breadcrumb({
+  items,
+  ariaLabel = 'Breadcrumb',
+  tone = 'light',
+  className,
+}: BreadcrumbProps) {
+  const isDark = tone === 'dark';
+
+  return (
+    <nav aria-label={ariaLabel} className={cn('mb-6', className)}>
+      <ol className="flex flex-wrap items-center gap-1.5 font-sans text-xs tracking-wide">
+        {items.map((item, index) => {
+          const isLast = index === items.length - 1;
+          return (
+            <li key={`${item.label}-${index}`} className="inline-flex items-center gap-1.5">
+              {index > 0 ? (
+                <ChevronRight
+                  aria-hidden="true"
+                  className={cn('h-3.5 w-3.5', isDark ? 'text-ivory/45' : 'text-muted/70')}
+                />
+              ) : null}
+              {item.href && !isLast ? (
+                <Link
+                  href={item.href}
+                  className={cn(
+                    'transition-colors hover:underline underline-offset-4',
+                    isDark
+                      ? 'text-ivory/75 hover:text-ivory'
+                      : 'text-muted hover:text-charcoal'
+                  )}
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <span
+                  aria-current={isLast ? 'page' : undefined}
+                  className={cn(
+                    'font-medium',
+                    isDark ? 'text-gold' : 'text-charcoal'
+                  )}
+                >
+                  {item.label}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
