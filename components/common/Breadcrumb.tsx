@@ -23,8 +23,8 @@ export function Breadcrumb({
   const isDark = tone === 'dark';
 
   return (
-    <nav aria-label={ariaLabel} className={cn('mb-6', className)}>
-      <ol className="flex flex-wrap items-center gap-1.5 font-sans text-xs tracking-wide">
+    <nav aria-label={ariaLabel} className={cn('mb-4', className)}>
+      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-0 font-sans text-xs tracking-wide">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (
@@ -39,7 +39,7 @@ export function Breadcrumb({
                 <Link
                   href={item.href}
                   className={cn(
-                    'transition-colors hover:underline underline-offset-4',
+                    'inline-flex min-h-[44px] min-w-[44px] items-center transition-colors hover:underline underline-offset-4',
                     isDark
                       ? 'text-ivory/75 hover:text-ivory'
                       : 'text-muted hover:text-charcoal'
@@ -51,7 +51,7 @@ export function Breadcrumb({
                 <span
                   aria-current={isLast ? 'page' : undefined}
                   className={cn(
-                    'font-medium',
+                    'inline-flex min-h-[44px] items-center font-medium',
                     isDark ? 'text-gold' : 'text-charcoal'
                   )}
                 >

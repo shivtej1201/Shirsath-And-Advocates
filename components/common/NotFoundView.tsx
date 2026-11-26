@@ -25,16 +25,19 @@ export function NotFoundView() {
           title={copy.title}
           description={copy.description}
         />
-        <div className="mt-8 flex flex-wrap gap-4">
+        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
           <LinkButton href={localizedPath(locale)} variant="primary">
             {copy.homeLabel}
           </LinkButton>
-          <LinkButton href={localizedPath(locale, 'practice')} variant="secondary">
+          <Link
+            href={localizedPath(locale, 'practice')}
+            className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+          >
             {copy.practiceLabel}
-          </LinkButton>
+          </Link>
           <Link
             href={localizedPath(locale, 'contact')}
-            className="inline-flex min-h-[44px] items-center px-3 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+            className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-muted underline decoration-charcoal/30 underline-offset-8 hover:text-charcoal"
           >
             {copy.contactLabel}
           </Link>

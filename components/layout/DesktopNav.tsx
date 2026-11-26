@@ -27,10 +27,10 @@ export function DesktopNav({ items, label }: DesktopNavProps) {
                 href={item.href}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  'relative inline-flex min-h-[44px] items-center font-sans text-sm font-medium tracking-wide transition-colors after:absolute after:bottom-2.5 after:left-0 after:h-px after:bg-gold after:transition-all after:duration-200',
+                  'relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1.5 font-sans text-sm font-medium tracking-wide transition-colors after:absolute after:bottom-2.5 after:left-1.5 after:right-1.5 after:h-px after:bg-gold after:origin-left after:transition-transform after:duration-200',
                   isActive
-                    ? 'text-charcoal after:w-full'
-                    : 'text-charcoal/80 hover:text-charcoal after:w-0 hover:after:w-full'
+                    ? 'text-charcoal after:scale-x-100'
+                    : 'text-charcoal/80 hover:text-charcoal after:scale-x-0 hover:after:scale-x-100'
                 )}
               >
                 {item.label}

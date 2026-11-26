@@ -65,27 +65,25 @@ export default async function HomePage({
       <Section surface="white">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="lg:col-span-5">
-            <div className="border border-charcoal/14 bg-ivory p-3">
-              <div className="relative aspect-[4/5] w-full overflow-hidden bg-charcoal">
-                <Image
-                  src={advocate.portraitSrc}
-                  alt={advocate.portraitAlt}
-                  width={800}
-                  height={1000}
-                  className="h-full w-full object-cover"
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                />
-              </div>
+            <div className="relative aspect-[4/5] w-full overflow-hidden border border-charcoal/15 bg-charcoal">
+              <Image
+                src={advocate.portraitSrc}
+                alt={advocate.portraitAlt}
+                width={800}
+                height={1000}
+                className="h-full w-full object-cover"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+              />
             </div>
           </div>
 
-          <div className="lg:col-span-7 lg:pl-4">
+          <div className="lg:col-span-7 lg:pl-6">
             <SectionHeading
               eyebrow={home.advocateEyebrow}
               title={home.advocateHeading}
               description={home.advocateSummary}
             />
-            <div className="mt-7 grid gap-4 border-y border-charcoal/12 py-5 sm:grid-cols-2">
+            <div className="mt-7 grid gap-5 border-y border-charcoal/14 py-5 sm:grid-cols-2">
               <div>
                 <p className="font-sans text-xs uppercase tracking-[0.16em] text-muted">
                   {advocate.enrolmentNumberLabel}

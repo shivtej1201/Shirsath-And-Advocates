@@ -15,30 +15,36 @@ export function PracticeOverview({ content }: PracticeOverviewProps) {
 
   return (
     <Section surface="ivory">
-      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <SectionHeading
-          eyebrow={home.practiceEyebrow}
-          title={home.practiceHeading}
-          description={home.practiceDescription}
-        />
-        <Link
-          href={localizedPath(locale, 'practice')}
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 transition-colors hover:text-gold-accessible"
-        >
-          {home.practiceViewAllLabel}
-          <ArrowRight aria-hidden="true" className="h-4 w-4" />
-        </Link>
-      </div>
-
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {practice.areas.map((area) => (
-          <PracticeCard
-            key={area.slug}
-            area={area}
-            href={localizedPath(locale, `practice/${area.slug}`)}
-            linkLabel={home.practiceItemLinkLabel}
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+          <SectionHeading
+            eyebrow={home.practiceEyebrow}
+            title={home.practiceHeading}
+            description={home.practiceDescription}
           />
-        ))}
+          <div className="mt-7">
+            <Link
+              href={localizedPath(locale, 'practice')}
+              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 transition-colors hover:text-gold-accessible"
+            >
+              {home.practiceViewAllLabel}
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+
+        <div className="lg:col-span-8">
+          <div className="divide-y divide-charcoal/14 border-y border-charcoal/14">
+            {practice.areas.map((area) => (
+              <PracticeCard
+                key={area.slug}
+                area={area}
+                href={localizedPath(locale, `practice/${area.slug}`)}
+                linkLabel={home.practiceItemLinkLabel}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </Section>
   );

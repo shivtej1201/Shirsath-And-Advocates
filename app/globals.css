@@ -15,6 +15,12 @@
     scroll-behavior: smooth;
     background-color: var(--color-ivory);
     color: var(--color-charcoal);
+    scrollbar-color: rgba(111, 106, 98, 0.45) var(--color-ivory);
+  }
+
+  ::selection {
+    background-color: var(--color-charcoal);
+    color: var(--color-ivory);
   }
 
   body {
@@ -33,10 +39,24 @@
     letter-spacing: -0.015em;
   }
 
+  input,
+  textarea {
+    caret-color: var(--color-charcoal);
+  }
+
+  a {
+    text-underline-offset: 0.28em;
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-gold);
     outline-offset: 3px;
   }
+}
+
+/* Preserve Devanagari shirorekha connection on Marathi typography */
+html[lang='mr-IN'] [class*='tracking-']:not(.brand-mark) {
+  letter-spacing: 0.01em;
 }
 
 @keyframes heroRise {

@@ -63,7 +63,8 @@ export function SectionHeading({
       {description ? (
         <p
           className={cn(
-            'mt-5 font-sans text-base leading-relaxed sm:text-[1.0625rem]',
+            'mt-5 max-w-[65ch] font-sans text-base leading-[1.7] sm:text-[1.0625rem]',
+            align === 'center' && 'mx-auto',
             isDark ? 'text-ivory/80' : 'text-muted'
           )}
         >

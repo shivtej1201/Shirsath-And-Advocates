@@ -26,8 +26,8 @@ export function AdvocateProfile({ content }: AdvocateProfileProps) {
   return (
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
       <div className="lg:col-span-5">
-        <figure className="border border-charcoal/15 bg-white p-3">
-          <div className="relative aspect-[4/5] w-full overflow-hidden bg-charcoal">
+        <figure>
+          <div className="relative aspect-[4/5] w-full overflow-hidden border border-charcoal/15 bg-charcoal">
             <Image
               src={advocate.portraitSrc}
               alt={advocate.portraitAlt}
@@ -38,7 +38,7 @@ export function AdvocateProfile({ content }: AdvocateProfileProps) {
               sizes="(max-width: 1024px) 100vw, 40vw"
             />
           </div>
-          <figcaption className="mt-3 px-1 pb-1 font-sans text-xs leading-relaxed text-muted">
+          <figcaption className="mt-3 font-sans text-xs leading-relaxed text-muted">
             {advocate.portraitCaption}
           </figcaption>
         </figure>
@@ -46,14 +46,13 @@ export function AdvocateProfile({ content }: AdvocateProfileProps) {
 
       <div className="lg:col-span-7">
         <p className="font-sans text-xs font-medium uppercase tracking-[0.22em] text-gold-accessible">
-          {advocate.designation} · {advocate.chamber}
+          {advocate.designation} · {advocate.chamber} · {advocate.location}
         </p>
         <h2 className="mt-2 font-serif text-3xl font-medium text-charcoal sm:text-4xl">
-          {advocate.name}
+          {advocate.biographyHeading}
         </h2>
-        <p className="mt-1 font-sans text-sm text-muted">{advocate.location}</p>
 
-        <div className="mt-6 space-y-4 font-sans text-base leading-relaxed text-charcoal/85">
+        <div className="mt-5 max-w-[65ch] space-y-4 font-sans text-base leading-[1.72] text-charcoal/85">
           {advocate.biographyParagraphs.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
@@ -89,7 +88,7 @@ export function AdvocateProfile({ content }: AdvocateProfileProps) {
                   <li key={area.slug}>
                     <Link
                       href={localizedPath(locale, `practice/${area.slug}`)}
-                      className="inline-flex min-h-[34px] items-center border border-charcoal/15 bg-white px-3 py-1 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center border border-charcoal/15 bg-white px-3.5 py-1.5 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold"
                     >
                       {area.title}
                     </Link>
@@ -100,7 +99,7 @@ export function AdvocateProfile({ content }: AdvocateProfileProps) {
           </div>
         </dl>
 
-        <div className="mt-6 border-l-2 border-gold bg-white px-5 py-4">
+        <div className="mt-7 max-w-[65ch] border-l-2 border-gold py-1 pl-5">
           <p className="font-sans text-xs leading-relaxed text-muted">
             {advocate.verificationNote}
           </p>

@@ -78,10 +78,10 @@ export default async function OfficePage({
       </Section>
 
       <Section surface="white">
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-6">
-            <figure className="border border-charcoal/14 bg-ivory/60 p-3">
-              <div className="relative aspect-[3/2] w-full overflow-hidden">
+            <figure>
+              <div className="relative aspect-[3/2] w-full overflow-hidden border border-charcoal/15">
                 <Image
                   src={office.imageSrc}
                   alt={office.imageAlt}
@@ -91,16 +91,16 @@ export default async function OfficePage({
                   sizes="(max-width: 1024px) 100vw, 48vw"
                 />
               </div>
-              <figcaption className="mt-3 px-1 pb-1 font-sans text-xs text-muted">
+              <figcaption className="mt-3 font-sans text-xs text-muted">
                 {office.imageCaption}
               </figcaption>
             </figure>
 
-            <div className="mt-8 border border-charcoal/14 bg-ivory/50 p-7">
+            <div className="mt-8 border-t border-charcoal/14 pt-7">
               <h2 className="font-serif text-2xl font-medium text-charcoal">
                 {office.mapHeading}
               </h2>
-              <p className="mt-2 font-sans text-sm leading-relaxed text-muted">
+              <p className="mt-2 max-w-[65ch] font-sans text-sm leading-relaxed text-muted">
                 {office.mapDescription}
               </p>
               <div className="mt-5">
@@ -140,20 +140,20 @@ export default async function OfficePage({
               })}
             </dl>
 
-            <div className="mt-7 border-l-2 border-gold bg-ivory/75 px-5 py-4">
+            <div className="mt-7 max-w-[65ch] border-l-2 border-gold py-1 pl-5">
               <p className="font-sans text-xs leading-relaxed text-muted">
                 {office.verificationNotice}
               </p>
             </div>
 
-            <div className="mt-8 border border-charcoal/14 p-6">
+            <div className="mt-8 border-t border-charcoal/14 pt-7">
               <h3 className="font-serif text-xl font-medium text-charcoal">
                 {office.declarationHeading}
               </h3>
-              <p className="mt-2 font-sans text-sm leading-relaxed text-muted">
+              <p className="mt-2 max-w-[65ch] font-sans text-sm leading-relaxed text-muted">
                 {office.declarationSummary}
               </p>
-              <div className="mt-5 flex flex-wrap gap-5">
+              <div className="mt-5 flex flex-wrap gap-6">
                 <Link
                   href={localizedPath(locale, 'contact')}
                   className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"

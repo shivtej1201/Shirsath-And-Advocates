@@ -38,7 +38,7 @@ export function LanguageSwitcher({
         onClick={onSwitch}
         aria-current={locale === 'en' ? 'true' : undefined}
         className={cn(
-          'inline-flex min-h-[34px] min-w-[36px] items-center justify-center px-2.5 transition-colors',
+          'brand-mark inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-3 transition-colors',
           locale === 'en'
             ? 'bg-charcoal text-ivory'
             : 'text-charcoal/75 hover:text-charcoal'
@@ -56,7 +56,7 @@ export function LanguageSwitcher({
         onClick={onSwitch}
         aria-current={locale === 'mr' ? 'true' : undefined}
         className={cn(
-          'inline-flex min-h-[34px] min-w-[44px] items-center justify-center px-2.5 transition-colors',
+          'inline-flex min-h-[44px] min-w-[48px] items-center justify-center px-3 transition-colors',
           locale === 'mr'
             ? 'bg-charcoal text-ivory'
             : 'text-charcoal/75 hover:text-charcoal'

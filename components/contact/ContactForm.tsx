@@ -115,13 +115,13 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
   };
 
   return (
-    <div className="border border-charcoal/14 bg-white p-7 sm:p-10">
+    <div className="border border-charcoal/14 bg-white p-6 sm:p-10">
       <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
         {heading}
       </h2>
       <div aria-hidden="true" className="mt-4 h-px w-14 bg-gold/75" />
 
-      <div className="mt-6 border-l-2 border-gold bg-ivory/75 px-4 py-3">
+      <div className="mt-6 border-l-2 border-gold py-1 pl-4">
         <p className="font-sans text-xs leading-relaxed text-charcoal/85">
           {fields.confidentialityNotice}
         </p>
@@ -335,7 +335,10 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
         </div>
 
         <div>
-          <div className="flex items-start gap-3">
+          <label
+            htmlFor="contact-consent"
+            className="flex min-h-[44px] cursor-pointer items-start gap-3 py-1"
+          >
             <input
               id="contact-consent"
               type="checkbox"
@@ -343,15 +346,12 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
               aria-invalid={Boolean(errors.consent)}
               aria-describedby={errors.consent ? 'contact-consent-error' : undefined}
               {...register('consent')}
-              className="mt-1 h-5 w-5 shrink-0 accent-charcoal"
+              className="mt-0.5 h-5 w-5 shrink-0 accent-charcoal"
             />
-            <label
-              htmlFor="contact-consent"
-              className="font-sans text-xs leading-relaxed text-charcoal/85"
-            >
+            <span className="font-sans text-xs leading-relaxed text-charcoal/85">
               {fields.consent}
-            </label>
-          </div>
+            </span>
+          </label>
           {errors.consent ? (
             <p id="contact-consent-error" role="alert" className="mt-1.5 font-sans text-xs text-red-800">
               {errors.consent.message}

@@ -68,7 +68,7 @@ export default async function PracticeIndexPage({
           description={practice.lead}
         />
 
-        <div className="mt-8 max-w-3xl border-l-2 border-gold bg-white/80 px-5 py-4">
+        <div className="mt-8 max-w-[65ch] border-l-2 border-gold py-1 pl-5">
           <p className="font-sans text-xs leading-relaxed text-muted">
             {practice.complianceNote}
           </p>
@@ -76,11 +76,12 @@ export default async function PracticeIndexPage({
       </Section>
 
       <Section surface="white">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="divide-y divide-charcoal/14 border-y border-charcoal/14">
           {practice.areas.map((area) => (
             <PracticeCard
               key={area.slug}
               area={area}
+              headingAs="h2"
               href={localizedPath(locale, `practice/${area.slug}`)}
               linkLabel={practice.detailLinkLabel}
             />

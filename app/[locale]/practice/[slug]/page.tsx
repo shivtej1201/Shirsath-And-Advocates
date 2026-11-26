@@ -142,12 +142,12 @@ export default async function PracticeDetailPage({
               <h2 className="font-serif text-xl font-medium text-charcoal">
                 {practice.relatedHeading}
               </h2>
-              <ul className="mt-5 divide-y divide-charcoal/12 border-t border-charcoal/12">
+              <ul className="mt-4 divide-y divide-charcoal/12 border-t border-charcoal/12">
                 {relatedAreas.map((related) => (
-                  <li key={related.slug} className="py-3.5">
+                  <li key={related.slug}>
                     <Link
                       href={localizedPath(locale, `practice/${related.slug}`)}
-                      className="group flex items-center justify-between gap-2 font-sans text-sm font-medium text-charcoal hover:text-gold-accessible"
+                      className="group flex min-h-[44px] items-center justify-between gap-2 py-2.5 font-sans text-sm font-medium text-charcoal hover:text-gold-accessible"
                     >
                       <span>{related.title}</span>
                       <ArrowRight
@@ -164,16 +164,16 @@ export default async function PracticeDetailPage({
               <p className="font-sans text-xs leading-relaxed text-muted">
                 {practice.complianceNote}
               </p>
-              <div className="mt-5 flex flex-col gap-3">
+              <div className="mt-4 flex flex-col gap-1">
                 <Link
                   href={localizedPath(locale, 'office')}
-                  className="font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                  className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
                 >
                   {content.home.officeLinkLabel}
                 </Link>
                 <Link
                   href={localizedPath(locale, 'contact')}
-                  className="font-sans text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 hover:decoration-charcoal"
+                  className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 hover:decoration-charcoal"
                 >
                   {practice.contactLinkLabel}
                 </Link>

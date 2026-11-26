@@ -248,6 +248,16 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
 
       await expect(page.locator('h1'), `Single H1 on ${route.path}`).toHaveCount(1);
 
+      const headingLevels = await page
+        .locator('h1, h2, h3, h4, h5, h6')
+        .evaluateAll((els) => els.map((el) => Number(el.tagName[1])));
+      for (let i = 1; i < headingLevels.length; i += 1) {
+        expect(
+          headingLevels[i],
+          `No skipped heading level on ${route.path}`
+        ).toBeLessThanOrEqual(headingLevels[i - 1] + 1);
+      }
+
       const robotsMeta = await page
         .locator('meta[name="robots"]')
         .getAttribute('content');

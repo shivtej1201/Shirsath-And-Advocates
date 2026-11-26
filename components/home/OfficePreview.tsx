@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { ArrowRight, MapPin } from 'lucide-react';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
@@ -14,32 +15,39 @@ export function OfficePreview({ content }: OfficePreviewProps) {
 
   return (
     <Section surface="white">
-      <div className="grid gap-10 border border-charcoal/15 bg-ivory/60 p-7 sm:p-10 lg:grid-cols-12 lg:items-center lg:p-12">
-        <div className="lg:col-span-7">
+      <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <div className="lg:col-span-6">
           <SectionHeading
             eyebrow={home.officeEyebrow}
             title={home.officeHeading}
             description={home.officeSummary}
           />
         </div>
-        <div className="flex flex-col gap-5 border-t border-charcoal/12 pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-          <div className="flex items-start gap-3">
-            <MapPin aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-gold-accessible" />
+        <div className="flex flex-col gap-6 border-t border-charcoal/14 pt-7 lg:col-span-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
+          <div className="flex items-start gap-3.5">
+            <MapPin aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-gold-accessible" />
             <div>
-              <p className="font-serif text-lg font-medium text-charcoal">
+              <p className="font-serif text-xl font-medium text-charcoal">
                 {office.name}
               </p>
-              <p className="mt-1 font-sans text-sm text-muted">{office.location}</p>
+              <p className="mt-1 font-sans text-sm leading-relaxed text-muted">
+                {office.location}
+              </p>
             </div>
           </div>
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="h-px w-full bg-charcoal/10" aria-hidden="true" />
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
             <LinkButton href={localizedPath(locale, 'office')} variant="primary">
               {home.officeLinkLabel}
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </LinkButton>
-            <LinkButton href={localizedPath(locale, 'contact')} variant="secondary">
+            <Link
+              href={localizedPath(locale, 'contact')}
+              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 transition-colors hover:text-gold-accessible"
+            >
               {home.contactLinkLabel}
-            </LinkButton>
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </div>

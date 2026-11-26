@@ -114,7 +114,7 @@ export default async function AboutPage({
               </p>
               <Link
                 href={localizedPath(locale, 'declaration')}
-                className="mt-4 inline-flex min-h-[36px] items-center gap-2 font-sans text-xs font-medium uppercase tracking-[0.14em] text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                className="mt-3 inline-flex min-h-[44px] items-center gap-2 font-sans text-xs font-medium uppercase tracking-[0.14em] text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
               >
                 {about.disclaimerLinkLabel}
                 <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />

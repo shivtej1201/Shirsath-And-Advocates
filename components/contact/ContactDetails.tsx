@@ -34,21 +34,21 @@ export function ContactDetails({ content }: ContactDetailsProps) {
   ];
 
   return (
-    <aside className="flex flex-col justify-between border border-charcoal/14 bg-white p-7 sm:p-9">
+    <aside className="flex flex-col justify-between border-t-2 border-charcoal pt-6">
       <div>
         <p className="font-sans text-xs font-medium uppercase tracking-[0.2em] text-gold-accessible">
           {office.name}
         </p>
-        <h2 className="mt-2 font-serif text-2xl font-medium text-charcoal">
+        <h2 className="mt-2 font-serif text-2xl font-medium text-charcoal sm:text-3xl">
           {contact.detailsHeading}
         </h2>
         <div aria-hidden="true" className="mt-4 h-px w-12 bg-gold/75" />
 
-        <dl className="mt-7 space-y-6">
+        <dl className="mt-7 divide-y divide-charcoal/12 border-y border-charcoal/12">
           {items.map((item) => {
             const Icon = item.icon;
             return (
-              <div key={item.label} className="flex items-start gap-3.5">
+              <div key={item.label} className="flex items-start gap-3.5 py-4">
                 <Icon
                   aria-hidden="true"
                   className="mt-0.5 h-4 w-4 shrink-0 text-gold-accessible"
@@ -67,13 +67,13 @@ export function ContactDetails({ content }: ContactDetailsProps) {
         </dl>
       </div>
 
-      <div className="mt-8 border-t border-charcoal/12 pt-6">
+      <div className="mt-7">
         <p className="font-sans text-xs leading-relaxed text-muted">
           {contact.declarationReminder}
         </p>
         <Link
           href={localizedPath(locale, 'declaration')}
-          className="mt-3 inline-flex min-h-[36px] items-center font-sans text-xs font-medium uppercase tracking-[0.14em] text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+          className="mt-2 inline-flex min-h-[44px] items-center font-sans text-xs font-medium uppercase tracking-[0.14em] text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
         >
           {contact.declarationLinkLabel}
         </Link>

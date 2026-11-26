@@ -18,8 +18,8 @@ export function IntroSection({ content }: IntroSectionProps) {
         <div className="lg:col-span-5">
           <SectionHeading eyebrow={home.introEyebrow} title={home.introHeading} />
         </div>
-        <div className="flex flex-col justify-between gap-8 lg:col-span-7 lg:pl-6">
-          <div className="space-y-5 font-sans text-base leading-relaxed text-charcoal/85 sm:text-[1.0625rem]">
+        <div className="flex flex-col justify-between gap-8 lg:col-span-7 lg:border-l lg:border-charcoal/12 lg:pl-12">
+          <div className="max-w-[65ch] space-y-5 font-sans text-base leading-[1.72] text-charcoal/85 sm:text-[1.0625rem]">
             {home.introBody.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}

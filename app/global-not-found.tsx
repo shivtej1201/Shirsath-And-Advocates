@@ -50,11 +50,17 @@ export default function GlobalNotFound() {
                 </span>
               </span>
             </Link>
-            <div className="flex gap-3 font-sans text-xs font-medium">
-              <Link href="/en/" className="underline decoration-gold underline-offset-4">
+            <div className="flex gap-1 font-sans text-xs font-medium">
+              <Link
+                href="/en/"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 underline decoration-gold underline-offset-4"
+              >
                 EN
               </Link>
-              <Link href="/mr/" className="underline decoration-gold underline-offset-4">
+              <Link
+                href="/mr/"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 underline decoration-gold underline-offset-4"
+              >
                 मराठी
               </Link>
             </div>

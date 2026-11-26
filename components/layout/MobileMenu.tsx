@@ -32,6 +32,7 @@ export function MobileMenu({
   const pathname = usePathname();
   const [openedPath, setOpenedPath] = useState<string | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   const isOpen = openedPath === pathname;
 
@@ -39,6 +40,8 @@ export function MobileMenu({
     if (!isOpen) {
       return;
     }
+
+    closeButtonRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -106,6 +109,7 @@ export function MobileMenu({
                     {brandName}
                   </span>
                   <button
+                    ref={closeButtonRef}
                     type="button"
                     onClick={() => {
                       setOpenedPath(null);

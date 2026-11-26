@@ -69,16 +69,16 @@ export default async function ContactPage({
       </Section>
 
       <Section surface="ivory" spacing="compact" className="pt-0 pb-20 sm:pb-24">
-        <div className="grid gap-10 lg:grid-cols-12">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <ContactDetails content={content} />
+          </div>
           <div className="lg:col-span-8">
             <ContactForm
               locale={locale}
               heading={contact.formHeading}
               fields={contact.fields}
             />
-          </div>
-          <div className="lg:col-span-4">
-            <ContactDetails content={content} />
           </div>
         </div>
       </Section>

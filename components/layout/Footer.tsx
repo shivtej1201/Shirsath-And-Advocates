@@ -17,7 +17,7 @@ export function Footer({ content }: FooterProps) {
   return (
     <footer className="border-t border-gold/30 bg-charcoal text-ivory">
       <Container>
-        <div className="grid gap-10 py-14 md:grid-cols-12 md:py-16">
+        <div className="grid gap-10 py-14 md:grid-cols-12 md:py-20">
           <div className="md:col-span-5">
             <div className="flex items-center gap-3.5">
               <Image
@@ -48,12 +48,12 @@ export function Footer({ content }: FooterProps) {
             <p className="font-sans text-xs font-medium uppercase tracking-[0.22em] text-gold">
               {footer.navigationHeading}
             </p>
-            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
+            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-0.5">
               {navigation.map((item) => (
                 <li key={item.id}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-[36px] items-center font-sans text-sm text-ivory/80 transition-colors hover:text-ivory"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center font-sans text-sm text-ivory/80 transition-colors hover:text-ivory"
                   >
                     {item.label}
                   </Link>
@@ -62,7 +62,7 @@ export function Footer({ content }: FooterProps) {
               <li>
                 <Link
                   href={declarationHref}
-                  className="inline-flex min-h-[36px] items-center font-sans text-sm text-ivory/80 transition-colors hover:text-ivory"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center font-sans text-sm text-ivory/80 transition-colors hover:text-ivory"
                 >
                   {footer.declarationLinkLabel}
                 </Link>
@@ -75,18 +75,30 @@ export function Footer({ content }: FooterProps) {
               <p className="font-sans text-xs font-medium uppercase tracking-[0.22em] text-gold">
                 {content.brand.languageLabel}
               </p>
-              <div className="mt-4 flex flex-col gap-2 font-sans text-sm">
+              <div className="mt-3 flex flex-col font-sans text-sm">
                 <Link
                   href={localizedPath('en')}
                   hrefLang="en-IN"
-                  className="text-ivory/80 transition-colors hover:text-ivory"
+                  lang="en"
+                  aria-current={locale === 'en' ? 'true' : undefined}
+                  className={
+                    locale === 'en'
+                      ? 'inline-flex min-h-[44px] min-w-[44px] items-center font-medium text-ivory'
+                      : 'inline-flex min-h-[44px] min-w-[44px] items-center text-ivory/75 transition-colors hover:text-ivory'
+                  }
                 >
                   English
                 </Link>
                 <Link
                   href={localizedPath('mr')}
                   hrefLang="mr-IN"
-                  className="text-ivory/80 transition-colors hover:text-ivory"
+                  lang="mr"
+                  aria-current={locale === 'mr' ? 'true' : undefined}
+                  className={
+                    locale === 'mr'
+                      ? 'inline-flex min-h-[44px] min-w-[44px] items-center font-medium text-ivory'
+                      : 'inline-flex min-h-[44px] min-w-[44px] items-center text-ivory/75 transition-colors hover:text-ivory'
+                  }
                 >
                   मराठी
                 </Link>
@@ -97,13 +109,13 @@ export function Footer({ content }: FooterProps) {
 
         <Divider tone="dark" />
 
-        <div className="flex flex-col gap-3 py-6 font-sans text-xs text-ivory/65 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 py-4 font-sans text-xs text-ivory/65 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {currentYear} {footer.copyrightOwner}
           </p>
           <Link
             href={declarationHref}
-            className="text-ivory/75 underline decoration-gold/60 underline-offset-4 transition-colors hover:text-ivory"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center text-ivory/75 underline decoration-gold/60 underline-offset-4 transition-colors hover:text-ivory"
           >
             {footer.declarationLinkLabel}
           </Link>
