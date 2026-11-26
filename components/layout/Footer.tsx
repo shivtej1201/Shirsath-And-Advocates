@@ -32,7 +32,7 @@ export function Footer({ content }: FooterProps) {
                   {footer.chamberName}
                 </p>
                 <p className="font-sans text-xs uppercase tracking-[0.2em] text-gold">
-                  {footer.location}
+                  {footer.chamberDesignation} · {footer.location}
                 </p>
               </div>
             </div>

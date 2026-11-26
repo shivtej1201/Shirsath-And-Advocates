@@ -26,6 +26,7 @@ export const en: SiteContent = {
   ],
   footer: {
     chamberName: 'Shirsath & Advocates',
+    chamberDesignation: "Advocates' Chambers",
     location: 'Dhule, Maharashtra',
     principalAdvocate: 'Adv. Chandan D. Shirsath',
     navigationHeading: 'Chamber Directory',
@@ -61,6 +62,24 @@ export const en: SiteContent = {
       'This website serves exclusively as an informational resource for litigants, institutions, and visitors seeking verified details regarding the chamber, its scope of practice, and office correspondence.',
     ],
     introLinkLabel: 'Read about the chamber',
+    particularsHeading: 'Professional Particulars',
+    particulars: [
+      { label: 'Name', value: 'Adv. Chandan D. Shirsath' },
+      { label: 'Practice', value: 'Advocate' },
+      { label: 'Location', value: 'Dhule, Maharashtra' },
+      {
+        label: 'Languages',
+        value: 'English & Marathi (subject to final confirmation)',
+      },
+      {
+        label: 'Enrolment & Bar Council',
+        value: 'Pending final chamber verification',
+      },
+      {
+        label: 'Qualifications',
+        value: 'Pending final chamber verification',
+      },
+    ],
     advocateEyebrow: 'Principal Advocate',
     advocateHeading: 'Adv. Chandan D. Shirsath',
     advocateSummary:
@@ -78,6 +97,37 @@ export const en: SiteContent = {
       'Situated in Dhule, Maharashtra. Detailed chamber street address, verified contact particulars, and confirmed office hours are published in the office directory.',
     officeLinkLabel: 'Office information',
     contactLinkLabel: 'Chamber enquiry',
+    faqEyebrow: 'General Information',
+    faqHeading: 'Frequently Asked Questions',
+    faqDescription:
+      'Factual answers regarding chamber scope, location, general document readiness, and the informational boundary of this website.',
+    faqs: [
+      {
+        question: 'What areas of practice are addressed by the Chambers?',
+        answer:
+          'The chamber handles civil litigation, criminal defence and procedural representation, family law matters, property documentation and disputes, legal drafting, and banking and finance matters in Dhule, Maharashtra.',
+      },
+      {
+        question: 'Where is the chamber office located?',
+        answer:
+          'Shirsath & Advocates operates in Dhule, Maharashtra. Confirmed street address details, telephone number, and office hours remain pending final chamber verification before production publication.',
+      },
+      {
+        question: 'How can I contact the Chambers?',
+        answer:
+          'Written enquiries regarding general chamber particulars or office availability may be submitted through the Contact page, without attaching confidential or privileged case records prior to formal engagement.',
+      },
+      {
+        question: 'What general records are useful prior to an initial discussion?',
+        answer:
+          'Depending on the subject matter, organized copies of prior notices, pleadings, contracts, revenue or title extracts (such as 7/12 extracts where relevant), and chronological dates assist factual record review.',
+      },
+      {
+        question: 'Does accessing this website establish an advocate-client relationship or provide legal advice?',
+        answer:
+          'No. This website is strictly informational and does not constitute solicitation, legal advice, or an advocate-client relationship. Refer to the Professional Declaration page for complete terms.',
+      },
+    ],
     declarationEyebrow: 'Professional Notice',
     declarationHeading: 'Professional Declaration & Informational Scope',
     declarationSummary:
@@ -173,6 +223,11 @@ export const en: SiteContent = {
     lead: 'Practice information describing the nature of legal work undertaken by Shirsath & Advocates in Dhule, Maharashtra.',
     complianceNote:
       'The categories below set out factual descriptions of legal domains and procedural services without promotional claims or outcome assurances.',
+    scopeDisclaimer:
+      'Legal procedures, limitation periods, and statutory rules are subject to legislative amendment and judicial interpretation; all practice summaries are informational only and pending final chamber legal review.',
+    legalInfoHeading: 'Legal Information Scope',
+    legalInfoNote:
+      'Detailed statutory notes or educational resources corresponding to individual practice areas are added only following factual verification and Principal Advocate approval.',
     overviewHeading: 'What This Area Involves',
     relatedHeading: 'Related Areas of Practice',
     backToAllLabel: 'All practice areas',
@@ -188,20 +243,31 @@ export const en: SiteContent = {
           'Civil suits, contractual disputes, injunctions, recovery proceedings, and appellate civil representation.',
         overview:
           'Civil Law encompasses non-criminal legal disputes between individuals, businesses, and institutions concerning contractual obligations, civil rights, declaratory reliefs, and monetary or proprietary remedies adjudicated before civil courts.',
-        natureOfWorkHeading: 'Nature of Legal Work',
+        natureOfWorkHeading: 'Common Legal Matters',
         natureOfWork: [
           'Institution and defence of original civil suits, summary suits, and execution proceedings.',
           'Applications for temporary and permanent injunctions, specific performance, and declaratory reliefs.',
+          'Property and contractual recovery disputes, partition suits, and boundary or easement claims.',
           'Civil appeals, revision petitions, and miscellaneous civil applications before competent courts.',
-          'Review of commercial agreements, notices, and civil evidentiary records prior to filing.',
         ],
-        servicesHeading: 'Professional Services Provided',
+        servicesHeading: 'Scope of Professional Representation',
         servicesProvided: [
           'Drafting and filing of plaints, written statements, affidavits, and interlocutory applications.',
           'Issuance and reply to statutory and contractual legal notices.',
           'Court representation during framing of issues, evidence recording, and final arguments.',
           'Execution and enforcement proceedings following civil decrees.',
         ],
+        documentationHeading: 'Typical Records Reviewed',
+        typicalDocuments: [
+          'Executed contracts, invoices, correspondence, and chronological factual timelines.',
+          'Prior statutory or legal notices exchanged and postal/delivery acknowledgements.',
+          'Certified copies of pleadings, interim orders, decrees, or revenue records where relevant.',
+        ],
+        proceduralContextHeading: 'General Procedural Context',
+        proceduralContext:
+          'Civil disputes are generally instituted in the court having pecuniary and territorial jurisdiction in accordance with the Code of Civil Procedure and applicable limitation statutes, progressing through pleadings, issues, evidence, and final hearing.',
+        proceduralDisclaimer:
+          'Note: Procedural steps and limitation periods vary by claim type and are subject to statutory amendment and verification.',
         relatedSlugs: ['property-law', 'legal-drafting', 'banking-finance'],
         seoTitle: 'Civil Law Practice | Shirsath & Advocates, Dhule',
         seoDescription:
@@ -215,20 +281,31 @@ export const en: SiteContent = {
           'Bail proceedings, criminal trial defence, complaint cases, and statutory representation under criminal procedure.',
         overview:
           'Criminal Law involves proceedings initiated by the State or private complainants concerning alleged offences under penal statutes and criminal procedure, requiring strict adherence to procedural safeguards, evidentiary standards, and constitutional protections.',
-        natureOfWorkHeading: 'Nature of Legal Work',
+        natureOfWorkHeading: 'Common Legal Matters',
         natureOfWork: [
           'Regular bail, anticipatory bail, and bail modification or cancellation proceedings.',
           'Criminal trial defence and prosecution assistance in magisterial and sessions matters.',
           'Proceedings under special penal enactments and dishonour of negotiable instruments.',
           'Criminal revisions, appeals, and miscellaneous applications before appellate forums.',
         ],
-        servicesHeading: 'Professional Services Provided',
+        servicesHeading: 'Scope of Professional Representation',
         servicesProvided: [
           'Scrutiny of First Information Reports, charge sheets, and remand papers.',
           'Drafting of bail applications, discharge applications, and criminal petitions.',
           'Cross-examination of witnesses and presentation of final legal arguments.',
           'Advisory review of criminal complaints and statutory notices.',
         ],
+        documentationHeading: 'Typical Records Reviewed',
+        typicalDocuments: [
+          'First Information Report (FIR), remand applications, and station diary/case extracts.',
+          'Charge sheet, witness statements, panchnamas, and seizure memoranda.',
+          'Prior bail or court orders, summons, and relevant statutory correspondence.',
+        ],
+        proceduralContextHeading: 'General Procedural Context',
+        proceduralContext:
+          'Criminal proceedings follow structured statutory stages across investigation, bail scrutiny, cognizance, framing of charge, trial evidence, and appeal governed by applicable criminal procedure codes in force.',
+        proceduralDisclaimer:
+          'Note: Procedural rules and penal provisions depend on offence classification and statutory amendments, and remain subject to formal legal verification.',
         relatedSlugs: ['civil-law', 'family-law', 'banking-finance'],
         seoTitle: 'Criminal Law Practice | Shirsath & Advocates, Dhule',
         seoDescription:
@@ -242,20 +319,31 @@ export const en: SiteContent = {
           'Matrimonial proceedings, maintenance, custody, restitution, and family settlement documentation.',
         overview:
           'Family Law addresses statutory and personal-law matters arising within domestic and familial relationships, requiring discreet procedural handling across family courts and mediation forums.',
-        natureOfWorkHeading: 'Nature of Legal Work',
+        natureOfWorkHeading: 'Common Legal Matters',
         natureOfWork: [
           'Petitions for divorce by mutual consent or contested matrimonial proceedings.',
           'Applications concerning maintenance, alimony, and interim support.',
           'Child custody, guardianship, and visitation proceedings.',
           'Proceedings under domestic protection and family welfare enactments.',
         ],
-        servicesHeading: 'Professional Services Provided',
+        servicesHeading: 'Scope of Professional Representation',
         servicesProvided: [
           'Drafting of matrimonial petitions, written replies, and consent terms.',
           'Representation during court-annexed mediation and settlement conferences.',
           'Preparation of family settlement memoranda and custody arrangements.',
           'Appellate and execution proceedings arising out of family court orders.',
         ],
+        documentationHeading: 'Typical Records Reviewed',
+        typicalDocuments: [
+          'Marriage registration particulars, residential proof, and prior correspondence or notices.',
+          'Income, expenditure, and asset disclosures required under judicial procedure.',
+          'Relevant earlier court petitions, consent terms, or protection orders.',
+        ],
+        proceduralContextHeading: 'General Procedural Context',
+        proceduralContext:
+          'Matrimonial and custody matters typically proceed through petition filing, reconciliation or court-annexed mediation stages, interim applications, and evidentiary hearing before competent Family or Civil Courts.',
+        proceduralDisclaimer:
+          'Note: Governing rules differ across personal laws and special family statutes and are subject to verification in individual matters.',
         relatedSlugs: ['civil-law', 'property-law', 'legal-drafting'],
         seoTitle: 'Family Law Practice | Shirsath & Advocates, Dhule',
         seoDescription:
@@ -266,54 +354,76 @@ export const en: SiteContent = {
         number: '04',
         title: 'Property Law',
         shortSummary:
-          'Title verification, partition suits, land disputes, tenancy matters, and immovable property documentation.',
+          'Title and document review, partition suits, land disputes, tenancy matters, and immovable property documentation.',
         overview:
-          'Property Law governs ownership, transfer, possession, inheritance, and encumbrances over immovable property, combining meticulous title scrutiny with civil and revenue litigation where disputes arise.',
-        natureOfWorkHeading: 'Nature of Legal Work',
+          'Property Law governs ownership, transfer, possession, inheritance, and encumbrances over immovable property, combining structured document due diligence and title scrutiny with civil and revenue litigation where disputes arise.',
+        natureOfWorkHeading: 'Common Legal Matters',
         natureOfWork: [
-          'Title verification and examination of revenue records, 7/12 extracts, and mutation entries.',
-          'Partition, possession, boundary, and declaration of title suits.',
-          'Landlord-tenant disputes, eviction proceedings, and leave-and-licence matters.',
-          'Revenue appeals and proceedings concerning agricultural and non-agricultural land.',
+          'Due diligence and title or document review across revenue records, 7/12 extracts, and mutation entries.',
+          'Property disputes involving declaration of title, boundary claims, and recovery of possession.',
+          'Partition suits among co-owners and succession-related property claims.',
+          'Agreement-related drafting, registration-related legal documentation, and landlord-tenant disputes.',
         ],
-        servicesHeading: 'Professional Services Provided',
+        servicesHeading: 'Scope of Professional Representation',
         servicesProvided: [
-          'Title due diligence reports and chain-of-title verification.',
-          'Drafting of sale deeds, gift deeds, partition deeds, release deeds, and lease agreements.',
-          'Litigation representation in civil and revenue property disputes.',
-          'Public notices, objections, and title clarification correspondence.',
+          'Title and document review reports based strictly on furnished and public revenue records.',
+          'Agreement-related drafting including sale agreements, gift deeds, partition deeds, release deeds, and lease instruments.',
+          'Litigation representation in civil courts and revenue authorities in immovable property disputes.',
+          'Preparation of registration-related legal documentation, public notices, and objections subject to statutory formalities.',
         ],
+        documentationHeading: 'Typical Records Reviewed',
+        typicalDocuments: [
+          'Prior registered conveyances, sale deeds, partition deeds, and wills or probate orders.',
+          'Revenue records including 7/12 extracts, property cards, mutation entries (Ferfar), and city survey extracts.',
+          'Encumbrance records, development permissions, tax receipts, and existing tenancy or licence agreements.',
+        ],
+        proceduralContextHeading: 'General Procedural Context',
+        proceduralContext:
+          'Immovable property transactions and disputes involve verification under transfer, registration, stamp, and state land-revenue laws, with contested rights adjudicated before Civil Courts or competent Revenue Authorities.',
+        proceduralDisclaimer:
+          'Note: Scope of document scrutiny and registration-related work depends upon verified instructions and available public records; no specific historical search window is implied.',
         relatedSlugs: ['civil-law', 'legal-drafting', 'banking-finance'],
         seoTitle: 'Property Law Practice | Shirsath & Advocates, Dhule',
         seoDescription:
-          'Factual overview of immovable property disputes, title verification, and property documentation at Shirsath & Advocates, Dhule.',
+          'Factual overview of property due diligence, title review, partition disputes, and property documentation at Shirsath & Advocates, Dhule.',
       },
       {
         slug: 'legal-drafting',
         number: '05',
         title: 'Legal Drafting',
         shortSummary:
-          'Preparation and review of agreements, conveyancing instruments, affidavits, and statutory notices.',
+          'Preparation and review of agreements, legal notices, affidavits, declarations, and property-related documents.',
         overview:
-          'Legal Drafting focuses on translating commercial, personal, and procedural intent into precise, enforceable written instruments that reflect applicable statutory requirements and minimize ambiguity.',
-        natureOfWorkHeading: 'Nature of Legal Work',
+          'Legal Drafting translates approved commercial, personal, and procedural instructions into clear, structured written instruments aligned with statutory formalities and factual record review, without implying automatic template issuance.',
+        natureOfWorkHeading: 'Common Legal Matters',
         natureOfWork: [
-          'Commercial contracts, partnership deeds, service agreements, and memoranda of understanding.',
-          'Conveyancing instruments including sale agreements, powers of attorney, wills, and trust deeds.',
-          'Statutory legal notices, replies, rejoinders, and formal compliance representations.',
-          'Affidavits, indemnity bonds, declarations, and settlement deeds.',
+          'Agreements including partnership deeds, commercial contracts, service agreements, and memoranda of understanding.',
+          'Legal notices, statutory demand notices, replies, rejoinders, and formal legal correspondence.',
+          'Affidavits, solemn declarations, indemnity bonds, powers of attorney, and settlement instruments.',
+          'Property-related documents including sale agreements, leave-and-licence instruments, partition deeds, and release deeds.',
         ],
-        servicesHeading: 'Professional Services Provided',
+        servicesHeading: 'Scope of Professional Representation',
         servicesProvided: [
-          'Custom drafting of bilateral and multilateral agreements tailored to factual terms.',
-          'Clause-by-clause review and risk identification of existing draft contracts.',
-          'Preparation of pleadings, written submissions, and statutory applications.',
-          'Verification of execution formalities, stamp duty considerations, and registration prerequisites.',
+          'Bespoke drafting of agreements, affidavits, declarations, and legal correspondence strictly per client instructions.',
+          'Clause-by-clause review of existing drafts and notices to identify ambiguities prior to execution.',
+          'Preparation of property-related legal instruments, pleadings, written submissions, and statutory applications.',
+          'Coordination regarding stamp duty considerations and execution formalities where approved.',
         ],
+        documentationHeading: 'Typical Information & Records Needed',
+        typicalDocuments: [
+          'Clear written summary of agreed terms, obligations, timelines, and party particulars.',
+          'Supporting underlying title deeds, corporate authorizations, or previous agreements being amended or terminated.',
+          'Copies of any prior notices or formal legal correspondence requiring reply or statutory reference.',
+        ],
+        proceduralContextHeading: 'General Procedural Context',
+        proceduralContext:
+          'Written instruments must satisfy contract, registration, and stamp legislation in order to be legally enforceable or admissible in evidence; scope of drafting and execution depends on prior engagement.',
+        proceduralDisclaimer:
+          'Note: Inclusion of document categories describes general areas of drafting competence and does not imply automatic acceptance or preparation of every document type.',
         relatedSlugs: ['property-law', 'civil-law', 'banking-finance'],
         seoTitle: 'Legal Drafting Services | Shirsath & Advocates, Dhule',
         seoDescription:
-          'Factual overview of contracts, conveyancing instruments, affidavits, and legal drafting undertaken by Shirsath & Advocates, Dhule.',
+          'Factual overview of agreements, legal notices, affidavits, declarations, correspondence, and property-related legal drafting at Shirsath & Advocates, Dhule.',
       },
       {
         slug: 'banking-finance',
@@ -323,20 +433,31 @@ export const en: SiteContent = {
           'Negotiable instruments proceedings, recovery matters, securitisation compliance, and financial documentation.',
         overview:
           'Banking & Finance covers legal issues arising out of credit facilities, security creation, recovery proceedings, and statutory compliance involving financial institutions, borrowers, and commercial entities.',
-        natureOfWorkHeading: 'Nature of Legal Work',
+        natureOfWorkHeading: 'Common Legal Matters',
         natureOfWork: [
           'Proceedings under Section 138 of the Negotiable Instruments Act concerning cheque dishonour.',
           'Debt recovery claims, summary suits, and security enforcement defences.',
           'Review of loan agreements, mortgage deeds, hypothecation instruments, and guarantees.',
           'Advisory review of statutory demand notices and repayment settlement terms.',
         ],
-        servicesHeading: 'Professional Services Provided',
+        servicesHeading: 'Scope of Professional Representation',
         servicesProvided: [
           'Drafting and reply to statutory demand notices under negotiable instrument laws.',
           'Representation in recovery and dishonour proceedings before competent courts.',
-          'Scrutiny of financial security documentation and title search coordination.',
+          'Scrutiny of financial security documentation and title record review.',
           'Preparation of structured settlement agreements and discharge confirmations.',
         ],
+        documentationHeading: 'Typical Records Reviewed',
+        typicalDocuments: [
+          'Dishonoured cheques, bank return memos, statutory demand notices, and postal proofs.',
+          'Loan sanction letters, executed facility agreements, guarantee deeds, and security creation records.',
+          'Certified statements of account, default notices, and repayment correspondence.',
+        ],
+        proceduralContextHeading: 'General Procedural Context',
+        proceduralContext:
+          'Financial recovery and negotiable instrument matters follow strict statutory notice windows, limitation rules, and documentary proof requirements before Magisterial, Civil, or statutory recovery forums.',
+        proceduralDisclaimer:
+          'Note: Statutory timelines for negotiable instruments and financial recovery proceedings are strict and vary based on forum and enactment.',
         relatedSlugs: ['civil-law', 'criminal-law', 'legal-drafting'],
         seoTitle: 'Banking & Finance Practice | Shirsath & Advocates, Dhule',
         seoDescription:
@@ -370,6 +491,9 @@ export const en: SiteContent = {
     verificationNotice:
       'Placeholder Notice: Street address, direct telephone number, official email, and office timings remain marked for verification and will be updated before production release.',
     detailsHeading: 'Office Particulars',
+    directionsLabel: 'Directions & Proximity',
+    directionsValue:
+      'Specific street directions and court-precinct landmarks in Dhule will be published once the chamber street address is confirmed.',
     declarationHeading: 'Professional Declaration',
     declarationSummary:
       'Viewing office information or initiating contact does not establish an advocate-client relationship.',
@@ -382,6 +506,7 @@ export const en: SiteContent = {
     lead: 'Submit a factual written enquiry to the chamber. Please refrain from transmitting confidential or privileged case details prior to formal engagement.',
     formHeading: 'Written Enquiry Form',
     detailsHeading: 'Chamber Particulars',
+    officeMapLinkLabel: 'Office location & directions',
     declarationReminder:
       'Submitting this form does not create an advocate-client relationship, nor does it guarantee immediate response or legal representation.',
     declarationLinkLabel: 'Review professional declaration',
@@ -415,6 +540,30 @@ export const en: SiteContent = {
       errorFallback:
         'Your enquiry could not be processed at this moment. Please check your details and try again later.',
     },
+  },
+  entryDisclaimer: {
+    eyebrow: 'Professional Notice',
+    chamberSubtitle: "Advocates' Chambers · Dhule, Maharashtra",
+    title: 'Informational Notice & Professional Declaration',
+    noticeParagraphs: [
+      'This website is intended to provide general factual information about Shirsath & Advocates and Adv. Chandan D. Shirsath in Dhule, Maharashtra, without solicitation or advertisement.',
+      'The information available on this website does not constitute legal advice and accessing or using this website does not create an advocate-client relationship.',
+    ],
+    provisionalNotice:
+      'Provisional Notice: Formal professional declaration wording remains subject to final approval by Adv. Chandan D. Shirsath prior to production launch.',
+    readDeclarationLabel: 'Read full declaration',
+    checkboxLabel: 'I have read and understood this notice and wish to proceed.',
+    validationError:
+      'Please tick the confirmation box above to acknowledge this notice before proceeding.',
+    proceedLabel: 'I Understand & Proceed',
+    declineLabel: 'Decline & Exit',
+    declinedHeading: 'Access Declined',
+    declinedBody:
+      'You have elected not to proceed to the informational website of Shirsath & Advocates, Dhule.',
+    declinedInstruction:
+      'You may close this browser tab, navigate back to your previous page, or review the professional notice again below.',
+    reopenNoticeLabel: 'Review Professional Notice',
+    goBackLabel: 'Return to Previous Page',
   },
   declaration: {
     eyebrow: 'Regulatory & Informational Notice',

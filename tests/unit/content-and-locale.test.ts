@@ -5,20 +5,28 @@ import { isValidLocale, localizedPath, switchLocaleInPath } from '@/lib/utils';
 
 const BANNED_PROMOTIONAL_PHRASES = [
   'best lawyer',
+  'trusted advocates',
   'no. 1',
   'no.1',
   'number one',
   'guaranteed results',
+  'guaranteed outcomes',
+  'guaranteed protection',
   '100% success',
   'top-rated',
   'best legal solution',
   'free consultation',
+  'free legal advice',
+  'free case evaluation',
   'book now',
   'hire us',
   'get started',
   'limited time',
   'call now',
   'client satisfaction',
+  '30-year title search',
+  'end-to-end registration',
+  'same-day service',
 ];
 
 function collectKeyShape(obj: unknown, prefix = ''): string[] {

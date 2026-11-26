@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Clock, Compass, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
@@ -50,6 +50,7 @@ export default async function OfficePage({
     { icon: Phone, label: office.phoneLabel, value: office.phoneValue },
     { icon: Mail, label: office.emailLabel, value: office.emailValue },
     { icon: Clock, label: office.timingsLabel, value: office.timingsValue },
+    { icon: Compass, label: office.directionsLabel, value: office.directionsValue },
   ];
 
   return (

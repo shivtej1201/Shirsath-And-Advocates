@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
 import { cn } from '@/lib/utils';
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'light';
@@ -57,6 +57,7 @@ interface ButtonProps
   extends ButtonHTMLAttributes<HTMLButtonElement>,
     SharedStyleProps {
   children: ReactNode;
+  ref?: Ref<HTMLButtonElement>;
 }
 
 export function Button({
@@ -64,10 +65,12 @@ export function Button({
   variant = 'primary',
   className,
   type = 'button',
+  ref,
   ...props
 }: ButtonProps) {
   return (
     <button
+      ref={ref}
       type={type}
       className={cn(BASE_CLASSES, VARIANT_CLASSES[variant], className)}
       {...props}

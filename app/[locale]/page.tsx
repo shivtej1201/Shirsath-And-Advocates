@@ -18,6 +18,7 @@ import { Hero } from '@/components/home/Hero';
 import { IntroSection } from '@/components/home/IntroSection';
 import { PracticeOverview } from '@/components/home/PracticeOverview';
 import { OfficePreview } from '@/components/home/OfficePreview';
+import { FaqSection } from '@/components/home/FaqSection';
 
 export async function generateMetadata({
   params,
@@ -113,6 +114,7 @@ export default async function HomePage({
 
       <PracticeOverview content={content} />
       <OfficePreview content={content} />
+      <FaqSection content={content} />
 
       {/* Professional Declaration Summary */}
       <Section surface="charcoal" spacing="compact">

@@ -67,8 +67,14 @@ export function ContactDetails({ content }: ContactDetailsProps) {
         </dl>
       </div>
 
-      <div className="mt-7">
-        <p className="font-sans text-xs leading-relaxed text-muted">
+      <div className="mt-7 flex flex-col gap-1">
+        <Link
+          href={localizedPath(locale, 'office')}
+          className="inline-flex min-h-[44px] items-center font-sans text-xs font-medium uppercase tracking-[0.14em] text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+        >
+          {contact.officeMapLinkLabel}
+        </Link>
+        <p className="mt-3 font-sans text-xs leading-relaxed text-muted">
           {contact.declarationReminder}
         </p>
         <Link

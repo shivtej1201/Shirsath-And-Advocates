@@ -126,6 +126,31 @@ export default async function PracticeDetailPage({
               </ul>
             </article>
 
+            <article>
+              <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
+                {area.documentationHeading}
+              </h2>
+              <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
+              <ul className="mt-5 space-y-3 border-l border-gold/45 pl-5 font-sans text-base leading-relaxed text-charcoal/85">
+                {area.typicalDocuments.map((item, index) => (
+                  <li key={index}>{item}</li>
+                ))}
+              </ul>
+            </article>
+
+            <article>
+              <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
+                {area.proceduralContextHeading}
+              </h2>
+              <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
+              <p className="mt-5 max-w-[65ch] font-sans text-base leading-relaxed text-charcoal/85">
+                {area.proceduralContext}
+              </p>
+              <p className="mt-4 max-w-[65ch] border-l-2 border-gold py-1 pl-4 font-sans text-xs leading-relaxed text-muted">
+                {area.proceduralDisclaimer}
+              </p>
+            </article>
+
             <div className="border-t border-charcoal/12 pt-6">
               <Link
                 href={practicePath}
@@ -138,11 +163,11 @@ export default async function PracticeDetailPage({
           </div>
 
           <aside className="space-y-8 lg:col-span-4">
-            <div className="border border-charcoal/14 bg-ivory/65 p-7">
+            <div className="border-t-2 border-charcoal pt-6">
               <h2 className="font-serif text-xl font-medium text-charcoal">
                 {practice.relatedHeading}
               </h2>
-              <ul className="mt-4 divide-y divide-charcoal/12 border-t border-charcoal/12">
+              <ul className="mt-4 divide-y divide-charcoal/12 border-y border-charcoal/12">
                 {relatedAreas.map((related) => (
                   <li key={related.slug}>
                     <Link
@@ -160,11 +185,17 @@ export default async function PracticeDetailPage({
               </ul>
             </div>
 
-            <div className="border border-charcoal/14 bg-white p-7">
+            <div className="border-l-2 border-gold py-1 pl-5">
               <p className="font-sans text-xs leading-relaxed text-muted">
                 {practice.complianceNote}
               </p>
               <div className="mt-4 flex flex-col gap-1">
+                <Link
+                  href={localizedPath(locale, 'declaration')}
+                  className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                >
+                  {content.footer.declarationLinkLabel}
+                </Link>
                 <Link
                   href={localizedPath(locale, 'office')}
                   className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"

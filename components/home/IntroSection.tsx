@@ -35,6 +35,24 @@ export function IntroSection({ content }: IntroSectionProps) {
           </div>
         </div>
       </div>
+
+      <div className="mt-14 border-t border-charcoal/14 pt-10">
+        <h3 className="font-sans text-xs font-medium uppercase tracking-[0.22em] text-gold-accessible">
+          {home.particularsHeading}
+        </h3>
+        <dl className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+          {home.particulars.map((item) => (
+            <div key={item.label} className="border-l border-charcoal/15 pl-4">
+              <dt className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                {item.label}
+              </dt>
+              <dd className="mt-1.5 font-sans text-sm leading-relaxed text-charcoal">
+                {item.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </Section>
   );
 }

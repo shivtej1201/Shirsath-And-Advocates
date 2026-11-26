@@ -29,9 +29,14 @@ const INDEXABLE_ROUTES = [
   { path: '/mr/declaration/', altPath: '/en/declaration/', lang: 'mr-IN' },
 ];
 
-const BREAKPOINTS = [320, 375, 390, 430, 768, 1024, 1280, 1440];
+const BREAKPOINTS = [320, 360, 375, 390, 430, 768, 1024, 1280, 1440];
 
 test.describe('Shirsath & Advocates E2E Flows', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem('shirsath_disclaimer_ack_v1', 'accepted');
+    });
+  });
   test('Test 1: Root redirects cleanly and homepage loads with header, hero, and footer', async ({
     page,
   }) => {
@@ -44,6 +49,12 @@ test.describe('Shirsath & Advocates E2E Flows', () => {
     await expect(page.locator('h1')).toContainText('Shirsath & Advocates');
     await expect(page.locator('footer')).toBeVisible();
     await expect(page.locator('footer')).toContainText('Shirsath & Advocates');
+
+    const secondFaqButton = page.getByRole('button', { name: /Where is the chamber office located/ });
+    await expect(secondFaqButton).toHaveAttribute('aria-expanded', 'false');
+    await secondFaqButton.click();
+    await expect(secondFaqButton).toHaveAttribute('aria-expanded', 'true');
+
     expect(errors).toEqual([]);
   });
 
@@ -194,6 +205,11 @@ test.describe('Shirsath & Advocates E2E Flows', () => {
 });
 
 test.describe('Technical SEO, Security Headers & Internal Link Verification', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem('shirsath_disclaimer_ack_v1', 'accepted');
+    });
+  });
   test('All 26 indexable routes pass metadata, canonical, reciprocal hreflang, H1, OG, and JSON-LD', async ({
     page,
     isMobile,

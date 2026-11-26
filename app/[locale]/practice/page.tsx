@@ -88,20 +88,33 @@ export default async function PracticeIndexPage({
           ))}
         </div>
 
-        <div className="mt-14 flex flex-wrap items-center gap-6 border-t border-charcoal/12 pt-8">
-          <Link
-            href={localizedPath(locale, 'advocate')}
-            className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
-          >
-            {practice.advocateLinkLabel}
-            <ArrowRight aria-hidden="true" className="h-4 w-4" />
-          </Link>
-          <Link
-            href={localizedPath(locale, 'contact')}
-            className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-8 hover:decoration-charcoal"
-          >
-            {practice.contactLinkLabel}
-          </Link>
+        <div className="mt-14 grid gap-8 border-t border-charcoal/14 pt-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 className="font-serif text-2xl font-medium text-charcoal">
+              {practice.legalInfoHeading}
+            </h2>
+            <p className="mt-2.5 max-w-[65ch] font-sans text-sm leading-relaxed text-muted">
+              {practice.legalInfoNote}
+            </p>
+            <p className="mt-3 max-w-[65ch] font-sans text-xs leading-relaxed text-muted">
+              {practice.scopeDisclaimer}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-6 lg:col-span-5 lg:justify-end">
+            <Link
+              href={localizedPath(locale, 'advocate')}
+              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+            >
+              {practice.advocateLinkLabel}
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+            <Link
+              href={localizedPath(locale, 'contact')}
+              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-8 hover:decoration-charcoal"
+            >
+              {practice.contactLinkLabel}
+            </Link>
+          </div>
         </div>
       </Section>
     </>

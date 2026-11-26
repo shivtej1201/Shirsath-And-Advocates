@@ -3,6 +3,9 @@ export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = 'en';
 
+export const DISCLAIMER_VERSION = 'v1';
+export const DISCLAIMER_STORAGE_KEY = `shirsath_disclaimer_ack_${DISCLAIMER_VERSION}`;
+
 export const LOCALE_HTML_LANG: Record<Locale, string> = {
   en: 'en-IN',
   mr: 'mr-IN',

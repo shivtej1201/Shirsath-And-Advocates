@@ -14,6 +14,7 @@ import { LOCALES, getSiteUrl } from '@/lib/constants';
 import { isValidLocale } from '@/lib/utils';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { EntryDisclaimerGate } from '@/components/common/EntryDisclaimerGate';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -89,11 +90,17 @@ export default async function LocaleLayout({
   return (
     <html lang={content.htmlLang} className={fontClasses}>
       <body className="flex min-h-screen flex-col bg-ivory font-sans text-charcoal">
-        <Header content={content} />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <Footer content={content} />
+        <EntryDisclaimerGate
+          locale={locale}
+          chamberName={content.brand.name}
+          content={content.entryDisclaimer}
+        >
+          <Header content={content} />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer content={content} />
+        </EntryDisclaimerGate>
 
         {gaId ? (
           <>

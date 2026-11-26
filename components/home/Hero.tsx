@@ -33,6 +33,9 @@ export function Hero({ content }: HeroProps) {
             <p className="hero-rise hero-rise-delay-3 mt-3 font-sans text-xs uppercase tracking-[0.2em] text-ivory/70">
               {home.chamberDesignation} · {home.chamberLocation}
             </p>
+            <p className="hero-rise hero-rise-delay-3 mt-2 font-sans text-xs leading-relaxed text-gold/90">
+              {content.practice.areas.map((area) => area.title).join(' · ')}
+            </p>
             <div aria-hidden="true" className="hero-rule-reveal mt-7 h-px w-20 bg-gold/80" />
             <p className="mt-7 max-w-[60ch] font-sans text-base leading-[1.72] text-ivory/82 sm:text-lg">
               {home.factualDescription}

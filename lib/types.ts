@@ -44,9 +44,32 @@ export interface PracticeArea {
   natureOfWork: string[];
   servicesHeading: string;
   servicesProvided: string[];
+  documentationHeading: string;
+  typicalDocuments: string[];
+  proceduralContextHeading: string;
+  proceduralContext: string;
+  proceduralDisclaimer: string;
   relatedSlugs: PracticeSlug[];
   seoTitle: string;
   seoDescription: string;
+}
+
+export interface DisclaimerModalContent {
+  eyebrow: string;
+  chamberSubtitle: string;
+  title: string;
+  noticeParagraphs: string[];
+  provisionalNotice: string;
+  readDeclarationLabel: string;
+  checkboxLabel: string;
+  validationError: string;
+  proceedLabel: string;
+  declineLabel: string;
+  declinedHeading: string;
+  declinedBody: string;
+  declinedInstruction: string;
+  reopenNoticeLabel: string;
+  goBackLabel: string;
 }
 
 export interface Office {
@@ -114,6 +137,7 @@ export interface SiteContent {
   navigation: NavigationItem[];
   footer: {
     chamberName: string;
+    chamberDesignation: string;
     location: string;
     principalAdvocate: string;
     navigationHeading: string;
@@ -144,6 +168,11 @@ export interface SiteContent {
     introHeading: string;
     introBody: string[];
     introLinkLabel: string;
+    particularsHeading: string;
+    particulars: {
+      label: string;
+      value: string;
+    }[];
     advocateEyebrow: string;
     advocateHeading: string;
     advocateSummary: string;
@@ -158,6 +187,13 @@ export interface SiteContent {
     officeSummary: string;
     officeLinkLabel: string;
     contactLinkLabel: string;
+    faqEyebrow: string;
+    faqHeading: string;
+    faqDescription: string;
+    faqs: {
+      question: string;
+      answer: string;
+    }[];
     declarationEyebrow: string;
     declarationHeading: string;
     declarationSummary: string;
@@ -195,6 +231,9 @@ export interface SiteContent {
     title: string;
     lead: string;
     complianceNote: string;
+    scopeDisclaimer: string;
+    legalInfoHeading: string;
+    legalInfoNote: string;
     overviewHeading: string;
     relatedHeading: string;
     backToAllLabel: string;
@@ -208,6 +247,8 @@ export interface SiteContent {
     title: string;
     lead: string;
     detailsHeading: string;
+    directionsLabel: string;
+    directionsValue: string;
     declarationHeading: string;
     declarationSummary: string;
     declarationLinkLabel: string;
@@ -219,10 +260,12 @@ export interface SiteContent {
     lead: string;
     formHeading: string;
     detailsHeading: string;
+    officeMapLinkLabel: string;
     declarationReminder: string;
     declarationLinkLabel: string;
     fields: ContactFieldLabels;
   };
+  entryDisclaimer: DisclaimerModalContent;
   declaration: {
     eyebrow: string;
     title: string;
