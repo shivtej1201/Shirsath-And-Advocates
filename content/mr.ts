@@ -30,6 +30,7 @@ export const mr: SiteContent = {
     location: 'धुळे, महाराष्ट्र',
     principalAdvocate: 'अ‍ॅड. चंदन डी. शिरसाठ',
     navigationHeading: 'चेंबर निर्देशिका',
+    areasServedLinkLabel: 'कार्यक्षेत्र जिल्हा यादी',
     declarationLinkLabel: 'व्यावसायिक घोषणा',
     disclaimerNote:
       'ही वेबसाइट केवळ माहितीपर उद्देशासाठी आहे. अधिकृत व्यावसायिक घोषणा मजकूर अंतिम मंजुरीच्या अधीन आहे.',
@@ -563,6 +564,23 @@ export const mr: SiteContent = {
       'आपण हा ब्राउझर टॅब बंद करू शकता, मागील पृष्ठावर परत जाऊ शकता किंवा खालील पर्यायाद्वारे व्यावसायिक सूचना पुन्हा पाहू शकता.',
     reopenNoticeLabel: 'व्यावसायिक सूचना पुन्हा पहा',
     goBackLabel: 'मागील पृष्ठावर परत जा',
+  },
+  quickContact: {
+    pillLabel: 'त्वरित संपर्क',
+    modalTitle: 'त्वरित संपर्क',
+    closeLabel: 'त्वरित संपर्क पॅनेल बंद करा',
+    locationLabel: 'स्थान',
+    practiceLabel: 'विधी कार्यक्षेत्र',
+    generalPracticeFallback: 'चेंबर विधी कार्यक्षेत्र',
+    advocateLabel: 'प्रमाणित अधिवक्ता',
+    pendingCoverageLabel: 'या स्थानासाठी अधिवक्ता कार्यक्षेत्र पडताळणी प्रलंबित आहे.',
+    callLabel: 'चेंबरला कॉल करा',
+    emailLabel: 'ईमेल पाठवा',
+    contactFormLabel: 'संपर्क अर्ज',
+    notice:
+      'हा अर्ज सादर केल्याने वकील-पक्षकार संबंध प्रस्थापित होत नाही. कृपया कोणतीही गोपनीय किंवा अतिसंवेदनशील माहिती पाठवू नका.',
+    channelsPendingNote:
+      'चेंबरचा प्रमाणित दूरध्वनी क्रमांक व ईमेल निश्चित झाल्यानंतर थेट कॉल व ईमेल पर्याय उपलब्ध होतील.',
   },
   declaration: {
     eyebrow: 'नियामक व माहितीपर सूचना',

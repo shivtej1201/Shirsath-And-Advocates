@@ -8,7 +8,7 @@ import { AlertCircle, ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react';
 import { DISCLAIMER_VERSION, type Locale } from '@/lib/constants';
 import { acknowledgeDisclaimer, isDisclaimerAcknowledged } from '@/lib/disclaimer';
 import type { DisclaimerModalContent } from '@/lib/types';
-import { localizedPath } from '@/lib/utils';
+import { localizedPath, normalizePublicPathname } from '@/lib/utils';
 import { Button } from '@/components/common/Button';
 
 const DISCLAIMER_CHANGE_EVENT = 'shirsath-disclaimer-change';
@@ -30,13 +30,6 @@ function subscribeToDisclaimerStore(callback: () => void) {
   };
 }
 
-function normalizeRoutePath(pathname: string | null): string {
-  if (!pathname) {
-    return '/';
-  }
-  return pathname.endsWith('/') ? pathname : `${pathname}/`;
-}
-
 export function EntryDisclaimerGate({
   locale,
   chamberName,
@@ -44,7 +37,7 @@ export function EntryDisclaimerGate({
   version = DISCLAIMER_VERSION,
   children,
 }: EntryDisclaimerGateProps) {
-  const pathname = usePathname();
+  const pathname = normalizePublicPathname(usePathname());
   const [viewMode, setViewMode] = useState<'notice' | 'declined'>('notice');
   const [checked, setChecked] = useState(false);
   const [showValidation, setShowValidation] = useState(false);
@@ -60,7 +53,7 @@ export function EntryDisclaimerGate({
   );
 
   const declarationPath = localizedPath(locale, 'declaration');
-  const isReadingFullDeclaration = normalizeRoutePath(pathname) === declarationPath;
+  const isReadingFullDeclaration = pathname === declarationPath;
   const isGateActive = storeStatus === 'pending' && !isReadingFullDeclaration;
 
   useEffect(() => {

@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, MapPin } from 'lucide-react';
+import { getAreasServedCopy } from '@/lib/location-directory';
+import { getIndexablePracticeLocationEntries } from '@/lib/practice-directory';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
 import { Section } from '@/components/common/Section';
@@ -12,6 +14,8 @@ interface OfficePreviewProps {
 
 export function OfficePreview({ content }: OfficePreviewProps) {
   const { locale, home, office } = content;
+  const areasCopy = getAreasServedCopy(locale);
+  const activeSeoPages = getIndexablePracticeLocationEntries(locale);
 
   return (
     <Section surface="white">
@@ -42,6 +46,13 @@ export function OfficePreview({ content }: OfficePreviewProps) {
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </LinkButton>
             <Link
+              href={localizedPath(locale, 'areas-served')}
+              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 transition-colors hover:text-gold-accessible"
+            >
+              {areasCopy.breadcrumbLabel}
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+            <Link
               href={localizedPath(locale, 'contact')}
               className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 transition-colors hover:text-gold-accessible"
             >
@@ -49,6 +60,20 @@ export function OfficePreview({ content }: OfficePreviewProps) {
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </div>
+          {activeSeoPages.length > 0 ? (
+            <ul className="flex flex-wrap gap-x-5 gap-y-1 border-t border-charcoal/10 pt-3">
+              {activeSeoPages.map((entry) => (
+                <li key={entry.slug}>
+                  <Link
+                    href={entry.href}
+                    className="inline-flex min-h-[44px] items-center font-sans text-xs font-medium text-muted underline decoration-gold/60 underline-offset-4 transition-colors hover:text-charcoal"
+                  >
+                    {entry.copy?.h1 ?? entry.practiceAreaTitle}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       </div>
     </Section>

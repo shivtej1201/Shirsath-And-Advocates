@@ -119,6 +119,22 @@ export interface ContactFieldLabels {
   errorFallback: string;
 }
 
+export interface QuickContactContent {
+  pillLabel: string;
+  modalTitle: string;
+  closeLabel: string;
+  locationLabel: string;
+  practiceLabel: string;
+  generalPracticeFallback: string;
+  advocateLabel: string;
+  pendingCoverageLabel: string;
+  callLabel: string;
+  emailLabel: string;
+  contactFormLabel: string;
+  notice: string;
+  channelsPendingNote: string;
+}
+
 export interface SiteContent {
   locale: Locale;
   htmlLang: string;
@@ -141,6 +157,7 @@ export interface SiteContent {
     location: string;
     principalAdvocate: string;
     navigationHeading: string;
+    areasServedLinkLabel: string;
     declarationLinkLabel: string;
     disclaimerNote: string;
     copyrightOwner: string;
@@ -266,6 +283,7 @@ export interface SiteContent {
     fields: ContactFieldLabels;
   };
   entryDisclaimer: DisclaimerModalContent;
+  quickContact: QuickContactContent;
   declaration: {
     eyebrow: string;
     title: string;

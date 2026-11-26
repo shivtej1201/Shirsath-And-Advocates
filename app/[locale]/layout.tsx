@@ -15,6 +15,7 @@ import { isValidLocale } from '@/lib/utils';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { EntryDisclaimerGate } from '@/components/common/EntryDisclaimerGate';
+import { QuickContact } from '@/components/contact/QuickContact';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -100,6 +101,7 @@ export default async function LocaleLayout({
             {children}
           </main>
           <Footer content={content} />
+          <QuickContact locale={locale} copy={content.quickContact} />
         </EntryDisclaimerGate>
 
         {gaId ? (

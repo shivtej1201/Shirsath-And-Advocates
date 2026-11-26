@@ -7,7 +7,7 @@ test.describe('Entry Disclaimer Modal Compliance & Accessibility', () => {
   }) => {
     test.skip(isMobile, 'Desktop full EN acceptance lifecycle tested in desktop project');
 
-    await page.goto('/en/');
+    await page.goto('/');
 
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
@@ -50,7 +50,7 @@ test.describe('Entry Disclaimer Modal Compliance & Accessibility', () => {
       window.localStorage.setItem('shirsath_disclaimer_ack_v0', 'accepted');
     });
 
-    await page.goto('/en/');
+    await page.goto('/');
     await expect(page.getByRole('dialog')).toBeVisible();
   });
 
@@ -60,7 +60,7 @@ test.describe('Entry Disclaimer Modal Compliance & Accessibility', () => {
   }) => {
     test.skip(isMobile, 'Keyboard trap and Escape flow tested on desktop project');
 
-    await page.goto('/en/');
+    await page.goto('/');
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
 
@@ -95,17 +95,17 @@ test.describe('Entry Disclaimer Modal Compliance & Accessibility', () => {
   }) => {
     test.skip(isMobile, 'Declaration modal bypass check runs once on desktop');
 
-    await page.goto('/en/');
+    await page.goto('/');
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
 
     await dialog.getByRole('link', { name: 'Read full declaration' }).click();
-    await expect(page).toHaveURL(/\/en\/declaration\/$/);
+    await expect(page).toHaveURL(/\/declaration\/$/);
     await expect(page.getByRole('dialog')).toBeHidden();
     await expect(page.locator('h1')).toContainText('Professional Declaration');
 
     await page.getByRole('link', { name: 'Return to Home' }).click();
-    await expect(page).toHaveURL(/\/en\/$/);
+    await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole('dialog')).toBeVisible();
   });
 
@@ -117,7 +117,7 @@ test.describe('Entry Disclaimer Modal Compliance & Accessibility', () => {
 
     for (const width of [320, 390]) {
       await page.setViewportSize({ width, height: 740 });
-      for (const path of ['/en/', '/mr/']) {
+      for (const path of ['/', '/mr/']) {
         await page.goto(path);
         const dialog = page.getByRole('dialog');
         await expect(dialog).toBeVisible();

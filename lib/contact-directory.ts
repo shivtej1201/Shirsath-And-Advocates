@@ -1,0 +1,159 @@
+import { getContent } from '@/content';
+import { PRACTICE_SLUGS, type Locale, type PracticeSlug } from '@/lib/constants';
+import {
+  getVerifiedAdvocatesForCoverage,
+  type VerifiedAdvocateCoverageProfile,
+} from '@/lib/advocate-directory';
+import {
+  getAllDistrictSlugs,
+  getDistrictBySlug,
+  type DistrictSlug,
+} from '@/lib/location-directory';
+import { getPracticeLocationEntry } from '@/lib/practice-directory';
+import { localizedPath } from '@/lib/utils';
+
+export interface ApprovedContactChannels {
+  hasVerifiedPhone: boolean;
+  phoneDisplay: string;
+  phoneHref: string | null;
+  hasVerifiedEmail: boolean;
+  emailDisplay: string;
+  emailHref: string | null;
+  contactFormHref: string;
+  officeHref: string;
+}
+
+export interface ContactChannelOverrides {
+  phone?: string | null;
+  email?: string | null;
+}
+
+export interface QuickContactContext {
+  locale: Locale;
+  districtSlug: DistrictSlug;
+  districtName: string;
+  isCoverageVerified: boolean;
+  practiceAreaSlug: PracticeSlug | null;
+  practiceAreaTitle: string | null;
+  advocates: VerifiedAdvocateCoverageProfile[];
+  channels: ApprovedContactChannels;
+}
+
+function sanitizeApprovedPhone(raw?: string | null): string | null {
+  const trimmed = raw?.trim();
+  if (!trimmed) {
+    return null;
+  }
+  const normalized = trimmed.replace(/[^\d+]/g, '');
+  return normalized.length >= 7 ? normalized : null;
+}
+
+function sanitizeApprovedEmail(raw?: string | null): string | null {
+  const trimmed = raw?.trim();
+  if (!trimmed || !trimmed.includes('@') || trimmed.includes('to be updated')) {
+    return null;
+  }
+  return trimmed;
+}
+
+/**
+ * Resolves approved chamber communication channels.
+ * Only renders `tel:` / `mailto:` links when explicitly verified numbers/emails exist.
+ */
+export function getContactChannels(
+  locale: Locale,
+  overrides?: ContactChannelOverrides
+): ApprovedContactChannels {
+  const siteContent = getContent(locale);
+  const envPhone =
+    overrides && 'phone' in overrides
+      ? overrides.phone
+      : process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_PHONE;
+  const envEmail =
+    overrides && 'email' in overrides
+      ? overrides.email
+      : process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_EMAIL;
+
+  const approvedPhone = sanitizeApprovedPhone(envPhone);
+  const approvedEmail = sanitizeApprovedEmail(envEmail);
+
+  return {
+    hasVerifiedPhone: Boolean(approvedPhone),
+    phoneDisplay: approvedPhone ?? siteContent.office.phoneValue,
+    phoneHref: approvedPhone ? `tel:${approvedPhone}` : null,
+    hasVerifiedEmail: Boolean(approvedEmail),
+    emailDisplay: approvedEmail ?? siteContent.office.emailValue,
+    emailHref: approvedEmail ? `mailto:${approvedEmail}` : null,
+    contactFormHref: localizedPath(locale, 'contact'),
+    officeHref: localizedPath(locale, 'office'),
+  };
+}
+
+/**
+ * Determines location + practice + verified advocate + contact channels for Quick Contact
+ * directly from the single-source directory model.
+ */
+export function resolveQuickContactContext(params: {
+  locale: Locale;
+  pathname: string;
+  overrides?: ContactChannelOverrides;
+}): QuickContactContext {
+  const { locale, pathname, overrides } = params;
+  const siteContent = getContent(locale);
+
+  const cleanSegments = pathname.split('/').filter(Boolean);
+  const withoutLocale =
+    cleanSegments[0] === 'mr' || cleanSegments[0] === 'en'
+      ? cleanSegments.slice(1)
+      : cleanSegments;
+
+  let districtSlug: DistrictSlug = 'dhule';
+  let practiceAreaSlug: PracticeSlug | null = null;
+
+  // 1. Check practice-location page (e.g. /criminal-lawyers-in-dhule/)
+  if (withoutLocale.length === 1) {
+    const seoEntry = getPracticeLocationEntry(locale, withoutLocale[0]);
+    if (seoEntry) {
+      districtSlug = seoEntry.district.slug;
+      practiceAreaSlug = seoEntry.practiceAreaSlug;
+    }
+  }
+
+  // 2. Check /areas-served/[district]/
+  if (withoutLocale[0] === 'areas-served' && withoutLocale[1]) {
+    const maybeDistrict = withoutLocale[1] as DistrictSlug;
+    if (getAllDistrictSlugs().includes(maybeDistrict)) {
+      districtSlug = maybeDistrict;
+    }
+  }
+
+  // 3. Check /practice/[slug]/
+  if (withoutLocale[0] === 'practice' && withoutLocale[1]) {
+    const maybePractice = withoutLocale[1] as PracticeSlug;
+    if ((PRACTICE_SLUGS as readonly string[]).includes(maybePractice)) {
+      practiceAreaSlug = maybePractice;
+    }
+  }
+
+  const district = getDistrictBySlug(locale, districtSlug) ?? getDistrictBySlug(locale, 'dhule')!;
+  const matchedPractice = practiceAreaSlug
+    ? siteContent.practice.areas.find((a) => a.slug === practiceAreaSlug) ?? null
+    : null;
+
+  const advocates = getVerifiedAdvocatesForCoverage({
+    locale,
+    districtSlug: district.slug,
+    practiceAreaSlug: practiceAreaSlug ?? undefined,
+  });
+
+  return {
+    locale,
+    districtSlug: district.slug,
+    districtName: district.name,
+    isCoverageVerified: district.isIndexable && advocates.length > 0,
+    practiceAreaSlug,
+    practiceAreaTitle: matchedPractice?.title ?? null,
+    advocates,
+    channels: getContactChannels(locale, overrides),
+  };
+}

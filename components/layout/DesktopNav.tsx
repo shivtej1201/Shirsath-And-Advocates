@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { NavigationItem } from '@/lib/types';
-import { cn } from '@/lib/utils';
+import { cn, normalizePublicPathname } from '@/lib/utils';
 
 interface DesktopNavProps {
   items: NavigationItem[];
@@ -11,7 +11,8 @@ interface DesktopNavProps {
 }
 
 export function DesktopNav({ items, label }: DesktopNavProps) {
-  const pathname = usePathname() || '';
+  const rawPathname = usePathname();
+  const pathname = normalizePublicPathname(rawPathname);
 
   return (
     <nav aria-label={label}>

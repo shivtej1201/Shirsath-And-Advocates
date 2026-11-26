@@ -17,12 +17,12 @@ export const en: SiteContent = {
     switchLanguageLabel: 'Switch language',
   },
   navigation: [
-    { id: 'home', label: 'Home', href: '/en/' },
-    { id: 'about', label: 'About', href: '/en/about/' },
-    { id: 'advocate', label: 'Advocate', href: '/en/advocate/' },
-    { id: 'practice', label: 'Practice', href: '/en/practice/' },
-    { id: 'office', label: 'Office', href: '/en/office/' },
-    { id: 'contact', label: 'Contact', href: '/en/contact/' },
+    { id: 'home', label: 'Home', href: '/' },
+    { id: 'about', label: 'About', href: '/about/' },
+    { id: 'advocate', label: 'Advocate', href: '/advocate/' },
+    { id: 'practice', label: 'Practice', href: '/practice/' },
+    { id: 'office', label: 'Office', href: '/office/' },
+    { id: 'contact', label: 'Contact', href: '/contact/' },
   ],
   footer: {
     chamberName: 'Shirsath & Advocates',
@@ -30,6 +30,7 @@ export const en: SiteContent = {
     location: 'Dhule, Maharashtra',
     principalAdvocate: 'Adv. Chandan D. Shirsath',
     navigationHeading: 'Chamber Directory',
+    areasServedLinkLabel: 'Areas Served',
     declarationLinkLabel: 'Declaration',
     disclaimerNote:
       'Informational chamber presence only. Formal professional declaration text is subject to final approval prior to production launch.',
@@ -564,6 +565,23 @@ export const en: SiteContent = {
       'You may close this browser tab, navigate back to your previous page, or review the professional notice again below.',
     reopenNoticeLabel: 'Review Professional Notice',
     goBackLabel: 'Return to Previous Page',
+  },
+  quickContact: {
+    pillLabel: 'Quick Contact',
+    modalTitle: 'Quick Contact',
+    closeLabel: 'Close quick contact panel',
+    locationLabel: 'Location',
+    practiceLabel: 'Practice Area',
+    generalPracticeFallback: 'Chamber Legal Practice',
+    advocateLabel: 'Verified Advocate',
+    pendingCoverageLabel: 'Advocate coverage verification pending for this location.',
+    callLabel: 'Call Chamber',
+    emailLabel: 'Email Chamber',
+    contactFormLabel: 'Contact Form',
+    notice:
+      'Submitting this form does not create an advocate-client relationship. Please do not include confidential or highly sensitive information.',
+    channelsPendingNote:
+      'Direct tel: and mailto: options appear once chamber phone and email particulars are confirmed.',
   },
   declaration: {
     eyebrow: 'Regulatory & Informational Notice',

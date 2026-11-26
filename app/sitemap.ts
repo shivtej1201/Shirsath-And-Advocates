@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { LOCALES, PRACTICE_SLUGS, STATIC_PAGE_PATHS, getSiteUrl } from '@/lib/constants';
+import { getPublishedDistricts } from '@/lib/location-directory';
+import { getIndexablePracticeLocationEntries } from '@/lib/practice-directory';
 import { localizedPath } from '@/lib/utils';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -7,7 +9,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   const entries: MetadataRoute.Sitemap = [];
 
-  for (const subpath of STATIC_PAGE_PATHS) {
+  const pushBilingualPair = (
+    subpath: string,
+    changeFrequency: 'weekly' | 'monthly',
+    priority: number
+  ) => {
     const enUrl = `${baseUrl}${localizedPath('en', subpath)}`;
     const mrUrl = `${baseUrl}${localizedPath('mr', subpath)}`;
 
@@ -15,8 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       entries.push({
         url: `${baseUrl}${localizedPath(locale, subpath)}`,
         lastModified,
-        changeFrequency: subpath === '' ? 'weekly' : 'monthly',
-        priority: subpath === '' ? 1.0 : subpath === '/declaration' ? 0.5 : 0.8,
+        changeFrequency,
+        priority,
         alternates: {
           languages: {
             'en-IN': enUrl,
@@ -25,27 +31,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       });
     }
+  };
+
+  for (const subpath of STATIC_PAGE_PATHS) {
+    pushBilingualPair(
+      subpath,
+      subpath === '' ? 'weekly' : 'monthly',
+      subpath === '' ? 1.0 : subpath === '/declaration' ? 0.5 : 0.8
+    );
   }
 
   for (const slug of PRACTICE_SLUGS) {
-    const subpath = `practice/${slug}`;
-    const enUrl = `${baseUrl}${localizedPath('en', subpath)}`;
-    const mrUrl = `${baseUrl}${localizedPath('mr', subpath)}`;
+    pushBilingualPair(`practice/${slug}`, 'monthly', 0.75);
+  }
 
-    for (const locale of LOCALES) {
-      entries.push({
-        url: `${baseUrl}${localizedPath(locale, subpath)}`,
-        lastModified,
-        changeFrequency: 'monthly',
-        priority: 0.75,
-        alternates: {
-          languages: {
-            'en-IN': enUrl,
-            'mr-IN': mrUrl,
-          },
-        },
-      });
-    }
+  // Geographic coverage hub (Phase 1)
+  pushBilingualPair('areas-served', 'monthly', 0.75);
+
+  // Approved + Published district hubs only
+  for (const district of getPublishedDistricts('en')) {
+    pushBilingualPair(`areas-served/${district.slug}`, 'monthly', 0.8);
+  }
+
+  // Approved + Published Practice + Location pages only (single source of truth)
+  for (const pageEntry of getIndexablePracticeLocationEntries('en')) {
+    pushBilingualPair(pageEntry.slug, 'monthly', 0.85);
   }
 
   return entries;

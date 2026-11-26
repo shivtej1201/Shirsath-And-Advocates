@@ -17,9 +17,13 @@ export function resolveLocale(value?: string | null): Locale {
 
 /**
  * Normalizes internal routes with a leading and trailing slash (matching trailingSlash: true).
+ * English (default locale) uses clean root paths without `/en/`; Marathi uses `/mr/`.
  */
 export function localizedPath(locale: Locale, subpath = ''): string {
   const cleaned = subpath.replace(/^\/+|\/+$/g, '');
+  if (locale === 'en') {
+    return cleaned ? `/${cleaned}/` : '/';
+  }
   if (!cleaned) {
     return `/${locale}/`;
   }
@@ -27,7 +31,26 @@ export function localizedPath(locale: Locale, subpath = ''): string {
 }
 
 /**
- * Swaps the locale prefix in a pathname while preserving the remaining route path.
+ * Normalizes any pathname (including internally rewritten `/en/...` segments)
+ * to its public canonical route path (`/.../` for EN, `/mr/.../` for MR).
+ */
+export function normalizePublicPathname(pathname: string | null | undefined): string {
+  if (!pathname) {
+    return '/';
+  }
+  const segments = pathname.split('/').filter(Boolean);
+  if (segments.length === 0) {
+    return '/';
+  }
+  if (segments[0] === 'en') {
+    const rest = segments.slice(1).join('/');
+    return rest ? `/${rest}/` : '/';
+  }
+  return `/${segments.join('/')}/`;
+}
+
+/**
+ * Swaps the locale in a pathname while preserving the remaining route path.
  */
 export function switchLocaleInPath(pathname: string, targetLocale: Locale): string {
   const segments = pathname.split('/').filter(Boolean);

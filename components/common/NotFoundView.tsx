@@ -10,7 +10,7 @@ import { SectionHeading } from '@/components/common/SectionHeading';
 import { LinkButton } from '@/components/common/Button';
 
 export function NotFoundView() {
-  const pathname = usePathname() || '/en/';
+  const pathname = usePathname() || '/';
   const firstSegment = pathname.split('/').filter(Boolean)[0] ?? '';
   const locale: Locale = isValidLocale(firstSegment) ? firstSegment : DEFAULT_LOCALE;
   const content = getContent(locale);

@@ -61,6 +61,14 @@ export function Footer({ content }: FooterProps) {
               ))}
               <li>
                 <Link
+                  href={localizedPath(locale, 'areas-served')}
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center font-sans text-sm text-ivory/80 transition-colors hover:text-ivory"
+                >
+                  {footer.areasServedLinkLabel}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href={declarationHref}
                   className="inline-flex min-h-[44px] min-w-[44px] items-center font-sans text-sm text-ivory/80 transition-colors hover:text-ivory"
                 >
@@ -109,7 +117,7 @@ export function Footer({ content }: FooterProps) {
 
         <Divider tone="dark" />
 
-        <div className="flex flex-col gap-3 py-4 font-sans text-xs text-ivory/65 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 py-5 pb-20 font-sans text-xs text-ivory/65 sm:flex-row sm:items-center sm:justify-between md:pb-16">
           <p>
             © {currentYear} {footer.copyrightOwner}
           </p>

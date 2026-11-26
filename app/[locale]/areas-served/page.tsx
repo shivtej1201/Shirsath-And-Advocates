@@ -1,0 +1,171 @@
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { getContent } from '@/content';
+import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import {
+  getAllDistricts,
+  getAreasServedCopy,
+} from '@/lib/location-directory';
+import { getIndexablePracticeLocationEntries } from '@/lib/practice-directory';
+import { isValidLocale, localizedPath } from '@/lib/utils';
+import { JsonLd } from '@/components/common/JsonLd';
+import { Section } from '@/components/common/Section';
+import { SectionHeading } from '@/components/common/SectionHeading';
+import { LocationBreadcrumb } from '@/components/seo/LocationBreadcrumb';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isValidLocale(locale)) {
+    return {};
+  }
+  const copy = getAreasServedCopy(locale);
+  return buildPageMetadata({
+    locale,
+    subpath: 'areas-served',
+    title: copy.seoTitle,
+    description: copy.seoDescription,
+  });
+}
+
+export default async function AreasServedPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!isValidLocale(locale)) {
+    notFound();
+  }
+
+  const content = getContent(locale);
+  const copy = getAreasServedCopy(locale);
+  const allDistricts = getAllDistricts(locale);
+  const activeDistricts = allDistricts.filter((d) => d.isIndexable);
+  const plannedDistricts = allDistricts.filter((d) => !d.isIndexable);
+  const publishedPracticeLocationPages = getIndexablePracticeLocationEntries(locale);
+
+  const homePath = localizedPath(locale);
+  const areasPath = localizedPath(locale, 'areas-served');
+
+  return (
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: content.breadcrumbs.home, path: homePath },
+          { name: copy.breadcrumbLabel, path: areasPath },
+        ])}
+      />
+
+      <Section surface="ivory" spacing="hero">
+        <LocationBreadcrumb
+          ariaLabel={content.breadcrumbs.ariaLabel}
+          items={[
+            { label: content.breadcrumbs.home, href: homePath },
+            { label: copy.breadcrumbLabel },
+          ]}
+        />
+        <SectionHeading
+          as="h1"
+          eyebrow={copy.eyebrow}
+          title={copy.title}
+          description={copy.lead}
+        />
+      </Section>
+
+      <Section surface="white">
+        <div className="space-y-14">
+          <div>
+            <SectionHeading
+              title={copy.activeSectionHeading}
+              description={copy.activeSectionDescription}
+            />
+
+            <div className="mt-8 grid gap-8 lg:grid-cols-12">
+              {activeDistricts.map((district) => (
+                <article
+                  key={district.slug}
+                  className="border-t-2 border-charcoal pt-6 lg:col-span-6"
+                >
+                  <p className="font-sans text-xs font-medium tracking-[0.18em] uppercase text-gold-accessible">
+                    {copy.activeStatusLabel} · {district.regionLabel}
+                  </p>
+                  <h3 className="mt-2 font-serif text-3xl font-medium text-charcoal">
+                    <Link
+                      href={district.hubHref}
+                      className="inline-flex min-h-[44px] items-center gap-2 transition-colors hover:text-gold-accessible"
+                    >
+                      <span>
+                        {district.name}, {district.stateName}
+                      </span>
+                      <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                    </Link>
+                  </h3>
+                  <p className="mt-2 max-w-[65ch] font-sans text-sm leading-relaxed text-muted">
+                    {district.summary}
+                  </p>
+                </article>
+              ))}
+
+              <div className="border-t border-charcoal/14 pt-6 lg:col-span-6">
+                <h3 className="font-serif text-2xl font-medium text-charcoal">
+                  {copy.practiceLinksHeading}
+                </h3>
+                <ul className="mt-4 divide-y divide-charcoal/12 border-y border-charcoal/12">
+                  {publishedPracticeLocationPages.map((entry) => (
+                    <li key={entry.slug}>
+                      <Link
+                        href={entry.href}
+                        className="group flex min-h-[44px] items-center justify-between gap-3 py-2.5 font-sans text-sm font-medium text-charcoal transition-colors hover:text-gold-accessible"
+                      >
+                        <span>{entry.copy?.h1 ?? entry.practiceAreaTitle}</span>
+                        <ArrowRight
+                          aria-hidden="true"
+                          className="h-4 w-4 shrink-0 text-gold-accessible transition-transform group-hover:translate-x-0.5"
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div className="border-t border-charcoal/14 pt-12">
+            <SectionHeading
+              title={copy.plannedSectionHeading}
+              description={copy.plannedSectionDescription}
+            />
+
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {plannedDistricts.map((district) => (
+                <article
+                  key={district.slug}
+                  className="border border-charcoal/14 bg-ivory/45 p-6"
+                >
+                  <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-muted">
+                    {copy.plannedStatusLabel}
+                  </p>
+                  <h3 className="mt-2 font-serif text-2xl font-medium text-charcoal">
+                    {district.name}, {district.stateName}
+                  </h3>
+                  <p className="mt-2 font-sans text-xs leading-relaxed text-muted">
+                    {district.summary}
+                  </p>
+                  <p className="mt-3 font-sans text-xs text-charcoal/75">
+                    {district.talukas.map((t) => t.name).join(' · ')}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </Section>
+    </>
+  );
+}

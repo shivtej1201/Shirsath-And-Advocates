@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { getContent, getPracticeArea, getRelatedPracticeAreas } from '@/content';
+import { areasServedEn } from '@/content/locations/en';
+import { areasServedMr } from '@/content/locations/mr';
+import { practiceLocationEn } from '@/content/practice-location/en';
+import { practiceLocationMr } from '@/content/practice-location/mr';
 import { PRACTICE_SLUGS } from '@/lib/constants';
 import { isValidLocale, localizedPath, switchLocaleInPath } from '@/lib/utils';
 
@@ -54,12 +58,21 @@ describe('Bilingual content, structural parity, and compliance checks', () => {
     expect(isValidLocale('mr')).toBe(true);
     expect(isValidLocale('fr')).toBe(false);
 
-    expect(localizedPath('en')).toBe('/en/');
+    expect(localizedPath('en')).toBe('/');
+    expect(localizedPath('en', 'advocate')).toBe('/advocate/');
+    expect(localizedPath('en', 'criminal-lawyers-in-dhule')).toBe('/criminal-lawyers-in-dhule/');
+    expect(localizedPath('mr')).toBe('/mr/');
     expect(localizedPath('mr', 'advocate')).toBe('/mr/advocate/');
-    expect(switchLocaleInPath('/en/practice/civil-law/', 'mr')).toBe(
+    expect(switchLocaleInPath('/practice/civil-law/', 'mr')).toBe(
       '/mr/practice/civil-law/'
     );
-    expect(switchLocaleInPath('/mr/office/', 'en')).toBe('/en/office/');
+    expect(switchLocaleInPath('/mr/office/', 'en')).toBe('/office/');
+    expect(switchLocaleInPath('/criminal-lawyers-in-dhule/', 'mr')).toBe(
+      '/mr/criminal-lawyers-in-dhule/'
+    );
+    expect(switchLocaleInPath('/mr/criminal-lawyers-in-dhule/', 'en')).toBe(
+      '/criminal-lawyers-in-dhule/'
+    );
   });
 
   it('maintains identical structural keys across English and Marathi dictionaries', () => {
@@ -67,6 +80,8 @@ describe('Bilingual content, structural parity, and compliance checks', () => {
     const mrContent = getContent('mr');
 
     expect(collectKeyShape(enContent)).toEqual(collectKeyShape(mrContent));
+    expect(collectKeyShape(areasServedEn)).toEqual(collectKeyShape(areasServedMr));
+    expect(collectKeyShape(practiceLocationEn)).toEqual(collectKeyShape(practiceLocationMr));
     expect(enContent.practice.areas.map((a) => a.slug)).toEqual(
       mrContent.practice.areas.map((a) => a.slug)
     );
@@ -90,8 +105,15 @@ describe('Bilingual content, structural parity, and compliance checks', () => {
   });
 
   it('contains zero prohibited promotional or advertising-style claims', () => {
-    for (const locale of ['en', 'mr'] as const) {
-      const serialized = JSON.stringify(getContent(locale)).toLowerCase();
+    for (const bundle of [
+      getContent('en'),
+      getContent('mr'),
+      areasServedEn,
+      areasServedMr,
+      practiceLocationEn,
+      practiceLocationMr,
+    ]) {
+      const serialized = JSON.stringify(bundle).toLowerCase();
       for (const phrase of BANNED_PROMOTIONAL_PHRASES) {
         expect(serialized).not.toContain(phrase);
       }

@@ -1,32 +1,44 @@
 import { expect, test } from '@playwright/test';
 
 const INDEXABLE_ROUTES = [
-  { path: '/en/', altPath: '/mr/', lang: 'en-IN' },
-  { path: '/mr/', altPath: '/en/', lang: 'mr-IN' },
-  { path: '/en/about/', altPath: '/mr/about/', lang: 'en-IN' },
-  { path: '/mr/about/', altPath: '/en/about/', lang: 'mr-IN' },
-  { path: '/en/advocate/', altPath: '/mr/advocate/', lang: 'en-IN' },
-  { path: '/mr/advocate/', altPath: '/en/advocate/', lang: 'mr-IN' },
-  { path: '/en/practice/', altPath: '/mr/practice/', lang: 'en-IN' },
-  { path: '/mr/practice/', altPath: '/en/practice/', lang: 'mr-IN' },
-  { path: '/en/practice/civil-law/', altPath: '/mr/practice/civil-law/', lang: 'en-IN' },
-  { path: '/mr/practice/civil-law/', altPath: '/en/practice/civil-law/', lang: 'mr-IN' },
-  { path: '/en/practice/criminal-law/', altPath: '/mr/practice/criminal-law/', lang: 'en-IN' },
-  { path: '/mr/practice/criminal-law/', altPath: '/en/practice/criminal-law/', lang: 'mr-IN' },
-  { path: '/en/practice/family-law/', altPath: '/mr/practice/family-law/', lang: 'en-IN' },
-  { path: '/mr/practice/family-law/', altPath: '/en/practice/family-law/', lang: 'mr-IN' },
-  { path: '/en/practice/property-law/', altPath: '/mr/practice/property-law/', lang: 'en-IN' },
-  { path: '/mr/practice/property-law/', altPath: '/en/practice/property-law/', lang: 'mr-IN' },
-  { path: '/en/practice/legal-drafting/', altPath: '/mr/practice/legal-drafting/', lang: 'en-IN' },
-  { path: '/mr/practice/legal-drafting/', altPath: '/en/practice/legal-drafting/', lang: 'mr-IN' },
-  { path: '/en/practice/banking-finance/', altPath: '/mr/practice/banking-finance/', lang: 'en-IN' },
-  { path: '/mr/practice/banking-finance/', altPath: '/en/practice/banking-finance/', lang: 'mr-IN' },
-  { path: '/en/office/', altPath: '/mr/office/', lang: 'en-IN' },
-  { path: '/mr/office/', altPath: '/en/office/', lang: 'mr-IN' },
-  { path: '/en/contact/', altPath: '/mr/contact/', lang: 'en-IN' },
-  { path: '/mr/contact/', altPath: '/en/contact/', lang: 'mr-IN' },
-  { path: '/en/declaration/', altPath: '/mr/declaration/', lang: 'en-IN' },
-  { path: '/mr/declaration/', altPath: '/en/declaration/', lang: 'mr-IN' },
+  { path: '/', altPath: '/mr/', lang: 'en-IN' },
+  { path: '/mr/', altPath: '/', lang: 'mr-IN' },
+  { path: '/about/', altPath: '/mr/about/', lang: 'en-IN' },
+  { path: '/mr/about/', altPath: '/about/', lang: 'mr-IN' },
+  { path: '/advocate/', altPath: '/mr/advocate/', lang: 'en-IN' },
+  { path: '/mr/advocate/', altPath: '/advocate/', lang: 'mr-IN' },
+  { path: '/practice/', altPath: '/mr/practice/', lang: 'en-IN' },
+  { path: '/mr/practice/', altPath: '/practice/', lang: 'mr-IN' },
+  { path: '/practice/civil-law/', altPath: '/mr/practice/civil-law/', lang: 'en-IN' },
+  { path: '/mr/practice/civil-law/', altPath: '/practice/civil-law/', lang: 'mr-IN' },
+  { path: '/practice/criminal-law/', altPath: '/mr/practice/criminal-law/', lang: 'en-IN' },
+  { path: '/mr/practice/criminal-law/', altPath: '/practice/criminal-law/', lang: 'mr-IN' },
+  { path: '/practice/family-law/', altPath: '/mr/practice/family-law/', lang: 'en-IN' },
+  { path: '/mr/practice/family-law/', altPath: '/practice/family-law/', lang: 'mr-IN' },
+  { path: '/practice/property-law/', altPath: '/mr/practice/property-law/', lang: 'en-IN' },
+  { path: '/mr/practice/property-law/', altPath: '/practice/property-law/', lang: 'mr-IN' },
+  { path: '/practice/legal-drafting/', altPath: '/mr/practice/legal-drafting/', lang: 'en-IN' },
+  { path: '/mr/practice/legal-drafting/', altPath: '/practice/legal-drafting/', lang: 'mr-IN' },
+  { path: '/practice/banking-finance/', altPath: '/mr/practice/banking-finance/', lang: 'en-IN' },
+  { path: '/mr/practice/banking-finance/', altPath: '/practice/banking-finance/', lang: 'mr-IN' },
+  { path: '/office/', altPath: '/mr/office/', lang: 'en-IN' },
+  { path: '/mr/office/', altPath: '/office/', lang: 'mr-IN' },
+  { path: '/contact/', altPath: '/mr/contact/', lang: 'en-IN' },
+  { path: '/mr/contact/', altPath: '/contact/', lang: 'mr-IN' },
+  { path: '/declaration/', altPath: '/mr/declaration/', lang: 'en-IN' },
+  { path: '/mr/declaration/', altPath: '/declaration/', lang: 'mr-IN' },
+  { path: '/areas-served/', altPath: '/mr/areas-served/', lang: 'en-IN' },
+  { path: '/mr/areas-served/', altPath: '/areas-served/', lang: 'mr-IN' },
+  { path: '/areas-served/dhule/', altPath: '/mr/areas-served/dhule/', lang: 'en-IN' },
+  { path: '/mr/areas-served/dhule/', altPath: '/areas-served/dhule/', lang: 'mr-IN' },
+  { path: '/criminal-lawyers-in-dhule/', altPath: '/mr/criminal-lawyers-in-dhule/', lang: 'en-IN' },
+  { path: '/mr/criminal-lawyers-in-dhule/', altPath: '/criminal-lawyers-in-dhule/', lang: 'mr-IN' },
+  { path: '/civil-lawyers-in-dhule/', altPath: '/mr/civil-lawyers-in-dhule/', lang: 'en-IN' },
+  { path: '/mr/civil-lawyers-in-dhule/', altPath: '/civil-lawyers-in-dhule/', lang: 'mr-IN' },
+  { path: '/family-lawyers-in-dhule/', altPath: '/mr/family-lawyers-in-dhule/', lang: 'en-IN' },
+  { path: '/mr/family-lawyers-in-dhule/', altPath: '/family-lawyers-in-dhule/', lang: 'mr-IN' },
+  { path: '/property-lawyers-in-dhule/', altPath: '/mr/property-lawyers-in-dhule/', lang: 'en-IN' },
+  { path: '/mr/property-lawyers-in-dhule/', altPath: '/property-lawyers-in-dhule/', lang: 'mr-IN' },
 ];
 
 const BREAKPOINTS = [320, 360, 375, 390, 430, 768, 1024, 1280, 1440];
@@ -37,14 +49,18 @@ test.describe('Shirsath & Advocates E2E Flows', () => {
       window.localStorage.setItem('shirsath_disclaimer_ack_v1', 'accepted');
     });
   });
-  test('Test 1: Root redirects cleanly and homepage loads with header, hero, and footer', async ({
+
+  test('Test 1: English default locale serves at root without /en/ prefix and FAQ accordion toggles cleanly', async ({
     page,
   }) => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
 
-    await page.goto('/');
-    await expect(page).toHaveURL(/\/en\/$/);
+    const res = await page.goto('/');
+    expect(res?.status()).toBe(200);
+    await expect(page).toHaveURL(/\/$/);
+    expect(page.url()).not.toContain('/en/');
+
     await expect(page.locator('header')).toBeVisible();
     await expect(page.locator('h1')).toContainText('Shirsath & Advocates');
     await expect(page.locator('footer')).toBeVisible();
@@ -58,33 +74,34 @@ test.describe('Shirsath & Advocates E2E Flows', () => {
     expect(errors).toEqual([]);
   });
 
-  test('Test 2 & 3: Language switching English <-> Marathi preserves route & active nav', async ({
+  test('Test 2 & 3: Language switching English <-> Marathi preserves unprefixed EN / /mr/ routes & active nav', async ({
     page,
     isMobile,
   }) => {
     test.skip(isMobile, 'Desktop language switcher tested in desktop project');
 
-    await page.goto('/en/advocate/');
+    await page.goto('/advocate/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en-IN');
     await expect(
       page.locator('header nav a[aria-current="page"]')
-    ).toHaveAttribute('href', '/en/advocate/');
+    ).toHaveAttribute('href', '/advocate/');
 
     await page.getByRole('link', { name: 'मराठी', exact: true }).first().click();
     await expect(page).toHaveURL(/\/mr\/advocate\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'mr-IN');
     await expect(page.locator('h1')).toContainText('अ‍ॅड. चंदन डी. शिरसाठ');
 
-    await page.goto('/en/practice/civil-law/');
+    await page.goto('/practice/civil-law/');
     await expect(
       page.locator('header nav a[aria-current="page"]')
-    ).toHaveAttribute('href', '/en/practice/');
+    ).toHaveAttribute('href', '/practice/');
 
     await page.getByRole('link', { name: 'मराठी', exact: true }).first().click();
     await expect(page).toHaveURL(/\/mr\/practice\/civil-law\/$/);
 
     await page.getByRole('link', { name: 'EN', exact: true }).first().click();
-    await expect(page).toHaveURL(/\/en\/practice\/civil-law\/$/);
+    await expect(page).toHaveURL(/\/practice\/civil-law\/$/);
+    expect(page.url()).not.toContain('/en/');
   });
 
   test('Test 4: Mobile menu opens, locks background scroll, escapes, and navigates cleanly', async ({
@@ -93,7 +110,7 @@ test.describe('Shirsath & Advocates E2E Flows', () => {
   }) => {
     test.skip(!isMobile, 'Mobile drawer only visible on small viewports');
 
-    await page.goto('/en/');
+    await page.goto('/');
     const menuButton = page.getByRole('button', { name: 'Open navigation menu' });
     await expect(menuButton).toBeVisible();
 
@@ -109,14 +126,14 @@ test.describe('Shirsath & Advocates E2E Flows', () => {
     await menuButton.click();
     await expect(drawer).toBeVisible();
     await drawer.getByRole('link', { name: 'Practice' }).click();
-    await expect(page).toHaveURL(/\/en\/practice\/$/);
+    await expect(page).toHaveURL(/\/practice\/$/);
     await expect(drawer).toBeHidden();
   });
 
   test('Test 5: Contact form shows validation errors on invalid submission', async ({
     page,
   }) => {
-    await page.goto('/en/contact/');
+    await page.goto('/contact/');
     await page.getByRole('button', { name: 'Submit Enquiry' }).click();
 
     await expect(
@@ -144,7 +161,7 @@ test.describe('Shirsath & Advocates E2E Flows', () => {
       });
     });
 
-    await page.goto('/en/contact/');
+    await page.goto('/contact/');
     await page.getByLabel(/Full Name/).fill('Suhas Patil');
     await page.getByLabel(/Email Address/).fill('suhas.patil@example.com');
     await page.getByLabel(/Phone Number/).fill('+91 98230 55443');
@@ -157,14 +174,19 @@ test.describe('Shirsath & Advocates E2E Flows', () => {
     await expect(page.getByRole('heading', { name: 'Enquiry Received' })).toBeVisible();
   });
 
-  test('Test 7: Custom 404 renders non-indexable error pages on all invalid route patterns', async ({
+  test('Test 7: Legacy /en/ redirects cleanly and custom 404 renders non-indexable errors on invalid or taluka routes', async ({
     page,
     request,
   }) => {
+    const redirectRes = await request.get('/en/advocate/', { maxRedirects: 0 });
+    expect(redirectRes.status()).toBe(308);
+    expect(redirectRes.headers().location).toMatch(/\/advocate\/$/);
+
     const checks = [
       { url: '/random-invalid-path/', text: 'could not be located' },
-      { url: '/en/non-existent/', text: 'could not be located' },
-      { url: '/en/practice/not-real/', text: 'could not be located' },
+      { url: '/non-existent/', text: 'could not be located' },
+      { url: '/criminal-lawyers-in-haveli/', text: 'could not be located' },
+      { url: '/practice/not-real/', text: 'could not be located' },
       { url: '/mr/non-existent/', text: 'उपलब्ध नाही' },
       { url: '/mr/practice/not-real/', text: 'उपलब्ध नाही' },
     ];
@@ -189,11 +211,22 @@ test.describe('Shirsath & Advocates E2E Flows', () => {
     page,
     isMobile,
   }) => {
-    test.skip(isMobile, 'Full 8-breakpoint matrix runs once in desktop Chromium project');
+    test.skip(isMobile, 'Full 9-breakpoint matrix runs once in desktop Chromium project');
+    test.setTimeout(90_000);
 
     for (const width of BREAKPOINTS) {
       await page.setViewportSize({ width, height: 844 });
-      for (const path of ['/en/', '/mr/', '/en/advocate/', '/mr/advocate/', '/en/contact/', '/mr/contact/']) {
+      for (const path of [
+        '/',
+        '/mr/',
+        '/advocate/',
+        '/mr/advocate/',
+        '/contact/',
+        '/mr/contact/',
+        '/areas-served/dhule/',
+        '/criminal-lawyers-in-dhule/',
+        '/mr/criminal-lawyers-in-dhule/',
+      ]) {
         await page.goto(path);
         const hasOverflow = await page.evaluate(
           () => document.documentElement.scrollWidth > window.innerWidth
@@ -210,11 +243,13 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
       window.localStorage.setItem('shirsath_disclaimer_ack_v1', 'accepted');
     });
   });
-  test('All 26 indexable routes pass metadata, canonical, reciprocal hreflang, H1, OG, and JSON-LD', async ({
+
+  test('All 38 indexable routes pass metadata, self-canonical (no /en/), reciprocal hreflang, H1, heading order, and JSON-LD', async ({
     page,
     isMobile,
   }) => {
     test.skip(isMobile, 'Run full SEO crawl once on desktop project');
+    test.setTimeout(90_000);
 
     for (const route of INDEXABLE_ROUTES) {
       const response = await page.goto(route.path);
@@ -239,7 +274,8 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
       const canonical = await page
         .locator('link[rel="canonical"]')
         .getAttribute('href');
-      expect(canonical, `Canonical on ${route.path}`).toContain(route.path);
+      expect(canonical, `Self canonical on ${route.path}`).toContain(route.path);
+      expect(canonical, `Canonical must not include /en/`).not.toContain('/en/');
 
       const enHref = await page
         .locator('link[rel="alternate"][hreflang="en-IN"]')
@@ -254,6 +290,7 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
       const expectedEn = route.lang === 'en-IN' ? route.path : route.altPath;
       const expectedMr = route.lang === 'mr-IN' ? route.path : route.altPath;
       expect(enHref).toContain(expectedEn);
+      expect(enHref).not.toContain('/en/');
       expect(mrHref).toContain(expectedMr);
       expect(xDefaultHref).toContain(expectedEn);
 
@@ -290,7 +327,7 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
     }
   });
 
-  test('Internal link crawl, sitemap.xml, and robots.txt are valid', async ({
+  test('Internal link crawl, sitemap.xml (approved+published only), and robots.txt are valid', async ({
     request,
     page,
     isMobile,
@@ -300,8 +337,12 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
     const sitemapRes = await request.get('/sitemap.xml');
     expect(sitemapRes.status()).toBe(200);
     const sitemapText = await sitemapRes.text();
-    expect(sitemapText).toContain('/en/advocate/');
+    expect(sitemapText).toContain('/advocate/');
     expect(sitemapText).toContain('/mr/practice/property-law/');
+    expect(sitemapText).toContain('/criminal-lawyers-in-dhule/');
+    expect(sitemapText).toContain('/mr/areas-served/dhule/');
+    expect(sitemapText).not.toContain('/en/');
+    expect(sitemapText).not.toContain('/criminal-lawyers-in-pune/');
     expect(sitemapText).not.toContain('/api/');
 
     const robotsRes = await request.get('/robots.txt');
@@ -311,7 +352,7 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
     expect(robotsText).toContain('Disallow: /api/');
 
     const discovered = new Set<string>();
-    for (const seed of ['/en/', '/mr/', '/en/practice/', '/mr/practice/']) {
+    for (const seed of ['/', '/mr/', '/practice/', '/areas-served/', '/areas-served/dhule/']) {
       await page.goto(seed);
       const hrefs = await page
         .locator('a[href^="/"]')
@@ -329,6 +370,7 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
     }
 
     for (const path of discovered) {
+      expect(path.startsWith('/en/'), `No internal links use /en/: ${path}`).toBe(false);
       const res = await request.get(path);
       expect(res.status(), `Internal link ${path} should resolve 200`).toBe(200);
     }

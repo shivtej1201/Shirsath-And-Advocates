@@ -33,7 +33,7 @@ export default function GlobalNotFound() {
       <body className="flex min-h-screen flex-col bg-ivory font-sans text-charcoal">
         <header className="border-b border-charcoal/12 bg-ivory py-4">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-5 sm:px-8">
-            <Link href="/en/" className="flex items-center gap-3">
+            <Link href="/" className="flex items-center gap-3">
               <Image
                 src="/logo/sa-monogram.svg"
                 alt=""
@@ -52,7 +52,7 @@ export default function GlobalNotFound() {
             </Link>
             <div className="flex gap-1 font-sans text-xs font-medium">
               <Link
-                href="/en/"
+                href="/"
                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 underline decoration-gold underline-offset-4"
               >
                 EN
@@ -84,7 +84,7 @@ export default function GlobalNotFound() {
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
-                href="/en/"
+                href="/"
                 className="inline-flex min-h-[44px] items-center border border-charcoal bg-charcoal px-6 py-2.5 font-sans text-sm font-medium text-ivory transition-colors hover:bg-charcoal/90"
               >
                 {en.notFound.homeLabel}

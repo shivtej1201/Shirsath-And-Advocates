@@ -20,7 +20,7 @@ describe('SEO metadata, structured data, sitemap, and robots', () => {
     process.env.VERCEL_URL = originalVercelUrl;
   });
 
-  it('generates self-referencing canonical and bidirectional hreflang links', () => {
+  it('generates unprefixed root canonical for English and /mr/ canonical for Marathi with reciprocal hreflang', () => {
     process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsathadvocates.in';
     process.env.VERCEL_ENV = 'production';
 
@@ -35,13 +35,28 @@ describe('SEO metadata, structured data, sitemap, and robots', () => {
       'https://shirsathadvocates.in/mr/advocate/'
     );
     expect(meta.alternates?.languages).toEqual({
-      'en-IN': 'https://shirsathadvocates.in/en/advocate/',
+      'en-IN': 'https://shirsathadvocates.in/advocate/',
       'mr-IN': 'https://shirsathadvocates.in/mr/advocate/',
-      'x-default': 'https://shirsathadvocates.in/en/advocate/',
+      'x-default': 'https://shirsathadvocates.in/advocate/',
+    });
+
+    const seoLocationMeta = buildPageMetadata({
+      locale: 'en',
+      subpath: 'criminal-lawyers-in-dhule',
+      title: 'Criminal Lawyers in Dhule',
+      description: 'Dhule criminal law overview',
+    });
+    expect(seoLocationMeta.alternates?.canonical).toBe(
+      'https://shirsathadvocates.in/criminal-lawyers-in-dhule/'
+    );
+    expect(seoLocationMeta.alternates?.languages).toEqual({
+      'en-IN': 'https://shirsathadvocates.in/criminal-lawyers-in-dhule/',
+      'mr-IN': 'https://shirsathadvocates.in/mr/criminal-lawyers-in-dhule/',
+      'x-default': 'https://shirsathadvocates.in/criminal-lawyers-in-dhule/',
     });
   });
 
-  it('marks preview deployments as noindex in metadata and robots.txt and uses VERCEL_URL fallback', () => {
+  it('marks preview deployments or draft/pending pages as noindex', () => {
     delete process.env.NEXT_PUBLIC_SITE_URL;
     process.env.VERCEL_URL = 'preview-shirsath.vercel.app';
     process.env.VERCEL_ENV = 'preview';
@@ -52,8 +67,19 @@ describe('SEO metadata, structured data, sitemap, and robots', () => {
       description: 'Preview home',
     });
     expect(meta.robots).toEqual({ index: false, follow: false });
-    expect(meta.alternates?.canonical).toBe('https://preview-shirsath.vercel.app/en/');
+    expect(meta.alternates?.canonical).toBe('https://preview-shirsath.vercel.app/');
 
+    process.env.VERCEL_ENV = 'production';
+    const pendingMeta = buildPageMetadata({
+      locale: 'en',
+      subpath: 'criminal-lawyers-in-pune',
+      title: 'Pending',
+      description: 'Pending verification',
+      noIndex: true,
+    });
+    expect(pendingMeta.robots).toEqual({ index: false, follow: false });
+
+    process.env.VERCEL_ENV = 'preview';
     const robotsConfig = robots();
     expect(robotsConfig.rules).toEqual({ userAgent: '*', disallow: '/' });
   });
@@ -65,8 +91,8 @@ describe('SEO metadata, structured data, sitemap, and robots', () => {
     const orgAndService = buildOrganizationAndLegalServiceJsonLd('en');
     const person = buildAdvocatePersonJsonLd('en');
     const breadcrumbs = buildBreadcrumbJsonLd([
-      { name: 'Home', path: '/en/' },
-      { name: 'Advocate', path: '/en/advocate/' },
+      { name: 'Home', path: '/' },
+      { name: 'Advocate', path: '/advocate/' },
     ]);
 
     const serialized = JSON.stringify([
@@ -83,17 +109,25 @@ describe('SEO metadata, structured data, sitemap, and robots', () => {
     expect(breadcrumbs.itemListElement).toHaveLength(2);
   });
 
-  it('includes all EN and MR indexable routes in sitemap', () => {
+  it('includes only approved+published routes in sitemap without /en/ prefixes or pending pages', () => {
     process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsathadvocates.in';
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
 
-    // 7 static routes * 2 locales + 6 practice routes * 2 locales = 26 URLs
-    expect(urls).toHaveLength(26);
-    expect(urls).toContain('https://shirsathadvocates.in/en/');
+    // 7 static*2 + 6 practice*2 + 1 areas-served*2 + 1 dhule-hub*2 + 4 dhule-seo*2 = 38 URLs
+    expect(urls).toHaveLength(38);
+    expect(urls.some((u) => u.includes('/en/'))).toBe(false);
+    expect(urls).toContain('https://shirsathadvocates.in/');
     expect(urls).toContain('https://shirsathadvocates.in/mr/');
-    expect(urls).toContain('https://shirsathadvocates.in/en/practice/civil-law/');
-    expect(urls).toContain('https://shirsathadvocates.in/mr/practice/banking-finance/');
-    expect(urls).toContain('https://shirsathadvocates.in/en/declaration/');
+    expect(urls).toContain('https://shirsathadvocates.in/areas-served/');
+    expect(urls).toContain('https://shirsathadvocates.in/mr/areas-served/dhule/');
+    expect(urls).toContain('https://shirsathadvocates.in/criminal-lawyers-in-dhule/');
+    expect(urls).toContain('https://shirsathadvocates.in/mr/property-lawyers-in-dhule/');
+
+    // Unapproved pending districts and pages must NOT appear in sitemap
+    expect(urls).not.toContain('https://shirsathadvocates.in/areas-served/pune/');
+    expect(urls).not.toContain('https://shirsathadvocates.in/criminal-lawyers-in-pune/');
+    expect(urls).not.toContain('https://shirsathadvocates.in/criminal-lawyers-in-nashik/');
+    expect(urls).not.toContain('https://shirsathadvocates.in/criminal-lawyers-in-nandurbar/');
   });
 });

@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import type { Locale } from '@/lib/constants';
 import type { NavigationItem } from '@/lib/types';
-import { cn, localizedPath } from '@/lib/utils';
+import { cn, localizedPath, normalizePublicPathname } from '@/lib/utils';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 
 interface MobileMenuProps {
@@ -29,7 +29,7 @@ export function MobileMenu({
   closeLabel,
   languageLabel,
 }: MobileMenuProps) {
-  const pathname = usePathname();
+  const pathname = normalizePublicPathname(usePathname());
   const [openedPath, setOpenedPath] = useState<string | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);

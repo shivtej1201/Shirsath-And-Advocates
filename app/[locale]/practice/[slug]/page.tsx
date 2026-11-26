@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContent, getPracticeArea, getRelatedPracticeAreas } from '@/content';
 import { LOCALES, PRACTICE_SLUGS } from '@/lib/constants';
+import { getPracticeLocationLinksForPractice } from '@/lib/practice-directory';
 import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 import { isValidLocale, localizedPath } from '@/lib/utils';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
@@ -57,6 +58,7 @@ export default async function PracticeDetailPage({
   const content = getContent(locale);
   const { practice, breadcrumbs } = content;
   const relatedAreas = getRelatedPracticeAreas(locale, area.relatedSlugs);
+  const regionalEntries = getPracticeLocationLinksForPractice(locale, area.slug);
 
   const homePath = localizedPath(locale);
   const practicePath = localizedPath(locale, 'practice');
@@ -190,6 +192,15 @@ export default async function PracticeDetailPage({
                 {practice.complianceNote}
               </p>
               <div className="mt-4 flex flex-col gap-1">
+                {regionalEntries.map((entry) => (
+                  <Link
+                    key={entry.slug}
+                    href={entry.href}
+                    className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                  >
+                    {entry.copy?.h1 ?? entry.district.name}
+                  </Link>
+                ))}
                 <Link
                   href={localizedPath(locale, 'declaration')}
                   className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
