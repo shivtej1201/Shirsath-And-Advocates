@@ -5,7 +5,9 @@ import {
   buildAdvocatePersonJsonLd,
   buildBreadcrumbJsonLd,
   buildPageMetadata,
+  buildWebPageJsonLd,
 } from '@/lib/seo';
+import { getSiteUrl } from '@/lib/constants';
 import { isValidLocale, localizedPath } from '@/lib/utils';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
@@ -50,6 +52,13 @@ export default async function AdvocatePage({
     <>
       <JsonLd
         data={[
+          buildWebPageJsonLd({
+            locale,
+            subpath: 'advocate',
+            title: content.seo.pages.advocate.title,
+            description: content.seo.pages.advocate.description,
+            aboutId: `${getSiteUrl()}/#principal-advocate`,
+          }),
           buildAdvocatePersonJsonLd(locale),
           buildBreadcrumbJsonLd([
             { name: breadcrumbs.home, path: homePath },

@@ -1,5 +1,10 @@
 import { SITE_CONFIG, getSiteUrl, type Locale } from '@/lib/constants';
-import { buildAbsoluteUrl, buildBreadcrumbJsonLd, type BreadcrumbEntry } from '@/lib/seo';
+import {
+  buildAbsoluteUrl,
+  buildBreadcrumbJsonLd,
+  buildWebPageJsonLd,
+  type BreadcrumbEntry,
+} from '@/lib/seo';
 import type { ResolvedDistrict } from '@/lib/location-directory';
 import type { PracticeLocationEntry } from '@/lib/practice-directory';
 import { localizedPath } from '@/lib/utils';
@@ -13,9 +18,16 @@ export function buildAreasServedDistrictJsonLd(params: {
   const { locale, district, breadcrumbs } = params;
   const siteUrl = getSiteUrl();
   const breadcrumbLd = buildBreadcrumbJsonLd(breadcrumbs);
+  const webPageLd = buildWebPageJsonLd({
+    locale,
+    subpath: `areas-served/${district.slug}`,
+    title: district.seoTitle,
+    description: district.seoDescription,
+    aboutId: district.isIndexable ? `${siteUrl}${district.hubHref}#legal-service` : undefined,
+  });
 
   if (!district.isIndexable) {
-    return [breadcrumbLd];
+    return [webPageLd, breadcrumbLd];
   }
 
   const orgName = locale === 'mr' ? SITE_CONFIG.siteNameMr : SITE_CONFIG.siteName;
@@ -23,6 +35,7 @@ export function buildAreasServedDistrictJsonLd(params: {
     locale === 'mr' ? SITE_CONFIG.principalAdvocateMr : SITE_CONFIG.principalAdvocate;
 
   return [
+    webPageLd,
     breadcrumbLd,
     {
       '@context': 'https://schema.org',
@@ -58,15 +71,26 @@ export function buildPracticeLocationJsonLd(params: {
   const { locale, entry, breadcrumbs } = params;
   const siteUrl = getSiteUrl();
   const breadcrumbLd = buildBreadcrumbJsonLd(breadcrumbs);
+  const webPageLd = buildWebPageJsonLd({
+    locale,
+    subpath: entry.slug,
+    title: entry.copy?.seoTitle ?? `${entry.practiceAreaTitle} — ${entry.district.name}`,
+    description: entry.copy?.seoDescription ?? entry.district.summary,
+    aboutId:
+      entry.isIndexable && entry.verifiedAdvocates.length > 0
+        ? `${siteUrl}${entry.href}#service`
+        : undefined,
+  });
 
   if (!entry.isIndexable || entry.verifiedAdvocates.length === 0) {
-    return [breadcrumbLd];
+    return [webPageLd, breadcrumbLd];
   }
 
   const orgName = locale === 'mr' ? SITE_CONFIG.siteNameMr : SITE_CONFIG.siteName;
   const primaryAdvocate = entry.verifiedAdvocates[0];
 
   return [
+    webPageLd,
     breadcrumbLd,
     {
       '@context': 'https://schema.org',

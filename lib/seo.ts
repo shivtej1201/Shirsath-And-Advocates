@@ -193,6 +193,43 @@ export function buildAdvocatePersonJsonLd(locale: Locale) {
   };
 }
 
+export interface WebPageJsonLdInput {
+  locale: Locale;
+  subpath?: string;
+  title: string;
+  description: string;
+  aboutId?: string;
+}
+
+export function buildWebPageJsonLd({
+  locale,
+  subpath = '',
+  title,
+  description,
+  aboutId,
+}: WebPageJsonLdInput) {
+  const siteUrl = getSiteUrl();
+  const pagePath = localizedPath(locale, subpath);
+  const pageUrl = buildAbsoluteUrl(pagePath);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: locale === 'mr' ? 'mr-IN' : 'en-IN',
+    isPartOf: {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+    },
+    about: {
+      '@id': aboutId ?? `${siteUrl}/#organization`,
+    },
+  };
+}
+
 export interface BreadcrumbEntry {
   name: string;
   path: string;
@@ -208,5 +245,43 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbEntry[]) {
       name: item.name,
       item: buildAbsoluteUrl(item.path),
     })),
+  };
+}
+
+export function buildPracticeAreaServiceJsonLd(params: {
+  locale: Locale;
+  subpath: string;
+  serviceName: string;
+  description: string;
+}) {
+  const { locale, subpath, serviceName, description } = params;
+  const siteUrl = getSiteUrl();
+  const pageUrl = buildAbsoluteUrl(localizedPath(locale, subpath));
+  const orgName = locale === 'mr' ? SITE_CONFIG.siteNameMr : SITE_CONFIG.siteName;
+  const advocateName =
+    locale === 'mr' ? SITE_CONFIG.principalAdvocateMr : SITE_CONFIG.principalAdvocate;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: serviceName,
+    serviceType: serviceName,
+    description,
+    url: pageUrl,
+    provider: {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: orgName,
+      founder: {
+        '@type': 'Person',
+        '@id': `${siteUrl}/#principal-advocate`,
+        name: advocateName,
+      },
+    },
+    areaServed: {
+      '@type': 'AdministrativeArea',
+      name: `${SITE_CONFIG.city}, ${SITE_CONFIG.state}`,
+    },
   };
 }

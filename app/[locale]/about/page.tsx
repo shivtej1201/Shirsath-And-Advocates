@@ -3,7 +3,11 @@ import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from '@/lib/seo';
 import { isValidLocale, localizedPath } from '@/lib/utils';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
@@ -46,10 +50,18 @@ export default async function AboutPage({
   return (
     <>
       <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: breadcrumbs.home, path: homePath },
-          { name: breadcrumbs.about, path: aboutPath },
-        ])}
+        data={[
+          buildWebPageJsonLd({
+            locale,
+            subpath: 'about',
+            title: content.seo.pages.about.title,
+            description: content.seo.pages.about.description,
+          }),
+          buildBreadcrumbJsonLd([
+            { name: breadcrumbs.home, path: homePath },
+            { name: breadcrumbs.about, path: aboutPath },
+          ]),
+        ]}
       />
 
       <Section surface="ivory" spacing="hero">

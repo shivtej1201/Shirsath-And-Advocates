@@ -12,6 +12,7 @@ export const practiceLocationMr: PracticeLocationBundle = {
     returnAreasLabel: 'कार्यक्षेत्र जिल्हा यादी पहा',
     returnPracticeLabel: 'मंजूर विधी कार्यक्षेत्रे पहा',
     relatedHeading: 'या कार्यक्षेत्रातील संबंधित विधी विषय',
+    districtHubLinkLabel: 'धुळे जिल्हा कार्यक्षेत्र पहा',
     advocatesHeading: 'प्रमाणित अधिवक्ता परिचय',
     contactSectionHeading: 'चेंबर पत्रव्यवहार',
     contactSectionBody:

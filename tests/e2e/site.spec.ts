@@ -354,7 +354,23 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
       const ogTitle = await page
         .locator('meta[property="og:title"]')
         .getAttribute('content');
+      const ogDescription = await page
+        .locator('meta[property="og:description"]')
+        .getAttribute('content');
+      const ogType = await page
+        .locator('meta[property="og:type"]')
+        .getAttribute('content');
+      const ogUrl = await page
+        .locator('meta[property="og:url"]')
+        .getAttribute('content');
+      const ogImage = await page
+        .locator('meta[property="og:image"]')
+        .getAttribute('content');
       expect(ogTitle?.trim().length).toBeGreaterThan(0);
+      expect(ogDescription?.trim().length).toBeGreaterThan(0);
+      expect(ogType?.trim().length).toBeGreaterThan(0);
+      expect(ogUrl?.trim().length).toBeGreaterThan(0);
+      expect(ogImage?.trim().length).toBeGreaterThan(0);
 
       await expect(page.locator('h1'), `Single H1 on ${route.path}`).toHaveCount(1);
 
@@ -377,9 +393,53 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
         .locator('script[type="application/ld+json"]')
         .allTextContents();
       expect(ldJsonStrings.length, `JSON-LD present on ${route.path}`).toBeGreaterThan(0);
+
+      const schemaTypes = new Set<string>();
       for (const raw of ldJsonStrings) {
-        expect(() => JSON.parse(raw)).not.toThrow();
+        let parsed: unknown;
+        expect(() => {
+          parsed = JSON.parse(raw);
+        }).not.toThrow();
         expect(raw).not.toContain('AggregateRating');
+
+        const items = Array.isArray(parsed) ? parsed : [parsed];
+        for (const item of items) {
+          if (item && typeof item === 'object') {
+            const typeVal = (item as Record<string, unknown>)['@type'];
+            if (typeof typeVal === 'string') {
+              schemaTypes.add(typeVal);
+            } else if (Array.isArray(typeVal)) {
+              for (const t of typeVal) {
+                if (typeof t === 'string') schemaTypes.add(t);
+              }
+            }
+          }
+        }
+      }
+
+      expect(schemaTypes.has('WebPage'), `WebPage JSON-LD present on ${route.path}`).toBe(true);
+      if (route.path !== '/' && route.path !== '/mr/') {
+        expect(
+          schemaTypes.has('BreadcrumbList'),
+          `BreadcrumbList JSON-LD present on subpage ${route.path}`
+        ).toBe(true);
+      }
+
+      const imageMeta = await page.locator('img').evaluateAll((imgs) =>
+        imgs.map((img) => ({
+          src: img.getAttribute('src') ?? '',
+          alt: img.getAttribute('alt'),
+          ariaHidden: img.getAttribute('aria-hidden'),
+        }))
+      );
+      for (const img of imageMeta) {
+        expect(img.alt, `Image ${img.src} has alt attribute on ${route.path}`).not.toBeNull();
+        if (img.ariaHidden !== 'true' && !img.src.includes('sa-monogram')) {
+          expect(
+            img.alt?.trim().length,
+            `Meaningful image ${img.src} has non-empty alt on ${route.path}`
+          ).toBeGreaterThan(0);
+        }
       }
     }
   });
@@ -408,9 +468,13 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
     expect(robotsText).toContain('Sitemap:');
     expect(robotsText).toContain('Disallow: /api/');
 
+    const incomingLinks = new Map<string, number>(
+      INDEXABLE_ROUTES.map((route) => [route.path, 0])
+    );
     const discovered = new Set<string>();
-    for (const seed of ['/', '/mr/', '/practice/', '/areas-served/', '/areas-served/dhule/']) {
-      await page.goto(seed);
+
+    for (const seedRoute of INDEXABLE_ROUTES) {
+      await page.goto(seedRoute.path);
       const hrefs = await page
         .locator('a[href^="/"]')
         .evaluateAll((els) =>
@@ -419,11 +483,23 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
             .filter((href): href is string => Boolean(href))
         );
       for (const href of hrefs) {
-        const clean = href.split('#')[0];
-        if (clean.startsWith('/')) {
-          discovered.add(clean);
+        const clean = href.split('#')[0].split('?')[0];
+        if (!clean.startsWith('/')) {
+          continue;
+        }
+        const normalized = clean === '/' ? '/' : clean.endsWith('/') ? clean : `${clean}/`;
+        discovered.add(normalized);
+        if (normalized !== seedRoute.path && incomingLinks.has(normalized)) {
+          incomingLinks.set(normalized, (incomingLinks.get(normalized) ?? 0) + 1);
         }
       }
+    }
+
+    for (const route of INDEXABLE_ROUTES) {
+      expect(
+        incomingLinks.get(route.path) ?? 0,
+        `Zero orphan pages: ${route.path} has incoming internal link(s)`
+      ).toBeGreaterThan(0);
     }
 
     for (const path of discovered) {

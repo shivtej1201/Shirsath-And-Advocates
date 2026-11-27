@@ -132,3 +132,41 @@ describe('SEO metadata, structured data, sitemap, and robots', () => {
     expect(urls).not.toContain('https://shirsathadvocates.in/criminal-lawyers-in-nandurbar/');
   });
 });
+
+describe('US-03 WebPage and Service JSON-LD schemas', () => {
+  it('buildWebPageJsonLd outputs WebPage linked to #website without /en/ prefix', async () => {
+    const { buildWebPageJsonLd } = await import('@/lib/seo');
+    const enWebPage = buildWebPageJsonLd({
+      locale: 'en',
+      subpath: 'about',
+      title: 'About the Chamber | Shirsath & Advocates',
+      description: 'Overview of Shirsath & Advocates in Dhule.',
+      aboutId: '#organization',
+    });
+
+    expect(enWebPage['@type']).toBe('WebPage');
+    expect(enWebPage.inLanguage).toBe('en-IN');
+    expect(JSON.stringify(enWebPage.isPartOf)).toContain('#website');
+    expect(JSON.stringify(enWebPage.about)).toContain('#organization');
+    expect(String(enWebPage.url)).not.toContain('/en/');
+    expect(String(enWebPage.url)).toContain('/about/');
+  });
+
+  it('buildPracticeAreaServiceJsonLd outputs factual Service in Dhule without fake review schema', async () => {
+    const { buildPracticeAreaServiceJsonLd } = await import('@/lib/seo');
+    const mrService = buildPracticeAreaServiceJsonLd({
+      locale: 'mr',
+      subpath: 'practice/criminal-law',
+      serviceName: 'फौजदारी कायदा',
+      description: 'धुळे येथील फौजदारी कायदा कामकाज माहिती.',
+    });
+
+    expect(mrService['@type']).toBe('Service');
+    expect(mrService.name).toBe('फौजदारी कायदा');
+    const serialized = JSON.stringify(mrService);
+    expect(serialized).toContain('Dhule');
+    expect(serialized).not.toContain('AggregateRating');
+    expect(serialized).not.toContain('Award');
+    expect(serialized).not.toContain('Review');
+  });
+});

@@ -3,7 +3,11 @@ import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from '@/lib/seo';
 import { getAreasServedCopy } from '@/lib/location-directory';
 import { isValidLocale, localizedPath } from '@/lib/utils';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
@@ -49,10 +53,18 @@ export default async function PracticeIndexPage({
   return (
     <>
       <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: breadcrumbs.home, path: homePath },
-          { name: breadcrumbs.practice, path: practicePath },
-        ])}
+        data={[
+          buildWebPageJsonLd({
+            locale,
+            subpath: 'practice',
+            title: content.seo.pages.practice.title,
+            description: content.seo.pages.practice.description,
+          }),
+          buildBreadcrumbJsonLd([
+            { name: breadcrumbs.home, path: homePath },
+            { name: breadcrumbs.practice, path: practicePath },
+          ]),
+        ]}
       />
 
       <Section surface="ivory" spacing="hero">

@@ -103,7 +103,8 @@ describe('Single-source directory, approval gating, and Quick Contact context', 
       entry: dhuleEntry,
       breadcrumbs: [{ name: 'Home', path: '/' }],
     });
-    expect(dhuleLd).toHaveLength(2);
+    expect(dhuleLd).toHaveLength(3);
+    expect(JSON.stringify(dhuleLd)).toContain('WebPage');
     expect(JSON.stringify(dhuleLd)).toContain('Property Law');
     expect(JSON.stringify(dhuleLd)).toContain('Adv. Chandan D. Shirsath');
 
@@ -113,7 +114,8 @@ describe('Single-source directory, approval gating, and Quick Contact context', 
       entry: puneEntry,
       breadcrumbs: [{ name: 'Home', path: '/' }],
     });
-    expect(puneLd).toHaveLength(1);
+    expect(puneLd).toHaveLength(2);
+    expect(JSON.stringify(puneLd)).toContain('WebPage');
     expect(JSON.stringify(puneLd)).not.toContain('LegalService');
   });
 });

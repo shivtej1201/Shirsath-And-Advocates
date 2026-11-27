@@ -5,7 +5,13 @@ import { notFound } from 'next/navigation';
 import { getContent, getPracticeArea, getRelatedPracticeAreas } from '@/content';
 import { LOCALES, PRACTICE_SLUGS } from '@/lib/constants';
 import { getPracticeLocationLinksForPractice } from '@/lib/practice-directory';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildPracticeAreaServiceJsonLd,
+  buildWebPageJsonLd,
+} from '@/lib/seo';
+import { getSiteUrl } from '@/lib/constants';
 import { isValidLocale, localizedPath } from '@/lib/utils';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
@@ -67,11 +73,26 @@ export default async function PracticeDetailPage({
   return (
     <>
       <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: breadcrumbs.home, path: homePath },
-          { name: breadcrumbs.practice, path: practicePath },
-          { name: area.title, path: detailPath },
-        ])}
+        data={[
+          buildWebPageJsonLd({
+            locale,
+            subpath: `practice/${area.slug}`,
+            title: area.seoTitle,
+            description: area.seoDescription,
+            aboutId: `${getSiteUrl()}${detailPath}#service`,
+          }),
+          buildPracticeAreaServiceJsonLd({
+            locale,
+            subpath: `practice/${area.slug}`,
+            serviceName: area.title,
+            description: area.seoDescription,
+          }),
+          buildBreadcrumbJsonLd([
+            { name: breadcrumbs.home, path: homePath },
+            { name: breadcrumbs.practice, path: practicePath },
+            { name: area.title, path: detailPath },
+          ]),
+        ]}
       />
 
       <Section surface="ivory" spacing="hero">

@@ -3,7 +3,11 @@ import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from '@/lib/seo';
 import {
   getAllDistricts,
   getAreasServedCopy,
@@ -56,10 +60,18 @@ export default async function AreasServedPage({
   return (
     <>
       <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: content.breadcrumbs.home, path: homePath },
-          { name: copy.breadcrumbLabel, path: areasPath },
-        ])}
+        data={[
+          buildWebPageJsonLd({
+            locale,
+            subpath: 'areas-served',
+            title: copy.seoTitle,
+            description: copy.seoDescription,
+          }),
+          buildBreadcrumbJsonLd([
+            { name: content.breadcrumbs.home, path: homePath },
+            { name: copy.breadcrumbLabel, path: areasPath },
+          ]),
+        ]}
       />
 
       <Section surface="ivory" spacing="hero">

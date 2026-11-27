@@ -186,6 +186,15 @@ export function PracticeLocationPage({
               <p className="mt-3 max-w-[65ch] border-l-2 border-gold py-1 pl-4 font-sans text-xs leading-relaxed text-muted">
                 {copy.officeRelationNote}
               </p>
+              <div className="mt-4">
+                <Link
+                  href={entry.district.hubHref}
+                  className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 transition-colors hover:text-gold-accessible"
+                >
+                  <span>{ui.districtHubLinkLabel}</span>
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </Link>
+              </div>
             </article>
 
             <article className="border-t border-charcoal/14 pt-8">

@@ -5,8 +5,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
 import {
+  buildAdvocatePersonJsonLd,
   buildOrganizationAndLegalServiceJsonLd,
   buildPageMetadata,
+  buildWebPageJsonLd,
   buildWebsiteJsonLd,
 } from '@/lib/seo';
 import { isValidLocale, localizedPath } from '@/lib/utils';
@@ -52,8 +54,15 @@ export default async function HomePage({
   const { home, advocate } = content;
 
   const jsonLd = [
+    buildWebPageJsonLd({
+      locale,
+      subpath: '',
+      title: content.seo.pages.home.title,
+      description: content.seo.pages.home.description,
+    }),
     buildWebsiteJsonLd(locale),
     ...buildOrganizationAndLegalServiceJsonLd(locale),
+    buildAdvocatePersonJsonLd(locale),
   ];
 
   return (

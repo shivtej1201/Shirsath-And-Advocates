@@ -26,6 +26,7 @@ export interface PracticeLocationPendingUi {
   returnAreasLabel: string;
   returnPracticeLabel: string;
   relatedHeading: string;
+  districtHubLinkLabel: string;
   advocatesHeading: string;
   contactSectionHeading: string;
   contactSectionBody: string;
@@ -50,6 +51,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
     returnAreasLabel: 'View Areas Served Registry',
     returnPracticeLabel: 'View Approved Practice Areas',
     relatedHeading: 'Related Practice Coverage in Jurisdiction',
+    districtHubLinkLabel: 'Explore Dhule District coverage',
     advocatesHeading: 'Verified Advocate Attribution',
     contactSectionHeading: 'Chamber Correspondence',
     contactSectionBody:
@@ -91,7 +93,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
         'Matters are coordinated through the verified chamber office in Dhule, Maharashtra.',
       seoTitle: 'Criminal Lawyers in Dhule | Shirsath & Advocates',
       seoDescription:
-        'Factual overview of criminal law representation, bail proceedings, and trial defence handled by Shirsath & Advocates and Adv. Chandan D. Shirsath in Dhule, Maharashtra.',
+        'Factual overview of criminal defence, bail applications, and trial representation by Shirsath & Advocates and Adv. Chandan D. Shirsath in Dhule.',
     },
     'civil-lawyers-in-dhule': {
       slug: 'civil-lawyers-in-dhule',

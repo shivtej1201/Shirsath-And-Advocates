@@ -137,7 +137,7 @@ export const en: SiteContent = {
   },
   about: {
     eyebrow: 'About the Chamber',
-    title: 'Shirsath & Advocates',
+    title: 'About Shirsath & Advocates',
     lead: 'A factual overview of the chamber’s professional identity, structured approach to legal proceedings, and commitment to clear communication.',
     sections: [
       {
@@ -647,17 +647,17 @@ export const en: SiteContent = {
       office: {
         title: 'Shirsath & Advocates | Office in Dhule',
         description:
-          'Office location and correspondence particulars for Shirsath & Advocates in Dhule, Maharashtra.',
+          'Verified-pending office location, map reference, correspondence channels, and consultation particulars for Shirsath & Advocates in Dhule, Maharashtra.',
       },
       contact: {
         title: 'Contact | Shirsath & Advocates',
         description:
-          'Written enquiry and chamber contact details for Shirsath & Advocates in Dhule, Maharashtra.',
+          'Submit a written chamber enquiry and review correspondence instructions and office particulars for Shirsath & Advocates in Dhule, Maharashtra.',
       },
       declaration: {
         title: 'Professional Declaration | Shirsath & Advocates',
         description:
-          'Professional declaration and informational scope notice for Shirsath & Advocates, Dhule, Maharashtra.',
+          'Statutory declaration and informational boundary notice confirming no legal solicitation or advocate-client relationship by Shirsath & Advocates.',
       },
     },
   },

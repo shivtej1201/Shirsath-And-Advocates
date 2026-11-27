@@ -4,7 +4,11 @@ import { ArrowRight, Clock, Compass, ExternalLink, Mail, MapPin, Phone } from 'l
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from '@/lib/seo';
 import { isValidLocale, localizedPath } from '@/lib/utils';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
@@ -56,10 +60,18 @@ export default async function OfficePage({
   return (
     <>
       <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: breadcrumbs.home, path: homePath },
-          { name: breadcrumbs.office, path: officePath },
-        ])}
+        data={[
+          buildWebPageJsonLd({
+            locale,
+            subpath: 'office',
+            title: content.seo.pages.office.title,
+            description: content.seo.pages.office.description,
+          }),
+          buildBreadcrumbJsonLd([
+            { name: breadcrumbs.home, path: homePath },
+            { name: breadcrumbs.office, path: officePath },
+          ]),
+        ]}
       />
 
       <Section surface="ivory" spacing="hero">
