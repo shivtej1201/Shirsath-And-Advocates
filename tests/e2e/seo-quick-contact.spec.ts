@@ -7,15 +7,24 @@ test.describe('Practice-Location SEO, Pending Approval Gating & Quick Contact', 
     });
   });
 
-  test('Verified Dhule practice-location and district hub display correct advocate coverage and Quick Contact without unverified tel/mailto', async ({
+  test('Verified Dhule practice-location pages pass canonical/hreflang/JSON-LD and Quick Contact renders without unverified tel/mailto', async ({
     page,
+    request,
     isMobile,
   }) => {
     test.skip(isMobile, 'Desktop SEO + Quick Contact context verification');
 
+    const legacyRes = await request.get('/en/criminal-lawyers-in-dhule/', { maxRedirects: 0 });
+    expect(legacyRes.status()).toBe(308);
+    expect(legacyRes.headers().location).toMatch(/\/criminal-lawyers-in-dhule\/$/);
+
     await page.goto('/criminal-lawyers-in-dhule/');
     await expect(page.locator('h1')).toContainText('Criminal Lawyers in Dhule');
     await expect(page.getByText('Adv. Chandan D. Shirsath').first()).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+    const jsonLdText = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(jsonLdText.join(' ')).toContain('Dhule');
+    expect(jsonLdText.join(' ')).not.toContain('Pune');
 
     const trigger = page.getByRole('button', { name: 'Quick Contact' });
     await expect(trigger).toBeVisible();
@@ -48,16 +57,43 @@ test.describe('Practice-Location SEO, Pending Approval Gating & Quick Contact', 
     await expect(modal).toBeHidden();
   });
 
-  test('Pending-review regional pages render non-indexable status without attributing unverified coverage', async ({
+  test('Pending-review regional pages remain non-indexable and unapproved taluka doorway URLs return 404', async ({
     page,
+    request,
     isMobile,
   }) => {
     test.skip(isMobile, 'Desktop non-indexable regional approval verification');
 
-    for (const pendingPath of ['/areas-served/pune/', '/criminal-lawyers-in-pune/', '/mr/areas-served/nashik/']) {
+    const sitemapXml = await (await request.get('/sitemap.xml')).text();
+
+    for (const pendingPath of [
+      '/areas-served/pune/',
+      '/areas-served/nashik/',
+      '/areas-served/nandurbar/',
+      '/criminal-lawyers-in-pune/',
+      '/criminal-lawyers-in-nashik/',
+      '/criminal-lawyers-in-nandurbar/',
+      '/mr/areas-served/nashik/',
+      '/mr/criminal-lawyers-in-pune/',
+    ]) {
       await page.goto(pendingPath);
       const robotsAttr = await page.locator('meta[name="robots"]').first().getAttribute('content');
       expect(robotsAttr, `noindex required on unapproved route ${pendingPath}`).toContain('noindex');
+      expect(sitemapXml, `Pending route excluded from sitemap: ${pendingPath}`).not.toContain(
+        pendingPath
+      );
+    }
+
+    for (const unapprovedTalukaPath of [
+      '/criminal-lawyers-in-haveli/',
+      '/criminal-lawyers-in-sakri/',
+      '/criminal-lawyers-in-malegaon/',
+      '/criminal-lawyers-in-shahada/',
+      '/mr/criminal-lawyers-in-haveli/',
+    ]) {
+      const res = await page.goto(unapprovedTalukaPath);
+      expect(res?.status(), `Unapproved taluka returns 404: ${unapprovedTalukaPath}`).toBe(404);
+      expect(sitemapXml).not.toContain(unapprovedTalukaPath);
     }
 
     await page.goto('/criminal-lawyers-in-pune/');

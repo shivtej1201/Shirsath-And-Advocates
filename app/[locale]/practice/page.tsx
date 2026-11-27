@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
 import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import { getAreasServedCopy } from '@/lib/location-directory';
 import { isValidLocale, localizedPath } from '@/lib/utils';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
@@ -41,6 +42,7 @@ export default async function PracticeIndexPage({
 
   const content = getContent(locale);
   const { practice, breadcrumbs } = content;
+  const areasCopy = getAreasServedCopy(locale);
   const homePath = localizedPath(locale);
   const practicePath = localizedPath(locale, 'practice');
 
@@ -101,6 +103,13 @@ export default async function PracticeIndexPage({
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-6 lg:col-span-5 lg:justify-end">
+            <Link
+              href={localizedPath(locale, 'areas-served')}
+              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+            >
+              {areasCopy.breadcrumbLabel}
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
             <Link
               href={localizedPath(locale, 'advocate')}
               className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"

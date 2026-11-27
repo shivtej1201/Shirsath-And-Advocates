@@ -1,23 +1,33 @@
 import matrix from '@/content/approval-matrix.json';
 import { getContent } from '@/content';
-import { practiceLocationEn, type PracticeLocationCopy, type PracticeLocationPendingUi } from '@/content/practice-location/en';
+import {
+  practiceLocationEn,
+  type PracticeLocationCopy,
+  type PracticeLocationPendingUi,
+} from '@/content/practice-location/en';
 import { practiceLocationMr } from '@/content/practice-location/mr';
-
-export type { PracticeLocationCopy, PracticeLocationPendingUi };
 import type { Locale, PracticeSlug } from '@/lib/constants';
 import {
+  getAllCoverages,
+  getMatrixAdvocates,
   getVerifiedAdvocatesForCoverage,
   type VerifiedAdvocateCoverageProfile,
 } from '@/lib/advocate-directory';
 import {
+  evaluatePracticeLocationIndexability,
+  type IndexationState,
+  type RouteHttpBehavior,
+} from '@/lib/indexation-validator';
+import {
   getDistrictBySlug,
-  isApprovedPublished,
-  isDistrictIndexable,
+  getDistrictRecordBySlug,
   type DistrictSlug,
   type EditorialStatus,
   type ResolvedDistrict,
 } from '@/lib/location-directory';
 import { localizedPath } from '@/lib/utils';
+
+export type { PracticeLocationCopy, PracticeLocationPendingUi };
 
 export interface MatrixPracticeLocationRecord {
   slug: string;
@@ -39,6 +49,10 @@ export interface PracticeLocationEntry {
   locationSlug: string;
   editorialStatus: EditorialStatus;
   approved: boolean;
+  indexationState: IndexationState;
+  httpBehavior: RouteHttpBehavior;
+  availableLocales: Locale[];
+  validationReasons: string[];
   isIndexable: boolean;
   verifiedAdvocates: VerifiedAdvocateCoverageProfile[];
   copy: PracticeLocationCopy | null;
@@ -68,13 +82,15 @@ export function getPracticeLocationEntry(
   locale: Locale,
   slug: string
 ): PracticeLocationEntry | undefined {
-  const record = getAllPracticeLocationRecords().find((item) => item.slug === slug);
+  const allRecords = getAllPracticeLocationRecords();
+  const record = allRecords.find((item) => item.slug === slug);
   if (!record) {
     return undefined;
   }
 
   const district = getDistrictBySlug(locale, record.districtSlug);
-  if (!district) {
+  const districtRecord = getDistrictRecordBySlug(record.districtSlug);
+  if (!district || !districtRecord) {
     return undefined;
   }
 
@@ -86,20 +102,40 @@ export function getPracticeLocationEntry(
     return undefined;
   }
 
+  const coverages = getAllCoverages();
+  const advocatesById = new Map(getMatrixAdvocates().map((item) => [item.id, item]));
   const verifiedAdvocates = getVerifiedAdvocatesForCoverage({
     locale,
     districtSlug: record.districtSlug,
+    citySlug: record.locationSlug,
     practiceAreaSlug: record.practiceAreaSlug,
   });
 
-  const bundle = getPracticeLocationBundle(locale);
-  const copy = bundle.pages[record.slug] ?? null;
+  const enCopy = practiceLocationEn.pages[record.slug] ?? null;
+  const mrCopy = practiceLocationMr.pages[record.slug] ?? null;
 
-  const isIndexable =
-    isApprovedPublished(record.editorialStatus, record.approved) &&
-    isDistrictIndexable(record.districtSlug) &&
-    verifiedAdvocates.length > 0 &&
-    Boolean(copy);
+  const publishedPeerSlugs = allRecords
+    .filter((item) => item.slug !== record.slug && item.approved && item.editorialStatus === 'published')
+    .map((item) => item.slug);
+  const peerEnCopies = publishedPeerSlugs
+    .map((peerSlug) => practiceLocationEn.pages[peerSlug])
+    .filter((item): item is PracticeLocationCopy => Boolean(item));
+  const peerMrCopies = publishedPeerSlugs
+    .map((peerSlug) => practiceLocationMr.pages[peerSlug])
+    .filter((item): item is PracticeLocationCopy => Boolean(item));
+
+  const evaluation = evaluatePracticeLocationIndexability({
+    record,
+    districtRecord,
+    coverages,
+    advocatesById,
+    enCopy,
+    mrCopy,
+    peerEnCopies,
+    peerMrCopies,
+  });
+
+  const localizedCopy = locale === 'mr' ? mrCopy : enCopy;
 
   return {
     slug: record.slug,
@@ -111,9 +147,13 @@ export function getPracticeLocationEntry(
     locationSlug: record.locationSlug,
     editorialStatus: record.editorialStatus,
     approved: record.approved,
-    isIndexable,
+    indexationState: evaluation.state,
+    httpBehavior: evaluation.httpBehavior,
+    availableLocales: evaluation.availableLocales,
+    validationReasons: evaluation.reasons,
+    isIndexable: evaluation.indexable,
     verifiedAdvocates,
-    copy,
+    copy: localizedCopy,
   };
 }
 

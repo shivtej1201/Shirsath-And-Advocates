@@ -116,6 +116,7 @@ describe('SEO metadata, structured data, sitemap, and robots', () => {
 
     // 7 static*2 + 6 practice*2 + 1 areas-served*2 + 1 dhule-hub*2 + 4 dhule-seo*2 = 38 URLs
     expect(urls).toHaveLength(38);
+    expect(new Set(urls).size).toBe(38);
     expect(urls.some((u) => u.includes('/en/'))).toBe(false);
     expect(urls).toContain('https://shirsathadvocates.in/');
     expect(urls).toContain('https://shirsathadvocates.in/mr/');

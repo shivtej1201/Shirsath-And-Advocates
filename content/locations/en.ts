@@ -127,7 +127,7 @@ export const areasServedEn: AreasServedContent = {
       judicialContext:
         'Coverage across Pune City and surrounding talukas remains in pending review and is not published as active chamber representation.',
       talukaNames: {
-        'pune-city': 'Pune City',
+        pune: 'Pune',
         haveli: 'Haveli',
         maval: 'Maval',
         mulshi: 'Mulshi',

@@ -14,6 +14,7 @@ export interface PageMetadataInput {
   title: string;
   description: string;
   noIndex?: boolean;
+  availableLocales?: Locale[];
 }
 
 export function buildAbsoluteUrl(path: string): string {
@@ -28,6 +29,7 @@ export function buildPageMetadata({
   title,
   description,
   noIndex = false,
+  availableLocales = ['en', 'mr'],
 }: PageMetadataInput): Metadata {
   const canonicalPath = localizedPath(locale, subpath);
   const enPath = localizedPath('en', subpath);
@@ -36,16 +38,27 @@ export function buildPageMetadata({
   const ogImageUrl = buildAbsoluteUrl(SITE_CONFIG.defaultOgImage);
   const allowIndex = !noIndex && isIndexingAllowed();
 
+  const hasEn = availableLocales.includes('en');
+  const hasMr = availableLocales.includes('mr');
+  const languages: Record<string, string> = {};
+  if (hasEn) {
+    languages['en-IN'] = buildAbsoluteUrl(enPath);
+  }
+  if (hasMr) {
+    languages['mr-IN'] = buildAbsoluteUrl(mrPath);
+  }
+  if (hasEn) {
+    languages['x-default'] = buildAbsoluteUrl(enPath);
+  } else if (hasMr) {
+    languages['x-default'] = buildAbsoluteUrl(mrPath);
+  }
+
   return {
     title,
     description,
     alternates: {
       canonical: canonicalUrl,
-      languages: {
-        'en-IN': buildAbsoluteUrl(enPath),
-        'mr-IN': buildAbsoluteUrl(mrPath),
-        'x-default': buildAbsoluteUrl(enPath),
-      },
+      languages,
     },
     openGraph: {
       title,

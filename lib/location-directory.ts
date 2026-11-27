@@ -1,7 +1,9 @@
 import matrix from '@/content/approval-matrix.json';
 import { areasServedEn, type AreasServedContent, type DistrictLocalizedCopy } from '@/content/locations/en';
 import { areasServedMr } from '@/content/locations/mr';
+import type { AdvocateCoverage, MatrixAdvocateRecord } from '@/lib/advocate-directory';
 import type { Locale } from '@/lib/constants';
+import { evaluateDistrictIndexability, type IndexationState } from '@/lib/indexation-validator';
 import { localizedPath } from '@/lib/utils';
 
 export type EditorialStatus = 'draft' | 'pending_review' | 'approved' | 'published';
@@ -20,6 +22,7 @@ export interface ResolvedDistrict {
   editorialStatus: EditorialStatus;
   approved: boolean;
   isIndexable: boolean;
+  indexationState: IndexationState;
   hubHref: string;
   name: string;
   stateName: string;
@@ -56,26 +59,48 @@ export function getAllDistrictSlugs(): DistrictSlug[] {
   return getAllDistrictRecords().map((d) => d.slug);
 }
 
+export function getDistrictRecordBySlug(slug: string): MatrixDistrictRecord | undefined {
+  return getAllDistrictRecords().find((d) => d.slug === slug);
+}
+
 export function isDistrictIndexable(slug: string): boolean {
-  const record = getAllDistrictRecords().find((d) => d.slug === slug);
-  return record ? isApprovedPublished(record.editorialStatus, record.approved) : false;
+  const record = getDistrictRecordBySlug(slug);
+  if (!record) {
+    return false;
+  }
+  const advocatesById = new Map(
+    (matrix.advocates as MatrixAdvocateRecord[]).map((item) => [item.id, item])
+  );
+  return evaluateDistrictIndexability({
+    district: record,
+    coverages: matrix.coverages as AdvocateCoverage[],
+    advocatesById,
+  }).indexable;
 }
 
 export function getDistrictBySlug(locale: Locale, slug: string): ResolvedDistrict | undefined {
-  const record = getAllDistrictRecords().find((d) => d.slug === slug);
+  const record = getDistrictRecordBySlug(slug);
   if (!record) {
     return undefined;
   }
 
   const copyPack = getAreasServedCopy(locale);
   const localized: DistrictLocalizedCopy = copyPack.districts[record.slug];
-  const indexable = isApprovedPublished(record.editorialStatus, record.approved);
+  const advocatesById = new Map(
+    (matrix.advocates as MatrixAdvocateRecord[]).map((item) => [item.id, item])
+  );
+  const evaluation = evaluateDistrictIndexability({
+    district: record,
+    coverages: matrix.coverages as AdvocateCoverage[],
+    advocatesById,
+  });
 
   return {
     slug: record.slug,
     editorialStatus: record.editorialStatus,
     approved: record.approved,
-    isIndexable: indexable,
+    isIndexable: evaluation.indexable,
+    indexationState: evaluation.state,
     hubHref: localizedPath(locale, `areas-served/${record.slug}`),
     name: localized.name,
     stateName: localized.stateName,

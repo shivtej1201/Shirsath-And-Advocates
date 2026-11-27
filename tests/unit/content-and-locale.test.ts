@@ -105,6 +105,19 @@ describe('Bilingual content, structural parity, and compliance checks', () => {
   });
 
   it('contains zero prohibited promotional or advertising-style claims', () => {
+    const strictRegexTerms = [
+      /\bbest\b/i,
+      /\btop\b/i,
+      /\bno\.?\s*1\b/i,
+      /\bleading\b/i,
+      /\bcheapest\b/i,
+      /\baffordable\b/i,
+      /\btrusted\b/i,
+      /\bguaranteed\b/i,
+      /\bwinning\b/i,
+      /\bsuccess\s+rate\b/i,
+      /\bresults\b/i,
+    ];
     for (const bundle of [
       getContent('en'),
       getContent('mr'),
@@ -116,6 +129,9 @@ describe('Bilingual content, structural parity, and compliance checks', () => {
       const serialized = JSON.stringify(bundle).toLowerCase();
       for (const phrase of BANNED_PROMOTIONAL_PHRASES) {
         expect(serialized).not.toContain(phrase);
+      }
+      for (const pattern of strictRegexTerms) {
+        expect(pattern.test(serialized), `Prohibited term matched ${pattern}`).toBe(false);
       }
     }
   });

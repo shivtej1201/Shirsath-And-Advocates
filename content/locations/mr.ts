@@ -91,7 +91,7 @@ export const areasServedMr: AreasServedContent = {
       judicialContext:
         'पुणे शहर आणि परिसरातील तालुक्यांचे कामकाज अद्याप पुनरावलोकनाधीन असून सक्रिय सेवा क्षेत्र म्हणून प्रकाशित केलेले नाही.',
       talukaNames: {
-        'pune-city': 'पुणे शहर',
+        pune: 'पुणे',
         haveli: 'हवेली',
         maval: 'मावळ',
         mulshi: 'मुळशी',

@@ -55,6 +55,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Approved + Published Practice + Location pages only (single source of truth)
   for (const pageEntry of getIndexablePracticeLocationEntries('en')) {
+    if (!pageEntry.isIndexable || !pageEntry.availableLocales.includes('mr')) {
+      continue;
+    }
     pushBilingualPair(pageEntry.slug, 'monthly', 0.85);
   }
 

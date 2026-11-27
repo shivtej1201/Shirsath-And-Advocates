@@ -31,7 +31,7 @@ export async function generateMetadata({
     return {};
   }
   const entry = getPracticeLocationEntry(locale, seoSlug);
-  if (!entry) {
+  if (!entry || entry.httpBehavior === '404_NOT_FOUND') {
     return {};
   }
 
@@ -44,6 +44,7 @@ export async function generateMetadata({
     title,
     description,
     noIndex: !entry.isIndexable,
+    availableLocales: entry.availableLocales,
   });
 }
 
@@ -58,7 +59,7 @@ export default async function DynamicPracticeLocationRoute({
   }
 
   const entry = getPracticeLocationEntry(locale, seoSlug);
-  if (!entry) {
+  if (!entry || entry.httpBehavior === '404_NOT_FOUND') {
     notFound();
   }
 
