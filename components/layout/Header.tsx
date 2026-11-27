@@ -16,7 +16,7 @@ export function Header({ content }: HeaderProps) {
   const homeHref = localizedPath(locale);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-charcoal/12 bg-ivory/98 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-charcoal/12 bg-ivory">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-charcoal focus:px-4 focus:py-2 focus:text-sm focus:text-ivory"
@@ -57,6 +57,7 @@ export function Header({ content }: HeaderProps) {
             <MobileMenu
               locale={locale}
               navigation={navigation}
+              areasServedLabel={footer.areasServedLinkLabel}
               declarationLabel={footer.declarationLinkLabel}
               brandName={brand.name}
               openLabel={brand.openMenuLabel}

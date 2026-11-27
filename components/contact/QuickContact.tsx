@@ -32,8 +32,9 @@ export function QuickContact({ locale, copy }: QuickContactProps) {
   return (
     <>
       <div
-        className="fixed right-4 z-40 sm:right-6"
-        style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
+        data-quick-contact="true"
+        className="fixed right-3.5 z-40 sm:right-6"
+        style={{ bottom: 'calc(0.875rem + env(safe-area-inset-bottom, 0px))' }}
       >
         <button
           ref={triggerRef}
@@ -41,7 +42,7 @@ export function QuickContact({ locale, copy }: QuickContactProps) {
           onClick={() => setOpenedForPath(pathname)}
           aria-haspopup="dialog"
           aria-expanded={isOpen}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-gold/70 bg-charcoal px-4 py-2 font-sans text-xs font-medium tracking-wide text-ivory shadow-sm transition-colors duration-200 hover:border-gold hover:bg-charcoal/95 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold motion-reduce:transition-none"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-gold/70 bg-charcoal px-3.5 py-2 font-sans text-xs font-medium tracking-wide text-ivory shadow-sm transition-colors duration-200 hover:border-gold hover:bg-charcoal/95 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold motion-reduce:transition-none sm:px-4"
         >
           <Mail aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-gold" />
           <span>{copy.pillLabel}</span>

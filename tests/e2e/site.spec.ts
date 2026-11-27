@@ -41,7 +41,7 @@ const INDEXABLE_ROUTES = [
   { path: '/mr/property-lawyers-in-dhule/', altPath: '/property-lawyers-in-dhule/', lang: 'mr-IN' },
 ];
 
-const BREAKPOINTS = [320, 360, 375, 390, 430, 768, 1024, 1280, 1440];
+const BREAKPOINTS = [320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440];
 
 test.describe('Shirsath & Advocates E2E Flows', () => {
   test.beforeEach(async ({ page }) => {
@@ -104,13 +104,43 @@ test.describe('Shirsath & Advocates E2E Flows', () => {
     expect(page.url()).not.toContain('/en/');
   });
 
-  test('Test 4: Mobile menu opens, locks background scroll, escapes, and navigates cleanly', async ({
+  test('Test 4: Mobile header fits 320-414px EN/MR without clipping, traps drawer focus, covers Quick Contact, and closes cleanly', async ({
     page,
     isMobile,
   }) => {
     test.skip(!isMobile, 'Mobile drawer only visible on small viewports');
 
-    await page.goto('/');
+    for (const width of [320, 360, 375, 390, 414]) {
+      for (const path of ['/', '/mr/']) {
+        await page.setViewportSize({ width, height: 680 });
+        await page.goto(path);
+
+        const headerState = await page.evaluate(() => {
+          const header = document.querySelector('header');
+          const headerRect = header?.getBoundingClientRect();
+          const brandTitle = header?.querySelector('a span span:first-child');
+          const menuBtn = header?.querySelector('button');
+          const qcBtn = document.querySelector('button[aria-haspopup="dialog"]');
+          const qcRect = qcBtn?.getBoundingClientRect();
+
+          return {
+            overflow: document.documentElement.scrollWidth > window.innerWidth,
+            brandClipped: brandTitle ? brandTitle.scrollWidth > brandTitle.clientWidth + 1 : true,
+            menuRect: menuBtn ? menuBtn.getBoundingClientRect() : null,
+            qcOverlapsHeader: Boolean(qcRect && headerRect && qcRect.top < headerRect.bottom),
+          };
+        });
+
+        expect(headerState.overflow, `No header overflow at ${width}px (${path})`).toBe(false);
+        expect(headerState.brandClipped, `No brand clipping at ${width}px (${path})`).toBe(false);
+        expect(headerState.qcOverlapsHeader, `Quick Contact below header at ${width}px (${path})`).toBe(false);
+        expect(headerState.menuRect?.width ?? 0).toBeGreaterThanOrEqual(44);
+        expect(headerState.menuRect?.height ?? 0).toBeGreaterThanOrEqual(44);
+      }
+    }
+
+    await page.setViewportSize({ width: 320, height: 680 });
+    await page.goto('/practice/civil-law/');
     const menuButton = page.getByRole('button', { name: 'Open navigation menu' });
     await expect(menuButton).toBeVisible();
 
@@ -119,14 +149,41 @@ test.describe('Shirsath & Advocates E2E Flows', () => {
     await expect(drawer).toBeVisible();
     await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
 
+    // Drawer covers full viewport height (not trapped in 80px header container)
+    const drawerMetrics = await drawer.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return { height: Math.round(r.height), viewportHeight: window.innerHeight };
+    });
+    expect(drawerMetrics.height).toBeGreaterThanOrEqual(drawerMetrics.viewportHeight - 2);
+
+    // Nested /practice/civil-law/ highlights Practice inside mobile drawer
+    await expect(drawer.locator('a[aria-current="page"]')).toHaveAttribute('href', '/practice/');
+
+    // Focus stays trapped strictly inside open drawer across Tab and Shift+Tab
+    for (let i = 0; i < 12; i += 1) {
+      await page.keyboard.press('Tab');
+      const insideDrawer = await drawer.evaluate((el) => el.contains(document.activeElement));
+      expect(insideDrawer, `Tab stop ${i + 1} remains inside mobile drawer`).toBe(true);
+    }
+
+    // Escape closes drawer and returns focus cleanly to trigger button
     await page.keyboard.press('Escape');
     await expect(drawer).toBeHidden();
+    await expect(menuButton).toBeFocused();
     await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
 
+    // Language switcher inside drawer switches EN <-> MR and closes drawer
     await menuButton.click();
     await expect(drawer).toBeVisible();
-    await drawer.getByRole('link', { name: 'Practice' }).click();
-    await expect(page).toHaveURL(/\/practice\/$/);
+    await drawer.getByRole('link', { name: 'मराठी', exact: true }).click();
+    await expect(page).toHaveURL(/\/mr\/practice\/civil-law\/$/);
+    await expect(drawer).toBeHidden();
+
+    // Navigation click closes drawer cleanly
+    await page.getByRole('button', { name: 'नेव्हिगेशन मेनू उघडा' }).click();
+    await expect(drawer).toBeVisible();
+    await drawer.getByRole('link', { name: 'कार्यालय' }).click();
+    await expect(page).toHaveURL(/\/mr\/office\/$/);
     await expect(drawer).toBeHidden();
   });
 
