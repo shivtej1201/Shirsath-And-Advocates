@@ -60,7 +60,7 @@ test.describe('Master Task & US-12 Full Indexation & Advocate Mapping Verificati
     const sitemapLocs = Array.from(sitemapXml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)).map((m) =>
       new URL(m[1].trim()).pathname
     );
-    expect(sitemapLocs).toHaveLength(152);
+    expect(sitemapLocs).toHaveLength(620);
     const sitemapSet = new Set(sitemapLocs);
 
     for (const entry of CITYWISE_PATHS) {

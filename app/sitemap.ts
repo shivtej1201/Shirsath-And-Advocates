@@ -3,6 +3,7 @@ import { LOCALES, PRACTICE_SLUGS, STATIC_PAGE_PATHS, getSiteUrl } from '@/lib/co
 import { getPublishedTeamMembers } from '@/lib/advocate-directory';
 import { getPublishedDistricts, getPublishedServiceLocations } from '@/lib/location-directory';
 import { getIndexablePracticeLocationEntries } from '@/lib/practice-directory';
+import { getIndexableServiceLocationMatrixEntries } from '@/lib/service-location-matrix';
 import { localizedPath } from '@/lib/utils';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -88,6 +89,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       continue;
     }
     pushBilingualPair(pageEntry.slug, 'monthly', 0.85);
+  }
+
+  // Approved + Verified Service x Location pages (/practice/<service>/<location>/)
+  for (const matrixEntry of getIndexableServiceLocationMatrixEntries('en')) {
+    if (!matrixEntry.isIndexable || matrixEntry.excluded) {
+      continue;
+    }
+    pushBilingualPair(matrixEntry.subpath, 'monthly', 0.85);
   }
 
   return entries;

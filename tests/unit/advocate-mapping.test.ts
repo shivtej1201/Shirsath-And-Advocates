@@ -129,6 +129,8 @@ describe('Advocate Mapping, Owner Source of Truth & WhatsApp Quick Connect', () 
       { from: 'https://shirsathadvocates.in/mr/advocates/chandan-shirsath/', to: 'https://shirsathadvocates.in/mr/advocates/chandan-d-shirsath/' },
       { from: 'https://shirsathadvocates.in/areas-served/pune/pune-city/', to: 'https://shirsathadvocates.in/areas-served/pune/pune/' },
       { from: 'https://shirsathadvocates.in/mr/areas-served/pune/pune-city/', to: 'https://shirsathadvocates.in/mr/areas-served/pune/pune/' },
+      { from: 'https://shirsathadvocates.in/practice/criminal-law/pune-city/', to: 'https://shirsathadvocates.in/practice/criminal-law/pune/' },
+      { from: 'https://shirsathadvocates.in/mr/practice/civil-law/pune-city/', to: 'https://shirsathadvocates.in/mr/practice/civil-law/pune/' },
     ];
     for (const item of redirects) {
       const res = proxy(new NextRequest(new URL(item.from)));

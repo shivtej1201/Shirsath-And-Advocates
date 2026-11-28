@@ -136,6 +136,12 @@ async function main() {
     const matrix = JSON.parse(
       fs.readFileSync(path.join(process.cwd(), 'content', 'approval-matrix.json'), 'utf8')
     );
+    const locationToDistrict = new Map();
+    for (const d of matrix.districts || []) {
+      for (const t of d.talukas || []) {
+        locationToDistrict.set(t, d.slug);
+      }
+    }
     const matrixViolations = [];
     for (const dist of matrix.districts) {
       if (!dist.approved || dist.editorialStatus !== 'published') {
@@ -323,7 +329,15 @@ async function main() {
         'अ‍ॅड. युगंधरा गाडगे',
       ]);
       const distMatch = routePath.match(/(?:areas-served\/|-in-)(dhule|nashik|pune|nandurbar)(?:\/|$)/);
-      const expectedAdvName = distMatch ? expectedAdvByDistrict[distMatch[1]] : null;
+      const svcLocMatch = routePath.match(
+        /^\/(?:mr\/)?practice\/(?:civil-law|criminal-law|family-law|property-law|legal-drafting|banking-finance)\/([^/]+)\/$/
+      );
+      const resolvedDistrictSlug = distMatch
+        ? distMatch[1]
+        : svcLocMatch
+          ? locationToDistrict.get(svcLocMatch[1]) || null
+          : null;
+      const expectedAdvName = resolvedDistrictSlug ? expectedAdvByDistrict[resolvedDistrictSlug] : null;
       const expectedFirmName = lang === 'mr-IN' ? 'शिरसाठ अँड असोसिएट्स' : 'Shirsath & Associates';
       for (const raw of snap.jsonLdRaw) {
         if (/AggregateRating|"Review"|"@type":\s*"Award"|"@type":\s*"Rating"|"email"|"hasCredential"/i.test(raw)) {

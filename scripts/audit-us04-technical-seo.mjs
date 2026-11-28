@@ -169,6 +169,12 @@ async function main() {
       .filter((a) => a.verified === true && a.approvedForPublication === true && a.approvedForIndexing === true)
       .map((a) => `${a.district}:${a.location}`)
   );
+  const locationToDistrict = new Map();
+  for (const dist of matrix.districts || []) {
+    for (const locSlug of dist.talukas || []) {
+      locationToDistrict.set(locSlug, dist.slug);
+    }
+  }
 
   let server = null;
   if (!SKIP_SERVER_SPAWN) {
@@ -407,7 +413,7 @@ async function main() {
 
     for (const sitemapEntry of sitemapEntries) {
       const routePath = normalizePath(new URL(sitemapEntry.loc).pathname);
-      const response = await page.goto(`${BASE_URL}${routePath}`, { waitUntil: 'networkidle' });
+      const response = await page.goto(`${BASE_URL}${routePath}`, { waitUntil: 'load' });
       const status = response?.status() ?? 0;
       recordStatus(status);
 
@@ -599,6 +605,9 @@ async function main() {
               const areaJson = JSON.stringify(node.areaServed || '');
               const locMatch = routePath.match(/^\/(?:mr\/)?areas-served\/(dhule|nashik|pune|nandurbar)\/(?:([^/]+)\/)?$/);
               const pdMatch = routePath.match(/-in-(dhule|nashik|pune|nandurbar)\/$/);
+              const svcLocMatch = routePath.match(
+                /^\/(?:mr\/)?practice\/(?:civil-law|criminal-law|family-law|property-law|legal-drafting|banking-finance)\/([^/]+)\/$/
+              );
               if (locMatch) {
                 const [, distSlug, locSlug] = locMatch;
                 if (locSlug && !approvedLocationSet.has(`${distSlug}:${locSlug}`)) {
@@ -609,6 +618,14 @@ async function main() {
               } else if (pdMatch) {
                 const [, distSlug] = pdMatch;
                 if (!new RegExp(distSlug, 'i').test(areaJson) && !/[\u0900-\u097F]/.test(areaJson)) {
+                  structuredDataErrors.push(`${routePath} ${t} areaServed missing approved district ${distSlug}`);
+                }
+              } else if (svcLocMatch) {
+                const [, locSlug] = svcLocMatch;
+                const distSlug = locationToDistrict.get(locSlug);
+                if (!distSlug || !approvedLocationSet.has(`${distSlug}:${locSlug}`)) {
+                  structuredDataErrors.push(`${routePath} unapproved service-location route emitted ${t}`);
+                } else if (!new RegExp(distSlug, 'i').test(areaJson) && !/[\u0900-\u097F]/.test(areaJson)) {
                   structuredDataErrors.push(`${routePath} ${t} areaServed missing approved district ${distSlug}`);
                 }
               } else if (!/(?:Dhule|धुळे)/i.test(areaJson)) {

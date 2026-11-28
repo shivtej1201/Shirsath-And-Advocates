@@ -6,6 +6,7 @@ import {
 } from '@/lib/advocate-directory';
 import {
   getAllDistrictSlugs,
+  getAllServiceLocations,
   getDistrictBySlug,
   getServiceLocationBySlug,
   type DistrictSlug,
@@ -213,11 +214,24 @@ export function resolveContactContext(params: {
     }
   }
 
-  // 3. Check /practice/[slug]/
+  // 3. Check /practice/[slug]/ and /practice/[slug]/[location]/
   if (withoutLocale[0] === 'practice' && withoutLocale[1]) {
     const maybePractice = withoutLocale[1] as PracticeSlug;
     if ((PRACTICE_SLUGS as readonly string[]).includes(maybePractice)) {
       practiceAreaSlug = maybePractice;
+    }
+    if (withoutLocale[2]) {
+      const targetLocSlug = withoutLocale[2] === 'pune-city' ? 'pune' : withoutLocale[2];
+      const matchedLoc = getAllServiceLocations().find((loc) => loc.slug === targetLocSlug);
+      if (matchedLoc) {
+        districtSlug = matchedLoc.districtId;
+        resolvedLocationSlug = matchedLoc.slug;
+        resolvedLocationLabel =
+          locale === 'mr'
+            ? `${matchedLoc.nameMr}, ${matchedLoc.districtName.mr}`
+            : `${matchedLoc.name}, ${matchedLoc.districtName.en}`;
+        locationActiveVerified = Boolean(matchedLoc.activeServiceClaim && matchedLoc.indexable);
+      }
     }
   }
 

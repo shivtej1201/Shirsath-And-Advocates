@@ -1,6 +1,8 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { isIndexingAllowed } from './lib/constants';
+import { isIndexingAllowed, PRACTICE_SLUGS } from './lib/constants';
 import { normalizeRequestPathname } from './lib/utils';
+
+const VALID_PRACTICE_SLUGS = new Set<string>(PRACTICE_SLUGS);
 
 function applyRobotsHeader(response: NextResponse): NextResponse {
   if (!isIndexingAllowed()) {
@@ -24,6 +26,13 @@ function resolveCanonicalRedirectTarget(normalizedPathname: string): string {
   }
   if (normalizedPathname === '/mr/areas-served/pune/pune-city/') {
     return '/mr/areas-served/pune/pune/';
+  }
+  const practicePuneCityMatch = normalizedPathname.match(
+    /^(\/mr)?\/practice\/([^/]+)\/pune-city\/$/
+  );
+  if (practicePuneCityMatch && VALID_PRACTICE_SLUGS.has(practicePuneCityMatch[2])) {
+    const localePrefix = practicePuneCityMatch[1] ?? '';
+    return `${localePrefix}/practice/${practicePuneCityMatch[2]}/pune/`;
   }
   return normalizedPathname;
 }

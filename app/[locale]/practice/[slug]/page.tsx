@@ -4,7 +4,9 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContent, getPracticeArea, getRelatedPracticeAreas } from '@/content';
 import { LOCALES, PRACTICE_SLUGS } from '@/lib/constants';
+import { getAllDistricts } from '@/lib/location-directory';
 import { getPracticeLocationLinksForPractice } from '@/lib/practice-directory';
+import { getServiceLocationEntriesForService } from '@/lib/service-location-matrix';
 import {
   buildBreadcrumbJsonLd,
   buildNotFoundMetadata,
@@ -65,6 +67,8 @@ export default async function PracticeDetailPage({
   const { practice, breadcrumbs } = content;
   const relatedAreas = getRelatedPracticeAreas(locale, area.relatedSlugs);
   const regionalEntries = getPracticeLocationLinksForPractice(locale, area.slug);
+  const serviceLocationEntries = getServiceLocationEntriesForService(locale, area.slug);
+  const allDistricts = getAllDistricts(locale);
 
   const homePath = localizedPath(locale);
   const practicePath = localizedPath(locale, 'practice');
@@ -178,6 +182,71 @@ export default async function PracticeDetailPage({
                 {area.proceduralDisclaimer}
               </p>
             </article>
+
+            {serviceLocationEntries.length > 0 ? (
+              <article>
+                <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
+                  {locale === 'mr'
+                    ? `जिल्हा व तालुका स्तरावर ${area.title}`
+                    : `${area.title} Across Covered Locations`}
+                </h2>
+                <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
+                <p className="mt-3 max-w-[65ch] font-sans text-sm leading-relaxed text-muted">
+                  {locale === 'mr'
+                    ? `${area.title} कामाची जबाबदारी त्या-त्या जिल्ह्यातील नियुक्त वकिलांकडे आहे. प्रत्येक शहर व तालुक्यासाठी स्वतंत्र कार्यपद्धती, संबंधित न्यायालयीन संदर्भ आणि कागदपत्रांची माहिती खालीलप्रमाणे उपलब्ध आहे.`
+                    : `Every covered city and taluka for ${area.title} is handled by its mapped district advocate. Select a location below to review applicable forum context, document scrutiny notes, and direct enquiry channels.`}
+                </p>
+                <div className="mt-5 space-y-5">
+                  {allDistricts.map((district) => {
+                    const districtEntries = serviceLocationEntries.filter(
+                      (entry) => entry.districtSlug === district.slug
+                    );
+                    if (districtEntries.length === 0) {
+                      return null;
+                    }
+                    return (
+                      <div
+                        key={district.slug}
+                        className="border border-charcoal/14 bg-ivory/40 p-5"
+                      >
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <h3 className="font-serif text-lg font-medium text-charcoal">
+                            <Link
+                              href={district.hubHref}
+                              className="inline-flex min-h-[44px] items-center gap-1.5 underline decoration-gold/70 underline-offset-4 hover:text-gold-accessible"
+                            >
+                              <span>
+                                {district.name}, {district.stateName}
+                              </span>
+                              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-gold-accessible" />
+                            </Link>
+                          </h3>
+                          <span className="font-sans text-xs text-muted">
+                            {districtEntries[0]?.advocateName}
+                          </span>
+                        </div>
+                        <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                          {districtEntries.map((entry) => (
+                            <li key={entry.locationSlug}>
+                              <Link
+                                href={entry.href}
+                                className="group flex min-h-[44px] items-center justify-between border border-charcoal/12 bg-white px-3 py-2 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                              >
+                                <span>{entry.locationName}</span>
+                                <ArrowRight
+                                  aria-hidden="true"
+                                  className="h-3.5 w-3.5 shrink-0 text-gold-accessible transition-transform group-hover:translate-x-0.5"
+                                />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    );
+                  })}
+                </div>
+              </article>
+            ) : null}
 
             <div className="border-t border-charcoal/12 pt-6">
               <Link

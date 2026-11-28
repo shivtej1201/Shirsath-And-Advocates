@@ -100,6 +100,7 @@ async function main() {
     (a) => a.verified === true && a.approvedForPublication === true && a.approvedForIndexing === true
   );
   const approvedLocationSet = new Set(approvedLocations.map((a) => `${a.district}:${a.location}`));
+  const locationToDistrict = new Map(approvedLocations.map((a) => [a.location, a.district]));
 
   let server = null;
   if (!SKIP_SERVER_SPAWN) {
@@ -322,6 +323,9 @@ async function main() {
           const areaStr = JSON.stringify(node.areaServed || '');
           const locMatch = routePath.match(/^\/(?:mr\/)?areas-served\/(dhule|nashik|pune|nandurbar)\/(?:([^/]+)\/)?$/);
           const pdMatch = routePath.match(/-in-(dhule|nashik|pune|nandurbar)\/$/);
+          const svcLocMatch = routePath.match(
+            /^\/(?:mr\/)?practice\/(?:civil-law|criminal-law|family-law|property-law|legal-drafting|banking-finance)\/([^/]+)\/$/
+          );
           if (locMatch) {
             const [, distSlug, locSlug] = locMatch;
             if (locSlug && !approvedLocationSet.has(`${distSlug}:${locSlug}`)) {
@@ -336,6 +340,16 @@ async function main() {
             if (!new RegExp(distSlug, 'i').test(areaStr) && !/[\u0900-\u097F]/.test(areaStr)) {
               metrics.locationErrors += 1;
               criticalFailures.push(`MISSING_PRACTICE_DISTRICT_AREASERVED (${distSlug}): ${routePath}`);
+            }
+          } else if (svcLocMatch) {
+            const [, locSlug] = svcLocMatch;
+            const distSlug = locationToDistrict.get(locSlug);
+            if (!distSlug || !approvedLocationSet.has(`${distSlug}:${locSlug}`)) {
+              metrics.locationErrors += 1;
+              criticalFailures.push(`UNAPPROVED_SERVICE_LOC_AREASERVED: ${routePath}`);
+            } else if (!areaStr || areaStr === '""') {
+              metrics.locationErrors += 1;
+              criticalFailures.push(`MISSING_SERVICE_LOC_AREASERVED: ${routePath}`);
             }
           } else {
             const lowerAreaStr = areaStr.toLowerCase();
@@ -410,7 +424,7 @@ async function main() {
 
     await browser.close();
 
-    const expectedIndexableCount = 152;
+    const expectedIndexableCount = 620;
     if (indexableLocs.length !== expectedIndexableCount) {
       statusReasons.push(`Expected ${expectedIndexableCount} indexable URLs, audited ${indexableLocs.length}`);
     }

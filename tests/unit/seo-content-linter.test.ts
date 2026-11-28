@@ -4,7 +4,11 @@ import { getPublishedTeamMembers } from '@/lib/advocate-directory';
 import { LOCALES, SITE_CONFIG, getSiteUrl } from '@/lib/constants';
 import { getAreasServedCopy, getPublishedDistricts, getPublishedServiceLocations, getServiceLocationUi } from '@/lib/location-directory';
 import { getIndexablePracticeLocationEntries } from '@/lib/practice-directory';
-import { buildServiceLocationEntityGraph } from '@/lib/entities/entity-jsonld';
+import {
+  buildServiceLocationEntityGraph,
+  buildServiceLocationMatrixEntityGraph,
+} from '@/lib/entities/entity-jsonld';
+import { getIndexableServiceLocationMatrixEntries } from '@/lib/service-location-matrix';
 import {
   buildAdvocatePersonJsonLd,
   buildBreadcrumbJsonLd,
@@ -192,7 +196,7 @@ describe('seo-content-linter configurable rule engine', () => {
     expect(dupReport.errors.some((i) => i.ruleId === 'duplicate-h1')).toBe(true);
   });
 
-  it('passes all 110 indexable bilingual pages cleanly without SEO or content errors', () => {
+  it('passes all 620 indexable bilingual pages cleanly without SEO or content errors', () => {
     const snapshots: PageSeoSnapshot[] = [];
     const baseUrl = getSiteUrl();
 
@@ -451,12 +455,46 @@ describe('seo-content-linter configurable rule engine', () => {
           locationName
         );
       }
+
+      // All 234 Service × Location pages per locale (468 total)
+      for (const entry of getIndexableServiceLocationMatrixEntries(locale)) {
+        const graph = buildServiceLocationMatrixEntityGraph({
+          locale,
+          entry,
+          breadcrumbs: [
+            { name: content.breadcrumbs.home, path: homePath },
+            { name: content.breadcrumbs.practice, path: localizedPath(locale, 'practice') },
+            { name: entry.serviceTitle, path: entry.serviceHref },
+            { name: entry.locationName, path: entry.href },
+          ],
+        });
+
+        pushPage(
+          entry.subpath,
+          entry.seoTitle,
+          entry.seoDescription,
+          entry.h1,
+          [
+            entry.subtitle,
+            ...entry.introParagraphs,
+            ...entry.workItems,
+            entry.forumParagraph,
+            ...entry.recordsItems,
+            entry.recordsNote,
+            entry.advocateRoleParagraph,
+            entry.officeRelationNote,
+            ...entry.faqs.flatMap((faq) => [faq.question, faq.answer]),
+          ].join(' '),
+          graph,
+          `${entry.serviceTitle} ${entry.locationName}`
+        );
+      }
     }
 
     const report = lintSiteSnapshots(snapshots);
-    expect(report.totalPages).toBe(152);
+    expect(report.totalPages).toBe(620);
     expect(report.errors).toEqual([]);
     expect(report.warnings).toEqual([]);
     expect(report.passed).toBe(true);
-  });
+  }, 25_000);
 });

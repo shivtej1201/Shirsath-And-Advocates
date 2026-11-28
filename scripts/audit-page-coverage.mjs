@@ -145,6 +145,10 @@ async function main() {
       if (approvedLocationSet.has(`${dist.slug}:${locSlug}`)) {
         expectedIndexableSet.add(enLoc);
         expectedIndexableSet.add(mrLoc);
+        for (const pSlug of PRACTICE_SLUGS) {
+          expectedIndexableSet.add(`/practice/${pSlug}/${locSlug}/`);
+          expectedIndexableSet.add(`/mr/practice/${pSlug}/${locSlug}/`);
+        }
       } else {
         expectedNoindexSet.add(enLoc);
         expectedNoindexSet.add(mrLoc);
@@ -459,6 +463,7 @@ async function main() {
     const practicePagesCount = 2 + PRACTICE_SLUGS.length * 2;
     const practiceDistrictPagesCount =
       (activePracticeLocation.length + pendingPracticeLocation.length) * 2;
+    const serviceLocationPagesCount = PRACTICE_SLUGS.length * approvedLocationSet.size * 2;
 
     const report = {
       status: criticalFailures.length === 0 ? 'PASS' : 'FAIL',
@@ -476,6 +481,7 @@ async function main() {
       citywiseLocationPages: citywiseLocationPagesCount,
       practicePages: practicePagesCount,
       practiceDistrictPages: practiceDistrictPagesCount,
+      serviceLocationPages: serviceLocationPagesCount,
       metadataComplete: metadataCompleteCount,
       canonicalValid: canonicalValidCount,
       hreflangValid: hreflangValidCount,

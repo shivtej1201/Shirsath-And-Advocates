@@ -2,7 +2,6 @@ import { getContent } from '@/content';
 import {
   getPublishedTeamMembers,
   getTeamMembers,
-  getVerifiedAdvocatesForCoverage,
   type AdvocateTeamMember,
 } from '@/lib/advocate-directory';
 import {
@@ -13,7 +12,6 @@ import {
 import {
   getAllDistricts,
   getAllServiceLocations,
-  getDistrictRecordBySlug,
   getServiceDistricts,
   getTotalPlannedLocationsCount,
   type DistrictSlug,
@@ -22,6 +20,7 @@ import {
   getAllPracticeLocationSlugs,
   getPracticeLocationEntry,
 } from '@/lib/practice-directory';
+import { getAllServiceLocationMatrixEntries } from '@/lib/service-location-matrix';
 import { localizedPath } from '@/lib/utils';
 
 export type InventoryStatus =
@@ -45,6 +44,7 @@ export type InventoryPageType =
   | 'District Page'
   | 'Location Page'
   | 'Practice × District'
+  | 'Service × Location'
   | 'Legacy Redirect'
   | 'System / API'
   | 'Legal / Utility';
@@ -353,6 +353,30 @@ export function getMasterPageInventory(): MasterPageInventoryEntry[] {
     });
   });
 
+  const serviceLocationMatrix = getAllServiceLocationMatrixEntries('en');
+  serviceLocationMatrix.forEach((entry, index) => {
+    const isActive = entry.isIndexable && !entry.excluded;
+    entries.push({
+      id: `SVCLOC-${String(index + 1).padStart(3, '0')}`,
+      page: `${entry.serviceTitle} in ${entry.locationDisplay} (${entry.districtName})`,
+      enRoute: entry.enHref,
+      mrRoute: entry.mrHref,
+      type: 'Service × Location',
+      required: !entry.excluded,
+      exists: !entry.excluded,
+      contentStatus: isActive ? 'COMPLETE_EN_MR' : 'PENDING_NOTICE_EN_MR',
+      approved: entry.coverageVerified && !entry.excluded,
+      published: entry.coverageVerified && !entry.excluded,
+      indexable: isActive,
+      inSitemap: isActive,
+      schemaSummary: isActive
+        ? 'WebPage, BreadcrumbList, Service, AdministrativeArea, LegalService, Person, FAQPage'
+        : 'WebPage, BreadcrumbList',
+      status: entry.indexationState,
+      httpStatusExpected: entry.excluded ? 404 : 200,
+    });
+  });
+
   entries.push({
     id: 'RED-01',
     page: 'Legacy Single-Advocate Redirect (`/advocate/` -> `/advocates/chandan-d-shirsath/`)',
@@ -434,84 +458,36 @@ export function getMasterPageInventory(): MasterPageInventoryEntry[] {
 export function getFullPracticeLocationMatrix(): PracticeLocationMatrixRow[] {
   const enContent = getContent('en');
   const mrContent = getContent('mr');
-  const districts = getAllDistricts('en');
-  const allPracticeLocationSlugs = getAllPracticeLocationSlugs();
+  const matrixEntries = getAllServiceLocationMatrixEntries('en');
+  const entryByKey = new Map(matrixEntries.map((item) => [item.key, item]));
   const rows: PracticeLocationMatrixRow[] = [];
 
   for (const area of enContent.practice.areas) {
     const mrArea = mrContent.practice.areas.find((a) => a.slug === area.slug);
+    const areaEntries = matrixEntries.filter((e) => e.serviceSlug === area.slug);
 
-    for (const district of districts) {
-      const districtRecord = getDistrictRecordBySlug(district.slug);
-
-      for (const taluka of district.talukas) {
-        const matchedEntry = allPracticeLocationSlugs
-          .map((slug) => getPracticeLocationEntry('en', slug))
-          .find(
-            (entry) =>
-              entry &&
-              entry.practiceAreaSlug === area.slug &&
-              entry.district.slug === district.slug &&
-              entry.locationSlug === taluka.slug
-          );
-
-        const verifiedAdvocates = getVerifiedAdvocatesForCoverage({
-          locale: 'en',
-          districtSlug: district.slug,
-          citySlug: taluka.slug,
-          practiceAreaSlug: area.slug,
-        });
-
-        const coverageVerified =
-          Boolean(districtRecord?.approved) &&
-          districtRecord?.editorialStatus === 'published' &&
-          taluka.isActive &&
-          verifiedAdvocates.length > 0;
-
-        if (matchedEntry) {
-          rows.push({
-            practiceSlug: area.slug,
-            practiceTitleEn: area.title,
-            practiceTitleMr: mrArea?.title ?? area.title,
-            districtSlug: district.slug,
-            districtNameEn: district.name,
-            locationSlug: taluka.slug,
-            locationNameEn: taluka.name.replace(/\s*\(.*\)$/, ''),
-            isActiveTaluka: taluka.isActive,
-            dedicatedRouteSlug: matchedEntry.slug,
-            enRoute: localizedPath('en', matchedEntry.slug),
-            mrRoute: localizedPath('mr', matchedEntry.slug),
-            coverageVerified,
-            contentReady: Boolean(matchedEntry.copy),
-            approved: matchedEntry.approved,
-            published: matchedEntry.editorialStatus === 'published',
-            indexable: matchedEntry.isIndexable,
-            httpBehavior: matchedEntry.httpBehavior,
-            status: matchedEntry.indexationState,
-          });
-        } else {
-          rows.push({
-            practiceSlug: area.slug,
-            practiceTitleEn: area.title,
-            practiceTitleMr: mrArea?.title ?? area.title,
-            districtSlug: district.slug,
-            districtNameEn: district.name,
-            locationSlug: taluka.slug,
-            locationNameEn: taluka.name.replace(/\s*\(.*\)$/, ''),
-            isActiveTaluka: taluka.isActive,
-            dedicatedRouteSlug: null,
-            enRoute: null,
-            mrRoute: null,
-            coverageVerified,
-            contentReady: false,
-            approved: false,
-            published: false,
-            indexable: false,
-            httpBehavior: '404_NOT_FOUND',
-            status: coverageVerified ? 'NOT_REQUIRED' : 'PLANNED',
-          });
-        }
-      }
+    for (const item of areaEntries) {
+      const matched = entryByKey.get(`${area.slug}:${item.locationSlug}`) ?? item;
+      rows.push({
+        practiceSlug: area.slug,
+        practiceTitleEn: area.title,
+        practiceTitleMr: mrArea?.title ?? area.title,
+        districtSlug: matched.districtSlug,
+        districtNameEn: matched.districtName,
+        locationSlug: matched.locationSlug,
+        locationNameEn: matched.locationName,
+        isActiveTaluka: true,
+        dedicatedRouteSlug: matched.subpath,
+        enRoute: matched.enHref,
+        mrRoute: matched.mrHref,
+        coverageVerified: matched.coverageVerified,
+        contentReady: !matched.excluded,
+        approved: matched.isIndexable,
+        published: matched.isIndexable,
+        indexable: matched.isIndexable,
+        httpBehavior: matched.httpBehavior,
+        status: matched.indexationState,
+      });
     }
   }
 

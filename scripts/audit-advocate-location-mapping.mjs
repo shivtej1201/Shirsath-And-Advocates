@@ -59,6 +59,8 @@ const REDIRECT_CASES = [
   { from: '/mr/advocates/chandan-shirsath/', target: '/mr/advocates/chandan-d-shirsath/' },
   { from: '/areas-served/pune/pune-city/', target: '/areas-served/pune/pune/' },
   { from: '/mr/areas-served/pune/pune-city/', target: '/mr/areas-served/pune/pune/' },
+  { from: '/practice/civil-law/pune-city/', target: '/practice/civil-law/pune/' },
+  { from: '/mr/practice/criminal-law/pune-city/', target: '/mr/practice/criminal-law/pune/' },
 ];
 
 function wait(ms) {
@@ -138,8 +140,8 @@ async function main() {
     );
     const sitemapSet = new Set(sitemapPaths);
 
-    if (sitemapPaths.length !== 152) {
-      failures.push(`EXPECTED_152_SITEMAP_URLS_GOT_${sitemapPaths.length}`);
+    if (sitemapPaths.length !== 620) {
+      failures.push(`EXPECTED_620_SITEMAP_URLS_GOT_${sitemapPaths.length}`);
     }
 
     // 1. Verify legacy redirects + 404 isolation
@@ -401,6 +403,8 @@ async function main() {
       { route: '/areas-served/pune/pune/', expectedPlace: 'Pune', isMr: false },
       { route: '/areas-served/nashik/malegaon/', expectedPlace: 'Malegaon', isMr: false },
       { route: '/mr/areas-served/pune/pune/', expectedPlace: 'पुणे', isMr: true },
+      { route: '/practice/criminal-law/pune/', expectedPlace: 'Criminal Law in Pune', isMr: false },
+      { route: '/mr/practice/family-law/nashik/', expectedPlace: 'नाशिक', isMr: true },
     ];
     for (const check of dcChecks) {
       await page.goto(`${BASE_URL}${check.route}`, { waitUntil: 'domcontentloaded' });

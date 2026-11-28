@@ -6,6 +6,7 @@ import {
 } from '@/lib/constants';
 import type { ResolvedDistrict, ServiceLocation } from '@/lib/location-directory';
 import type { PracticeLocationEntry } from '@/lib/practice-directory';
+import type { ServiceLocationMatrixEntry } from '@/lib/service-location-matrix';
 import {
   buildAbsoluteCanonicalUrl,
   buildCanonicalEntityModel,
@@ -897,6 +898,155 @@ export function buildServiceLocationEntityGraph(params: {
       '@context': SCHEMA_CONTEXT,
       '@type': 'FAQPage',
       mainEntity: locationFaqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+
+  graph.push(buildBreadcrumbEntity(breadcrumbs));
+  return graph;
+}
+
+export function buildServiceLocationMatrixEntityGraph(params: {
+  locale: Locale;
+  entry: ServiceLocationMatrixEntry;
+  breadcrumbs: BreadcrumbSchemaEntry[];
+}): Record<string, unknown>[] {
+  const { locale, entry, breadcrumbs } = params;
+  const model = buildCanonicalEntityModel(locale);
+  const pageUrl = buildAbsoluteCanonicalUrl(entry.href, model.origin);
+
+  if (!entry.isIndexable || entry.excluded) {
+    return [
+      buildWebPageEntity(
+        {
+          locale,
+          subpath: entry.subpath,
+          title: entry.seoTitle,
+          description: entry.seoDescription,
+          aboutId: model.organization.id,
+          hasBreadcrumb: true,
+        },
+        model
+      ),
+      buildBreadcrumbEntity(breadcrumbs),
+    ];
+  }
+
+  const stateName = locale === 'mr' ? SITE_CONFIG.regionMr : SITE_CONFIG.region;
+  const placeNodeId = `${model.origin}/#place-${entry.districtSlug}-${entry.locationSlug}`;
+  const serviceId = model.ids.service(pageUrl);
+  const legalServiceId = model.ids.districtLegalService(pageUrl);
+  const verifiedProviders = resolveMemberProviders(model, [entry.advocateId]);
+  const primaryProvider = verifiedProviders[0] ?? model.person;
+
+  const areaServedPlace = {
+    '@id': placeNodeId,
+    url: buildAbsoluteCanonicalUrl(entry.locationHref, model.origin),
+    ...buildVerifiedPlaceHierarchy({
+      name: entry.locationName,
+      containedDistrictName: entry.districtName,
+      stateName,
+      countryName: SITE_CONFIG.country,
+    }),
+  };
+
+  const providerRefs = verifiedProviders.map((member) => ({
+    '@type': 'Person',
+    '@id': member.id,
+    name: member.name,
+    url: member.url,
+  }));
+
+  const availableChannel: Record<string, unknown> = {
+    '@type': 'ServiceChannel',
+    serviceUrl: model.contact.contactPageUrl,
+    availableLanguage: ['English', 'Marathi'],
+    hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
+  };
+  if (model.contact.telephone) {
+    availableChannel.servicePhone = {
+      '@type': 'ContactPoint',
+      telephone: model.contact.telephone,
+      contactType: 'enquiries',
+      availableLanguage: ['English', 'Marathi'],
+    };
+  }
+
+  const legalServiceNode: Record<string, unknown> = {
+    '@context': SCHEMA_CONTEXT,
+    '@type': 'LegalService',
+    '@id': legalServiceId,
+    name: `${model.organization.name} — ${entry.h1}`,
+    description: entry.seoDescription,
+    url: pageUrl,
+    inLanguage: locale === 'mr' ? 'mr-IN' : 'en-IN',
+    serviceType: entry.serviceTitle,
+    address: buildPostalAddress(model),
+    openingHoursSpecification: [VERIFIED_OFFICE_HOURS_SPEC],
+    areaServed: areaServedPlace,
+    parentOrganization: {
+      '@type': 'Organization',
+      '@id': model.organization.id,
+      name: model.organization.name,
+    },
+    provider: providerRefs,
+    availableChannel,
+  };
+
+  if (model.contact.telephone) {
+    legalServiceNode.telephone = model.contact.telephone;
+  }
+
+  const serviceNode: Record<string, unknown> = {
+    '@context': SCHEMA_CONTEXT,
+    '@type': 'Service',
+    '@id': serviceId,
+    name: entry.h1,
+    serviceType: entry.serviceTitle,
+    description: entry.seoDescription,
+    url: pageUrl,
+    inLanguage: locale === 'mr' ? 'mr-IN' : 'en-IN',
+    areaServed: areaServedPlace,
+    provider:
+      providerRefs.length === 1
+        ? providerRefs[0]
+        : providerRefs,
+    availableChannel,
+  };
+
+  const graph: Record<string, unknown>[] = [
+    buildWebPageEntity(
+      {
+        locale,
+        subpath: entry.subpath,
+        title: entry.seoTitle,
+        description: entry.seoDescription,
+        aboutIds: [serviceId, placeNodeId],
+        mainEntityId: serviceId,
+        hasBreadcrumb: true,
+      },
+      model
+    ),
+    {
+      '@context': SCHEMA_CONTEXT,
+      ...areaServedPlace,
+    },
+    serviceNode,
+    legalServiceNode,
+    buildPersonNode(primaryProvider, model),
+  ];
+
+  if (entry.faqs.length > 0) {
+    graph.push({
+      '@context': SCHEMA_CONTEXT,
+      '@type': 'FAQPage',
+      mainEntity: entry.faqs.map((faq) => ({
         '@type': 'Question',
         name: faq.question,
         acceptedAnswer: {

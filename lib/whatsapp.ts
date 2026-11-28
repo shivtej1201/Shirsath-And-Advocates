@@ -91,6 +91,13 @@ export function resolveWhatsAppPlaceLabel(
     }
   }
 
+  if (withoutLocale[0] === 'practice' && withoutLocale[2]) {
+    const locSlug = withoutLocale[2].toLowerCase();
+    if (SLUG_PLACE_LABELS[locSlug]) {
+      return SLUG_PLACE_LABELS[locSlug][locale];
+    }
+  }
+
   if (withoutLocale.length === 1) {
     const single = withoutLocale[0].toLowerCase();
     const matchedDistrict = ['dhule', 'nashik', 'pune', 'nandurbar'].find((d) =>
@@ -117,30 +124,64 @@ export function resolveWhatsAppPlaceLabel(
   return null;
 }
 
+export function resolveWhatsAppServiceLabel(
+  pathname: string | null | undefined,
+  locale: Locale
+): string | null {
+  if (!pathname) {
+    return null;
+  }
+
+  const segments = pathname
+    .split('#')[0]
+    .split('?')[0]
+    .split('/')
+    .filter(Boolean);
+  const withoutLocale =
+    segments[0] === 'mr' || segments[0] === 'en' ? segments.slice(1) : segments;
+
+  if (withoutLocale[0] === 'practice' && withoutLocale[1]) {
+    const label = PRACTICE_TOPIC_LABELS[withoutLocale[1].toLowerCase()];
+    if (label) {
+      return label[locale];
+    }
+  }
+
+  if (withoutLocale.length === 1) {
+    const single = withoutLocale[0].toLowerCase();
+    const matchedTopic = Object.entries({
+      'civil-lawyers-in-': PRACTICE_TOPIC_LABELS['civil-law'],
+      'criminal-lawyers-in-': PRACTICE_TOPIC_LABELS['criminal-law'],
+      'family-lawyers-in-': PRACTICE_TOPIC_LABELS['family-law'],
+      'property-lawyers-in-': PRACTICE_TOPIC_LABELS['property-law'],
+      'legal-drafting-in-': PRACTICE_TOPIC_LABELS['legal-drafting'],
+      'banking-finance-lawyers-in-': PRACTICE_TOPIC_LABELS['banking-finance'],
+    }).find(([prefix]) => single.startsWith(prefix));
+    if (matchedTopic) {
+      return matchedTopic[1][locale];
+    }
+  }
+
+  return null;
+}
+
 export function buildWhatsAppPrefillMessage(
   locale: Locale,
   pathname?: string | null
 ): string {
+  const service = resolveWhatsAppServiceLabel(pathname, locale);
   const place = resolveWhatsAppPlaceLabel(pathname, locale);
 
-  if (!place && pathname) {
-    const segments = pathname
-      .split('#')[0]
-      .split('?')[0]
-      .split('/')
-      .filter(Boolean);
-    const withoutLocale =
-      segments[0] === 'mr' || segments[0] === 'en' ? segments.slice(1) : segments;
-    if (
-      withoutLocale[0] === 'practice' &&
-      withoutLocale[1] &&
-      PRACTICE_TOPIC_LABELS[withoutLocale[1].toLowerCase()]
-    ) {
-      const topic = PRACTICE_TOPIC_LABELS[withoutLocale[1].toLowerCase()][locale];
-      return locale === 'mr'
-        ? `नमस्कार, मला ${topic} या विषयाशी संबंधित कायदेशीर बाबीबाबत चौकशी करायची आहे. संबंधित तपशील योग्य पद्धतीने कसा पाठवावा याबद्दल कृपया मार्गदर्शन करावे.`
-        : `Hello, I would like to enquire regarding a legal matter related to ${topic}. Please let me know the appropriate way to share the relevant details.`;
-    }
+  if (service && place) {
+    return locale === 'mr'
+      ? `नमस्कार, मला ${place} येथील ${service} या विषयाशी संबंधित कायदेशीर बाबीबाबत चौकशी करायची आहे. संबंधित तपशील योग्य पद्धतीने कसा पाठवावा याबद्दल कृपया मार्गदर्शन करावे.`
+      : `Hello, I would like to enquire regarding a legal matter related to ${service} in ${place}. Please let me know the appropriate way to share the relevant details.`;
+  }
+
+  if (service) {
+    return locale === 'mr'
+      ? `नमस्कार, मला ${service} या विषयाशी संबंधित कायदेशीर बाबीबाबत चौकशी करायची आहे. संबंधित तपशील योग्य पद्धतीने कसा पाठवावा याबद्दल कृपया मार्गदर्शन करावे.`
+      : `Hello, I would like to enquire regarding a legal matter related to ${service}. Please let me know the appropriate way to share the relevant details.`;
   }
 
   if (place) {

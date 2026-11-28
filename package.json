@@ -14,7 +14,8 @@
     "test:e2e": "playwright test",
     "audit:us12": "node scripts/audit-us12-indexation-activation.mjs",
     "audit:final": "node scripts/audit-final-content-ui.mjs",
-    "audit:mapping": "node scripts/audit-advocate-location-mapping.mjs"
+    "audit:mapping": "node scripts/audit-advocate-location-mapping.mjs",
+    "audit:service-location": "node scripts/audit-service-location-pages.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",

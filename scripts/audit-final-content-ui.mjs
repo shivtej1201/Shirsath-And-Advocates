@@ -71,6 +71,8 @@ const RESPONSIVE_ROUTES = [
   '/mr/areas-served/nashik/nashik/',
   '/areas-served/pune/pune/',
   '/areas-served/nandurbar/nandurbar/',
+  '/practice/civil-law/pune/',
+  '/mr/practice/criminal-law/sakri/',
 ];
 
 async function waitForServer(url, timeoutMs = 45000) {
@@ -127,6 +129,12 @@ async function main() {
   const locationApprovals = new Map(
     (matrix.locationCoverageApprovals || []).map((a) => [`${a.district}:${a.location}`, a])
   );
+  const locationToDistrict = new Map();
+  for (const dist of matrix.districts || []) {
+    for (const locSlug of dist.talukas || []) {
+      locationToDistrict.set(locSlug, dist.slug);
+    }
+  }
 
   let server = null;
   if (!EXTERNAL_URL) {
@@ -152,8 +160,8 @@ async function main() {
       normalizePath(new URL(m[1].trim()).pathname)
     );
 
-    if (sitemapPaths.length !== 152) {
-      criticalFailures.push(`SITEMAP_COUNT_MISMATCH: expected 152, got ${sitemapPaths.length}`);
+    if (sitemapPaths.length !== 620) {
+      criticalFailures.push(`SITEMAP_COUNT_MISMATCH: expected 620, got ${sitemapPaths.length}`);
     }
 
     // 1. Source hygiene scan (production UI/content/emails)
@@ -269,6 +277,9 @@ async function main() {
       const distOrCityMatch = urlPath.match(
         /^\/(?:mr\/)?areas-served\/(dhule|nashik|pune|nandurbar)\/(?:([^/]+)\/)?$/
       );
+      const svcLocMatch = urlPath.match(
+        /^\/(?:mr\/)?practice\/(?:civil-law|criminal-law|family-law|property-law|legal-drafting|banking-finance)\/([^/]+)\/$/
+      );
       if (distOrCityMatch) {
         const [, distSlug, locSlug] = distOrCityMatch;
         const expectedDistrictName = DISTRICT_LABELS[distSlug][isMr ? 'mr' : 'en'];
@@ -290,6 +301,26 @@ async function main() {
         ) {
           mappingViolations += 1;
           criticalFailures.push(`DISTRICT_OR_ADVOCATE_MISMATCH (${distSlug}): ${urlPath}`);
+        }
+      } else if (svcLocMatch) {
+        const [, locSlug] = svcLocMatch;
+        const distSlug = locationToDistrict.get(locSlug);
+        const approval = distSlug ? locationApprovals.get(`${distSlug}:${locSlug}`) : null;
+        if (!distSlug || !approval || !approval.approvedForIndexing) {
+          mappingViolations += 1;
+          criticalFailures.push(`UNAPPROVED_SERVICE_LOC_IN_SITEMAP: ${urlPath}`);
+        } else {
+          const expectedDistrictName = DISTRICT_LABELS[distSlug][isMr ? 'mr' : 'en'];
+          const expectedAdv = DISTRICT_ADVOCATE[distSlug];
+          const expectedAdvName = isMr ? expectedAdv.mr : expectedAdv.en;
+          if (
+            !joinedLd.includes(expectedDistrictName) ||
+            !snap.mainText.includes(expectedAdvName) ||
+            !joinedLd.includes(expectedAdvName)
+          ) {
+            mappingViolations += 1;
+            criticalFailures.push(`SERVICE_LOC_ADVOCATE_MISMATCH (${distSlug}): ${urlPath}`);
+          }
         }
       }
 

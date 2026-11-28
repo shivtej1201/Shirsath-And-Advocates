@@ -5,6 +5,7 @@ import { getContactChannels } from '@/lib/contact-directory';
 import { SITE_CONFIG, type Locale } from '@/lib/constants';
 import type { ServiceLocation, ServiceLocationUiCopy } from '@/lib/location-directory';
 import { getPracticeLocationLinksForDistrict } from '@/lib/practice-directory';
+import { getServiceLocationEntriesForLocation } from '@/lib/service-location-matrix';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
 import { AdvocateCoverageCard } from '@/components/advocate/AdvocateCoverageCard';
@@ -155,20 +156,41 @@ export function ServiceLocationPage({
                 {isPending ? ui.practiceAreasDescription : ui.practiceAreasDescriptionVerified}
               </p>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                {siteContent.practice.areas.map((area) => (
-                  <li key={area.slug}>
-                    <Link
-                      href={localizedPath(locale, `practice/${area.slug}`)}
-                      className="group flex min-h-[44px] items-center justify-between border border-charcoal/14 px-4 py-3 font-sans text-sm font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                {siteContent.practice.areas.map((area) => {
+                  const matrixEntries = getServiceLocationEntriesForLocation(locale, location.slug);
+                  const locServiceEntry = matrixEntries.find(
+                    (entry) => entry.serviceSlug === area.slug
+                  );
+                  return (
+                    <li
+                      key={area.slug}
+                      className="flex flex-col justify-between border border-charcoal/14 bg-white px-4 py-3"
                     >
-                      <span>{area.title}</span>
-                      <ArrowRight
-                        aria-hidden="true"
-                        className="h-4 w-4 shrink-0 text-gold-accessible transition-transform group-hover:translate-x-0.5"
-                      />
-                    </Link>
-                  </li>
-                ))}
+                      <Link
+                        href={
+                          locServiceEntry
+                            ? locServiceEntry.href
+                            : localizedPath(locale, `practice/${area.slug}`)
+                        }
+                        className="group flex min-h-[44px] items-center justify-between font-sans text-sm font-medium text-charcoal transition-colors hover:text-gold-accessible"
+                      >
+                        <span>
+                          {area.title} — {isMr ? location.nameMr : location.name}
+                        </span>
+                        <ArrowRight
+                          aria-hidden="true"
+                          className="h-4 w-4 shrink-0 text-gold-accessible transition-transform group-hover:translate-x-0.5"
+                        />
+                      </Link>
+                      <Link
+                        href={localizedPath(locale, `practice/${area.slug}`)}
+                        className="inline-flex min-h-[44px] items-center font-sans text-xs text-muted underline decoration-charcoal/25 underline-offset-4 transition-colors hover:text-gold-accessible"
+                      >
+                        {isMr ? `${area.title} — मुख्य विषय पृष्ठ` : `${area.title} overview`}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
               {districtPracticeLinks.length > 0 ? (
                 <div className="mt-6 border-t border-charcoal/12 pt-5">

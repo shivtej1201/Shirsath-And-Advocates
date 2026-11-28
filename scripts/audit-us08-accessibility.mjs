@@ -86,109 +86,121 @@ async function main() {
     await desktopCtx.addInitScript((key) => {
       window.localStorage.setItem(key, 'accepted');
     }, ACK_STORAGE_KEY);
-    const page = await desktopCtx.newPage();
 
-    // 1. Audit all 40 indexable pages + pending regional page via axe-core & structural DOM checks
-    for (const routePath of routesToAudit) {
-      const expectedLang = routePath.startsWith('/mr/') ? 'mr-IN' : 'en-IN';
-      const res = await page.goto(`${BASE_URL}${routePath}`, { waitUntil: 'domcontentloaded' });
-      const status = res?.status() ?? 0;
+    // 1. Audit all indexable pages via axe-core & structural DOM checks (4-worker pool)
+    let routeCursor = 0;
+    const WORKERS = 4;
+    await Promise.all(
+      Array.from({ length: WORKERS }, async () => {
+        const workerPage = await desktopCtx.newPage();
+        while (routeCursor < routesToAudit.length) {
+          const routePath = routesToAudit[routeCursor];
+          routeCursor += 1;
+          if (!routePath) continue;
 
-      if (status !== 200) {
-        counts.critical += 1;
-        criticalFailures.push(`HTTP_${status}: ${routePath}`);
-        continue;
-      }
+          const expectedLang = routePath.startsWith('/mr/') ? 'mr-IN' : 'en-IN';
+          const res = await workerPage.goto(`${BASE_URL}${routePath}`, { waitUntil: 'domcontentloaded' });
+          const status = res?.status() ?? 0;
 
-      const axeResult = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-        .analyze();
-
-      for (const violation of axeResult.violations) {
-        const impact = violation.impact || 'minor';
-        if (impact === 'critical') {
-          counts.critical += violation.nodes.length;
-          criticalFailures.push(`AXE_CRITICAL (${routePath}): ${violation.id} (${violation.nodes.length} nodes)`);
-          if (violation.id === 'color-contrast') checks.contrast.pass = false;
-          if (violation.id.startsWith('aria')) checks.aria.pass = false;
-        } else if (impact === 'serious') {
-          counts.high += violation.nodes.length;
-          criticalFailures.push(`AXE_SERIOUS (${routePath}): ${violation.id} (${violation.nodes.length} nodes)`);
-          if (violation.id === 'color-contrast') checks.contrast.pass = false;
-          if (violation.id.startsWith('aria')) checks.aria.pass = false;
-        } else if (impact === 'moderate') {
-          counts.medium += violation.nodes.length;
-          warnings.push(`AXE_MODERATE (${routePath}): ${violation.id}`);
-        } else {
-          counts.low += violation.nodes.length;
-          warnings.push(`AXE_MINOR (${routePath}): ${violation.id}`);
-        }
-      }
-
-      const domAudit = await page.evaluate(() => {
-        const htmlLang = document.documentElement.getAttribute('lang') || '';
-        const hasMain = document.querySelectorAll('main#main-content').length === 1;
-        const hasHeader = document.querySelectorAll('header').length === 1;
-        const hasFooter = document.querySelectorAll('footer').length === 1;
-        const headings = Array.from(document.querySelectorAll('h1, h2, h3, h4, h5, h6')).map(
-          (el) => Number(el.tagName[1])
-        );
-        const h1Count = headings.filter((h) => h === 1).length;
-        const navLabels = Array.from(document.querySelectorAll('nav')).map((nav) =>
-          (nav.getAttribute('aria-label') || nav.getAttribute('aria-labelledby') || '').trim()
-        );
-        const badImages = Array.from(document.querySelectorAll('img')).filter((img) => {
-          const alt = img.getAttribute('alt');
-          if (alt === null) return true;
-          const trimmed = alt.trim().toLowerCase();
-          if (trimmed && ['image', 'photo', 'photo1', 'banner', 'advocate image'].includes(trimmed)) {
-            return true;
+          if (status !== 200) {
+            counts.critical += 1;
+            criticalFailures.push(`HTTP_${status}: ${routePath}`);
+            continue;
           }
-          return false;
-        });
 
-        return {
-          htmlLang,
-          hasMain,
-          hasHeader,
-          hasFooter,
-          h1Count,
-          headings,
-          navLabels,
-          badImageCount: badImages.length,
-        };
-      });
+          const axeResult = await new AxeBuilder({ page: workerPage })
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+            .analyze();
 
-      if (domAudit.htmlLang !== expectedLang) {
-        counts.high += 1;
-        checks.language.pass = false;
-        criticalFailures.push(`HTML_LANG_MISMATCH (${routePath}): got "${domAudit.htmlLang}"`);
-      }
-      if (!domAudit.hasMain || !domAudit.hasHeader || !domAudit.hasFooter) {
-        counts.high += 1;
-        checks.aria.pass = false;
-        criticalFailures.push(`LANDMARK_ERROR (${routePath}): missing unique header/main/footer`);
-      }
-      if (domAudit.h1Count !== 1) {
-        counts.high += 1;
-        criticalFailures.push(`H1_COUNT (${routePath}): expected 1 H1, got ${domAudit.h1Count}`);
-      }
-      for (let i = 1; i < domAudit.headings.length; i += 1) {
-        if (domAudit.headings[i] > domAudit.headings[i - 1] + 1) {
-          counts.medium += 1;
-          warnings.push(`HEADING_SKIP (${routePath}): h${domAudit.headings[i - 1]} -> h${domAudit.headings[i]}`);
+          for (const violation of axeResult.violations) {
+            const impact = violation.impact || 'minor';
+            if (impact === 'critical') {
+              counts.critical += violation.nodes.length;
+              criticalFailures.push(`AXE_CRITICAL (${routePath}): ${violation.id} (${violation.nodes.length} nodes)`);
+              if (violation.id === 'color-contrast') checks.contrast.pass = false;
+              if (violation.id.startsWith('aria')) checks.aria.pass = false;
+            } else if (impact === 'serious') {
+              counts.high += violation.nodes.length;
+              criticalFailures.push(`AXE_SERIOUS (${routePath}): ${violation.id} (${violation.nodes.length} nodes)`);
+              if (violation.id === 'color-contrast') checks.contrast.pass = false;
+              if (violation.id.startsWith('aria')) checks.aria.pass = false;
+            } else if (impact === 'moderate') {
+              counts.medium += violation.nodes.length;
+              warnings.push(`AXE_MODERATE (${routePath}): ${violation.id}`);
+            } else {
+              counts.low += violation.nodes.length;
+              warnings.push(`AXE_MINOR (${routePath}): ${violation.id}`);
+            }
+          }
+
+          const domAudit = await workerPage.evaluate(() => {
+            const htmlLang = document.documentElement.getAttribute('lang') || '';
+            const hasMain = document.querySelectorAll('main#main-content').length === 1;
+            const hasHeader = document.querySelectorAll('header').length === 1;
+            const hasFooter = document.querySelectorAll('footer').length === 1;
+            const headings = Array.from(document.querySelectorAll('h1, h2, h3, h4, h5, h6')).map(
+              (el) => Number(el.tagName[1])
+            );
+            const h1Count = headings.filter((h) => h === 1).length;
+            const navLabels = Array.from(document.querySelectorAll('nav')).map((nav) =>
+              (nav.getAttribute('aria-label') || nav.getAttribute('aria-labelledby') || '').trim()
+            );
+            const badImages = Array.from(document.querySelectorAll('img')).filter((img) => {
+              const alt = img.getAttribute('alt');
+              if (alt === null) return true;
+              const trimmed = alt.trim().toLowerCase();
+              if (trimmed && ['image', 'photo', 'photo1', 'banner', 'advocate image'].includes(trimmed)) {
+                return true;
+              }
+              return false;
+            });
+
+            return {
+              htmlLang,
+              hasMain,
+              hasHeader,
+              hasFooter,
+              h1Count,
+              headings,
+              navLabels,
+              badImageCount: badImages.length,
+            };
+          });
+
+          if (domAudit.htmlLang !== expectedLang) {
+            counts.high += 1;
+            checks.language.pass = false;
+            criticalFailures.push(`HTML_LANG_MISMATCH (${routePath}): got "${domAudit.htmlLang}"`);
+          }
+          if (!domAudit.hasMain || !domAudit.hasHeader || !domAudit.hasFooter) {
+            counts.high += 1;
+            checks.aria.pass = false;
+            criticalFailures.push(`LANDMARK_ERROR (${routePath}): missing unique header/main/footer`);
+          }
+          if (domAudit.h1Count !== 1) {
+            counts.high += 1;
+            criticalFailures.push(`H1_COUNT (${routePath}): expected 1 H1, got ${domAudit.h1Count}`);
+          }
+          for (let i = 1; i < domAudit.headings.length; i += 1) {
+            if (domAudit.headings[i] > domAudit.headings[i - 1] + 1) {
+              counts.medium += 1;
+              warnings.push(`HEADING_SKIP (${routePath}): h${domAudit.headings[i - 1]} -> h${domAudit.headings[i]}`);
+            }
+          }
+          const uniqueNavs = new Set(domAudit.navLabels.filter(Boolean));
+          if (domAudit.navLabels.some((l) => !l) || uniqueNavs.size !== domAudit.navLabels.length) {
+            counts.medium += 1;
+            warnings.push(`NAV_LABEL_AMBIGUOUS (${routePath}): ${domAudit.navLabels.join(', ')}`);
+          }
+          if (domAudit.badImageCount > 0 || GENERIC_IMAGE_ALTS.size === 0) {
+            counts.high += 1;
+            criticalFailures.push(`BAD_IMAGE_ALT (${routePath}): ${domAudit.badImageCount} issues`);
+          }
         }
-      }
-      const uniqueNavs = new Set(domAudit.navLabels.filter(Boolean));
-      if (domAudit.navLabels.some((l) => !l) || uniqueNavs.size !== domAudit.navLabels.length) {
-        counts.medium += 1;
-        warnings.push(`NAV_LABEL_AMBIGUOUS (${routePath}): ${domAudit.navLabels.join(', ')}`);
-      }
-      if (domAudit.badImageCount > 0 || GENERIC_IMAGE_ALTS.size === 0) {
-        counts.high += 1;
-        criticalFailures.push(`BAD_IMAGE_ALT (${routePath}): ${domAudit.badImageCount} issues`);
-      }
-    }
+        await workerPage.close();
+      })
+    );
+    const page = await desktopCtx.newPage();
 
     // 2. Audit 404 route UX & accessibility
     const notFoundRes = await page.goto(`${BASE_URL}/nonexistent-a11y-check/`, {

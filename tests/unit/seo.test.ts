@@ -119,9 +119,13 @@ describe('SEO metadata, structured data, sitemap, and robots', () => {
     const urls = entries.map((entry) => entry.url);
 
     // 7 static*2 (14) + 3 advocates*2 (6) + 6 practice*2 (12) + 1 areas-served*2 (2)
-    // + 4 districts*2 (8) + 39 citywise*2 (78) + 16 practice-location*2 (32) = 152 URLs
-    expect(urls).toHaveLength(152);
-    expect(new Set(urls).size).toBe(152);
+    // + 4 districts*2 (8) + 39 citywise*2 (78) + 16 practice-district*2 (32)
+    // + 234 Service x Location*2 (468) = 620 URLs
+    expect(urls).toHaveLength(620);
+    expect(new Set(urls).size).toBe(620);
+    expect(urls).toContain('https://shirsathadvocates.in/practice/civil-law/pune/');
+    expect(urls).toContain('https://shirsathadvocates.in/mr/practice/criminal-law/nashik/');
+    expect(urls).toContain('https://shirsathadvocates.in/practice/family-law/sakri/');
     expect(urls.some((u) => u.includes('/en/'))).toBe(false);
     expect(urls).toContain('https://shirsathadvocates.in/');
     expect(urls).toContain('https://shirsathadvocates.in/mr/');

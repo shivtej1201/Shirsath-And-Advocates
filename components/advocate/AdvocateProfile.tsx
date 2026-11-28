@@ -5,6 +5,7 @@ import type { AdvocateTeamMember } from '@/lib/advocate-directory';
 import { getContactChannels } from '@/lib/contact-directory';
 import { SITE_CONFIG } from '@/lib/constants';
 import type { ResolvedDistrict, ServiceLocation } from '@/lib/location-directory';
+import { getServiceLocationEntriesForLocation } from '@/lib/service-location-matrix';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
 import { LinkButton } from '@/components/common/Button';
@@ -171,21 +172,41 @@ export function AdvocateProfile({
                       </h3>
                       <span className="font-sans text-xs text-muted">{district.regionLabel}</span>
                     </div>
-                    <ul className="mt-3 grid gap-2 sm:grid-cols-2 md:grid-cols-3">
-                      {distLocs.map((loc) => (
-                        <li key={loc.slug}>
-                          <Link
-                            href={isMr ? loc.mrHref : loc.enHref}
-                            className="flex min-h-[44px] items-center justify-between border border-charcoal/12 bg-white px-3 py-2 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                    <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                      {distLocs.map((loc) => {
+                        const locServices = getServiceLocationEntriesForLocation(locale, loc.slug);
+                        return (
+                          <li
+                            key={loc.slug}
+                            className="border border-charcoal/12 bg-white p-3.5"
                           >
-                            <span>{isMr ? loc.nameMr : loc.name}</span>
-                            <ArrowRight
-                              aria-hidden="true"
-                              className="h-3.5 w-3.5 shrink-0 text-gold-accessible"
-                            />
-                          </Link>
-                        </li>
-                      ))}
+                            <Link
+                              href={isMr ? loc.mrHref : loc.enHref}
+                              className="flex min-h-[44px] items-center justify-between font-serif text-base font-medium text-charcoal transition-colors hover:text-gold-accessible"
+                            >
+                              <span>{isMr ? loc.nameMr : loc.name}</span>
+                              <ArrowRight
+                                aria-hidden="true"
+                                className="h-3.5 w-3.5 shrink-0 text-gold-accessible"
+                              />
+                            </Link>
+                            {locServices.length > 0 ? (
+                              <ul className="mt-2 flex flex-wrap gap-1.5 border-t border-charcoal/10 pt-2">
+                                {locServices.map((svc) => (
+                                  <li key={svc.key}>
+                                    <Link
+                                      href={svc.href}
+                                      className="inline-flex min-h-[44px] items-center border border-charcoal/12 bg-ivory/40 px-2.5 py-1 font-sans text-xs text-charcoal/85 transition-colors hover:border-gold hover:text-gold-accessible"
+                                    >
+                                      {svc.serviceTitle}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : null}
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
                 );
