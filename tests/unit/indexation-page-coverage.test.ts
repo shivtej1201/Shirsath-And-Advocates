@@ -9,7 +9,7 @@ describe('US-10A & US-11 Indexation Governance & Sitemap 1-to-1 Parity', () => {
     process.env.NEXT_PUBLIC_SITE_URL = originalSiteUrl;
   });
 
-  it('matches sitemap.xml URLs 1-to-1 with ONLY approved indexable routes (40 total)', () => {
+  it('matches sitemap.xml URLs 1-to-1 with ONLY approved indexable routes (110 total)', () => {
     process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsathadvocates.in';
     const sitemapEntries = sitemap();
     const sitemapPathnames = sitemapEntries
@@ -19,10 +19,10 @@ describe('US-10A & US-11 Indexation Governance & Sitemap 1-to-1 Parity', () => {
     const summary = getPageInventorySummary();
     const expectedSorted = [...summary.expectedSitemapUrls].sort();
 
-    expect(sitemapEntries).toHaveLength(40);
+    expect(sitemapEntries).toHaveLength(110);
     expect(sitemapPathnames).toEqual(expectedSorted);
-    expect(sitemapPathnames.filter((p) => !p.startsWith('/mr/'))).toHaveLength(20);
-    expect(sitemapPathnames.filter((p) => p.startsWith('/mr/'))).toHaveLength(20);
+    expect(sitemapPathnames.filter((p) => !p.startsWith('/mr/'))).toHaveLength(55);
+    expect(sitemapPathnames.filter((p) => p.startsWith('/mr/'))).toHaveLength(55);
 
     expect(sitemapPathnames).not.toContain('/advocate/');
     expect(sitemapPathnames).not.toContain('/mr/advocate/');
@@ -33,13 +33,13 @@ describe('US-10A & US-11 Indexation Governance & Sitemap 1-to-1 Parity', () => {
     expect(sitemapPathnames.some((p) => p.startsWith('/en/'))).toBe(false);
   });
 
-  it('keeps all 108 pending noindex routes (including 70 citywise locations and 8 dummy advocates) strictly out of sitemap', () => {
+  it('keeps all 38 pending noindex routes (3 district hubs, 12 pending practice-location, and 4 dummy advocates × 2) strictly out of sitemap', () => {
     process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsathadvocates.in';
     const sitemapPathnames = new Set(sitemap().map((entry) => new URL(entry.url).pathname));
     const summary = getPageInventorySummary();
     const inventory = getMasterPageInventory();
 
-    expect(summary.expectedNoindexUrls).toHaveLength(108);
+    expect(summary.expectedNoindexUrls).toHaveLength(38);
     for (const noindexUrl of summary.expectedNoindexUrls) {
       expect(sitemapPathnames.has(noindexUrl)).toBe(false);
     }
@@ -47,7 +47,7 @@ describe('US-10A & US-11 Indexation Governance & Sitemap 1-to-1 Parity', () => {
     const pendingRows = inventory.filter(
       (row) => row.exists && !row.indexable && row.type !== 'Legacy Redirect' && row.type !== 'System / API'
     );
-    expect(pendingRows).toHaveLength(54);
+    expect(pendingRows).toHaveLength(19);
     for (const row of pendingRows) {
       expect(row.inSitemap).toBe(false);
       expect(row.httpStatusExpected).toBe(200);

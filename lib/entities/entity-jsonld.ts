@@ -629,8 +629,11 @@ export function buildPracticeLocationEntityGraph(params: {
 
 /**
  * Emits structured data for city/taluka `ServiceLocation` pages.
- * Pending locations strictly emit ONLY `WebPage` + `BreadcrumbList` without `LegalService`
- * or `areaServed` claims.
+ * Pending/unapproved locations strictly emit ONLY `WebPage` + `BreadcrumbList`
+ * without `Service`, `LegalService`, `areaServed`, or `Person` claims.
+ * Activated & verified indexable locations emit `WebPage`, `BreadcrumbList`,
+ * `Service`, plus conditional `AdministrativeArea` & `LegalService` (never exposing
+ * placeholder advocates as `Person` entities).
  */
 export function buildServiceLocationEntityGraph(params: {
   locale: Locale;
@@ -644,7 +647,12 @@ export function buildServiceLocationEntityGraph(params: {
   const description = location.seoDescription[locale];
   const subpath = `areas-served/${location.districtId}/${location.slug}`;
 
-  if (!location.indexable || !location.activeServiceClaim) {
+  if (
+    !location.isIndexable ||
+    location.indexationState !== 'INDEXABLE' ||
+    !location.approvedForPublication ||
+    !location.approvedForIndexing
+  ) {
     const webPageLd = buildWebPageEntity(
       {
         locale,
@@ -660,9 +668,22 @@ export function buildServiceLocationEntityGraph(params: {
   }
 
   const pageUrl = buildAbsoluteCanonicalUrl(localizedPath(locale, subpath), model.origin);
-  const serviceId = model.ids.districtLegalService(pageUrl);
-  const placeName = locale === 'mr' ? `${location.nameMr}, ${location.stateMr}` : `${location.name}, ${location.state}`;
+  const serviceId = model.ids.service(pageUrl);
+  const legalServiceId = model.ids.districtLegalService(pageUrl);
+  const locationName = locale === 'mr' ? location.nameMr : location.name;
+  const districtName = location.districtName[locale];
+  const stateName = locale === 'mr' ? location.stateMr : location.state;
+  const placeName = `${locationName}, ${districtName}, ${stateName}`;
   const placeId = `${model.origin}/#place-${location.districtId}-${location.slug}`;
+
+  const verifiedProviders = model.team
+    .filter((member) => location.assignedAdvocateIds.includes(member.advocateId))
+    .map((member) => ({
+      '@type': 'Person',
+      '@id': member.id,
+      name: member.name,
+      url: member.url,
+    }));
 
   const webPageLd = buildWebPageEntity(
     {
@@ -677,32 +698,74 @@ export function buildServiceLocationEntityGraph(params: {
     model
   );
 
-  return [
-    webPageLd,
-    breadcrumbLd,
-    {
-      '@context': SCHEMA_CONTEXT,
-      '@type': 'AdministrativeArea',
-      '@id': placeId,
-      name: placeName,
-      url: pageUrl,
-    },
-    {
-      '@context': SCHEMA_CONTEXT,
-      '@type': 'LegalService',
-      '@id': serviceId,
-      name: `${model.organization.name} — ${placeName}`,
-      url: pageUrl,
-      areaServed: {
+  const areaServedPlace = {
+    '@type': 'AdministrativeArea',
+    '@id': placeId,
+    name: placeName,
+  };
+
+  const serviceLd: Record<string, unknown> = {
+    '@context': SCHEMA_CONTEXT,
+    '@type': 'Service',
+    '@id': serviceId,
+    name:
+      locale === 'mr'
+        ? `${locationName} विधी सेवा — ${model.organization.name}`
+        : `Legal Services in ${locationName} — ${model.organization.name}`,
+    serviceType: model.practiceAreas.map((area) => area.title),
+    url: pageUrl,
+    inLanguage: locale === 'mr' ? 'mr-IN' : 'en-IN',
+    provider:
+      verifiedProviders.length === 1
+        ? verifiedProviders[0]
+        : verifiedProviders.length > 1
+          ? verifiedProviders
+          : {
+              '@type': 'Organization',
+              '@id': model.organization.id,
+              name: model.organization.name,
+              url: model.organization.url,
+            },
+    ...(location.verified && location.activeServiceClaim ? { areaServed: areaServedPlace } : {}),
+  };
+
+  const nodes: Record<string, unknown>[] = [webPageLd, breadcrumbLd, serviceLd];
+
+  if (location.verified && location.activeServiceClaim) {
+    nodes.push(
+      {
+        '@context': SCHEMA_CONTEXT,
         '@type': 'AdministrativeArea',
         '@id': placeId,
         name: placeName,
+        url: pageUrl,
+        containedInPlace: {
+          '@type': 'AdministrativeArea',
+          name: `${districtName}, ${stateName}`,
+        },
       },
-      parentOrganization: {
-        '@type': 'Organization',
-        '@id': model.organization.id,
-        name: model.organization.name,
-      },
-    },
-  ];
+      {
+        '@context': SCHEMA_CONTEXT,
+        '@type': 'LegalService',
+        '@id': legalServiceId,
+        name: `${model.organization.name} — ${placeName}`,
+        url: pageUrl,
+        inLanguage: locale === 'mr' ? 'mr-IN' : 'en-IN',
+        areaServed: areaServedPlace,
+        parentOrganization: {
+          '@type': 'Organization',
+          '@id': model.organization.id,
+          name: model.organization.name,
+          url: model.organization.url,
+        },
+        availableChannel: {
+          '@type': 'ServiceChannel',
+          serviceUrl: model.contact.contactPageUrl,
+          availableLanguage: ['English', 'Marathi'],
+        },
+      }
+    );
+  }
+
+  return nodes;
 }

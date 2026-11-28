@@ -16,6 +16,7 @@ import {
 import {
   getAllDistricts,
   getAreasServedCopy,
+  getServiceLocationsByDistrict,
 } from '@/lib/location-directory';
 import { getIndexablePracticeLocationEntries } from '@/lib/practice-directory';
 import { isValidLocale, localizedPath } from '@/lib/utils';
@@ -54,6 +55,7 @@ export default async function AreasServedPage({
 
   const content = getContent(locale);
   const copy = getAreasServedCopy(locale);
+  const isMr = locale === 'mr';
   const allDistricts = getAllDistricts(locale);
   const activeDistricts = allDistricts.filter((d) => d.isIndexable);
   const plannedDistricts = allDistricts.filter((d) => !d.isIndexable);
@@ -167,33 +169,58 @@ export default async function AreasServedPage({
             />
 
             <div className="mt-8 grid gap-6 md:grid-cols-3">
-              {plannedDistricts.map((district) => (
-                <article
-                  key={district.slug}
-                  className="border border-charcoal/14 bg-ivory/45 p-6"
-                >
-                  <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-muted">
-                    {copy.plannedStatusLabel}
-                  </p>
-                  <h3 className="mt-2 font-serif text-2xl font-medium text-charcoal">
-                    <Link
-                      href={district.hubHref}
-                      className="inline-flex min-h-[44px] items-center gap-2 underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold-accessible"
-                    >
-                      <span>
-                        {district.name}, {district.stateName}
-                      </span>
-                      <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-                    </Link>
-                  </h3>
-                  <p className="mt-2 font-sans text-xs leading-relaxed text-muted">
-                    {district.summary}
-                  </p>
-                  <p className="mt-3 font-sans text-xs text-charcoal/75">
-                    {district.talukas.map((t) => t.name).join(' · ')}
-                  </p>
-                </article>
-              ))}
+              {plannedDistricts.map((district) => {
+                const serviceLocs = getServiceLocationsByDistrict(district.slug);
+                const locBySlug = new Map(serviceLocs.map((loc) => [loc.slug, loc]));
+                return (
+                  <article
+                    key={district.slug}
+                    className="border border-charcoal/14 bg-ivory/45 p-6"
+                  >
+                    <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-muted">
+                      {copy.plannedStatusLabel}
+                    </p>
+                    <h3 className="mt-2 font-serif text-2xl font-medium text-charcoal">
+                      <Link
+                        href={district.hubHref}
+                        className="inline-flex min-h-[44px] items-center gap-2 underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold-accessible"
+                      >
+                        <span>
+                          {district.name}, {district.stateName}
+                        </span>
+                        <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                      </Link>
+                    </h3>
+                    <p className="mt-2 font-sans text-xs leading-relaxed text-muted">
+                      {district.summary}
+                    </p>
+                    <ul className="mt-4 divide-y divide-charcoal/10 border-y border-charcoal/10">
+                      {district.talukas.map((t) => {
+                        const svc = locBySlug.get(t.slug);
+                        const href = svc
+                          ? isMr
+                            ? svc.mrHref
+                            : svc.enHref
+                          : localizedPath(locale, `areas-served/${district.slug}/${t.slug}`);
+                        return (
+                          <li key={t.slug}>
+                            <Link
+                              href={href}
+                              className="group flex min-h-[44px] items-center justify-between gap-2 py-2 font-sans text-xs font-medium text-charcoal transition-colors hover:text-gold-accessible"
+                            >
+                              <span>{t.name}</span>
+                              <ArrowRight
+                                aria-hidden="true"
+                                className="h-3.5 w-3.5 shrink-0 text-gold-accessible transition-transform group-hover:translate-x-0.5"
+                              />
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </article>
+                );
+              })}
             </div>
           </div>
 

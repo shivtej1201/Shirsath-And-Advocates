@@ -46,7 +46,7 @@ test.describe('US-11 City/Taluka-Wise Location Pages & Internal Hierarchy', () =
     ).toBe(6);
   });
 
-  test('Representative EN & MR city/taluka pages pass 200 status, noindex, self-canonical, breadcrumbs, pending status, and Quick Contact isolation', async ({
+  test('Representative EN & MR city/taluka pages pass 200 status, indexability, sitemap inclusion, breadcrumbs, Service/LegalService JSON-LD, and Quick Contact isolation', async ({
     page,
     request,
     isMobile,
@@ -60,12 +60,13 @@ test.describe('US-11 City/Taluka-Wise Location Pages & Internal Hierarchy', () =
       expect(enRes?.status()).toBe(200);
       await expect(page.locator('html')).toHaveAttribute('lang', 'en-IN');
       await expect(page.locator('h1')).toContainText(item.nameEn);
-      await expect(page.locator('main')).toContainText('Planned / Pending Verification');
+      await expect(page.locator('main')).toContainText('Approved Location Coverage');
       await expect(page.locator('main')).toContainText(`${item.nameEn} × Criminal Law`);
       await expect(page.locator('main nav[aria-label="Breadcrumb"]')).toContainText(item.district);
 
       const enRobots = await page.locator('meta[name="robots"]').first().getAttribute('content');
-      expect(enRobots).toContain('noindex');
+      expect(enRobots).toContain('index');
+      expect(enRobots).not.toContain('noindex');
       const enCanonical = await page.locator('link[rel="canonical"]').getAttribute('href');
       expect(enCanonical).toMatch(new RegExp(`${item.en.replace(/\//g, '\\/')}$`));
       expect(enCanonical).not.toContain('/en/');
@@ -74,21 +75,24 @@ test.describe('US-11 City/Taluka-Wise Location Pages & Internal Hierarchy', () =
         ' '
       );
       expect(enLd).toContain('WebPage');
-      expect(enLd).not.toContain('LegalService');
-      expect(enLd).not.toContain('areaServed');
-      expect(sitemapXml).not.toContain(item.en);
+      expect(enLd).toContain('Service');
+      expect(enLd).toContain('LegalService');
+      expect(enLd).toContain('areaServed');
+      expect(enLd).not.toContain('"Person"');
+      expect(sitemapXml).toContain(item.en);
 
       const mrRes = await page.goto(item.mr);
       expect(mrRes?.status()).toBe(200);
       await expect(page.locator('html')).toHaveAttribute('lang', 'mr-IN');
       await expect(page.locator('h1')).toContainText(item.nameMr);
-      await expect(page.locator('main')).toContainText('नियोजित / पडताळणीच्या अधीन');
+      await expect(page.locator('main')).toContainText('मान्यताप्राप्त कार्यक्षेत्र नोंद');
       const mrRobots = await page.locator('meta[name="robots"]').first().getAttribute('content');
-      expect(mrRobots).toContain('noindex');
-      expect(sitemapXml).not.toContain(item.mr);
+      expect(mrRobots).toContain('index');
+      expect(mrRobots).not.toContain('noindex');
+      expect(sitemapXml).toContain(item.mr);
     }
 
-    // Quick Contact on a pending location shows pending verification with zero active advocates
+    // Quick Contact on activated location shows location name accurately without fake advocates
     await page.goto('/areas-served/nashik/malegaon/');
     await page.getByRole('button', { name: 'Quick Contact' }).click();
     const modal = page.getByRole('dialog');

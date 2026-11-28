@@ -95,8 +95,8 @@ describe('US-11 Complete City/Taluka-Wise Location Architecture Governance', () 
       expect(loc.enHref).toBe(`/areas-served/${loc.districtId}/${loc.slug}/`);
       expect(loc.mrHref).toBe(`/mr/areas-served/${loc.districtId}/${loc.slug}/`);
       expect(loc.practiceAreas).toHaveLength(6);
-      expect(loc.verificationNote.en).toContain('Planned / Pending Verification');
-      expect(loc.verificationNote.mr).toContain('नियोजित / पडताळणीच्या अधीन');
+      expect(loc.faqs.en.length).toBeGreaterThanOrEqual(2);
+      expect(loc.faqs.mr.length).toBeGreaterThanOrEqual(2);
 
       const serializedLoc = JSON.stringify(loc);
       const seoClaimMatches = PROHIBITED_SEO_PATTERNS.filter((p) => p.test(serializedLoc));
@@ -124,22 +124,23 @@ describe('US-11 Complete City/Taluka-Wise Location Architecture Governance', () 
     expect(mrBodies.size).toBe(35);
   });
 
-  it('keeps every non-Dhule location PENDING_VERIFICATION, noindex, excluded from sitemap, LegalService, areaServed, and Quick Contact', () => {
+  it('activates all 35 approved citywise locations into sitemap and Service/LegalService JSON-LD without exposing placeholder advocates in Quick Contact', () => {
     const locations = getAllServiceLocations();
     const publishedLocations = getPublishedServiceLocations();
-    expect(publishedLocations).toEqual([]);
+    expect(publishedLocations).toHaveLength(35);
 
     const sitemapUrls = new Set(sitemap().map((entry) => new URL(entry.url).pathname));
 
     for (const loc of locations) {
-      expect(loc.status).toBe('PENDING_VERIFICATION');
-      expect(loc.approved).toBe(false);
-      expect(loc.indexable).toBe(false);
-      expect(loc.activeServiceClaim).toBe(false);
-      expect(loc.httpBehavior).toBe('200_NOINDEX');
+      expect(loc.status).toBe('VERIFIED');
+      expect(loc.approved).toBe(true);
+      expect(loc.indexable).toBe(true);
+      expect(loc.isIndexable).toBe(true);
+      expect(loc.activeServiceClaim).toBe(true);
+      expect(loc.httpBehavior).toBe('200_INDEXABLE');
 
-      expect(sitemapUrls.has(loc.enHref)).toBe(false);
-      expect(sitemapUrls.has(loc.mrHref)).toBe(false);
+      expect(sitemapUrls.has(loc.enHref)).toBe(true);
+      expect(sitemapUrls.has(loc.mrHref)).toBe(true);
 
       const graph = buildServiceLocationEntityGraph({
         locale: 'en',
@@ -153,13 +154,17 @@ describe('US-11 Complete City/Taluka-Wise Location Architecture Governance', () 
       });
 
       const types = graph.map((n) => n['@type']);
-      expect(types).toEqual(['WebPage', 'BreadcrumbList']);
-      expect(JSON.stringify(graph)).not.toContain('LegalService');
-      expect(JSON.stringify(graph)).not.toContain('areaServed');
+      expect(types).toContain('WebPage');
+      expect(types).toContain('BreadcrumbList');
+      expect(types).toContain('Service');
+      expect(types).toContain('AdministrativeArea');
+      expect(types).toContain('LegalService');
+      expect(types).not.toContain('Person');
+      expect(JSON.stringify(graph)).not.toMatch(/\b(John|Sunny|Shiva|Modi)\b/);
 
       const qc = resolveQuickContactContext({ locale: 'en', pathname: loc.enHref });
-      expect(qc.isCoverageVerified).toBe(false);
       expect(qc.advocates).toEqual([]);
+      expect(qc.districtName).toContain(loc.name);
     }
   });
 

@@ -30,6 +30,7 @@ export type InventoryStatus =
   | 'PENDING_REVIEW'
   | 'APPROVED'
   | 'PUBLISHED'
+  | 'VERIFIED'
   | 'INDEXABLE'
   | 'BLOCKED'
   | 'NOT_REQUIRED';
@@ -336,7 +337,12 @@ export function getMasterPageInventory(): MasterPageInventoryEntry[] {
 
   const serviceLocations = getAllServiceLocations();
   serviceLocations.forEach((loc, index) => {
-    const isActive = loc.indexable && loc.status === 'VERIFIED' && loc.approved;
+    const isActive =
+      loc.isIndexable &&
+      loc.indexationState === 'INDEXABLE' &&
+      loc.verified &&
+      loc.approvedForPublication &&
+      loc.approvedForIndexing;
     entries.push({
       id: `LOC-${String(index + 1).padStart(2, '0')}`,
       page: `${loc.name} (${loc.districtName.en} District)`,
@@ -347,16 +353,16 @@ export function getMasterPageInventory(): MasterPageInventoryEntry[] {
       exists: true,
       contentStatus: isActive ? 'COMPLETE_EN_MR' : 'PLANNED_DIFFERENTIATED_EN_MR',
       approved: loc.approved,
-      published: isActive,
+      published: loc.approvedForPublication,
       indexable: isActive,
       inSitemap: isActive,
       schemaSummary: isActive
-        ? 'WebPage, AdministrativeArea, LegalService, BreadcrumbList'
-        : 'WebPage, BreadcrumbList (LegalService & areaServed suppressed)',
-      status: isActive ? 'INDEXABLE' : 'PENDING_REVIEW',
+        ? 'WebPage, BreadcrumbList, Service, AdministrativeArea, LegalService'
+        : 'WebPage, BreadcrumbList (Service, LegalService & areaServed suppressed)',
+      status: loc.indexationState,
       httpStatusExpected: loc.httpBehavior === '404_NOT_FOUND' ? 404 : 200,
       ...(!isActive
-        ? { ownerGate: `${loc.name} (${loc.districtName.en}) coverage & advocate verification (PENDING)` }
+        ? { ownerGate: `${loc.name} (${loc.districtName.en}) coverage & indexation approval (PENDING)` }
         : {}),
     });
   });
@@ -638,6 +644,7 @@ export interface PageInventorySummary {
   districtCount: number;
   verifiedDistrictCount: number;
   plannedLocationsTotalCount: number;
+  activatedCitywiseLocationsCount: number;
   nonDhulePendingLocationsCount: number;
   dummyTeamSlotsCount: number;
   systemRoutes: number;
@@ -692,7 +699,8 @@ export function getPageInventorySummary(): PageInventorySummary {
     districtCount: serviceDistricts.length,
     verifiedDistrictCount: serviceDistricts.filter((d) => d.verifiedCoverage).length,
     plannedLocationsTotalCount: getTotalPlannedLocationsCount(),
-    nonDhulePendingLocationsCount: allServiceLocations.filter((l) => !l.indexable).length,
+    activatedCitywiseLocationsCount: allServiceLocations.filter((l) => l.isIndexable).length,
+    nonDhulePendingLocationsCount: allServiceLocations.filter((l) => !l.isIndexable).length,
     dummyTeamSlotsCount: allTeam.filter((m) => m.isPlaceholder).length,
     systemRoutes: systemRoutes.length,
     notRequiredUtilitySpecs: notRequired.length,

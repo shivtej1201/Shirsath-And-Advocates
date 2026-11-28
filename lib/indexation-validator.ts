@@ -13,7 +13,19 @@ export type IndexationState =
   | 'PENDING_REVIEW'
   | 'APPROVED'
   | 'PUBLISHED'
+  | 'VERIFIED'
   | 'INDEXABLE';
+
+export interface LocationCoverageApproval {
+  district: DistrictSlug;
+  location: string;
+  editorialStatus?: EditorialStatus;
+  verified: boolean;
+  approvedForPublication: boolean;
+  approvedForIndexing: boolean;
+  approvedAt?: string | null;
+  approvedBy?: string | null;
+}
 
 export type RouteHttpBehavior = '200_INDEXABLE' | '200_NOINDEX' | '404_NOT_FOUND';
 
@@ -188,7 +200,9 @@ export function hasVerifiedCoverageForLocation(params: {
       return false;
     }
     const advocate = advocatesById.get(cov.advocateId);
-    return Boolean(advocate && advocate.approved && advocate.editorialStatus === 'published');
+    return Boolean(
+      advocate && !advocate.isPlaceholder && advocate.approved && advocate.editorialStatus === 'published'
+    );
   });
 
   if (matched.length === 0) {
@@ -214,7 +228,9 @@ export function evaluateDistrictIndexability(params: {
       return false;
     }
     const adv = advocatesById.get(cov.advocateId);
-    return Boolean(adv && adv.approved && adv.editorialStatus === 'published');
+    return Boolean(
+      adv && !adv.isPlaceholder && adv.approved && adv.editorialStatus === 'published'
+    );
   });
 
   if (!hasActiveCoverage) {
@@ -359,72 +375,198 @@ export function evaluatePracticeLocationIndexability(params: {
 
 export interface ServiceLocationEvaluation {
   status: ServiceLocationStatus;
+  verified: boolean;
   approved: boolean;
+  approvedForPublication: boolean;
+  approvedForIndexing: boolean;
   indexable: boolean;
+  isIndexable: boolean;
   activeServiceClaim: boolean;
   indexationState: IndexationState;
   httpBehavior: RouteHttpBehavior;
   practiceAreas: PracticeSlug[];
+  assignedAdvocateIds: string[];
   reasons: string[];
+}
+
+const DEVANAGARI_SCRIPT_REGEX = /[\u0900-\u097F]/;
+
+/**
+ * Validates that both English and Marathi copy fields for a city/taluka
+ * `LocationDefinitionSeed` contain substantive, non-empty, bilingual content.
+ */
+export function isSubstantiveServiceLocationSeed(seed: LocationDefinitionSeed): {
+  enValid: boolean;
+  mrValid: boolean;
+  reasons: string[];
+} {
+  const reasons: string[] = [];
+
+  const enBody = [
+    seed.descriptionEn,
+    seed.districtRelationshipEn,
+    seed.planningContextEn,
+    seed.serviceExplanationEn ?? '',
+    ...(seed.faqsEn ?? []).flatMap((faq) => [faq.question, faq.answer]),
+  ]
+    .join(' ')
+    .trim();
+  const enWordCount = enBody.split(/\s+/).filter(Boolean).length;
+
+  const enValid =
+    seed.seoTitleEn.trim().length >= 15 &&
+    seed.seoDescriptionEn.trim().length >= 60 &&
+    seed.descriptionEn.trim().length >= 80 &&
+    seed.districtRelationshipEn.trim().length >= 40 &&
+    seed.planningContextEn.trim().length >= 40 &&
+    enWordCount >= 60;
+
+  if (!enValid) {
+    reasons.push('thin_content_en');
+  }
+
+  const mrBody = [
+    seed.descriptionMr,
+    seed.districtRelationshipMr,
+    seed.planningContextMr,
+    seed.serviceExplanationMr ?? '',
+    ...(seed.faqsMr ?? []).flatMap((faq) => [faq.question, faq.answer]),
+  ]
+    .join(' ')
+    .trim();
+
+  const mrHasDevanagari =
+    DEVANAGARI_SCRIPT_REGEX.test(seed.seoTitleMr) &&
+    DEVANAGARI_SCRIPT_REGEX.test(seed.seoDescriptionMr) &&
+    DEVANAGARI_SCRIPT_REGEX.test(mrBody);
+
+  const mrValid =
+    mrHasDevanagari &&
+    seed.seoTitleMr.trim().length >= 15 &&
+    seed.seoDescriptionMr.trim().length >= 60 &&
+    seed.descriptionMr.trim().length >= 80 &&
+    seed.districtRelationshipMr.trim().length >= 40 &&
+    seed.planningContextMr.trim().length >= 40 &&
+    mrBody.length >= 150;
+
+  if (!mrValid) {
+    reasons.push('thin_content_mr');
+  }
+
+  return { enValid, mrValid, reasons };
+}
+
+/**
+ * Ensures each city/taluka page has unique bilingual SEO metadata and
+ * materially distinct local descriptions relative to all peer location seeds.
+ */
+export function isServiceLocationMateriallyDifferentiated(
+  candidate: LocationDefinitionSeed,
+  peers: LocationDefinitionSeed[]
+): boolean {
+  const candTitleEn = normalizeComparisonText(candidate.seoTitleEn);
+  const candTitleMr = normalizeComparisonText(candidate.seoTitleMr);
+  const candDescEn = normalizeComparisonText(candidate.seoDescriptionEn);
+  const candDescMr = normalizeComparisonText(candidate.seoDescriptionMr);
+  const candBodyEn = normalizeComparisonText(
+    `${candidate.descriptionEn} ${candidate.districtRelationshipEn} ${candidate.planningContextEn}`
+  );
+  const candBodyMr = normalizeComparisonText(
+    `${candidate.descriptionMr} ${candidate.districtRelationshipMr} ${candidate.planningContextMr}`
+  );
+
+  for (const peer of peers) {
+    if (peer.slug === candidate.slug && peer.districtSlug === candidate.districtSlug) {
+      continue;
+    }
+    if (
+      normalizeComparisonText(peer.seoTitleEn) === candTitleEn ||
+      normalizeComparisonText(peer.seoTitleMr) === candTitleMr ||
+      normalizeComparisonText(peer.seoDescriptionEn) === candDescEn ||
+      normalizeComparisonText(peer.seoDescriptionMr) === candDescMr ||
+      normalizeComparisonText(
+        `${peer.descriptionEn} ${peer.districtRelationshipEn} ${peer.planningContextEn}`
+      ) === candBodyEn ||
+      normalizeComparisonText(
+        `${peer.descriptionMr} ${peer.districtRelationshipMr} ${peer.planningContextMr}`
+      ) === candBodyMr
+    ) {
+      return false;
+    }
+  }
+  return true;
 }
 
 /**
  * Single authoritative validator determining whether a planned city/taluka
- * `ServiceLocation` may be verified, indexed, included in sitemap, or emit
- * active `LegalService` / `areaServed` claims.
+ * `ServiceLocation` may advance through the 6-stage lifecycle
+ * (`DRAFT -> PENDING_REVIEW -> APPROVED -> PUBLISHED -> VERIFIED -> INDEXABLE`),
+ * enter `sitemap.xml`, or emit active `Service` / `LegalService` claims.
  */
 export function evaluateServiceLocationIndexability(params: {
   seed: LocationDefinitionSeed;
+  peerSeeds?: LocationDefinitionSeed[];
   districtRecord?: MatrixDistrictRecord;
+  locationApproval?: LocationCoverageApproval;
   coverages: AdvocateCoverage[];
   advocatesById: Map<string, MatrixAdvocateRecord>;
 }): ServiceLocationEvaluation {
-  const { seed, districtRecord, coverages, advocatesById } = params;
+  const {
+    seed,
+    peerSeeds = [],
+    districtRecord,
+    locationApproval,
+    coverages,
+    advocatesById,
+  } = params;
   const reasons: string[] = [];
 
-  if (!districtRecord) {
-    reasons.push('missing_district');
+  if (!districtRecord || !districtRecord.talukas.includes(seed.slug)) {
+    reasons.push(!districtRecord ? 'missing_district' : 'unknown_location');
     return {
       status: 'NOT_APPROVED',
+      verified: false,
       approved: false,
+      approvedForPublication: false,
+      approvedForIndexing: false,
       indexable: false,
+      isIndexable: false,
       activeServiceClaim: false,
       indexationState: 'DRAFT',
       httpBehavior: '404_NOT_FOUND',
       practiceAreas: [],
+      assignedAdvocateIds: [],
       reasons,
     };
   }
 
-  if (!districtRecord.talukas.includes(seed.slug)) {
-    reasons.push('unknown_location');
-  }
-  if (!districtRecord.approved) {
-    reasons.push('district_not_approved');
-  }
-  if (districtRecord.editorialStatus !== 'published') {
-    reasons.push(`editorial_status_${districtRecord.editorialStatus}`);
-  }
-  if (!districtRecord.activeTalukas.includes(seed.slug)) {
-    reasons.push('location_pending_verification');
-  }
-
+  // Strictly gather only verified, approved, published, NON-PLACEHOLDER advocate coverages
   const verifiedPracticeAreas: PracticeSlug[] = [];
-  for (const areaSlug of PRACTICE_SLUGS) {
-    const check = hasVerifiedCoverageForLocation({
-      districtRecord,
-      locationSlug: seed.slug,
-      practiceAreaSlug: areaSlug,
-      coverages,
-      advocatesById,
-    });
-    if (check.valid) {
-      verifiedPracticeAreas.push(areaSlug);
-    }
-  }
+  const assignedAdvocateIdSet = new Set<string>();
 
-  if (verifiedPracticeAreas.length === 0) {
-    reasons.push('missing_verified_advocate_coverage');
+  for (const areaSlug of PRACTICE_SLUGS) {
+    const matched = coverages.filter((cov) => {
+      if (!cov.approved || cov.availabilityStatus !== 'active') {
+        return false;
+      }
+      if (cov.districtSlug !== districtRecord.slug || !cov.citySlugs.includes(seed.slug)) {
+        return false;
+      }
+      if (!cov.practiceAreaSlugs.includes(areaSlug)) {
+        return false;
+      }
+      const adv = advocatesById.get(cov.advocateId);
+      return Boolean(
+        adv && !adv.isPlaceholder && adv.approved && adv.editorialStatus === 'published'
+      );
+    });
+
+    if (matched.length > 0) {
+      verifiedPracticeAreas.push(areaSlug);
+      for (const m of matched) {
+        assignedAdvocateIdSet.add(m.advocateId);
+      }
+    }
   }
 
   const combinedCopy = [
@@ -435,46 +577,123 @@ export function evaluateServiceLocationIndexability(params: {
     seed.descriptionEn,
     seed.descriptionMr,
     seed.districtRelationshipEn,
+    seed.districtRelationshipMr,
     seed.planningContextEn,
+    seed.planningContextMr,
+    seed.serviceExplanationEn ?? '',
+    seed.serviceExplanationMr ?? '',
+    ...(seed.faqsEn ?? []).flatMap((f) => [f.question, f.answer]),
+    ...(seed.faqsMr ?? []).flatMap((f) => [f.question, f.answer]),
     seed.verificationNoteEn,
+    seed.verificationNoteMr,
   ].join(' ');
+
   const hasProhibitedText = PROHIBITED_SEO_PATTERNS.some((pattern) => pattern.test(combinedCopy));
   if (hasProhibitedText) {
     reasons.push('prohibited_claims');
   }
 
-  const hasSubstantiveCopy =
-    seed.seoTitleEn.trim().length > 10 &&
-    seed.seoTitleMr.trim().length > 10 &&
-    seed.seoDescriptionEn.trim().length >= 40 &&
-    seed.seoDescriptionMr.trim().length >= 40 &&
-    seed.descriptionEn.trim().length >= 80 &&
-    seed.descriptionMr.trim().length >= 80;
-  if (!hasSubstantiveCopy) {
-    reasons.push('thin_content');
+  const substantive = isSubstantiveServiceLocationSeed(seed);
+  if (!substantive.enValid || !substantive.mrValid) {
+    reasons.push('thin_content', ...substantive.reasons);
   }
 
-  const verified = reasons.length === 0;
-  const approved =
-    verified &&
-    districtRecord.approved &&
-    districtRecord.editorialStatus === 'published' &&
-    districtRecord.activeTalukas.includes(seed.slug);
+  const differentiated =
+    peerSeeds.length > 0 ? isServiceLocationMateriallyDifferentiated(seed, peerSeeds) : true;
+  if (!differentiated) {
+    reasons.push('duplicate_doorway_content');
+  }
 
-  const indexationState: IndexationState = verified
-    ? 'INDEXABLE'
-    : districtRecord.editorialStatus === 'draft'
-      ? 'DRAFT'
-      : 'PENDING_REVIEW';
+  let approvedForPublication = false;
+  let verified = false;
+  let approvedForIndexing = false;
+  let indexationState: IndexationState = 'DRAFT';
+
+  const contentHealthy = !hasProhibitedText && substantive.enValid && substantive.mrValid && differentiated;
+
+  if (locationApproval) {
+    const editorial =
+      locationApproval.editorialStatus ??
+      (locationApproval.approvedForPublication ? 'published' : 'pending_review');
+
+    approvedForPublication = Boolean(locationApproval.approvedForPublication) && editorial === 'published';
+    verified = Boolean(locationApproval.verified) && approvedForPublication;
+    approvedForIndexing = Boolean(locationApproval.approvedForIndexing) && verified;
+
+    if (!locationApproval.approvedForPublication && editorial === 'draft') {
+      reasons.push('editorial_status_draft');
+      indexationState = 'DRAFT';
+    } else if (!locationApproval.approvedForPublication) {
+      reasons.push(editorial === 'approved' ? 'editorial_status_approved' : 'not_approved_for_publication');
+      indexationState = editorial === 'approved' ? 'APPROVED' : 'PENDING_REVIEW';
+    } else if (editorial !== 'published') {
+      reasons.push(`editorial_status_${editorial}`);
+      indexationState = editorial === 'approved' ? 'APPROVED' : editorial === 'draft' ? 'DRAFT' : 'PENDING_REVIEW';
+    } else if (!locationApproval.verified) {
+      reasons.push('location_pending_verification');
+      indexationState = 'PUBLISHED';
+    } else if (!locationApproval.approvedForIndexing) {
+      reasons.push('not_approved_for_indexing');
+      indexationState = 'VERIFIED';
+    } else if (!contentHealthy) {
+      indexationState = 'VERIFIED';
+    } else {
+      indexationState = 'INDEXABLE';
+    }
+  } else {
+    // Fallback governance when explicit LocationCoverageApproval is absent:
+    // requires verified district approval + activeTaluka + verified non-placeholder advocate coverage.
+    if (!districtRecord.approved) {
+      reasons.push('district_not_approved');
+    }
+    if (districtRecord.editorialStatus !== 'published') {
+      reasons.push(`editorial_status_${districtRecord.editorialStatus}`);
+    }
+    if (!districtRecord.activeTalukas.includes(seed.slug)) {
+      reasons.push('location_pending_verification');
+    }
+    if (verifiedPracticeAreas.length === 0) {
+      reasons.push('missing_verified_advocate_coverage');
+    }
+
+    approvedForPublication = districtRecord.approved && districtRecord.editorialStatus === 'published';
+    verified =
+      approvedForPublication &&
+      districtRecord.activeTalukas.includes(seed.slug) &&
+      verifiedPracticeAreas.length > 0;
+    approvedForIndexing = verified;
+
+    if (districtRecord.editorialStatus === 'draft') {
+      indexationState = 'DRAFT';
+    } else if (!districtRecord.approved || districtRecord.editorialStatus === 'pending_review') {
+      indexationState = 'PENDING_REVIEW';
+    } else if (districtRecord.editorialStatus === 'approved') {
+      indexationState = 'APPROVED';
+    } else if (!districtRecord.activeTalukas.includes(seed.slug) || verifiedPracticeAreas.length === 0) {
+      indexationState = 'PUBLISHED';
+    } else if (!contentHealthy) {
+      indexationState = 'VERIFIED';
+    } else {
+      indexationState = 'INDEXABLE';
+    }
+  }
+
+  const isIndexable = indexationState === 'INDEXABLE' && reasons.length === 0;
+  const assignedAdvocateIds = Array.from(assignedAdvocateIdSet);
 
   return {
     status: verified ? 'VERIFIED' : 'PENDING_VERIFICATION',
-    approved,
-    indexable: verified && approved,
-    activeServiceClaim: verified && approved,
+    verified,
+    approved: isIndexable,
+    approvedForPublication,
+    approvedForIndexing,
+    indexable: isIndexable,
+    isIndexable,
+    activeServiceClaim: isIndexable && verified,
     indexationState,
-    httpBehavior: verified ? '200_INDEXABLE' : '200_NOINDEX',
-    practiceAreas: verified ? verifiedPracticeAreas : [...PRACTICE_SLUGS],
+    httpBehavior: isIndexable ? '200_INDEXABLE' : '200_NOINDEX',
+    practiceAreas: verifiedPracticeAreas.length > 0 ? verifiedPracticeAreas : [...PRACTICE_SLUGS],
+    assignedAdvocateIds,
     reasons,
   };
 }

@@ -101,6 +101,14 @@ function scanLeakedOrigins(text, allowedOrigin = '') {
 }
 
 async function main() {
+  const matrix = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), 'content', 'approval-matrix.json'), 'utf8')
+  );
+  const approvedLocations = (matrix.locationCoverageApprovals || []).filter(
+    (a) => a.verified === true && a.approvedForPublication === true && a.approvedForIndexing === true
+  );
+  const approvedLocationSet = new Set(approvedLocations.map((a) => `${a.district}:${a.location}`));
+
   let server = null;
   if (!SKIP_SERVER_SPAWN) {
     const isWin = process.platform === 'win32';
@@ -315,14 +323,27 @@ async function main() {
         }
 
         if (type === 'LegalService' || type === 'Service') {
-          const areaStr = JSON.stringify(node.areaServed || '').toLowerCase();
-          if (/(pune|nashik|nandurbar|sakri|shirpur|shindkheda|पुणे|नाशिक|नंदुरबार)/i.test(areaStr)) {
-            metrics.locationErrors += 1;
-            criticalFailures.push(`PENDING_LOCATION_IN_AREASERVED: ${routePath}`);
-          }
-          if (!/(dhule|धुळे)/i.test(areaStr)) {
-            metrics.locationErrors += 1;
-            criticalFailures.push(`MISSING_DHULE_IN_AREASERVED: ${routePath}`);
+          const areaStr = JSON.stringify(node.areaServed || '');
+          const locMatch = routePath.match(/^\/(?:mr\/)?areas-served\/(nashik|pune|nandurbar)\/([^/]+)\/$/);
+          if (locMatch) {
+            const [, distSlug, locSlug] = locMatch;
+            if (!approvedLocationSet.has(`${distSlug}:${locSlug}`)) {
+              metrics.locationErrors += 1;
+              criticalFailures.push(`UNAPPROVED_CITYWISE_IN_AREASERVED: ${routePath}`);
+            } else if (!areaStr || areaStr === '""') {
+              metrics.locationErrors += 1;
+              criticalFailures.push(`MISSING_CITYWISE_AREASERVED: ${routePath}`);
+            }
+          } else {
+            const lowerAreaStr = areaStr.toLowerCase();
+            if (/(pune|nashik|nandurbar|sakri|shirpur|shindkheda|पुणे|नाशिक|नंदुरबार)/i.test(lowerAreaStr)) {
+              metrics.locationErrors += 1;
+              criticalFailures.push(`PENDING_LOCATION_IN_AREASERVED: ${routePath}`);
+            }
+            if (!/(dhule|धुळे)/i.test(lowerAreaStr)) {
+              metrics.locationErrors += 1;
+              criticalFailures.push(`MISSING_DHULE_IN_AREASERVED: ${routePath}`);
+            }
           }
         }
 
@@ -390,12 +411,13 @@ async function main() {
 
     await browser.close();
 
-    if (indexableLocs.length !== 40) {
-      statusReasons.push(`Expected 40 indexable URLs, audited ${indexableLocs.length}`);
+    const expectedIndexableCount = 40 + approvedLocations.length * 2;
+    if (indexableLocs.length !== expectedIndexableCount) {
+      statusReasons.push(`Expected ${expectedIndexableCount} indexable URLs, audited ${indexableLocs.length}`);
     }
     if (criticalFailures.length === 0) {
       statusReasons.push(
-        'All 40 indexable EN/MR pages, 8 sampled pending noindex routes, and approved 404 routes passed entity identity, regional gating, credential, contact, sameAs, and origin checks.'
+        `All ${indexableLocs.length} indexable EN/MR pages, ${PENDING_NOINDEX_ROUTES.length} sampled pending noindex routes, and approved 404 routes passed entity identity, regional gating, credential, contact, sameAs, and origin checks.`
       );
     } else {
       statusReasons.push(`${criticalFailures.length} critical entity failures detected.`);

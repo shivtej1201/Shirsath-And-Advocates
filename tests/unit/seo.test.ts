@@ -115,9 +115,9 @@ describe('SEO metadata, structured data, sitemap, and robots', () => {
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
 
-    // 7 static*2 + 1 advocate*2 + 6 practice*2 + 1 areas-served*2 + 1 dhule-hub*2 + 4 dhule-seo*2 = 40 URLs
-    expect(urls).toHaveLength(40);
-    expect(new Set(urls).size).toBe(40);
+    // 7 static*2 + 1 advocate*2 + 6 practice*2 + 1 areas-served*2 + 1 dhule-hub*2 + 4 dhule-seo*2 + 35 citywise*2 = 110 URLs
+    expect(urls).toHaveLength(110);
+    expect(new Set(urls).size).toBe(110);
     expect(urls.some((u) => u.includes('/en/'))).toBe(false);
     expect(urls).toContain('https://shirsathadvocates.in/');
     expect(urls).toContain('https://shirsathadvocates.in/mr/');
@@ -126,11 +126,17 @@ describe('SEO metadata, structured data, sitemap, and robots', () => {
     expect(urls).toContain('https://shirsathadvocates.in/mr/advocates/chandan-shirsath/');
     expect(urls).toContain('https://shirsathadvocates.in/areas-served/');
     expect(urls).toContain('https://shirsathadvocates.in/mr/areas-served/dhule/');
+    expect(urls).toContain('https://shirsathadvocates.in/areas-served/nashik/nashik/');
+    expect(urls).toContain('https://shirsathadvocates.in/mr/areas-served/pune/baramati/');
+    expect(urls).toContain('https://shirsathadvocates.in/areas-served/nandurbar/shahada/');
     expect(urls).toContain('https://shirsathadvocates.in/criminal-lawyers-in-dhule/');
     expect(urls).toContain('https://shirsathadvocates.in/mr/property-lawyers-in-dhule/');
 
-    // Unapproved pending districts and pages must NOT appear in sitemap
+    // Unapproved pending districts, dummy advocates, and pending practice-location pages must NOT appear in sitemap
     expect(urls).not.toContain('https://shirsathadvocates.in/areas-served/pune/');
+    expect(urls).not.toContain('https://shirsathadvocates.in/areas-served/nashik/');
+    expect(urls).not.toContain('https://shirsathadvocates.in/areas-served/nandurbar/');
+    expect(urls).not.toContain('https://shirsathadvocates.in/advocates/john/');
     expect(urls).not.toContain('https://shirsathadvocates.in/criminal-lawyers-in-pune/');
     expect(urls).not.toContain('https://shirsathadvocates.in/criminal-lawyers-in-nashik/');
     expect(urls).not.toContain('https://shirsathadvocates.in/criminal-lawyers-in-nandurbar/');

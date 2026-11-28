@@ -11,6 +11,7 @@ import {
   getAllDistricts,
   getAreasServedCopy,
   getDistrictBySlug,
+  getServiceLocationsByDistrict,
 } from '@/lib/location-directory';
 import { getPracticeLocationLinksForDistrict } from '@/lib/practice-directory';
 import { isValidLocale, localizedPath } from '@/lib/utils';
@@ -79,6 +80,9 @@ export default async function DistrictHubPage({
     districtSlug: district.slug,
   });
   const practiceLocationLinks = getPracticeLocationLinksForDistrict(locale, district.slug);
+  const districtServiceLocations = new Map(
+    getServiceLocationsByDistrict(district.slug).map((loc) => [loc.slug, loc])
+  );
 
   const homePath = localizedPath(locale);
   const areasPath = localizedPath(locale, 'areas-served');
@@ -132,21 +136,33 @@ export default async function DistrictHubPage({
                 {copy.talukasHeading}
               </h2>
               <ul className="mt-4 divide-y divide-charcoal/12 border-y border-charcoal/12">
-                {district.talukas.map((taluka) => (
-                  <li
-                    key={taluka.slug}
-                    className="flex flex-wrap items-center justify-between gap-2 py-2.5 font-sans text-sm text-charcoal"
-                  >
-                    <Link
-                      href={localizedPath(locale, `areas-served/${district.slug}/${taluka.slug}`)}
-                      className="inline-flex min-h-[44px] items-center gap-2 font-medium text-charcoal underline decoration-gold/60 underline-offset-4 hover:text-gold-accessible"
+                {district.talukas.map((taluka) => {
+                  const serviceLoc = districtServiceLocations.get(taluka.slug);
+                  const isLocationActive = Boolean(taluka.isActive || serviceLoc?.isIndexable);
+                  return (
+                    <li
+                      key={taluka.slug}
+                      className="flex flex-wrap items-center justify-between gap-2 py-2.5 font-sans text-sm text-charcoal"
                     >
-                      <span>{taluka.name}</span>
-                      <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-gold-accessible" />
-                    </Link>
-                    <span className="text-xs text-muted">{copy.plannedStatusLabel}</span>
-                  </li>
-                ))}
+                      <Link
+                        href={localizedPath(locale, `areas-served/${district.slug}/${taluka.slug}`)}
+                        className="inline-flex min-h-[44px] items-center gap-2 font-medium text-charcoal underline decoration-gold/60 underline-offset-4 hover:text-gold-accessible"
+                      >
+                        <span>{taluka.name}</span>
+                        <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-gold-accessible" />
+                      </Link>
+                      <span
+                        className={
+                          isLocationActive
+                            ? 'text-xs font-medium text-gold-accessible'
+                            : 'text-xs text-muted'
+                        }
+                      >
+                        {isLocationActive ? copy.activeStatusLabel : copy.plannedStatusLabel}
+                      </span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 

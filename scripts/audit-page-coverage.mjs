@@ -126,12 +126,28 @@ async function main() {
     expectedIndexableSet.add(`/mr/areas-served/${dist.slug}/`);
   }
   let citywiseLocationPagesCount = 0;
+  const locationApprovals = Array.isArray(matrix.locationCoverageApprovals)
+    ? matrix.locationCoverageApprovals
+    : [];
+  const approvedLocationSet = new Set(
+    locationApprovals
+      .filter((a) => a.verified === true && a.approvedForPublication === true && a.approvedForIndexing === true)
+      .map((a) => `${a.district}:${a.location}`)
+  );
+
   for (const dist of pendingDistricts) {
     expectedNoindexSet.add(`/areas-served/${dist.slug}/`);
     expectedNoindexSet.add(`/mr/areas-served/${dist.slug}/`);
     for (const locSlug of dist.talukas) {
-      expectedNoindexSet.add(`/areas-served/${dist.slug}/${locSlug}/`);
-      expectedNoindexSet.add(`/mr/areas-served/${dist.slug}/${locSlug}/`);
+      const enLoc = `/areas-served/${dist.slug}/${locSlug}/`;
+      const mrLoc = `/mr/areas-served/${dist.slug}/${locSlug}/`;
+      if (approvedLocationSet.has(`${dist.slug}:${locSlug}`)) {
+        expectedIndexableSet.add(enLoc);
+        expectedIndexableSet.add(mrLoc);
+      } else {
+        expectedNoindexSet.add(enLoc);
+        expectedNoindexSet.add(mrLoc);
+      }
       citywiseLocationPagesCount += 2;
     }
   }
@@ -351,7 +367,7 @@ async function main() {
       }
     }
 
-    // Reciprocal hreflang validation on all 40 indexable routes
+    // Reciprocal hreflang validation across all expected indexable routes
     for (const [routePath, rec] of hreflangRecords.entries()) {
       const byLang = Object.fromEntries(rec.alternates.map((a) => [a.hreflang, a.href]));
       let ok = true;

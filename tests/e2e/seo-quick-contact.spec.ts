@@ -65,6 +65,11 @@ test.describe('Practice-Location SEO, Pending Approval Gating & Quick Contact', 
     test.skip(isMobile, 'Desktop non-indexable regional approval verification');
 
     const sitemapXml = await (await request.get('/sitemap.xml')).text();
+    const sitemapPaths = new Set(
+      Array.from(sitemapXml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)).map((m) =>
+        new URL(m[1].trim()).pathname
+      )
+    );
 
     for (const pendingPath of [
       '/areas-served/pune/',
@@ -79,8 +84,8 @@ test.describe('Practice-Location SEO, Pending Approval Gating & Quick Contact', 
       await page.goto(pendingPath);
       const robotsAttr = await page.locator('meta[name="robots"]').first().getAttribute('content');
       expect(robotsAttr, `noindex required on unapproved route ${pendingPath}`).toContain('noindex');
-      expect(sitemapXml, `Pending route excluded from sitemap: ${pendingPath}`).not.toContain(
-        pendingPath
+      expect(sitemapPaths.has(pendingPath), `Pending route excluded from sitemap: ${pendingPath}`).toBe(
+        false
       );
     }
 

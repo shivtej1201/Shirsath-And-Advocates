@@ -46,7 +46,7 @@ export async function generateMetadata({
     subpath: `areas-served/${entry.districtId}/${entry.slug}`,
     title: entry.seoTitle[locale],
     description: entry.seoDescription[locale],
-    noIndex: !entry.indexable,
+    noIndex: !entry.isIndexable || entry.indexationState !== 'INDEXABLE',
   });
 }
 

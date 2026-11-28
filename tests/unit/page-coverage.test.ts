@@ -14,10 +14,10 @@ describe('US-10A & US-11 Complete Website Page Coverage & Inventory Parity', () 
     expect(summary.requiredLocalizedRoutes).toBe(summary.implementedLocalizedRoutes);
     expect(summary.missingLocalizedRoutes).toBe(0);
     expect(summary.requiredBilingualSpecs).toBe(summary.implementedBilingualSpecs);
-    // 20 EN + 20 MR approved indexable pages stay unchanged
-    expect(summary.indexableLocalizedRoutes).toBe(40);
-    // 3 pending districts*2 (6) + 12 pending practice-location*2 (24) + 35 non-Dhule locations*2 (70) + 4 dummy advocates*2 (8) = 108
-    expect(summary.noindexLocalizedRoutes).toBe(108);
+    // 20 EN + 20 MR core approved pages + 35 EN + 35 MR approved citywise pages = 110
+    expect(summary.indexableLocalizedRoutes).toBe(110);
+    // 3 pending districts*2 (6) + 12 pending practice-location*2 (24) + 4 dummy advocates*2 (8) = 38
+    expect(summary.noindexLocalizedRoutes).toBe(38);
     expect(summary.allLivePublicUrls).toHaveLength(148);
     expect(summary.publishedTeamMembersCount).toBe(1);
     expect(summary.totalTeamSlotsCount).toBe(5);
@@ -25,7 +25,8 @@ describe('US-10A & US-11 Complete Website Page Coverage & Inventory Parity', () 
     expect(summary.districtCount).toBe(4);
     expect(summary.verifiedDistrictCount).toBe(1);
     expect(summary.plannedLocationsTotalCount).toBe(39);
-    expect(summary.nonDhulePendingLocationsCount).toBe(35);
+    expect(summary.activatedCitywiseLocationsCount).toBe(35);
+    expect(summary.nonDhulePendingLocationsCount).toBe(0);
     expect(summary.systemRoutes).toBe(5);
     expect(summary.notRequiredUtilitySpecs).toBe(3);
 

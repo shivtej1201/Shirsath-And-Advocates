@@ -4,15 +4,17 @@ import { areasServedMr } from '@/content/locations/mr';
 import {
   ALL_NON_DHULE_LOCATION_SEEDS,
   SERVICE_LOCATION_UI,
+  type LocationFaqItem,
   type ServiceLocationUiCopy,
 } from '@/content/locations/service-locations';
-export type { ServiceLocationUiCopy };
+export type { LocationFaqItem, ServiceLocationUiCopy };
 import type { AdvocateCoverage, MatrixAdvocateRecord } from '@/lib/advocate-directory';
 import { SITE_CONFIG, type Locale, type PracticeSlug } from '@/lib/constants';
 import {
   evaluateDistrictIndexability,
   evaluateServiceLocationIndexability,
   type IndexationState,
+  type LocationCoverageApproval,
   type RouteHttpBehavior,
   type ServiceLocationStatus,
 } from '@/lib/indexation-validator';
@@ -215,13 +217,18 @@ export interface ServiceLocation {
     mr: string;
   };
   status: ServiceLocationStatus;
+  verified: boolean;
   approved: boolean;
+  approvedForPublication: boolean;
+  approvedForIndexing: boolean;
   indexable: boolean;
+  isIndexable: boolean;
   activeServiceClaim: boolean;
   indexationState: IndexationState;
   httpBehavior: RouteHttpBehavior;
   availableLocales: readonly ['en', 'mr'];
   practiceAreas: PracticeSlug[];
+  assignedAdvocateIds: string[];
   seoTitle: {
     en: string;
     mr: string;
@@ -242,6 +249,14 @@ export interface ServiceLocation {
     en: string;
     mr: string;
   };
+  serviceExplanation: {
+    en: string;
+    mr: string;
+  };
+  faqs: {
+    en: LocationFaqItem[];
+    mr: LocationFaqItem[];
+  };
   verificationNote: {
     en: string;
     mr: string;
@@ -254,22 +269,33 @@ export function getServiceLocationUi(locale: Locale): ServiceLocationUiCopy {
   return SERVICE_LOCATION_UI[locale];
 }
 
+export function getLocationCoverageApprovals(): LocationCoverageApproval[] {
+  return ((matrix as { locationCoverageApprovals?: LocationCoverageApproval[] })
+    .locationCoverageApprovals ?? []) as LocationCoverageApproval[];
+}
+
 /**
  * Resolves all 35 non-Dhule planned city/taluka `ServiceLocation` records with
- * indexation, approval, and active service claim states computed strictly by the
- * authoritative validator (never hardcoded to indexable).
+ * indexation, lifecycle state (`DRAFT -> PENDING_REVIEW -> APPROVED -> PUBLISHED -> VERIFIED -> INDEXABLE`),
+ * and active service claim states computed strictly by `evaluateServiceLocationIndexability`.
  */
 export function getAllServiceLocations(): ServiceLocation[] {
   const advocatesById = new Map(
     (matrix.advocates as MatrixAdvocateRecord[]).map((item) => [item.id, item])
   );
   const coverages = matrix.coverages as AdvocateCoverage[];
+  const approvals = getLocationCoverageApprovals();
 
   return ALL_NON_DHULE_LOCATION_SEEDS.map((seed) => {
     const districtRecord = getDistrictRecordBySlug(seed.districtSlug);
+    const locationApproval = approvals.find(
+      (item) => item.district === seed.districtSlug && item.location === seed.slug
+    );
     const evaluation = evaluateServiceLocationIndexability({
       seed,
+      peerSeeds: ALL_NON_DHULE_LOCATION_SEEDS,
       districtRecord,
+      locationApproval,
       coverages,
       advocatesById,
     });
@@ -289,13 +315,18 @@ export function getAllServiceLocations(): ServiceLocation[] {
       country: SITE_CONFIG.country,
       subregionLabel: { en: seed.subregionLabelEn, mr: seed.subregionLabelMr },
       status: evaluation.status,
+      verified: evaluation.verified,
       approved: evaluation.approved,
+      approvedForPublication: evaluation.approvedForPublication,
+      approvedForIndexing: evaluation.approvedForIndexing,
       indexable: evaluation.indexable,
+      isIndexable: evaluation.isIndexable,
       activeServiceClaim: evaluation.activeServiceClaim,
       indexationState: evaluation.indexationState,
       httpBehavior: evaluation.httpBehavior,
       availableLocales: ['en', 'mr'] as const,
       practiceAreas: evaluation.practiceAreas,
+      assignedAdvocateIds: evaluation.assignedAdvocateIds,
       seoTitle: { en: seed.seoTitleEn, mr: seed.seoTitleMr },
       seoDescription: { en: seed.seoDescriptionEn, mr: seed.seoDescriptionMr },
       description: { en: seed.descriptionEn, mr: seed.descriptionMr },
@@ -304,6 +335,14 @@ export function getAllServiceLocations(): ServiceLocation[] {
         mr: seed.districtRelationshipMr,
       },
       planningContext: { en: seed.planningContextEn, mr: seed.planningContextMr },
+      serviceExplanation: {
+        en: seed.serviceExplanationEn ?? seed.planningContextEn,
+        mr: seed.serviceExplanationMr ?? seed.planningContextMr,
+      },
+      faqs: {
+        en: seed.faqsEn ?? [],
+        mr: seed.faqsMr ?? [],
+      },
       verificationNote: { en: seed.verificationNoteEn, mr: seed.verificationNoteMr },
       enHref: localizedPath('en', `areas-served/${seed.districtSlug}/${seed.slug}`),
       mrHref: localizedPath('mr', `areas-served/${seed.districtSlug}/${seed.slug}`),
@@ -326,7 +365,12 @@ export function getServiceLocationBySlug(
 
 export function getPublishedServiceLocations(): ServiceLocation[] {
   return getAllServiceLocations().filter(
-    (loc) => loc.status === 'VERIFIED' && loc.approved && loc.indexable
+    (loc) =>
+      loc.isIndexable &&
+      loc.indexationState === 'INDEXABLE' &&
+      loc.verified &&
+      loc.approvedForPublication &&
+      loc.approvedForIndexing
   );
 }
 

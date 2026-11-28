@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { getContent } from '@/content';
 import { getPublishedTeamMembers } from '@/lib/advocate-directory';
 import { LOCALES, SITE_CONFIG, getSiteUrl } from '@/lib/constants';
-import { getAreasServedCopy, getPublishedDistricts } from '@/lib/location-directory';
+import { getAreasServedCopy, getPublishedDistricts, getPublishedServiceLocations, getServiceLocationUi } from '@/lib/location-directory';
 import { getIndexablePracticeLocationEntries } from '@/lib/practice-directory';
+import { buildServiceLocationEntityGraph } from '@/lib/entities/entity-jsonld';
 import {
   buildAdvocatePersonJsonLd,
   buildBreadcrumbJsonLd,
@@ -191,7 +192,7 @@ describe('seo-content-linter configurable rule engine', () => {
     expect(dupReport.errors.some((i) => i.ruleId === 'duplicate-h1')).toBe(true);
   });
 
-  it('passes all 40 indexable bilingual pages cleanly without SEO or content errors', () => {
+  it('passes all 110 indexable bilingual pages cleanly without SEO or content errors', () => {
     const snapshots: PageSeoSnapshot[] = [];
     const baseUrl = getSiteUrl();
 
@@ -410,10 +411,50 @@ describe('seo-content-linter configurable rule engine', () => {
           entry.copy.h1
         );
       }
+
+      const ui = getServiceLocationUi(locale);
+      for (const loc of getPublishedServiceLocations()) {
+        const subpath = `areas-served/${loc.districtId}/${loc.slug}`;
+        const locationName = locale === 'mr' ? loc.nameMr : loc.name;
+        const stateName = locale === 'mr' ? loc.stateMr : loc.state;
+        const h1 =
+          locale === 'mr'
+            ? `${locationName}, ${stateName} — विधी सेवा व कायदेशीर मार्गदर्शन`
+            : `${ui.titlePrefix} ${locationName}, ${stateName}`;
+        const graph = buildServiceLocationEntityGraph({
+          locale,
+          location: loc,
+          breadcrumbs: [
+            { name: content.breadcrumbs.home, path: homePath },
+            { name: areasCopy.breadcrumbLabel, path: localizedPath(locale, 'areas-served') },
+            {
+              name: loc.districtName[locale],
+              path: localizedPath(locale, `areas-served/${loc.districtId}`),
+            },
+            { name: locationName, path: localizedPath(locale, subpath) },
+          ],
+        });
+
+        pushPage(
+          subpath,
+          loc.seoTitle[locale],
+          loc.seoDescription[locale],
+          h1,
+          [
+            loc.description[locale],
+            loc.districtRelationshipNote[locale],
+            loc.planningContext[locale],
+            loc.serviceExplanation[locale],
+            ...loc.faqs[locale].flatMap((faq) => [faq.question, faq.answer]),
+          ].join(' '),
+          graph,
+          locationName
+        );
+      }
     }
 
     const report = lintSiteSnapshots(snapshots);
-    expect(report.totalPages).toBe(40);
+    expect(report.totalPages).toBe(110);
     expect(report.errors).toEqual([]);
     expect(report.warnings).toEqual([]);
     expect(report.passed).toBe(true);

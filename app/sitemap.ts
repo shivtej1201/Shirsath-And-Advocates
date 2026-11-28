@@ -68,9 +68,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     pushBilingualPair(`areas-served/${district.slug}`, 'monthly', 0.8);
   }
 
-  // Approved + Verified + Published sub-district ServiceLocation pages only
+  // Approved + Verified + Published + Indexable sub-district ServiceLocation pages only
   for (const location of getPublishedServiceLocations()) {
-    if (!location.indexable || !location.approved || location.status !== 'VERIFIED') {
+    if (
+      !location.isIndexable ||
+      location.indexationState !== 'INDEXABLE' ||
+      !location.verified ||
+      !location.approvedForPublication ||
+      !location.approvedForIndexing
+    ) {
       continue;
     }
     pushBilingualPair(`areas-served/${location.districtId}/${location.slug}`, 'monthly', 0.8);

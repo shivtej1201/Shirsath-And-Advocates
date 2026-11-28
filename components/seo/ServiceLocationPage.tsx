@@ -40,9 +40,19 @@ export function ServiceLocationPage({
   const stateName = isMr ? location.stateMr : location.state;
   const subregionLabel = location.subregionLabel[locale];
 
-  const pageHeadline = isMr
-    ? `${locationName}, ${stateName} — नियोजित विधी सेवा आराखडा`
-    : `${ui.titlePrefix} ${locationName}, ${stateName}`;
+  const isPending =
+    !location.isIndexable ||
+    location.indexationState !== 'INDEXABLE' ||
+    !location.verified ||
+    !location.approvedForIndexing;
+
+  const pageHeadline = isPending
+    ? isMr
+      ? `${locationName}, ${stateName} — नियोजित विधी सेवा आराखडा`
+      : `${locationName}, ${stateName} — Legal Coverage Plan (Pending)`
+    : isMr
+      ? `${locationName}, ${stateName} — विधी सेवा व कायदेशीर मार्गदर्शन`
+      : `${ui.titlePrefix} ${locationName}, ${stateName}`;
 
   const breadcrumbs = [
     { name: siteContent.breadcrumbs.home, path: homePath },
@@ -51,7 +61,7 @@ export function ServiceLocationPage({
     { name: locationName, path: locationPath },
   ];
 
-  const isPending = !location.indexable || !location.activeServiceClaim;
+  const locationFaqs = location.faqs[locale];
 
   return (
     <>
@@ -101,7 +111,19 @@ export function ServiceLocationPage({
                   {location.verificationNote[locale]}
                 </p>
               </div>
-            ) : null}
+            ) : (
+              <div className="border-l-2 border-gold bg-ivory/50 p-5">
+                <p className="font-sans text-xs font-medium tracking-[0.18em] uppercase text-gold-accessible">
+                  {ui.statusBadgeVerified}
+                </p>
+                <h2 className="mt-1 font-serif text-2xl font-medium text-charcoal">
+                  {ui.bannerHeadingVerified}
+                </h2>
+                <p className="mt-2 font-sans text-sm leading-relaxed text-charcoal/85">
+                  {ui.bannerBodyVerified}
+                </p>
+              </div>
+            )}
 
             <article className="space-y-4">
               <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
@@ -114,15 +136,21 @@ export function ServiceLocationPage({
               <p className="max-w-[65ch] font-sans text-base leading-[1.72] text-charcoal/85">
                 {location.planningContext[locale]}
               </p>
+              <h3 className="pt-2 font-serif text-xl font-medium text-charcoal">
+                {ui.serviceExplanationHeading}
+              </h3>
+              <p className="max-w-[65ch] font-sans text-base leading-[1.72] text-charcoal/85">
+                {location.serviceExplanation[locale]}
+              </p>
             </article>
 
             <article>
               <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
-                {ui.practiceAreasHeading}
+                {isPending ? ui.practiceAreasHeading : ui.practiceAreasHeadingVerified}
               </h2>
               <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
               <p className="mt-3 max-w-[65ch] font-sans text-sm leading-relaxed text-muted">
-                {ui.practiceAreasDescription}
+                {isPending ? ui.practiceAreasDescription : ui.practiceAreasDescriptionVerified}
               </p>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {siteContent.practice.areas.map((area) => (
@@ -144,11 +172,11 @@ export function ServiceLocationPage({
 
             <article>
               <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
-                {ui.practiceMatrixHeading}
+                {isPending ? ui.practiceMatrixHeading : ui.practiceMatrixHeadingVerified}
               </h2>
               <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
               <p className="mt-3 max-w-[65ch] font-sans text-sm leading-relaxed text-muted">
-                {ui.practiceMatrixDescription}
+                {isPending ? ui.practiceMatrixDescription : ui.practiceMatrixDescriptionVerified}
               </p>
               <ul className="mt-4 divide-y divide-charcoal/12 border-y border-charcoal/12">
                 {siteContent.practice.areas.map((area) => (
@@ -170,12 +198,33 @@ export function ServiceLocationPage({
               </ul>
             </article>
 
+            {locationFaqs.length > 0 ? (
+              <article className="border-t border-charcoal/14 pt-8">
+                <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
+                  {ui.faqsHeading}
+                </h2>
+                <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
+                <div className="mt-5 divide-y divide-charcoal/12 border-y border-charcoal/12">
+                  {locationFaqs.map((faq) => (
+                    <div key={faq.question} className="py-4">
+                      <h3 className="font-serif text-lg font-medium text-charcoal">
+                        {faq.question}
+                      </h3>
+                      <p className="mt-2 max-w-[65ch] font-sans text-sm leading-relaxed text-charcoal/85">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            ) : null}
+
             <article className="border-t border-charcoal/14 pt-8">
               <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
                 {ui.teamFrameworkHeading}
               </h2>
               <p className="mt-3 max-w-[65ch] font-sans text-sm leading-relaxed text-muted">
-                {ui.teamFrameworkBodyPending}
+                {isPending ? ui.teamFrameworkBodyPending : ui.teamFrameworkBodyVerified}
               </p>
               <div className="mt-4">
                 <Link
@@ -255,21 +304,27 @@ export function ServiceLocationPage({
                   <dd className="mt-1 font-medium text-charcoal">
                     {isPending
                       ? ui.coverageStatusValues.pendingStatus
-                      : ui.statusBadgeVerified}
+                      : ui.coverageStatusValues.verifiedStatus}
                   </dd>
                 </div>
                 <div className="py-2.5">
                   <dt className="font-medium uppercase tracking-[0.14em] text-muted">
                     {ui.coverageStatusLabels.indexationStatus}
                   </dt>
-                  <dd className="mt-1 text-muted">{ui.coverageStatusValues.noindexValue}</dd>
+                  <dd className="mt-1 text-muted">
+                    {isPending
+                      ? ui.coverageStatusValues.noindexValue
+                      : ui.coverageStatusValues.indexableValue}
+                  </dd>
                 </div>
                 <div className="py-2.5">
                   <dt className="font-medium uppercase tracking-[0.14em] text-muted">
                     {ui.coverageStatusLabels.sitemapInclusion}
                   </dt>
                   <dd className="mt-1 text-muted">
-                    {ui.coverageStatusValues.sitemapExcludedValue}
+                    {isPending
+                      ? ui.coverageStatusValues.sitemapExcludedValue
+                      : ui.coverageStatusValues.sitemapIncludedValue}
                   </dd>
                 </div>
                 <div className="py-2.5">

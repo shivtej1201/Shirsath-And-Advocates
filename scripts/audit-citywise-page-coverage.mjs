@@ -61,6 +61,14 @@ async function main() {
   const districts = matrix.districts;
   const nonDhuleDistricts = districts.filter((d) => d.slug !== 'dhule');
   const totalPlannedLocations = districts.reduce((sum, d) => sum + d.talukas.length, 0);
+  const locationApprovals = Array.isArray(matrix.locationCoverageApprovals)
+    ? matrix.locationCoverageApprovals
+    : [];
+  const approvedLocationSet = new Set(
+    locationApprovals
+      .filter((a) => a.verified === true && a.approvedForPublication === true && a.approvedForIndexing === true)
+      .map((a) => `${a.district}:${a.location}`)
+  );
 
   const nonDhuleLocationRoutes = [];
   const allSlugs = [];
@@ -70,6 +78,7 @@ async function main() {
       nonDhuleLocationRoutes.push({
         district: dist.slug,
         slug: locSlug,
+        expectedIndexable: approvedLocationSet.has(`${dist.slug}:${locSlug}`),
         en: `/areas-served/${dist.slug}/${locSlug}/`,
         mr: `/mr/areas-served/${dist.slug}/${locSlug}/`,
       });
@@ -177,31 +186,53 @@ async function main() {
           failures.push(`BREADCRUMB_OR_CANONICAL_ERROR: ${routePath}`);
         }
 
-        const expectedStatusToken =
-          locale === 'en' ? 'Planned / Pending Verification' : 'नियोजित / पडताळणीच्या अधीन';
+        const expectedStatusToken = loc.expectedIndexable
+          ? locale === 'en'
+            ? 'Approved Location Coverage'
+            : 'मान्यताप्राप्त कार्यक्षेत्र नोंद'
+          : locale === 'en'
+            ? 'Planned / Pending Verification'
+            : 'नियोजित / पडताळणीच्या अधीन';
         if (!snap.mainText.includes(expectedStatusToken)) {
           missingPendingStatusCount += 1;
-          failures.push(`MISSING_PENDING_STATUS: ${routePath}`);
-        }
-
-        if (!/\bnoindex\b/i.test(snap.robots)) {
-          pendingNoindexFailedCount += 1;
-          failures.push(`PENDING_INDEXABLE_LEAK: ${routePath}`);
-        }
-
-        if (sitemapPaths.has(routePath)) {
-          pendingSitemapLeakCount += 1;
-          failures.push(`PENDING_IN_SITEMAP_LEAK: ${routePath}`);
+          failures.push(`MISSING_LOCATION_STATUS: ${routePath}`);
         }
 
         const joinedLd = snap.jsonLdRaw.join(' ');
-        if (/"LegalService"/.test(joinedLd)) {
-          pendingLegalServiceLeakCount += 1;
-          failures.push(`PENDING_LEGALSERVICE_LEAK: ${routePath}`);
-        }
-        if (/"areaServed"/.test(joinedLd)) {
-          pendingAreaServedLeakCount += 1;
-          failures.push(`PENDING_AREASERVED_LEAK: ${routePath}`);
+        if (loc.expectedIndexable) {
+          if (/\bnoindex\b/i.test(snap.robots)) {
+            pendingNoindexFailedCount += 1;
+            failures.push(`ACTIVATED_UNEXPECTED_NOINDEX: ${routePath}`);
+          }
+          if (!sitemapPaths.has(routePath)) {
+            pendingSitemapLeakCount += 1;
+            failures.push(`ACTIVATED_MISSING_FROM_SITEMAP: ${routePath}`);
+          }
+          if (!/"Service"/.test(joinedLd) || !/"LegalService"/.test(joinedLd) || !/"areaServed"/.test(joinedLd)) {
+            pendingLegalServiceLeakCount += 1;
+            failures.push(`ACTIVATED_MISSING_SERVICE_SCHEMA: ${routePath}`);
+          }
+          if (/"@type"\s*:\s*"Person"/i.test(joinedLd) || /\b(?:John|Sunny|Shiva|Modi)\b|जॉन|सनी|शिवा|मोदी/i.test(snap.mainText)) {
+            fakePersonEntitiesCount += 1;
+            failures.push(`ACTIVATED_PLACEHOLDER_ADVOCATE_LEAK: ${routePath}`);
+          }
+        } else {
+          if (!/\bnoindex\b/i.test(snap.robots)) {
+            pendingNoindexFailedCount += 1;
+            failures.push(`PENDING_INDEXABLE_LEAK: ${routePath}`);
+          }
+          if (sitemapPaths.has(routePath)) {
+            pendingSitemapLeakCount += 1;
+            failures.push(`PENDING_IN_SITEMAP_LEAK: ${routePath}`);
+          }
+          if (/"LegalService"/.test(joinedLd)) {
+            pendingLegalServiceLeakCount += 1;
+            failures.push(`PENDING_LEGALSERVICE_LEAK: ${routePath}`);
+          }
+          if (/"areaServed"/.test(joinedLd)) {
+            pendingAreaServedLeakCount += 1;
+            failures.push(`PENDING_AREASERVED_LEAK: ${routePath}`);
+          }
         }
       }
     }

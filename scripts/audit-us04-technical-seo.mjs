@@ -166,6 +166,15 @@ async function testRawHttpPath(baseUrl, rawPath) {
 }
 
 async function main() {
+  const matrix = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), 'content', 'approval-matrix.json'), 'utf8')
+  );
+  const approvedLocationSet = new Set(
+    (matrix.locationCoverageApprovals || [])
+      .filter((a) => a.verified === true && a.approvedForPublication === true && a.approvedForIndexing === true)
+      .map((a) => `${a.district}:${a.location}`)
+  );
+
   let server = null;
   if (!SKIP_SERVER_SPAWN) {
     const isWin = process.platform === 'win32';
@@ -585,8 +594,19 @@ async function main() {
             if (t === 'Organization' && !String(node.name || '').includes('शिरसाठ') && !String(node.name || '').includes('Shirsath')) {
               structuredDataErrors.push(`${routePath} Organization name mismatch`);
             }
-            if ((t === 'Service' || t === 'LegalService') && !/(?:Dhule|धुळे)/i.test(JSON.stringify(node.areaServed || ''))) {
-              structuredDataErrors.push(`${routePath} ${t} areaServed missing Dhule / धुळे`);
+            if (t === 'Service' || t === 'LegalService') {
+              const areaJson = JSON.stringify(node.areaServed || '');
+              const locMatch = routePath.match(/^\/(?:mr\/)?areas-served\/(nashik|pune|nandurbar)\/([^/]+)\/$/);
+              if (locMatch) {
+                const [, distSlug, locSlug] = locMatch;
+                if (!approvedLocationSet.has(`${distSlug}:${locSlug}`)) {
+                  structuredDataErrors.push(`${routePath} unapproved citywise route emitted ${t}`);
+                } else if (!new RegExp(distSlug, 'i').test(areaJson) && !/[\u0900-\u097F]/.test(areaJson)) {
+                  structuredDataErrors.push(`${routePath} ${t} areaServed missing approved district ${distSlug}`);
+                }
+              } else if (!/(?:Dhule|धुळे)/i.test(areaJson)) {
+                structuredDataErrors.push(`${routePath} ${t} areaServed missing Dhule / धुळे`);
+              }
             }
           }
         } catch (err) {
