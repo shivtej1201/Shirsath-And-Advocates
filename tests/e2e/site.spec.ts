@@ -7,8 +7,12 @@ const INDEXABLE_ROUTES = [
   { path: '/mr/about/', altPath: '/about/', lang: 'mr-IN' },
   { path: '/advocates/', altPath: '/mr/advocates/', lang: 'en-IN' },
   { path: '/mr/advocates/', altPath: '/advocates/', lang: 'mr-IN' },
-  { path: '/advocates/chandan-shirsath/', altPath: '/mr/advocates/chandan-shirsath/', lang: 'en-IN' },
-  { path: '/mr/advocates/chandan-shirsath/', altPath: '/advocates/chandan-shirsath/', lang: 'mr-IN' },
+  { path: '/advocates/chandan-d-shirsath/', altPath: '/mr/advocates/chandan-d-shirsath/', lang: 'en-IN' },
+  { path: '/mr/advocates/chandan-d-shirsath/', altPath: '/advocates/chandan-d-shirsath/', lang: 'mr-IN' },
+  { path: '/advocates/himanshu-sonawane/', altPath: '/mr/advocates/himanshu-sonawane/', lang: 'en-IN' },
+  { path: '/mr/advocates/himanshu-sonawane/', altPath: '/advocates/himanshu-sonawane/', lang: 'mr-IN' },
+  { path: '/advocates/yugandhara-gadage/', altPath: '/mr/advocates/yugandhara-gadage/', lang: 'en-IN' },
+  { path: '/mr/advocates/yugandhara-gadage/', altPath: '/advocates/yugandhara-gadage/', lang: 'mr-IN' },
   { path: '/practice/', altPath: '/mr/practice/', lang: 'en-IN' },
   { path: '/mr/practice/', altPath: '/practice/', lang: 'mr-IN' },
   { path: '/practice/civil-law/', altPath: '/mr/practice/civil-law/', lang: 'en-IN' },
@@ -33,6 +37,20 @@ const INDEXABLE_ROUTES = [
   { path: '/mr/areas-served/', altPath: '/areas-served/', lang: 'mr-IN' },
   { path: '/areas-served/dhule/', altPath: '/mr/areas-served/dhule/', lang: 'en-IN' },
   { path: '/mr/areas-served/dhule/', altPath: '/areas-served/dhule/', lang: 'mr-IN' },
+  { path: '/areas-served/nashik/', altPath: '/mr/areas-served/nashik/', lang: 'en-IN' },
+  { path: '/mr/areas-served/nashik/', altPath: '/areas-served/nashik/', lang: 'mr-IN' },
+  { path: '/areas-served/pune/', altPath: '/mr/areas-served/pune/', lang: 'en-IN' },
+  { path: '/mr/areas-served/pune/', altPath: '/areas-served/pune/', lang: 'mr-IN' },
+  { path: '/areas-served/nandurbar/', altPath: '/mr/areas-served/nandurbar/', lang: 'en-IN' },
+  { path: '/mr/areas-served/nandurbar/', altPath: '/areas-served/nandurbar/', lang: 'mr-IN' },
+  { path: '/areas-served/dhule/sakri/', altPath: '/mr/areas-served/dhule/sakri/', lang: 'en-IN' },
+  { path: '/mr/areas-served/dhule/sakri/', altPath: '/areas-served/dhule/sakri/', lang: 'mr-IN' },
+  { path: '/areas-served/nashik/nashik/', altPath: '/mr/areas-served/nashik/nashik/', lang: 'en-IN' },
+  { path: '/mr/areas-served/nashik/nashik/', altPath: '/areas-served/nashik/nashik/', lang: 'mr-IN' },
+  { path: '/areas-served/pune/pune/', altPath: '/mr/areas-served/pune/pune/', lang: 'en-IN' },
+  { path: '/mr/areas-served/pune/pune/', altPath: '/areas-served/pune/pune/', lang: 'mr-IN' },
+  { path: '/areas-served/nandurbar/nandurbar/', altPath: '/mr/areas-served/nandurbar/nandurbar/', lang: 'en-IN' },
+  { path: '/mr/areas-served/nandurbar/nandurbar/', altPath: '/areas-served/nandurbar/nandurbar/', lang: 'mr-IN' },
   { path: '/criminal-lawyers-in-dhule/', altPath: '/mr/criminal-lawyers-in-dhule/', lang: 'en-IN' },
   { path: '/mr/criminal-lawyers-in-dhule/', altPath: '/criminal-lawyers-in-dhule/', lang: 'mr-IN' },
   { path: '/civil-lawyers-in-dhule/', altPath: '/mr/civil-lawyers-in-dhule/', lang: 'en-IN' },
@@ -41,6 +59,12 @@ const INDEXABLE_ROUTES = [
   { path: '/mr/family-lawyers-in-dhule/', altPath: '/family-lawyers-in-dhule/', lang: 'mr-IN' },
   { path: '/property-lawyers-in-dhule/', altPath: '/mr/property-lawyers-in-dhule/', lang: 'en-IN' },
   { path: '/mr/property-lawyers-in-dhule/', altPath: '/property-lawyers-in-dhule/', lang: 'mr-IN' },
+  { path: '/criminal-lawyers-in-pune/', altPath: '/mr/criminal-lawyers-in-pune/', lang: 'en-IN' },
+  { path: '/mr/criminal-lawyers-in-pune/', altPath: '/criminal-lawyers-in-pune/', lang: 'mr-IN' },
+  { path: '/criminal-lawyers-in-nashik/', altPath: '/mr/criminal-lawyers-in-nashik/', lang: 'en-IN' },
+  { path: '/mr/criminal-lawyers-in-nashik/', altPath: '/criminal-lawyers-in-nashik/', lang: 'mr-IN' },
+  { path: '/criminal-lawyers-in-nandurbar/', altPath: '/mr/criminal-lawyers-in-nandurbar/', lang: 'en-IN' },
+  { path: '/mr/criminal-lawyers-in-nandurbar/', altPath: '/criminal-lawyers-in-nandurbar/', lang: 'mr-IN' },
 ];
 
 const BREAKPOINTS = [320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440];
@@ -68,7 +92,7 @@ test.describe('Shirsath & Associates E2E Flows', () => {
     await expect(page.locator('footer')).toBeVisible();
     await expect(page.locator('footer')).toContainText('Shirsath & Associates');
 
-    const secondFaqButton = page.getByRole('button', { name: /How is multi-district coverage structured/i });
+    const secondFaqButton = page.getByRole('button', { name: /Where is the office of Shirsath & Associates located/i });
     await expect(secondFaqButton).toHaveAttribute('aria-expanded', 'false');
     await secondFaqButton.click();
     await expect(secondFaqButton).toHaveAttribute('aria-expanded', 'true');
@@ -91,7 +115,7 @@ test.describe('Shirsath & Associates E2E Flows', () => {
     await page.getByRole('link', { name: 'मराठी', exact: true }).first().click();
     await expect(page).toHaveURL(/\/mr\/advocates\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'mr-IN');
-    await expect(page.locator('h1')).toContainText('अधिवक्ते व विधी पथक');
+    await expect(page.locator('h1')).toContainText('अधिवक्ते व प्रादेशिक कार्यक्षेत्र');
 
     await page.goto('/practice/civil-law/');
     await expect(
@@ -239,9 +263,13 @@ test.describe('Shirsath & Associates E2E Flows', () => {
   }) => {
     for (const redirectCheck of [
       { from: '/en/', target: /\/$/ },
-      { from: '/advocate/', target: /\/advocates\/chandan-shirsath\/$/ },
-      { from: '/mr/advocate/', target: /\/mr\/advocates\/chandan-shirsath\/$/ },
-      { from: '/en/advocate/', target: /\/advocates\/chandan-shirsath\/$/ },
+      { from: '/advocate/', target: /\/advocates\/chandan-d-shirsath\/$/ },
+      { from: '/mr/advocate/', target: /\/mr\/advocates\/chandan-d-shirsath\/$/ },
+      { from: '/en/advocate/', target: /\/advocates\/chandan-d-shirsath\/$/ },
+      { from: '/advocates/chandan-shirsath/', target: /\/advocates\/chandan-d-shirsath\/$/ },
+      { from: '/mr/advocates/chandan-shirsath/', target: /\/mr\/advocates\/chandan-d-shirsath\/$/ },
+      { from: '/areas-served/pune/pune-city/', target: /\/areas-served\/pune\/pune\/$/ },
+      { from: '/mr/areas-served/pune/pune-city/', target: /\/mr\/areas-served\/pune\/pune\/$/ },
       { from: '/EN/About', target: /\/about\/$/ },
       { from: '/About', target: /\/about\/$/ },
       { from: '/mr', target: /\/mr\/$/ },
@@ -299,8 +327,10 @@ test.describe('Shirsath & Associates E2E Flows', () => {
         '/mr/',
         '/advocates/',
         '/mr/advocates/',
-        '/advocates/chandan-shirsath/',
-        '/mr/advocates/chandan-shirsath/',
+        '/advocates/chandan-d-shirsath/',
+        '/mr/advocates/chandan-d-shirsath/',
+        '/advocates/himanshu-sonawane/',
+        '/advocates/yugandhara-gadage/',
         '/contact/',
         '/mr/contact/',
         '/areas-served/dhule/',
@@ -479,16 +509,20 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
     expect(sitemapRes.status()).toBe(200);
     const sitemapText = await sitemapRes.text();
     expect(sitemapText).toContain('/advocates/');
-    expect(sitemapText).toContain('/advocates/chandan-shirsath/');
-    expect(sitemapText).toContain('/mr/advocates/chandan-shirsath/');
+    expect(sitemapText).toContain('/advocates/chandan-d-shirsath/');
+    expect(sitemapText).toContain('/mr/advocates/chandan-d-shirsath/');
+    expect(sitemapText).toContain('/advocates/himanshu-sonawane/');
+    expect(sitemapText).toContain('/advocates/yugandhara-gadage/');
     expect(sitemapText).toContain('/mr/practice/property-law/');
     expect(sitemapText).toContain('/criminal-lawyers-in-dhule/');
+    expect(sitemapText).toContain('/criminal-lawyers-in-pune/');
+    expect(sitemapText).toContain('/areas-served/dhule/sakri/');
     expect(sitemapText).toContain('/mr/areas-served/dhule/');
     expect(sitemapText).toContain('hreflang="en-IN"');
     expect(sitemapText).toContain('hreflang="mr-IN"');
     expect(sitemapText).toContain('hreflang="x-default"');
     expect(sitemapText).not.toContain('/en/');
-    expect(sitemapText).not.toContain('/criminal-lawyers-in-pune/');
+    expect(sitemapText).not.toContain('/advocates/john/');
     expect(sitemapText).not.toContain('/api/');
 
     const robotsRes = await request.get('/robots.txt');

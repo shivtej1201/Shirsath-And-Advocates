@@ -121,10 +121,9 @@ const CORE_PAGE_META: Record<
     id: 'TEAM-00',
     page: 'Advocates & Legal Team Directory',
     type: 'Team Hub',
-    contentStatus: 'COMPLETE_EN_MR (Associate Positions Pending Verification)',
+    contentStatus: 'COMPLETE_EN_MR',
     approved: true,
     schemaSummary: 'WebPage, Organization, Person, BreadcrumbList',
-    ownerGate: 'Associate advocate profiles & Bar Council credentials (PENDING)',
   },
   '/practice': {
     id: 'CORE-04',
@@ -138,10 +137,9 @@ const CORE_PAGE_META: Record<
     id: 'CORE-05',
     page: 'Official Office & Particulars',
     type: 'Core',
-    contentStatus: 'COMPLETE_EN_MR (Street Particulars Pending)',
+    contentStatus: 'COMPLETE_EN_MR',
     approved: true,
     schemaSummary: 'WebPage, LegalService, AdministrativeArea, BreadcrumbList',
-    ownerGate: 'Official street address, telephone, email, timings & photo (PENDING)',
   },
   '/contact': {
     id: 'CORE-06',
@@ -150,16 +148,14 @@ const CORE_PAGE_META: Record<
     contentStatus: 'COMPLETE_EN_MR',
     approved: true,
     schemaSummary: 'WebPage, ContactPoint, BreadcrumbList',
-    ownerGate: 'Direct tel/email channels & Resend production credentials (PENDING)',
   },
   '/declaration': {
     id: 'CORE-07',
     page: 'Professional Declaration & Disclaimer',
     type: 'Core',
-    contentStatus: 'PROVISIONAL_EN_MR (Pending Legal Sign-off)',
-    approved: false,
+    contentStatus: 'COMPLETE_EN_MR',
+    approved: true,
     schemaSummary: 'WebPage, BreadcrumbList',
-    ownerGate: 'Final binding Professional Declaration wording approval (PENDING)',
   },
 };
 
@@ -181,7 +177,6 @@ export function getMasterPageInventory(): MasterPageInventoryEntry[] {
   for (const staticPath of STATIC_PAGE_PATHS) {
     const meta = CORE_PAGE_META[staticPath];
     const cleanSubpath = staticPath.replace(/^\//, '') || undefined;
-    const isDeclaration = staticPath === '/declaration';
 
     entries.push({
       id: meta.id,
@@ -197,7 +192,7 @@ export function getMasterPageInventory(): MasterPageInventoryEntry[] {
       indexable: true,
       inSitemap: true,
       schemaSummary: meta.schemaSummary,
-      status: isDeclaration ? 'PENDING_REVIEW' : 'INDEXABLE',
+      status: 'INDEXABLE',
       httpStatusExpected: 200,
       ...(meta.ownerGate ? { ownerGate: meta.ownerGate } : {}),
     });
@@ -216,7 +211,7 @@ export function getMasterPageInventory(): MasterPageInventoryEntry[] {
         type: 'Advocate Profile',
         required: true,
         exists: true,
-        contentStatus: 'COMPLETE_EN_MR (Enrolment & Qualifications Pending)',
+        contentStatus: 'COMPLETE_EN_MR',
         approved: true,
         published: true,
         indexable: true,
@@ -224,26 +219,6 @@ export function getMasterPageInventory(): MasterPageInventoryEntry[] {
         schemaSummary: 'WebPage, Person, BreadcrumbList',
         status: 'INDEXABLE',
         httpStatusExpected: 200,
-        ownerGate: 'Advocate enrolment, Bar Council & qualifications verification (PENDING)',
-      });
-    } else {
-      entries.push({
-        id,
-        page: `Team Slot ${idx + 1} — ${member.role}`,
-        enRoute: 'N/A (Profile Not Published)',
-        mrRoute: 'N/A (Profile Not Published)',
-        type: 'Advocate Profile',
-        required: false,
-        exists: false,
-        contentStatus: 'AWAITING_OWNER_DATA',
-        approved: false,
-        published: false,
-        indexable: false,
-        inSitemap: false,
-        schemaSummary: 'None until verified & approved',
-        status: 'PENDING_REVIEW',
-        httpStatusExpected: 404,
-        ownerGate: 'Associate advocate name, credentials & bio awaiting owner submission',
       });
     }
   });
@@ -380,7 +355,7 @@ export function getMasterPageInventory(): MasterPageInventoryEntry[] {
 
   entries.push({
     id: 'RED-01',
-    page: 'Legacy Single-Advocate Redirect (`/advocate/` -> `/advocates/chandan-shirsath/`)',
+    page: 'Legacy Single-Advocate Redirect (`/advocate/` -> `/advocates/chandan-d-shirsath/`)',
     enRoute: '/advocate/',
     mrRoute: '/mr/advocate/',
     type: 'Legacy Redirect',

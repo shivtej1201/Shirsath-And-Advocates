@@ -5,7 +5,7 @@ export interface LocationFaqItem {
 
 export interface LocationDefinitionSeed {
   slug: string;
-  districtSlug: 'nashik' | 'pune' | 'nandurbar';
+  districtSlug: 'dhule' | 'nashik' | 'pune' | 'nandurbar';
   nameEn: string;
   nameMr: string;
   subregionLabelEn: string;

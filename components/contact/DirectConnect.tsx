@@ -100,6 +100,7 @@ export function DirectConnect({ locale, copy, config }: DirectConnectProps) {
           locale={locale}
           copy={copy}
           config={config}
+          pathname={pathname}
           onClose={() => closeMenu(true)}
         />
       ) : null}

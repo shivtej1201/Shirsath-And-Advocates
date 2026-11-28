@@ -12,91 +12,100 @@ import {
 } from '@/lib/advocate-directory';
 import { buildTeamDirectoryEntityGraph } from '@/lib/entities/entity-jsonld';
 
-describe('US-10A & US-11 Advocate Team Model, Placeholder Profiles & Governance', () => {
-  it('configures a 5-position advocate team framework with 1 verified profile and 4 neutral unconfirmed slots (zero dummy names or routes)', () => {
+describe('Advocate Team Model, Geographic Mapping & Governance', () => {
+  it('configures the 3 verified published advocates with zero placeholder slots or dummy names', () => {
     const enTeam = getTeamMembers('en');
     const mrTeam = getTeamMembers('mr');
     const matrixRecords = getMatrixAdvocates();
 
-    expect(enTeam).toHaveLength(5);
-    expect(mrTeam).toHaveLength(5);
-    expect(matrixRecords).toHaveLength(5);
+    expect(enTeam).toHaveLength(3);
+    expect(mrTeam).toHaveLength(3);
+    expect(matrixRecords).toHaveLength(3);
 
     const publishedEn = getPublishedTeamMembers('en');
     const publishedMr = getPublishedTeamMembers('mr');
-    expect(publishedEn).toHaveLength(1);
-    expect(publishedMr).toHaveLength(1);
+    expect(publishedEn).toHaveLength(3);
+    expect(publishedMr).toHaveLength(3);
 
-    const principal = publishedEn[0];
-    expect(principal.slug).toBe('chandan-shirsath');
-    expect(principal.isPrincipal).toBe(true);
-    expect(principal.isPlaceholder).toBe(false);
-    expect(principal.approved).toBe(true);
-    expect(principal.status).toBe('published');
-    expect(principal.profileHref).toBe('/advocates/chandan-shirsath/');
-    expect(publishedMr[0].profileHref).toBe('/mr/advocates/chandan-shirsath/');
-    expect(principal.enrolment).toBeUndefined();
-    expect(principal.qualifications).toBeUndefined();
+    expect(publishedEn.map((m) => m.slug)).toEqual([
+      'chandan-d-shirsath',
+      'himanshu-sonawane',
+      'yugandhara-gadage',
+    ]);
+    expect(publishedMr.map((m) => m.profileHref)).toEqual([
+      '/mr/advocates/chandan-d-shirsath/',
+      '/mr/advocates/himanshu-sonawane/',
+      '/mr/advocates/yugandhara-gadage/',
+    ]);
 
-    const placeholdersEn = getPlaceholderTeamMembers('en');
-    const placeholdersMr = getPlaceholderTeamMembers('mr');
-    expect(placeholdersEn).toHaveLength(4);
-    expect(placeholdersMr).toHaveLength(4);
+    const chandan = publishedEn[0];
+    expect(chandan.isPrincipal).toBe(true);
+    expect(chandan.districtIds).toEqual(['dhule', 'nandurbar']);
+    expect(chandan.enrolment).toBeUndefined();
+    expect(chandan.qualifications).toBeUndefined();
 
-    for (const slot of [...placeholdersEn, ...placeholdersMr]) {
-      expect(slot.isPlaceholder).toBe(true);
-      expect(slot.approved).toBe(false);
-      expect(slot.status).toBe('pending_verification');
-      expect(slot.slug).toBeNull();
-      expect(slot.profileHref).toBeNull();
-      expect(slot.name).not.toMatch(
-        /\b(John|Sunny|Shiva|Modi)\b|(?:^|[^\u0900-\u097F])(?:जॉन|सनी|शिवा|मोदी)(?=$|[^\u0900-\u097F])/i
-      );
-      expect(slot.placeholderNotice).not.toMatch(/Development Placeholder|विकास प्लेसहोल्डर/i);
-      expect(slot.enrolmentStatus).toBe('pending_verification');
-      expect(slot.qualifications).toBeUndefined();
-      expect(slot.enrolment).toBeUndefined();
-      expect(slot.bio).toBeUndefined();
-      expect(slot.photo).toBeUndefined();
-      expect(slot.practiceAreas).toEqual([]);
-      expect(slot.districtIds).toEqual([]);
-    }
+    const himanshu = publishedEn[1];
+    expect(himanshu.name).toBe('Adv. Himanshu Sonawane');
+    expect(himanshu.districtIds).toEqual(['nashik']);
+
+    const yugandhara = publishedEn[2];
+    expect(yugandhara.name).toBe('Adv. Yugandhara Gadage');
+    expect(yugandhara.districtIds).toEqual(['pune']);
+
+    expect(getPlaceholderTeamMembers('en')).toHaveLength(0);
+    expect(getPlaceholderTeamMembers('mr')).toHaveLength(0);
   });
 
-  it('keeps unconfirmed team slots and dummy slugs excluded from both getPublishedTeamMemberBySlug and getTeamMemberBySlug', () => {
-    const foundEn = getPublishedTeamMemberBySlug('en', 'chandan-shirsath');
-    const foundMr = getPublishedTeamMemberBySlug('mr', 'chandan-shirsath');
-    expect(foundEn?.name).toBe('Adv. Chandan D. Shirsath');
-    expect(foundMr?.name).toBe('अ‍ॅड. चंदन डी. शिरसाठ');
+  it('keeps removed dummy slugs excluded from all advocate profile lookups', () => {
+    expect(getPublishedTeamMemberBySlug('en', 'chandan-d-shirsath')?.name).toBe(
+      'Adv. Chandan D. Shirsath'
+    );
+    expect(getPublishedTeamMemberBySlug('mr', 'chandan-d-shirsath')?.name).toBe(
+      'अ‍ॅड. चंदन डी. शिरसाठ'
+    );
+    expect(getPublishedTeamMemberBySlug('en', 'himanshu-sonawane')?.name).toBe(
+      'Adv. Himanshu Sonawane'
+    );
+    expect(getPublishedTeamMemberBySlug('en', 'yugandhara-gadage')?.name).toBe(
+      'Adv. Yugandhara Gadage'
+    );
 
-    for (const dummySlug of ['john', 'sunny', 'shiva', 'modi']) {
+    for (const dummySlug of ['john', 'sunny', 'shiva', 'modi', 'chandan-shirsath']) {
       expect(getPublishedTeamMemberBySlug('en', dummySlug)).toBeUndefined();
       expect(getPublishedTeamMemberBySlug('mr', dummySlug)).toBeUndefined();
       expect(getTeamMemberBySlug('en', dummySlug)).toBeUndefined();
       expect(getTeamMemberBySlug('mr', dummySlug)).toBeUndefined();
     }
 
-    expect(getAllTeamProfileMembers('en')).toHaveLength(1);
+    expect(getAllTeamProfileMembers('en')).toHaveLength(3);
     expect(getTeamMemberBySlug('en', 'nonexistent')).toBeUndefined();
   });
 
-  it('redirects legacy /advocate/, /mr/advocate/, and /en/advocate/ in 1 hop 308 to /advocates/chandan-shirsath/', () => {
+  it('redirects legacy /advocate/, /advocates/chandan-shirsath/, and Pune City alias in 1 hop 308', () => {
     const cases = [
       {
         input: 'https://shirsathadvocates.in/advocate/',
-        expectedLocation: 'https://shirsathadvocates.in/advocates/chandan-shirsath/',
+        expectedLocation: 'https://shirsathadvocates.in/advocates/chandan-d-shirsath/',
       },
       {
         input: 'https://shirsathadvocates.in/mr/advocate/',
-        expectedLocation: 'https://shirsathadvocates.in/mr/advocates/chandan-shirsath/',
+        expectedLocation: 'https://shirsathadvocates.in/mr/advocates/chandan-d-shirsath/',
       },
       {
         input: 'https://shirsathadvocates.in/en/advocate/',
-        expectedLocation: 'https://shirsathadvocates.in/advocates/chandan-shirsath/',
+        expectedLocation: 'https://shirsathadvocates.in/advocates/chandan-d-shirsath/',
       },
       {
-        input: 'https://shirsathadvocates.in/advocate',
-        expectedLocation: 'https://shirsathadvocates.in/advocates/chandan-shirsath/',
+        input: 'https://shirsathadvocates.in/advocates/chandan-shirsath/',
+        expectedLocation: 'https://shirsathadvocates.in/advocates/chandan-d-shirsath/',
+      },
+      {
+        input: 'https://shirsathadvocates.in/mr/advocates/chandan-shirsath/',
+        expectedLocation: 'https://shirsathadvocates.in/mr/advocates/chandan-d-shirsath/',
+      },
+      {
+        input: 'https://shirsathadvocates.in/areas-served/pune/pune-city/',
+        expectedLocation: 'https://shirsathadvocates.in/areas-served/pune/pune/',
       },
     ];
 
@@ -107,11 +116,11 @@ describe('US-10A & US-11 Advocate Team Model, Placeholder Profiles & Governance'
     }
   });
 
-  it('emits clean Organization + ONLY verified Person JSON-LD for /advocates/ excluding all 4 dummy placeholders', () => {
+  it('emits clean Organization + all 3 verified Person entities for /advocates/ without unverified credentials', () => {
     const graph = buildTeamDirectoryEntityGraph({
       locale: 'en',
-      title: 'Advocates & Legal Team | Shirsath & Associates',
-      description: 'Team directory.',
+      title: 'Advocates & Regional Coverage | Shirsath & Associates',
+      description: 'Advocates directory.',
       breadcrumbs: [
         { name: 'Home', path: '/' },
         { name: 'Advocates', path: '/advocates/' },
@@ -121,9 +130,15 @@ describe('US-10A & US-11 Advocate Team Model, Placeholder Profiles & Governance'
     const org = graph.find((n) => n['@type'] === 'Organization');
     const people = graph.filter((n) => n['@type'] === 'Person');
     expect(org?.name).toBe('Shirsath & Associates');
-    expect(people).toHaveLength(1);
-    expect(people[0]?.name).toBe('Adv. Chandan D. Shirsath');
-    expect(people[0]).not.toHaveProperty('hasCredential');
+    expect(people).toHaveLength(3);
+    expect(people.map((p) => p.name)).toEqual([
+      'Adv. Chandan D. Shirsath',
+      'Adv. Himanshu Sonawane',
+      'Adv. Yugandhara Gadage',
+    ]);
+    for (const person of people) {
+      expect(person).not.toHaveProperty('hasCredential');
+    }
 
     const serialized = JSON.stringify(graph);
     expect(serialized).not.toMatch(/\b(John|Sunny|Shiva|Modi)\b/);

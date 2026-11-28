@@ -12,6 +12,7 @@ import { JsonLd } from '@/components/common/JsonLd';
 export function buildAreasServedDistrictJsonLd(params: {
   locale: Locale;
   district: ResolvedDistrict;
+  assignedAdvocateIds?: string[];
   breadcrumbs: BreadcrumbEntry[];
 }): Record<string, unknown>[] {
   return buildAreasServedDistrictEntityGraph(params);

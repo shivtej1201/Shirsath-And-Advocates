@@ -13,7 +13,8 @@ const ROUTE_SPECS = [
   { path: '/mr/', category: 'Homepage', locale: 'mr' },
   { path: '/about/', category: 'About', locale: 'en' },
   { path: '/advocates/', category: 'Team', locale: 'en' },
-  { path: '/advocates/chandan-shirsath/', category: 'Advocate Profile', locale: 'en' },
+  { path: '/advocates/chandan-d-shirsath/', category: 'Advocate Profile', locale: 'en' },
+  { path: '/areas-served/pune/pune/', category: 'City Location', locale: 'en' },
   { path: '/practice/', category: 'Practice', locale: 'en' },
   { path: '/practice/criminal-law/', category: 'Practice Detail', locale: 'en' },
   { path: '/criminal-lawyers-in-dhule/', category: 'Practice Location', locale: 'en' },
@@ -359,7 +360,7 @@ async function auditImagesAndFonts(browser, baseUrl) {
     }
   });
 
-  for (const route of ['/', '/advocates/', '/advocates/chandan-shirsath/', '/office/']) {
+  for (const route of ['/', '/advocates/', '/advocates/chandan-d-shirsath/', '/office/']) {
     await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle' });
     await page.evaluate(async () => {
       window.scrollTo(0, document.body.scrollHeight);
@@ -443,10 +444,17 @@ async function main() {
     const buildChunks = inspectBuildChunks();
     const compressionAudit = await auditCompression(BASE_URL);
 
-    // Check unapproved location gate regression guard
-    const pendingRes = await fetch(`${BASE_URL}/areas-served/pune/`);
-    const pendingHtml = await pendingRes.text();
-    const pendingStaysNoindex = /name="robots"[^>]*noindex/i.test(pendingHtml);
+    // Check active regional indexable route + unmapped 404 route gate
+    const activeRes = await fetch(`${BASE_URL}/areas-served/pune/`);
+    const activeHtml = await activeRes.text();
+    const puneActiveIndexable =
+      activeRes.status === 200 &&
+      /name="robots"[^>]*index/i.test(activeHtml) &&
+      !/name="robots"[^>]*noindex/i.test(activeHtml);
+    const invalidRes = await fetch(`${BASE_URL}/areas-served/pune/nonexistent-city/`);
+    const invalidStaysNoindex =
+      invalidRes.status === 404 && /name="robots"[^>]*noindex/i.test(await invalidRes.text());
+    const pendingStaysNoindex = puneActiveIndexable && invalidStaysNoindex;
 
     const browser = await chromium.launch({ headless: true });
 

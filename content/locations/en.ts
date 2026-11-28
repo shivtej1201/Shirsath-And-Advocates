@@ -39,42 +39,42 @@ export interface AreasServedContent {
 export const areasServedEn: AreasServedContent = {
   eyebrow: 'Four-District Jurisdiction Directory',
   title: 'Areas Served & Multi-District Coverage',
-  lead: 'Factual four-district jurisdiction directory for Shirsath & Associates across Maharashtra, detailing verified Dhule District representation alongside 35 active city and taluka consultation pages in Nashik, Pune, and Nandurbar.',
+  lead: 'Factual four-district jurisdiction directory for Shirsath & Associates across Dhule, Nandurbar (and Khandesh), Nashik, and Pune Districts in Maharashtra, detailing active advocate assignments and 39 city and taluka consultation pages.',
   breadcrumbLabel: 'Areas Served',
-  activeSectionHeading: 'Verified Active Service Districts',
+  activeSectionHeading: 'Covered Districts in Maharashtra',
   activeSectionDescription:
-    'Service coverage in the districts below is verified and published through our approved advocates and practice teams.',
-  plannedSectionHeading: 'Regional Districts & Citywise Service Locations',
+    'Service coverage across Dhule, Nandurbar (including Khandesh), Nashik, and Pune is mapped to assigned advocates of Shirsath & Associates.',
+  plannedSectionHeading: 'City & Taluka Consultation Directory',
   plannedSectionDescription:
-    'District-wide summary hubs remain non-indexed pending confirmation of standalone physical branch offices, while all 35 individual city and taluka consultation pages across Nashik (15), Pune (14), and Nandurbar (6) are active below.',
-  talukasHeading: 'District Taluka Coverage Reference',
-  activeStatusLabel: 'Active Verified Coverage',
-  plannedStatusLabel: 'Regional Hub (Citywise Pages Active)',
-  pendingDistrictBannerHeading: 'District Overview Hub (Non-Indexed) · Citywise Pages Active',
+    'Browse individual city and taluka coverage pages mapped across all four districts: Dhule (4), Nashik (15), Pune (14), and Nandurbar (6).',
+  talukasHeading: 'District City & Taluka Pages',
+  activeStatusLabel: 'Assigned Advocate Coverage',
+  plannedStatusLabel: 'Covered City / Taluka',
+  pendingDistrictBannerHeading: 'Central Office Coordination Disclosure',
   pendingDistrictBannerBody:
-    'District-wide overview pages remain non-indexed because no standalone physical branch office is listed for this district. All individual city and taluka consultation pages linked below are verified and published.',
+    'Main office particulars are situated at Pimpalner, Tal. Sakri, Dist. Dhule 424306. Listing a district or taluka does not assert a standalone local branch street office in that town.',
   practiceLinksHeading: 'Published Practice Coverage in This District',
-  advocatesHeading: 'Verified Team Coverage',
+  advocatesHeading: 'Responsible Advocate for This District',
   officeRelationNote:
-    'Correspondence and consultations follow verified Shirsath & Associates office particulars without implying separate branch offices in every covered district.',
+    'All consultations and enquiries are coordinated with the Pimpalner office (Pimpalner, Tal. Sakri, Dist. Dhule 424306) without claiming separate local branch offices in every covered district.',
   noConfirmedBranchNote:
-    'No separate physical branch office is published for this district. Written enquiries may be addressed through the contact page.',
+    'Official office address: Pimpalner, Tal. Sakri, Dist. Dhule 424306. Listing a covered town or taluka reflects practice jurisdiction only and not a standalone street branch.',
   relatedDistrictsHeading: 'Four-District Registry Overview',
   seoTitle: 'Areas Served | Shirsath & Associates',
   seoDescription:
-    'Four-district jurisdiction overview for Shirsath & Associates covering Dhule District and 35 active Nashik, Pune, and Nandurbar locations.',
+    'Four-district jurisdiction directory for Shirsath & Associates across Dhule, Nandurbar (Khandesh), Nashik, and Pune in Maharashtra.',
   districts: {
     dhule: {
       slug: 'dhule',
       name: 'Dhule',
       stateName: 'Maharashtra',
       regionLabel: 'North Maharashtra (Khandesh)',
-      headline: 'Legal Service Coverage in Dhule District',
+      headline: 'Dhule District — 4 City & Taluka Consultation Pages',
       summary:
-        'Shirsath & Associates maintains verified active legal representation in Dhule District, Maharashtra, across civil, criminal, family, property, legal drafting, and banking matters.',
+        'Shirsath & Associates is headquartered at Pimpalner, Tal. Sakri, Dist. Dhule 424306, under Principal Advocate Adv. Chandan D. Shirsath across civil, criminal, family, property, legal drafting, and banking matters.',
       judicialContextHeading: 'Dhule Judicial & Revenue Forum Context',
       judicialContext:
-        'Representation and procedural filings in Dhule primarily arise before the District & Sessions Court, courts of Civil Judges (Junior and Senior Division), Magisterial courts, Family Court proceedings, and competent Land Revenue authorities across Dhule District.',
+        'Representation and procedural filings across Dhule, Sakri (including Pimpalner), Shirpur, and Shindkheda primarily arise before the District & Sessions Court at Dhule, Civil Judges (Junior and Senior Division), Magisterial courts, Family Court proceedings, and competent Land Revenue authorities across Dhule District.',
       talukaNames: {
         dhule: 'Dhule',
         sakri: 'Sakri',
@@ -90,12 +90,12 @@ export const areasServedEn: AreasServedContent = {
       name: 'Nashik',
       stateName: 'Maharashtra',
       regionLabel: 'North Maharashtra',
-      headline: 'Nashik District — Regional Hub & 15 Active Locations',
+      headline: 'Nashik District — 15 City & Taluka Consultation Pages',
       summary:
-        'Regional overview hub for Nashik District within Shirsath & Associates. While district-wide hub indexing awaits standalone branch confirmation, all 15 city and taluka consultation pages in Nashik District are active.',
-      judicialContextHeading: 'District Hub & Citywise Coverage Status',
+        'Legal representation and documentation review across Nashik District (15 cities and talukas), mapped to Adv. Himanshu Sonawane within Shirsath & Associates.',
+      judicialContextHeading: 'Nashik District Courts & Jurisdictional Context',
       judicialContext:
-        'All 15 Nashik city and taluka consultation pages listed below are active and accessible for civil, criminal, family, property, drafting, and banking enquiries. No unverified standalone local street branch is published.',
+        'Matters arising across Nashik City and its fourteen surrounding talukas are overseen under Adv. Himanshu Sonawane across civil, criminal, family, property, legal drafting, and banking domains. Consultations coordinate centrally with the official Pimpalner office without asserting a standalone Nashik street branch.',
       talukaNames: {
         nashik: 'Nashik',
         malegaon: 'Malegaon',
@@ -113,21 +113,21 @@ export const areasServedEn: AreasServedContent = {
         igatpuri: 'Igatpuri',
         trimbakeshwar: 'Trimbakeshwar',
       },
-      seoTitle: 'Nashik District Regional Overview | Shirsath & Associates',
+      seoTitle: 'Nashik District Coverage | Shirsath & Associates',
       seoDescription:
-        'Regional overview and active citywise legal consultation directory for 15 locations in Nashik District, Maharashtra.',
+        'Nashik District legal coverage by Adv. Himanshu Sonawane of Shirsath & Associates across all 15 cities and talukas in Maharashtra.',
     },
     pune: {
       slug: 'pune',
       name: 'Pune',
       stateName: 'Maharashtra',
       regionLabel: 'Western Maharashtra',
-      headline: 'Pune District — Regional Hub & 14 Active Locations',
+      headline: 'Pune District — 14 City & Taluka Consultation Pages',
       summary:
-        'Regional overview hub for Pune District within Shirsath & Associates. Standalone district branch office verification remains open while all 14 Pune city and taluka consultation pages are active below.',
-      judicialContextHeading: 'District Hub & Citywise Coverage Status',
+        'Legal representation and documentation review across Pune City and 13 Pune District talukas (14 locations total), mapped to Adv. Yugandhara Gadage within Shirsath & Associates.',
+      judicialContextHeading: 'Pune District Courts & Jurisdictional Context',
       judicialContext:
-        'All 14 Pune city and taluka consultation pages listed below are active and accessible for legal consultation enquiries. No unverified local branch street address is claimed.',
+        'Matters arising in Pune City and the thirteen surrounding Pune District talukas are overseen under Adv. Yugandhara Gadage across civil, criminal, family, property conveyance, legal drafting, and negotiable instrument proceedings. Consultations coordinate centrally with the Pimpalner office without claiming a separate standalone Pune street branch.',
       talukaNames: {
         pune: 'Pune',
         haveli: 'Haveli',
@@ -144,21 +144,21 @@ export const areasServedEn: AreasServedContent = {
         junnar: 'Junnar',
         ambegaon: 'Ambegaon',
       },
-      seoTitle: 'Pune District Regional Overview | Shirsath & Associates',
+      seoTitle: 'Pune District Coverage | Shirsath & Associates',
       seoDescription:
-        'Regional overview and active citywise legal consultation directory for 14 locations in Pune District, Maharashtra.',
+        'Pune District legal coverage by Adv. Yugandhara Gadage of Shirsath & Associates across Pune City and all 13 talukas.',
     },
     nandurbar: {
       slug: 'nandurbar',
       name: 'Nandurbar',
       stateName: 'Maharashtra',
       regionLabel: 'North Maharashtra (Khandesh)',
-      headline: 'Nandurbar District — Regional Hub & 6 Active Locations',
+      headline: 'Nandurbar District — 6 Taluka Consultation Pages',
       summary:
-        'Regional overview hub for Nandurbar District within Shirsath & Associates. Standalone district branch confirmation remains open while all 6 Nandurbar taluka consultation pages are active below.',
-      judicialContextHeading: 'District Hub & Citywise Coverage Status',
+        'Legal representation and documentation review across all 6 talukas of Nandurbar District in the Khandesh region, mapped to Principal Advocate Adv. Chandan D. Shirsath.',
+      judicialContextHeading: 'Nandurbar District Courts & Khandesh Context',
       judicialContext:
-        'All 6 Nandurbar city and taluka consultation pages listed below are active and accessible for legal consultation enquiries. No unverified local branch office address is asserted.',
+        'Proceedings across Nandurbar, Shahada, Taloda, Navapur, Akkalkuwa, and Akrani within the Khandesh belt are handled under Adv. Chandan D. Shirsath, coordinating from the firm’s official office at Pimpalner, Tal. Sakri, Dist. Dhule 424306.',
       talukaNames: {
         nandurbar: 'Nandurbar',
         shahada: 'Shahada',
@@ -167,9 +167,9 @@ export const areasServedEn: AreasServedContent = {
         akkalkuwa: 'Akkalkuwa',
         akrani: 'Akrani',
       },
-      seoTitle: 'Nandurbar District Regional Overview | Shirsath & Associates',
+      seoTitle: 'Nandurbar District Coverage | Shirsath & Associates',
       seoDescription:
-        'Regional overview and active citywise legal consultation directory for 6 locations in Nandurbar District, Maharashtra.',
+        'Nandurbar District and Khandesh legal coverage by Adv. Chandan D. Shirsath of Shirsath & Associates across all 6 talukas.',
     },
   },
 };

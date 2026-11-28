@@ -229,17 +229,17 @@ describe('US-12 Citywise Indexation Activation Lifecycle & Governance', () => {
     expect(claimCheck.reasons).toContain('prohibited_claims');
   });
 
-  it('activates all 35 approved citywise locations (70 EN/MR URLs) cleanly with 110 sitemap URLs and strict metadata/length bounds', () => {
+  it('activates all 39 locations (78 EN/MR URLs) cleanly with 152 sitemap URLs and strict metadata/length bounds', () => {
     process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsathadvocates.in';
     const locations = getAllServiceLocations();
     const publishedLocations = getPublishedServiceLocations();
 
-    expect(locations).toHaveLength(35);
-    expect(publishedLocations).toHaveLength(35);
+    expect(locations).toHaveLength(39);
+    expect(publishedLocations).toHaveLength(39);
 
     const sitemapEntries = sitemap();
     const sitemapPaths = sitemapEntries.map((entry) => new URL(entry.url).pathname);
-    expect(sitemapPaths).toHaveLength(110);
+    expect(sitemapPaths).toHaveLength(152);
 
     const enTitles = new Set<string>();
     const mrTitles = new Set<string>();
@@ -300,35 +300,39 @@ describe('US-12 Citywise Indexation Activation Lifecycle & Governance', () => {
       );
     }
 
-    expect(enTitles.size).toBe(35);
-    expect(mrTitles.size).toBe(35);
-    expect(enDescs.size).toBe(35);
-    expect(mrDescs.size).toBe(35);
+    expect(enTitles.size).toBe(39);
+    expect(mrTitles.size).toBe(39);
+    expect(enDescs.size).toBe(39);
+    expect(mrDescs.size).toBe(39);
   });
 
-  it('preserves district-level independence and strictly blocks placeholder advocates (John, Sunny, Shiva, Modi) from schema, sitemap, and Quick Contact', () => {
+  it('preserves district-level independence and strictly blocks placeholder/dummy advocates from schema, sitemap, and context', () => {
     const publishedDistricts = getPublishedDistricts('en').map((d) => d.slug);
-    expect(publishedDistricts).toEqual(['dhule']);
+    expect(publishedDistricts).toEqual(['dhule', 'nashik', 'pune', 'nandurbar']);
 
     const serviceDistricts = getServiceDistricts('en');
-    for (const pendingDist of ['nashik', 'pune', 'nandurbar'] as const) {
-      const dist = serviceDistricts.find((d) => d.slug === pendingDist);
-      expect(dist?.indexationState).toBe('PENDING_REVIEW');
-      expect(dist?.verifiedCoverage).toBe(false);
+    for (const distSlug of ['dhule', 'nashik', 'pune', 'nandurbar'] as const) {
+      const dist = serviceDistricts.find((d) => d.slug === distSlug);
+      expect(dist?.indexationState).toBe('INDEXABLE');
+      expect(dist?.verifiedCoverage).toBe(true);
     }
 
     const placeholders = getPlaceholderTeamMembers('en');
-    expect(placeholders.map((p) => p.slug)).toEqual([null, null, null, null]);
+    expect(placeholders).toEqual([]);
     const publishedTeam = getPublishedTeamMembers('en');
-    expect(publishedTeam.map((m) => m.slug)).toEqual(['chandan-shirsath']);
+    expect(publishedTeam.map((m) => m.slug)).toEqual([
+      'chandan-d-shirsath',
+      'himanshu-sonawane',
+      'yugandhara-gadage',
+    ]);
 
     const sitemapSet = new Set(sitemap().map((e) => new URL(e.url).pathname));
-    for (const dummy of ['john', 'sunny', 'shiva', 'modi']) {
+    for (const dummy of ['john', 'sunny', 'shiva', 'modi', 'chandan-shirsath']) {
       expect(sitemapSet.has(`/advocates/${dummy}/`)).toBe(false);
       expect(sitemapSet.has(`/mr/advocates/${dummy}/`)).toBe(false);
     }
 
-    // Even if a malicious coverage attempts to attach placeholder John to Nashik, validator ignores placeholder
+    // Even if a malicious coverage attempts to attach an unapproved placeholder record, validator ignores placeholder
     const maliciousCoverage: AdvocateCoverage[] = [
       ...baseCoverages,
       {
@@ -355,7 +359,7 @@ describe('US-12 Citywise Indexation Activation Lifecycle & Governance', () => {
       advocatesById,
     });
     expect(evalWithPlaceholder.assignedAdvocateIds).not.toContain('adv-associate-1');
-    expect(evalWithPlaceholder.assignedAdvocateIds).toEqual([]);
+    expect(evalWithPlaceholder.assignedAdvocateIds).toEqual(['adv-himanshu-sonawane']);
 
     const nashikLoc = getAllServiceLocations().find((l) => l.slug === 'nashik')!;
     const graph = buildServiceLocationEntityGraph({
@@ -374,17 +378,19 @@ describe('US-12 Citywise Indexation Activation Lifecycle & Governance', () => {
     expect(types).toContain('Service');
     expect(types).toContain('AdministrativeArea');
     expect(types).toContain('LegalService');
-    expect(types).not.toContain('Person');
+    expect(types).toContain('Person');
     const serialized = JSON.stringify(graph);
+    expect(serialized).toContain('Adv. Himanshu Sonawane');
     expect(serialized).not.toMatch(/John|Sunny|Shiva|Modi/);
 
     const ctx = resolveContactContext({ locale: 'en', pathname: '/areas-served/nashik/nashik/' });
-    expect(ctx.advocates).toEqual([]);
+    expect(ctx.advocates).toHaveLength(1);
+    expect(ctx.advocates[0]?.name).toBe('Adv. Himanshu Sonawane');
     expect(ctx.districtName).toContain('Nashik');
 
     const summary = getPageInventorySummary();
-    expect(summary.indexableLocalizedRoutes).toBe(110);
-    expect(summary.noindexLocalizedRoutes).toBe(30);
-    expect(summary.allLivePublicUrls).toHaveLength(140);
+    expect(summary.indexableLocalizedRoutes).toBe(152);
+    expect(summary.noindexLocalizedRoutes).toBe(0);
+    expect(summary.allLivePublicUrls).toHaveLength(152);
   });
 });

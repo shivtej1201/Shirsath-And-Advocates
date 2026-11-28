@@ -194,7 +194,11 @@ export function PracticeLocationPage({
                   href={entry.district.hubHref}
                   className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 transition-colors hover:text-gold-accessible"
                 >
-                  <span>{ui.districtHubLinkLabel}</span>
+                  <span>
+                    {locale === 'mr'
+                      ? `${entry.district.name} जिल्हा कार्यक्षेत्र पहा`
+                      : `Explore ${entry.district.name} District Coverage`}
+                  </span>
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </Link>
               </div>

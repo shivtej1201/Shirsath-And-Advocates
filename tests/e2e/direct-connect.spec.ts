@@ -42,10 +42,13 @@ test.describe('Direct Connect Control Accessibility, Safety & Responsive Coverag
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     await expect(menu).toContainText('does not by itself create an advocate-client relationship');
 
-    // Unconfigured env must NEVER produce broken/unapproved WhatsApp or Email links
-    await expect(menu.locator('a[data-direct-connect-action="whatsapp"]')).toHaveCount(0);
+    // Owner-verified WhatsApp channel renders contextual link without disclosing unverified Email
+    const waLink = menu.locator('a[data-direct-connect-action="whatsapp"]');
+    await expect(waLink).toHaveCount(1);
+    const waHref = await waLink.getAttribute('href');
+    expect(waHref).toMatch(/^https:\/\/wa\.me\/917887512383\?text=/);
+    expect(new URL(waHref!).searchParams.get('text')).toContain('enquire regarding a legal matter');
     await expect(menu.locator('a[data-direct-connect-action="email"]')).toHaveCount(0);
-    await expect(menu.locator('a[href*="wa.me"]')).toHaveCount(0);
     await expect(menu.locator('a[href^="mailto:"]')).toHaveCount(0);
 
     // Escape closes menu and restores focus to trigger

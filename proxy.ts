@@ -10,11 +10,20 @@ function applyRobotsHeader(response: NextResponse): NextResponse {
 }
 
 function resolveCanonicalRedirectTarget(normalizedPathname: string): string {
-  if (normalizedPathname === '/advocate/') {
-    return '/advocates/chandan-shirsath/';
+  if (normalizedPathname === '/advocate/' || normalizedPathname === '/advocates/chandan-shirsath/') {
+    return '/advocates/chandan-d-shirsath/';
   }
-  if (normalizedPathname === '/mr/advocate/') {
-    return '/mr/advocates/chandan-shirsath/';
+  if (
+    normalizedPathname === '/mr/advocate/' ||
+    normalizedPathname === '/mr/advocates/chandan-shirsath/'
+  ) {
+    return '/mr/advocates/chandan-d-shirsath/';
+  }
+  if (normalizedPathname === '/areas-served/pune/pune-city/') {
+    return '/areas-served/pune/pune/';
+  }
+  if (normalizedPathname === '/mr/areas-served/pune/pune-city/') {
+    return '/mr/areas-served/pune/pune/';
   }
   return normalizedPathname;
 }

@@ -267,8 +267,11 @@ describe('US-02 Deterministic indexation gating and thin/doorway validation', ()
     expect(dhuleCrim?.httpBehavior).toBe('200_INDEXABLE');
 
     const puneCrim = getPracticeLocationEntry('en', 'criminal-lawyers-in-pune');
-    expect(puneCrim?.indexationState).toBe('PENDING_REVIEW');
-    expect(puneCrim?.httpBehavior).toBe('200_NOINDEX');
+    expect(puneCrim?.indexationState).toBe('INDEXABLE');
+    expect(puneCrim?.httpBehavior).toBe('200_INDEXABLE');
+
+    const sakriNonExistent = getPracticeLocationEntry('en', 'criminal-lawyers-in-sakri');
+    expect(sakriNonExistent).toBeUndefined();
 
     // District gate returns INDEXABLE only when active locations + approved coverage exist
     expect(

@@ -105,6 +105,8 @@ export interface Office {
   phoneValue: string;
   emailLabel: string;
   emailValue: string;
+  availabilityLabel?: string;
+  availabilityValue?: string;
   timingsLabel: string;
   timingsValue: string;
   mapHeading: string;

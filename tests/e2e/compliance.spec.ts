@@ -7,7 +7,7 @@ test.describe('US-06 Compliance, Professional Identity & Content QA', () => {
     });
   });
 
-  test('Public EN & MR pages maintain factual identity, zero promotional claims, and zero unverified tel/mailto links', async ({
+  test('Public EN & MR pages maintain factual identity, zero promotional claims, owner contact compliance, and zero unverified mailto links', async ({
     page,
     isMobile,
   }) => {
@@ -15,15 +15,18 @@ test.describe('US-06 Compliance, Professional Identity & Content QA', () => {
 
     for (const check of [
       { path: '/', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Chandan D. Shirsath' },
-      { path: '/advocates/', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Chandan D. Shirsath' },
-      { path: '/advocates/chandan-shirsath/', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Chandan D. Shirsath' },
+      { path: '/advocates/', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Himanshu Sonawane' },
+      { path: '/advocates/chandan-d-shirsath/', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Chandan D. Shirsath' },
+      { path: '/advocates/himanshu-sonawane/', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Himanshu Sonawane' },
+      { path: '/advocates/yugandhara-gadage/', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Yugandhara Gadage' },
       { path: '/office/', lang: 'en-IN', firm: 'Shirsath & Associates' },
       { path: '/contact/', lang: 'en-IN', firm: 'Shirsath & Associates' },
       { path: '/declaration/', lang: 'en-IN', firm: 'Shirsath & Associates' },
       { path: '/criminal-lawyers-in-dhule/', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Chandan D. Shirsath' },
+      { path: '/criminal-lawyers-in-pune/', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Yugandhara Gadage' },
       { path: '/mr/', lang: 'mr-IN', firm: 'शिरसाठ अँड असोसिएट्स', adv: 'अ‍ॅड. चंदन डी. शिरसाठ' },
-      { path: '/mr/advocates/', lang: 'mr-IN', firm: 'शिरसाठ अँड असोसिएट्स', adv: 'अ‍ॅड. चंदन डी. शिरसाठ' },
-      { path: '/mr/advocates/chandan-shirsath/', lang: 'mr-IN', firm: 'शिरसाठ अँड असोसिएट्स', adv: 'अ‍ॅड. चंदन डी. शिरसाठ' },
+      { path: '/mr/advocates/', lang: 'mr-IN', firm: 'शिरसाठ अँड असोसिएट्स', adv: 'अ‍ॅड. युगंधरा गाडगे' },
+      { path: '/mr/advocates/chandan-d-shirsath/', lang: 'mr-IN', firm: 'शिरसाठ अँड असोसिएट्स', adv: 'अ‍ॅड. चंदन डी. शिरसाठ' },
       { path: '/mr/criminal-lawyers-in-dhule/', lang: 'mr-IN', firm: 'शिरसाठ अँड असोसिएट्स', adv: 'अ‍ॅड. चंदन डी. शिरसाठ' },
     ]) {
       const res = await page.goto(check.path);
@@ -36,36 +39,50 @@ test.describe('US-06 Compliance, Professional Identity & Content QA', () => {
         await expect(page.locator('body')).toContainText(check.adv);
       }
 
-      await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+      const telHrefs = await page
+        .locator('a[href^="tel:"]')
+        .evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+      for (const href of telHrefs) {
+        expect(href).toBe('tel:+917887512383');
+      }
       await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
 
       const ldRaw = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(' ');
-      expect(ldRaw).not.toMatch(/AggregateRating|"Review"|"@type":\s*"Award"|"telephone"|"email"/i);
+      expect(ldRaw).not.toMatch(/AggregateRating|"Review"|"@type":\s*"Award"|"email"|"hasCredential"/i);
 
       const visibleText = await page.locator('body').innerText();
-      expect(visibleText).not.toMatch(/\b(best lawyer|top lawyer|no\.?\s*1 advocate|free consultation|hire now|100% success|client testimonial|5-star)\b/i);
+      expect(visibleText).not.toMatch(
+        /\b(best lawyer|top lawyer|no\.?\s*1 advocate|free consultation|hire now|100% success|client testimonial|5-star|office available 24\/7)\b/i
+      );
+      expect(visibleText).not.toMatch(/\b(John|Sunny|Shiva|Modi)\b/);
     }
   });
 
-  test('Advocate & Office pending particulars clearly disclose verification status without fabricated credentials', async ({
+  test('Advocate & Office particulars accurately reflect verified owner data without fabricated credentials or email', async ({
     page,
     isMobile,
   }) => {
     test.skip(isMobile, 'Desktop credential & office verification check');
 
-    await page.goto('/advocates/chandan-shirsath/');
+    await page.goto('/advocates/chandan-d-shirsath/');
     const advocateMain = await page.locator('main').innerText();
-    expect(advocateMain).toMatch(/pending final verification/i);
-    expect(advocateMain).toMatch(/Compliance Note:/i);
+    expect(advocateMain).toMatch(/Disclosure Note:/i);
+    expect(advocateMain).toContain('unverified Bar Council enrolment numbers and academic degrees are intentionally omitted');
+    expect(advocateMain).toContain('Pimpalner, Tal. Sakri, Dist. Dhule 424306');
+    expect(advocateMain).toContain('7887512383');
 
     await page.goto('/office/');
     const officeMain = await page.locator('main').innerText();
-    expect(officeMain).toMatch(/marked for verification/i);
-    expect(officeMain).toMatch(/Verification Notice:/i);
-    expect(officeMain).toMatch(/will be updated/i);
+    expect(officeMain).toContain('Pimpalner, Tal. Sakri, Dist. Dhule 424306');
+    expect(officeMain).toContain('7887512383');
+    expect(officeMain).toMatch(/Availability/i);
+    expect(officeMain).toMatch(/24\/7/);
+    expect(officeMain).toMatch(/Office Hours/i);
+    expect(officeMain).toMatch(/08:00 AM\s*[–-]\s*7:00 PM/i);
+    expect(officeMain).not.toMatch(/Office available 24\/7/i);
   });
 
-  test('Contact form disclosures and Quick Contact contextual isolation comply on mobile & desktop', async ({
+  test('Contact form disclosures, Pune regional attribution, and Direct Connect WhatsApp prefill comply on mobile & desktop', async ({
     page,
   }) => {
     await page.goto('/contact/');
@@ -79,8 +96,10 @@ test.describe('US-06 Compliance, Professional Identity & Content QA', () => {
 
     await page.goto('/areas-served/pune/');
     const puneRobots = await page.locator('meta[name="robots"]').first().getAttribute('content');
-    expect(puneRobots).toContain('noindex');
+    expect(puneRobots).toContain('index');
+    expect(puneRobots).not.toContain('noindex');
     const puneLd = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(' ');
-    expect(puneLd).not.toContain('LegalService');
+    expect(puneLd).toContain('LegalService');
+    expect(puneLd).toContain('Adv. Yugandhara Gadage');
   });
 });

@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('Practice-Location SEO, Pending Approval Gating & Direct Connect Safety', () => {
+test.describe('Practice-Location SEO, Mapping & Direct Connect Contextual Safety', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
       window.localStorage.setItem('shirsath_disclaimer_ack_v1', 'accepted');
     });
   });
 
-  test('Verified Dhule practice-location pages pass canonical/hreflang/JSON-LD and Direct Connect renders without unverified links', async ({
+  test('Verified Practice-District pages pass canonical/hreflang/JSON-LD and Direct Connect pre-fills contextual WhatsApp without mailto', async ({
     page,
     request,
     isMobile,
@@ -24,7 +24,7 @@ test.describe('Practice-Location SEO, Pending Approval Gating & Direct Connect S
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
     const jsonLdText = await page.locator('script[type="application/ld+json"]').allTextContents();
     expect(jsonLdText.join(' ')).toContain('Dhule');
-    expect(jsonLdText.join(' ')).not.toContain('Pune');
+    expect(jsonLdText.join(' ')).not.toContain('Adv. Yugandhara Gadage');
 
     const trigger = page.getByRole('button', { name: 'Direct Connect' });
     await expect(trigger).toBeVisible();
@@ -34,8 +34,9 @@ test.describe('Practice-Location SEO, Pending Approval Gating & Direct Connect S
     await expect(menu).toBeVisible();
     await expect(menu).toContainText('advocate-client relationship');
 
-    // No wa.me or mailto: anchors may render while verified particulars are unconfirmed
-    await expect(menu.locator('a[href*="wa.me"]')).toHaveCount(0);
+    const waHref = await menu.locator('a[data-direct-connect-action="whatsapp"]').getAttribute('href');
+    expect(waHref).toMatch(/^https:\/\/wa\.me\/917887512383\?text=/);
+    expect(new URL(waHref!).searchParams.get('text')).toContain('Dhule');
     await expect(menu.locator('a[href^="mailto:"]')).toHaveCount(0);
 
     // Keyboard Escape closes menu and restores focus cleanly to Direct Connect pill
@@ -44,12 +45,12 @@ test.describe('Practice-Location SEO, Pending Approval Gating & Direct Connect S
     await expect(trigger).toBeFocused();
   });
 
-  test('Pending-review regional pages remain non-indexable and unapproved taluka doorway URLs return 404', async ({
+  test('All four districts and Practice-District routes are indexable with exact advocate mapping while unapproved taluka doorways stay 404', async ({
     page,
     request,
     isMobile,
   }) => {
-    test.skip(isMobile, 'Desktop non-indexable regional approval verification');
+    test.skip(isMobile, 'Desktop Practice-District coverage & 404 boundary verification');
 
     const sitemapXml = await (await request.get('/sitemap.xml')).text();
     const sitemapPaths = new Set(
@@ -58,22 +59,23 @@ test.describe('Practice-Location SEO, Pending Approval Gating & Direct Connect S
       )
     );
 
-    for (const pendingPath of [
-      '/areas-served/pune/',
-      '/areas-served/nashik/',
-      '/areas-served/nandurbar/',
-      '/criminal-lawyers-in-pune/',
-      '/criminal-lawyers-in-nashik/',
-      '/criminal-lawyers-in-nandurbar/',
-      '/mr/areas-served/nashik/',
-      '/mr/criminal-lawyers-in-pune/',
+    for (const activeCheck of [
+      { path: '/areas-served/pune/', adv: 'Adv. Yugandhara Gadage', dcPlace: 'Pune' },
+      { path: '/areas-served/nashik/', adv: 'Adv. Himanshu Sonawane', dcPlace: 'Nashik' },
+      { path: '/areas-served/nandurbar/', adv: 'Adv. Chandan D. Shirsath', dcPlace: 'Nandurbar' },
+      { path: '/criminal-lawyers-in-pune/', adv: 'Adv. Yugandhara Gadage', dcPlace: 'Pune' },
+      { path: '/criminal-lawyers-in-nashik/', adv: 'Adv. Himanshu Sonawane', dcPlace: 'Nashik' },
+      { path: '/criminal-lawyers-in-nandurbar/', adv: 'Adv. Chandan D. Shirsath', dcPlace: 'Nandurbar' },
+      { path: '/mr/areas-served/nashik/', adv: 'अ‍ॅड. हिमांशू सोनवणे', dcPlace: 'नाशिक' },
+      { path: '/mr/criminal-lawyers-in-pune/', adv: 'अ‍ॅड. युगंधरा गाडगे', dcPlace: 'पुणे' },
     ]) {
-      await page.goto(pendingPath);
+      const res = await page.goto(activeCheck.path);
+      expect(res?.status()).toBe(200);
       const robotsAttr = await page.locator('meta[name="robots"]').first().getAttribute('content');
-      expect(robotsAttr, `noindex required on unapproved route ${pendingPath}`).toContain('noindex');
-      expect(sitemapPaths.has(pendingPath), `Pending route excluded from sitemap: ${pendingPath}`).toBe(
-        false
-      );
+      expect(robotsAttr).toContain('index');
+      expect(robotsAttr).not.toContain('noindex');
+      expect(sitemapPaths.has(activeCheck.path), `Sitemap includes ${activeCheck.path}`).toBe(true);
+      await expect(page.locator('main')).toContainText(activeCheck.adv);
     }
 
     for (const unapprovedTalukaPath of [
@@ -94,7 +96,9 @@ test.describe('Practice-Location SEO, Pending Approval Gating & Direct Connect S
     await directConnectBtn.click();
     const dcMenu = page.locator('#direct-connect-menu');
     await expect(dcMenu).toBeVisible();
-    await expect(dcMenu.locator('a[href*="wa.me"]')).toHaveCount(0);
+    const puneWaHref = await dcMenu.locator('a[data-direct-connect-action="whatsapp"]').getAttribute('href');
+    expect(puneWaHref).toMatch(/^https:\/\/wa\.me\/917887512383\?text=/);
+    expect(new URL(puneWaHref!).searchParams.get('text')).toContain('Pune');
     await expect(dcMenu.locator('a[href^="mailto:"]')).toHaveCount(0);
   });
 
@@ -123,6 +127,7 @@ test.describe('Practice-Location SEO, Pending Approval Gating & Direct Connect S
       const menu = page.locator('#direct-connect-menu');
       await expect(menu).toBeVisible();
       await expect(menu).toContainText('वकील-पक्षकार संबंध प्रस्थापित होत नाही');
+      await expect(menu.locator('a[data-direct-connect-action="whatsapp"]')).toHaveCount(1);
 
       await page.keyboard.press('Escape');
       await expect(menu).toBeHidden();

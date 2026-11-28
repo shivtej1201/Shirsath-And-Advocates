@@ -15,9 +15,12 @@ describe('SEO metadata, structured data, sitemap, and robots', () => {
   const originalVercelUrl = process.env.VERCEL_URL;
 
   afterEach(() => {
-    process.env.NEXT_PUBLIC_SITE_URL = originalSiteUrl;
-    process.env.VERCEL_ENV = originalVercelEnv;
-    process.env.VERCEL_URL = originalVercelUrl;
+    if (originalSiteUrl === undefined) delete process.env.NEXT_PUBLIC_SITE_URL;
+    else process.env.NEXT_PUBLIC_SITE_URL = originalSiteUrl;
+    if (originalVercelEnv === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = originalVercelEnv;
+    if (originalVercelUrl === undefined) delete process.env.VERCEL_URL;
+    else process.env.VERCEL_URL = originalVercelUrl;
   });
 
   it('generates unprefixed root canonical for English and /mr/ canonical for Marathi with reciprocal hreflang', () => {
@@ -110,36 +113,42 @@ describe('SEO metadata, structured data, sitemap, and robots', () => {
     expect(breadcrumbs.itemListElement).toHaveLength(3);
   });
 
-  it('includes only approved+published routes in sitemap without /en/ prefixes or pending pages', () => {
+  it('includes only approved+published routes in sitemap without /en/ prefixes or dummy profiles', () => {
     process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsathadvocates.in';
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
 
-    // 7 static*2 + 1 advocate*2 + 6 practice*2 + 1 areas-served*2 + 1 dhule-hub*2 + 4 dhule-seo*2 + 35 citywise*2 = 110 URLs
-    expect(urls).toHaveLength(110);
-    expect(new Set(urls).size).toBe(110);
+    // 7 static*2 (14) + 3 advocates*2 (6) + 6 practice*2 (12) + 1 areas-served*2 (2)
+    // + 4 districts*2 (8) + 39 citywise*2 (78) + 16 practice-location*2 (32) = 152 URLs
+    expect(urls).toHaveLength(152);
+    expect(new Set(urls).size).toBe(152);
     expect(urls.some((u) => u.includes('/en/'))).toBe(false);
     expect(urls).toContain('https://shirsathadvocates.in/');
     expect(urls).toContain('https://shirsathadvocates.in/mr/');
     expect(urls).toContain('https://shirsathadvocates.in/advocates/');
-    expect(urls).toContain('https://shirsathadvocates.in/advocates/chandan-shirsath/');
-    expect(urls).toContain('https://shirsathadvocates.in/mr/advocates/chandan-shirsath/');
+    expect(urls).toContain('https://shirsathadvocates.in/advocates/chandan-d-shirsath/');
+    expect(urls).toContain('https://shirsathadvocates.in/mr/advocates/chandan-d-shirsath/');
+    expect(urls).toContain('https://shirsathadvocates.in/advocates/himanshu-sonawane/');
+    expect(urls).toContain('https://shirsathadvocates.in/advocates/yugandhara-gadage/');
     expect(urls).toContain('https://shirsathadvocates.in/areas-served/');
     expect(urls).toContain('https://shirsathadvocates.in/mr/areas-served/dhule/');
+    expect(urls).toContain('https://shirsathadvocates.in/areas-served/dhule/sakri/');
     expect(urls).toContain('https://shirsathadvocates.in/areas-served/nashik/nashik/');
     expect(urls).toContain('https://shirsathadvocates.in/mr/areas-served/pune/baramati/');
     expect(urls).toContain('https://shirsathadvocates.in/areas-served/nandurbar/shahada/');
     expect(urls).toContain('https://shirsathadvocates.in/criminal-lawyers-in-dhule/');
+    expect(urls).toContain('https://shirsathadvocates.in/criminal-lawyers-in-pune/');
+    expect(urls).toContain('https://shirsathadvocates.in/criminal-lawyers-in-nashik/');
+    expect(urls).toContain('https://shirsathadvocates.in/criminal-lawyers-in-nandurbar/');
     expect(urls).toContain('https://shirsathadvocates.in/mr/property-lawyers-in-dhule/');
 
-    // Unapproved pending districts, dummy advocates, and pending practice-location pages must NOT appear in sitemap
-    expect(urls).not.toContain('https://shirsathadvocates.in/areas-served/pune/');
-    expect(urls).not.toContain('https://shirsathadvocates.in/areas-served/nashik/');
-    expect(urls).not.toContain('https://shirsathadvocates.in/areas-served/nandurbar/');
+    // Dummy advocate profiles & alias slugs must NEVER appear in sitemap
+    expect(urls).not.toContain('https://shirsathadvocates.in/advocates/chandan-shirsath/');
+    expect(urls).not.toContain('https://shirsathadvocates.in/areas-served/pune/pune-city/');
     expect(urls).not.toContain('https://shirsathadvocates.in/advocates/john/');
-    expect(urls).not.toContain('https://shirsathadvocates.in/criminal-lawyers-in-pune/');
-    expect(urls).not.toContain('https://shirsathadvocates.in/criminal-lawyers-in-nashik/');
-    expect(urls).not.toContain('https://shirsathadvocates.in/criminal-lawyers-in-nandurbar/');
+    expect(urls).not.toContain('https://shirsathadvocates.in/advocates/sunny/');
+    expect(urls).not.toContain('https://shirsathadvocates.in/advocates/shiva/');
+    expect(urls).not.toContain('https://shirsathadvocates.in/advocates/modi/');
   });
 });
 
@@ -162,7 +171,7 @@ describe('US-03 WebPage and Service JSON-LD schemas', () => {
     expect(String(enWebPage.url)).toContain('/about/');
   });
 
-  it('buildPracticeAreaServiceJsonLd outputs factual Service in Dhule without fake review schema', async () => {
+  it('buildPracticeAreaServiceJsonLd outputs factual Service across verified districts without fake review schema', async () => {
     const { buildPracticeAreaServiceJsonLd } = await import('@/lib/seo');
     const mrService = buildPracticeAreaServiceJsonLd({
       locale: 'mr',
@@ -174,7 +183,7 @@ describe('US-03 WebPage and Service JSON-LD schemas', () => {
     expect(mrService['@type']).toBe('Service');
     expect(mrService.name).toBe('फौजदारी कायदा');
     const serialized = JSON.stringify(mrService);
-    expect(serialized).toContain('Dhule');
+    expect(serialized).toMatch(/dhule|धुळे/i);
     expect(serialized).not.toContain('AggregateRating');
     expect(serialized).not.toContain('Award');
     expect(serialized).not.toContain('Review');

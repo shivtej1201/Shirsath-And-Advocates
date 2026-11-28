@@ -1,18 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, MapPin } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
-import { getTeamMembers } from '@/lib/advocate-directory';
-import {
-  getAllDistricts,
-  getServiceLocationsByDistrict,
-} from '@/lib/location-directory';
-import {
-  buildPageMetadata,
-  buildTeamDirectoryEntityGraph,
-} from '@/lib/seo';
+import { getPublishedTeamMembers } from '@/lib/advocate-directory';
+import { buildTeamDirectoryEntityGraph } from '@/lib/entities/entity-jsonld';
+import { getAllDistricts } from '@/lib/location-directory';
+import { buildPageMetadata } from '@/lib/seo';
 import { isValidLocale, localizedPath } from '@/lib/utils';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { LinkButton } from '@/components/common/Button';
@@ -38,7 +33,7 @@ export async function generateMetadata({
   });
 }
 
-export default async function AdvocatesTeamPage({
+export default async function AdvocatesDirectoryPage({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -48,19 +43,14 @@ export default async function AdvocatesTeamPage({
     notFound();
   }
 
+  const isMr = locale === 'mr';
   const content = getContent(locale);
-  const { team, breadcrumbs, practice, advocate } = content;
-  const teamMembers = getTeamMembers(locale);
-  const publishedMembers = teamMembers.filter(
-    (member) => member.status === 'published' && member.approved && Boolean(member.profileHref)
-  );
-  const pendingMembers = teamMembers.filter(
-    (member) => !(member.status === 'published' && member.approved && Boolean(member.profileHref))
-  );
-  const allDistricts = getAllDistricts(locale);
-
+  const { team, advocate, breadcrumbs } = content;
   const homePath = localizedPath(locale);
-  const teamPath = localizedPath(locale, 'advocates');
+  const advocatesPath = localizedPath(locale, 'advocates');
+
+  const publishedMembers = getPublishedTeamMembers(locale);
+  const districtBySlug = new Map(getAllDistricts(locale).map((d) => [d.slug, d]));
 
   return (
     <>
@@ -71,7 +61,7 @@ export default async function AdvocatesTeamPage({
           description: content.seo.pages.advocates.description,
           breadcrumbs: [
             { name: breadcrumbs.home, path: homePath },
-            { name: breadcrumbs.advocates, path: teamPath },
+            { name: breadcrumbs.advocates, path: advocatesPath },
           ],
         })}
       />
@@ -93,200 +83,93 @@ export default async function AdvocatesTeamPage({
       </Section>
 
       <Section surface="white">
-        <div className="space-y-16">
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <SectionHeading title={team.overviewHeading} />
-              <div className="mt-5 max-w-[65ch] space-y-4 font-sans text-base leading-[1.72] text-charcoal/85">
-                {team.overviewParagraphs.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
-                ))}
-              </div>
-            </div>
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-serif text-3xl font-medium text-charcoal">
+            {team.overviewHeading}
+          </h2>
+          <div aria-hidden="true" className="h-px w-12 bg-gold/75" />
+          {team.overviewParagraphs.map((paragraph, idx) => (
+            <p
+              key={idx}
+              className="font-sans text-base leading-[1.72] text-charcoal/85"
+            >
+              {paragraph}
+            </p>
+          ))}
+        </div>
 
-            <aside className="border-t-2 border-charcoal bg-ivory/60 p-6 lg:col-span-5">
-              <h2 className="font-serif text-xl font-medium text-charcoal">
-                {team.coverageHeading}
-              </h2>
-              <p className="mt-2 font-sans text-sm leading-relaxed text-muted">
-                {team.coverageDescription}
-              </p>
-              <ul className="mt-4 divide-y divide-charcoal/12 border-y border-charcoal/12">
-                {allDistricts.map((district) => {
-                  const activeCityCount = getServiceLocationsByDistrict(district.slug).filter(
-                    (loc) => loc.isIndexable
-                  ).length;
-                  const statusText = district.isIndexable
-                    ? locale === 'mr'
-                      ? 'सक्रिय जिल्हा कार्यक्षेत्र'
-                      : 'Verified District Coverage'
-                    : activeCityCount > 0
-                      ? locale === 'mr'
-                        ? `${activeCityCount} शहर/तालुका पृष्ठे सक्रिय`
-                        : `${activeCityCount} Locations Active`
-                      : locale === 'mr'
-                        ? 'माहिती आढावा'
-                        : 'Regional Directory';
-
-                  return (
-                    <li key={district.slug} className="flex items-center justify-between gap-3 py-2.5">
-                      <Link
-                        href={
-                          district.isIndexable
-                            ? district.hubHref
-                            : localizedPath(locale, `areas-served#${district.slug}`)
-                        }
-                        className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
-                      >
-                        <MapPin aria-hidden="true" className="h-4 w-4 text-gold-accessible" />
-                        <span>{district.name}</span>
-                      </Link>
-                      <span className="font-sans text-xs text-muted">{statusText}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-              <div className="mt-4">
-                <Link
-                  href={localizedPath(locale, 'areas-served')}
-                  className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
-                >
-                  <span>{content.footer.areasServedLinkLabel}</span>
-                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                </Link>
-              </div>
-            </aside>
-          </div>
-
-          <div className="border-t border-charcoal/14 pt-12">
-            <SectionHeading title={team.activeMembersHeading} />
-            <div className="mt-8 grid gap-8 md:grid-cols-2">
-              {publishedMembers.map((member) => (
+        <div className="mt-12 border-t border-charcoal/14 pt-12">
+          <SectionHeading
+            title={team.activeMembersHeading}
+            description={team.coverageDescription}
+          />
+          <div className="mt-8 grid gap-8 lg:grid-cols-3">
+            {publishedMembers.map((member) => {
+              const memberDistricts = member.districtIds
+                .map((id) => districtBySlug.get(id))
+                .filter((d): d is NonNullable<typeof d> => Boolean(d));
+              return (
                 <article
                   key={member.id}
-                  className="grid gap-6 border border-charcoal/15 bg-ivory/40 p-6 sm:grid-cols-12"
+                  className="flex flex-col justify-between border-t-2 border-charcoal bg-ivory/60 p-6 sm:p-7"
                 >
-                  <div className="sm:col-span-5">
-                    <div className="relative aspect-[4/5] w-full overflow-hidden border border-charcoal/15 bg-charcoal">
+                  <div>
+                    <div className="mb-5 aspect-[4/5] w-full max-w-[14rem] overflow-hidden border border-charcoal/15 bg-sand">
                       <Image
                         src={member.photo ?? advocate.portraitSrc}
-                        alt={advocate.portraitAlt}
+                        alt={`${member.name} — ${content.brand.name}`}
                         width={512}
                         height={640}
                         className="h-full w-full object-cover"
-                        sizes="(max-width: 768px) 100vw, 240px"
                       />
                     </div>
-                  </div>
-                  <div className="flex flex-col justify-between sm:col-span-7">
-                    <div>
-                      <p className="font-sans text-xs font-medium tracking-[0.18em] uppercase text-gold-accessible">
-                        {member.role} · {content.brand.name}
-                      </p>
-                      <h3 className="mt-2 font-serif text-2xl font-medium text-charcoal">
-                        {member.name}
-                      </h3>
-                      {member.bio ? (
-                        <p className="mt-3 font-sans text-sm leading-relaxed text-muted">
-                          {member.bio}
-                        </p>
-                      ) : null}
-                      <dl className="mt-4 space-y-2 border-t border-charcoal/12 pt-4 text-xs">
+                    <p className="font-sans text-xs font-medium uppercase tracking-[0.18em] text-gold-accessible">
+                      {member.designation}
+                    </p>
+                    <h3 className="mt-1 font-serif text-2xl font-medium text-charcoal">
+                      {member.name}
+                    </h3>
+                    <p className="mt-3 font-sans text-sm leading-relaxed text-charcoal/85">
+                      {member.bio}
+                    </p>
+                    <dl className="mt-4 space-y-2 border-t border-charcoal/12 pt-4 text-xs">
+                      <div>
+                        <dt className="font-medium uppercase tracking-[0.14em] text-muted">
+                          {isMr ? 'नेमलेले जिल्हे' : 'Assigned Districts'}
+                        </dt>
+                        <dd className="mt-1 flex flex-wrap gap-3">
+                          {memberDistricts.map((dist) => (
+                            <Link
+                              key={dist.slug}
+                              href={dist.hubHref}
+                              className="font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                            >
+                              {dist.name}
+                            </Link>
+                          ))}
+                        </dd>
+                      </div>
+                      {member.languages ? (
                         <div>
                           <dt className="font-medium uppercase tracking-[0.14em] text-muted">
-                            {advocate.enrolmentNumberLabel}
+                            {advocate.languagesLabel}
                           </dt>
-                          <dd className="mt-0.5 text-charcoal">{advocate.enrolmentNumberValue}</dd>
+                          <dd className="mt-0.5 text-charcoal">{member.languages}</dd>
                         </div>
-                        {member.languages ? (
-                          <div>
-                            <dt className="font-medium uppercase tracking-[0.14em] text-muted">
-                              {advocate.languagesLabel}
-                            </dt>
-                            <dd className="mt-0.5 text-charcoal">{member.languages}</dd>
-                          </div>
-                        ) : null}
-                      </dl>
+                      ) : null}
+                    </dl>
+                  </div>
+                  {member.profileHref ? (
+                    <div className="mt-6">
+                      <LinkButton href={member.profileHref} variant="primary">
+                        {team.viewProfileLabel}
+                        <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                      </LinkButton>
                     </div>
-                    {member.profileHref ? (
-                      <div className="mt-6">
-                        <LinkButton href={member.profileHref} variant="primary">
-                          <span>{team.viewProfileLabel}</span>
-                          <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                        </LinkButton>
-                      </div>
-                    ) : null}
-                  </div>
+                  ) : null}
                 </article>
-              ))}
-            </div>
-          </div>
-
-          <div className="border-t border-charcoal/14 pt-12">
-            <SectionHeading
-              title={team.pendingMembersHeading}
-              description={team.pendingMembersNotice}
-            />
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {pendingMembers.map((slot) => (
-                <article
-                  key={slot.id}
-                  className="flex flex-col justify-between border-t-2 border-charcoal/30 bg-ivory/40 px-5 py-5"
-                >
-                  <div>
-                    <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-gold-accessible">
-                      {slot.role}
-                    </p>
-                    <h3 className="mt-2 font-serif text-xl font-medium text-charcoal">
-                      {slot.name}
-                    </h3>
-                    <p className="mt-3 font-sans text-xs leading-relaxed text-muted">
-                      {team.pendingPositionDescription}
-                    </p>
-                  </div>
-                  <div className="mt-4 border-t border-charcoal/10 pt-3">
-                    <p className="font-sans text-xs text-charcoal/75">
-                      {slot.placeholderNotice ??
-                        (locale === 'mr'
-                          ? 'तपशील व नोंदणी माहिती पुष्टीच्या अधीन'
-                          : 'Profile particulars awaiting confirmation')}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          <div className="border-t border-charcoal/14 pt-12">
-            <SectionHeading title={practice.title} description={practice.lead} />
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {practice.areas.map((area) => (
-                <li key={area.slug}>
-                  <Link
-                    href={localizedPath(locale, `practice/${area.slug}`)}
-                    className="group flex min-h-[44px] items-center justify-between border border-charcoal/15 px-4 py-3 font-sans text-sm font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
-                  >
-                    <span>{area.title}</span>
-                    <ArrowRight
-                      aria-hidden="true"
-                      className="h-4 w-4 text-gold-accessible transition-transform group-hover:translate-x-0.5"
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-wrap gap-6">
-              <LinkButton href={localizedPath(locale, 'contact')} variant="primary">
-                <span>{content.home.contactLinkLabel}</span>
-                <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </LinkButton>
-              <Link
-                href={localizedPath(locale, 'declaration')}
-                className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
-              >
-                {content.footer.declarationLinkLabel}
-              </Link>
-            </div>
+              );
+            })}
           </div>
         </div>
       </Section>

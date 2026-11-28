@@ -1,28 +1,33 @@
-import matrix from '@/content/approval-matrix.json';
 import { getContent } from '@/content';
-import { SITE_CONFIG, type Locale, type PracticeSlug } from '@/lib/constants';
-import { isApprovedPublished, type DistrictSlug, type EditorialStatus } from '@/lib/location-directory';
+import matrix from '@/content/approval-matrix.json';
+import {
+  ADVOCATE_COVERAGE_DEFINITIONS,
+  getAdvocateDefinitionById,
+  normalizeMappedLocationSlug,
+} from '@/lib/advocate-mapping';
+import { PRACTICE_SLUGS, type Locale, type PracticeSlug } from '@/lib/constants';
+import type { DistrictSlug, EditorialStatus } from '@/lib/location-directory';
 import { localizedPath } from '@/lib/utils';
 
 export interface AdvocateCoverage {
+  id?: string;
   advocateId: string;
   districtSlug: DistrictSlug;
   citySlugs: string[];
   practiceAreaSlugs: PracticeSlug[];
-  availabilityStatus: 'active' | 'inactive';
   approved: boolean;
+  availabilityStatus: 'active' | 'pending' | 'paused';
 }
 
 export interface MatrixAdvocateRecord {
   id: string;
   slug?: string | null;
+  role?: 'principal' | 'associate';
   placeholderName?: string;
   isPlaceholder?: boolean;
-  role?: string;
-  isPrincipal?: boolean;
-  editorialStatus: EditorialStatus;
   approved: boolean;
-  enrolmentStatus: 'pending_verification' | 'verified';
+  editorialStatus: EditorialStatus;
+  enrolmentStatus: 'pending_verification' | 'verified' | 'withheld';
 }
 
 export interface AdvocateTeamMember {
@@ -30,20 +35,27 @@ export interface AdvocateTeamMember {
   slug: string | null;
   name: string;
   role: string;
-  qualifications?: string[];
-  enrolment?: string;
-  practiceAreas?: string[];
-  districtIds?: string[];
-  bio?: string;
-  photo?: string;
-  languages?: string;
-  profileHref: string | null;
-  status: 'pending_verification' | 'approved' | 'published';
+  designation: string;
+  isPrincipal: boolean;
   approved: boolean;
-  enrolmentStatus: 'pending_verification' | 'verified';
-  isPrincipal?: boolean;
+  status: 'pending_verification' | 'approved' | 'published';
+  enrolmentStatus: 'pending_verification' | 'verified' | 'withheld';
   isPlaceholder: boolean;
   placeholderNotice?: string;
+  bio?: string;
+  biographyParagraphs: string[];
+  jurisdictionSummary: string;
+  practiceFocusNote: string;
+  photo?: string;
+  languages?: string;
+  enrolment?: string;
+  qualifications?: string;
+  districtIds: DistrictSlug[];
+  citySlugs: string[];
+  practiceAreas: PracticeSlug[];
+  profileHref: string | null;
+  seoTitle?: string;
+  seoDescription?: string;
 }
 
 export interface VerifiedAdvocateCoverageProfile {
@@ -51,16 +63,12 @@ export interface VerifiedAdvocateCoverageProfile {
   slug: string;
   name: string;
   designation: string;
-  organization: string;
-  location: string;
-  languagesValue: string;
-  enrolmentValue: string;
-  portraitSrc: string;
-  portraitAlt: string;
+  enrolmentNumber: string;
+  languages: string;
   profileHref: string;
-  practiceAreaSlugs: PracticeSlug[];
-  districtSlug: DistrictSlug;
-  citySlugs: string[];
+  practiceAreas: PracticeSlug[];
+  districtSlugs: DistrictSlug[];
+  coveredRegionLabel: string;
 }
 
 export function getMatrixAdvocates(): MatrixAdvocateRecord[] {
@@ -72,120 +80,122 @@ export function getAllCoverages(): AdvocateCoverage[] {
 }
 
 function resolveMemberStatus(record: MatrixAdvocateRecord): AdvocateTeamMember['status'] {
-  if (record.approved && record.editorialStatus === 'published') {
+  if (record.editorialStatus === 'published' && record.approved) {
     return 'published';
   }
-  if (record.approved || record.editorialStatus === 'approved') {
+  if (record.editorialStatus === 'approved' || record.approved) {
     return 'approved';
   }
   return 'pending_verification';
 }
 
-const MARATHI_DIGITS = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
-
-function toMarathiNumber(value: number): string {
-  return String(value)
-    .split('')
-    .map((ch) => MARATHI_DIGITS[Number(ch)] ?? ch)
-    .join('');
+function getApprovedDistrictSet(): Set<DistrictSlug> {
+  return new Set(
+    (
+      matrix.districts as Array<{
+        slug: DistrictSlug;
+        approved: boolean;
+        editorialStatus: EditorialStatus;
+      }>
+    )
+      .filter((d) => d.approved && d.editorialStatus === 'published')
+      .map((d) => d.slug)
+  );
 }
 
-/**
- * Returns the full 4–5 advocate team model configured in `approval-matrix.json`.
- * Unconfirmed associate positions render as neutral non-person team slots without
- * exposing dummy personal names or fabricated credentials, biographies, or photos.
- */
 export function getTeamMembers(locale: Locale): AdvocateTeamMember[] {
   const siteContent = getContent(locale);
+  const advocates = getMatrixAdvocates();
   const coverages = getAllCoverages();
-  const isMr = locale === 'mr';
+  const approvedDistricts = getApprovedDistrictSet();
 
-  return getMatrixAdvocates().map((record, index) => {
-    const status = resolveMemberStatus(record);
+  return advocates.map((record) => {
+    const def = getAdvocateDefinitionById(record.id);
     const activeCoverages = coverages.filter(
       (cov) =>
         cov.advocateId === record.id &&
         cov.approved &&
-        cov.availabilityStatus === 'active'
+        cov.availabilityStatus === 'active' &&
+        approvedDistricts.has(cov.districtSlug)
     );
-    const coveredPracticeSlugs = Array.from(
-      new Set(activeCoverages.flatMap((cov) => cov.practiceAreaSlugs))
-    );
-    const coveredPracticeTitles = coveredPracticeSlugs
-      .map((slug) => siteContent.practice.areas.find((a) => a.slug === slug)?.title)
-      .filter((t): t is string => Boolean(t));
-    const districtIds = Array.from(new Set(activeCoverages.map((cov) => cov.districtSlug)));
 
-    if (
-      record.id === 'adv-chandan-shirsath' &&
-      status === 'published' &&
-      record.slug &&
-      !record.isPlaceholder
-    ) {
-      return {
-        id: record.id,
-        slug: record.slug,
-        name: siteContent.advocate.name,
-        role: siteContent.advocate.designation,
-        qualifications: undefined,
-        enrolment:
-          record.enrolmentStatus === 'verified' ? siteContent.advocate.enrolmentNumberValue : undefined,
-        practiceAreas: coveredPracticeTitles,
-        districtIds,
-        bio: siteContent.advocate.biographyParagraphs.join(' '),
-        photo: siteContent.advocate.portraitSrc,
-        languages: siteContent.advocate.languagesValue,
-        profileHref: localizedPath(locale, `advocates/${record.slug}`),
-        status,
-        approved: record.approved,
-        enrolmentStatus: record.enrolmentStatus,
-        isPrincipal: Boolean(record.isPrincipal),
-        isPlaceholder: false,
-      };
+    const practiceAreaSet = new Set<PracticeSlug>();
+    const districtSet = new Set<DistrictSlug>();
+    const citySet = new Set<string>();
+
+    for (const cov of activeCoverages) {
+      districtSet.add(cov.districtSlug);
+      for (const area of cov.practiceAreaSlugs) {
+        if ((PRACTICE_SLUGS as readonly string[]).includes(area)) {
+          practiceAreaSet.add(area);
+        }
+      }
+      for (const city of cov.citySlugs) {
+        citySet.add(city);
+      }
     }
 
-    const localizedRole =
-      record.role === 'Additional Advocate'
-        ? isMr
-          ? 'अतिरिक्त अधिवक्ता'
-          : 'Additional Advocate'
-        : isMr
-          ? 'सहयोगी अधिवक्ता'
-          : 'Associate Advocate';
+    const isPublishedRealMember =
+      record.approved &&
+      record.editorialStatus === 'published' &&
+      Boolean(record.slug) &&
+      !record.isPlaceholder &&
+      Boolean(def);
 
-    const resolvedName = isMr
-      ? `${localizedRole} — पद ${toMarathiNumber(index)}`
-      : `${localizedRole} — Position ${index}`;
+    if (isPublishedRealMember && def) {
+      const slug = def.slug;
+      const districtIds = Array.from(districtSet);
+      const citySlugs = Array.from(citySet);
+      return {
+        id: record.id,
+        slug,
+        name: def.name[locale],
+        role: def.designation[locale],
+        designation: def.designation[locale],
+        isPrincipal: def.isPrincipal,
+        approved: record.approved,
+        status: resolveMemberStatus(record),
+        enrolmentStatus: record.enrolmentStatus,
+        isPlaceholder: false,
+        bio: def.biographyParagraphs[locale][0],
+        biographyParagraphs: def.biographyParagraphs[locale],
+        jurisdictionSummary: def.jurisdictionSummary[locale],
+        practiceFocusNote: def.practiceFocusNote[locale],
+        photo: siteContent.advocate.portraitSrc,
+        languages: siteContent.advocate.languagesValue,
+        enrolment: undefined,
+        qualifications: undefined,
+        districtIds,
+        citySlugs,
+        practiceAreas: Array.from(practiceAreaSet),
+        profileHref: localizedPath(locale, `advocates/${slug}`),
+        seoTitle: def.seoTitle[locale],
+        seoDescription: def.seoDescription[locale],
+      };
+    }
 
     return {
       id: record.id,
       slug: null,
-      name: resolvedName,
-      role: localizedRole,
-      qualifications: undefined,
-      enrolment: undefined,
-      practiceAreas: [],
-      districtIds: [],
-      bio: undefined,
-      photo: undefined,
-      profileHref: null,
-      status: 'pending_verification',
-      approved: false,
-      enrolmentStatus: 'pending_verification',
+      name: siteContent.advocate.organization,
+      role: siteContent.advocate.designation,
+      designation: siteContent.advocate.designation,
       isPrincipal: false,
-      isPlaceholder: Boolean(record.isPlaceholder ?? true),
-      placeholderNotice: isMr
-        ? 'तपशील व नोंदणी माहिती पुष्टीच्या अधीन'
-        : 'Profile particulars awaiting confirmation',
+      approved: false,
+      status: 'pending_verification',
+      enrolmentStatus: 'withheld',
+      isPlaceholder: Boolean(record.isPlaceholder ?? false),
+      biographyParagraphs: [],
+      jurisdictionSummary: '',
+      practiceFocusNote: '',
+      districtIds: [],
+      citySlugs: [],
+      practiceAreas: [],
+      profileHref: null,
     };
   });
 }
 
-/**
- * Returns strictly verified, approved, and published advocate profiles eligible for
- * individual public profile indexation, sitemap inclusion, and Person JSON-LD nodes.
- * Unconfirmed associate slots (`isPlaceholder: true`) are strictly excluded.
- */
 export function getPublishedTeamMembers(locale: Locale): AdvocateTeamMember[] {
   return getTeamMembers(locale).filter(
     (member) =>
@@ -221,51 +231,46 @@ export function getPublishedTeamMemberBySlug(
 export function getVerifiedAdvocatesForCoverage(params: {
   locale: Locale;
   districtSlug: DistrictSlug;
-  citySlug?: string;
   practiceAreaSlug?: PracticeSlug;
+  locationSlug?: string;
+  citySlug?: string;
 }): VerifiedAdvocateCoverageProfile[] {
-  const { locale, districtSlug, citySlug, practiceAreaSlug } = params;
+  const { locale, districtSlug, practiceAreaSlug, locationSlug, citySlug } = params;
   const siteContent = getContent(locale);
-  const advocatesById = new Map(getMatrixAdvocates().map((item) => [item.id, item]));
+  const publishedTeam = getPublishedTeamMembers(locale);
+  const coverages = getAllCoverages();
+  const rawLocation = locationSlug ?? citySlug;
+  const normalizedLocation = rawLocation ? normalizeMappedLocationSlug(rawLocation) : null;
 
-  const matchingCoverages = getAllCoverages().filter((cov) => {
-    if (!cov.approved || cov.availabilityStatus !== 'active') {
-      return false;
-    }
-    if (cov.districtSlug !== districtSlug) {
-      return false;
-    }
-    if (citySlug && !cov.citySlugs.includes(citySlug)) {
-      return false;
-    }
-    if (practiceAreaSlug && !cov.practiceAreaSlugs.includes(practiceAreaSlug)) {
-      return false;
-    }
-    const advRecord = advocatesById.get(cov.advocateId);
-    return Boolean(advRecord && isApprovedPublished(advRecord.editorialStatus, advRecord.approved));
-  });
+  const eligibleAdvocateIds = new Set(
+    coverages
+      .filter((cov) => {
+        if (!cov.approved || cov.availabilityStatus !== 'active') return false;
+        if (cov.districtSlug !== districtSlug) return false;
+        if (normalizedLocation && !cov.citySlugs.includes(normalizedLocation)) return false;
+        if (practiceAreaSlug && !cov.practiceAreaSlugs.includes(practiceAreaSlug)) return false;
+        return true;
+      })
+      .map((cov) => cov.advocateId)
+  );
 
   const profiles: VerifiedAdvocateCoverageProfile[] = [];
-  for (const cov of matchingCoverages) {
-    const advRecord = advocatesById.get(cov.advocateId);
-    if (!advRecord?.slug) {
+  for (const member of publishedTeam) {
+    if (!eligibleAdvocateIds.has(member.id) || !member.slug || !member.profileHref) {
       continue;
     }
+    const def = ADVOCATE_COVERAGE_DEFINITIONS.find((d) => d.advocateId === member.id);
     profiles.push({
-      advocateId: cov.advocateId,
-      slug: advRecord.slug,
-      name: siteContent.advocate.name,
-      designation: siteContent.advocate.designation,
-      organization: locale === 'mr' ? SITE_CONFIG.siteNameMr : SITE_CONFIG.siteName,
-      location: siteContent.advocate.jurisdictionSummary,
-      languagesValue: siteContent.advocate.languagesValue,
-      enrolmentValue: siteContent.advocate.enrolmentNumberValue,
-      portraitSrc: siteContent.advocate.portraitSrc,
-      portraitAlt: siteContent.advocate.portraitAlt,
-      profileHref: localizedPath(locale, `advocates/${advRecord.slug}`),
-      practiceAreaSlugs: cov.practiceAreaSlugs,
-      districtSlug: cov.districtSlug,
-      citySlugs: cov.citySlugs,
+      advocateId: member.id,
+      slug: member.slug,
+      name: member.name,
+      designation: member.designation,
+      enrolmentNumber: siteContent.advocate.enrolmentNumberValue,
+      languages: member.languages ?? siteContent.advocate.languagesValue,
+      profileHref: member.profileHref,
+      practiceAreas: member.practiceAreas,
+      districtSlugs: member.districtIds,
+      coveredRegionLabel: def ? def.coveredRegionLabels[locale] : member.jurisdictionSummary,
     });
   }
 

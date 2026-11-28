@@ -8,25 +8,17 @@ const BASE_URL = process.env.GEO_BASE_URL?.replace(/\/+$/, '') || `http://127.0.
 const SKIP_SERVER_SPAWN = Boolean(process.env.GEO_BASE_URL);
 const ACK_STORAGE_KEY = 'shirsath_disclaimer_ack_v1';
 
-const PENDING_NOINDEX_ROUTES = [
-  '/areas-served/pune/',
-  '/areas-served/nashik/',
-  '/areas-served/nandurbar/',
-  '/criminal-lawyers-in-pune/',
-  '/criminal-lawyers-in-nashik/',
-  '/criminal-lawyers-in-nandurbar/',
-  '/mr/areas-served/pune/',
-  '/mr/criminal-lawyers-in-pune/',
-];
+const PENDING_NOINDEX_ROUTES = [];
 
 const EXPECTED_404_ROUTES = [
   '/criminal-lawyers-in-sakri/',
   '/criminal-lawyers-in-haveli/',
   '/areas-served/nonexistent/',
+  '/advocates/john/',
 ];
 
 const FORBIDDEN_UNVERIFIED_REGEX =
-  /(?:AggregateRating|"Review"|"@type"\s*:\s*"(?:Award|Rating)"|"telephone"|"email"|"openingHours"|"streetAddress"|"postalCode"|"hasCredential")/i;
+  /(?:AggregateRating|"Review"|"@type"\s*:\s*"(?:Award|Rating)"|"email"|"hasCredential")/i;
 
 const DISALLOWED_SAME_AS_HOST_REGEX =
   /(?:facebook\.com|instagram\.com|linkedin\.com|x\.com|twitter\.com|youtube\.com|justdial\.com|indiamart\.com|lawrato\.com|sulekha\.com|google\.com|goo\.gl)/i;
@@ -134,11 +126,9 @@ async function main() {
   const entityTypes = {};
   const criticalFailures = [];
   const warnings = [
-    { item: 'Advocate enrolment number, Bar Council particulars & qualifications', status: 'PENDING' },
-    { item: 'Office street address, direct telephone, official email & timings', status: 'PENDING' },
-    { item: 'Final binding Professional Declaration wording', status: 'PENDING' },
-    { item: 'Advocate portrait & office photography (placeholders active)', status: 'PENDING' },
-    { item: 'Associate advocate team verification (4 pending slots) & Nashik, Pune, Nandurbar regional approvals', status: 'PENDING' },
+    { item: 'Advocate enrolment number, Bar Council particulars & qualifications (intentionally omitted)', status: 'WITHHELD' },
+    { item: 'Direct office public email & Maps URL (intentionally omitted unless configured)', status: 'WITHHELD' },
+    { item: 'Individual advocate portraits & office photography (shared brand visuals active)', status: 'WITHHELD' },
   ];
   const statusReasons = [];
 
@@ -301,11 +291,17 @@ async function main() {
         }
 
         if (type === 'Person') {
-          const validName =
-            node.name === 'Adv. Chandan D. Shirsath' || node.name === 'अ‍ॅड. चंदन डी. शिरसाठ';
-          if (!validName || node['@id'] !== `${configuredOrigin}/#principal-advocate`) {
+          const validIdsAndNames = new Set([
+            `${configuredOrigin}/#principal-advocate|Adv. Chandan D. Shirsath`,
+            `${configuredOrigin}/#principal-advocate|अ‍ॅड. चंदन डी. शिरसाठ`,
+            `${configuredOrigin}/#advocate-himanshu-sonawane|Adv. Himanshu Sonawane`,
+            `${configuredOrigin}/#advocate-himanshu-sonawane|अ‍ॅड. हिमांशू सोनवणे`,
+            `${configuredOrigin}/#advocate-yugandhara-gadage|Adv. Yugandhara Gadage`,
+            `${configuredOrigin}/#advocate-yugandhara-gadage|अ‍ॅड. युगंधरा गाडगे`,
+          ]);
+          if (!validIdsAndNames.has(`${node['@id']}|${node.name}`)) {
             metrics.entityIdentityErrors += 1;
-            criticalFailures.push(`PERSON_IDENTITY_DRIFT: ${routePath}`);
+            criticalFailures.push(`PERSON_IDENTITY_DRIFT (${node['@id']} | ${node.name}): ${routePath}`);
           }
           if (Array.isArray(node.knowsAbout) && node.knowsAbout.length !== 6) {
             metrics.serviceErrors += 1;
@@ -324,22 +320,25 @@ async function main() {
 
         if (type === 'LegalService' || type === 'Service') {
           const areaStr = JSON.stringify(node.areaServed || '');
-          const locMatch = routePath.match(/^\/(?:mr\/)?areas-served\/(nashik|pune|nandurbar)\/([^/]+)\/$/);
+          const locMatch = routePath.match(/^\/(?:mr\/)?areas-served\/(dhule|nashik|pune|nandurbar)\/(?:([^/]+)\/)?$/);
+          const pdMatch = routePath.match(/-in-(dhule|nashik|pune|nandurbar)\/$/);
           if (locMatch) {
             const [, distSlug, locSlug] = locMatch;
-            if (!approvedLocationSet.has(`${distSlug}:${locSlug}`)) {
+            if (locSlug && !approvedLocationSet.has(`${distSlug}:${locSlug}`)) {
               metrics.locationErrors += 1;
               criticalFailures.push(`UNAPPROVED_CITYWISE_IN_AREASERVED: ${routePath}`);
             } else if (!areaStr || areaStr === '""') {
               metrics.locationErrors += 1;
               criticalFailures.push(`MISSING_CITYWISE_AREASERVED: ${routePath}`);
             }
+          } else if (pdMatch) {
+            const [, distSlug] = pdMatch;
+            if (!new RegExp(distSlug, 'i').test(areaStr) && !/[\u0900-\u097F]/.test(areaStr)) {
+              metrics.locationErrors += 1;
+              criticalFailures.push(`MISSING_PRACTICE_DISTRICT_AREASERVED (${distSlug}): ${routePath}`);
+            }
           } else {
             const lowerAreaStr = areaStr.toLowerCase();
-            if (/(pune|nashik|nandurbar|sakri|shirpur|shindkheda|पुणे|नाशिक|नंदुरबार)/i.test(lowerAreaStr)) {
-              metrics.locationErrors += 1;
-              criticalFailures.push(`PENDING_LOCATION_IN_AREASERVED: ${routePath}`);
-            }
             if (!/(dhule|धुळे)/i.test(lowerAreaStr)) {
               metrics.locationErrors += 1;
               criticalFailures.push(`MISSING_DHULE_IN_AREASERVED: ${routePath}`);
@@ -411,7 +410,7 @@ async function main() {
 
     await browser.close();
 
-    const expectedIndexableCount = 40 + approvedLocations.length * 2;
+    const expectedIndexableCount = 152;
     if (indexableLocs.length !== expectedIndexableCount) {
       statusReasons.push(`Expected ${expectedIndexableCount} indexable URLs, audited ${indexableLocs.length}`);
     }

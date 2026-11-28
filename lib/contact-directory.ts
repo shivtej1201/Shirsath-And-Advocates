@@ -1,5 +1,5 @@
 import { getContent } from '@/content';
-import { PRACTICE_SLUGS, type Locale, type PracticeSlug } from '@/lib/constants';
+import { PRACTICE_SLUGS, SITE_CONFIG, type Locale, type PracticeSlug } from '@/lib/constants';
 import {
   getVerifiedAdvocatesForCoverage,
   type VerifiedAdvocateCoverageProfile,
@@ -104,7 +104,9 @@ export function getContactChannels(
   const envPhone =
     overrides && 'phone' in overrides
       ? overrides.phone
-      : process.env.NEXT_PUBLIC_VERIFIED_OFFICE_PHONE ?? process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_PHONE;
+      : process.env.NEXT_PUBLIC_VERIFIED_OFFICE_PHONE ??
+        process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_PHONE ??
+        SITE_CONFIG.officePhoneE164;
   const envEmail =
     overrides && 'email' in overrides
       ? overrides.email
@@ -112,15 +114,20 @@ export function getContactChannels(
   const envWhatsApp =
     overrides && 'whatsappNumber' in overrides
       ? overrides.whatsappNumber
-      : process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+      : process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? SITE_CONFIG.officeWhatsApp;
 
   const approvedPhone = sanitizeApprovedPhone(envPhone);
   const approvedEmail = sanitizeApprovedEmail(envEmail);
   const approvedWhatsApp = sanitizeWhatsAppNumber(envWhatsApp);
 
+  const phoneDisplayValue =
+    approvedPhone === SITE_CONFIG.officePhoneE164 || approvedPhone === SITE_CONFIG.officePhone
+      ? SITE_CONFIG.officePhone
+      : approvedPhone;
+
   return {
     hasVerifiedPhone: Boolean(approvedPhone),
-    phoneDisplay: approvedPhone ?? siteContent.office.phoneValue,
+    phoneDisplay: phoneDisplayValue ?? siteContent.office.phoneValue,
     phoneHref: approvedPhone ? `tel:${approvedPhone}` : null,
     hasVerifiedEmail: Boolean(approvedEmail),
     emailDisplay: approvedEmail ?? siteContent.office.emailValue,
@@ -185,6 +192,7 @@ export function resolveContactContext(params: {
 
   // 2. Check /areas-served/[district]/ or /areas-served/[district]/[location]/
   let resolvedLocationLabel: string | null = null;
+  let resolvedLocationSlug: string | undefined;
   let locationActiveVerified = true;
 
   if (withoutLocale[0] === 'areas-served' && withoutLocale[1]) {
@@ -193,7 +201,8 @@ export function resolveContactContext(params: {
       districtSlug = maybeDistrict;
     }
     if (withoutLocale[2]) {
-      const locationEntry = getServiceLocationBySlug(districtSlug, withoutLocale[2]);
+      resolvedLocationSlug = withoutLocale[2] === 'pune-city' ? 'pune' : withoutLocale[2];
+      const locationEntry = getServiceLocationBySlug(districtSlug, resolvedLocationSlug);
       if (locationEntry) {
         resolvedLocationLabel =
           locale === 'mr'
@@ -221,6 +230,7 @@ export function resolveContactContext(params: {
     ? getVerifiedAdvocatesForCoverage({
         locale,
         districtSlug: district.slug,
+        locationSlug: resolvedLocationSlug,
         practiceAreaSlug: practiceAreaSlug ?? undefined,
       })
     : [];

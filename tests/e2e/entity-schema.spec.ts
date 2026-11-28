@@ -7,7 +7,7 @@ test.describe('US-07 GEO / Entity / Knowledge-Graph JSON-LD Verification', () =>
     });
   });
 
-  test('EN & MR homepages resolve to unified canonical entity @ids and valid publisher/knowsAbout links', async ({
+  test('EN & MR homepages resolve to unified canonical entity @ids across 3 advocates, 4 districts, and verified office details', async ({
     page,
     isMobile,
   }) => {
@@ -29,8 +29,8 @@ test.describe('US-07 GEO / Entity / Knowledge-Graph JSON-LD Verification', () =>
     const mrSite = mrNodes.find((n) => n['@type'] === 'WebSite');
     const enOrg = enNodes.find((n) => n['@type'] === 'Organization');
     const mrOrg = mrNodes.find((n) => n['@type'] === 'Organization');
-    const enPerson = enNodes.find((n) => n['@type'] === 'Person');
-    const mrPerson = mrNodes.find((n) => n['@type'] === 'Person');
+    const enPersons = enNodes.filter((n) => n['@type'] === 'Person');
+    const mrPersons = mrNodes.filter((n) => n['@type'] === 'Person');
     const enService = enNodes.find((n) => n['@type'] === 'LegalService');
 
     expect(enSite?.['@id']).toBeTruthy();
@@ -38,30 +38,46 @@ test.describe('US-07 GEO / Entity / Knowledge-Graph JSON-LD Verification', () =>
     expect(enSite?.publisher?.['@id']).toBe(enOrg?.['@id']);
 
     expect(enOrg?.['@id']).toBe(mrOrg?.['@id']);
-    expect(enPerson?.['@id']).toBe(mrPerson?.['@id']);
-    expect(enPerson?.worksFor?.['@id']).toBe(enOrg?.['@id']);
-    expect(Array.isArray(enPerson?.knowsAbout)).toBe(true);
-    expect(enPerson?.knowsAbout).toHaveLength(6);
+    expect(enPersons).toHaveLength(3);
+    expect(mrPersons).toHaveLength(3);
+    for (let i = 0; i < 3; i += 1) {
+      expect(enPersons[i]?.['@id']).toBe(mrPersons[i]?.['@id']);
+      expect(enPersons[i]?.worksFor?.['@id']).toBe(enOrg?.['@id']);
+      expect(Array.isArray(enPersons[i]?.knowsAbout)).toBe(true);
+      expect(enPersons[i]?.knowsAbout).toHaveLength(6);
+      expect(enPersons[i]).not.toHaveProperty('hasCredential');
+    }
 
     const enServiceSerialized = JSON.stringify(enService);
     expect(enServiceSerialized).toContain('Dhule');
-    expect(enServiceSerialized).not.toMatch(/Pune|Nashik|Nandurbar|AggregateRating|telephone|email|sameAs/i);
+    expect(enServiceSerialized).toContain('Nandurbar');
+    expect(enServiceSerialized).toContain('Nashik');
+    expect(enServiceSerialized).toContain('Pune');
+    expect(enServiceSerialized).toContain('7887512383');
+    expect(enServiceSerialized).toContain('424306');
+    expect(enServiceSerialized).not.toMatch(/AggregateRating|"email"|sameAs/i);
   });
 
-  test('Key entity pages link WebPage about/mainEntity semantically without pending-location or credential leakage', async ({
+  test('Advocate, Contact, and District graphs link WebPage about/mainEntity semantically and assign the right provider', async ({
     page,
     isMobile,
   }) => {
     test.skip(isMobile, 'Desktop per-route semantic graph verification');
 
-    await page.goto('/advocates/chandan-shirsath/');
-    const advNodes = (
-      await page.locator('script[type="application/ld+json"]').allTextContents()
-    ).flatMap((r) => JSON.parse(r));
-    const advWebPage = advNodes.find((n: Record<string, unknown>) => n['@type'] === 'WebPage');
-    const advPerson = advNodes.find((n: Record<string, unknown>) => n['@type'] === 'Person');
-    expect(advWebPage?.about?.['@id']).toBe(advPerson?.['@id']);
-    expect(advPerson).not.toHaveProperty('hasCredential');
+    for (const advPath of [
+      '/advocates/chandan-d-shirsath/',
+      '/advocates/himanshu-sonawane/',
+      '/advocates/yugandhara-gadage/',
+    ]) {
+      await page.goto(advPath);
+      const advNodes = (
+        await page.locator('script[type="application/ld+json"]').allTextContents()
+      ).flatMap((r) => JSON.parse(r));
+      const advWebPage = advNodes.find((n: Record<string, unknown>) => n['@type'] === 'WebPage');
+      const advPerson = advNodes.find((n: Record<string, unknown>) => n['@type'] === 'Person');
+      expect(advWebPage?.about?.['@id']).toBe(advPerson?.['@id']);
+      expect(advPerson).not.toHaveProperty('hasCredential');
+    }
 
     await page.goto('/contact/');
     const contactNodes = (
@@ -69,13 +85,24 @@ test.describe('US-07 GEO / Entity / Knowledge-Graph JSON-LD Verification', () =>
     ).flatMap((r) => JSON.parse(r));
     const contactPoint = contactNodes.find((n: Record<string, unknown>) => n['@type'] === 'ContactPoint');
     expect(contactPoint?.url).toContain('/contact/');
-    expect(JSON.stringify(contactNodes)).not.toMatch(/"telephone"|"email"|"sameAs"/i);
+    expect(contactPoint?.telephone).toBe('7887512383');
+    expect(JSON.stringify(contactNodes)).not.toMatch(/"email"|"sameAs"/i);
 
     await page.goto('/areas-served/pune/');
     const puneText = (
       await page.locator('script[type="application/ld+json"]').allTextContents()
     ).join(' ');
-    expect(puneText).not.toContain('LegalService');
-    expect(puneText).not.toContain('areaServed');
+    expect(puneText).toContain('LegalService');
+    expect(puneText).toContain('areaServed');
+    expect(puneText).toContain('Adv. Yugandhara Gadage');
+    expect(puneText).not.toContain('Adv. Himanshu Sonawane');
+
+    await page.goto('/areas-served/nashik/');
+    const nashikText = (
+      await page.locator('script[type="application/ld+json"]').allTextContents()
+    ).join(' ');
+    expect(nashikText).toContain('LegalService');
+    expect(nashikText).toContain('Adv. Himanshu Sonawane');
+    expect(nashikText).not.toContain('Adv. Yugandhara Gadage');
   });
 });

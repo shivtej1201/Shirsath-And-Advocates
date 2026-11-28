@@ -11,6 +11,13 @@ const ACK_STORAGE_KEY = 'shirsath_disclaimer_ack_v1';
 
 const DUMMY_ADVOCATE_SLUGS = ['john', 'sunny', 'shiva', 'modi'];
 
+const DISTRICT_ADVOCATES = {
+  dhule: { en: 'Adv. Chandan D. Shirsath', mr: 'अ‍ॅड. चंदन डी. शिरसाठ', slug: 'chandan-d-shirsath' },
+  nandurbar: { en: 'Adv. Chandan D. Shirsath', mr: 'अ‍ॅड. चंदन डी. शिरसाठ', slug: 'chandan-d-shirsath' },
+  nashik: { en: 'Adv. Himanshu Sonawane', mr: 'अ‍ॅड. हिमांशू सोनवणे', slug: 'himanshu-sonawane' },
+  pune: { en: 'Adv. Yugandhara Gadage', mr: 'अ‍ॅड. युगंधरा गाडगे', slug: 'yugandhara-gadage' },
+};
+
 function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -59,7 +66,6 @@ async function main() {
   );
 
   const districts = matrix.districts;
-  const nonDhuleDistricts = districts.filter((d) => d.slug !== 'dhule');
   const totalPlannedLocations = districts.reduce((sum, d) => sum + d.talukas.length, 0);
   const locationApprovals = Array.isArray(matrix.locationCoverageApprovals)
     ? matrix.locationCoverageApprovals
@@ -70,12 +76,12 @@ async function main() {
       .map((a) => `${a.district}:${a.location}`)
   );
 
-  const nonDhuleLocationRoutes = [];
-  const allSlugs = [];
-  for (const dist of nonDhuleDistricts) {
+  const locationRoutes = [];
+  const allKeys = [];
+  for (const dist of districts) {
     for (const locSlug of dist.talukas) {
-      allSlugs.push(locSlug);
-      nonDhuleLocationRoutes.push({
+      allKeys.push(`${dist.slug}:${locSlug}`);
+      locationRoutes.push({
         district: dist.slug,
         slug: locSlug,
         expectedIndexable: approvedLocationSet.has(`${dist.slug}:${locSlug}`),
@@ -85,7 +91,7 @@ async function main() {
     }
   }
 
-  const duplicateSlugsCount = allSlugs.length - new Set(allSlugs).size;
+  const duplicateSlugsCount = allKeys.length - new Set(allKeys).size;
 
   let server = null;
   if (!SKIP_SERVER_SPAWN) {
@@ -98,6 +104,16 @@ async function main() {
   }
 
   const failures = [];
+  let missingPagesCount = 0;
+  let brokenPagesCount = 0;
+  let missingMetadataCount = 0;
+  let missingBreadcrumbsCount = 0;
+  let missingAdvocateMappingCount = 0;
+  let indexableFailureCount = 0;
+  let sitemapMismatchCount = 0;
+  let legalServiceMissingCount = 0;
+  let areaServedMissingCount = 0;
+  let fakePersonEntitiesCount = 0;
 
   try {
     await waitForServer(`${BASE_URL}/`);
@@ -117,27 +133,17 @@ async function main() {
     }, ACK_STORAGE_KEY);
     const page = await ctx.newPage();
 
-    let missingPagesCount = 0;
-    let brokenPagesCount = 0;
-    let missingMetadataCount = 0;
-    let missingBreadcrumbsCount = 0;
-    let missingPendingStatusCount = 0;
-    let pendingNoindexFailedCount = 0;
-    let pendingSitemapLeakCount = 0;
-    let pendingLegalServiceLeakCount = 0;
-    let pendingAreaServedLeakCount = 0;
-    let fakeCredentialsCount = 0;
-    let fakePersonEntitiesCount = 0;
-
     const enTitles = new Set();
-    const enDescriptions = new Set();
     const mrTitles = new Set();
+    const enDescriptions = new Set();
     const mrDescriptions = new Set();
 
-    // 1. Audit all 35 EN + 35 MR city/taluka routes
-    for (const loc of nonDhuleLocationRoutes) {
+    // 1. Audit all 39 location pages x 2 locales = 78 URLs
+    for (const loc of locationRoutes) {
+      const adv = DISTRICT_ADVOCATES[loc.district];
       for (const locale of ['en', 'mr']) {
-        const routePath = loc[locale];
+        const routePath = locale === 'en' ? loc.en : loc.mr;
+        const expectedAdvName = locale === 'en' ? adv.en : adv.mr;
         const res = await page.goto(`${BASE_URL}${routePath}`, { waitUntil: 'domcontentloaded' });
         const status = res?.status() ?? 0;
 
@@ -155,8 +161,7 @@ async function main() {
         const snap = await page.evaluate(() => ({
           title: document.title.trim(),
           description:
-            document.querySelector('meta[name="description"]')?.getAttribute('content')?.trim() ||
-            '',
+            document.querySelector('meta[name="description"]')?.getAttribute('content')?.trim() || '',
           robots:
             document.querySelector('meta[name="robots"]')?.getAttribute('content')?.trim() || '',
           canonical:
@@ -165,6 +170,9 @@ async function main() {
           breadcrumbText:
             document.querySelector('nav[aria-label]')?.textContent?.trim() || '',
           mainText: (document.querySelector('main')?.innerText || '').trim(),
+          advLinks: Array.from(document.querySelectorAll('main a[href*="/advocates/"]')).map(
+            (a) => a.getAttribute('href') || ''
+          ),
           jsonLdRaw: Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map(
             (s) => s.textContent || ''
           ),
@@ -186,70 +194,52 @@ async function main() {
           failures.push(`BREADCRUMB_OR_CANONICAL_ERROR: ${routePath}`);
         }
 
-        const expectedStatusToken = loc.expectedIndexable
-          ? locale === 'en'
-            ? 'Verified Location Coverage'
-            : 'सक्रिय कायदेशीर कार्यक्षेत्र नोंद'
-          : locale === 'en'
-            ? 'Planned / Pending Verification'
-            : 'नियोजित / पडताळणीच्या अधीन';
-        if (!snap.mainText.includes(expectedStatusToken)) {
-          missingPendingStatusCount += 1;
-          failures.push(`MISSING_LOCATION_STATUS: ${routePath}`);
+        if (!snap.mainText.includes(expectedAdvName) || !snap.advLinks.some((h) => h.endsWith(`/${adv.slug}/`))) {
+          missingAdvocateMappingCount += 1;
+          failures.push(`MISSING_MAPPED_ADVOCATE (${expectedAdvName}): ${routePath}`);
+        }
+
+        if (/Planned\s*\/\s*Pending|नियोजित\s*\/\s*पडताळणी/i.test(snap.mainText)) {
+          failures.push(`STALE_PENDING_TEXT: ${routePath}`);
         }
 
         const joinedLd = snap.jsonLdRaw.join(' ');
-        if (loc.expectedIndexable) {
-          if (/\bnoindex\b/i.test(snap.robots)) {
-            pendingNoindexFailedCount += 1;
-            failures.push(`ACTIVATED_UNEXPECTED_NOINDEX: ${routePath}`);
-          }
-          if (!sitemapPaths.has(routePath)) {
-            pendingSitemapLeakCount += 1;
-            failures.push(`ACTIVATED_MISSING_FROM_SITEMAP: ${routePath}`);
-          }
-          if (!/"Service"/.test(joinedLd) || !/"LegalService"/.test(joinedLd) || !/"areaServed"/.test(joinedLd)) {
-            pendingLegalServiceLeakCount += 1;
-            failures.push(`ACTIVATED_MISSING_SERVICE_SCHEMA: ${routePath}`);
-          }
-          if (
-          /"@type"\s*:\s*"Person"/i.test(joinedLd) ||
+        if (/\bnoindex\b/i.test(snap.robots) || !loc.expectedIndexable) {
+          indexableFailureCount += 1;
+          failures.push(`UNEXPECTED_NOINDEX: ${routePath}`);
+        }
+        if (!sitemapPaths.has(routePath)) {
+          sitemapMismatchCount += 1;
+          failures.push(`MISSING_FROM_SITEMAP: ${routePath}`);
+        }
+        if (!/"Service"/.test(joinedLd) || !/"LegalService"/.test(joinedLd)) {
+          legalServiceMissingCount += 1;
+          failures.push(`MISSING_SERVICE_SCHEMA: ${routePath}`);
+        }
+        if (!/"areaServed"/.test(joinedLd)) {
+          areaServedMissingCount += 1;
+          failures.push(`MISSING_AREASERVED_SCHEMA: ${routePath}`);
+        }
+        if (
           /\b(?:John|Sunny|Shiva|Modi)\b|(?:^|[^\u0900-\u097F])(?:जॉन|सनी|शिवा|मोदी)(?=$|[^\u0900-\u097F])/i.test(
-            snap.mainText
-          )
+            `${snap.mainText} ${joinedLd}`
+          ) ||
+          !joinedLd.includes(expectedAdvName)
         ) {
-            fakePersonEntitiesCount += 1;
-            failures.push(`ACTIVATED_PLACEHOLDER_ADVOCATE_LEAK: ${routePath}`);
-          }
-        } else {
-          if (!/\bnoindex\b/i.test(snap.robots)) {
-            pendingNoindexFailedCount += 1;
-            failures.push(`PENDING_INDEXABLE_LEAK: ${routePath}`);
-          }
-          if (sitemapPaths.has(routePath)) {
-            pendingSitemapLeakCount += 1;
-            failures.push(`PENDING_IN_SITEMAP_LEAK: ${routePath}`);
-          }
-          if (/"LegalService"/.test(joinedLd)) {
-            pendingLegalServiceLeakCount += 1;
-            failures.push(`PENDING_LEGALSERVICE_LEAK: ${routePath}`);
-          }
-          if (/"areaServed"/.test(joinedLd)) {
-            pendingAreaServedLeakCount += 1;
-            failures.push(`PENDING_AREASERVED_LEAK: ${routePath}`);
-          }
+          fakePersonEntitiesCount += 1;
+          failures.push(`ADVOCATE_ENTITY_OR_DUMMY_ERROR: ${routePath}`);
         }
       }
     }
 
-    if (enTitles.size !== nonDhuleLocationRoutes.length || enDescriptions.size !== nonDhuleLocationRoutes.length) {
+    if (enTitles.size !== locationRoutes.length || enDescriptions.size !== locationRoutes.length) {
       failures.push(
-        `NON_UNIQUE_EN_META: titles=${enTitles.size}/${nonDhuleLocationRoutes.length}, descriptions=${enDescriptions.size}/${nonDhuleLocationRoutes.length}`
+        `NON_UNIQUE_EN_META: titles=${enTitles.size}/${locationRoutes.length}, descriptions=${enDescriptions.size}/${locationRoutes.length}`
       );
     }
-    if (mrTitles.size !== nonDhuleLocationRoutes.length || mrDescriptions.size !== nonDhuleLocationRoutes.length) {
+    if (mrTitles.size !== locationRoutes.length || mrDescriptions.size !== locationRoutes.length) {
       failures.push(
-        `NON_UNIQUE_MR_META: titles=${mrTitles.size}/${nonDhuleLocationRoutes.length}, descriptions=${mrDescriptions.size}/${nonDhuleLocationRoutes.length}`
+        `NON_UNIQUE_MR_META: titles=${mrTitles.size}/${locationRoutes.length}, descriptions=${mrDescriptions.size}/${locationRoutes.length}`
       );
     }
 
@@ -266,13 +256,13 @@ async function main() {
           continue;
         }
         if (sitemapPaths.has(routePath)) {
-          pendingSitemapLeakCount += 1;
+          sitemapMismatchCount += 1;
           failures.push(`DUMMY_ADVOCATE_IN_SITEMAP: ${routePath}`);
         }
       }
     }
 
-    // 3. Audit verified Dhule district preservation & Quick Contact non-activation on pending Nashik
+    // 3. Audit verified Dhule district preservation
     await page.goto(`${BASE_URL}/areas-served/dhule/`, { waitUntil: 'domcontentloaded' });
     const dhuleRobots = await page.locator('meta[name="robots"]').first().getAttribute('content');
     const dhuleLd = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(' ');
@@ -285,13 +275,11 @@ async function main() {
 
     const enLocationStatus =
       missingPagesCount === 0 && brokenPagesCount === 0 && missingMetadataCount === 0 ? 'PASS' : 'FAIL';
-    const mrLocationStatus =
-      missingPagesCount === 0 && brokenPagesCount === 0 && missingMetadataCount === 0 ? 'PASS' : 'FAIL';
+    const mrLocationStatus = enLocationStatus;
 
     const summaryLines = [
       `Districts: ${districts.length}`,
-      `Planned locations: ${totalPlannedLocations} including existing Dhule locations`,
-      `Non-Dhule pending locations: ${nonDhuleLocationRoutes.length}`,
+      `Total indexable locations: ${totalPlannedLocations} (${locationRoutes.length * 2} EN/MR URLs)`,
       '',
       `EN location pages: ${enLocationStatus}`,
       `MR location pages: ${mrLocationStatus}`,
@@ -301,23 +289,19 @@ async function main() {
       `Duplicate slugs: ${duplicateSlugsCount}`,
       `Missing metadata: ${missingMetadataCount}`,
       `Missing breadcrumbs: ${missingBreadcrumbsCount}`,
-      `Missing pending status: ${missingPendingStatusCount}`,
+      `Missing mapped advocate: ${missingAdvocateMappingCount}`,
       '',
-      `Pending noindex: ${pendingNoindexFailedCount === 0 ? 'PASS' : 'FAIL'}`,
-      `Pending sitemap exclusion: ${pendingSitemapLeakCount === 0 ? 'PASS' : 'FAIL'}`,
-      `Pending LegalService exclusion: ${pendingLegalServiceLeakCount === 0 ? 'PASS' : 'FAIL'}`,
-      `Pending areaServed exclusion: ${pendingAreaServedLeakCount === 0 ? 'PASS' : 'FAIL'}`,
-      '',
-      `Dummy advocate placeholders: ${DUMMY_ADVOCATE_SLUGS.length}`,
-      `Fake credentials: ${fakeCredentialsCount}`,
-      `Fake Person entities: ${fakePersonEntitiesCount}`,
+      `Indexable status checks: ${indexableFailureCount === 0 ? 'PASS' : 'FAIL'}`,
+      `Sitemap parity: ${sitemapMismatchCount === 0 ? 'PASS' : 'FAIL'}`,
+      `LegalService schema: ${legalServiceMissingCount === 0 ? 'PASS' : 'FAIL'}`,
+      `areaServed schema: ${areaServedMissingCount === 0 ? 'PASS' : 'FAIL'}`,
+      `Advocate entity parity / zero dummy: ${fakePersonEntitiesCount === 0 ? 'PASS' : 'FAIL'}`,
     ];
 
     const report = {
       status: failures.length === 0 ? 'PASS' : 'FAIL',
       districts: districts.length,
       plannedLocations: totalPlannedLocations,
-      nonDhulePendingLocations: nonDhuleLocationRoutes.length,
       enLocationPages: enLocationStatus,
       mrLocationPages: mrLocationStatus,
       missingPages: missingPagesCount,
@@ -325,13 +309,11 @@ async function main() {
       duplicateSlugs: duplicateSlugsCount,
       missingMetadata: missingMetadataCount,
       missingBreadcrumbs: missingBreadcrumbsCount,
-      missingPendingStatus: missingPendingStatusCount,
-      pendingNoindex: pendingNoindexFailedCount === 0 ? 'PASS' : 'FAIL',
-      pendingSitemapExclusion: pendingSitemapLeakCount === 0 ? 'PASS' : 'FAIL',
-      pendingLegalServiceExclusion: pendingLegalServiceLeakCount === 0 ? 'PASS' : 'FAIL',
-      pendingAreaServedExclusion: pendingAreaServedLeakCount === 0 ? 'PASS' : 'FAIL',
-      dummyAdvocatePlaceholders: DUMMY_ADVOCATE_SLUGS.length,
-      fakeCredentials: fakeCredentialsCount,
+      missingAdvocateMapping: missingAdvocateMappingCount,
+      indexableStatus: indexableFailureCount === 0 ? 'PASS' : 'FAIL',
+      sitemapParity: sitemapMismatchCount === 0 ? 'PASS' : 'FAIL',
+      legalServiceSchema: legalServiceMissingCount === 0 ? 'PASS' : 'FAIL',
+      areaServedSchema: areaServedMissingCount === 0 ? 'PASS' : 'FAIL',
       fakePersonEntities: fakePersonEntitiesCount,
       failures,
       formattedReport: summaryLines.join('\n'),

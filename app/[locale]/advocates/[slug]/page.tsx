@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
-import { LOCALES } from '@/lib/constants';
 import {
   getPublishedTeamMemberBySlug,
   getPublishedTeamMembers,
 } from '@/lib/advocate-directory';
+import { LOCALES } from '@/lib/constants';
+import { getEntityIds } from '@/lib/entities/canonical-entities';
+import { getAllDistricts, getAllServiceLocations } from '@/lib/location-directory';
 import {
   buildAdvocatePersonJsonLd,
   buildBreadcrumbJsonLd,
@@ -13,13 +15,12 @@ import {
   buildPageMetadata,
   buildWebPageJsonLd,
 } from '@/lib/seo';
-import { getEntityIds } from '@/lib/entities/canonical-entities';
 import { isValidLocale, localizedPath } from '@/lib/utils';
+import { AdvocateProfile } from '@/components/advocate/AdvocateProfile';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
-import { AdvocateProfile } from '@/components/advocate/AdvocateProfile';
 
 export const dynamicParams = false;
 
@@ -50,8 +51,8 @@ export async function generateMetadata({
   return buildPageMetadata({
     locale,
     subpath: `advocates/${member.slug}`,
-    title: content.seo.pages.advocateProfile.title,
-    description: content.seo.pages.advocateProfile.description,
+    title: member.seoTitle ?? content.seo.pages.advocateProfile.title,
+    description: member.seoDescription ?? content.seo.pages.advocateProfile.description,
   });
 }
 
@@ -71,12 +72,20 @@ export default async function AdvocateMemberProfilePage({
   }
 
   const content = getContent(locale);
-  const { advocate, breadcrumbs } = content;
+  const { breadcrumbs } = content;
   const homePath = localizedPath(locale);
-  const teamPath = localizedPath(locale, 'advocates');
+  const advocatesPath = localizedPath(locale, 'advocates');
   const profilePath = localizedPath(locale, `advocates/${member.slug}`);
+
   const ids = getEntityIds();
   const personId = ids.teamMember(member.slug);
+
+  const coveredDistricts = getAllDistricts(locale).filter((d) =>
+    member.districtIds.includes(d.slug)
+  );
+  const coveredLocations = getAllServiceLocations().filter(
+    (loc) => member.districtIds.includes(loc.districtId) || loc.assignedAdvocateIds.includes(member.id)
+  );
 
   return (
     <>
@@ -85,8 +94,8 @@ export default async function AdvocateMemberProfilePage({
           buildWebPageJsonLd({
             locale,
             subpath: `advocates/${member.slug}`,
-            title: content.seo.pages.advocateProfile.title,
-            description: content.seo.pages.advocateProfile.description,
+            title: member.seoTitle ?? content.seo.pages.advocateProfile.title,
+            description: member.seoDescription ?? content.seo.pages.advocateProfile.description,
             aboutId: personId,
             mainEntityId: personId,
             hasBreadcrumb: true,
@@ -94,7 +103,7 @@ export default async function AdvocateMemberProfilePage({
           buildAdvocatePersonJsonLd(locale, member.slug),
           buildBreadcrumbJsonLd([
             { name: breadcrumbs.home, path: homePath },
-            { name: breadcrumbs.advocates, path: teamPath },
+            { name: breadcrumbs.advocates, path: advocatesPath },
             { name: member.name, path: profilePath },
           ]),
         ]}
@@ -105,21 +114,24 @@ export default async function AdvocateMemberProfilePage({
           ariaLabel={breadcrumbs.ariaLabel}
           items={[
             { label: breadcrumbs.home, href: homePath },
-            { label: breadcrumbs.advocates, href: teamPath },
+            { label: breadcrumbs.advocates, href: advocatesPath },
             { label: member.name },
           ]}
         />
         <SectionHeading
           as="h1"
-          eyebrow={advocate.eyebrow}
+          eyebrow={member.designation}
           title={member.name}
-          description={advocate.pageLead}
+          description={member.jurisdictionSummary}
         />
       </Section>
 
-      <Section surface="ivory" spacing="compact" className="pt-0 pb-20 sm:pb-24">
-        <AdvocateProfile content={content} />
-      </Section>
+      <AdvocateProfile
+        content={content}
+        member={member}
+        coveredDistricts={coveredDistricts}
+        coveredLocations={coveredLocations}
+      />
     </>
   );
 }

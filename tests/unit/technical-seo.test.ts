@@ -154,7 +154,7 @@ describe('US-04 technical SEO hardening & validation', () => {
 
     const sitemapReport = validateSitemapXml(xml, 'https://shirsathadvocates.in');
     expect(sitemapReport.valid).toBe(true);
-    expect(sitemapReport.entries).toHaveLength(110);
+    expect(sitemapReport.entries).toHaveLength(152);
   });
 
   it('detects host leakage and validates external URLs', () => {

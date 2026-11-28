@@ -44,20 +44,20 @@ function normalizeBaseUrl(rawUrl: string): string {
 
 export function getSiteUrl(): string {
   const explicitUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (explicitUrl) {
+  if (explicitUrl && explicitUrl !== 'undefined' && explicitUrl !== 'null') {
     return normalizeBaseUrl(explicitUrl);
   }
 
   if (process.env.VERCEL_ENV === 'production') {
     const productionDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-    if (productionDomain) {
+    if (productionDomain && productionDomain !== 'undefined' && productionDomain !== 'null') {
       return normalizeBaseUrl(productionDomain);
     }
   }
 
   const vercelUrl =
     process.env.VERCEL_URL?.trim() || process.env.NEXT_PUBLIC_VERCEL_URL?.trim();
-  if (vercelUrl) {
+  if (vercelUrl && vercelUrl !== 'undefined' && vercelUrl !== 'null') {
     return normalizeBaseUrl(vercelUrl);
   }
 
@@ -79,6 +79,22 @@ export const SITE_CONFIG = {
   siteNameMr: 'शिरसाठ अँड असोसिएट्स',
   principalAdvocate: 'Adv. Chandan D. Shirsath',
   principalAdvocateMr: 'अ‍ॅड. चंदन डी. शिरसाठ',
+  officeAddress: 'Pimpalner, Tal. Sakri, Dist. Dhule 424306',
+  officeAddressMr: 'पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६',
+  officeLocality: 'Pimpalner',
+  officeLocalityMr: 'पिंपळनेर',
+  officeTaluka: 'Sakri',
+  officeTalukaMr: 'साक्री',
+  officeDistrict: 'Dhule',
+  officeDistrictMr: 'धुळे',
+  officePostalCode: '424306',
+  officePhone: '7887512383',
+  officePhoneE164: '+917887512383',
+  officeWhatsApp: '917887512383',
+  availability: '24/7',
+  availabilityMr: '२४/७',
+  officeHours: '08:00 AM – 7:00 PM, all days',
+  officeHoursMr: 'सकाळी ०८:०० ते सायंकाळी ०७:००, सर्व दिवस',
   region: 'Maharashtra',
   regionMr: 'महाराष्ट्र',
   country: 'India',

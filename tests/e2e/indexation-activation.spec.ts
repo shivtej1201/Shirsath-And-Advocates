@@ -6,42 +6,66 @@ interface MatrixDist {
   talukas: string[];
 }
 
-const CITYWISE_PATHS = (matrix.districts as MatrixDist[])
-  .filter((d) => d.slug !== 'dhule')
-  .flatMap((d) =>
-    d.talukas.flatMap((loc) => [
-      {
-        district: d.slug,
-        location: loc,
-        en: `/areas-served/${d.slug}/${loc}/`,
-        mr: `/mr/areas-served/${d.slug}/${loc}/`,
-      },
-    ])
-  );
+const CITYWISE_PATHS = (matrix.districts as MatrixDist[]).flatMap((d) =>
+  d.talukas.map((loc) => ({
+    district: d.slug,
+    location: loc,
+    en: `/areas-served/${d.slug}/${loc}/`,
+    mr: `/mr/areas-served/${d.slug}/${loc}/`,
+  }))
+);
 
-test.describe('US-12 Citywise Indexation Activation E2E Verification', () => {
+const DISTRICT_ADVOCATE_MAP: Record<
+  string,
+  { en: string; mr: string; slug: string }
+> = {
+  dhule: {
+    en: 'Adv. Chandan D. Shirsath',
+    mr: 'अ‍ॅड. चंदन डी. शिरसाठ',
+    slug: 'chandan-d-shirsath',
+  },
+  nandurbar: {
+    en: 'Adv. Chandan D. Shirsath',
+    mr: 'अ‍ॅड. चंदन डी. शिरसाठ',
+    slug: 'chandan-d-shirsath',
+  },
+  nashik: {
+    en: 'Adv. Himanshu Sonawane',
+    mr: 'अ‍ॅड. हिमांशू सोनवणे',
+    slug: 'himanshu-sonawane',
+  },
+  pune: {
+    en: 'Adv. Yugandhara Gadage',
+    mr: 'अ‍ॅड. युगंधरा गाडगे',
+    slug: 'yugandhara-gadage',
+  },
+};
+
+test.describe('Master Task & US-12 Full Indexation & Advocate Mapping Verification', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
       window.localStorage.setItem('shirsath_disclaimer_ack_v1', 'accepted');
     });
   });
 
-  test('All 70 citywise EN & MR URLs render HTTP 200 indexable with reciprocal hreflang, Service/LegalService JSON-LD, FAQs, and sitemap parity', async ({
+  test('All 78 citywise EN & MR URLs (39 locations x 2) render HTTP 200 indexable with reciprocal hreflang, LegalService JSON-LD, right advocate mapping, and sitemap parity', async ({
     page,
     request,
     isMobile,
   }) => {
-    test.skip(isMobile, 'Desktop full 70-page citywise crawl');
-    test.setTimeout(120_000);
+    test.skip(isMobile, 'Desktop full 78-page citywise crawl');
+    test.setTimeout(150_000);
 
     const sitemapXml = await (await request.get('/sitemap.xml')).text();
     const sitemapLocs = Array.from(sitemapXml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)).map((m) =>
       new URL(m[1].trim()).pathname
     );
-    expect(sitemapLocs).toHaveLength(110);
+    expect(sitemapLocs).toHaveLength(152);
     const sitemapSet = new Set(sitemapLocs);
 
     for (const entry of CITYWISE_PATHS) {
+      const adv = DISTRICT_ADVOCATE_MAP[entry.district];
+
       // EN verification
       const enRes = await page.goto(entry.en, { waitUntil: 'domcontentloaded' });
       expect(enRes?.status(), `EN 200 on ${entry.en}`).toBe(200);
@@ -65,6 +89,7 @@ test.describe('US-12 Citywise Indexation Activation E2E Verification', () => {
       expect(enHrefMr).toMatch(new RegExp(`${entry.mr.replace(/\//g, '\\/')}$`));
 
       const enMainText = await page.locator('main').innerText();
+      expect(enMainText).toContain(adv.en);
       expect(enMainText).not.toContain('Planned / Pending Verification');
       expect(enMainText).not.toMatch(/\b(John|Sunny|Shiva|Modi)\b/);
 
@@ -76,7 +101,7 @@ test.describe('US-12 Citywise Indexation Activation E2E Verification', () => {
       expect(enLd).toContain('"Service"');
       expect(enLd).toContain('"LegalService"');
       expect(enLd).toContain('"areaServed"');
-      expect(enLd).not.toContain('"Person"');
+      expect(enLd).toContain(adv.en);
       expect(enLd).not.toMatch(/\b(John|Sunny|Shiva|Modi)\b/);
 
       // MR verification
@@ -101,17 +126,18 @@ test.describe('US-12 Citywise Indexation Activation E2E Verification', () => {
 
       const mrMainText = await page.locator('main').innerText();
       expect(mrMainText).toMatch(/[\u0900-\u097F]/);
+      expect(mrMainText).toContain(adv.mr);
       expect(mrMainText).not.toContain('नियोजित / पडताळणीच्या अधीन');
       expect(mrMainText).not.toMatch(/(?:^|[^\u0900-\u097F])(?:जॉन|सनी|शिवा|मोदी)(?=$|[^\u0900-\u097F])/);
     }
   });
 
-  test('District hubs, dummy placeholder advocates, and invalid city routes stay strictly protected while internal navigation reaches activated pages', async ({
+  test('All four district hubs are indexable with advocate discovery, Direct Connect WhatsApp works contextually, and removed dummy routes return 404', async ({
     page,
     request,
     isMobile,
   }) => {
-    test.skip(isMobile, 'Desktop governance isolation & navigation test');
+    test.skip(isMobile, 'Desktop discovery, WhatsApp Direct Connect, and 404 boundary test');
 
     const sitemapXml = await (await request.get('/sitemap.xml')).text();
     const sitemapPaths = new Set(
@@ -120,11 +146,11 @@ test.describe('US-12 Citywise Indexation Activation E2E Verification', () => {
       )
     );
 
-    // 1. Internal discovery path: Areas Served -> Nashik -> Malegaon -> Breadcrumb back to District
+    // 1. Internal discovery path: Areas Served -> Nashik -> Malegaon
     await page.goto('/areas-served/');
     await page.locator('main a[href="/areas-served/nashik/"]').click();
     await expect(page).toHaveURL(/\/areas-served\/nashik\/$/);
-    await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute('content', /noindex/);
+    await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute('content', /index,\s*follow/);
     await page.locator('main a[href="/areas-served/nashik/malegaon/"]').click();
     await expect(page).toHaveURL(/\/areas-served\/nashik\/malegaon\/$/);
     await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute(
@@ -132,29 +158,33 @@ test.describe('US-12 Citywise Indexation Activation E2E Verification', () => {
       /index,\s*follow/
     );
 
-    // Direct Connect opens cleanly without exposing unapproved channels or dummy advocates
+    // Direct Connect opens cleanly with contextual Malegaon WhatsApp link and zero unverified Email links
     await page.getByRole('button', { name: 'Direct Connect' }).click();
     const dcMenu = page.locator('#direct-connect-menu');
     await expect(dcMenu).toBeVisible();
     const dcText = await dcMenu.innerText();
     expect(dcText).not.toMatch(/\b(John|Sunny|Shiva|Modi)\b/);
-    await expect(dcMenu.locator('a[href*="wa.me"]')).toHaveCount(0);
+    const waHref = await dcMenu.locator('a[data-direct-connect-action="whatsapp"]').getAttribute('href');
+    expect(waHref).toMatch(/^https:\/\/wa\.me\/917887512383\?text=/);
+    expect(new URL(waHref!).searchParams.get('text')).toContain('Malegaon');
     await expect(dcMenu.locator('a[href^="mailto:"]')).toHaveCount(0);
     await page.keyboard.press('Escape');
 
-    // 2. Nashik, Pune, Nandurbar District hubs remain non-indexable and excluded from sitemap
+    // 2. All 4 District hubs are 200 indexable and in sitemap
     for (const distPath of [
+      '/areas-served/dhule/',
       '/areas-served/nashik/',
       '/areas-served/pune/',
       '/areas-served/nandurbar/',
+      '/mr/areas-served/dhule/',
       '/mr/areas-served/nashik/',
       '/mr/areas-served/pune/',
       '/mr/areas-served/nandurbar/',
     ]) {
       const res = await page.goto(distPath);
       expect(res?.status()).toBe(200);
-      await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute('content', /noindex/);
-      expect(sitemapPaths.has(distPath)).toBe(false);
+      await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute('content', /index,\s*follow/);
+      expect(sitemapPaths.has(distPath)).toBe(true);
     }
 
     // 3. Removed dummy advocate routes strictly return 404 and stay excluded from sitemap

@@ -92,29 +92,35 @@ describe('US-06 legal compliance, professional identity & data boundaries', () =
     expect(mr.footer.organizationName).toBe('शिरसाठ अँड असोसिएट्स');
 
     const [advRecord] = getMatrixAdvocates();
-    expect(advRecord.enrolmentStatus).toBe('pending_verification');
-    expect(en.advocate.enrolmentNumberValue.toLowerCase()).toContain('pending');
-    expect(en.home.teamSummary.toLowerCase()).toContain('verification');
-    expect(mr.home.teamSummary).toContain('पडताळणी');
+    expect(advRecord.enrolmentStatus).toBe('withheld');
+    expect(en.advocate.enrolmentNumberValue.toLowerCase()).toContain('not listed');
+    expect(en.home.teamSummary).toContain('Adv. Chandan D. Shirsath');
+    expect(mr.home.teamSummary).toContain('अ‍ॅड. चंदन डी. शिरसाठ');
   });
 
-  it('preserves US-02 regional gates and isolates unapproved locations cleanly', () => {
+  it('verifies all 4 districts and 16 Practice × District entries while blocking unmapped slugs', () => {
     expect(getDistrictBySlug('en', 'dhule')?.isIndexable).toBe(true);
-    expect(getDistrictBySlug('en', 'pune')?.isIndexable).toBe(false);
-    expect(getDistrictBySlug('en', 'nashik')?.isIndexable).toBe(false);
-    expect(getDistrictBySlug('en', 'nandurbar')?.isIndexable).toBe(false);
+    expect(getDistrictBySlug('en', 'pune')?.isIndexable).toBe(true);
+    expect(getDistrictBySlug('en', 'nashik')?.isIndexable).toBe(true);
+    expect(getDistrictBySlug('en', 'nandurbar')?.isIndexable).toBe(true);
 
     expect(getPracticeLocationEntry('en', 'criminal-lawyers-in-dhule')?.isIndexable).toBe(true);
-    expect(getPracticeLocationEntry('en', 'criminal-lawyers-in-pune')?.isIndexable).toBe(false);
+    expect(getPracticeLocationEntry('en', 'criminal-lawyers-in-pune')?.isIndexable).toBe(true);
     expect(getPracticeLocationEntry('en', 'criminal-lawyers-in-sakri')).toBeUndefined();
   });
 
-  it('rejects unverified/placeholder phone or email channels and binds Quick Contact context accurately', () => {
-    const unverified = getContactChannels('en', { phone: null, email: null });
-    expect(unverified.hasVerifiedPhone).toBe(false);
-    expect(unverified.phoneHref).toBeNull();
-    expect(unverified.hasVerifiedEmail).toBe(false);
-    expect(unverified.emailHref).toBeNull();
+  it('exposes verified phone 7887512383 while keeping email disabled until supplied and rejecting placeholder overrides', () => {
+    const defaultChannels = getContactChannels('en');
+    expect(defaultChannels.hasVerifiedPhone).toBe(true);
+    expect(defaultChannels.phoneDisplay).toBe('7887512383');
+    expect(defaultChannels.hasVerifiedEmail).toBe(false);
+    expect(defaultChannels.emailHref).toBeNull();
+
+    const unverifiedOverride = getContactChannels('en', { phone: null, email: null, whatsappNumber: null });
+    expect(unverifiedOverride.hasVerifiedPhone).toBe(false);
+    expect(unverifiedOverride.phoneHref).toBeNull();
+    expect(unverifiedOverride.hasVerifiedEmail).toBe(false);
+    expect(unverifiedOverride.emailHref).toBeNull();
 
     const placeholderRejected = getContactChannels('en', {
       phone: '0000000000',
@@ -130,17 +136,19 @@ describe('US-06 legal compliance, professional identity & data boundaries', () =
     expect(dhuleCrim.districtSlug).toBe('dhule');
     expect(dhuleCrim.practiceAreaSlug).toBe('criminal-law');
     expect(dhuleCrim.advocates).toHaveLength(1);
+    expect(dhuleCrim.advocates[0]?.name).toBe('Adv. Chandan D. Shirsath');
 
-    const punePending = resolveContactContext({
+    const puneCrim = resolveContactContext({
       locale: 'en',
       pathname: '/criminal-lawyers-in-pune/',
     });
-    expect(punePending.districtSlug).toBe('pune');
-    expect(punePending.isCoverageVerified).toBe(false);
-    expect(punePending.advocates).toHaveLength(0);
+    expect(puneCrim.districtSlug).toBe('pune');
+    expect(puneCrim.isCoverageVerified).toBe(true);
+    expect(puneCrim.advocates).toHaveLength(1);
+    expect(puneCrim.advocates[0]?.name).toBe('Adv. Yugandhara Gadage');
   });
 
-  it('emits strictly factual JSON-LD and leaks zero secrets or non-production hosts in client files', () => {
+  it('emits strictly factual JSON-LD and leaks zero unverified email/credentials, secrets, or non-production hosts in client files', () => {
     const ld = JSON.stringify([
       ...buildOrganizationAndLegalServiceJsonLd('en'),
       buildAdvocatePersonJsonLd('en'),
@@ -152,7 +160,7 @@ describe('US-06 legal compliance, professional identity & data boundaries', () =
       }),
     ]);
 
-    expect(ld).not.toMatch(/AggregateRating|"Review"|Award|"telephone"|"email"|"openingHours"/i);
+    expect(ld).not.toMatch(/AggregateRating|"Review"|Award|"email"|"hasCredential"/i);
 
     const clientDirs = ['app/[locale]', 'components', 'content'];
     const walk = (dir: string) => {

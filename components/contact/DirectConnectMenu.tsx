@@ -6,11 +6,13 @@ import { trackAnalyticsEvent } from '@/lib/analytics';
 import type { Locale } from '@/lib/constants';
 import type { DirectConnectConfig } from '@/lib/contact-directory';
 import type { DirectConnectContent } from '@/lib/types';
+import { buildContextualWhatsAppHref } from '@/lib/whatsapp';
 
 interface DirectConnectMenuProps {
   locale: Locale;
   copy: DirectConnectContent;
   config: DirectConnectConfig;
+  pathname?: string | null;
   onClose: () => void;
 }
 
@@ -18,6 +20,7 @@ export function DirectConnectMenu({
   locale,
   copy,
   config,
+  pathname,
   onClose,
 }: DirectConnectMenuProps) {
   const panelRef = useRef<HTMLDivElement>(null);
@@ -25,6 +28,15 @@ export function DirectConnectMenu({
   const hasWhatsApp = config.whatsapp.enabled && Boolean(config.whatsapp.href);
   const hasEmail = config.email.enabled && Boolean(config.email.href);
   const hasAnyChannel = hasWhatsApp || hasEmail;
+
+  const whatsappHref =
+    hasWhatsApp && config.whatsapp.href
+      ? buildContextualWhatsAppHref({
+          baseHref: config.whatsapp.href,
+          locale,
+          pathname,
+        })
+      : null;
 
   useEffect(() => {
     const firstMenuItem = panelRef.current?.querySelector<HTMLAnchorElement>('a[role="menuitem"]');
@@ -84,10 +96,10 @@ export function DirectConnectMenu({
           onKeyDown={handleMenuKeyDown}
           className="mt-2.5 space-y-1.5"
         >
-          {hasWhatsApp && config.whatsapp.href ? (
+          {whatsappHref ? (
             <li role="none">
               <a
-                href={config.whatsapp.href}
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 role="menuitem"
@@ -126,7 +138,7 @@ export function DirectConnectMenu({
         </ul>
       ) : null}
 
-      {!hasWhatsApp || !hasEmail ? (
+      {!hasAnyChannel ? (
         <p
           data-direct-connect-pending="true"
           className="mt-2.5 font-sans text-xs leading-relaxed text-charcoal/80"

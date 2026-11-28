@@ -1,18 +1,23 @@
 import { getContent } from '@/content';
 import {
+  ADVOCATE_COVERAGE_DEFINITIONS,
+  getAdvocateDefinitionById,
+} from '@/lib/advocate-mapping';
+import {
   getAllCoverages,
   getMatrixAdvocates,
   getPublishedTeamMembers,
   getTeamMembers,
 } from '@/lib/advocate-directory';
-import { getContactChannels } from '@/lib/contact-directory';
 import {
+  LOCALE_HTML_LANG,
   PRACTICE_SLUGS,
   SITE_CONFIG,
   getSiteUrl,
   type Locale,
   type PracticeSlug,
 } from '@/lib/constants';
+import { getContactChannels } from '@/lib/contact-directory';
 import {
   getAllDistricts,
   getPublishedDistricts,
@@ -20,7 +25,6 @@ import {
   type DistrictSlug,
   type ServiceDistrict,
 } from '@/lib/location-directory';
-import { detectHostLeakage } from '@/lib/technical-seo-audit';
 import { localizedPath } from '@/lib/utils';
 
 export interface CanonicalEntityIds {
@@ -60,9 +64,11 @@ export interface CanonicalTeamMemberEntity {
   role: string;
   url: string;
   image?: string;
-  enrolmentStatus: 'pending_verification' | 'verified';
+  enrolmentStatus: 'pending_verification' | 'verified' | 'withheld';
   isPrincipal: boolean;
   knowsAbout: string[];
+  coveredDistricts: DistrictSlug[];
+  coveredRegionLabel: string;
 }
 
 export interface CanonicalEntityModel {
@@ -108,40 +114,48 @@ export interface CanonicalEntityModel {
     officePageUrl: string;
     telephone?: string;
     email?: string;
-    addressLocality?: string;
+    streetAddress: string;
+    addressLocality: string;
+    addressDistrict: string;
     addressRegion: string;
+    postalCode: string;
     addressCountry: 'IN';
-    streetAddress?: string;
-    postalCode?: string;
-    timings?: string;
+    availability: string;
+    officeHours: string;
   };
   sameAs: string[];
 }
 
-const DISALLOWED_SAME_AS_HOSTS: RegExp[] = [
-  /(?:^|\.)facebook\.com$/i,
-  /(?:^|\.)instagram\.com$/i,
-  /(?:^|\.)linkedin\.com$/i,
-  /(?:^|\.)x\.com$/i,
-  /(?:^|\.)twitter\.com$/i,
-  /(?:^|\.)youtube\.com$/i,
-  /(?:^|\.)justdial\.com$/i,
-  /(?:^|\.)indiamart\.com$/i,
-  /(?:^|\.)lawrato\.com$/i,
-  /(?:^|\.)sulekha\.com$/i,
-  /(?:^|\.)google\.com$/i,
-  /(?:^|\.)goo\.gl$/i,
-  /(?:^|\.)g\.page$/i,
-];
+const DISALLOWED_PROFILE_HOST_PATTERN =
+  /(?:localhost|127\.0\.0\.1|facebook\.com|instagram\.com|linkedin\.com|x\.com|twitter\.com|youtube\.com|justdial\.com|indiamart\.com|lawrato\.com|sulekha\.com)/i;
 
+const CANONICAL_DISTRICT_NAMES: Record<DistrictSlug, string> = {
+  dhule: 'Dhule',
+  nashik: 'Nashik',
+  pune: 'Pune',
+  nandurbar: 'Nandurbar',
+};
+
+const PRACTICE_TITLES_FOR_PERSON: Record<PracticeSlug, { en: string; mr: string }> = {
+  'civil-law': { en: 'Civil Law', mr: 'दिवाणी कायदा' },
+  'criminal-law': { en: 'Criminal Law', mr: 'फौजदारी कायदा' },
+  'family-law': { en: 'Family Law', mr: 'कौटुंबिक कायदा' },
+  'property-law': { en: 'Property Law', mr: 'मालमत्ता कायदा' },
+  'legal-drafting': { en: 'Legal Drafting', mr: 'कायदेशीर मसुदा लेखन' },
+  'banking-finance': { en: 'Banking & Finance', mr: 'बँकिंग व वित्त कायदा' },
+};
+
+/**
+ * Resolves an absolute production URL respecting root `/` (EN) and `/mr/` (MR).
+ */
 export function buildAbsoluteCanonicalUrl(path: string, baseOrigin = getSiteUrl()): string {
-  const normalizedBase = baseOrigin.replace(/\/+$/, '');
-  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
-  return `${normalizedBase}${normalizedPath}`;
+  const origin = baseOrigin.replace(/\/+$/, '');
+  const clean = path === '/' ? '/' : path.startsWith('/') ? path : `/${path}`;
+  return `${origin}${clean}`;
 }
 
 /**
- * Generates stable cross-locale entity `@id` identifiers anchored on the canonical origin.
+ * Deterministic `@id` map for all canonical entities across English & Marathi pages.
  */
 export function getEntityIds(baseOrigin = getSiteUrl()): CanonicalEntityIds {
   const origin = baseOrigin.replace(/\/+$/, '');
@@ -151,7 +165,9 @@ export function getEntityIds(baseOrigin = getSiteUrl()): CanonicalEntityIds {
     legalService: `${origin}/#legal-service`,
     person: `${origin}/#principal-advocate`,
     teamMember: (slug) =>
-      slug === 'chandan-shirsath' ? `${origin}/#principal-advocate` : `${origin}/#advocate-${slug}`,
+      slug === 'chandan-d-shirsath' || slug === 'chandan-shirsath'
+        ? `${origin}/#principal-advocate`
+        : `${origin}/#advocate-${slug}`,
     location: (districtSlug) => `${origin}/#place-${districtSlug}`,
     webPage: (pageUrl) => `${pageUrl}#webpage`,
     breadcrumb: (pageUrl) => `${pageUrl}#breadcrumb`,
@@ -162,77 +178,61 @@ export function getEntityIds(baseOrigin = getSiteUrl()): CanonicalEntityIds {
 }
 
 /**
- * Returns explicitly verified official profile URLs for `sameAs` only.
- * Unverified social media and aggregator directory profiles are rejected.
+ * Parses `NEXT_PUBLIC_VERIFIED_SAME_AS` strictly rejecting unverified directories/social profiles.
  */
 export function getApprovedSameAsProfiles(
-  rawCsv = process.env.NEXT_PUBLIC_VERIFIED_SAME_AS
+  rawProfiles = process.env.NEXT_PUBLIC_VERIFIED_SAME_AS
 ): string[] {
-  const raw = rawCsv?.trim();
-  if (!raw) {
+  if (!rawProfiles) {
     return [];
   }
 
-  const verified = new Set<string>();
-  for (const part of raw.split(',')) {
-    const trimmed = part.trim();
-    if (!trimmed) {
-      continue;
-    }
-    try {
-      const parsed = new URL(trimmed);
-      if (parsed.protocol !== 'https:') {
-        continue;
+  return rawProfiles
+    .split(',')
+    .map((entry) => entry.trim())
+    .filter((entry) => {
+      if (!entry) {
+        return false;
       }
-      if (detectHostLeakage(parsed.origin).length > 0) {
-        continue;
+      try {
+        const parsed = new URL(entry);
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+          return false;
+        }
+        return !DISALLOWED_PROFILE_HOST_PATTERN.test(parsed.hostname);
+      } catch {
+        return false;
       }
-      if (DISALLOWED_SAME_AS_HOSTS.some((pattern) => pattern.test(parsed.hostname))) {
-        continue;
-      }
-      verified.add(parsed.toString());
-    } catch {
-      // Ignore malformed URLs
-    }
-  }
+    });
+}
 
-  return Array.from(verified);
+function getValidatedLocale(locale: Locale): string {
+  return LOCALE_HTML_LANG[locale];
 }
 
 /**
- * Resolves the single authoritative entity model for Shirsath & Associates
- * directly from approved directory, 4-district, and team sources.
+ * Builds the unified site-wide canonical entity model consumed by every JSON-LD builder.
  */
 export function buildCanonicalEntityModel(locale: Locale): CanonicalEntityModel {
   const origin = getSiteUrl();
   const ids = getEntityIds(origin);
   const content = getContent(locale);
-  const enContent = getContent('en');
-  const mrContent = getContent('mr');
-  const channels = getContactChannels(locale);
-  const publishedDistricts = getPublishedDistricts(locale);
-  const allDistricts = getAllDistricts(locale);
-  const serviceDistricts = getServiceDistricts(locale);
   const matrixAdvocates = getMatrixAdvocates();
   const allTeamSlots = getTeamMembers(locale);
   const publishedMembers = getPublishedTeamMembers(locale);
   const coverages = getAllCoverages();
+  const publishedDistricts = getPublishedDistricts(locale);
+  const allDistricts = getAllDistricts(locale);
+  const serviceDistricts = getServiceDistricts(locale);
+  const channels = getContactChannels(locale);
+
+  void getValidatedLocale(locale);
 
   const verifiedLocations: CanonicalVerifiedLocation[] = publishedDistricts.map((district) => {
+    const canonicalNameEn = CANONICAL_DISTRICT_NAMES[district.slug] ?? district.name;
     const activeLocalities = coverages
-      .filter(
-        (cov) =>
-          cov.approved &&
-          cov.availabilityStatus === 'active' &&
-          cov.districtSlug === district.slug
-      )
-      .flatMap((cov) => cov.citySlugs)
-      .filter((citySlug, idx, arr) => arr.indexOf(citySlug) === idx)
-      .filter((citySlug) =>
-        district.talukas.some((taluka) => taluka.slug === citySlug && taluka.isActive)
-      );
-
-    const canonicalNameEn = district.slug.charAt(0).toUpperCase() + district.slug.slice(1);
+      .filter((cov) => cov.approved && cov.districtSlug === district.slug)
+      .flatMap((cov) => cov.citySlugs);
 
     return {
       slug: district.slug,
@@ -243,31 +243,31 @@ export function buildCanonicalEntityModel(locale: Locale): CanonicalEntityModel 
       state: SITE_CONFIG.region,
       country: SITE_CONFIG.country,
       hubUrl: buildAbsoluteCanonicalUrl(district.hubHref, origin),
-      activeLocalities,
+      activeLocalities: Array.from(new Set(activeLocalities)),
     };
   });
 
   const pendingLocationSlugs = allDistricts
-    .filter((district) => !district.isIndexable)
-    .map((district) => district.slug);
+    .filter((d) => !d.isIndexable)
+    .map((d) => d.slug);
 
-  const practiceAreas = content.practice.areas
-    .filter((area) => (PRACTICE_SLUGS as readonly string[]).includes(area.slug))
-    .map((area) => ({
-      slug: area.slug,
-      title: area.title,
-      url: buildAbsoluteCanonicalUrl(localizedPath(locale, `practice/${area.slug}`), origin),
-    }));
+  const practiceAreas = content.practice.areas.map((area) => ({
+    slug: area.slug,
+    title: area.title,
+    url: buildAbsoluteCanonicalUrl(localizedPath(locale, `practice/${area.slug}`), origin),
+  }));
 
   const team: CanonicalTeamMemberEntity[] = publishedMembers.map((member) => {
-    const slug = member.slug ?? 'chandan-shirsath';
+    const def = getAdvocateDefinitionById(member.id) ?? ADVOCATE_COVERAGE_DEFINITIONS[0];
+    const slug = member.slug ?? def.slug;
     const matrixRecord = matrixAdvocates.find((r) => r.id === member.id);
     const hasRealPhoto =
       Boolean(member.photo) && !String(member.photo).toLowerCase().includes('placeholder');
-    const canonicalNameEn =
-      member.id === 'adv-chandan-shirsath' ? SITE_CONFIG.principalAdvocate : enContent.advocate.name;
-    const canonicalNameMr =
-      member.id === 'adv-chandan-shirsath' ? SITE_CONFIG.principalAdvocateMr : mrContent.advocate.name;
+    const canonicalNameEn = def.name.en;
+    const canonicalNameMr = def.name.mr;
+    const mappedTitles = (member.practiceAreas.length > 0 ? member.practiceAreas : [...PRACTICE_SLUGS])
+      .map((pSlug) => PRACTICE_TITLES_FOR_PERSON[pSlug]?.[locale])
+      .filter((t): t is string => Boolean(t));
 
     return {
       id: ids.teamMember(slug),
@@ -280,25 +280,30 @@ export function buildCanonicalEntityModel(locale: Locale): CanonicalEntityModel 
       role: member.role,
       url: buildAbsoluteCanonicalUrl(localizedPath(locale, `advocates/${slug}`), origin),
       image: hasRealPhoto && member.photo ? buildAbsoluteCanonicalUrl(member.photo, origin) : undefined,
-      enrolmentStatus: matrixRecord?.enrolmentStatus ?? 'pending_verification',
+      enrolmentStatus: matrixRecord?.enrolmentStatus ?? 'withheld',
       isPrincipal: Boolean(member.isPrincipal),
-      knowsAbout: member.practiceAreas ?? practiceAreas.map((area) => area.title),
+      knowsAbout: mappedTitles,
+      coveredDistricts: member.districtIds.length > 0 ? member.districtIds : [...def.coveredDistricts],
+      coveredRegionLabel: def.coveredRegionLabels[locale],
     };
   });
 
   const primaryPerson: CanonicalTeamMemberEntity = team[0] ?? {
     id: ids.person,
     advocateId: 'adv-chandan-shirsath',
-    slug: 'chandan-shirsath',
+    slug: 'chandan-d-shirsath',
     canonicalNameEn: SITE_CONFIG.principalAdvocate,
     canonicalNameMr: SITE_CONFIG.principalAdvocateMr,
     name: locale === 'mr' ? SITE_CONFIG.principalAdvocateMr : SITE_CONFIG.principalAdvocate,
     alternateName: locale === 'mr' ? SITE_CONFIG.principalAdvocate : SITE_CONFIG.principalAdvocateMr,
     role: content.advocate.designation,
-    url: buildAbsoluteCanonicalUrl(localizedPath(locale, 'advocates/chandan-shirsath'), origin),
-    enrolmentStatus: 'pending_verification',
+    url: buildAbsoluteCanonicalUrl(localizedPath(locale, 'advocates/chandan-d-shirsath'), origin),
+    enrolmentStatus: 'withheld',
     isPrincipal: true,
     knowsAbout: practiceAreas.map((area) => area.title),
+    coveredDistricts: ['dhule', 'nandurbar'],
+    coveredRegionLabel:
+      locale === 'mr' ? 'धुळे, नंदुरबार आणि खान्देश विभाग' : 'Dhule, Nandurbar & Khandesh Region',
   };
 
   return {
@@ -340,8 +345,14 @@ export function buildCanonicalEntityModel(locale: Locale): CanonicalEntityModel 
       officePageUrl: buildAbsoluteCanonicalUrl(channels.officeHref, origin),
       telephone: channels.hasVerifiedPhone ? channels.phoneDisplay : undefined,
       email: channels.hasVerifiedEmail ? channels.emailDisplay : undefined,
+      streetAddress: SITE_CONFIG.officeAddress,
+      addressLocality: SITE_CONFIG.officeLocality,
+      addressDistrict: SITE_CONFIG.officeDistrict,
       addressRegion: SITE_CONFIG.region,
+      postalCode: SITE_CONFIG.officePostalCode,
       addressCountry: 'IN',
+      availability: SITE_CONFIG.availability,
+      officeHours: SITE_CONFIG.officeHours,
     },
     sameAs: getApprovedSameAsProfiles(),
   };

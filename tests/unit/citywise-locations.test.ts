@@ -18,16 +18,24 @@ import {
 } from '@/lib/location-directory';
 import type { AdvocateCoverage, MatrixAdvocateRecord } from '@/lib/advocate-directory';
 
-describe('US-11 Complete City/Taluka-Wise Location Architecture Governance', () => {
-  it('defines all 35 non-Dhule planned locations across Nashik (15), Pune (14), and Nandurbar (6) plus 4 Dhule nodes (39 total)', () => {
+describe('Complete City/Taluka-Wise Location Architecture Governance', () => {
+  it('defines all 39 locations across Dhule (4), Nashik (15), Pune (14), and Nandurbar (6)', () => {
     const locations = getAllServiceLocations();
-    expect(locations).toHaveLength(35);
-    expect(getAllPlannedLocationParams()).toHaveLength(35);
+    expect(locations).toHaveLength(39);
+    expect(getAllPlannedLocationParams()).toHaveLength(39);
     expect(getTotalPlannedLocationsCount()).toBe(39);
 
+    expect(getServiceLocationsByDistrict('dhule')).toHaveLength(4);
     expect(getServiceLocationsByDistrict('nashik')).toHaveLength(15);
     expect(getServiceLocationsByDistrict('pune')).toHaveLength(14);
     expect(getServiceLocationsByDistrict('nandurbar')).toHaveLength(6);
+
+    expect(getServiceLocationsByDistrict('dhule').map((l) => l.name)).toEqual([
+      'Dhule',
+      'Sakri',
+      'Shirpur',
+      'Shindkheda',
+    ]);
 
     const nashikNames = getServiceLocationsByDistrict('nashik').map((l) => l.name);
     expect(nashikNames).toEqual([
@@ -113,23 +121,29 @@ describe('US-11 Complete City/Taluka-Wise Location Architecture Governance', () 
       mrBodies.add(loc.description.mr.trim().toLowerCase());
     }
 
-    expect(slugs.size).toBe(35);
-    expect(enRoutes.size).toBe(35);
-    expect(mrRoutes.size).toBe(35);
-    expect(enTitles.size).toBe(35);
-    expect(mrTitles.size).toBe(35);
-    expect(enDescs.size).toBe(35);
-    expect(mrDescs.size).toBe(35);
-    expect(enBodies.size).toBe(35);
-    expect(mrBodies.size).toBe(35);
+    expect(slugs.size).toBe(39);
+    expect(enRoutes.size).toBe(39);
+    expect(mrRoutes.size).toBe(39);
+    expect(enTitles.size).toBe(39);
+    expect(mrTitles.size).toBe(39);
+    expect(enDescs.size).toBe(39);
+    expect(mrDescs.size).toBe(39);
+    expect(enBodies.size).toBe(39);
+    expect(mrBodies.size).toBe(39);
   });
 
-  it('activates all 35 approved citywise locations into sitemap and Service/LegalService JSON-LD without exposing placeholder advocates in Quick Contact', () => {
+  it('activates all 39 locations into sitemap and Service/LegalService JSON-LD with the exact responsible advocate', () => {
     const locations = getAllServiceLocations();
     const publishedLocations = getPublishedServiceLocations();
-    expect(publishedLocations).toHaveLength(35);
+    expect(publishedLocations).toHaveLength(39);
 
     const sitemapUrls = new Set(sitemap().map((entry) => new URL(entry.url).pathname));
+    const expectedAdvocateByDistrict = {
+      dhule: 'Adv. Chandan D. Shirsath',
+      nandurbar: 'Adv. Chandan D. Shirsath',
+      nashik: 'Adv. Himanshu Sonawane',
+      pune: 'Adv. Yugandhara Gadage',
+    };
 
     for (const loc of locations) {
       expect(loc.status).toBe('VERIFIED');
@@ -159,16 +173,17 @@ describe('US-11 Complete City/Taluka-Wise Location Architecture Governance', () 
       expect(types).toContain('Service');
       expect(types).toContain('AdministrativeArea');
       expect(types).toContain('LegalService');
-      expect(types).not.toContain('Person');
+      expect(types).toContain('Person');
       expect(JSON.stringify(graph)).not.toMatch(/\b(John|Sunny|Shiva|Modi)\b/);
 
       const context = resolveContactContext({ locale: 'en', pathname: loc.enHref });
-      expect(context.advocates).toEqual([]);
+      expect(context.advocates).toHaveLength(1);
+      expect(context.advocates[0]?.name).toBe(expectedAdvocateByDistrict[loc.districtId]);
       expect(context.districtName).toContain(loc.name);
     }
   });
 
-  it('controls indexability strictly via validator so verified locations automatically promote while pending ones cannot', () => {
+  it('controls indexability strictly via validator so missing coverage blocks activation', () => {
     const nashikSeed = ALL_NON_DHULE_LOCATION_SEEDS.find((s) => s.slug === 'nashik')!;
     const advocatesById = new Map(
       (matrix.advocates as MatrixAdvocateRecord[]).map((a) => [a.id, a])
@@ -181,11 +196,11 @@ describe('US-11 Complete City/Taluka-Wise Location Architecture Governance', () 
       activeTalukas: ['nashik'],
     };
 
-    // Missing coverage -> STILL non-indexable even if district approved!
+    // Missing coverage (empty coverages) -> STILL non-indexable even if district approved!
     const withoutCoverage = evaluateServiceLocationIndexability({
       seed: nashikSeed,
       districtRecord: mockApprovedDistrict,
-      coverages: matrix.coverages as AdvocateCoverage[],
+      coverages: [],
       advocatesById,
     });
     expect(withoutCoverage.indexable).toBe(false);

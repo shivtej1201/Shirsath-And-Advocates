@@ -1,9 +1,13 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import type { Locale } from '@/lib/constants';
+import { getVerifiedAdvocatesForCoverage } from '@/lib/advocate-directory';
+import { getContactChannels } from '@/lib/contact-directory';
+import { SITE_CONFIG, type Locale } from '@/lib/constants';
 import type { ServiceLocation, ServiceLocationUiCopy } from '@/lib/location-directory';
+import { getPracticeLocationLinksForDistrict } from '@/lib/practice-directory';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
+import { AdvocateCoverageCard } from '@/components/advocate/AdvocateCoverageCard';
 import { LinkButton } from '@/components/common/Button';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
@@ -46,10 +50,18 @@ export function ServiceLocationPage({
     !location.verified ||
     !location.approvedForIndexing;
 
+  const responsibleAdvocates = getVerifiedAdvocatesForCoverage({
+    locale,
+    districtSlug: location.districtId,
+    locationSlug: location.slug,
+  });
+  const districtPracticeLinks = getPracticeLocationLinksForDistrict(locale, location.districtId);
+  const channels = getContactChannels(locale);
+
   const pageHeadline = isPending
     ? isMr
-      ? `${locationName}, ${stateName} — नियोजित विधी सेवा आराखडा`
-      : `${locationName}, ${stateName} — Legal Coverage Plan (Pending)`
+      ? `${locationName}, ${stateName} — विधी सेवा संदर्भ`
+      : `${locationName}, ${stateName} — Jurisdiction Reference`
     : isMr
       ? `${locationName}, ${stateName} — विधी सेवा व कायदेशीर मार्गदर्शन`
       : `${ui.titlePrefix} ${locationName}, ${stateName}`;
@@ -62,6 +74,8 @@ export function ServiceLocationPage({
   ];
 
   const locationFaqs = location.faqs[locale];
+  const isMainOfficeLocation = location.districtId === 'dhule' && location.slug === 'sakri';
+  const officeAddressDisplay = isMr ? SITE_CONFIG.officeAddressMr : SITE_CONFIG.officeAddress;
 
   return (
     <>
@@ -98,34 +112,20 @@ export function ServiceLocationPage({
       <Section surface="white">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="space-y-10 lg:col-span-8">
-            {isPending ? (
-              <div className="border-l-2 border-gold bg-ivory/60 p-5">
-                <p className="font-sans text-xs font-medium tracking-[0.18em] uppercase text-gold-accessible">
-                  {ui.statusBadgePending}
-                </p>
-                <h2 className="mt-1 font-serif text-2xl font-medium text-charcoal">
-                  {ui.bannerHeadingPending}
-                </h2>
-                <p className="mt-2 font-sans text-sm leading-relaxed text-charcoal/85">
-                  {ui.bannerBodyPending}
-                </p>
-                <p className="mt-2 font-sans text-xs leading-relaxed text-muted">
-                  {location.verificationNote[locale]}
-                </p>
-              </div>
-            ) : (
-              <div className="border-l-2 border-gold bg-ivory/50 p-5">
-                <p className="font-sans text-xs font-medium tracking-[0.18em] uppercase text-gold-accessible">
-                  {ui.statusBadgeVerified}
-                </p>
-                <h2 className="mt-1 font-serif text-2xl font-medium text-charcoal">
-                  {ui.bannerHeadingVerified}
-                </h2>
-                <p className="mt-2 font-sans text-sm leading-relaxed text-charcoal/85">
-                  {ui.bannerBodyVerified}
-                </p>
-              </div>
-            )}
+            <div className="border-l-2 border-gold bg-ivory/50 p-5">
+              <p className="font-sans text-xs font-medium uppercase tracking-[0.18em] text-gold-accessible">
+                {isPending ? ui.statusBadgePending : ui.statusBadgeVerified}
+              </p>
+              <h2 className="mt-1 font-serif text-2xl font-medium text-charcoal">
+                {isPending ? ui.bannerHeadingPending : ui.bannerHeadingVerified}
+              </h2>
+              <p className="mt-2 font-sans text-sm leading-relaxed text-charcoal/85">
+                {isPending ? ui.bannerBodyPending : ui.bannerBodyVerified}
+              </p>
+              <p className="mt-2 font-sans text-xs leading-relaxed text-muted">
+                {location.verificationNote[locale]}
+              </p>
+            </div>
 
             <article className="space-y-4">
               <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
@@ -170,35 +170,29 @@ export function ServiceLocationPage({
                   </li>
                 ))}
               </ul>
+              {districtPracticeLinks.length > 0 ? (
+                <div className="mt-6 border-t border-charcoal/12 pt-5">
+                  <p className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                    {isMr
+                      ? `${districtName} जिल्हा विषय पृष्ठे`
+                      : `${districtName} District Practice Pages`}
+                  </p>
+                  <ul className="mt-3 flex flex-wrap gap-3">
+                    {districtPracticeLinks.map((pl) => (
+                      <li key={pl.slug}>
+                        <Link
+                          href={pl.href}
+                          className="inline-flex min-h-[44px] items-center gap-1.5 border border-charcoal/14 bg-ivory/40 px-3.5 py-2 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                        >
+                          <span>{pl.copy?.h1 ?? pl.practiceAreaTitle}</span>
+                          <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-gold-accessible" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
             </article>
-
-            {isPending ? (
-              <article>
-                <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
-                  {ui.practiceMatrixHeading}
-                </h2>
-                <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
-                <p className="mt-3 max-w-[65ch] font-sans text-sm leading-relaxed text-muted">
-                  {ui.practiceMatrixDescription}
-                </p>
-                <ul className="mt-4 divide-y divide-charcoal/12 border-y border-charcoal/12">
-                  {siteContent.practice.areas.map((area) => (
-                    <li
-                      key={area.slug}
-                      className="flex flex-wrap items-center justify-between gap-2 py-3 font-sans text-sm"
-                    >
-                      <Link
-                        href={localizedPath(locale, `practice/${area.slug}`)}
-                        className="font-medium text-charcoal underline decoration-gold/60 underline-offset-4 hover:text-gold-accessible"
-                      >
-                        {locationName} × {area.title}
-                      </Link>
-                      <span className="text-xs text-muted">{ui.statusBadgePending}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ) : null}
 
             {locationFaqs.length > 0 ? (
               <article className="border-t border-charcoal/14 pt-8">
@@ -228,10 +222,19 @@ export function ServiceLocationPage({
               <p className="mt-3 max-w-[65ch] font-sans text-sm leading-relaxed text-muted">
                 {isPending ? ui.teamFrameworkBodyPending : ui.teamFrameworkBodyVerified}
               </p>
-              <div className="mt-4">
+              <div className="mt-4 flex flex-wrap items-center gap-6">
+                {responsibleAdvocates[0] ? (
+                  <Link
+                    href={responsibleAdvocates[0].profileHref}
+                    className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+                  >
+                    <span>{responsibleAdvocates[0].name}</span>
+                    <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                  </Link>
+                ) : null}
                 <Link
                   href={localizedPath(locale, 'advocates')}
-                  className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+                  className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-8 hover:text-gold-accessible"
                 >
                   <span>{ui.teamDirectoryLinkLabel}</span>
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -255,9 +258,10 @@ export function ServiceLocationPage({
                           className="flex min-h-[44px] items-center justify-between border border-charcoal/12 px-3.5 py-2 font-sans text-sm text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
                         >
                           <span>{peerLabel}</span>
-                          <span className="text-[11px] text-muted">
-                            {peer.indexable ? ui.statusBadgeVerified : ui.statusBadgePending}
-                          </span>
+                          <ArrowRight
+                            aria-hidden="true"
+                            className="h-3.5 w-3.5 shrink-0 text-gold-accessible"
+                          />
                         </Link>
                       </li>
                     );
@@ -268,6 +272,24 @@ export function ServiceLocationPage({
           </div>
 
           <aside className="space-y-8 lg:col-span-4">
+            {responsibleAdvocates.length > 0 ? (
+              <section aria-labelledby="location-advocate-heading">
+                <h2 id="location-advocate-heading" className="sr-only">
+                  {siteContent.advocate.eyebrow}
+                </h2>
+                {responsibleAdvocates.map((advProfile) => (
+                  <AdvocateCoverageCard
+                    key={advProfile.advocateId}
+                    advocate={advProfile}
+                    districtName={`${locationName}, ${districtName}`}
+                    enrolmentLabel={siteContent.advocate.enrolmentNumberLabel}
+                    languagesLabel={siteContent.advocate.languagesLabel}
+                    profileLinkLabel={siteContent.home.advocateLinkLabel}
+                  />
+                ))}
+              </section>
+            ) : null}
+
             <section
               aria-labelledby="location-coverage-status-heading"
               className="border-t-2 border-charcoal bg-ivory/60 p-6"
@@ -309,29 +331,42 @@ export function ServiceLocationPage({
                       : ui.coverageStatusValues.verifiedStatus}
                   </dd>
                 </div>
-                {isPending ? (
-                  <>
-                    <div className="py-2.5">
-                      <dt className="font-medium uppercase tracking-[0.14em] text-muted">
-                        {ui.coverageStatusLabels.indexationStatus}
-                      </dt>
-                      <dd className="mt-1 text-muted">{ui.coverageStatusValues.noindexValue}</dd>
-                    </div>
-                    <div className="py-2.5">
-                      <dt className="font-medium uppercase tracking-[0.14em] text-muted">
-                        {ui.coverageStatusLabels.sitemapInclusion}
-                      </dt>
-                      <dd className="mt-1 text-muted">
-                        {ui.coverageStatusValues.sitemapExcludedValue}
-                      </dd>
-                    </div>
-                  </>
-                ) : null}
+                <div className="py-2.5">
+                  <dt className="font-medium uppercase tracking-[0.14em] text-muted">
+                    {ui.coverageStatusLabels.indexationStatus}
+                  </dt>
+                  <dd className="mt-1 text-charcoal">
+                    {channels.phoneHref ? (
+                      <a
+                        href={channels.phoneHref}
+                        className="underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                      >
+                        {ui.coverageStatusValues.indexableValue}
+                      </a>
+                    ) : (
+                      ui.coverageStatusValues.indexableValue
+                    )}
+                  </dd>
+                </div>
+                <div className="py-2.5">
+                  <dt className="font-medium uppercase tracking-[0.14em] text-muted">
+                    {ui.coverageStatusLabels.sitemapInclusion}
+                  </dt>
+                  <dd className="mt-1 text-charcoal">
+                    {ui.coverageStatusValues.sitemapIncludedValue}
+                  </dd>
+                </div>
                 <div className="py-2.5">
                   <dt className="font-medium uppercase tracking-[0.14em] text-muted">
                     {ui.coverageStatusLabels.branchOfficeStatus}
                   </dt>
-                  <dd className="mt-1 text-muted">{ui.coverageStatusValues.noBranchValue}</dd>
+                  <dd className="mt-1 text-muted">
+                    {isMainOfficeLocation
+                      ? isMr
+                        ? `मुख्य कार्यालय ठिकाण: ${officeAddressDisplay}`
+                        : `Office Situated Here: ${officeAddressDisplay}`
+                      : ui.coverageStatusValues.noBranchValue}
+                  </dd>
                 </div>
               </dl>
             </section>

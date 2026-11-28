@@ -9,7 +9,7 @@ export const en: SiteContent = {
     shortMark: 'S&A',
     subtitle: 'Advocates & Legal Associates',
     principalAdvocate: 'Adv. Chandan D. Shirsath',
-    location: 'Maharashtra, India',
+    location: 'Pimpalner, Tal. Sakri, Dist. Dhule 424306 · Maharashtra',
     skipToContent: 'Skip to main content',
     openMenuLabel: 'Open navigation menu',
     closeMenuLabel: 'Close navigation menu',
@@ -28,8 +28,9 @@ export const en: SiteContent = {
   footer: {
     organizationName: 'Shirsath & Associates',
     organizationDesignation: 'Advocates & Legal Associates',
-    location: 'Maharashtra, India',
-    practiceSummary: 'Multi-district legal practice structured across a four-district framework.',
+    location: 'Pimpalner, Tal. Sakri, Dist. Dhule 424306',
+    practiceSummary:
+      'Practice covering Dhule, Nandurbar (Khandesh), Nashik, and Pune Districts in Maharashtra.',
     navigationHeading: 'Practice Directory',
     areasServedLinkLabel: 'Areas Served',
     declarationLinkLabel: 'Declaration',
@@ -49,82 +50,76 @@ export const en: SiteContent = {
     declaration: 'Declaration',
   },
   home: {
-    eyebrow: 'Legal Practice · Multi-District Framework',
+    eyebrow: 'Legal Practice · Maharashtra',
     title: 'Shirsath & Associates',
     subtitle: 'Advocates & Legal Practitioners',
-    organizationDesignation: 'Professional Legal Practice',
-    serviceScopeLabel: 'Four-District Framework · 4–5 Advocate Team Structure',
+    organizationDesignation: 'Legal Practice · Pimpalner, Tal. Sakri, Dist. Dhule',
+    serviceScopeLabel: 'Dhule · Nandurbar · Khandesh · Nashik · Pune',
     factualDescription:
-      'An independent multi-district legal practice operating through a structured team of advocates across approved practice areas in Maharashtra.',
-    primaryCta: 'Legal Team & Advocates',
+      'An independent legal practice coordinated across Maharashtra districts by Adv. Chandan D. Shirsath (Dhule, Nandurbar & Khandesh), Adv. Himanshu Sonawane (Nashik), and Adv. Yugandhara Gadage (Pune).',
+    primaryCta: 'Advocates & Coverage',
     secondaryCta: 'Areas of Practice',
-    introEyebrow: 'Organization Overview',
+    introEyebrow: 'Practice Overview',
     introHeading: 'Measured representation grounded in statutory precision and procedural discipline.',
     introBody: [
-      'Shirsath & Associates functions as a coordinated legal practice structured around a four-district framework and a team model encompassing four to five advocate positions.',
-      'This website provides strictly factual information regarding the organization, its advocates, core areas of legal practice, district verification status, and official office correspondence.',
+      'Shirsath & Associates operates from its office at Pimpalner, Tal. Sakri, Dist. Dhule 424306, coordinating legal representation across Dhule, Nandurbar (and the broader Khandesh region), Nashik, and Pune Districts.',
+      'This website provides strictly factual information about the practising advocates, core areas of law handled, geographic responsibilities, and official contact particulars in accordance with professional norms.',
     ],
     introLinkLabel: 'About Shirsath & Associates',
-    particularsHeading: 'Organization Particulars',
+    particularsHeading: 'Office & Practice Particulars',
     particulars: [
       { label: 'Organization', value: 'Shirsath & Associates' },
-      { label: 'Practice Model', value: 'Team-based multi-district legal practice (4–5 advocate framework)' },
-      { label: 'Jurisdiction Framework', value: 'Four-district service framework in Maharashtra' },
+      { label: 'Office Address', value: SITE_CONFIG.officeAddress },
+      { label: 'Mobile & WhatsApp', value: SITE_CONFIG.officePhone },
+      { label: 'Availability', value: SITE_CONFIG.availability },
+      { label: 'Office Hours', value: SITE_CONFIG.officeHours },
       { label: 'Languages', value: 'English and Marathi' },
-      {
-        label: 'Team Credentials',
-        value: 'Bar Council enrolment & degrees published upon verification',
-      },
-      {
-        label: 'Office Particulars',
-        value: 'Street address, timings & contact details disclosed upon confirmation',
-      },
     ],
     teamEyebrow: 'Legal Team',
-    teamHeading: 'Advocates & Professional Team',
+    teamHeading: 'Advocates & Regional Coverage',
     teamSummary:
-      'Shirsath & Associates operates through a structured 4–5 advocate team framework covering verified legal work across approved districts. Individual profiles and enrolment credentials appear strictly upon formal verification.',
-    teamLinkLabel: 'View all advocates & team framework',
-    advocateLinkLabel: 'View principal advocate profile',
+      'Matters across our four-district practice are overseen by Adv. Chandan D. Shirsath (Dhule, Nandurbar & Khandesh), Adv. Himanshu Sonawane (Nashik), and Adv. Yugandhara Gadage (Pune).',
+    teamLinkLabel: 'View advocates & jurisdiction map',
+    advocateLinkLabel: 'View advocate profile',
     practiceEyebrow: 'Practice Areas',
     practiceHeading: 'Areas of Legal Work',
     practiceDescription:
-      'Factual overview of the principal legal domains addressed by the practice, outlining the nature of matters and professional services undertaken.',
+      'Factual overview of the principal legal domains addressed by the practice, explaining the scope of matters, typical records involved, and procedural context.',
     practiceViewAllLabel: 'Explore all practice areas',
     practiceItemLinkLabel: 'View scope',
-    coverageEyebrow: 'Multi-District Coverage & Office',
-    coverageHeading: 'Four-District Framework & Official Office',
+    coverageEyebrow: 'District Coverage & Office',
+    coverageHeading: 'Districts Served & Main Office',
     coverageSummary:
-      'Service availability is organized across four districts in Maharashtra, combining verified district representation in Dhule with approved city and taluka consultation coverage across Nashik, Pune, and Nandurbar.',
-    officeLinkLabel: 'Office information',
-    contactLinkLabel: 'Official enquiry',
+      'Legal representation covers Dhule (4 locations), Nandurbar (6 locations) and the Khandesh region under Adv. Chandan D. Shirsath, Nashik (15 locations) under Adv. Himanshu Sonawane, and Pune (14 locations) under Adv. Yugandhara Gadage.',
+    officeLinkLabel: 'Office particulars',
+    contactLinkLabel: 'Written enquiry',
     faqEyebrow: 'General Information',
     faqHeading: 'Frequently Asked Questions',
     faqDescription:
-      'Factual answers regarding organization structure, district coverage, general document readiness, and the informational boundary of this website.',
+      'Factual answers regarding advocate jurisdiction, office hours, document readiness, and the informational boundary of this website.',
     faqs: [
       {
-        question: 'What areas of practice are addressed by Shirsath & Associates?',
+        question: 'Which advocates handle matters across Dhule, Nandurbar, Nashik, and Pune?',
         answer:
-          'The practice addresses civil litigation, criminal defence and procedural representation, family law matters, property documentation and disputes, legal drafting, and banking and finance matters across verified jurisdictions.',
+          'Adv. Chandan D. Shirsath oversees Dhule, Nandurbar, and the Khandesh region; Adv. Himanshu Sonawane oversees Nashik District; and Adv. Yugandhara Gadage oversees Pune District.',
       },
       {
-        question: 'How is multi-district coverage structured and published?',
+        question: 'Where is the office of Shirsath & Associates located and what are its hours?',
         answer:
-          'Coverage is structured across four districts in Maharashtra: Dhule, Nashik, Pune, and Nandurbar. Verified practice-area representation operates in Dhule District alongside 35 approved city and taluka service pages across Nashik, Pune, and Nandurbar without implying local branch street offices.',
+          'The office is situated at Pimpalner, Tal. Sakri, Dist. Dhule 424306. Office hours are 08:00 AM – 7:00 PM on all days, while enquiry availability via telephone/WhatsApp (7887512383) or the written form is accessible 24/7; specific consultations proceed after review and scheduling.',
       },
       {
-        question: 'How can enquiries be addressed to the office?',
+        question: 'How may an enquiry be submitted without sharing confidential details prematurely?',
         answer:
-          'Written enquiries regarding general practice information or appointment coordination may be submitted through the Contact page, without attaching confidential or privileged case records prior to formal engagement.',
+          'You may outline the general nature and district of the legal matter using the Contact page or WhatsApp (7887512383) without transmitting privileged or sensitive records prior to formal engagement.',
       },
       {
-        question: 'What general records are useful prior to an initial discussion?',
+        question: 'What general records assist in reviewing a matter initially?',
         answer:
-          'Depending on the subject matter, organized copies of prior notices, pleadings, contracts, revenue or title extracts (such as 7/12 extracts where relevant), and chronological dates assist factual record review.',
+          'Depending on the subject matter, chronological dates, prior notices, pleadings, contracts, or property extracts (such as 7/12 extracts where relevant) assist initial procedural assessment.',
       },
       {
-        question: 'Does accessing this website establish an advocate-client relationship or provide legal advice?',
+        question: 'Does viewing this website or sending an enquiry establish an advocate-client relationship?',
         answer:
           'No. This website is strictly informational and does not constitute solicitation, legal advice, or an advocate-client relationship. Refer to the Professional Declaration page for complete terms.',
       },
@@ -136,59 +131,59 @@ export const en: SiteContent = {
     declarationLinkLabel: 'Read declaration notice',
   },
   about: {
-    eyebrow: 'About the Organization',
+    eyebrow: 'About the Practice',
     title: 'About Shirsath & Associates',
-    lead: 'Factual overview of Shirsath & Associates, our structured multi-district practice model, team of advocates, and commitment to clear procedural communication.',
+    lead: 'Factual overview of Shirsath & Associates, our advocates covering Dhule, Nandurbar (Khandesh), Nashik, and Pune Districts, and our procedural approach to client representation.',
     sections: [
       {
-        heading: '1. Who We Are',
+        heading: '1. Practice Identity & Office',
         paragraphs: [
-          'Shirsath & Associates is a structured legal practice organized around a collaborative associates model rather than a single-practitioner presence.',
-          'Operating within Maharashtra, the practice combines statutory review, structured drafting, and courtroom advocacy across civil, criminal, family, property, legal drafting, and banking and financial domains.',
+          'Shirsath & Associates is a regional legal practice anchored at Pimpalner, Tal. Sakri, Dist. Dhule 424306, under the leadership of Principal Advocate Adv. Chandan D. Shirsath.',
+          'The practice undertakes courtroom representation, statutory document scrutiny, and legal drafting across civil, criminal, family, property, banking and finance, and general legal drafting domains.',
         ],
       },
       {
         heading: '2. Professional Approach',
         paragraphs: [
-          'Every matter is examined through careful scrutiny of factual records, applicable statutory frameworks, and procedural timelines prior to advising or preparing pleadings.',
-          'Written submissions, notices, and transactional instruments are drafted with clarity and restraint so parties understand procedural posture without ambiguity or speculative assurances.',
+          'Every matter begins with examination of available records, applicable statutory limitation periods, and procedural posture before advising on litigation or drafting options.',
+          'Written submissions, notices, and transactional documents are prepared with clarity and procedural restraint, without speculative assurances regarding outcomes.',
         ],
       },
       {
-        heading: '3. Team of Advocates',
+        heading: '3. Advocates & Regional Responsibilities',
         paragraphs: [
-          'The organizational team model comprises four to five advocate positions led by Principal Advocate Adv. Chandan D. Shirsath alongside associate advocate roles.',
-          'In strict compliance with factual verification standards, additional associate names, academic credentials, and Bar Council enrolments are published on the Advocates directory only after official verification.',
+          'Matters within Shirsath & Associates are allocated by district: Adv. Chandan D. Shirsath oversees Dhule District, Nandurbar District, and the Khandesh region; Adv. Himanshu Sonawane handles Nashik District; and Adv. Yugandhara Gadage handles Pune District.',
+          'Each advocate profile publishes verified name, assigned district jurisdiction, covered locations, and practice domains while omitting unverified Bar Council or academic fields not furnished for online disclosure.',
         ],
       },
       {
         heading: '4. Practice Areas',
         paragraphs: [
-          'Legal representation covers Civil Law, Criminal Law, Family Law, Property Law, Legal Drafting, and Banking & Finance, with clear scope boundaries documented on each dedicated practice page.',
+          'Professional work covers Civil Law, Criminal Law, Family Law, Property Law, Legal Drafting, and Banking & Finance, with clear scope boundaries documented on each dedicated practice page.',
         ],
       },
       {
-        heading: '5. Four-District Service Coverage',
+        heading: '5. Four-District Coverage Model',
         paragraphs: [
-          'Geographic coverage is architected across a four-district framework comprising Dhule, Nashik, Pune, and Nandurbar Districts in Maharashtra.',
-          'Verified district representation operates in Dhule District, while 35 approved city and taluka consultation pages are published across Nashik, Pune, and Nandurbar; district-wide regional hubs remain subject to consolidated confirmation.',
+          'Dedicated geographic pages cover 39 towns and talukas across Dhule (4), Nandurbar (6), Nashik (15), and Pune (14).',
+          'Listing any district or taluka identifies the geographic jurisdiction overseen by our advocates through our central office at Pimpalner, Tal. Sakri, Dist. Dhule 424306, and does not assert a standalone street office in every covered town.',
         ],
       },
       {
-        heading: '6. Professional Standards',
+        heading: '6. Professional Standards & Confidentiality',
         paragraphs: [
-          'Shirsath & Associates adheres strictly to non-solicitation rules, verification-gated disclosure of particulars, confidentiality boundaries on correspondence, and transparent jurisdictional notices.',
+          'Shirsath & Associates adheres strictly to non-solicitation rules, factual accuracy, separation between general 24/7 enquiry availability and fixed office hours (08:00 AM – 7:00 PM, all days), and confidentiality caution prior to formal engagement.',
         ],
       },
     ],
-    identityHeading: 'Organization Identity',
+    identityHeading: 'Practice Identity & Office',
     identityItems: [
       { label: 'Organization Name', value: 'Shirsath & Associates' },
-      { label: 'Practice Structure', value: 'Multi-district legal practice (4–5 advocate team model)' },
-      { label: 'Principal Leadership', value: 'Adv. Chandan D. Shirsath' },
+      { label: 'Office Address', value: SITE_CONFIG.officeAddress },
+      { label: 'Principal Advocate', value: 'Adv. Chandan D. Shirsath' },
       {
-        label: 'Geographic Coverage',
-        value: 'Dhule District (Verified Hub) · 35 Active City & Taluka Pages (Nashik, Pune, Nandurbar)',
+        label: 'Assigned Advocates & Coverage',
+        value: 'Dhule, Nandurbar & Khandesh (Adv. Chandan D. Shirsath) · Nashik (Adv. Himanshu Sonawane) · Pune (Adv. Yugandhara Gadage)',
       },
     ],
     disclaimerHeading: 'Declaration & Disclaimer',
@@ -197,68 +192,66 @@ export const en: SiteContent = {
     disclaimerLinkLabel: 'View full declaration page',
   },
   team: {
-    eyebrow: 'Legal Team Registry',
-    title: 'Advocates & Professional Team',
-    lead: 'Factual overview of the Shirsath & Associates legal team structured across four to five advocate positions covering our approved practice areas and verified districts.',
-    overviewHeading: 'Team Structure & Verification Policy',
+    eyebrow: 'Advocates Directory',
+    title: 'Advocates & Regional Coverage',
+    lead: 'Advocates of Shirsath & Associates and their assigned geographic responsibilities across Dhule, Nandurbar, Khandesh, Nashik, and Pune Districts.',
+    overviewHeading: 'Geographic Attribution & Professional Disclosure',
     overviewParagraphs: [
-      'Shirsath & Associates is organized as a collaborative practice incorporating principal leadership and associate advocate positions across designated district jurisdictions and practice domains.',
-      'Individual advocate profiles, Bar Council enrolment particulars, academic degrees, and photographs are published only after formal verification. Unconfirmed team positions are listed strictly as organizational slots without unverified names.',
+      'Shirsath & Associates assigns clear district-level responsibility so prospective clients can identify the advocate overseeing matters in Dhule, Nandurbar (and Khandesh), Nashik, or Pune.',
+      'Only factual particulars verified by the practice are displayed publicly. Bar Council enrolment particulars, enrolment dates, academic qualifications, and portraits are omitted unless explicitly provided for publication.',
     ],
-    activeMembersHeading: 'Published Advocate Profiles',
-    pendingMembersHeading: 'Practice Team Positions (Awaiting Individual Verification)',
+    activeMembersHeading: 'Practising Advocates',
+    pendingMembersHeading: 'Additional Particulars',
     pendingMembersNotice:
-      'In accordance with factual publication controls, associate names, Bar Council particulars, photographs, and individual profile pages are withheld until formally confirmed by the firm.',
-    pendingCredentialsLabel: 'Credentials & Enrolment Status',
+      'All public advocate profiles publish verified names, regional assignments, working languages, and central office correspondence particulars.',
+    pendingCredentialsLabel: 'Enrolment & Qualification Records',
     pendingPositionDescription:
-      'Team position reserved within the Shirsath & Associates multi-district practice; individual counsel particulars will be published upon verification.',
-    viewProfileLabel: 'View verified profile',
-    coverageHeading: 'Verified Practice & District Attribution',
+      'Additional statutory enrolment records are maintained at the office and are omitted from online publication unless furnished.',
+    viewProfileLabel: 'View advocate profile & covered locations',
+    coverageHeading: 'District & Practice Coverage',
     coverageDescription:
-      'Active representation across approved districts and practice categories reflects verified coverage entries only.',
+      'District assignments link directly to covered city and taluka pages across Maharashtra.',
     backToTeamLabel: 'Back to all advocates',
   },
   advocate: {
-    eyebrow: 'Legal Team · Profile',
+    eyebrow: 'Advocate Profile',
     pageTitle: 'Adv. Chandan D. Shirsath',
     pageLead:
-      'Factual professional profile and verification-gated credential registry within Shirsath & Associates.',
+      'Factual professional profile and assigned geographic jurisdiction within Shirsath & Associates.',
     name: 'Adv. Chandan D. Shirsath',
     designation: 'Principal Advocate',
     organization: 'Shirsath & Associates',
-    jurisdictionSummary: 'Verified District Coverage: Dhule, Maharashtra',
-    enrolmentNumberLabel: 'Enrolment Number',
-    enrolmentNumberValue: 'Enrolment number pending final verification.',
+    jurisdictionSummary: 'Covered Jurisdictions: Dhule, Nandurbar & Khandesh, Maharashtra',
+    enrolmentNumberLabel: 'Enrolment Particulars',
+    enrolmentNumberValue: 'Not listed publicly; available on office record.',
     enrolmentDateLabel: 'Enrolment Date',
-    enrolmentDateValue: 'Enrolment date pending final verification.',
+    enrolmentDateValue: 'Not listed publicly.',
     barCouncilLabel: 'Bar Council',
-    barCouncilValue: 'Bar Council registration particulars pending confirmation.',
+    barCouncilValue: 'Not listed publicly.',
     barAssociationLabel: 'Bar Association',
-    barAssociationValue: 'Bar Association membership details pending confirmation.',
-    qualificationsLabel: 'Educational Qualifications',
-    qualificationsValue:
-      'Verified academic and legal degrees will be published upon final confirmation.',
-    llmStatusLabel: 'LL.M. Status',
-    llmStatusValue: 'LL.M. degree particulars pending confirmation.',
+    barAssociationValue: 'Not listed publicly.',
+    qualificationsLabel: 'Qualifications',
+    qualificationsValue: 'Omitted unless furnished for publication.',
+    llmStatusLabel: 'Postgraduate Law Degree',
+    llmStatusValue: 'Omitted unless furnished for publication.',
     languagesLabel: 'Working Languages',
     languagesValue: 'English and Marathi',
     addressLabel: 'Office Correspondence',
-    addressValue:
-      'Official office street address particulars remain pending final verification.',
-    practiceAreasLabel: 'Professional Practice Areas',
+    addressValue: SITE_CONFIG.officeAddress,
+    practiceAreasLabel: 'Areas of Practice',
     verificationNote:
-      'Compliance Note: Unverified enrolment numbers, academic degrees, and association memberships are intentionally withheld pending formal owner verification.',
+      'Disclosure Note: Only confirmed facts provided for publication are shown; unverified Bar Council enrolment numbers and academic degrees are intentionally omitted.',
     portraitSrc: '/images/advocate/advocate-placeholder.png',
-    portraitAlt: 'Shirsath & Associates verified counsel portrait frame for Adv. Chandan D. Shirsath',
-    portraitCaption: 'Advocate portrait to be supplied prior to publication.',
+    portraitAlt: 'Shirsath & Associates advocate profile frame',
+    portraitCaption: 'Advocate profile · Shirsath & Associates (Pimpalner, Tal. Sakri, Dist. Dhule 424306).',
     biographyHeading: 'Professional Profile',
     biographyParagraphs: [
       'Adv. Chandan D. Shirsath serves as Principal Advocate at Shirsath & Associates.',
-      'Working within the team framework across verified district jurisdiction, the practice addresses civil, criminal, family, property, legal drafting, and banking and finance matters grounded in statutory compliance and factual record scrutiny.',
+      'Matters across civil litigation, criminal defence, family law, property documentation, legal drafting, and banking and finance are examined strictly on statutory compliance and factual record scrutiny.',
     ],
-    credentialsHeading: 'Credentials & Practice Particulars',
+    credentialsHeading: 'Profile & Practice Particulars',
     practiceLinkLabel: 'Review practice areas',
-    contactLinkLabel: 'Official correspondence',
+    contactLinkLabel: 'Office & contact particulars',
   },
   practice: {
     eyebrow: 'Practice Information',
@@ -270,7 +263,7 @@ export const en: SiteContent = {
       'Legal procedures, limitation periods, and statutory rules are subject to legislative amendment and judicial interpretation; practice summaries provide general informational context and do not constitute legal advice.',
     legalInfoHeading: 'Legal Information Scope',
     legalInfoNote:
-      'Detailed statutory notes or educational resources corresponding to individual practice areas are added only following factual verification and owner approval.',
+      'Statutory notes summarize general procedural context and are reviewed periodically; specific legal advice requires case-by-case examination of the relevant facts and documents.',
     overviewHeading: 'What This Area Involves',
     relatedHeading: 'Related Areas of Practice',
     backToAllLabel: 'All practice areas',
@@ -511,34 +504,35 @@ export const en: SiteContent = {
   office: {
     eyebrow: 'Official Office',
     title: 'Office & Correspondence Particulars',
-    lead: 'Official office details, correspondence instructions, and multi-district verification boundary for Shirsath & Associates.',
+    lead: 'Official office address, contact telephone and WhatsApp details, availability, office hours, and jurisdiction clarification for Shirsath & Associates.',
     name: 'Shirsath & Associates',
-    location: 'Maharashtra, India',
+    location: SITE_CONFIG.officeAddress,
     addressLabel: 'Office Address',
-    addressValue:
-      'Office street address and suite details to be updated upon final owner confirmation.',
-    phoneLabel: 'Telephone',
-    phoneValue: 'Office telephone number to be updated prior to publication.',
-    emailLabel: 'Electronic Mail',
-    emailValue: 'Official office email to be updated prior to publication.',
-    timingsLabel: 'Office Timings',
-    timingsValue: 'Office timings to be confirmed prior to publication.',
+    addressValue: SITE_CONFIG.officeAddress,
+    phoneLabel: 'Mobile',
+    phoneValue: SITE_CONFIG.officePhone,
+    emailLabel: 'Email',
+    emailValue: 'No public office email is published; use written enquiry or 7887512383.',
+    availabilityLabel: 'Availability',
+    availabilityValue: SITE_CONFIG.availability,
+    timingsLabel: 'Office Hours',
+    timingsValue: SITE_CONFIG.officeHours,
     mapHeading: 'Location & Jurisdiction Boundary',
     mapDescription:
-      'An exact street-level map reference will be published once official office address particulars are verified. Coverage across multiple districts does not imply separate physical branch offices in every covered district.',
+      'Main office situated at Pimpalner, Tal. Sakri, Dist. Dhule 424306. Availability (24/7) reflects general enquiry accessibility via telephone, WhatsApp, or the Contact form, whereas Office Hours are 08:00 AM – 7:00 PM on all days. Coverage across Nandurbar, Khandesh, Nashik, and Pune does not imply separate standalone local street offices in each town.',
     mapLinkLabel: 'View Office Location on Map',
     mapUrl: SITE_CONFIG.googleMapsUrl || null,
     imageSrc: '/images/office/office-placeholder.png',
-    imageAlt: 'Shirsath & Associates office visual pending official office photography',
-    imageCaption: 'Official office photography will be published upon verification.',
+    imageAlt: 'Shirsath & Associates office visual — Pimpalner, Tal. Sakri, Dist. Dhule 424306',
+    imageCaption: 'Office: Pimpalner, Tal. Sakri, Dist. Dhule 424306.',
     verificationNotice:
-      'Verification Notice: Street address, direct telephone number, official email, and consultation timings remain marked for verification and will be updated upon official confirmation.',
+      'Please note: Availability is 24/7 for enquiry coordination and Office Hours are 08:00 AM – 7:00 PM on all days. Sending an enquiry or WhatsApp message does not establish an advocate-client relationship or guarantee an immediate personal advocate response.',
     detailsHeading: 'Office Particulars',
-    directionsLabel: 'Jurisdiction Coverage & Appointments',
+    directionsLabel: 'Jurisdiction & Appointment Coordination',
     directionsValue:
-      'Physical consultations and record reviews are coordinated strictly per confirmed office particulars once verified.',
+      'Consultations and document reviews are scheduled by prior coordination at Pimpalner, Tal. Sakri, Dist. Dhule 424306, or through the assigned advocate for Dhule, Nandurbar, Khandesh, Nashik, or Pune.',
     multiDistrictOfficeNote:
-      'Important Notice: Shirsath & Associates provides legal consultation coverage across Dhule District and activated city and taluka locations in Nashik, Pune, and Nandurbar; listing a service location does not represent a separate physical branch office.',
+      'Jurisdiction Clarification: The office address is Pimpalner, Tal. Sakri, Dist. Dhule 424306. Listing cities and talukas in Dhule, Nandurbar, Nashik, and Pune reflects covered practice regions overseen by the assigned advocate and does not imply standalone physical branches in every city.',
     declarationHeading: 'Professional Declaration',
     declarationSummary:
       'Viewing office information or initiating contact does not establish an advocate-client relationship.',
@@ -588,14 +582,14 @@ export const en: SiteContent = {
   },
   entryDisclaimer: {
     eyebrow: 'Professional Notice',
-    organizationSubtitle: 'Advocates & Legal Associates · Maharashtra',
+    organizationSubtitle: 'Advocates & Legal Associates · Pimpalner, Dist. Dhule, Maharashtra',
     title: 'Informational Notice & Professional Declaration',
     noticeParagraphs: [
-      'This website is intended to provide general factual information about Shirsath & Associates and its advocates without solicitation or advertisement.',
-      'The information available on this website does not constitute legal advice and accessing or using this website does not create an advocate-client relationship.',
+      'This website provides general factual information about Shirsath & Associates, its advocates, practice areas, and geographic coverage without solicitation or advertisement.',
+      'The material published here does not constitute legal advice, and viewing this website or sending an enquiry does not create an advocate-client relationship.',
     ],
     provisionalNotice:
-      'Notice: Formal professional declaration wording remains subject to final owner confirmation.',
+      'Published in adherence to non-solicitation rules for legal practitioners in India.',
     readDeclarationLabel: 'Read full declaration',
     checkboxLabel: 'I have read and understood this notice and wish to proceed.',
     validationError:
@@ -616,21 +610,21 @@ export const en: SiteContent = {
     closeAriaLabel: 'Close Direct Connect menu',
     menuAriaLabel: 'Direct Connect channels',
     whatsappLabel: 'WhatsApp',
-    whatsappAriaLabel: 'WhatsApp Shirsath & Associates',
+    whatsappAriaLabel: 'WhatsApp Shirsath & Associates on 7887512383',
     emailLabel: 'Email',
     emailAriaLabel: 'Email Shirsath & Associates',
     channelsPendingNote:
-      'Official WhatsApp and email channels are published once verified.',
+      'Use the Contact page or call 7887512383 for office correspondence.',
     notice:
-      'Communication through WhatsApp or email does not by itself create an advocate-client relationship. Avoid sharing confidential information.',
+      'Communication through WhatsApp, email, or this website does not by itself create an advocate-client relationship. Avoid sharing confidential information.',
   },
   declaration: {
     eyebrow: 'Regulatory & Informational Notice',
     title: 'Professional Declaration & Disclaimer',
-    lead: 'Informational professional declaration summarizing non-solicitation and educational boundaries; formal binding text remains subject to final owner confirmation.',
-    approvalBannerHeading: 'Notice — Owner Declaration Confirmation Status',
+    lead: 'Informational declaration setting out non-solicitation, confidentiality, and engagement boundaries for visitors to Shirsath & Associates.',
+    approvalBannerHeading: 'Notice — Bar Council Compliance & Scope',
     approvalBannerBody:
-      'Per Bar Council non-solicitation standards, the formal binding professional declaration wording is maintained under owner confirmation. The summary below states only the factual informational boundaries of this website.',
+      'In accordance with professional standards prohibiting advertisement or solicitation by advocates in India, this website presents purely factual information regarding the firm, its advocates, practice areas, and office particulars at Pimpalner, Tal. Sakri, Dist. Dhule 424306.',
     statements: [
       {
         heading: '1. No Solicitation or Advertisement',
@@ -638,15 +632,15 @@ export const en: SiteContent = {
       },
       {
         heading: '2. Informational Purpose Only',
-        body: 'Materials describing legal practice areas and district verification status are general factual overviews and do not constitute formal legal advice or legal opinion.',
+        body: 'Descriptions of legal practice areas and district coverage are general factual overviews and do not constitute legal advice or legal opinion. Specific advice requires review of relevant facts and documents.',
       },
       {
         heading: '3. No Advocate-Client Relationship',
-        body: 'Accessing this website or submitting an enquiry through the contact page does not create an advocate-client relationship between the visitor and Shirsath & Associates or any advocate.',
+        body: 'Accessing this website or initiating communication through the Contact form, telephone, or WhatsApp does not create an advocate-client relationship between the visitor and Shirsath & Associates or any advocate.',
       },
       {
-        heading: '4. Confidentiality Caution',
-        body: 'Visitors are requested not to transmit confidential, privileged, or time-sensitive case information through the online contact form unless expressly instructed following formal engagement.',
+        heading: '4. Confidentiality & Enquiry Boundaries',
+        body: 'General enquiry availability (24/7) and fixed office hours (08:00 AM – 7:00 PM, all days) do not imply immediate personal response or urgent engagement. Please do not transmit confidential or privileged details prior to formal engagement.',
       },
     ],
     backHomeLabel: 'Return to Home',
@@ -663,27 +657,27 @@ export const en: SiteContent = {
   seo: {
     defaultTitle: 'Shirsath & Associates | Advocates & Legal Practice',
     defaultDescription:
-      'Official informational website for Shirsath & Associates, detailing its team of advocates, six practice areas, and four-district service framework in Maharashtra.',
+      'Official informational website for Shirsath & Associates (Pimpalner, Dhule), covering Dhule, Nandurbar, Khandesh, Nashik, and Pune Districts.',
     pages: {
       home: {
         title: 'Shirsath & Associates | Advocates & Legal Practice',
         description:
-          'Official informational website for Shirsath & Associates, presenting verified legal team particulars, six practice domains, and four-district framework coverage.',
+          'Informational overview of Shirsath & Associates, its three advocates, six practice areas, and practice across Dhule, Nandurbar, Nashik, and Pune.',
       },
       about: {
         title: 'About | Shirsath & Associates',
         description:
-          'Overview of Shirsath & Associates, team of advocates, professional approach, multi-district coverage model, and standards.',
+          'Overview of Shirsath & Associates, our advocates, approach, four-district coverage across Maharashtra, and professional standards.',
       },
       advocates: {
-        title: 'Advocates & Legal Team | Shirsath & Associates',
+        title: 'Advocates & Regional Coverage | Shirsath & Associates',
         description:
-          'Team directory for Shirsath & Associates presenting verified advocate profile particulars, reserved team positions, and practice coverage.',
+          'Directory of advocates at Shirsath & Associates covering Dhule, Nandurbar, Khandesh, Nashik, and Pune Districts.',
       },
       advocateProfile: {
         title: 'Adv. Chandan D. Shirsath | Shirsath & Associates',
         description:
-          'Principal Advocate profile of Adv. Chandan D. Shirsath within the Shirsath & Associates legal team.',
+          'Factual profile of Principal Advocate Adv. Chandan D. Shirsath covering Dhule, Nandurbar, and Khandesh at Shirsath & Associates.',
       },
       practice: {
         title: 'Practice Areas | Shirsath & Associates',
@@ -691,14 +685,14 @@ export const en: SiteContent = {
           'Factual overview of Civil Law, Criminal Law, Family Law, Property Law, Legal Drafting, and Banking & Finance at Shirsath & Associates.',
       },
       office: {
-        title: 'Office | Shirsath & Associates',
+        title: 'Office Particulars | Shirsath & Associates',
         description:
-          'Official office status, verification notice, and correspondence guidelines for Shirsath & Associates.',
+          'Official office address (Pimpalner, Tal. Sakri, Dist. Dhule 424306), mobile/WhatsApp (7887512383), availability (24/7), and office hours (08:00 AM – 7:00 PM).',
       },
       contact: {
         title: 'Contact | Shirsath & Associates',
         description:
-          'Submit a written enquiry and review official correspondence rules for Shirsath & Associates.',
+          'Submit a written enquiry or reach Shirsath & Associates at Pimpalner, Tal. Sakri, Dist. Dhule 424306 (Mobile/WhatsApp: 7887512383).',
       },
       declaration: {
         title: 'Professional Declaration | Shirsath & Associates',

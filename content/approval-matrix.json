@@ -1,54 +1,35 @@
 {
-  "version": "2026.1",
+  "organization": {
+    "legalName": "Shirsath & Associates",
+    "practiceStructure": "multi_district_legal_practice"
+  },
   "advocates": [
     {
       "id": "adv-chandan-shirsath",
-      "slug": "chandan-shirsath",
-      "role": "Principal Advocate",
-      "isPrincipal": true,
-      "editorialStatus": "published",
+      "slug": "chandan-d-shirsath",
+      "role": "principal",
+      "isPlaceholder": false,
       "approved": true,
-      "enrolmentStatus": "pending_verification"
+      "editorialStatus": "published",
+      "enrolmentStatus": "withheld"
     },
     {
-      "id": "adv-associate-1",
-      "slug": null,
-      "isPlaceholder": true,
-      "role": "Associate Advocate",
-      "isPrincipal": false,
-      "editorialStatus": "pending_review",
-      "approved": false,
-      "enrolmentStatus": "pending_verification"
+      "id": "adv-himanshu-sonawane",
+      "slug": "himanshu-sonawane",
+      "role": "associate",
+      "isPlaceholder": false,
+      "approved": true,
+      "editorialStatus": "published",
+      "enrolmentStatus": "withheld"
     },
     {
-      "id": "adv-associate-2",
-      "slug": null,
-      "isPlaceholder": true,
-      "role": "Associate Advocate",
-      "isPrincipal": false,
-      "editorialStatus": "pending_review",
-      "approved": false,
-      "enrolmentStatus": "pending_verification"
-    },
-    {
-      "id": "adv-associate-3",
-      "slug": null,
-      "isPlaceholder": true,
-      "role": "Associate Advocate",
-      "isPrincipal": false,
-      "editorialStatus": "pending_review",
-      "approved": false,
-      "enrolmentStatus": "pending_verification"
-    },
-    {
-      "id": "adv-additional-1",
-      "slug": null,
-      "isPlaceholder": true,
-      "role": "Additional Advocate",
-      "isPrincipal": false,
-      "editorialStatus": "pending_review",
-      "approved": false,
-      "enrolmentStatus": "pending_verification"
+      "id": "adv-yugandhara-gadage",
+      "slug": "yugandhara-gadage",
+      "role": "associate",
+      "isPlaceholder": false,
+      "approved": true,
+      "editorialStatus": "published",
+      "enrolmentStatus": "withheld"
     }
   ],
   "districts": [
@@ -57,12 +38,12 @@
       "editorialStatus": "published",
       "approved": true,
       "talukas": ["dhule", "sakri", "shirpur", "shindkheda"],
-      "activeTalukas": ["dhule"]
+      "activeTalukas": ["dhule", "sakri", "shirpur", "shindkheda"]
     },
     {
       "slug": "nashik",
-      "editorialStatus": "pending_review",
-      "approved": false,
+      "editorialStatus": "published",
+      "approved": true,
       "talukas": [
         "nashik",
         "malegaon",
@@ -80,12 +61,28 @@
         "igatpuri",
         "trimbakeshwar"
       ],
-      "activeTalukas": []
+      "activeTalukas": [
+        "nashik",
+        "malegaon",
+        "sinnar",
+        "niphad",
+        "yeola",
+        "nandgaon",
+        "chandwad",
+        "deola",
+        "baglan",
+        "kalwan",
+        "dindori",
+        "peth",
+        "surgana",
+        "igatpuri",
+        "trimbakeshwar"
+      ]
     },
     {
       "slug": "pune",
-      "editorialStatus": "pending_review",
-      "approved": false,
+      "editorialStatus": "published",
+      "approved": true,
       "talukas": [
         "pune",
         "haveli",
@@ -102,21 +99,51 @@
         "junnar",
         "ambegaon"
       ],
-      "activeTalukas": []
+      "activeTalukas": [
+        "pune",
+        "haveli",
+        "maval",
+        "mulshi",
+        "shirur",
+        "baramati",
+        "daund",
+        "indapur",
+        "bhor",
+        "velhe",
+        "purandar",
+        "khed",
+        "junnar",
+        "ambegaon"
+      ]
     },
     {
       "slug": "nandurbar",
-      "editorialStatus": "pending_review",
-      "approved": false,
-      "talukas": ["nandurbar", "shahada", "taloda", "navapur", "akkalkuwa", "akrani"],
-      "activeTalukas": []
+      "editorialStatus": "published",
+      "approved": true,
+      "talukas": [
+        "nandurbar",
+        "shahada",
+        "taloda",
+        "navapur",
+        "akkalkuwa",
+        "akrani"
+      ],
+      "activeTalukas": [
+        "nandurbar",
+        "shahada",
+        "taloda",
+        "navapur",
+        "akkalkuwa",
+        "akrani"
+      ]
     }
   ],
   "coverages": [
     {
+      "id": "cov-chandan-dhule",
       "advocateId": "adv-chandan-shirsath",
       "districtSlug": "dhule",
-      "citySlugs": ["dhule"],
+      "citySlugs": ["dhule", "sakri", "shirpur", "shindkheda"],
       "practiceAreaSlugs": [
         "civil-law",
         "criminal-law",
@@ -125,8 +152,94 @@
         "legal-drafting",
         "banking-finance"
       ],
-      "availabilityStatus": "active",
-      "approved": true
+      "approved": true,
+      "availabilityStatus": "active"
+    },
+    {
+      "id": "cov-chandan-nandurbar",
+      "advocateId": "adv-chandan-shirsath",
+      "districtSlug": "nandurbar",
+      "citySlugs": [
+        "nandurbar",
+        "shahada",
+        "taloda",
+        "navapur",
+        "akkalkuwa",
+        "akrani"
+      ],
+      "practiceAreaSlugs": [
+        "civil-law",
+        "criminal-law",
+        "family-law",
+        "property-law",
+        "legal-drafting",
+        "banking-finance"
+      ],
+      "approved": true,
+      "availabilityStatus": "active"
+    },
+    {
+      "id": "cov-himanshu-nashik",
+      "advocateId": "adv-himanshu-sonawane",
+      "districtSlug": "nashik",
+      "citySlugs": [
+        "nashik",
+        "malegaon",
+        "sinnar",
+        "niphad",
+        "yeola",
+        "nandgaon",
+        "chandwad",
+        "deola",
+        "baglan",
+        "kalwan",
+        "dindori",
+        "peth",
+        "surgana",
+        "igatpuri",
+        "trimbakeshwar"
+      ],
+      "practiceAreaSlugs": [
+        "civil-law",
+        "criminal-law",
+        "family-law",
+        "property-law",
+        "legal-drafting",
+        "banking-finance"
+      ],
+      "approved": true,
+      "availabilityStatus": "active"
+    },
+    {
+      "id": "cov-yugandhara-pune",
+      "advocateId": "adv-yugandhara-gadage",
+      "districtSlug": "pune",
+      "citySlugs": [
+        "pune",
+        "haveli",
+        "maval",
+        "mulshi",
+        "shirur",
+        "baramati",
+        "daund",
+        "indapur",
+        "bhor",
+        "velhe",
+        "purandar",
+        "khed",
+        "junnar",
+        "ambegaon"
+      ],
+      "practiceAreaSlugs": [
+        "civil-law",
+        "criminal-law",
+        "family-law",
+        "property-law",
+        "legal-drafting",
+        "banking-finance"
+      ],
+      "approved": true,
+      "availabilityStatus": "active"
     }
   ],
   "practiceLocationPages": [
@@ -135,7 +248,6 @@
       "practiceAreaSlug": "criminal-law",
       "districtSlug": "dhule",
       "locationSlug": "dhule",
-      "phase": 2,
       "editorialStatus": "published",
       "approved": true
     },
@@ -144,7 +256,6 @@
       "practiceAreaSlug": "civil-law",
       "districtSlug": "dhule",
       "locationSlug": "dhule",
-      "phase": 2,
       "editorialStatus": "published",
       "approved": true
     },
@@ -153,7 +264,6 @@
       "practiceAreaSlug": "family-law",
       "districtSlug": "dhule",
       "locationSlug": "dhule",
-      "phase": 2,
       "editorialStatus": "published",
       "approved": true
     },
@@ -162,7 +272,6 @@
       "practiceAreaSlug": "property-law",
       "districtSlug": "dhule",
       "locationSlug": "dhule",
-      "phase": 2,
       "editorialStatus": "published",
       "approved": true
     },
@@ -171,145 +280,137 @@
       "practiceAreaSlug": "criminal-law",
       "districtSlug": "pune",
       "locationSlug": "pune",
-      "phase": 2,
-      "editorialStatus": "pending_review",
-      "approved": false
+      "editorialStatus": "published",
+      "approved": true
     },
     {
       "slug": "civil-lawyers-in-pune",
       "practiceAreaSlug": "civil-law",
       "districtSlug": "pune",
       "locationSlug": "pune",
-      "phase": 2,
-      "editorialStatus": "pending_review",
-      "approved": false
+      "editorialStatus": "published",
+      "approved": true
     },
     {
       "slug": "family-lawyers-in-pune",
       "practiceAreaSlug": "family-law",
       "districtSlug": "pune",
       "locationSlug": "pune",
-      "phase": 2,
-      "editorialStatus": "pending_review",
-      "approved": false
+      "editorialStatus": "published",
+      "approved": true
     },
     {
       "slug": "property-lawyers-in-pune",
       "practiceAreaSlug": "property-law",
       "districtSlug": "pune",
       "locationSlug": "pune",
-      "phase": 2,
-      "editorialStatus": "pending_review",
-      "approved": false
+      "editorialStatus": "published",
+      "approved": true
     },
     {
       "slug": "criminal-lawyers-in-nashik",
       "practiceAreaSlug": "criminal-law",
       "districtSlug": "nashik",
       "locationSlug": "nashik",
-      "phase": 2,
-      "editorialStatus": "pending_review",
-      "approved": false
+      "editorialStatus": "published",
+      "approved": true
     },
     {
       "slug": "civil-lawyers-in-nashik",
       "practiceAreaSlug": "civil-law",
       "districtSlug": "nashik",
       "locationSlug": "nashik",
-      "phase": 2,
-      "editorialStatus": "pending_review",
-      "approved": false
+      "editorialStatus": "published",
+      "approved": true
     },
     {
       "slug": "family-lawyers-in-nashik",
       "practiceAreaSlug": "family-law",
       "districtSlug": "nashik",
       "locationSlug": "nashik",
-      "phase": 2,
-      "editorialStatus": "pending_review",
-      "approved": false
+      "editorialStatus": "published",
+      "approved": true
     },
     {
       "slug": "property-lawyers-in-nashik",
       "practiceAreaSlug": "property-law",
       "districtSlug": "nashik",
       "locationSlug": "nashik",
-      "phase": 2,
-      "editorialStatus": "pending_review",
-      "approved": false
+      "editorialStatus": "published",
+      "approved": true
     },
     {
       "slug": "criminal-lawyers-in-nandurbar",
       "practiceAreaSlug": "criminal-law",
       "districtSlug": "nandurbar",
       "locationSlug": "nandurbar",
-      "phase": 2,
-      "editorialStatus": "pending_review",
-      "approved": false
+      "editorialStatus": "published",
+      "approved": true
     },
     {
       "slug": "civil-lawyers-in-nandurbar",
       "practiceAreaSlug": "civil-law",
       "districtSlug": "nandurbar",
       "locationSlug": "nandurbar",
-      "phase": 2,
-      "editorialStatus": "pending_review",
-      "approved": false
+      "editorialStatus": "published",
+      "approved": true
     },
     {
       "slug": "family-lawyers-in-nandurbar",
       "practiceAreaSlug": "family-law",
       "districtSlug": "nandurbar",
       "locationSlug": "nandurbar",
-      "phase": 2,
-      "editorialStatus": "pending_review",
-      "approved": false
+      "editorialStatus": "published",
+      "approved": true
     },
     {
       "slug": "property-lawyers-in-nandurbar",
       "practiceAreaSlug": "property-law",
       "districtSlug": "nandurbar",
       "locationSlug": "nandurbar",
-      "phase": 2,
-      "editorialStatus": "pending_review",
-      "approved": false
+      "editorialStatus": "published",
+      "approved": true
     }
   ],
   "locationCoverageApprovals": [
-    { "district": "nashik", "location": "nashik", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "nashik", "location": "malegaon", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "nashik", "location": "sinnar", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "nashik", "location": "niphad", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "nashik", "location": "yeola", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "nashik", "location": "nandgaon", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "nashik", "location": "chandwad", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "nashik", "location": "deola", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "nashik", "location": "baglan", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "nashik", "location": "kalwan", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "nashik", "location": "dindori", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "nashik", "location": "peth", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "nashik", "location": "surgana", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "nashik", "location": "igatpuri", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "nashik", "location": "trimbakeshwar", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "pune", "location": "pune", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "pune", "location": "haveli", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "pune", "location": "maval", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "pune", "location": "mulshi", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "pune", "location": "shirur", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "pune", "location": "baramati", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "pune", "location": "daund", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "pune", "location": "indapur", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "pune", "location": "bhor", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "pune", "location": "velhe", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "pune", "location": "purandar", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "pune", "location": "khed", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "pune", "location": "junnar", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "pune", "location": "ambegaon", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "nandurbar", "location": "nandurbar", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "nandurbar", "location": "shahada", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "nandurbar", "location": "taloda", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "nandurbar", "location": "navapur", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "nandurbar", "location": "akkalkuwa", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" },
-    { "district": "nandurbar", "location": "akrani", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization (US-12)" }
+    { "district": "dhule", "location": "dhule", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "dhule", "location": "sakri", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "dhule", "location": "shirpur", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "dhule", "location": "shindkheda", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nashik", "location": "nashik", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nashik", "location": "malegaon", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nashik", "location": "sinnar", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nashik", "location": "niphad", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nashik", "location": "yeola", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nashik", "location": "nandgaon", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nashik", "location": "chandwad", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nashik", "location": "deola", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nashik", "location": "baglan", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nashik", "location": "kalwan", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nashik", "location": "dindori", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nashik", "location": "peth", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nashik", "location": "surgana", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nashik", "location": "igatpuri", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nashik", "location": "trimbakeshwar", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "pune", "location": "pune", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "pune", "location": "haveli", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "pune", "location": "maval", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "pune", "location": "mulshi", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "pune", "location": "shirur", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "pune", "location": "baramati", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "pune", "location": "daund", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "pune", "location": "indapur", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "pune", "location": "bhor", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "pune", "location": "velhe", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "pune", "location": "purandar", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "pune", "location": "khed", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "pune", "location": "junnar", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "pune", "location": "ambegaon", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nandurbar", "location": "nandurbar", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nandurbar", "location": "shahada", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nandurbar", "location": "taloda", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nandurbar", "location": "navapur", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nandurbar", "location": "akkalkuwa", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
+    { "district": "nandurbar", "location": "akrani", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" }
   ]
 }

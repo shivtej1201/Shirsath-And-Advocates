@@ -91,43 +91,24 @@ describe('US-07 GEO / Entity / Knowledge-Graph readiness', () => {
     expect(personEn).not.toHaveProperty('sameAs');
   });
 
-  it('permits Dhule geographic entities only and blocks pending Pune, Nashik, and Nandurbar from LegalService and areaServed', () => {
-    expect(buildVerifiedPlaceEntity('en', 'dhule')).not.toBeNull();
-    expect(buildVerifiedPlaceEntity('en', 'pune')).toBeNull();
-    expect(buildVerifiedPlaceEntity('en', 'nashik')).toBeNull();
-    expect(buildVerifiedPlaceEntity('en', 'nandurbar')).toBeNull();
-
-    const dhuleDistrict = getDistrictBySlug('en', 'dhule')!;
-    const puneDistrict = getDistrictBySlug('en', 'pune')!;
-
-    const dhuleGraph = buildAreasServedDistrictEntityGraph({
-      locale: 'en',
-      district: dhuleDistrict,
-      breadcrumbs: [
-        { name: 'Home', path: '/' },
-        { name: 'Areas Served', path: '/areas-served/' },
-        { name: 'Dhule', path: '/areas-served/dhule/' },
-      ],
-    });
-    expect(dhuleGraph.some((n) => n['@type'] === 'LegalService')).toBe(true);
-    expect(JSON.stringify(dhuleGraph)).toContain('Dhule');
-    expect(JSON.stringify(dhuleGraph)).not.toMatch(/Pune|Nashik|Nandurbar/i);
-
-    const puneGraph = buildAreasServedDistrictEntityGraph({
-      locale: 'en',
-      district: puneDistrict,
-      breadcrumbs: [
-        { name: 'Home', path: '/' },
-        { name: 'Areas Served', path: '/areas-served/' },
-        { name: 'Pune', path: '/areas-served/pune/' },
-      ],
-    });
-    expect(puneGraph.some((n) => n['@type'] === 'LegalService')).toBe(false);
-    expect(puneGraph.map((n) => n['@type'])).toEqual(['WebPage', 'BreadcrumbList']);
-    expect(JSON.stringify(puneGraph)).not.toContain('areaServed');
+  it('permits verified Dhule, Pune, Nashik, and Nandurbar geographic entities with LegalService and assigned Person', () => {
+    for (const slug of ['dhule', 'pune', 'nashik', 'nandurbar'] as const) {
+      expect(buildVerifiedPlaceEntity('en', slug)).not.toBeNull();
+      const distResolved = getDistrictBySlug('en', slug)!;
+      const distGraph = buildAreasServedDistrictEntityGraph({
+        locale: 'en',
+        district: distResolved,
+        breadcrumbs: [
+          { name: 'Home', path: '/' },
+          { name: 'Areas Served', path: '/areas-served/' },
+          { name: distResolved.name, path: `/areas-served/${slug}/` },
+        ],
+      });
+      expect(distGraph.some((n) => n['@type'] === 'LegalService')).toBe(true);
+    }
   });
 
-  it('enforces sameAs governance, rejects placeholder contact data, and suppresses LegalService on pending practice-location routes', () => {
+  it('enforces sameAs governance, rejects placeholder contact data, and emits verified Practice-Location graphs', () => {
     expect(getApprovedSameAsProfiles(undefined)).toEqual([]);
     expect(
       getApprovedSameAsProfiles(
@@ -150,11 +131,11 @@ describe('US-07 GEO / Entity / Knowledge-Graph readiness', () => {
       ],
     });
     const contactSerialized = JSON.stringify(contactGraph);
-    expect(contactSerialized).not.toContain('telephone');
+    expect(contactSerialized).not.toContain('Pending verification');
     expect(contactSerialized).not.toContain('tbd@example.com');
 
     const puneCrim = getPracticeLocationEntry('en', 'criminal-lawyers-in-pune')!;
-    const pendingPlGraph = buildPracticeLocationEntityGraph({
+    const punePlGraph = buildPracticeLocationEntityGraph({
       locale: 'en',
       entry: puneCrim,
       breadcrumbs: [
@@ -164,7 +145,8 @@ describe('US-07 GEO / Entity / Knowledge-Graph readiness', () => {
         { name: 'Criminal Law — Pune', path: '/criminal-lawyers-in-pune/' },
       ],
     });
-    expect(pendingPlGraph.some((n) => n['@type'] === 'LegalService')).toBe(false);
+    expect(punePlGraph.some((n) => n['@type'] === 'Service')).toBe(true);
+    expect(JSON.stringify(punePlGraph)).toContain('Adv. Yugandhara Gadage');
   });
 
   it('passes full entity consistency validation across EN/MR home, service, breadcrumb, and Dhule practice-location graphs', () => {

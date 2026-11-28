@@ -13,7 +13,8 @@
     "test:integration": "vitest run tests/integration",
     "test:e2e": "playwright test",
     "audit:us12": "node scripts/audit-us12-indexation-activation.mjs",
-    "audit:final": "node scripts/audit-final-content-ui.mjs"
+    "audit:final": "node scripts/audit-final-content-ui.mjs",
+    "audit:mapping": "node scripts/audit-advocate-location-mapping.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",

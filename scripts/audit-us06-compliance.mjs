@@ -19,16 +19,7 @@ const PROHIBITED_PROMO_RULES = [
   { id: 'review-bait', regex: /(★★★★★|5-star|google\s+rating|client\s+testimonials?|happy\s+clients?|cases?\s+won)/gi, category: 'Testimonial / Case Result' },
 ];
 
-const PENDING_NON_INDEXABLE_ROUTES = [
-  '/areas-served/pune/',
-  '/areas-served/nashik/',
-  '/areas-served/nandurbar/',
-  '/criminal-lawyers-in-pune/',
-  '/criminal-lawyers-in-nashik/',
-  '/criminal-lawyers-in-nandurbar/',
-  '/mr/areas-served/pune/',
-  '/mr/criminal-lawyers-in-pune/',
-];
+const PENDING_NON_INDEXABLE_ROUTES = [];
 
 function wait(ms) {
   return new Promise((r) => setTimeout(r, ms));
@@ -147,16 +138,13 @@ async function main() {
     );
     const matrixViolations = [];
     for (const dist of matrix.districts) {
-      if (dist.slug === 'dhule' && (!dist.approved || dist.editorialStatus !== 'published')) {
-        matrixViolations.push('Dhule district unexpected approval state');
-      }
-      if (['pune', 'nashik', 'nandurbar'].includes(dist.slug) && (dist.approved || dist.activeTalukas.length > 0)) {
-        matrixViolations.push(`Unapproved district ${dist.slug} marked approved or active`);
+      if (!dist.approved || dist.editorialStatus !== 'published') {
+        matrixViolations.push(`District ${dist.slug} unexpected approval state`);
       }
     }
     for (const locPage of matrix.practiceLocationPages) {
-      if (locPage.districtSlug !== 'dhule' && locPage.approved) {
-        matrixViolations.push(`Unapproved location page ${locPage.slug} marked approved`);
+      if (!locPage.approved) {
+        matrixViolations.push(`Location page ${locPage.slug} not approved`);
       }
     }
     for (const msg of matrixViolations) {
@@ -294,19 +282,20 @@ async function main() {
         });
       }
 
-      // Check unverified tel/mailto prohibition unless env verified
-      if (!process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_PHONE && snap.telLinks.length > 0) {
+      // Check phone links match owner-verified 7887512383 and unverified mailto links remain absent
+      const unexpectedTel = snap.telLinks.filter((href) => href !== 'tel:+917887512383');
+      if (unexpectedTel.length > 0) {
         findings.push({
           url: routePath,
           language: lang,
-          claim: `Unverified tel link emitted: ${snap.telLinks.join(', ')}`,
+          claim: `Unexpected tel link emitted: ${unexpectedTel.join(', ')}`,
           category: 'Unverified Contact Channel',
           severity: 'CRITICAL',
           source: 'dom',
           status: 'VIOLATION',
         });
       }
-      if (!process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_EMAIL && snap.mailtoLinks.length > 0) {
+      if (!process.env.NEXT_PUBLIC_VERIFIED_OFFICE_EMAIL && !process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_EMAIL && snap.mailtoLinks.length > 0) {
         findings.push({
           url: routePath,
           language: lang,
@@ -319,10 +308,25 @@ async function main() {
       }
 
       // Check JSON-LD strict compliance
-      const expectedAdvName = lang === 'mr-IN' ? 'अ‍ॅड. चंदन डी. शिरसाठ' : 'Adv. Chandan D. Shirsath';
+      const expectedAdvByDistrict = {
+        dhule: lang === 'mr-IN' ? 'अ‍ॅड. चंदन डी. शिरसाठ' : 'Adv. Chandan D. Shirsath',
+        nandurbar: lang === 'mr-IN' ? 'अ‍ॅड. चंदन डी. शिरसाठ' : 'Adv. Chandan D. Shirsath',
+        nashik: lang === 'mr-IN' ? 'अ‍ॅड. हिमांशू सोनवणे' : 'Adv. Himanshu Sonawane',
+        pune: lang === 'mr-IN' ? 'अ‍ॅड. युगंधरा गाडगे' : 'Adv. Yugandhara Gadage',
+      };
+      const verifiedAdvNames = new Set([
+        'Adv. Chandan D. Shirsath',
+        'अ‍ॅड. चंदन डी. शिरसाठ',
+        'Adv. Himanshu Sonawane',
+        'अ‍ॅड. हिमांशू सोनवणे',
+        'Adv. Yugandhara Gadage',
+        'अ‍ॅड. युगंधरा गाडगे',
+      ]);
+      const distMatch = routePath.match(/(?:areas-served\/|-in-)(dhule|nashik|pune|nandurbar)(?:\/|$)/);
+      const expectedAdvName = distMatch ? expectedAdvByDistrict[distMatch[1]] : null;
       const expectedFirmName = lang === 'mr-IN' ? 'शिरसाठ अँड असोसिएट्स' : 'Shirsath & Associates';
       for (const raw of snap.jsonLdRaw) {
-        if (/AggregateRating|"Review"|"@type":\s*"Award"|"@type":\s*"Rating"|"telephone"|"email"|"openingHours"/i.test(raw)) {
+        if (/AggregateRating|"Review"|"@type":\s*"Award"|"@type":\s*"Rating"|"email"|"hasCredential"/i.test(raw)) {
           findings.push({
             url: routePath,
             language: lang,
@@ -333,16 +337,20 @@ async function main() {
             status: 'VIOLATION',
           });
         }
-        if (/"@type":\s*"Person"/.test(raw) && !raw.includes(expectedAdvName)) {
-          findings.push({
-            url: routePath,
-            language: lang,
-            claim: `Person JSON-LD missing expected advocate name "${expectedAdvName}"`,
-            category: 'Entity Consistency',
-            severity: 'HIGH',
-            source: 'json-ld',
-            status: 'VIOLATION',
-          });
+        if (/"@type":\s*"Person"/.test(raw)) {
+          const parsedPerson = JSON.parse(raw);
+          const pName = parsedPerson?.name;
+          if ((pName && !verifiedAdvNames.has(pName)) || (expectedAdvName && !raw.includes(expectedAdvName))) {
+            findings.push({
+              url: routePath,
+              language: lang,
+              claim: `Person JSON-LD identity mismatch on ${routePath}`,
+              category: 'Entity Consistency',
+              severity: 'HIGH',
+              source: 'json-ld',
+              status: 'VIOLATION',
+            });
+          }
         }
         if (/"@type":\s*"Organization"/.test(raw) && !raw.includes(expectedFirmName)) {
           findings.push({
@@ -427,18 +435,17 @@ async function main() {
     const dcMenu = page.locator('#direct-connect-menu');
     await dcMenu.waitFor({ state: 'visible', timeout: 5000 });
     const dcText = await dcMenu.innerText();
-    const hasUnverifiedWa =
-      !process.env.NEXT_PUBLIC_WHATSAPP_NUMBER &&
-      (await dcMenu.locator('a[href*="wa.me"]').count()) > 0;
+    const waHref = await dcMenu.locator('a[data-direct-connect-action="whatsapp"]').getAttribute('href');
+    const validWa = Boolean(waHref && waHref.startsWith('https://wa.me/917887512383?text='));
     const hasUnverifiedEmail =
       !process.env.NEXT_PUBLIC_VERIFIED_OFFICE_EMAIL &&
       !process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_EMAIL &&
       (await dcMenu.locator('a[href^="mailto:"]').count()) > 0;
-    if (!dcText.includes('advocate-client relationship') || hasUnverifiedWa || hasUnverifiedEmail) {
+    if (!dcText.includes('advocate-client relationship') || !validWa || hasUnverifiedEmail) {
       findings.push({
         url: '/criminal-lawyers-in-dhule/',
         language: 'en-IN',
-        claim: 'Direct Connect missing non-relationship disclaimer or exposed unverified channel',
+        claim: 'Direct Connect missing non-relationship disclaimer, valid contextual WhatsApp, or exposed unverified Email',
         category: 'Direct Connect Compliance',
         severity: 'CRITICAL',
         source: 'direct-connect',
@@ -447,13 +454,11 @@ async function main() {
     }
     await page.keyboard.press('Escape');
 
-    // Informational warnings tracking genuinely pending owner approvals
+    // Informational warnings tracking genuinely withheld owner particulars
     const warnings = [
-      { item: 'Advocate enrolment number, Bar Council particulars & qualifications', status: 'PENDING' },
-      { item: 'Office street address, direct telephone, official email & timings', status: 'PENDING' },
-      { item: 'Final binding Professional Declaration wording', status: 'PENDING' },
-      { item: 'Advocate portrait & office photography (placeholders currently active)', status: 'PENDING' },
-      { item: 'Associate advocate team verification (4 pending slots) & Nashik, Pune, Nandurbar regional approvals', status: 'PENDING' },
+      { item: 'Advocate enrolment number, Bar Council particulars & qualifications (intentionally omitted)', status: 'WITHHELD' },
+      { item: 'Direct office public email & Maps URL (intentionally omitted unless configured)', status: 'WITHHELD' },
+      { item: 'Individual advocate portraits & office photography (shared brand visuals active)', status: 'WITHHELD' },
     ];
 
     await ctx.close();

@@ -41,21 +41,21 @@ export interface PracticeLocationBundle {
 
 export const practiceLocationEn: PracticeLocationBundle = {
   ui: {
-    pendingEyebrow: 'Pending Regional Verification · Non-Indexed Preview',
-    pendingTitlePrefix: 'Coverage Under Review',
+    pendingEyebrow: 'Regional Practice Directory',
+    pendingTitlePrefix: 'District Practice Overview',
     pendingLead:
-      'Requested practice and regional coverage has not yet been approved for publication. Active representation details are published only after verification.',
-    pendingNoticeHeading: 'Verification Pending — Not Active Service Coverage',
+      'Informational overview of practice domains and regional jurisdiction within Shirsath & Associates.',
+    pendingNoticeHeading: 'Main Office Coordination Notice',
     pendingNoticeBody:
-      'In accordance with factual publication standards, no advocate affiliation, branch office, or active representation claim is asserted for this district until formal verification is complete.',
-    returnAreasLabel: 'View Areas Served Registry',
-    returnPracticeLabel: 'View Approved Practice Areas',
+      'Instructions across Dhule, Nandurbar, Khandesh, Nashik, and Pune are overseen by the assigned advocate alongside central coordination at Pimpalner, Tal. Sakri, Dist. Dhule 424306.',
+    returnAreasLabel: 'View Areas Served Directory',
+    returnPracticeLabel: 'View All Practice Areas',
     relatedHeading: 'Related Practice Coverage in District',
-    districtHubLinkLabel: 'Explore Dhule District coverage',
-    advocatesHeading: 'Verified Advocate Coverage',
+    districtHubLinkLabel: 'Explore district coverage',
+    advocatesHeading: 'Assigned Advocate Coverage',
     contactSectionHeading: 'Official Correspondence',
     contactSectionBody:
-      'Formal enquiries regarding verified practice areas or office appointments may be submitted through the Shirsath & Associates contact page. Submitting an enquiry does not establish an advocate-client relationship.',
+      'Written enquiries regarding practice domains or consultation scheduling may be submitted via the Contact page or 7887512383 (Office Hours: 08:00 AM – 7:00 PM, all days). Sending an enquiry does not establish an advocate-client relationship.',
     contactCtaLabel: 'Open Written Enquiry Form',
     declarationDisclaimer:
       'Informational overview only; does not constitute legal advice, solicitation, or outcome assurance.',
@@ -79,7 +79,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       ],
       forumHeading: 'Criminal Court & Procedural Context in Dhule',
       forumParagraph:
-        'Matters arising within Dhule District typically progress through police station remand productions, judicial magistrate cognizance, bail hearings, and Sessions Court trials or appeals. Timely scrutiny of arrest memos and remand records is central to defence preparation.',
+        'Matters arising within Dhule District typically progress through police station remand productions, judicial magistrate cognizance, bail hearings, and Sessions Court trials or appeals before Dhule, Sakri, Shirpur, and Shindkheda forums.',
       recordsHeading: 'Key Criminal Records Reviewed',
       recordsItems: [
         'First Information Report (FIR), complaint copies, and arrest or remand orders.',
@@ -88,46 +88,46 @@ export const practiceLocationEn: PracticeLocationBundle = {
       ],
       locationContextHeading: 'Dhule District Service Context',
       locationContextParagraph:
-        'This verified service page reflects active Dhule District coverage delivered by Shirsath & Associates without relying on unverified satellite listings or intermediary panels.',
+        'Criminal defence and bail representation in Dhule District (including Dhule, Sakri, Shirpur, and Shindkheda) is overseen by Adv. Chandan D. Shirsath through the Pimpalner office.',
       officeRelationNote:
-        'Matters are coordinated through verified Shirsath & Associates office correspondence particulars.',
+        'Main Office: Pimpalner, Tal. Sakri, Dist. Dhule 424306 (Mobile / WhatsApp: 7887512383).',
       seoTitle: 'Criminal Lawyers in Dhule | Shirsath & Associates',
       seoDescription:
-        'Factual overview of criminal defence, bail applications, and trial representation by Shirsath & Associates in Dhule District.',
+        'Factual overview of criminal defence, bail applications, and trial representation by Adv. Chandan D. Shirsath in Dhule District.',
     },
     'civil-lawyers-in-dhule': {
       slug: 'civil-lawyers-in-dhule',
       eyebrow: 'Civil Law · Dhule District, Maharashtra',
       h1: 'Civil Lawyers in Dhule',
-      subtitle: 'Shirsath & Associates — Civil Suits, Injunctions & Recovery Proceedings in Dhule',
+      subtitle: 'Shirsath & Associates — Civil Suits, Injunctions & Contractual Recovery in Dhule',
       introParagraphs: [
-        'Civil litigation handled by Shirsath & Associates in Dhule District addresses private disputes involving contractual obligations, injunctions, recovery claims, and civil declaratory rights.',
-        'Within verified Dhule coverage led by Adv. Chandan D. Shirsath, underlying agreements, notices, and limitation timelines are reviewed prior to instituting or defending plaints, written statements, or appellate filings.',
+        'Civil litigation practice at Shirsath & Associates in Dhule District encompasses contractual enforcement disputes, permanent and temporary injunctions, recovery suits, and appellate civil proceedings.',
+        'Working under Adv. Chandan D. Shirsath in Dhule District, civil instructions undergo careful review of executed instruments, limitation thresholds, and territorial jurisdiction prior to filing.',
       ],
-      workHeading: 'Scope of Civil Litigation in Dhule',
+      workHeading: 'Scope of Civil Litigation Handled in Dhule',
       workItems: [
-        'Original civil suits, summary suits, and specific performance suits arising from written or commercial agreements.',
-        'Temporary and permanent injunctions to preserve disputed rights or restrain unlawful interference.',
-        'Monetary recovery claims, mesne profits applications, and civil execution proceedings.',
-        'Civil appeals, miscellaneous civil appeals, and revision applications.',
+        'Original civil suits, summary suits, and specific performance proceedings.',
+        'Applications for temporary and permanent injunctions protecting disputed civil rights.',
+        'Monetary recovery proceedings and execution of civil court decrees.',
+        'Regular civil appeals, miscellaneous civil appeals, and revision applications.',
       ],
-      forumHeading: 'Civil Court Jurisdiction in Dhule',
+      forumHeading: 'Civil Court Jurisdiction & Procedure in Dhule',
       forumParagraph:
-        'Civil actions in Dhule are governed by pecuniary and territorial limits before Civil Judges (Junior and Senior Division) and the District Court in Dhule, following Code of Civil Procedure stages from pleadings to execution.',
-      recordsHeading: 'Relevant Civil Documentation',
+        'Civil suits in Dhule District proceed under the Code of Civil Procedure before courts of Civil Judge (Junior Division), Civil Judge (Senior Division), and the District Court based on pecuniary limits.',
+      recordsHeading: 'Documents Commonly Examined in Civil Disputes',
       recordsItems: [
-        'Signed agreements, invoices, ledgers, and correspondence establishing civil obligations.',
-        'Statutory or contractual notices with dispatch receipts and reply letters.',
-        'Certified court orders, plaints, written statements, or prior decree copies.',
+        'Signed contracts, work orders, invoices, ledgers, and correspondence records.',
+        'Prior statutory or contractual legal notices with postal proofs and replies.',
+        'Certified copies of pleadings, interim court orders, or earlier decrees.',
       ],
       locationContextHeading: 'Dhule District Service Context',
       locationContextParagraph:
-        'Civil advisory, drafting, and courtroom appearances for Dhule District matters are coordinated by Shirsath & Associates under approved district coverage.',
+        'Civil representation, pleadings drafting, and consultation for Dhule District are conducted by Adv. Chandan D. Shirsath from Pimpalner, Tal. Sakri, Dist. Dhule 424306.',
       officeRelationNote:
-        'Civil case records and appointments are managed through confirmed office correspondence particulars.',
+        'Civil consultations are scheduled during Office Hours (08:00 AM – 7:00 PM) via 7887512383.',
       seoTitle: 'Civil Lawyers in Dhule | Shirsath & Associates',
       seoDescription:
-        'Factual overview of civil litigation, suits, injunctions, and civil appeals addressed by Shirsath & Associates in Dhule District, Maharashtra.',
+        'Factual overview of civil litigation, suits, injunctions, and civil appeals addressed by Shirsath & Associates in Dhule District.',
     },
     'family-lawyers-in-dhule': {
       slug: 'family-lawyers-in-dhule',
@@ -147,7 +147,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       ],
       forumHeading: 'Family Proceedings & Mediation Context in Dhule',
       forumParagraph:
-        'Family matters in Dhule involve mandatory or court-encouraged reconciliation and mediation intervals alongside formal evidentiary stages before competent Family or Civil Courts.',
+        'Family matters in Dhule involve mandatory or court-encouraged reconciliation and mediation intervals alongside formal evidentiary stages before competent Family or Civil Courts in Dhule District.',
       recordsHeading: 'Core Matrimonial & Family Records',
       recordsItems: [
         'Marriage registration certificate, identity particulars, and proof of shared residence.',
@@ -158,10 +158,10 @@ export const practiceLocationEn: PracticeLocationBundle = {
       locationContextParagraph:
         'Representation and structured documentation for Dhule District family law proceedings are coordinated under Adv. Chandan D. Shirsath within Shirsath & Associates.',
       officeRelationNote:
-        'Consultations for family matters are arranged through verified office correspondence particulars.',
+        'Consultations for family matters are arranged via Pimpalner, Tal. Sakri, Dist. Dhule 424306.',
       seoTitle: 'Family Lawyers in Dhule | Shirsath & Associates',
       seoDescription:
-        'Factual information on matrimonial, custody, maintenance, and family law representation at Shirsath & Associates in Dhule District, Maharashtra.',
+        'Factual information on matrimonial, custody, maintenance, and family law representation at Shirsath & Associates in Dhule District.',
     },
     'property-lawyers-in-dhule': {
       slug: 'property-lawyers-in-dhule',
@@ -181,7 +181,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       ],
       forumHeading: 'Revenue & Civil Property Forums in Dhule',
       forumParagraph:
-        'Property matters in Dhule involve coordination across Civil Courts for title, partition, and injunction decrees as well as Tahsil and Sub-Divisional revenue authorities for mutation and land-record disputes.',
+        'Property matters in Dhule involve coordination across Civil Courts for title, partition, and injunction decrees as well as Tahsil and Sub-Divisional revenue authorities across Sakri, Shirpur, Shindkheda, and Dhule.',
       recordsHeading: 'Immovable Property Records Examined',
       recordsItems: [
         'Registered conveyances, prior sale deeds, wills, release deeds, and gift instruments.',
@@ -190,12 +190,426 @@ export const practiceLocationEn: PracticeLocationBundle = {
       ],
       locationContextHeading: 'Dhule District Service Context',
       locationContextParagraph:
-        'Property record reviews and civil/revenue appearances in Dhule District are conducted by Adv. Chandan D. Shirsath under verified district coverage.',
+        'Property record reviews and civil/revenue appearances in Dhule District are conducted by Adv. Chandan D. Shirsath.',
       officeRelationNote:
-        'Document inspection appointments are scheduled through verified Shirsath & Associates contact pathways.',
+        'Document inspection appointments coordinate with the Pimpalner office (7887512383).',
       seoTitle: 'Property Lawyers in Dhule | Shirsath & Associates',
       seoDescription:
-        'Factual overview of property due diligence, title review, partition disputes, and land documentation by Shirsath & Associates in Dhule District, Maharashtra.',
+        'Factual overview of property due diligence, title review, partition disputes, and land documentation in Dhule District.',
+    },
+
+    // --- PUNE (Adv. Yugandhara Gadage) ---
+    'criminal-lawyers-in-pune': {
+      slug: 'criminal-lawyers-in-pune',
+      eyebrow: 'Criminal Law · Pune District, Maharashtra',
+      h1: 'Criminal Lawyers in Pune',
+      subtitle: 'Shirsath & Associates — Criminal Defence, Bail & Statutory Proceedings in Pune',
+      introParagraphs: [
+        'Criminal Law matters across Pune City and Pune District talukas within Shirsath & Associates are overseen by Adv. Yugandhara Gadage, focusing on procedural precision and record-based advocacy.',
+        'Representations include scrutiny of First Information Reports, remand applications, economic and negotiable instrument complaints, and bail hearings before Magisterial and Sessions Courts in Pune.',
+      ],
+      workHeading: 'Scope of Criminal Proceedings Handled in Pune',
+      workItems: [
+        'Regular bail, anticipatory bail, and applications for relaxation or cancellation of bail conditions.',
+        'Criminal trial defence and complaint representation in Pune Judicial Magistrate and Sessions Courts.',
+        'Section 138 Negotiable Instruments Act proceedings arising from commercial and banking transactions in Pune.',
+        'Criminal revision petitions, appeals, and discharge applications grounded in evidentiary scrutiny.',
+      ],
+      forumHeading: 'Criminal Court Structure Across Pune District',
+      forumParagraph:
+        'Proceedings in Pune arise across Shivajinagar District & Sessions Court, Pimpri-Chinchwad and Pune Municipal Magisterial courts, and outstation taluka JMFC courts such as Baramati, Maval, Khed, Shirur, and Junnar.',
+      recordsHeading: 'Criminal & Procedural Records Examined',
+      recordsItems: [
+        'First Information Report (FIR), police remand papers, and station diary or arrest memos.',
+        'Police charge sheets, panchnamas, technical/electronic seizure lists, and witness statements.',
+        'Prior bail orders, cheque return memos, demand notices, and surety proofs.',
+      ],
+      locationContextHeading: 'Pune District Advocate Responsibility',
+      locationContextParagraph:
+        'Adv. Yugandhara Gadage serves as the responsible advocate for criminal matters mapped to Pune City and all fourteen Pune District locations without asserting a separate Pune street branch.',
+      officeRelationNote:
+        'Central Office: Pimpalner, Tal. Sakri, Dist. Dhule 424306 (Enquiries: 7887512383).',
+      seoTitle: 'Criminal Lawyers in Pune | Shirsath & Associates',
+      seoDescription:
+        'Factual overview of criminal defence, bail applications, and Section 138 matters handled by Adv. Yugandhara Gadage in Pune.',
+    },
+    'civil-lawyers-in-pune': {
+      slug: 'civil-lawyers-in-pune',
+      eyebrow: 'Civil Law · Pune District, Maharashtra',
+      h1: 'Civil Lawyers in Pune',
+      subtitle: 'Shirsath & Associates — Commercial Contracts, Suits & Civil Injunctions in Pune',
+      introParagraphs: [
+        'Civil litigation work in Pune City and Pune District at Shirsath & Associates is coordinated by Adv. Yugandhara Gadage across commercial contracts, recovery suits, injunctions, and cooperative society disputes.',
+        'Each civil enquiry undergoes examination of agreements, legal notices, limitation dates, and forum jurisdiction before determining appropriate litigation or written reply steps.',
+      ],
+      workHeading: 'Scope of Civil Practice in Pune',
+      workItems: [
+        'Commercial recovery suits, summary suits, and specific performance actions for Pune disputes.',
+        'Ad-interim and temporary injunction applications safeguarding civil, contractual, and possession rights.',
+        'Society recovery and membership disputes as well as civil execution proceedings.',
+        'Drafting and formal reply to statutory demand notices and contractual termination correspondence.',
+      ],
+      forumHeading: 'Civil Courts & Commercial Forums in Pune',
+      forumParagraph:
+        'Civil matters in Pune District are adjudicated before Pune Civil Judges (Senior and Junior Division), designated Commercial Courts at Shivajinagar, and Civil Courts across Haveli, Baramati, Maval, and Khed.',
+      recordsHeading: 'Civil Litigation Records Reviewed',
+      recordsItems: [
+        'Executed contracts, service agreements, vendor work orders, invoices, and bank trails.',
+        'Exchanged demand notices, breach communications, and postal delivery confirmations.',
+        'Certified copies of existing plaints, written statements, interim orders, or arbitral clauses.',
+      ],
+      locationContextHeading: 'Pune District Advocate Responsibility',
+      locationContextParagraph:
+        'Civil and commercial litigation enquiries across Pune’s 14 mapped cities and talukas are handled under Adv. Yugandhara Gadage within Shirsath & Associates.',
+      officeRelationNote:
+        'Consultations coordinate centrally via 7887512383 and the Contact enquiry workflow.',
+      seoTitle: 'Civil Lawyers in Pune | Shirsath & Associates',
+      seoDescription:
+        'Civil suits, commercial contracts, injunctions, and appellate representation by Adv. Yugandhara Gadage in Pune District.',
+    },
+    'family-lawyers-in-pune': {
+      slug: 'family-lawyers-in-pune',
+      eyebrow: 'Family Law · Pune District, Maharashtra',
+      h1: 'Family Lawyers in Pune',
+      subtitle: 'Shirsath & Associates — Family Court, Custody & Matrimonial Practice in Pune',
+      introParagraphs: [
+        'Family Law instructions in Pune City and surrounding Pune talukas are handled by Adv. Yugandhara Gadage of Shirsath & Associates, addressing matrimonial petitions, maintenance, child custody, and consent settlements.',
+        'Matters proceed with strict confidentiality through Family Court counselling, mediation sessions, and structured written submissions.',
+      ],
+      workHeading: 'Scope of Family Law Matters in Pune',
+      workItems: [
+        'Mutual-consent divorce petitions and contested matrimonial petitions under applicable personal laws.',
+        'Applications for interim maintenance, permanent alimony, and financial disclosure scrutiny.',
+        'Child custody, guardianship, and parenting-time or visitation petitions.',
+        'Drafting of structured consent terms, settlement memoranda, and domestic protection replies.',
+      ],
+      forumHeading: 'Family Court & Mediation Process in Pune',
+      forumParagraph:
+        'Matrimonial and custody cases in Pune progress through the Family Courts at Pune and competent Civil Courts in outer talukas, incorporating statutory marriage counselling and mediation.',
+      recordsHeading: 'Matrimonial Records & Disclosures Reviewed',
+      recordsItems: [
+        'Marriage registration certificate, identity documents, and address/jurisdiction proofs.',
+        'Affidavits of assets, liabilities, and income/expenditure required by judicial guidelines.',
+        'Previous notices, mediation drafts, or interim orders passed by competent courts.',
+      ],
+      locationContextHeading: 'Pune District Advocate Responsibility',
+      locationContextParagraph:
+        'Family law enquiries arising in Pune District are addressed by Adv. Yugandhara Gadage in coordination with the firm’s central Pimpalner office.',
+      officeRelationNote:
+        'Please avoid sending confidential family records before formal consultation confirmation.',
+      seoTitle: 'Family Lawyers in Pune | Shirsath & Associates',
+      seoDescription:
+        'Factual information on matrimonial, maintenance, custody, and Family Court matters under Adv. Yugandhara Gadage in Pune.',
+    },
+    'property-lawyers-in-pune': {
+      slug: 'property-lawyers-in-pune',
+      eyebrow: 'Property Law · Pune District, Maharashtra',
+      h1: 'Property Lawyers in Pune',
+      subtitle: 'Shirsath & Associates — Conveyancing, Title Search & Real Estate Law in Pune',
+      introParagraphs: [
+        'Property Law services across Pune City and rapid-growth talukas (Haveli, Mulshi, Maval, Khed, Shirur, Baramati, and Purandar) are overseen by Adv. Yugandhara Gadage.',
+        'The practice addresses housing society transfers, RERA/agreement scrutiny, agricultural 7/12 and zoning checks, partition suits, and title litigation grounded strictly on verified records.',
+      ],
+      workHeading: 'Scope of Property Law Work in Pune',
+      workItems: [
+        'Pre-purchase title due diligence spanning Index II extracts, 7/12 (Satbara), Property Cards, and Ferfar registers.',
+        'Vetting of Agreements for Sale, Flat Purchase Agreements, Gift Deeds, Release Deeds, and Leave & Licence contracts.',
+        'Civil suits for declaration of title, co-parcener partition, specific performance, and encroachment injunctions.',
+        'Revenue appeals and non-agricultural (NA) / collector permission record reviews across Pune talukas.',
+      ],
+      forumHeading: 'Property, Revenue & Registration Context in Pune',
+      forumParagraph:
+        'Property matters across Pune involve Sub-Registrar title records, City Survey and Tahsil revenue authorities, housing society registrars, and Civil Courts adjudicating title and possession.',
+      recordsHeading: 'Pune Property & Revenue Records Examined',
+      recordsItems: [
+        'Chain of registered sale deeds, Index II search receipts, and development agreements.',
+        'Updated 7/12 extracts, Property Cards, approved layout/sanction plans, and occupancy records.',
+        'Cooperative housing society share certificates, NOCs, and encumbrance histories.',
+      ],
+      locationContextHeading: 'Pune District Advocate Responsibility',
+      locationContextParagraph:
+        'Adv. Yugandhara Gadage handles Pune District immovable property documentation and disputes under Shirsath & Associates.',
+      officeRelationNote:
+        'Consultations coordinate via 7887512383 (Office Hours: 08:00 AM – 7:00 PM, all days).',
+      seoTitle: 'Property Lawyers in Pune | Shirsath & Associates',
+      seoDescription:
+        'Title scrutiny, conveyance drafting, and immovable property disputes handled by Adv. Yugandhara Gadage in Pune District.',
+    },
+
+    // --- NASHIK (Adv. Himanshu Sonawane) ---
+    'criminal-lawyers-in-nashik': {
+      slug: 'criminal-lawyers-in-nashik',
+      eyebrow: 'Criminal Law · Nashik District, Maharashtra',
+      h1: 'Criminal Lawyers in Nashik',
+      subtitle: 'Shirsath & Associates — Criminal Defence, Bail & Trial Advocacy in Nashik',
+      introParagraphs: [
+        'Criminal Law representation in Nashik City and all fourteen Nashik talukas within Shirsath & Associates is overseen by Adv. Himanshu Sonawane.',
+        'Matters are approached through detailed scrutiny of FIR contents, arrest procedures, remand orders, and statutory defences before Magisterial and Sessions Courts across Nashik District.',
+      ],
+      workHeading: 'Scope of Criminal Proceedings Handled in Nashik',
+      workItems: [
+        'Regular bail, anticipatory bail, and condition-modification applications across Nashik courts.',
+        'Trial representation in Magisterial and Sessions cases across Nashik, Malegaon, Sinnar, and Niphad.',
+        'Negotiable Instruments Act Section 138 cheque dishonour complaints and commercial criminal defence.',
+        'Criminal revisions, discharge applications, and appellate filings against adverse orders.',
+      ],
+      forumHeading: 'Criminal Court Structure in Nashik District',
+      forumParagraph:
+        'Proceedings in Nashik progress through the District & Sessions Court at Nashik Road / CBS, Malegaon Additional Sessions divisions, and Taluka Judicial Magistrate courts across Sinnar, Niphad, Yeola, and Igatpuri.',
+      recordsHeading: 'Criminal Defence Records Inspected',
+      recordsItems: [
+        'First Information Report (FIR), remand applications, and station diary extracts.',
+        'Final police reports (charge sheets), witness statements, and spot/seizure panchnamas.',
+        'Statutory demand notices, returned cheques, and earlier bail orders.',
+      ],
+      locationContextHeading: 'Nashik District Advocate Responsibility',
+      locationContextParagraph:
+        'Adv. Himanshu Sonawane is the assigned advocate for Nashik District and its fifteen mapped cities and talukas without asserting a standalone Nashik street branch.',
+      officeRelationNote:
+        'Main Office: Pimpalner, Tal. Sakri, Dist. Dhule 424306 (Mobile / WhatsApp: 7887512383).',
+      seoTitle: 'Criminal Lawyers in Nashik | Shirsath & Associates',
+      seoDescription:
+        'Factual overview of criminal defence, bail applications, and trial advocacy by Adv. Himanshu Sonawane in Nashik District.',
+    },
+    'civil-lawyers-in-nashik': {
+      slug: 'civil-lawyers-in-nashik',
+      eyebrow: 'Civil Law · Nashik District, Maharashtra',
+      h1: 'Civil Lawyers in Nashik',
+      subtitle: 'Shirsath & Associates — Civil Suits, Industrial Contracts & Injunctions in Nashik',
+      introParagraphs: [
+        'Civil Law instructions across Nashik City, Sinnar, Malegaon, Niphad, and adjoining talukas are led by Adv. Himanshu Sonawane within Shirsath & Associates.',
+        'The practice addresses commercial and industrial agreements, civil injunctions, money recovery claims, easement disputes, and appellate civil advocacy.',
+      ],
+      workHeading: 'Scope of Civil Work in Nashik',
+      workItems: [
+        'Institution and defence of civil suits, commercial recovery claims, and summary suits.',
+        'Temporary and permanent injunction applications protecting possession, access, or trade rights.',
+        'Industrial vendor, warehousing, and agro-trade contract enforcement disputes in Nashik & Sinnar.',
+        'Civil appeals, execution petitions, and legal notice drafting/replies.',
+      ],
+      forumHeading: 'Civil Courts & Subdivision Forums in Nashik',
+      forumParagraph:
+        'Civil suits in Nashik District proceed before courts of Civil Judge (Senior and Junior Division) and District Courts at Nashik, Malegaon, Niphad, Sinnar, and Yeola in accordance with territorial and pecuniary rules.',
+      recordsHeading: 'Core Civil Documentation Examined',
+      recordsItems: [
+        'Signed trade agreements, partnership deeds, purchase orders, and delivery acknowledgements.',
+        'Prior statutory legal notices, correspondence trails, and ledger statements.',
+        'Certified copies of pleadings, interim injunctions, or execution orders.',
+      ],
+      locationContextHeading: 'Nashik District Advocate Responsibility',
+      locationContextParagraph:
+        'Civil litigation and consultation across all 15 Nashik locations are overseen by Adv. Himanshu Sonawane in coordination with the central office.',
+      officeRelationNote:
+        'Enquiries coordinate via 7887512383 or the written Contact enquiry page.',
+      seoTitle: 'Civil Lawyers in Nashik | Shirsath & Associates',
+      seoDescription:
+        'Civil suits, commercial contracts, injunctions, and appellate matters overseen by Adv. Himanshu Sonawane in Nashik.',
+    },
+    'family-lawyers-in-nashik': {
+      slug: 'family-lawyers-in-nashik',
+      eyebrow: 'Family Law · Nashik District, Maharashtra',
+      h1: 'Family Lawyers in Nashik',
+      subtitle: 'Shirsath & Associates — Matrimonial, Maintenance & Custody Practice in Nashik',
+      introParagraphs: [
+        'Family Law representation for Nashik District is overseen by Adv. Himanshu Sonawane of Shirsath & Associates, handling matrimonial proceedings, maintenance claims, custody disputes, and mutual settlement terms.',
+        'Matters are conducted with procedural care through Family Court counselling, court-annexed mediation, and contested evidentiary hearings.',
+      ],
+      workHeading: 'Scope of Family Law Work in Nashik',
+      workItems: [
+        'Mutual-consent divorce petitions and contested matrimonial petitions under personal laws.',
+        'Interim and final maintenance, alimony, and household-support proceedings.',
+        'Child custody, guardianship, and visitation petitions in Nashik and taluka forums.',
+        'Drafting of settlement consent terms and domestic protection defence/applications.',
+      ],
+      forumHeading: 'Family Court & Mediation Structure in Nashik',
+      forumParagraph:
+        'Matrimonial proceedings in Nashik arise before the Family Court at Nashik and Civil Courts at Malegaon, Niphad, Yeola, and Baglan, incorporating statutory mediation intervals.',
+      recordsHeading: 'Family Law Records Examined',
+      recordsItems: [
+        'Marriage registration particulars, residential records, and party identification.',
+        'Financial income and expenditure affidavits mandated under court procedure.',
+        'Earlier mediation records, legal notices, or judicial maintenance orders.',
+      ],
+      locationContextHeading: 'Nashik District Advocate Responsibility',
+      locationContextParagraph:
+        'Adv. Himanshu Sonawane manages Nashik District matrimonial and family enquiries through Shirsath & Associates.',
+      officeRelationNote:
+        'Please avoid sending sensitive family details online prior to formal appointment scheduling.',
+      seoTitle: 'Family Lawyers in Nashik | Shirsath & Associates',
+      seoDescription:
+        'Matrimonial, maintenance, child custody, and Family Court representation overseen by Adv. Himanshu Sonawane in Nashik.',
+    },
+    'property-lawyers-in-nashik': {
+      slug: 'property-lawyers-in-nashik',
+      eyebrow: 'Property Law · Nashik District, Maharashtra',
+      h1: 'Property Lawyers in Nashik',
+      subtitle: 'Shirsath & Associates — Agricultural & Urban Title Review in Nashik',
+      introParagraphs: [
+        'Property Law practice across Nashik City and agrarian/viticulture talukas (Niphad, Dindori, Sinnar, Baglan, Kalwan, and Igatpuri) is overseen by Adv. Himanshu Sonawane.',
+        'Services span agricultural and urban title due diligence, 7/12 and Ferfar mutation appeals, partition litigation, lease vetting, and immovable property conveyancing.',
+      ],
+      workHeading: 'Scope of Property Work in Nashik',
+      workItems: [
+        'Title scrutiny across 7/12 extracts, 8A holdings, Property Cards, and Ferfar mutation chains.',
+        'Co-owner partition suits, boundary and farm-road (Panand Rasta) disputes, and possession claims.',
+        'Drafting and review of sale agreements, agricultural leases, gift deeds, and release deeds.',
+        'Revenue appeals before Tahsildars, SDOs, and Revenue Authorities across Nashik District.',
+      ],
+      forumHeading: 'Civil & Revenue Property Forums in Nashik',
+      forumParagraph:
+        'Immovable property disputes in Nashik are handled before Civil Courts for declarations, partitions, and injunctions alongside Tahsil and Sub-Divisional revenue offices for mutation and land-record disputes.',
+      recordsHeading: 'Property & Land Records Examined in Nashik',
+      recordsItems: [
+        'Registered sale deeds, partition instruments, wills, and prior index searches.',
+        'Historical 7/12 extracts, consolidation (Tukdabandi) records, and municipal Property Cards.',
+        'Boundary demarcation (Mojani) sheets, bank charge entries, and tenancy leases.',
+      ],
+      locationContextHeading: 'Nashik District Advocate Responsibility',
+      locationContextParagraph:
+        'Adv. Himanshu Sonawane conducts property documentation scrutiny and representation across all 15 Nashik locations.',
+      officeRelationNote:
+        'Consultations coordinate via Pimpalner office (Mobile / WhatsApp: 7887512383).',
+      seoTitle: 'Property Lawyers in Nashik | Shirsath & Associates',
+      seoDescription:
+        'Agricultural and urban property due diligence, partition suits, and title review by Adv. Himanshu Sonawane in Nashik.',
+    },
+
+    // --- NANDURBAR (Adv. Chandan D. Shirsath) ---
+    'criminal-lawyers-in-nandurbar': {
+      slug: 'criminal-lawyers-in-nandurbar',
+      eyebrow: 'Criminal Law · Nandurbar District (Khandesh)',
+      h1: 'Criminal Lawyers in Nandurbar',
+      subtitle: 'Shirsath & Associates — Criminal Defence & Bail in Nandurbar & Khandesh',
+      introParagraphs: [
+        'Criminal Law representation for Nandurbar District and the Khandesh region is overseen by Principal Advocate Adv. Chandan D. Shirsath.',
+        'Matters spanning Nandurbar, Shahada, Taloda, Navapur, Akkalkuwa, and Akrani receive factual scrutiny of FIRs, remand papers, charge sheets, and statutory bail safeguards.',
+      ],
+      workHeading: 'Scope of Criminal Proceedings in Nandurbar',
+      workItems: [
+        'Regular bail and anticipatory bail applications before JMFC and Sessions Courts in Nandurbar and Shahada.',
+        'Criminal trial defence and complaint proceedings across Nandurbar District courts.',
+        'Section 138 Negotiable Instruments Act complaints and statutory notice replies.',
+        'Criminal revisions and appeals arising from magisterial orders across Nandurbar talukas.',
+      ],
+      forumHeading: 'Criminal Court Forums in Nandurbar District',
+      forumParagraph:
+        'Matters arise before the District & Sessions Court at Nandurbar, courts at Shahada and Taloda, and Taluka Magistrate courts serving Navapur, Akkalkuwa, and Akrani in the Khandesh belt.',
+      recordsHeading: 'Criminal Records Reviewed for Nandurbar Matters',
+      recordsItems: [
+        'First Information Report (FIR), arrest memo, and police remand orders.',
+        'Charge sheet, witness statements, and spot or recovery panchnamas.',
+        'Previous bail orders, statutory demand notices, and surety papers.',
+      ],
+      locationContextHeading: 'Nandurbar & Khandesh Advocate Coverage',
+      locationContextParagraph:
+        'Adv. Chandan D. Shirsath oversees criminal matters across all 6 Nandurbar talukas alongside Dhule District from the Pimpalner office.',
+      officeRelationNote:
+        'Main Office: Pimpalner, Tal. Sakri, Dist. Dhule 424306 (Mobile / WhatsApp: 7887512383).',
+      seoTitle: 'Criminal Lawyers in Nandurbar | Shirsath & Associates',
+      seoDescription:
+        'Factual overview of criminal defence and bail advocacy by Adv. Chandan D. Shirsath across Nandurbar and Khandesh.',
+    },
+    'civil-lawyers-in-nandurbar': {
+      slug: 'civil-lawyers-in-nandurbar',
+      eyebrow: 'Civil Law · Nandurbar District (Khandesh)',
+      h1: 'Civil Lawyers in Nandurbar',
+      subtitle: 'Shirsath & Associates — Civil Suits & Recovery Practice in Nandurbar',
+      introParagraphs: [
+        'Civil litigation and documentation across Nandurbar District are handled under Principal Advocate Adv. Chandan D. Shirsath as part of Shirsath & Associates’ Khandesh practice.',
+        'Work encompasses contractual disputes, injunction proceedings, money recovery suits, agricultural credit settlements, and civil appellate representation.',
+      ],
+      workHeading: 'Scope of Civil Practice in Nandurbar',
+      workItems: [
+        'Civil recovery claims, summary suits, and specific performance filings across Nandurbar & Shahada.',
+        'Temporary and permanent injunction applications protecting possession and civil rights.',
+        'Notice drafting and formal replies concerning trade contracts and partnership accounts.',
+        'Execution proceedings and district civil appeals in Nandurbar courts.',
+      ],
+      forumHeading: 'Civil Court Jurisdiction in Nandurbar District',
+      forumParagraph:
+        'Civil actions proceed before Civil Judge (Junior Division) and Civil Judge (Senior Division) courts at Nandurbar, Shahada, Taloda, and Navapur as well as appellate sittings at Nandurbar District Court.',
+      recordsHeading: 'Civil Litigation Records Reviewed',
+      recordsItems: [
+        'Signed trade/agricultural supply contracts, receipts, and written acknowledgements.',
+        'Statutory or contractual legal notices and postal delivery proofs.',
+        'Certified copies of prior pleadings, orders, or civil decrees.',
+      ],
+      locationContextHeading: 'Nandurbar & Khandesh Advocate Coverage',
+      locationContextParagraph:
+        'Adv. Chandan D. Shirsath represents clients across Nandurbar, Shahada, Taloda, Navapur, Akkalkuwa, and Akrani from the Pimpalner, Tal. Sakri office.',
+      officeRelationNote:
+        'Office Hours: 08:00 AM – 7:00 PM, all days (Mobile / WhatsApp: 7887512383).',
+      seoTitle: 'Civil Lawyers in Nandurbar | Shirsath & Associates',
+      seoDescription:
+        'Civil litigation, injunctions, and contractual disputes handled by Adv. Chandan D. Shirsath in Nandurbar District.',
+    },
+    'family-lawyers-in-nandurbar': {
+      slug: 'family-lawyers-in-nandurbar',
+      eyebrow: 'Family Law · Nandurbar District (Khandesh)',
+      h1: 'Family Lawyers in Nandurbar',
+      subtitle: 'Shirsath & Associates — Matrimonial & Maintenance Practice in Nandurbar',
+      introParagraphs: [
+        'Family Law work for Nandurbar District and the Khandesh region is overseen by Adv. Chandan D. Shirsath of Shirsath & Associates.',
+        'The practice handles matrimonial petitions, interim and final maintenance claims, child custody applications, and mediated family settlements with discretion.',
+      ],
+      workHeading: 'Scope of Family Law Work in Nandurbar',
+      workItems: [
+        'Mutual-consent divorce petitions and contested matrimonial proceedings under personal laws.',
+        'Maintenance and alimony claims before competent Civil and Magisterial forums in Nandurbar.',
+        'Child custody, guardianship, and visitation petitions.',
+        'Drafting of structured family settlement memoranda and domestic protection pleadings.',
+      ],
+      forumHeading: 'Family & Matrimonial Forums in Nandurbar',
+      forumParagraph:
+        'Matrimonial and maintenance applications across Nandurbar District proceed before competent Civil Courts, JMFC courts, and Lok Adalat or mediation panels across Shahada, Nandurbar, and Taloda.',
+      recordsHeading: 'Matrimonial & Family Documents Examined',
+      recordsItems: [
+        'Marriage proof, identity records, and residential jurisdiction documentation.',
+        'Financial income and expenditure particulars required during maintenance hearings.',
+        'Earlier correspondence, mediation terms, or maintenance orders.',
+      ],
+      locationContextHeading: 'Nandurbar & Khandesh Advocate Coverage',
+      locationContextParagraph:
+        'Adv. Chandan D. Shirsath coordinates Nandurbar District family matters cleanly alongside nearby Dhule District coverage.',
+      officeRelationNote:
+        'Consultations arrange through Pimpalner, Tal. Sakri, Dist. Dhule 424306 (7887512383).',
+      seoTitle: 'Family Lawyers in Nandurbar | Shirsath & Associates',
+      seoDescription:
+        'Matrimonial, maintenance, and child custody representation by Adv. Chandan D. Shirsath across Nandurbar District.',
+    },
+    'property-lawyers-in-nandurbar': {
+      slug: 'property-lawyers-in-nandurbar',
+      eyebrow: 'Property Law · Nandurbar District (Khandesh)',
+      h1: 'Property Lawyers in Nandurbar',
+      subtitle: 'Shirsath & Associates — Land Revenue, Tribal Transfer Norms & Title in Nandurbar',
+      introParagraphs: [
+        'Property Law practice across Nandurbar District (Nandurbar, Shahada, Taloda, Navapur, Akkalkuwa, and Akrani) is overseen by Adv. Chandan D. Shirsath.',
+        'Given scheduled-area and Maharashtra Land Revenue safeguards in parts of Nandurbar, property matters receive strict statutory scrutiny covering 7/12 extracts, collector permissions, and civil title histories.',
+      ],
+      workHeading: 'Scope of Property & Revenue Work in Nandurbar',
+      workItems: [
+        'Scrutiny of 7/12 extracts, Property Cards, Ferfar entries, and statutory land-transfer restrictions.',
+        'Co-parcener partition suits, title declarations, and agricultural boundary disputes.',
+        'Scheduled-area transfer permission compliance reviews under Maharashtra Land Revenue and restoration laws.',
+        'Drafting and vetting of sale, partition, release, and lease agreements strictly per law.',
+      ],
+      forumHeading: 'Revenue & Civil Forums in Nandurbar District',
+      forumParagraph:
+        'Property disputes in Nandurbar involve Civil Courts for title, partition, and injunction decrees alongside Tahsildar, Sub-Divisional Officer, and Collector revenue authorities administering scheduled-area and mutation compliance.',
+      recordsHeading: 'Nandurbar Property & Revenue Records Examined',
+      recordsItems: [
+        'Registered sale deeds, prior conveyances, family partitions, and release instruments.',
+        'Historical 7/12 extracts, 8A holdings, Ferfar mutation registers, and occupancy class notations.',
+        'Statutory Collector permission orders, demarcation sheets, and tenancy records.',
+      ],
+      locationContextHeading: 'Nandurbar & Khandesh Advocate Coverage',
+      locationContextParagraph:
+        'Adv. Chandan D. Shirsath handles Nandurbar District and Khandesh property litigation and revenue compliance from Pimpalner, Tal. Sakri, Dist. Dhule 424306.',
+      officeRelationNote:
+        'Review appointments coordinate via 7887512383 (Office Hours: 08:00 AM – 7:00 PM).',
+      seoTitle: 'Property Lawyers in Nandurbar | Shirsath & Associates',
+      seoDescription:
+        'Property due diligence, land revenue compliance, and partition suits by Adv. Chandan D. Shirsath in Nandurbar.',
     },
   },
 };

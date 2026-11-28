@@ -121,10 +121,6 @@ async function main() {
   expectedIndexableSet.add('/areas-served/');
   expectedIndexableSet.add('/mr/areas-served/');
 
-  for (const dist of activeDistricts) {
-    expectedIndexableSet.add(`/areas-served/${dist.slug}/`);
-    expectedIndexableSet.add(`/mr/areas-served/${dist.slug}/`);
-  }
   let citywiseLocationPagesCount = 0;
   const locationApprovals = Array.isArray(matrix.locationCoverageApprovals)
     ? matrix.locationCoverageApprovals
@@ -135,9 +131,14 @@ async function main() {
       .map((a) => `${a.district}:${a.location}`)
   );
 
-  for (const dist of pendingDistricts) {
-    expectedNoindexSet.add(`/areas-served/${dist.slug}/`);
-    expectedNoindexSet.add(`/mr/areas-served/${dist.slug}/`);
+  for (const dist of [...activeDistricts, ...pendingDistricts]) {
+    if (dist.approved && dist.editorialStatus === 'published') {
+      expectedIndexableSet.add(`/areas-served/${dist.slug}/`);
+      expectedIndexableSet.add(`/mr/areas-served/${dist.slug}/`);
+    } else {
+      expectedNoindexSet.add(`/areas-served/${dist.slug}/`);
+      expectedNoindexSet.add(`/mr/areas-served/${dist.slug}/`);
+    }
     for (const locSlug of dist.talukas) {
       const enLoc = `/areas-served/${dist.slug}/${locSlug}/`;
       const mrLoc = `/mr/areas-served/${dist.slug}/${locSlug}/`;
@@ -309,9 +310,9 @@ async function main() {
       for (const node of parsedNodes) {
         if (node['@type'] === 'Organization') {
           const addrStr = JSON.stringify(node.address || '');
-          if (/Dhule|धुळे/i.test(addrStr)) {
+          if (!/Pimpalner/i.test(addrStr) || !/424306/.test(addrStr)) {
             dhuleOrgLevelLeakHits += 1;
-            criticalFailures.push(`ORGANIZATION_DEFAULT_DHULE_LEAK: ${routePath}`);
+            criticalFailures.push(`ORGANIZATION_VERIFIED_ADDRESS_MISMATCH: ${routePath}`);
           }
           if (/Advocates|अ‍?ॅडव्होकेट्स/i.test(String(node.name || ''))) {
             obsoleteOrgRenderedHits += 1;
@@ -322,7 +323,7 @@ async function main() {
       if (routeSchemaOk) schemaValidCount += 1;
       else criticalFailures.push(`SCHEMA_ERROR: ${routePath}`);
 
-      // Rendered obsolete brand / chamber checks & footer Dhule check
+      // Rendered obsolete brand / chamber checks & footer multi-district check
       const brandMatches = snap.bodyText.match(OBSOLETE_ORG_REGEX);
       if (brandMatches) {
         obsoleteOrgRenderedHits += brandMatches.length;
@@ -333,9 +334,9 @@ async function main() {
         chamberRenderedHits += chamberMatches.length;
         criticalFailures.push(`CHAMBER_TERM_IN_DOM (${routePath}): ${chamberMatches.join(', ')}`);
       }
-      if (/Dhule|धुळे/i.test(snap.footerText)) {
+      if (!/(?:Dhule|धुळे)/i.test(snap.footerText) || !/(?:Pune|पुणे)/i.test(snap.footerText)) {
         dhuleOrgLevelLeakHits += 1;
-        criticalFailures.push(`DHULE_IN_FOOTER_ORG_IDENTITY: ${routePath}`);
+        criticalFailures.push(`FOOTER_MULTI_DISTRICT_COVERAGE_MISSING: ${routePath}`);
       }
 
       // Reciprocal hreflang record collection for indexable pages
@@ -401,11 +402,15 @@ async function main() {
       criticalFailures.push(`BROKEN_INTERNAL_LINKS: ${brokenInternalLinks.join(' | ')}`);
     }
 
-    // 3. Verify legacy /advocate/ -> /advocates/chandan-shirsath/ 308 & 404 isolation
+    // 3. Verify legacy redirects -> 308 & 404 isolation
     for (const red of [
-      { from: '/advocate/', target: '/advocates/chandan-shirsath/' },
-      { from: '/mr/advocate/', target: '/mr/advocates/chandan-shirsath/' },
-      { from: '/en/advocate/', target: '/advocates/chandan-shirsath/' },
+      { from: '/advocate/', target: '/advocates/chandan-d-shirsath/' },
+      { from: '/mr/advocate/', target: '/mr/advocates/chandan-d-shirsath/' },
+      { from: '/en/advocate/', target: '/advocates/chandan-d-shirsath/' },
+      { from: '/advocates/chandan-shirsath/', target: '/advocates/chandan-d-shirsath/' },
+      { from: '/mr/advocates/chandan-shirsath/', target: '/mr/advocates/chandan-d-shirsath/' },
+      { from: '/areas-served/pune/pune-city/', target: '/areas-served/pune/pune/' },
+      { from: '/mr/areas-served/pune/pune-city/', target: '/mr/areas-served/pune/pune/' },
     ]) {
       const res = await fetch(`${BASE_URL}${red.from}`, { redirect: 'manual' });
       const loc = res.headers.get('location') || '';

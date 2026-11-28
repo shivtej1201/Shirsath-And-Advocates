@@ -6,26 +6,26 @@ import {
   getTeamCoverageSummary,
 } from '@/lib/page-inventory';
 
-describe('US-10A & US-11 Complete Website Page Coverage & Inventory Parity', () => {
-  it('achieves complete EN/MR bilingual parity across all 140 live pages without exposing dummy advocate routes', () => {
+describe('Complete Website Page Coverage & Inventory Parity', () => {
+  it('achieves complete EN/MR bilingual parity across all 152 live indexable pages without dummy slots', () => {
     const inventory = getMasterPageInventory();
     const summary = getPageInventorySummary();
 
     expect(summary.requiredLocalizedRoutes).toBe(summary.implementedLocalizedRoutes);
     expect(summary.missingLocalizedRoutes).toBe(0);
     expect(summary.requiredBilingualSpecs).toBe(summary.implementedBilingualSpecs);
-    // 20 EN + 20 MR core approved pages + 35 EN + 35 MR approved citywise pages = 110
-    expect(summary.indexableLocalizedRoutes).toBe(110);
-    // 3 pending districts*2 (6) + 12 pending practice-location*2 (24) = 30 (dummy advocate routes removed)
-    expect(summary.noindexLocalizedRoutes).toBe(30);
-    expect(summary.allLivePublicUrls).toHaveLength(140);
-    expect(summary.publishedTeamMembersCount).toBe(1);
-    expect(summary.totalTeamSlotsCount).toBe(5);
-    expect(summary.dummyTeamSlotsCount).toBe(4);
+    // 7 static*2 (14) + 3 advocates*2 (6) + 6 practice*2 (12) + 1 areas-served*2 (2)
+    // + 4 districts*2 (8) + 39 citywise locations*2 (78) + 16 practice-location*2 (32) = 152
+    expect(summary.indexableLocalizedRoutes).toBe(152);
+    expect(summary.noindexLocalizedRoutes).toBe(0);
+    expect(summary.allLivePublicUrls).toHaveLength(152);
+    expect(summary.publishedTeamMembersCount).toBe(3);
+    expect(summary.totalTeamSlotsCount).toBe(3);
+    expect(summary.dummyTeamSlotsCount).toBe(0);
     expect(summary.districtCount).toBe(4);
-    expect(summary.verifiedDistrictCount).toBe(1);
+    expect(summary.verifiedDistrictCount).toBe(4);
     expect(summary.plannedLocationsTotalCount).toBe(39);
-    expect(summary.activatedCitywiseLocationsCount).toBe(35);
+    expect(summary.activatedCitywiseLocationsCount).toBe(39);
     expect(summary.nonDhulePendingLocationsCount).toBe(0);
     expect(summary.systemRoutes).toBe(5);
     expect(summary.notRequiredUtilitySpecs).toBe(3);
@@ -33,7 +33,7 @@ describe('US-10A & US-11 Complete Website Page Coverage & Inventory Parity', () 
     const requiredBilingualRows = inventory.filter(
       (item) => item.required && item.type !== 'System / API'
     );
-    expect(requiredBilingualRows).toHaveLength(70);
+    expect(requiredBilingualRows).toHaveLength(76);
     for (const row of requiredBilingualRows) {
       expect(row.exists).toBe(true);
       expect(row.enRoute.startsWith('/')).toBe(true);
@@ -48,15 +48,15 @@ describe('US-10A & US-11 Complete Website Page Coverage & Inventory Parity', () 
     expect(legacyRedirect?.indexable).toBe(false);
   });
 
-  it('tracks all 6 practices × 39 regional nodes in getFullPracticeLocationMatrix', () => {
+  it('tracks all 6 practices × 39 regional nodes and 16 verified Practice × District pages', () => {
     const rows = getFullPracticeLocationMatrix();
     expect(rows).toHaveLength(234);
 
     const indexableRows = rows.filter((r) => r.indexable);
-    expect(indexableRows).toHaveLength(4);
-    expect(indexableRows.every((r) => r.districtSlug === 'dhule' && r.coverageVerified)).toBe(true);
+    expect(indexableRows).toHaveLength(16);
+    expect(indexableRows.every((r) => r.coverageVerified)).toBe(true);
 
     const team = getTeamCoverageSummary();
-    expect(team).toHaveLength(5);
+    expect(team).toHaveLength(3);
   });
 });

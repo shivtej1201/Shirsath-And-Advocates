@@ -291,11 +291,11 @@ describe('seo-content-linter configurable rule engine', () => {
       for (const member of getPublishedTeamMembers(locale)) {
         pushPage(
           `advocates/${member.slug}`,
-          content.seo.pages.advocateProfile.title,
-          content.seo.pages.advocateProfile.description,
+          member.seoTitle ?? content.seo.pages.advocateProfile.title,
+          member.seoDescription ?? content.seo.pages.advocateProfile.description,
           member.name,
-          [content.advocate.pageLead, ...content.advocate.biographyParagraphs].join(' '),
-          [buildAdvocatePersonJsonLd(locale)],
+          [content.advocate.pageLead, ...member.biographyParagraphs].join(' '),
+          [buildAdvocatePersonJsonLd(locale, member.slug ?? undefined)],
           member.name
         );
       }
@@ -454,7 +454,7 @@ describe('seo-content-linter configurable rule engine', () => {
     }
 
     const report = lintSiteSnapshots(snapshots);
-    expect(report.totalPages).toBe(110);
+    expect(report.totalPages).toBe(152);
     expect(report.errors).toEqual([]);
     expect(report.warnings).toEqual([]);
     expect(report.passed).toBe(true);

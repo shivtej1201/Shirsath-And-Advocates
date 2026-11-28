@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('US-10A Four-District Coverage & Practice × District Matrix E2E', () => {
+test.describe('US-10A Four-District Coverage, Advocate Mapping & Practice × District Matrix E2E', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
       window.localStorage.setItem('shirsath_disclaimer_ack_v1', 'accepted');
     });
   });
 
-  test('/areas-served/ and /mr/areas-served/ distinguish verified Dhule vs pending Nashik, Pune & Nandurbar districts', async ({
+  test('/areas-served/ and /mr/areas-served/ cover all four active districts with assigned advocate links', async ({
     page,
     isMobile,
   }) => {
@@ -19,7 +19,13 @@ test.describe('US-10A Four-District Coverage & Practice × District Matrix E2E',
     await expect(main).toContainText('Nashik');
     await expect(main).toContainText('Pune');
     await expect(main).toContainText('Nandurbar');
+    await expect(main).toContainText('Adv. Chandan D. Shirsath');
+    await expect(main).toContainText('Adv. Himanshu Sonawane');
+    await expect(main).toContainText('Adv. Yugandhara Gadage');
     await expect(main.locator('a[href="/areas-served/dhule/"]')).toBeVisible();
+    await expect(main.locator('a[href="/areas-served/nashik/"]')).toBeVisible();
+    await expect(main.locator('a[href="/areas-served/pune/"]')).toBeVisible();
+    await expect(main.locator('a[href="/areas-served/nandurbar/"]')).toBeVisible();
     await expect(main.locator('a[href="/criminal-lawyers-in-dhule/"]')).toBeVisible();
 
     await page.goto('/mr/areas-served/');
@@ -29,73 +35,71 @@ test.describe('US-10A Four-District Coverage & Practice × District Matrix E2E',
     await expect(mrMain).toContainText('पुणे');
     await expect(mrMain).toContainText('नंदुरबार');
     await expect(mrMain.locator('a[href="/mr/areas-served/dhule/"]')).toBeVisible();
+    await expect(mrMain.locator('a[href="/mr/areas-served/nashik/"]')).toBeVisible();
+    await expect(mrMain.locator('a[href="/mr/areas-served/pune/"]')).toBeVisible();
+    await expect(mrMain.locator('a[href="/mr/areas-served/nandurbar/"]')).toBeVisible();
   });
 
-  test('Verified Dhule district emits factual LegalService and links cleanly while Nashik/Pune/Nandurbar stay 200 noindex', async ({
+  test('All four District hubs emit factual LegalService, assigned advocate links/schema, and stay indexable', async ({
     page,
     isMobile,
   }) => {
     test.skip(isMobile, 'Desktop district indexation and schema governance verification');
 
-    for (const dhulePath of ['/areas-served/dhule/', '/mr/areas-served/dhule/']) {
-      const res = await page.goto(dhulePath);
+    for (const item of [
+      { path: '/areas-served/dhule/', district: 'Dhule', advName: 'Adv. Chandan D. Shirsath', advSlug: 'chandan-d-shirsath' },
+      { path: '/mr/areas-served/dhule/', district: 'धुळे', advName: 'अ‍ॅड. चंदन डी. शिरसाठ', advSlug: 'chandan-d-shirsath' },
+      { path: '/areas-served/nashik/', district: 'Nashik', advName: 'Adv. Himanshu Sonawane', advSlug: 'himanshu-sonawane' },
+      { path: '/mr/areas-served/nashik/', district: 'नाशिक', advName: 'अ‍ॅड. हिमांशू सोनवणे', advSlug: 'himanshu-sonawane' },
+      { path: '/areas-served/pune/', district: 'Pune', advName: 'Adv. Yugandhara Gadage', advSlug: 'yugandhara-gadage' },
+      { path: '/mr/areas-served/pune/', district: 'पुणे', advName: 'अ‍ॅड. युगंधरा गाडगे', advSlug: 'yugandhara-gadage' },
+      { path: '/areas-served/nandurbar/', district: 'Nandurbar', advName: 'Adv. Chandan D. Shirsath', advSlug: 'chandan-d-shirsath' },
+      { path: '/mr/areas-served/nandurbar/', district: 'नंदुरबार', advName: 'अ‍ॅड. चंदन डी. शिरसाठ', advSlug: 'chandan-d-shirsath' },
+    ]) {
+      const res = await page.goto(item.path);
       expect(res?.status()).toBe(200);
       const robots = await page.locator('meta[name="robots"]').first().getAttribute('content');
       expect(robots).not.toContain('noindex');
 
+      const prefix = item.path.startsWith('/mr/') ? '/mr' : '';
+      await expect(page.locator('main')).toContainText(item.advName);
+      await expect(page.locator(`main a[href="${prefix}/advocates/${item.advSlug}/"]`).first()).toBeVisible();
+
       const ldText = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(' ');
       expect(ldText).toContain('LegalService');
-      expect(ldText).toContain('Dhule');
-      expect(ldText).not.toMatch(/Pune|Nashik|Nandurbar/i);
-    }
-
-    for (const pendingDistrictPath of [
-      '/areas-served/nashik/',
-      '/areas-served/pune/',
-      '/areas-served/nandurbar/',
-      '/mr/areas-served/nashik/',
-      '/mr/areas-served/pune/',
-      '/mr/areas-served/nandurbar/',
-    ]) {
-      const res = await page.goto(pendingDistrictPath);
-      expect(res?.status()).toBe(200);
-      const robots = await page.locator('meta[name="robots"]').first().getAttribute('content');
-      expect(robots, `noindex required on ${pendingDistrictPath}`).toContain('noindex');
-      const ldText = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(' ');
-      expect(ldText).not.toContain('LegalService');
-      expect(ldText).not.toContain('areaServed');
+      expect(ldText).toContain('areaServed');
+      expect(ldText).toContain(item.district);
+      expect(ldText).toContain(item.advName);
     }
   });
 
-  test('All 4 Dhule Practice × District routes are indexable while 12 pending regional routes remain 200 noindex and taluka doorways stay 404', async ({
+  test('All 16 Practice × District routes are 200 indexable with right advocate mapping while invalid doorways stay 404', async ({
     page,
+    request,
     isMobile,
   }) => {
     test.skip(isMobile, 'Desktop practice-district governance verification');
 
-    for (const slug of [
-      'criminal-lawyers-in-dhule',
-      'civil-lawyers-in-dhule',
-      'family-lawyers-in-dhule',
-      'property-lawyers-in-dhule',
+    for (const check of [
+      { slug: 'criminal-lawyers-in-dhule', adv: 'Adv. Chandan D. Shirsath' },
+      { slug: 'civil-lawyers-in-dhule', adv: 'Adv. Chandan D. Shirsath' },
+      { slug: 'family-lawyers-in-dhule', adv: 'Adv. Chandan D. Shirsath' },
+      { slug: 'property-lawyers-in-dhule', adv: 'Adv. Chandan D. Shirsath' },
+      { slug: 'criminal-lawyers-in-nashik', adv: 'Adv. Himanshu Sonawane' },
+      { slug: 'civil-lawyers-in-pune', adv: 'Adv. Yugandhara Gadage' },
+      { slug: 'property-lawyers-in-nandurbar', adv: 'Adv. Chandan D. Shirsath' },
+      { slug: 'mr/family-lawyers-in-nashik', adv: 'अ‍ॅड. हिमांशू सोनवणे' },
     ]) {
-      const res = await page.goto(`/${slug}/`);
-      expect(res?.status()).toBe(200);
+      const res = await page.goto(`/${check.slug}/`);
+      expect(res?.status(), `HTTP 200 for /${check.slug}/`).toBe(200);
       const robots = await page.locator('meta[name="robots"]').first().getAttribute('content');
       expect(robots).not.toContain('noindex');
+      await expect(page.locator('main')).toContainText(check.adv);
     }
 
-    for (const pendingSlug of [
-      'criminal-lawyers-in-nashik',
-      'civil-lawyers-in-pune',
-      'property-lawyers-in-nandurbar',
-      'mr/family-lawyers-in-nashik',
-    ]) {
-      const res = await page.goto(`/${pendingSlug}/`);
-      expect(res?.status()).toBe(200);
-      const robots = await page.locator('meta[name="robots"]').first().getAttribute('content');
-      expect(robots).toContain('noindex');
-    }
+    const legacyPuneCity = await request.get('/areas-served/pune/pune-city/', { maxRedirects: 0 });
+    expect(legacyPuneCity.status()).toBe(308);
+    expect(legacyPuneCity.headers().location).toMatch(/\/areas-served\/pune\/pune\/$/);
 
     const talukaRes = await page.goto('/criminal-lawyers-in-shirpur/');
     expect(talukaRes?.status()).toBe(404);

@@ -1,7 +1,9 @@
 import Link from 'next/link';
-import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { getContactChannels } from '@/lib/contact-directory';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
+import { buildContextualWhatsAppHref } from '@/lib/whatsapp';
 
 interface ContactDetailsProps {
   content: SiteContent;
@@ -9,29 +11,17 @@ interface ContactDetailsProps {
 
 export function ContactDetails({ content }: ContactDetailsProps) {
   const { locale, office, contact } = content;
+  const channels = getContactChannels(locale);
+  const whatsappHref =
+    channels.whatsapp.enabled && channels.whatsapp.href
+      ? buildContextualWhatsAppHref({
+          baseHref: channels.whatsapp.href,
+          locale,
+          pathname: localizedPath(locale, 'contact'),
+        })
+      : null;
 
-  const items = [
-    {
-      icon: MapPin,
-      label: office.addressLabel,
-      value: office.addressValue,
-    },
-    {
-      icon: Phone,
-      label: office.phoneLabel,
-      value: office.phoneValue,
-    },
-    {
-      icon: Mail,
-      label: office.emailLabel,
-      value: office.emailValue,
-    },
-    {
-      icon: Clock,
-      label: office.timingsLabel,
-      value: office.timingsValue,
-    },
-  ];
+  const isMr = locale === 'mr';
 
   return (
     <aside className="flex flex-col justify-between border-t-2 border-charcoal pt-6">
@@ -45,23 +35,97 @@ export function ContactDetails({ content }: ContactDetailsProps) {
         <div aria-hidden="true" className="mt-4 h-px w-12 bg-gold/75" />
 
         <dl className="mt-7 divide-y divide-charcoal/12 border-y border-charcoal/12">
-          {items.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div key={item.label} className="py-4">
-                <dt className="flex items-center gap-3.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
-                  <Icon
-                    aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-gold-accessible"
-                  />
-                  <span>{item.label}</span>
-                </dt>
-                <dd className="mt-1 pl-[1.875rem] font-sans text-sm leading-relaxed text-charcoal">
-                  {item.value}
-                </dd>
-              </div>
-            );
-          })}
+          <div className="py-4">
+            <dt className="flex items-center gap-3.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
+              <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-accessible" />
+              <span>{office.addressLabel}</span>
+            </dt>
+            <dd className="mt-1 pl-[1.875rem] font-sans text-sm leading-relaxed text-charcoal">
+              {office.addressValue}
+            </dd>
+          </div>
+
+          <div className="py-4">
+            <dt className="flex items-center gap-3.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
+              <Phone aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-accessible" />
+              <span>{office.phoneLabel}</span>
+            </dt>
+            <dd className="mt-1 pl-[1.875rem] font-sans text-sm leading-relaxed text-charcoal">
+              {channels.phoneHref ? (
+                <a
+                  href={channels.phoneHref}
+                  className="inline-flex min-h-[44px] items-center font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                >
+                  {channels.phoneDisplay}
+                </a>
+              ) : (
+                office.phoneValue
+              )}
+            </dd>
+          </div>
+
+          {whatsappHref ? (
+            <div className="py-4">
+              <dt className="flex items-center gap-3.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                <MessageCircle
+                  aria-hidden="true"
+                  className="h-4 w-4 shrink-0 text-gold-accessible"
+                />
+                <span>{content.directConnect.whatsappLabel}</span>
+              </dt>
+              <dd className="mt-1 pl-[1.875rem] font-sans text-sm leading-relaxed text-charcoal">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                >
+                  {isMr
+                    ? `व्हॉट्सअ‍ॅप (${channels.phoneDisplay})`
+                    : `WhatsApp (${channels.phoneDisplay})`}
+                </a>
+              </dd>
+            </div>
+          ) : null}
+
+          {channels.hasVerifiedEmail && channels.emailHref ? (
+            <div className="py-4">
+              <dt className="flex items-center gap-3.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                <Mail aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-accessible" />
+                <span>{office.emailLabel}</span>
+              </dt>
+              <dd className="mt-1 pl-[1.875rem] font-sans text-sm leading-relaxed text-charcoal">
+                <a
+                  href={channels.emailHref}
+                  className="inline-flex min-h-[44px] items-center font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                >
+                  {channels.emailDisplay}
+                </a>
+              </dd>
+            </div>
+          ) : null}
+
+          {office.availabilityLabel && office.availabilityValue ? (
+            <div className="py-4">
+              <dt className="flex items-center gap-3.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                <Clock aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-accessible" />
+                <span>{office.availabilityLabel}</span>
+              </dt>
+              <dd className="mt-1 pl-[1.875rem] font-sans text-sm leading-relaxed text-charcoal">
+                {office.availabilityValue}
+              </dd>
+            </div>
+          ) : null}
+
+          <div className="py-4">
+            <dt className="flex items-center gap-3.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
+              <Clock aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-accessible" />
+              <span>{office.timingsLabel}</span>
+            </dt>
+            <dd className="mt-1 pl-[1.875rem] font-sans text-sm leading-relaxed text-charcoal">
+              {office.timingsValue}
+            </dd>
+          </div>
         </dl>
       </div>
 

@@ -215,12 +215,12 @@ export default async function PracticeDetailPage({
 
             <div className="border-t border-charcoal/14 pt-6">
               <h2 className="font-serif text-xl font-medium text-charcoal">
-                {locale === 'mr' ? 'सक्रिय न्यायिक कार्यक्षेत्र' : 'Verified District Coverage'}
+                {locale === 'mr' ? 'जिल्हा कार्यक्षेत्र व अधिवक्ता समन्वय' : 'District Coverage & Counsel'}
               </h2>
               <p className="mt-2 font-sans text-xs leading-relaxed text-muted">
                 {locale === 'mr'
-                  ? 'शिरसाठ अँड असोसिएट्सच्या चार-जिल्हा कार्यरचनेअंतर्गत प्रमाणित सक्रिय जिल्ह्यात हाताळले जाणारे विधी कामकाज.'
-                  : 'Delivered through Shirsath & Associates within verified active district coverage across Maharashtra.'}
+                  ? 'धुळे व नंदुरबार (अ‍ॅड. चंदन डी. शिरसाठ), नाशिक (अ‍ॅड. हिमांशू सोनवणे) आणि पुणे (अ‍ॅड. युगंधरा गाडगे) जिल्ह्यांमध्ये कार्यक्षेत्र.'
+                  : 'Covered across Dhule & Nandurbar (Adv. Chandan D. Shirsath), Nashik (Adv. Himanshu Sonawane), and Pune (Adv. Yugandhara Gadage).'}
               </p>
               <div className="mt-3 flex flex-col gap-1">
                 {regionalEntries.map((entry) => (
@@ -259,7 +259,7 @@ export default async function PracticeDetailPage({
                   {practice.advocatesLinkLabel}
                 </Link>
                 <Link
-                  href={localizedPath(locale, 'advocates/chandan-shirsath')}
+                  href={localizedPath(locale, 'advocates/chandan-d-shirsath')}
                   className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
                 >
                   {content.home.advocateLinkLabel}

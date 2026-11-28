@@ -1,15 +1,106 @@
 import { expect, test } from '@playwright/test';
 
 const REPRESENTATIVE_CITYWISE_ROUTES = [
-  { en: '/areas-served/nashik/nashik/', mr: '/mr/areas-served/nashik/nashik/', district: 'Nashik', nameEn: 'Nashik', nameMr: 'नाशिक' },
-  { en: '/areas-served/nashik/malegaon/', mr: '/mr/areas-served/nashik/malegaon/', district: 'Nashik', nameEn: 'Malegaon', nameMr: 'मालेगाव' },
-  { en: '/areas-served/nashik/trimbakeshwar/', mr: '/mr/areas-served/nashik/trimbakeshwar/', district: 'Nashik', nameEn: 'Trimbakeshwar', nameMr: 'त्र्यंबकेश्वर' },
-  { en: '/areas-served/pune/pune/', mr: '/mr/areas-served/pune/pune/', district: 'Pune', nameEn: 'Pune', nameMr: 'पुणे' },
-  { en: '/areas-served/pune/haveli/', mr: '/mr/areas-served/pune/haveli/', district: 'Pune', nameEn: 'Haveli', nameMr: 'हवेली' },
-  { en: '/areas-served/pune/baramati/', mr: '/mr/areas-served/pune/baramati/', district: 'Pune', nameEn: 'Baramati', nameMr: 'बारामती' },
-  { en: '/areas-served/nandurbar/nandurbar/', mr: '/mr/areas-served/nandurbar/nandurbar/', district: 'Nandurbar', nameEn: 'Nandurbar', nameMr: 'नंदुरबार' },
-  { en: '/areas-served/nandurbar/shahada/', mr: '/mr/areas-served/nandurbar/shahada/', district: 'Nandurbar', nameEn: 'Shahada', nameMr: 'शहादा' },
-  { en: '/areas-served/nandurbar/akrani/', mr: '/mr/areas-served/nandurbar/akrani/', district: 'Nandurbar', nameEn: 'Akrani', nameMr: 'अक्राणी' },
+  {
+    en: '/areas-served/dhule/sakri/',
+    mr: '/mr/areas-served/dhule/sakri/',
+    district: 'Dhule',
+    nameEn: 'Sakri',
+    nameMr: 'साक्री',
+    advEn: 'Adv. Chandan D. Shirsath',
+    advMr: 'अ‍ॅड. चंदन डी. शिरसाठ',
+    advSlug: 'chandan-d-shirsath',
+  },
+  {
+    en: '/areas-served/nashik/nashik/',
+    mr: '/mr/areas-served/nashik/nashik/',
+    district: 'Nashik',
+    nameEn: 'Nashik',
+    nameMr: 'नाशिक',
+    advEn: 'Adv. Himanshu Sonawane',
+    advMr: 'अ‍ॅड. हिमांशू सोनवणे',
+    advSlug: 'himanshu-sonawane',
+  },
+  {
+    en: '/areas-served/nashik/malegaon/',
+    mr: '/mr/areas-served/nashik/malegaon/',
+    district: 'Nashik',
+    nameEn: 'Malegaon',
+    nameMr: 'मालेगाव',
+    advEn: 'Adv. Himanshu Sonawane',
+    advMr: 'अ‍ॅड. हिमांशू सोनवणे',
+    advSlug: 'himanshu-sonawane',
+  },
+  {
+    en: '/areas-served/nashik/trimbakeshwar/',
+    mr: '/mr/areas-served/nashik/trimbakeshwar/',
+    district: 'Nashik',
+    nameEn: 'Trimbakeshwar',
+    nameMr: 'त्र्यंबकेश्वर',
+    advEn: 'Adv. Himanshu Sonawane',
+    advMr: 'अ‍ॅड. हिमांशू सोनवणे',
+    advSlug: 'himanshu-sonawane',
+  },
+  {
+    en: '/areas-served/pune/pune/',
+    mr: '/mr/areas-served/pune/pune/',
+    district: 'Pune',
+    nameEn: 'Pune',
+    nameMr: 'पुणे',
+    advEn: 'Adv. Yugandhara Gadage',
+    advMr: 'अ‍ॅड. युगंधरा गाडगे',
+    advSlug: 'yugandhara-gadage',
+  },
+  {
+    en: '/areas-served/pune/haveli/',
+    mr: '/mr/areas-served/pune/haveli/',
+    district: 'Pune',
+    nameEn: 'Haveli',
+    nameMr: 'हवेली',
+    advEn: 'Adv. Yugandhara Gadage',
+    advMr: 'अ‍ॅड. युगंधरा गाडगे',
+    advSlug: 'yugandhara-gadage',
+  },
+  {
+    en: '/areas-served/pune/baramati/',
+    mr: '/mr/areas-served/pune/baramati/',
+    district: 'Pune',
+    nameEn: 'Baramati',
+    nameMr: 'बारामती',
+    advEn: 'Adv. Yugandhara Gadage',
+    advMr: 'अ‍ॅड. युगंधरा गाडगे',
+    advSlug: 'yugandhara-gadage',
+  },
+  {
+    en: '/areas-served/nandurbar/nandurbar/',
+    mr: '/mr/areas-served/nandurbar/nandurbar/',
+    district: 'Nandurbar',
+    nameEn: 'Nandurbar',
+    nameMr: 'नंदुरबार',
+    advEn: 'Adv. Chandan D. Shirsath',
+    advMr: 'अ‍ॅड. चंदन डी. शिरसाठ',
+    advSlug: 'chandan-d-shirsath',
+  },
+  {
+    en: '/areas-served/nandurbar/shahada/',
+    mr: '/mr/areas-served/nandurbar/shahada/',
+    district: 'Nandurbar',
+    nameEn: 'Shahada',
+    nameMr: 'शहादा',
+    advEn: 'Adv. Chandan D. Shirsath',
+    advMr: 'अ‍ॅड. चंदन डी. शिरसाठ',
+    advSlug: 'chandan-d-shirsath',
+  },
+  {
+    en: '/areas-served/nandurbar/akrani/',
+    mr: '/mr/areas-served/nandurbar/akrani/',
+    district: 'Nandurbar',
+    nameEn: 'Akrani',
+    nameMr: 'अक्राणी',
+    advEn: 'Adv. Chandan D. Shirsath',
+    advMr: 'अ‍ॅड. चंदन डी. शिरसाठ',
+    advSlug: 'chandan-d-shirsath',
+  },
 ];
 
 test.describe('US-11 City/Taluka-Wise Location Pages & Internal Hierarchy', () => {
@@ -19,16 +110,22 @@ test.describe('US-11 City/Taluka-Wise Location Pages & Internal Hierarchy', () =
     });
   });
 
-  test('Areas Served -> District Hub -> City/Taluka internal linking hierarchy covers all 35 non-Dhule locations cleanly', async ({
+  test('Areas Served -> District Hub -> City/Taluka internal linking hierarchy covers all 39 locations across 4 districts cleanly', async ({
     page,
     isMobile,
   }) => {
     test.skip(isMobile, 'Desktop internal link hierarchy verification');
 
     await page.goto('/areas-served/');
+    await expect(page.locator('main a[href="/areas-served/dhule/"]')).toBeVisible();
     await expect(page.locator('main a[href="/areas-served/nashik/"]')).toBeVisible();
     await expect(page.locator('main a[href="/areas-served/pune/"]')).toBeVisible();
     await expect(page.locator('main a[href="/areas-served/nandurbar/"]')).toBeVisible();
+
+    await page.goto('/areas-served/dhule/');
+    expect(
+      await page.locator('main a[href^="/areas-served/dhule/"]').count()
+    ).toBe(4);
 
     await page.goto('/areas-served/nashik/');
     expect(
@@ -46,7 +143,7 @@ test.describe('US-11 City/Taluka-Wise Location Pages & Internal Hierarchy', () =
     ).toBe(6);
   });
 
-  test('Representative EN & MR city/taluka pages pass 200 status, indexability, sitemap inclusion, breadcrumbs, Service/LegalService JSON-LD, and Quick Contact isolation', async ({
+  test('Representative EN & MR city/taluka pages pass 200 status, indexability, sitemap inclusion, advocate mapping, JSON-LD, and contextual Direct Connect', async ({
     page,
     request,
     isMobile,
@@ -60,8 +157,9 @@ test.describe('US-11 City/Taluka-Wise Location Pages & Internal Hierarchy', () =
       expect(enRes?.status()).toBe(200);
       await expect(page.locator('html')).toHaveAttribute('lang', 'en-IN');
       await expect(page.locator('h1')).toContainText(item.nameEn);
-      await expect(page.locator('main')).toContainText('Verified Location Coverage');
-      await expect(page.locator('main a[href="/practice/criminal-law/"]')).toBeVisible();
+      await expect(page.locator('main')).toContainText(item.advEn);
+      await expect(page.locator(`main a[href="/advocates/${item.advSlug}/"]`).first()).toBeVisible();
+      await expect(page.locator('main a[href="/practice/criminal-law/"]').first()).toBeVisible();
       await expect(page.locator('main nav[aria-label="Breadcrumb"]')).toContainText(item.district);
 
       const enRobots = await page.locator('meta[name="robots"]').first().getAttribute('content');
@@ -75,30 +173,33 @@ test.describe('US-11 City/Taluka-Wise Location Pages & Internal Hierarchy', () =
         ' '
       );
       expect(enLd).toContain('WebPage');
-      expect(enLd).toContain('Service');
       expect(enLd).toContain('LegalService');
       expect(enLd).toContain('areaServed');
-      expect(enLd).not.toContain('"Person"');
+      expect(enLd).toContain(item.advEn);
+      expect(enLd).not.toMatch(/\b(John|Sunny|Shiva|Modi)\b/);
       expect(sitemapXml).toContain(item.en);
 
       const mrRes = await page.goto(item.mr);
       expect(mrRes?.status()).toBe(200);
       await expect(page.locator('html')).toHaveAttribute('lang', 'mr-IN');
       await expect(page.locator('h1')).toContainText(item.nameMr);
-      await expect(page.locator('main')).toContainText('सक्रिय कायदेशीर कार्यक्षेत्र नोंद');
+      await expect(page.locator('main')).toContainText(item.advMr);
+      await expect(page.locator(`main a[href="/mr/advocates/${item.advSlug}/"]`).first()).toBeVisible();
       const mrRobots = await page.locator('meta[name="robots"]').first().getAttribute('content');
       expect(mrRobots).toContain('index');
       expect(mrRobots).not.toContain('noindex');
       expect(sitemapXml).toContain(item.mr);
     }
 
-    // Direct Connect on activated location keeps unverified links disabled cleanly
+    // Direct Connect on city/taluka page pre-fills contextual neutral message for that location
     await page.goto('/areas-served/nashik/malegaon/');
     await page.getByRole('button', { name: 'Direct Connect' }).click();
     const dcMenu = page.locator('#direct-connect-menu');
     await expect(dcMenu).toBeVisible();
     await expect(dcMenu).toContainText('does not by itself create an advocate-client relationship');
-    await expect(dcMenu.locator('a[href*="wa.me"]')).toHaveCount(0);
+    const waHref = await dcMenu.locator('a[data-direct-connect-action="whatsapp"]').getAttribute('href');
+    expect(waHref).toMatch(/^https:\/\/wa\.me\/917887512383\?text=/);
+    expect(new URL(waHref!).searchParams.get('text')).toContain('Malegaon');
     await expect(dcMenu.locator('a[href^="mailto:"]')).toHaveCount(0);
     await page.keyboard.press('Escape');
 

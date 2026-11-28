@@ -1,13 +1,14 @@
 /**
  * Final Location Mapping, Content, SEO & UI/UX Quality Audit.
  *
- * Audits the built Next.js application in real Chromium across all 110 indexable routes,
- * 30 non-indexed directory routes, 8 removed dummy advocate paths (404), source files,
- * desktop & mobile responsive viewports, bilingual EN/MR parity, and zero obsolete copy.
+ * Audits the built Next.js application in real Chromium across all 152 indexable routes
+ * (76 EN + 76 MR), all 8 removed dummy advocate paths (404), source files,
+ * desktop & mobile responsive viewports, bilingual EN/MR parity, advocate mapping,
+ * owner office facts, and zero obsolete copy.
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import { execSync, spawn } from 'node:child_process';
 import { chromium } from '@playwright/test';
 
 const PORT = Number(process.env.FINAL_AUDIT_PORT || 3069);
@@ -29,19 +30,11 @@ const OBSOLETE_PUBLIC_PATTERNS = [
   { id: 'seo_debug_indexation', regex: /\bIndexation\s+Status\b|Included\s+in\s+sitemap\.xml|साइटमॅप\s*\(sitemap\.xml\)\s*मध्ये\s+समाविष्ट/i },
   { id: 'sakri_doubled', regex: /Sakri\s*\(Planned|Shirpur\s*\(Planned|Shindkheda\s*\(Planned/i },
   { id: 'dhule_only_claim', regex: /only\s+Dhule\s+District\s+carries\s+active\s+verified|केवळ\s+धुळे\s+जिल्ह्याची\s+सेवा\s+प्रमाणित/i },
-  { id: 'obsolete_brand', regex: /Shirsath\s*(?:&|and)\s*Advocates?|Shirsath\s*Advocates?\b|शिरसाठ\s*(?:&|अँड|आणि)\s*अ‍?ॅ?डव्होकेट्स?/i },
+  { id: 'obsolete_brand', regex: /Shirsath\s*(?:&|and)\s*Advocates?|Shirsath\s*Advocates?\b|शिरसाठ\s*(?:&|अँड|आणि)\s*अ‍?ॅडव्होकेट्स?/i },
   { id: 'chamber_term', regex: /\bchambers?\b|चेंबर/i },
   { id: 'frame_placeholder', regex: /frame\s+placeholder/i },
   { id: 'obsolete_quick_contact', regex: /\bQuick\s*(?:Contact|Connect)\b|त्वरित\s+संपर्क/i },
-];
-
-const PENDING_DISTRICT_ROUTES = [
-  '/areas-served/nashik/',
-  '/areas-served/pune/',
-  '/areas-served/nandurbar/',
-  '/mr/areas-served/nashik/',
-  '/mr/areas-served/pune/',
-  '/mr/areas-served/nandurbar/',
+  { id: 'office_24_7_claim', regex: /Office\s+available\s+24\/7|कार्यालय\s+२४\/७\s+सुरू/i },
 ];
 
 const DISTRICT_LABELS = {
@@ -51,6 +44,13 @@ const DISTRICT_LABELS = {
   nandurbar: { en: 'Nandurbar', mr: 'नंदुरबार' },
 };
 
+const DISTRICT_ADVOCATE = {
+  dhule: { en: 'Adv. Chandan D. Shirsath', mr: 'अ‍ॅड. चंदन डी. शिरसाठ', slug: 'chandan-d-shirsath' },
+  nandurbar: { en: 'Adv. Chandan D. Shirsath', mr: 'अ‍ॅड. चंदन डी. शिरसाठ', slug: 'chandan-d-shirsath' },
+  nashik: { en: 'Adv. Himanshu Sonawane', mr: 'अ‍ॅड. हिमांशू सोनवणे', slug: 'himanshu-sonawane' },
+  pune: { en: 'Adv. Yugandhara Gadage', mr: 'अ‍ॅड. युगंधरा गाडगे', slug: 'yugandhara-gadage' },
+};
+
 const RESPONSIVE_ROUTES = [
   '/',
   '/mr/',
@@ -58,11 +58,15 @@ const RESPONSIVE_ROUTES = [
   '/mr/about/',
   '/advocates/',
   '/mr/advocates/',
+  '/advocates/chandan-d-shirsath/',
+  '/advocates/himanshu-sonawane/',
+  '/advocates/yugandhara-gadage/',
   '/office/',
   '/mr/office/',
   '/areas-served/',
   '/mr/areas-served/',
   '/areas-served/dhule/',
+  '/areas-served/dhule/sakri/',
   '/areas-served/nashik/nashik/',
   '/mr/areas-served/nashik/nashik/',
   '/areas-served/pune/pune/',
@@ -84,10 +88,10 @@ async function waitForServer(url, timeoutMs = 45000) {
 }
 
 function stopServerProcess(server) {
-  if (!server) return;
+  if (!server?.pid) return;
   try {
-    if (process.platform === 'win32' && server.pid) {
-      spawn('taskkill', ['/pid', String(server.pid), '/T', '/F'], { stdio: 'ignore' });
+    if (process.platform === 'win32') {
+      execSync(`taskkill /PID ${server.pid} /T /F`, { stdio: 'ignore' });
     } else {
       server.kill('SIGTERM');
     }
@@ -148,6 +152,10 @@ async function main() {
       normalizePath(new URL(m[1].trim()).pathname)
     );
 
+    if (sitemapPaths.length !== 152) {
+      criticalFailures.push(`SITEMAP_COUNT_MISMATCH: expected 152, got ${sitemapPaths.length}`);
+    }
+
     // 1. Source hygiene scan (production UI/content/emails)
     let sourceDummyHits = 0;
     let sourceObsoleteBrandHits = 0;
@@ -187,7 +195,7 @@ async function main() {
     let brokenInternalLinks = 0;
     const linkStatusCache = new Map();
 
-    // 2. Audit ALL 110 sitemap URLs
+    // 2. Audit ALL 152 sitemap URLs
     for (const urlPath of sitemapPaths) {
       const isMr = urlPath === '/mr/' || urlPath.startsWith('/mr/');
       const res = await page.goto(`${BASE_URL}${urlPath}`, { waitUntil: 'domcontentloaded' });
@@ -214,6 +222,10 @@ async function main() {
           (a) => a.getAttribute('href') || ''
         ),
       }));
+
+      if (/\bnoindex\b/i.test(snap.robots)) {
+        criticalFailures.push(`SITEMAP_URL_HAS_NOINDEX: ${urlPath}`);
+      }
 
       // Language parity check
       if (isMr) {
@@ -245,7 +257,7 @@ async function main() {
         criticalFailures.push(`DUMMY_ADVOCATE_LEAK_ON_PAGE: ${urlPath}`);
       }
 
-      // Obsolete placeholder / dev scaffolding leaks on activated pages
+      // Obsolete placeholder / dev scaffolding leaks
       for (const pat of OBSOLETE_PUBLIC_PATTERNS) {
         if (pat.regex.test(snap.bodyText) || pat.regex.test(snap.title) || pat.regex.test(snap.description)) {
           obsoleteCopyViolations += 1;
@@ -253,23 +265,31 @@ async function main() {
         }
       }
 
-      // Parent district mapping check on citywise pages
-      const cityMatch = urlPath.match(/^\/(?:mr\/)?areas-served\/(nashik|pune|nandurbar)\/([^/]+)\/$/);
-      if (cityMatch) {
-        const [, distSlug, locSlug] = cityMatch;
+      // District hub and city/taluka advocate mapping checks across all 4 districts
+      const distOrCityMatch = urlPath.match(
+        /^\/(?:mr\/)?areas-served\/(dhule|nashik|pune|nandurbar)\/(?:([^/]+)\/)?$/
+      );
+      if (distOrCityMatch) {
+        const [, distSlug, locSlug] = distOrCityMatch;
         const expectedDistrictName = DISTRICT_LABELS[distSlug][isMr ? 'mr' : 'en'];
-        const approval = locationApprovals.get(`${distSlug}:${locSlug}`);
-        if (!approval || !approval.approvedForIndexing) {
-          mappingViolations += 1;
-          criticalFailures.push(`UNAPPROVED_CITY_IN_SITEMAP: ${urlPath}`);
+        const expectedAdv = DISTRICT_ADVOCATE[distSlug];
+        const expectedAdvName = isMr ? expectedAdv.mr : expectedAdv.en;
+
+        if (locSlug) {
+          const approval = locationApprovals.get(`${distSlug}:${locSlug}`);
+          if (!approval || !approval.approvedForIndexing) {
+            mappingViolations += 1;
+            criticalFailures.push(`UNAPPROVED_CITY_IN_SITEMAP: ${urlPath}`);
+          }
         }
-        if (!snap.breadcrumbText.includes(expectedDistrictName) || !joinedLd.includes(expectedDistrictName)) {
+        if (
+          !snap.breadcrumbText.includes(expectedDistrictName) ||
+          !joinedLd.includes(expectedDistrictName) ||
+          !snap.mainText.includes(expectedAdvName) ||
+          !joinedLd.includes(expectedAdvName)
+        ) {
           mappingViolations += 1;
-          criticalFailures.push(`PARENT_DISTRICT_MISMATCH (${distSlug}): ${urlPath}`);
-        }
-        if (/"@type"\s*:\s*"Person"/i.test(joinedLd)) {
-          dummyDomLeaks += 1;
-          criticalFailures.push(`CITYWISE_UNEXPECTED_PERSON_LD: ${urlPath}`);
+          criticalFailures.push(`DISTRICT_OR_ADVOCATE_MISMATCH (${distSlug}): ${urlPath}`);
         }
       }
 
@@ -307,21 +327,7 @@ async function main() {
       }
     }
 
-    // 3. Verify pending district hubs stay 200 noindex and clean
-    for (const distPath of PENDING_DISTRICT_ROUTES) {
-      const res = await page.goto(`${BASE_URL}${distPath}`, { waitUntil: 'domcontentloaded' });
-      const robots = (await page.locator('meta[name="robots"]').first().getAttribute('content')) || '';
-      const bodyText = (await page.locator('body').innerText()).trim();
-      if ((res?.status() ?? 0) !== 200 || !/\bnoindex\b/i.test(robots)) {
-        criticalFailures.push(`DISTRICT_HUB_NOINDEX_FAIL: ${distPath}`);
-      }
-      if (DUMMY_NAMES_REGEX.test(bodyText)) {
-        dummyDomLeaks += 1;
-        criticalFailures.push(`DUMMY_NAME_IN_DISTRICT_HUB: ${distPath}`);
-      }
-    }
-
-    // 4. Verify all 8 removed dummy advocate routes strictly return 404
+    // 3. Verify all 8 removed dummy advocate routes strictly return 404
     let removedDummyRoutes404 = 0;
     for (const slug of DUMMY_SLUGS) {
       for (const path404 of [`/advocates/${slug}/`, `/mr/advocates/${slug}/`]) {
@@ -334,7 +340,7 @@ async function main() {
       }
     }
 
-    // 5. Responsive overflow checks across 320px, 375px, 414px mobile & 1280px desktop
+    // 4. Responsive overflow checks across 320px, 375px, 414px mobile & 1280px desktop
     let responsiveOverflowCount = 0;
     for (const width of [320, 375, 414, 1280]) {
       await page.setViewportSize({ width, height: 844 });

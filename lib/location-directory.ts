@@ -2,7 +2,7 @@ import matrix from '@/content/approval-matrix.json';
 import { areasServedEn, type AreasServedContent, type DistrictLocalizedCopy } from '@/content/locations/en';
 import { areasServedMr } from '@/content/locations/mr';
 import {
-  ALL_NON_DHULE_LOCATION_SEEDS,
+  ALL_LOCATION_SEEDS,
   SERVICE_LOCATION_UI,
   type LocationFaqItem,
   type ServiceLocationUiCopy,
@@ -292,14 +292,14 @@ export function getAllServiceLocations(): ServiceLocation[] {
   const coverages = matrix.coverages as AdvocateCoverage[];
   const approvals = getLocationCoverageApprovals();
 
-  cachedServiceLocations = ALL_NON_DHULE_LOCATION_SEEDS.map((seed) => {
+  cachedServiceLocations = ALL_LOCATION_SEEDS.map((seed) => {
     const districtRecord = getDistrictRecordBySlug(seed.districtSlug);
     const locationApproval = approvals.find(
       (item) => item.district === seed.districtSlug && item.location === seed.slug
     );
     const evaluation = evaluateServiceLocationIndexability({
       seed,
-      peerSeeds: ALL_NON_DHULE_LOCATION_SEEDS,
+      peerSeeds: ALL_LOCATION_SEEDS,
       districtRecord,
       locationApproval,
       coverages,

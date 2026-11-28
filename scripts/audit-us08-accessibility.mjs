@@ -79,7 +79,7 @@ async function main() {
       (m) => new URL(m[1].trim()).pathname
     );
 
-    const routesToAudit = [...indexablePaths, '/areas-served/pune/'];
+    const routesToAudit = indexablePaths;
 
     const browser = await chromium.launch({ headless: true });
     const desktopCtx = await browser.newContext({ viewport: { width: 1280, height: 800 } });

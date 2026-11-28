@@ -32,7 +32,7 @@ export interface PageEntityAuditInput {
 }
 
 const FORBIDDEN_UNVERIFIED_SCHEMA_PATTERN =
-  /(?:AggregateRating|"Review"|"@type"\s*:\s*"(?:Award|Rating)"|"telephone"|"email"|"openingHours"|"streetAddress"|"postalCode"|"hasCredential")/i;
+  /(?:AggregateRating|"Review"|"@type"\s*:\s*"(?:Award|Rating)"|"hasCredential")/i;
 
 const DISALLOWED_SAME_AS_DOMAIN_PATTERN =
   /(?:facebook\.com|instagram\.com|linkedin\.com|x\.com|twitter\.com|youtube\.com|justdial\.com|indiamart\.com|lawrato\.com|sulekha\.com)/i;
@@ -140,7 +140,16 @@ export function validatePageEntityConsistency(
       code: 'UNVERIFIED_OR_PROHIBITED_SCHEMA_FIELD',
       severity: 'critical',
       routePath,
-      message: 'JSON-LD exposes unverified credential, contact, or prohibited rating/award field.',
+      message: 'JSON-LD exposes unverified credential or prohibited rating/award field.',
+    });
+  }
+
+  if (!model.contact.email && /"email"\s*:/i.test(serializedGraph)) {
+    issues.push({
+      code: 'UNVERIFIED_OR_PROHIBITED_SCHEMA_FIELD',
+      severity: 'critical',
+      routePath,
+      message: 'JSON-LD must not emit email when no verified official email exists.',
     });
   }
 
@@ -345,7 +354,12 @@ export function validatePageEntityConsistency(
           });
         }
       }
-      if (model.verifiedLocations.length > 0 && !/(?:dhule|धुळे)/i.test(areaServedText)) {
+      if (
+        model.verifiedLocations.length > 0 &&
+        !/(?:dhule|nandurbar|nashik|pune|maharashtra|धुळे|नंदुरबार|नाशिक|पुणे|महाराष्ट्र)/i.test(
+          areaServedText
+        )
+      ) {
         issues.push({
           code: 'MISSING_VERIFIED_DISTRICT_IN_AREA_SERVED',
           severity: 'critical',

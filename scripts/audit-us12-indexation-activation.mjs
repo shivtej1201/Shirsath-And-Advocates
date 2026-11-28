@@ -10,14 +10,22 @@ const SKIP_SERVER_SPAWN = Boolean(process.env.US12_BASE_URL);
 const ACK_STORAGE_KEY = 'shirsath_disclaimer_ack_v1';
 
 const DUMMY_ADVOCATE_SLUGS = ['john', 'sunny', 'shiva', 'modi'];
-const PENDING_DISTRICT_ROUTES = [
+const ACTIVE_DISTRICT_ROUTES = [
+  '/areas-served/dhule/',
   '/areas-served/nashik/',
   '/areas-served/pune/',
   '/areas-served/nandurbar/',
+  '/mr/areas-served/dhule/',
   '/mr/areas-served/nashik/',
   '/mr/areas-served/pune/',
   '/mr/areas-served/nandurbar/',
 ];
+const DISTRICT_ADVOCATES = {
+  dhule: { en: 'Adv. Chandan D. Shirsath', mr: 'अ‍ॅड. चंदन डी. शिरसाठ' },
+  nandurbar: { en: 'Adv. Chandan D. Shirsath', mr: 'अ‍ॅड. चंदन डी. शिरसाठ' },
+  nashik: { en: 'Adv. Himanshu Sonawane', mr: 'अ‍ॅड. हिमांशू सोनवणे' },
+  pune: { en: 'Adv. Yugandhara Gadage', mr: 'अ‍ॅड. युगंधरा गाडगे' },
+};
 const FAKE_ADVOCATE_REGEX =
   /\b(?:John|Sunny|Shiva|Modi)\b|(?:^|[^\u0900-\u097F])(?:जॉन|सनी|शिवा|मोदी)(?=$|[^\u0900-\u097F])|Bar Council of Maharashtra Registration No\./i;
 const PROHIBITED_TERMS_REGEX =
@@ -78,7 +86,6 @@ async function main() {
 
   const citywisePlan = [];
   for (const dist of matrix.districts) {
-    if (dist.slug === 'dhule') continue;
     for (const locSlug of dist.talukas) {
       const approval = approvalByKey.get(`${dist.slug}:${locSlug}`);
       const expectedIndexable = Boolean(
@@ -146,7 +153,7 @@ async function main() {
     const hubRoutesToDiscover = [
       '/areas-served/',
       '/mr/areas-served/',
-      ...PENDING_DISTRICT_ROUTES,
+      ...ACTIVE_DISTRICT_ROUTES,
     ];
     for (const hubRoute of hubRoutesToDiscover) {
       await page.goto(`${BASE_URL}${hubRoute}`, { waitUntil: 'domcontentloaded' });
@@ -170,12 +177,14 @@ async function main() {
     const mrDescs = new Set();
     const mrH1s = new Set();
 
-    // Crawl all 70 citywise URLs (35 EN + 35 MR)
+    // Crawl all 78 citywise URLs (39 EN + 39 MR across all 4 districts)
     for (const item of citywisePlan) {
+      const adv = DISTRICT_ADVOCATES[item.district];
       for (const locale of ['EN', 'MR']) {
         const urlPath = locale === 'EN' ? item.enUrl : item.mrUrl;
         const altEnUrl = item.enUrl;
         const altMrUrl = item.mrUrl;
+        const expectedAdvName = locale === 'EN' ? adv.en : adv.mr;
 
         const res = await page.goto(`${BASE_URL}${urlPath}`, { waitUntil: 'domcontentloaded' });
         const httpStatus = res?.status() ?? 0;
@@ -253,7 +262,7 @@ async function main() {
               if (node && typeof node === 'object') parsedNodes.push(node);
             }
           } catch {
-            // caught via missing schemaTypes below
+            // caught below
           }
         }
         const schemaTypes = Array.from(
@@ -268,7 +277,8 @@ async function main() {
         const fakeAdvocateLeak =
           FAKE_ADVOCATE_REGEX.test(snap.mainText) ||
           FAKE_ADVOCATE_REGEX.test(joinedLd) ||
-          parsedNodes.some((n) => n['@type'] === 'Person');
+          !snap.mainText.includes(expectedAdvName) ||
+          !joinedLd.includes(expectedAdvName);
 
         const prohibitedHit =
           PROHIBITED_TERMS_REGEX.test(snap.title) ||
@@ -278,7 +288,7 @@ async function main() {
         const compliancePass =
           !fakeAdvocateLeak &&
           !prohibitedHit &&
-          !/AggregateRating|"telephone"|"email"|"openingHours"/i.test(joinedLd) &&
+          !/AggregateRating|"email"|"hasCredential"/i.test(joinedLd) &&
           !snap.mainText.includes('Planned / Pending Verification') &&
           !snap.mainText.includes('नियोजित / पडताळणीच्या अधीन');
 
@@ -345,7 +355,6 @@ async function main() {
       }
     }
 
-    // Finalize reciprocal hreflang & orphan metrics across crawled citywise corpus
     const recordByUrl = new Map(pageRecords.map((r) => [r.url, r]));
     for (const rec of pageRecords) {
       const partner = recordByUrl.get(rec.altUrl);
@@ -367,26 +376,25 @@ async function main() {
       }
     }
 
-    // Check uniqueness across all 35 EN & 35 MR citywise pages
-    if (enTitles.size !== 35 || enDescs.size !== 35 || enH1s.size !== 35) {
+    if (enTitles.size !== 39 || enDescs.size !== 39 || enH1s.size !== 39) {
       criticalFailures.push(
         `EN_DUPLICATE_CITYWISE_META: titles=${enTitles.size}, descs=${enDescs.size}, h1s=${enH1s.size}`
       );
     }
-    if (mrTitles.size !== 35 || mrDescs.size !== 35 || mrH1s.size !== 35) {
+    if (mrTitles.size !== 39 || mrDescs.size !== 39 || mrH1s.size !== 39) {
       criticalFailures.push(
         `MR_DUPLICATE_CITYWISE_META: titles=${mrTitles.size}, descs=${mrDescs.size}, h1s=${mrH1s.size}`
       );
     }
 
-    // Verify District Hubs & Dummy Advocates stay strictly NOINDEX and excluded from sitemap
-    for (const pendingDistRoute of PENDING_DISTRICT_ROUTES) {
-      const res = await page.goto(`${BASE_URL}${pendingDistRoute}`, { waitUntil: 'domcontentloaded' });
+    // Verify all 4 District Hubs are INDEXABLE, in sitemap, and emit LegalService
+    for (const distRoute of ACTIVE_DISTRICT_ROUTES) {
+      const res = await page.goto(`${BASE_URL}${distRoute}`, { waitUntil: 'domcontentloaded' });
       const robots =
         (await page.locator('meta[name="robots"]').first().getAttribute('content')) || '';
       const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(' ');
-      if (res?.status() !== 200 || !/\bnoindex\b/i.test(robots) || sitemapPaths.has(pendingDistRoute) || /LegalService/.test(ld)) {
-        criticalFailures.push(`PENDING_DISTRICT_BYPASS: ${pendingDistRoute}`);
+      if (res?.status() !== 200 || /\bnoindex\b/i.test(robots) || !sitemapPaths.has(distRoute) || !/LegalService/.test(ld)) {
+        criticalFailures.push(`DISTRICT_INDEXABLE_GATE_FAIL: ${distRoute}`);
       }
     }
 
@@ -401,7 +409,6 @@ async function main() {
       }
     }
 
-    // Verify invalid city route returns 404
     const badRes = await page.goto(`${BASE_URL}/areas-served/nashik/invalid-taluka/`, {
       waitUntil: 'domcontentloaded',
     });

@@ -21,16 +21,7 @@ const MOBILE_SAMPLE_ROUTES = [
   '/contact/',
 ];
 
-const PENDING_NOINDEX_ROUTES = [
-  '/areas-served/pune/',
-  '/areas-served/nashik/',
-  '/areas-served/nandurbar/',
-  '/criminal-lawyers-in-pune/',
-  '/criminal-lawyers-in-nashik/',
-  '/criminal-lawyers-in-nandurbar/',
-  '/mr/areas-served/pune/',
-  '/mr/criminal-lawyers-in-pune/',
-];
+const PENDING_NOINDEX_ROUTES = [];
 
 const EXPECTED_404_ROUTES = [
   '/nonexistent/',
@@ -47,9 +38,13 @@ const REDIRECT_CASES = [
   { from: '/en', expectedStatus: 308, expectedPath: '/' },
   { from: '/en/about/', expectedStatus: 308, expectedPath: '/about/' },
   { from: '/en/advocates/', expectedStatus: 308, expectedPath: '/advocates/' },
-  { from: '/advocate/', expectedStatus: 308, expectedPath: '/advocates/chandan-shirsath/' },
-  { from: '/mr/advocate/', expectedStatus: 308, expectedPath: '/mr/advocates/chandan-shirsath/' },
-  { from: '/en/advocate/', expectedStatus: 308, expectedPath: '/advocates/chandan-shirsath/' },
+  { from: '/advocate/', expectedStatus: 308, expectedPath: '/advocates/chandan-d-shirsath/' },
+  { from: '/mr/advocate/', expectedStatus: 308, expectedPath: '/mr/advocates/chandan-d-shirsath/' },
+  { from: '/en/advocate/', expectedStatus: 308, expectedPath: '/advocates/chandan-d-shirsath/' },
+  { from: '/advocates/chandan-shirsath/', expectedStatus: 308, expectedPath: '/advocates/chandan-d-shirsath/' },
+  { from: '/mr/advocates/chandan-shirsath/', expectedStatus: 308, expectedPath: '/mr/advocates/chandan-d-shirsath/' },
+  { from: '/areas-served/pune/pune-city/', expectedStatus: 308, expectedPath: '/areas-served/pune/pune/' },
+  { from: '/mr/areas-served/pune/pune-city/', expectedStatus: 308, expectedPath: '/mr/areas-served/pune/pune/' },
   { from: '/en/practice/', expectedStatus: 308, expectedPath: '/practice/' },
   { from: '/en/practice/criminal-law/', expectedStatus: 308, expectedPath: '/practice/criminal-law/' },
   { from: '/en/contact/', expectedStatus: 308, expectedPath: '/contact/' },
@@ -296,7 +291,13 @@ async function main() {
     for (const dirName of ['app', 'components', 'content', 'lib']) {
       for (const file of walkSourceFiles(path.join(process.cwd(), dirName))) {
         const rel = path.relative(process.cwd(), file).replace(/\\/g, '/');
-        if (rel === 'lib/constants.ts' || rel === 'lib/rate-limit.ts' || rel === 'lib/technical-seo-audit.ts') {
+        if (
+          rel === 'lib/constants.ts' ||
+          rel === 'lib/rate-limit.ts' ||
+          rel === 'lib/technical-seo-audit.ts' ||
+          rel === 'lib/entities/canonical-entities.ts' ||
+          rel === 'lib/entities/entity-consistency.ts'
+        ) {
           continue;
         }
         const src = fs.readFileSync(file, 'utf8');
@@ -575,7 +576,7 @@ async function main() {
         structuredDataErrors.push(`${routePath} missing JSON-LD`);
       }
       for (const rawLd of data.jsonLdRaw) {
-        if (/AggregateRating|"Review"|"@type":\s*"Award"|"@type":\s*"Rating"|"telephone"|"email"|"openingHours"/i.test(rawLd)) {
+        if (/AggregateRating|"Review"|"@type":\s*"Award"|"@type":\s*"Rating"|"email"|"hasCredential"/i.test(rawLd)) {
           structuredDataErrors.push(`${routePath} JSON-LD contains prohibited rating/unverified contact field`);
         }
         try {
@@ -596,12 +597,18 @@ async function main() {
             }
             if (t === 'Service' || t === 'LegalService') {
               const areaJson = JSON.stringify(node.areaServed || '');
-              const locMatch = routePath.match(/^\/(?:mr\/)?areas-served\/(nashik|pune|nandurbar)\/([^/]+)\/$/);
+              const locMatch = routePath.match(/^\/(?:mr\/)?areas-served\/(dhule|nashik|pune|nandurbar)\/(?:([^/]+)\/)?$/);
+              const pdMatch = routePath.match(/-in-(dhule|nashik|pune|nandurbar)\/$/);
               if (locMatch) {
                 const [, distSlug, locSlug] = locMatch;
-                if (!approvedLocationSet.has(`${distSlug}:${locSlug}`)) {
+                if (locSlug && !approvedLocationSet.has(`${distSlug}:${locSlug}`)) {
                   structuredDataErrors.push(`${routePath} unapproved citywise route emitted ${t}`);
                 } else if (!new RegExp(distSlug, 'i').test(areaJson) && !/[\u0900-\u097F]/.test(areaJson)) {
+                  structuredDataErrors.push(`${routePath} ${t} areaServed missing approved district ${distSlug}`);
+                }
+              } else if (pdMatch) {
+                const [, distSlug] = pdMatch;
+                if (!new RegExp(distSlug, 'i').test(areaJson) && !/[\u0900-\u097F]/.test(areaJson)) {
                   structuredDataErrors.push(`${routePath} ${t} areaServed missing approved district ${distSlug}`);
                 }
               } else if (!/(?:Dhule|धुळे)/i.test(areaJson)) {
@@ -966,10 +973,10 @@ async function main() {
       }).observe({ type: 'event', durationThreshold: 16, buffered: true });
     }, ACK_STORAGE_KEY);
 
-    for (const target of ['/', '/advocates/', '/advocates/chandan-shirsath/', '/practice/criminal-law/', '/criminal-lawyers-in-dhule/', '/mr/']) {
+    for (const target of ['/', '/advocates/', '/advocates/chandan-d-shirsath/', '/practice/criminal-law/', '/criminal-lawyers-in-dhule/', '/mr/']) {
       const cwvPage = await cwvCtx.newPage();
       await cwvPage.goto(`${BASE_URL}${target}`, { waitUntil: 'networkidle' });
-      const trigger = cwvPage.locator('[data-quick-contact="true"] button');
+      const trigger = cwvPage.locator('[data-direct-connect="true"] button');
       if ((await trigger.count()) > 0) {
         await trigger.click();
         await cwvPage.keyboard.press('Escape');

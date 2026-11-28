@@ -36,13 +36,13 @@ describe('US-10A Shirsath & Associates Organization Model & Rebrand', () => {
 
     expect(en.brand.name).toBe('Shirsath & Associates');
     expect(mr.brand.name).toBe('शिरसाठ अँड असोसिएट्स');
-    expect(en.brand.location).toBe('Maharashtra, India');
-    expect(mr.brand.location).toBe('महाराष्ट्र, भारत');
+    expect(en.brand.location).toContain('Pimpalner');
+    expect(mr.brand.location).toContain('पिंपळनेर');
 
     expect(en.footer.organizationName).toBe('Shirsath & Associates');
     expect(mr.footer.organizationName).toBe('शिरसाठ अँड असोसिएट्स');
-    expect(en.footer.location).toBe('Maharashtra, India');
-    expect(mr.footer.location).toBe('महाराष्ट्र, भारत');
+    expect(en.footer.location).toBe('Pimpalner, Tal. Sakri, Dist. Dhule 424306');
+    expect(mr.footer.location).toBe('पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६');
     expect(en.directConnect.pillLabel).toBe('Direct Connect');
     expect(en.directConnect.emailAriaLabel).toBe('Email Shirsath & Associates');
   });
@@ -56,14 +56,16 @@ describe('US-10A Shirsath & Associates Organization Model & Rebrand', () => {
     expect(enModel.organization.name).toBe('Shirsath & Associates');
     expect(mrModel.organization.name).toBe('शिरसाठ अँड असोसिएट्स');
     expect(enModel.organization.practiceStructure).toBe('multi_district_legal_practice');
-    expect(enModel.teamSlotsTotal).toBe(5);
+    expect(enModel.teamSlotsTotal).toBe(3);
 
     expect(orgEn['@type']).toBe('Organization');
     expect(orgEn.name).toBe('Shirsath & Associates');
     expect(orgMr.name).toBe('शिरसाठ अँड असोसिएट्स');
 
     expect(JSON.stringify(orgEn.address)).toContain('Maharashtra');
-    expect(JSON.stringify(orgEn.address)).not.toContain('Dhule');
+    expect(JSON.stringify(orgEn.address)).toContain('Pimpalner');
+    expect(JSON.stringify(orgEn.address)).toContain('424306');
+    expect(orgEn.telephone).toBe('7887512383');
 
     expect(classifyEntityNameVariant('Shirsath & Associates')).toBe('canonical');
     expect(classifyEntityNameVariant('शिरसाठ अँड असोसिएट्स')).toBe('canonical');

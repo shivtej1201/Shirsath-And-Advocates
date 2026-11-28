@@ -8,7 +8,7 @@ import {
 } from '@/lib/practice-directory';
 import { buildPracticeLocationJsonLd } from '@/components/seo/LocationJsonLd';
 
-describe('Single-source directory, approval gating, and Quick Contact context', () => {
+describe('Single-source directory, approval gating, and advocate coverage context', () => {
   it('enforces approved + published status gating for indexability', () => {
     expect(isApprovedPublished('published', true)).toBe(true);
     expect(isApprovedPublished('approved', true)).toBe(false);
@@ -17,46 +17,70 @@ describe('Single-source directory, approval gating, and Quick Contact context', 
     expect(isApprovedPublished('draft', false)).toBe(false);
   });
 
-  it('returns only verified Dhule coverage and marks Pune, Nashik, and Nandurbar non-indexable', () => {
+  it('resolves all 4 districts and maps each to its exact verified advocate', () => {
     const publishedDistricts = getPublishedDistricts('en');
-    expect(publishedDistricts.map((d) => d.slug)).toEqual(['dhule']);
+    expect(publishedDistricts.map((d) => d.slug)).toEqual([
+      'dhule',
+      'nashik',
+      'pune',
+      'nandurbar',
+    ]);
 
     const allDistricts = getAllDistricts('en');
     expect(allDistricts.map((d) => d.slug)).toEqual(['dhule', 'nashik', 'pune', 'nandurbar']);
 
     expect(
-      getVerifiedAdvocatesForCoverage({ locale: 'en', districtSlug: 'dhule', practiceAreaSlug: 'criminal-law' })
-    ).toHaveLength(1);
+      getVerifiedAdvocatesForCoverage({ locale: 'en', districtSlug: 'dhule', practiceAreaSlug: 'criminal-law' })[0]
+        ?.name
+    ).toBe('Adv. Chandan D. Shirsath');
     expect(
-      getVerifiedAdvocatesForCoverage({ locale: 'en', districtSlug: 'pune', practiceAreaSlug: 'criminal-law' })
-    ).toHaveLength(0);
+      getVerifiedAdvocatesForCoverage({ locale: 'en', districtSlug: 'nandurbar', practiceAreaSlug: 'civil-law' })[0]
+        ?.name
+    ).toBe('Adv. Chandan D. Shirsath');
+    expect(
+      getVerifiedAdvocatesForCoverage({ locale: 'en', districtSlug: 'nashik', practiceAreaSlug: 'criminal-law' })[0]
+        ?.name
+    ).toBe('Adv. Himanshu Sonawane');
+    expect(
+      getVerifiedAdvocatesForCoverage({ locale: 'en', districtSlug: 'pune', practiceAreaSlug: 'criminal-law' })[0]
+        ?.name
+    ).toBe('Adv. Yugandhara Gadage');
   });
 
-  it('publishes only verified Phase 2 Dhule SEO entries and excludes unapproved Phase 2 entries', () => {
+  it('publishes all 16 Practice × District SEO entries across Dhule, Pune, Nashik, and Nandurbar', () => {
     const indexableEn = getIndexablePracticeLocationEntries('en');
-    expect(indexableEn.map((item) => item.slug)).toEqual([
-      'criminal-lawyers-in-dhule',
-      'civil-lawyers-in-dhule',
-      'family-lawyers-in-dhule',
-      'property-lawyers-in-dhule',
-    ]);
+    expect(indexableEn).toHaveLength(16);
 
-    const punePending = getPracticeLocationEntry('en', 'criminal-lawyers-in-pune');
-    expect(punePending).toBeDefined();
-    expect(punePending?.isIndexable).toBe(false);
-    expect(punePending?.verifiedAdvocates).toEqual([]);
+    const puneCrim = getPracticeLocationEntry('en', 'criminal-lawyers-in-pune');
+    expect(puneCrim?.isIndexable).toBe(true);
+    expect(puneCrim?.verifiedAdvocates[0]?.name).toBe('Adv. Yugandhara Gadage');
 
-    const talukaNonExistent = getPracticeLocationEntry('en', 'criminal-lawyers-in-haveli');
-    expect(talukaNonExistent).toBeUndefined();
+    const nashikCivil = getPracticeLocationEntry('en', 'civil-lawyers-in-nashik');
+    expect(nashikCivil?.isIndexable).toBe(true);
+    expect(nashikCivil?.verifiedAdvocates[0]?.name).toBe('Adv. Himanshu Sonawane');
+
+    const nandurbarProp = getPracticeLocationEntry('en', 'property-lawyers-in-nandurbar');
+    expect(nandurbarProp?.isIndexable).toBe(true);
+    expect(nandurbarProp?.verifiedAdvocates[0]?.name).toBe('Adv. Chandan D. Shirsath');
+
+    const nonExistent = getPracticeLocationEntry('en', 'criminal-lawyers-in-haveli');
+    expect(nonExistent).toBeUndefined();
   });
 
-  it('emits tel: and mailto: channels strictly only when verified contact details are provided', () => {
-    const unverifiedChannels = getContactChannels('en', { phone: null, email: null });
-    expect(unverifiedChannels.hasVerifiedPhone).toBe(false);
-    expect(unverifiedChannels.phoneHref).toBeNull();
-    expect(unverifiedChannels.hasVerifiedEmail).toBe(false);
-    expect(unverifiedChannels.emailHref).toBeNull();
-    expect(unverifiedChannels.contactFormHref).toBe('/contact/');
+  it('exposes verified phone/WhatsApp 7887512383 by default while allowing clean explicit overrides', () => {
+    const defaultChannels = getContactChannels('en');
+    expect(defaultChannels.hasVerifiedPhone).toBe(true);
+    expect(defaultChannels.phoneDisplay).toBe('7887512383');
+    expect(defaultChannels.phoneHref).toBe('tel:+917887512383');
+    expect(defaultChannels.whatsapp.href).toBe('https://wa.me/917887512383');
+    expect(defaultChannels.hasVerifiedEmail).toBe(false);
+    expect(defaultChannels.emailHref).toBeNull();
+
+    const overriddenNull = getContactChannels('en', { phone: null, email: null, whatsappNumber: null });
+    expect(overriddenNull.hasVerifiedPhone).toBe(false);
+    expect(overriddenNull.phoneHref).toBeNull();
+    expect(overriddenNull.whatsapp.enabled).toBe(false);
+    expect(overriddenNull.contactFormHref).toBe('/contact/');
 
     const verifiedChannels = getContactChannels('en', {
       phone: '+91 98230 12345',
@@ -68,7 +92,7 @@ describe('Single-source directory, approval gating, and Quick Contact context', 
     expect(verifiedChannels.emailHref).toBe('mailto:office@shirsathadvocates.in');
   });
 
-  it('resolves location and channel context from single source of truth for EN and MR routes', () => {
+  it('resolves location and assigned advocate context from single source of truth for EN and MR routes', () => {
     const dhuleCrim = resolveContactContext({
       locale: 'en',
       pathname: '/criminal-lawyers-in-dhule/',
@@ -84,26 +108,27 @@ describe('Single-source directory, approval gating, and Quick Contact context', 
     });
     expect(puneCrim.districtSlug).toBe('pune');
     expect(puneCrim.practiceAreaSlug).toBe('criminal-law');
-    expect(puneCrim.isCoverageVerified).toBe(false);
-    expect(puneCrim.advocates).toHaveLength(0);
+    expect(puneCrim.isCoverageVerified).toBe(true);
+    expect(puneCrim.advocates[0]?.name).toBe('Adv. Yugandhara Gadage');
 
-    const mrPractice = resolveContactContext({
+    const nashikCrim = resolveContactContext({
       locale: 'mr',
-      pathname: '/mr/practice/property-law/',
+      pathname: '/mr/areas-served/nashik/sinnar/',
     });
-    expect(mrPractice.districtSlug).toBe('dhule');
-    expect(mrPractice.practiceAreaSlug).toBe('property-law');
-    expect(mrPractice.channels.contactFormHref).toBe('/mr/contact/');
+    expect(nashikCrim.districtSlug).toBe('nashik');
+    expect(nashikCrim.isCoverageVerified).toBe(true);
+    expect(nashikCrim.advocates[0]?.name).toBe('अ‍ॅड. हिमांशू सोनवणे');
+    expect(nashikCrim.channels.contactFormHref).toBe('/mr/contact/');
   });
 
-  it('builds factual entity JSON-LD only for approved practice-location entries', () => {
+  it('builds factual entity JSON-LD with verified responsible advocate on all Practice-Location routes', () => {
     const dhuleEntry = getPracticeLocationEntry('en', 'property-lawyers-in-dhule')!;
     const dhuleLd = buildPracticeLocationJsonLd({
       locale: 'en',
       entry: dhuleEntry,
       breadcrumbs: [{ name: 'Home', path: '/' }],
     });
-    expect(dhuleLd).toHaveLength(3);
+    expect(dhuleLd).toHaveLength(4);
     expect(JSON.stringify(dhuleLd)).toContain('WebPage');
     expect(JSON.stringify(dhuleLd)).toContain('Property Law');
     expect(JSON.stringify(dhuleLd)).toContain('Adv. Chandan D. Shirsath');
@@ -114,8 +139,7 @@ describe('Single-source directory, approval gating, and Quick Contact context', 
       entry: puneEntry,
       breadcrumbs: [{ name: 'Home', path: '/' }],
     });
-    expect(puneLd).toHaveLength(2);
-    expect(JSON.stringify(puneLd)).toContain('WebPage');
-    expect(JSON.stringify(puneLd)).not.toContain('LegalService');
+    expect(puneLd).toHaveLength(4);
+    expect(JSON.stringify(puneLd)).toContain('Adv. Yugandhara Gadage');
   });
 });
