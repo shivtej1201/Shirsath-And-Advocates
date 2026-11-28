@@ -1,18 +1,18 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('Practice-Location SEO, Pending Approval Gating & Quick Contact', () => {
+test.describe('Practice-Location SEO, Pending Approval Gating & Direct Connect Safety', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
       window.localStorage.setItem('shirsath_disclaimer_ack_v1', 'accepted');
     });
   });
 
-  test('Verified Dhule practice-location pages pass canonical/hreflang/JSON-LD and Quick Contact renders without unverified tel/mailto', async ({
+  test('Verified Dhule practice-location pages pass canonical/hreflang/JSON-LD and Direct Connect renders without unverified links', async ({
     page,
     request,
     isMobile,
   }) => {
-    test.skip(isMobile, 'Desktop SEO + Quick Contact context verification');
+    test.skip(isMobile, 'Desktop SEO + Direct Connect verification');
 
     const legacyRes = await request.get('/en/criminal-lawyers-in-dhule/', { maxRedirects: 0 });
     expect(legacyRes.status()).toBe(308);
@@ -26,35 +26,22 @@ test.describe('Practice-Location SEO, Pending Approval Gating & Quick Contact', 
     expect(jsonLdText.join(' ')).toContain('Dhule');
     expect(jsonLdText.join(' ')).not.toContain('Pune');
 
-    const trigger = page.getByRole('button', { name: 'Quick Contact' });
+    const trigger = page.getByRole('button', { name: 'Direct Connect' });
     await expect(trigger).toBeVisible();
     await trigger.click();
 
-    const modal = page.getByRole('dialog', { name: 'Contact Shirsath & Associates' });
-    await expect(modal).toBeVisible();
-    await expect(modal).toContainText('Dhule');
-    await expect(modal).toContainText('Criminal Law');
-    await expect(modal).toContainText('Adv. Chandan D. Shirsath');
-    await expect(modal).toContainText('does not create an advocate-client relationship');
+    const menu = page.locator('#direct-connect-menu');
+    await expect(menu).toBeVisible();
+    await expect(menu).toContainText('advocate-client relationship');
 
-    // No tel: or mailto: anchors may render while verified particulars are unconfirmed
-    await expect(modal.locator('a[href^="tel:"]')).toHaveCount(0);
-    await expect(modal.locator('a[href^="mailto:"]')).toHaveCount(0);
+    // No wa.me or mailto: anchors may render while verified particulars are unconfirmed
+    await expect(menu.locator('a[href*="wa.me"]')).toHaveCount(0);
+    await expect(menu.locator('a[href^="mailto:"]')).toHaveCount(0);
 
-    const contactFormLink = modal.getByRole('link', { name: 'Contact Form' });
-    await expect(contactFormLink).toHaveAttribute('href', '/contact/');
-
-    // Keyboard Escape closes modal and restores focus cleanly to Quick Contact pill
+    // Keyboard Escape closes menu and restores focus cleanly to Direct Connect pill
     await page.keyboard.press('Escape');
-    await expect(modal).toBeHidden();
+    await expect(menu).toBeHidden();
     await expect(trigger).toBeFocused();
-
-    // Open again and follow Contact Form link cleanly
-    await trigger.click();
-    await expect(modal).toBeVisible();
-    await contactFormLink.click();
-    await expect(page).toHaveURL(/\/contact\/$/);
-    await expect(modal).toBeHidden();
   });
 
   test('Pending-review regional pages remain non-indexable and unapproved taluka doorway URLs return 404', async ({
@@ -102,26 +89,27 @@ test.describe('Practice-Location SEO, Pending Approval Gating & Quick Contact', 
     }
 
     await page.goto('/criminal-lawyers-in-pune/');
-    await expect(page.getByRole('button', { name: 'Quick Contact' })).toBeVisible();
-    await page.getByRole('button', { name: 'Quick Contact' }).click();
-    const modal = page.getByRole('dialog');
-    await expect(modal).toContainText(
-      'Specific branch counsel and office details for this district are awaiting confirmation.'
-    );
+    const directConnectBtn = page.getByRole('button', { name: 'Direct Connect' });
+    await expect(directConnectBtn).toBeVisible();
+    await directConnectBtn.click();
+    const dcMenu = page.locator('#direct-connect-menu');
+    await expect(dcMenu).toBeVisible();
+    await expect(dcMenu.locator('a[href*="wa.me"]')).toHaveCount(0);
+    await expect(dcMenu.locator('a[href^="mailto:"]')).toHaveCount(0);
   });
 
-  test('Marathi practice-location page and mobile Quick Contact respect 44px targets and zero overflow at 320px/360px/390px', async ({
+  test('Marathi practice-location page and mobile Direct Connect respect 44px targets and zero overflow at 320px/360px/390px', async ({
     page,
     isMobile,
   }) => {
-    test.skip(!isMobile, 'Mobile Quick Contact & responsive tests run in mobile project');
+    test.skip(!isMobile, 'Mobile Direct Connect & responsive tests run in mobile project');
 
     for (const width of [320, 360, 390]) {
       await page.setViewportSize({ width, height: 740 });
       await page.goto('/mr/criminal-lawyers-in-dhule/');
       await expect(page.locator('h1')).toContainText('धुळे येथील फौजदारी विधी कार्यक्षेत्र');
 
-      const pill = page.getByRole('button', { name: 'त्वरित संपर्क' });
+      const pill = page.getByRole('button', { name: 'थेट संपर्क' });
       const pillBox = await pill.boundingBox();
       expect(pillBox?.height ?? 0).toBeGreaterThanOrEqual(43.5);
       expect(pillBox?.width ?? 0).toBeGreaterThanOrEqual(43.5);
@@ -129,20 +117,15 @@ test.describe('Practice-Location SEO, Pending Approval Gating & Quick Contact', 
       const overflowBefore = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth
       );
-      expect(overflowBefore, `No horizontal overflow before opening Quick Contact at ${width}px`).toBe(false);
+      expect(overflowBefore, `No horizontal overflow before opening Direct Connect at ${width}px`).toBe(false);
 
       await pill.click();
-      const modal = page.getByRole('dialog');
-      await expect(modal).toBeVisible();
-      await expect(modal).toContainText('धुळे');
-      await expect(modal).toContainText('फौजदारी कायदा');
-
-      const contactFormLink = modal.getByRole('link', { name: 'संपर्क अर्ज' });
-      const linkBox = await contactFormLink.boundingBox();
-      expect(linkBox?.height ?? 0).toBeGreaterThanOrEqual(43.5);
+      const menu = page.locator('#direct-connect-menu');
+      await expect(menu).toBeVisible();
+      await expect(menu).toContainText('वकील-पक्षकार संबंध प्रस्थापित होत नाही');
 
       await page.keyboard.press('Escape');
-      await expect(modal).toBeHidden();
+      await expect(menu).toBeHidden();
     }
   });
 });

@@ -86,8 +86,10 @@ describe('US-08 Accessibility & UX static quality invariants', () => {
       expect(c.brand.closeMenuLabel.trim().length).toBeGreaterThan(3);
       expect(c.brand.switchLanguageLabel.trim().length).toBeGreaterThan(3);
       expect(c.breadcrumbs.ariaLabel.trim().length).toBeGreaterThan(3);
-      expect(c.quickContact.pillLabel.trim().length).toBeGreaterThan(3);
-      expect(c.quickContact.closeLabel.trim().length).toBeGreaterThan(3);
+      expect(c.directConnect.pillLabel.trim().length).toBeGreaterThan(3);
+      expect(c.directConnect.closeAriaLabel.trim().length).toBeGreaterThan(3);
+      expect(c.directConnect.whatsappAriaLabel.trim().length).toBeGreaterThan(3);
+      expect(c.directConnect.emailAriaLabel.trim().length).toBeGreaterThan(3);
       expect(c.entryDisclaimer.validationError.trim().length).toBeGreaterThan(10);
 
       for (const altText of [c.advocate.portraitAlt, c.office.imageAlt]) {
@@ -107,15 +109,21 @@ describe('US-08 Accessibility & UX static quality invariants', () => {
       path.join(process.cwd(), 'components', 'layout', 'MobileMenu.tsx'),
       'utf8'
     );
-    const quickModalSrc = fs.readFileSync(
-      path.join(process.cwd(), 'components', 'contact', 'QuickContactModal.tsx'),
+    const directConnectSrc = fs.readFileSync(
+      path.join(process.cwd(), 'components', 'contact', 'DirectConnect.tsx'),
+      'utf8'
+    );
+    const directConnectMenuSrc = fs.readFileSync(
+      path.join(process.cwd(), 'components', 'contact', 'DirectConnectMenu.tsx'),
       'utf8'
     );
 
     expect(headerSrc).toContain('primary navigation');
     expect(mobileMenuSrc).toContain('mobile navigation');
     expect(mobileMenuSrc).toContain('.inert = true');
-    expect(quickModalSrc).toContain('.inert = true');
-    expect(quickModalSrc).toContain('aria-modal="true"');
+    expect(mobileMenuSrc).toContain('data-direct-connect="true"');
+    expect(directConnectSrc).toContain('aria-expanded');
+    expect(directConnectSrc).toContain('aria-controls');
+    expect(directConnectMenuSrc).toContain('role="menuitem"');
   });
 });

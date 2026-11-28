@@ -143,20 +143,17 @@ export interface ContactFieldLabels {
   errorFallback: string;
 }
 
-export interface QuickContactContent {
+export interface DirectConnectContent {
   pillLabel: string;
-  modalTitle: string;
-  closeLabel: string;
-  locationLabel: string;
-  practiceLabel: string;
-  generalPracticeFallback: string;
-  advocateLabel: string;
-  pendingCoverageLabel: string;
-  callLabel: string;
+  openAriaLabel: string;
+  closeAriaLabel: string;
+  menuAriaLabel: string;
+  whatsappLabel: string;
+  whatsappAriaLabel: string;
   emailLabel: string;
-  contactFormLabel: string;
-  notice: string;
+  emailAriaLabel: string;
   channelsPendingNote: string;
+  notice: string;
 }
 
 export interface SiteContent {
@@ -311,7 +308,7 @@ export interface SiteContent {
     fields: ContactFieldLabels;
   };
   entryDisclaimer: DisclaimerModalContent;
-  quickContact: QuickContactContent;
+  directConnect: DirectConnectContent;
   declaration: {
     eyebrow: string;
     title: string;

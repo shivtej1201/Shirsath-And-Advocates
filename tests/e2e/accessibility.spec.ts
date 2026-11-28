@@ -62,35 +62,36 @@ test.describe('US-08 Accessibility & UX Quality Verification', () => {
     await expect(page.locator('#main-content')).toBeFocused();
   });
 
-  test('Quick Contact modal locks background with inert, passes axe-core inside dialog, and restores focus', async ({
+  test('Direct Connect control supports keyboard focus, aria-expanded/controls, Escape focus restore, and passes axe-core', async ({
     page,
     isMobile,
   }) => {
-    test.skip(isMobile, 'Desktop Quick Contact modal accessibility flow');
+    test.skip(isMobile, 'Desktop Direct Connect accessibility flow');
 
     await page.goto('/criminal-lawyers-in-dhule/');
-    const trigger = page.getByRole('button', { name: 'Quick Contact' });
+    const trigger = page.getByRole('button', { name: 'Direct Connect' });
     await trigger.focus();
     await expect(trigger).toHaveCSS('outline-style', /solid/);
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(trigger).toHaveAttribute('aria-controls', 'direct-connect-menu');
 
     await trigger.click();
-    const modal = page.getByRole('dialog', { name: 'Contact Shirsath & Associates' });
-    await expect(modal).toBeVisible();
-    await expect(page.locator('#main-content')).toHaveAttribute('inert', '');
-    await expect(page.locator('header')).toHaveAttribute('inert', '');
+    const menu = page.locator('#direct-connect-menu');
+    await expect(menu).toBeVisible();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
 
-    const modalAxe = await new AxeBuilder({ page })
-      .include('[role="dialog"]')
+    const menuAxe = await new AxeBuilder({ page })
+      .include('#direct-connect-menu')
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
-    const modalBlocking = modalAxe.violations.filter(
+    const menuBlocking = menuAxe.violations.filter(
       (v) => v.impact === 'critical' || v.impact === 'serious'
     );
-    expect(modalBlocking).toEqual([]);
+    expect(menuBlocking).toEqual([]);
 
     await page.keyboard.press('Escape');
-    await expect(modal).toBeHidden();
-    await expect(page.locator('#main-content')).not.toHaveAttribute('inert', '');
+    await expect(menu).toBeHidden();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
     await expect(trigger).toBeFocused();
   });
 

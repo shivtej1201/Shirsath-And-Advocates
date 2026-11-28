@@ -13,6 +13,12 @@ import {
 import { getPracticeLocationEntry } from '@/lib/practice-directory';
 import { localizedPath } from '@/lib/utils';
 
+export interface ApprovedWhatsAppConfig {
+  enabled: boolean;
+  number: string | null;
+  href: string | null;
+}
+
 export interface ApprovedContactChannels {
   hasVerifiedPhone: boolean;
   phoneDisplay: string;
@@ -20,16 +26,27 @@ export interface ApprovedContactChannels {
   hasVerifiedEmail: boolean;
   emailDisplay: string;
   emailHref: string | null;
+  whatsapp: ApprovedWhatsAppConfig;
   contactFormHref: string;
   officeHref: string;
+}
+
+export interface DirectConnectConfig {
+  whatsapp: ApprovedWhatsAppConfig;
+  email: {
+    enabled: boolean;
+    address: string | null;
+    href: string | null;
+  };
 }
 
 export interface ContactChannelOverrides {
   phone?: string | null;
   email?: string | null;
+  whatsappNumber?: string | null;
 }
 
-export interface QuickContactContext {
+export interface ContactDirectoryContext {
   locale: Locale;
   districtSlug: DistrictSlug;
   districtName: string;
@@ -54,6 +71,18 @@ function sanitizeApprovedPhone(raw?: string | null): string | null {
   return normalized.length >= 7 ? normalized : null;
 }
 
+function sanitizeWhatsAppNumber(raw?: string | null): string | null {
+  const trimmed = raw?.trim();
+  if (!trimmed || PLACEHOLDER_CHANNEL_PATTERN.test(trimmed)) {
+    return null;
+  }
+  const digits = trimmed.replace(/\D/g, '');
+  if (/^0+$/.test(digits) || digits.length < 10 || digits.length > 15) {
+    return null;
+  }
+  return digits;
+}
+
 function sanitizeApprovedEmail(raw?: string | null): string | null {
   const trimmed = raw?.trim();
   if (!trimmed || !trimmed.includes('@') || PLACEHOLDER_CHANNEL_PATTERN.test(trimmed)) {
@@ -64,7 +93,8 @@ function sanitizeApprovedEmail(raw?: string | null): string | null {
 
 /**
  * Resolves approved office communication channels.
- * Only renders `tel:` / `mailto:` links when explicitly verified numbers/emails exist.
+ * Only exposes `tel:`, `mailto:`, and WhatsApp links when owner-approved values exist.
+ * Never derives a WhatsApp number from a general office voice line.
  */
 export function getContactChannels(
   locale: Locale,
@@ -79,9 +109,14 @@ export function getContactChannels(
     overrides && 'email' in overrides
       ? overrides.email
       : process.env.NEXT_PUBLIC_VERIFIED_OFFICE_EMAIL ?? process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_EMAIL;
+  const envWhatsApp =
+    overrides && 'whatsappNumber' in overrides
+      ? overrides.whatsappNumber
+      : process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
 
   const approvedPhone = sanitizeApprovedPhone(envPhone);
   const approvedEmail = sanitizeApprovedEmail(envEmail);
+  const approvedWhatsApp = sanitizeWhatsAppNumber(envWhatsApp);
 
   return {
     hasVerifiedPhone: Boolean(approvedPhone),
@@ -90,20 +125,43 @@ export function getContactChannels(
     hasVerifiedEmail: Boolean(approvedEmail),
     emailDisplay: approvedEmail ?? siteContent.office.emailValue,
     emailHref: approvedEmail ? `mailto:${approvedEmail}` : null,
+    whatsapp: {
+      enabled: Boolean(approvedWhatsApp),
+      number: approvedWhatsApp,
+      href: approvedWhatsApp ? `https://wa.me/${approvedWhatsApp}` : null,
+    },
     contactFormHref: localizedPath(locale, 'contact'),
     officeHref: localizedPath(locale, 'office'),
   };
 }
 
 /**
- * Determines location + practice + verified advocate + contact channels for Quick Contact
+ * Resolves serializable Direct Connect configuration (WhatsApp & Email) on the server.
+ */
+export function getDirectConnectConfig(
+  locale: Locale,
+  overrides?: ContactChannelOverrides
+): DirectConnectConfig {
+  const channels = getContactChannels(locale, overrides);
+  return {
+    whatsapp: channels.whatsapp,
+    email: {
+      enabled: channels.hasVerifiedEmail,
+      address: channels.hasVerifiedEmail ? channels.emailDisplay : null,
+      href: channels.emailHref,
+    },
+  };
+}
+
+/**
+ * Resolves location, practice, verified advocate, and contact channel context
  * directly from the single-source directory model.
  */
-export function resolveQuickContactContext(params: {
+export function resolveContactContext(params: {
   locale: Locale;
   pathname: string;
   overrides?: ContactChannelOverrides;
-}): QuickContactContext {
+}): ContactDirectoryContext {
   const { locale, pathname, overrides } = params;
   const siteContent = getContent(locale);
 

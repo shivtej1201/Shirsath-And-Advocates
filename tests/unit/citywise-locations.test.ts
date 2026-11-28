@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import sitemap from '@/app/sitemap';
 import matrix from '@/content/approval-matrix.json';
 import { ALL_NON_DHULE_LOCATION_SEEDS } from '@/content/locations/service-locations';
-import { resolveQuickContactContext } from '@/lib/contact-directory';
+import { resolveContactContext } from '@/lib/contact-directory';
 import { buildServiceLocationEntityGraph } from '@/lib/entities/entity-jsonld';
 import {
   PROHIBITED_SEO_PATTERNS,
@@ -162,9 +162,9 @@ describe('US-11 Complete City/Taluka-Wise Location Architecture Governance', () 
       expect(types).not.toContain('Person');
       expect(JSON.stringify(graph)).not.toMatch(/\b(John|Sunny|Shiva|Modi)\b/);
 
-      const qc = resolveQuickContactContext({ locale: 'en', pathname: loc.enHref });
-      expect(qc.advocates).toEqual([]);
-      expect(qc.districtName).toContain(loc.name);
+      const context = resolveContactContext({ locale: 'en', pathname: loc.enHref });
+      expect(context.advocates).toEqual([]);
+      expect(context.districtName).toContain(loc.name);
     }
   });
 

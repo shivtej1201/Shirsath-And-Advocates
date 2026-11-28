@@ -115,7 +115,7 @@ export function Footer({ content }: FooterProps) {
 
         <Divider tone="dark" />
 
-        <div className="flex flex-col gap-3 py-5 pb-20 font-sans text-xs text-ivory/75 sm:flex-row sm:items-center sm:justify-between md:pb-16">
+        <div className="flex flex-col gap-3 py-5 pb-20 font-sans text-xs text-ivory/75 sm:flex-row sm:items-center sm:justify-between md:pb-20">
           <p>
             © {currentYear} {footer.copyrightOwner}
           </p>

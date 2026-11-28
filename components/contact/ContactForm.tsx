@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
+import { trackAnalyticsEvent } from '@/lib/analytics';
 import type { Locale } from '@/lib/constants';
 import type { ContactFieldLabels } from '@/lib/types';
 import { createContactSchema, type ContactFormValues } from '@/lib/validation';
@@ -13,22 +14,6 @@ interface ContactFormProps {
   locale: Locale;
   heading: string;
   fields: ContactFieldLabels;
-}
-
-declare global {
-  interface Window {
-    gtag?: (
-      command: 'event',
-      eventName: string,
-      params?: Record<string, string>
-    ) => void;
-  }
-}
-
-function trackAnalyticsEvent(name: string, params?: Record<string, string>) {
-  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-    window.gtag('event', name, params);
-  }
 }
 
 export function ContactForm({ locale, heading, fields }: ContactFormProps) {

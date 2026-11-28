@@ -132,14 +132,14 @@ test.describe('US-12 Citywise Indexation Activation E2E Verification', () => {
       /index,\s*follow/
     );
 
-    // Quick Contact shows Malegaon accurately without fabricating advocate names or tel/mailto
-    await page.getByRole('button', { name: 'Quick Contact' }).click();
-    const modal = page.getByRole('dialog');
-    await expect(modal).toContainText('Malegaon');
-    const modalText = await modal.innerText();
-    expect(modalText).not.toMatch(/\b(John|Sunny|Shiva|Modi)\b/);
-    await expect(modal.locator('a[href^="tel:"]')).toHaveCount(0);
-    await expect(modal.locator('a[href^="mailto:"]')).toHaveCount(0);
+    // Direct Connect opens cleanly without exposing unapproved channels or dummy advocates
+    await page.getByRole('button', { name: 'Direct Connect' }).click();
+    const dcMenu = page.locator('#direct-connect-menu');
+    await expect(dcMenu).toBeVisible();
+    const dcText = await dcMenu.innerText();
+    expect(dcText).not.toMatch(/\b(John|Sunny|Shiva|Modi)\b/);
+    await expect(dcMenu.locator('a[href*="wa.me"]')).toHaveCount(0);
+    await expect(dcMenu.locator('a[href^="mailto:"]')).toHaveCount(0);
     await page.keyboard.press('Escape');
 
     // 2. Nashik, Pune, Nandurbar District hubs remain non-indexable and excluded from sitemap

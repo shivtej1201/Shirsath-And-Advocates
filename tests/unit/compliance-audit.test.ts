@@ -8,7 +8,7 @@ import { ALL_NON_DHULE_LOCATION_SEEDS } from '@/content/locations/service-locati
 import { practiceLocationEn } from '@/content/practice-location/en';
 import { practiceLocationMr } from '@/content/practice-location/mr';
 import { getMatrixAdvocates } from '@/lib/advocate-directory';
-import { getContactChannels, resolveQuickContactContext } from '@/lib/contact-directory';
+import { getContactChannels, resolveContactContext } from '@/lib/contact-directory';
 import { getDistrictBySlug } from '@/lib/location-directory';
 import { getPracticeLocationEntry } from '@/lib/practice-directory';
 import {
@@ -123,7 +123,7 @@ describe('US-06 legal compliance, professional identity & data boundaries', () =
     expect(placeholderRejected.phoneHref).toBeNull();
     expect(placeholderRejected.emailHref).toBeNull();
 
-    const dhuleCrim = resolveQuickContactContext({
+    const dhuleCrim = resolveContactContext({
       locale: 'en',
       pathname: '/criminal-lawyers-in-dhule/',
     });
@@ -131,7 +131,7 @@ describe('US-06 legal compliance, professional identity & data boundaries', () =
     expect(dhuleCrim.practiceAreaSlug).toBe('criminal-law');
     expect(dhuleCrim.advocates).toHaveLength(1);
 
-    const punePending = resolveQuickContactContext({
+    const punePending = resolveContactContext({
       locale: 'en',
       pathname: '/criminal-lawyers-in-pune/',
     });

@@ -54,7 +54,7 @@ export function MobileMenu({
 
     const backgroundNodes = Array.from(
       document.querySelectorAll<HTMLElement>(
-        '[data-header-brand="true"], #main-content, footer, [data-quick-contact="true"]'
+        '[data-header-brand="true"], #main-content, footer, [data-direct-connect="true"]'
       )
     );
     const previousInert = backgroundNodes.map((el) => el.inert);

@@ -32,6 +32,7 @@ const OBSOLETE_PUBLIC_PATTERNS = [
   { id: 'obsolete_brand', regex: /Shirsath\s*(?:&|and)\s*Advocates?|Shirsath\s*Advocates?\b|शिरसाठ\s*(?:&|अँड|आणि)\s*अ‍?ॅ?डव्होकेट्स?/i },
   { id: 'chamber_term', regex: /\bchambers?\b|चेंबर/i },
   { id: 'frame_placeholder', regex: /frame\s+placeholder/i },
+  { id: 'obsolete_quick_contact', regex: /\bQuick\s*(?:Contact|Connect)\b|त्वरित\s+संपर्क/i },
 ];
 
 const PENDING_DISTRICT_ROUTES = [

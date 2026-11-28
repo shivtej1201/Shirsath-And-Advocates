@@ -52,14 +52,14 @@ describe('US-05 deterministic performance & bundle regression guards', () => {
     expect(errorBoundaryClientFiles.length).toBeLessThanOrEqual(2);
   });
 
-  it('defers QuickContactModal lazily via next/dynamic', () => {
-    const qcSource = fs.readFileSync(
-      path.join(ROOT, 'components', 'contact', 'QuickContact.tsx'),
+  it('defers DirectConnectMenu lazily via next/dynamic', () => {
+    const dcSource = fs.readFileSync(
+      path.join(ROOT, 'components', 'contact', 'DirectConnect.tsx'),
       'utf8'
     );
-    expect(qcSource).toContain("import dynamic from 'next/dynamic'");
-    expect(qcSource).toContain('QuickContactModal');
-    expect(qcSource).toContain('ssr: false');
+    expect(dcSource).toContain("import dynamic from 'next/dynamic'");
+    expect(dcSource).toContain('DirectConnectMenu');
+    expect(dcSource).toContain('ssr: false');
   });
 
   it('keeps public image/logo assets compact and enforces priority + explicit dimensions on LCP candidates', () => {

@@ -92,12 +92,14 @@ test.describe('US-11 City/Taluka-Wise Location Pages & Internal Hierarchy', () =
       expect(sitemapXml).toContain(item.mr);
     }
 
-    // Quick Contact on activated location shows location name accurately without fake advocates
+    // Direct Connect on activated location keeps unverified links disabled cleanly
     await page.goto('/areas-served/nashik/malegaon/');
-    await page.getByRole('button', { name: 'Quick Contact' }).click();
-    const modal = page.getByRole('dialog');
-    await expect(modal).toContainText('Malegaon');
-    await expect(modal).toContainText('Specific branch counsel and office details for this district are awaiting confirmation.');
+    await page.getByRole('button', { name: 'Direct Connect' }).click();
+    const dcMenu = page.locator('#direct-connect-menu');
+    await expect(dcMenu).toBeVisible();
+    await expect(dcMenu).toContainText('does not by itself create an advocate-client relationship');
+    await expect(dcMenu.locator('a[href*="wa.me"]')).toHaveCount(0);
+    await expect(dcMenu.locator('a[href^="mailto:"]')).toHaveCount(0);
     await page.keyboard.press('Escape');
 
     // Invalid sub-routes return 404

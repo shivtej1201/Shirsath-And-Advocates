@@ -274,19 +274,25 @@ export function getLocationCoverageApprovals(): LocationCoverageApproval[] {
     .locationCoverageApprovals ?? []) as LocationCoverageApproval[];
 }
 
+let cachedServiceLocations: ServiceLocation[] | null = null;
+
 /**
  * Resolves all 35 non-Dhule planned city/taluka `ServiceLocation` records with
  * indexation, lifecycle state (`DRAFT -> PENDING_REVIEW -> APPROVED -> PUBLISHED -> VERIFIED -> INDEXABLE`),
  * and active service claim states computed strictly by `evaluateServiceLocationIndexability`.
  */
 export function getAllServiceLocations(): ServiceLocation[] {
+  if (cachedServiceLocations) {
+    return cachedServiceLocations;
+  }
+
   const advocatesById = new Map(
     (matrix.advocates as MatrixAdvocateRecord[]).map((item) => [item.id, item])
   );
   const coverages = matrix.coverages as AdvocateCoverage[];
   const approvals = getLocationCoverageApprovals();
 
-  return ALL_NON_DHULE_LOCATION_SEEDS.map((seed) => {
+  cachedServiceLocations = ALL_NON_DHULE_LOCATION_SEEDS.map((seed) => {
     const districtRecord = getDistrictRecordBySlug(seed.districtSlug);
     const locationApproval = approvals.find(
       (item) => item.district === seed.districtSlug && item.location === seed.slug
@@ -348,6 +354,8 @@ export function getAllServiceLocations(): ServiceLocation[] {
       mrHref: localizedPath('mr', `areas-served/${seed.districtSlug}/${seed.slug}`),
     };
   });
+
+  return cachedServiceLocations;
 }
 
 export function getServiceLocationsByDistrict(districtSlug: DistrictSlug): ServiceLocation[] {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getVerifiedAdvocatesForCoverage } from '@/lib/advocate-directory';
-import { getContactChannels, resolveQuickContactContext } from '@/lib/contact-directory';
+import { getContactChannels, resolveContactContext } from '@/lib/contact-directory';
 import { getAllDistricts, getPublishedDistricts, isApprovedPublished } from '@/lib/location-directory';
 import {
   getIndexablePracticeLocationEntries,
@@ -68,8 +68,8 @@ describe('Single-source directory, approval gating, and Quick Contact context', 
     expect(verifiedChannels.emailHref).toBe('mailto:office@shirsathadvocates.in');
   });
 
-  it('resolves Quick Contact context from single source of truth for EN and MR routes', () => {
-    const dhuleCrim = resolveQuickContactContext({
+  it('resolves location and channel context from single source of truth for EN and MR routes', () => {
+    const dhuleCrim = resolveContactContext({
       locale: 'en',
       pathname: '/criminal-lawyers-in-dhule/',
     });
@@ -78,7 +78,7 @@ describe('Single-source directory, approval gating, and Quick Contact context', 
     expect(dhuleCrim.isCoverageVerified).toBe(true);
     expect(dhuleCrim.advocates[0]?.name).toBe('Adv. Chandan D. Shirsath');
 
-    const puneCrim = resolveQuickContactContext({
+    const puneCrim = resolveContactContext({
       locale: 'en',
       pathname: '/criminal-lawyers-in-pune/',
     });
@@ -87,7 +87,7 @@ describe('Single-source directory, approval gating, and Quick Contact context', 
     expect(puneCrim.isCoverageVerified).toBe(false);
     expect(puneCrim.advocates).toHaveLength(0);
 
-    const mrPractice = resolveQuickContactContext({
+    const mrPractice = resolveContactContext({
       locale: 'mr',
       pathname: '/mr/practice/property-law/',
     });

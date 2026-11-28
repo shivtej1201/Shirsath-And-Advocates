@@ -251,36 +251,36 @@ async function main() {
       criticalFailures.push('CONTACT_FORM_VALIDATION_FOCUS_OR_ARIA_FAILED');
     }
 
-    // Quick Contact modal open/Escape/focus restore + background inert
-    const qcBtn = page.getByRole('button', { name: 'Quick Contact' });
-    await qcBtn.click();
-    await page.locator('[role="dialog"][aria-modal="true"]').waitFor({
+    // Direct Connect trigger, expanded panel keyboard Escape, and focus restore
+    const dcBtn = page.locator('[data-direct-connect="true"] button');
+    await dcBtn.click();
+    await page.locator('#direct-connect-menu').waitFor({
       state: 'visible',
       timeout: 5000,
     });
-    const qcState = await page.evaluate(() => ({
-      openDialog: Boolean(document.querySelector('[role="dialog"][aria-modal="true"]')),
-      mainInert: Boolean(document.querySelector('#main-content')?.inert),
+    const dcState = await page.evaluate(() => ({
+      openPanel: Boolean(document.querySelector('#direct-connect-menu')),
+      expanded: document.querySelector('[data-direct-connect="true"] button')?.getAttribute('aria-expanded') === 'true',
     }));
-    if (!qcState.openDialog || !qcState.mainInert) {
+    if (!dcState.openPanel || !dcState.expanded) {
       counts.high += 1;
       checks.aria.pass = false;
-      criticalFailures.push('QUICK_CONTACT_INERT_OR_DIALOG_MISSING');
+      criticalFailures.push('DIRECT_CONNECT_PANEL_OR_ARIA_EXPANDED_MISSING');
     }
     await page.keyboard.press('Escape');
-    await page.locator('[role="dialog"][aria-modal="true"]').waitFor({
+    await page.locator('#direct-connect-menu').waitFor({
       state: 'hidden',
       timeout: 5000,
     });
-    const restoredQc = await page.evaluate(
+    const restoredDc = await page.evaluate(
       () =>
-        document.activeElement?.getAttribute('aria-haspopup') === 'dialog' &&
-        !document.querySelector('#main-content')?.inert
+        document.activeElement?.getAttribute('aria-controls') === 'direct-connect-menu' &&
+        document.activeElement?.getAttribute('aria-expanded') === 'false'
     );
-    if (!restoredQc) {
+    if (!restoredDc) {
       counts.high += 1;
       checks.focus.pass = false;
-      criticalFailures.push('QUICK_CONTACT_FOCUS_OR_INERT_RESTORE_FAILED');
+      criticalFailures.push('DIRECT_CONNECT_FOCUS_RESTORE_FAILED');
     }
 
     // 4. 200% Zoom reflow check (640px CSS width from 1280px)

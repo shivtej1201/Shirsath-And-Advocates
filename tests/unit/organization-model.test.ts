@@ -43,7 +43,8 @@ describe('US-10A Shirsath & Associates Organization Model & Rebrand', () => {
     expect(mr.footer.organizationName).toBe('शिरसाठ अँड असोसिएट्स');
     expect(en.footer.location).toBe('Maharashtra, India');
     expect(mr.footer.location).toBe('महाराष्ट्र, भारत');
-    expect(en.quickContact.modalTitle).toBe('Contact Shirsath & Associates');
+    expect(en.directConnect.pillLabel).toBe('Direct Connect');
+    expect(en.directConnect.emailAriaLabel).toBe('Email Shirsath & Associates');
   });
 
   it('models Organization as multi-district legal practice without Dhule-only default identity', () => {

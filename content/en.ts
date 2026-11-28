@@ -553,7 +553,7 @@ export const en: SiteContent = {
     detailsHeading: 'Office Particulars',
     officeMapLinkLabel: 'Office particulars & verification status',
     declarationReminder:
-      'Submitting this form does not create an advocate-client relationship. Please do not include confidential or highly sensitive information.',
+      'Submitting this form or communicating through WhatsApp or email does not by itself create an advocate-client relationship. Please avoid sending confidential or highly sensitive information before appropriate engagement is established.',
     declarationLinkLabel: 'Review professional declaration',
     fields: {
       name: 'Full Name',
@@ -610,22 +610,19 @@ export const en: SiteContent = {
     reopenNoticeLabel: 'Review Professional Notice',
     goBackLabel: 'Return to Previous Page',
   },
-  quickContact: {
-    pillLabel: 'Quick Contact',
-    modalTitle: 'Contact Shirsath & Associates',
-    closeLabel: 'Close quick contact panel',
-    locationLabel: 'Location Context',
-    practiceLabel: 'Practice Area',
-    generalPracticeFallback: 'Multi-District Legal Practice',
-    advocateLabel: 'Verified Team Coverage',
-    pendingCoverageLabel: 'Specific branch counsel and office details for this district are awaiting confirmation.',
-    callLabel: 'Call Office',
-    emailLabel: 'Email Office',
-    contactFormLabel: 'Contact Form',
-    notice:
-      'Submitting this form does not create an advocate-client relationship. Please do not include confidential or highly sensitive information.',
+  directConnect: {
+    pillLabel: 'Direct Connect',
+    openAriaLabel: 'Direct Connect',
+    closeAriaLabel: 'Close Direct Connect menu',
+    menuAriaLabel: 'Direct Connect channels',
+    whatsappLabel: 'WhatsApp',
+    whatsappAriaLabel: 'WhatsApp Shirsath & Associates',
+    emailLabel: 'Email',
+    emailAriaLabel: 'Email Shirsath & Associates',
     channelsPendingNote:
-      'Direct tel: and mailto: channels appear once official office phone and email particulars are confirmed.',
+      'Official WhatsApp and email channels are published once verified.',
+    notice:
+      'Communication through WhatsApp or email does not by itself create an advocate-client relationship. Avoid sharing confidential information.',
   },
   declaration: {
     eyebrow: 'Regulatory & Informational Notice',

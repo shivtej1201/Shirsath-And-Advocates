@@ -122,20 +122,20 @@ test.describe('Shirsath & Associates E2E Flows', () => {
           const headerRect = header?.getBoundingClientRect();
           const brandTitle = header?.querySelector('a span span:first-child');
           const menuBtn = header?.querySelector('button');
-          const qcBtn = document.querySelector('button[aria-haspopup="dialog"]');
-          const qcRect = qcBtn?.getBoundingClientRect();
+          const dcBtn = document.querySelector('[data-direct-connect="true"] button');
+          const dcRect = dcBtn?.getBoundingClientRect();
 
           return {
             overflow: document.documentElement.scrollWidth > window.innerWidth,
             brandClipped: brandTitle ? brandTitle.scrollWidth > brandTitle.clientWidth + 1 : true,
             menuRect: menuBtn ? menuBtn.getBoundingClientRect() : null,
-            qcOverlapsHeader: Boolean(qcRect && headerRect && qcRect.top < headerRect.bottom),
+            dcOverlapsHeader: Boolean(dcRect && headerRect && dcRect.top < headerRect.bottom),
           };
         });
 
         expect(headerState.overflow, `No header overflow at ${width}px (${path})`).toBe(false);
         expect(headerState.brandClipped, `No brand clipping at ${width}px (${path})`).toBe(false);
-        expect(headerState.qcOverlapsHeader, `Quick Contact below header at ${width}px (${path})`).toBe(false);
+        expect(headerState.dcOverlapsHeader, `Direct Connect below header at ${width}px (${path})`).toBe(false);
         expect(headerState.menuRect?.width ?? 0).toBeGreaterThanOrEqual(44);
         expect(headerState.menuRect?.height ?? 0).toBeGreaterThanOrEqual(44);
       }

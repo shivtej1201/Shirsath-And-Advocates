@@ -18,7 +18,7 @@ import {
 } from '@/lib/location-directory';
 import { getPageInventorySummary } from '@/lib/page-inventory';
 import { getPublishedTeamMembers, getPlaceholderTeamMembers } from '@/lib/advocate-directory';
-import { resolveQuickContactContext } from '@/lib/contact-directory';
+import { resolveContactContext } from '@/lib/contact-directory';
 import { buildPageMetadata } from '@/lib/seo';
 import { DEFAULT_SEO_LINT_RULES } from '@/lib/seo-content-linter';
 import type { AdvocateCoverage, MatrixAdvocateRecord } from '@/lib/advocate-directory';
@@ -378,9 +378,9 @@ describe('US-12 Citywise Indexation Activation Lifecycle & Governance', () => {
     const serialized = JSON.stringify(graph);
     expect(serialized).not.toMatch(/John|Sunny|Shiva|Modi/);
 
-    const qc = resolveQuickContactContext({ locale: 'en', pathname: '/areas-served/nashik/nashik/' });
-    expect(qc.advocates).toEqual([]);
-    expect(qc.districtName).toContain('Nashik');
+    const ctx = resolveContactContext({ locale: 'en', pathname: '/areas-served/nashik/nashik/' });
+    expect(ctx.advocates).toEqual([]);
+    expect(ctx.districtName).toContain('Nashik');
 
     const summary = getPageInventorySummary();
     expect(summary.indexableLocalizedRoutes).toBe(110);

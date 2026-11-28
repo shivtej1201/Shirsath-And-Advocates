@@ -407,10 +407,10 @@ async function main() {
       }
     }
 
-    // 4. Audit Contact disclosure & Quick Contact contextual accuracy
+    // 4. Audit Contact disclosure & Direct Connect non-relationship disclaimer + channel safety
     await page.goto(`${BASE_URL}/contact/`, { waitUntil: 'domcontentloaded' });
     const contactText = await page.locator('main').innerText();
-    if (!/does not create an advocate-client relationship/i.test(contactText)) {
+    if (!/does not by itself create an advocate-client relationship/i.test(contactText)) {
       findings.push({
         url: '/contact/',
         language: 'en-IN',
@@ -423,18 +423,25 @@ async function main() {
     }
 
     await page.goto(`${BASE_URL}/criminal-lawyers-in-dhule/`, { waitUntil: 'domcontentloaded' });
-    await page.locator('[data-quick-contact="true"] button').click();
-    const qcModal = page.getByRole('dialog');
-    await qcModal.waitFor({ state: 'visible', timeout: 5000 });
-    const qcText = await qcModal.innerText();
-    if (!qcText.includes('Dhule') || !qcText.includes('Criminal Law') || qcText.includes('Pune')) {
+    await page.locator('[data-direct-connect="true"] button').click();
+    const dcMenu = page.locator('#direct-connect-menu');
+    await dcMenu.waitFor({ state: 'visible', timeout: 5000 });
+    const dcText = await dcMenu.innerText();
+    const hasUnverifiedWa =
+      !process.env.NEXT_PUBLIC_WHATSAPP_NUMBER &&
+      (await dcMenu.locator('a[href*="wa.me"]').count()) > 0;
+    const hasUnverifiedEmail =
+      !process.env.NEXT_PUBLIC_VERIFIED_OFFICE_EMAIL &&
+      !process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_EMAIL &&
+      (await dcMenu.locator('a[href^="mailto:"]').count()) > 0;
+    if (!dcText.includes('advocate-client relationship') || hasUnverifiedWa || hasUnverifiedEmail) {
       findings.push({
         url: '/criminal-lawyers-in-dhule/',
         language: 'en-IN',
-        claim: 'Quick Contact modal context mismatch on Criminal Law Dhule route',
-        category: 'Quick Contact Context',
+        claim: 'Direct Connect missing non-relationship disclaimer or exposed unverified channel',
+        category: 'Direct Connect Compliance',
         severity: 'CRITICAL',
-        source: 'quick-contact',
+        source: 'direct-connect',
         status: 'VIOLATION',
       });
     }
