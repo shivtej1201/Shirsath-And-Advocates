@@ -8,6 +8,8 @@ import {
   buildPageMetadata,
   buildWebPageJsonLd,
 } from '@/lib/seo';
+import { getEntityIds } from '@/lib/entities/canonical-entities';
+import { buildOrganizationEntity } from '@/lib/entities/entity-jsonld';
 import { isValidLocale, localizedPath } from '@/lib/utils';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
@@ -47,6 +49,8 @@ export default async function AboutPage({
   const homePath = localizedPath(locale);
   const aboutPath = localizedPath(locale, 'about');
 
+  const ids = getEntityIds();
+
   return (
     <>
       <JsonLd
@@ -56,7 +60,11 @@ export default async function AboutPage({
             subpath: 'about',
             title: content.seo.pages.about.title,
             description: content.seo.pages.about.description,
+            aboutId: ids.organization,
+            mainEntityId: ids.organization,
+            hasBreadcrumb: true,
           }),
+          buildOrganizationEntity(locale),
           buildBreadcrumbJsonLd([
             { name: breadcrumbs.home, path: homePath },
             { name: breadcrumbs.about, path: aboutPath },

@@ -1,11 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
-import {
-  buildBreadcrumbJsonLd,
-  buildPageMetadata,
-  buildWebPageJsonLd,
-} from '@/lib/seo';
+import { buildPageMetadata } from '@/lib/seo';
+import { buildContactPageEntityGraph } from '@/lib/entities/entity-jsonld';
 import { isValidLocale, localizedPath } from '@/lib/utils';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
@@ -50,18 +47,15 @@ export default async function ContactPage({
   return (
     <>
       <JsonLd
-        data={[
-          buildWebPageJsonLd({
-            locale,
-            subpath: 'contact',
-            title: content.seo.pages.contact.title,
-            description: content.seo.pages.contact.description,
-          }),
-          buildBreadcrumbJsonLd([
+        data={buildContactPageEntityGraph({
+          locale,
+          title: content.seo.pages.contact.title,
+          description: content.seo.pages.contact.description,
+          breadcrumbs: [
             { name: breadcrumbs.home, path: homePath },
             { name: breadcrumbs.contact, path: contactPath },
-          ]),
-        ]}
+          ],
+        })}
       />
 
       <Section surface="ivory" spacing="hero">

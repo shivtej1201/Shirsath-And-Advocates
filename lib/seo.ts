@@ -117,96 +117,26 @@ export function buildNotFoundMetadata(locale: Locale): Metadata {
   };
 }
 
+import {
+  buildBreadcrumbEntity,
+  buildLegalServiceEntity,
+  buildOrganizationEntity,
+  buildPersonEntity,
+  buildServiceEntity,
+  buildWebPageEntity,
+  buildWebsiteEntity,
+} from './entities/entity-jsonld';
+
 export function buildWebsiteJsonLd(locale: Locale) {
-  const siteUrl = getSiteUrl();
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': `${siteUrl}/#website`,
-    name: locale === 'mr' ? SITE_CONFIG.siteNameMr : SITE_CONFIG.siteName,
-    alternateName: SITE_CONFIG.siteName,
-    url: buildAbsoluteUrl(localizedPath(locale)),
-    inLanguage: locale === 'mr' ? 'mr-IN' : 'en-IN',
-  };
+  return buildWebsiteEntity(locale);
 }
 
 export function buildOrganizationAndLegalServiceJsonLd(locale: Locale) {
-  const siteUrl = getSiteUrl();
-  const orgName = locale === 'mr' ? SITE_CONFIG.siteNameMr : SITE_CONFIG.siteName;
-  const advocateName =
-    locale === 'mr' ? SITE_CONFIG.principalAdvocateMr : SITE_CONFIG.principalAdvocate;
-
-  return [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      '@id': `${siteUrl}/#organization`,
-      name: orgName,
-      url: buildAbsoluteUrl(localizedPath(locale)),
-      logo: buildAbsoluteUrl('/logo/sa-monogram.svg'),
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: SITE_CONFIG.city,
-        addressRegion: SITE_CONFIG.state,
-        addressCountry: 'IN',
-      },
-      founder: {
-        '@type': 'Person',
-        '@id': `${siteUrl}/#principal-advocate`,
-        name: advocateName,
-      },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'LegalService',
-      '@id': `${siteUrl}/#legal-service`,
-      name: orgName,
-      url: buildAbsoluteUrl(localizedPath(locale)),
-      image: buildAbsoluteUrl(SITE_CONFIG.defaultOgImage),
-      areaServed: {
-        '@type': 'City',
-        name: SITE_CONFIG.city,
-      },
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: SITE_CONFIG.city,
-        addressRegion: SITE_CONFIG.state,
-        addressCountry: 'IN',
-      },
-      provider: {
-        '@type': 'Person',
-        '@id': `${siteUrl}/#principal-advocate`,
-        name: advocateName,
-      },
-    },
-  ];
+  return [buildOrganizationEntity(locale), buildLegalServiceEntity(locale)];
 }
 
 export function buildAdvocatePersonJsonLd(locale: Locale) {
-  const siteUrl = getSiteUrl();
-  const advocateName =
-    locale === 'mr' ? SITE_CONFIG.principalAdvocateMr : SITE_CONFIG.principalAdvocate;
-  const orgName = locale === 'mr' ? SITE_CONFIG.siteNameMr : SITE_CONFIG.siteName;
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    '@id': `${siteUrl}/#principal-advocate`,
-    name: advocateName,
-    jobTitle: locale === 'mr' ? 'प्रमुख अधिवक्ता' : 'Principal Advocate',
-    url: buildAbsoluteUrl(localizedPath(locale, 'advocate')),
-    worksFor: {
-      '@type': 'Organization',
-      '@id': `${siteUrl}/#organization`,
-      name: orgName,
-    },
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: SITE_CONFIG.city,
-      addressRegion: SITE_CONFIG.state,
-      addressCountry: 'IN',
-    },
-  };
+  return buildPersonEntity(locale);
 }
 
 export interface WebPageJsonLdInput {
@@ -215,35 +145,13 @@ export interface WebPageJsonLdInput {
   title: string;
   description: string;
   aboutId?: string;
+  aboutIds?: string[];
+  mainEntityId?: string;
+  hasBreadcrumb?: boolean;
 }
 
-export function buildWebPageJsonLd({
-  locale,
-  subpath = '',
-  title,
-  description,
-  aboutId,
-}: WebPageJsonLdInput) {
-  const siteUrl = getSiteUrl();
-  const pagePath = localizedPath(locale, subpath);
-  const pageUrl = buildAbsoluteUrl(pagePath);
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': `${pageUrl}#webpage`,
-    url: pageUrl,
-    name: title,
-    description,
-    inLanguage: locale === 'mr' ? 'mr-IN' : 'en-IN',
-    isPartOf: {
-      '@type': 'WebSite',
-      '@id': `${siteUrl}/#website`,
-    },
-    about: {
-      '@id': aboutId ?? `${siteUrl}/#organization`,
-    },
-  };
+export function buildWebPageJsonLd(input: WebPageJsonLdInput) {
+  return buildWebPageEntity(input);
 }
 
 export interface BreadcrumbEntry {
@@ -252,52 +160,15 @@ export interface BreadcrumbEntry {
 }
 
 export function buildBreadcrumbJsonLd(items: BreadcrumbEntry[]) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: items.map((item, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: item.name,
-      item: buildAbsoluteUrl(item.path),
-    })),
-  };
+  return buildBreadcrumbEntity(items);
 }
 
 export function buildPracticeAreaServiceJsonLd(params: {
   locale: Locale;
   subpath: string;
+  practiceSlug?: import('./constants').PracticeSlug;
   serviceName: string;
   description: string;
 }) {
-  const { locale, subpath, serviceName, description } = params;
-  const siteUrl = getSiteUrl();
-  const pageUrl = buildAbsoluteUrl(localizedPath(locale, subpath));
-  const orgName = locale === 'mr' ? SITE_CONFIG.siteNameMr : SITE_CONFIG.siteName;
-  const advocateName =
-    locale === 'mr' ? SITE_CONFIG.principalAdvocateMr : SITE_CONFIG.principalAdvocate;
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    '@id': `${pageUrl}#service`,
-    name: serviceName,
-    serviceType: serviceName,
-    description,
-    url: pageUrl,
-    provider: {
-      '@type': 'Organization',
-      '@id': `${siteUrl}/#organization`,
-      name: orgName,
-      founder: {
-        '@type': 'Person',
-        '@id': `${siteUrl}/#principal-advocate`,
-        name: advocateName,
-      },
-    },
-    areaServed: {
-      '@type': 'AdministrativeArea',
-      name: `${SITE_CONFIG.city}, ${SITE_CONFIG.state}`,
-    },
-  };
+  return buildServiceEntity(params);
 }

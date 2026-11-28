@@ -4,13 +4,8 @@ import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
-import {
-  buildAdvocatePersonJsonLd,
-  buildOrganizationAndLegalServiceJsonLd,
-  buildPageMetadata,
-  buildWebPageJsonLd,
-  buildWebsiteJsonLd,
-} from '@/lib/seo';
+import { buildPageMetadata } from '@/lib/seo';
+import { buildHomeEntityGraph } from '@/lib/entities/entity-jsonld';
 import { isValidLocale, localizedPath } from '@/lib/utils';
 import { JsonLd } from '@/components/common/JsonLd';
 import { Section } from '@/components/common/Section';
@@ -53,17 +48,11 @@ export default async function HomePage({
   const content = getContent(locale);
   const { home, advocate } = content;
 
-  const jsonLd = [
-    buildWebPageJsonLd({
-      locale,
-      subpath: '',
-      title: content.seo.pages.home.title,
-      description: content.seo.pages.home.description,
-    }),
-    buildWebsiteJsonLd(locale),
-    ...buildOrganizationAndLegalServiceJsonLd(locale),
-    buildAdvocatePersonJsonLd(locale),
-  ];
+  const jsonLd = buildHomeEntityGraph({
+    locale,
+    title: content.seo.pages.home.title,
+    description: content.seo.pages.home.description,
+  });
 
   return (
     <>

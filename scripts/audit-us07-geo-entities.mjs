@@ -1,0 +1,434 @@
+import { chromium } from '@playwright/test';
+import { execSync, spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const PORT = Number(process.env.GEO_PORT || 3107);
+const BASE_URL = process.env.GEO_BASE_URL?.replace(/\/+$/, '') || `http://127.0.0.1:${PORT}`;
+const SKIP_SERVER_SPAWN = Boolean(process.env.GEO_BASE_URL);
+const ACK_STORAGE_KEY = 'shirsath_disclaimer_ack_v1';
+
+const PENDING_NOINDEX_ROUTES = [
+  '/areas-served/pune/',
+  '/areas-served/nashik/',
+  '/areas-served/nandurbar/',
+  '/criminal-lawyers-in-pune/',
+  '/criminal-lawyers-in-nashik/',
+  '/criminal-lawyers-in-nandurbar/',
+  '/mr/areas-served/pune/',
+  '/mr/criminal-lawyers-in-pune/',
+];
+
+const EXPECTED_404_ROUTES = [
+  '/criminal-lawyers-in-sakri/',
+  '/criminal-lawyers-in-haveli/',
+  '/areas-served/nonexistent/',
+];
+
+const FORBIDDEN_UNVERIFIED_REGEX =
+  /(?:AggregateRating|"Review"|"@type"\s*:\s*"(?:Award|Rating)"|"telephone"|"email"|"openingHours"|"streetAddress"|"postalCode"|"hasCredential")/i;
+
+const DISALLOWED_SAME_AS_HOST_REGEX =
+  /(?:facebook\.com|instagram\.com|linkedin\.com|x\.com|twitter\.com|youtube\.com|justdial\.com|indiamart\.com|lawrato\.com|sulekha\.com|google\.com|goo\.gl)/i;
+
+const NON_PROD_ORIGIN_PATTERNS = [
+  /\b(?:https?:\/\/)?(?:localhost|127\.0\.0\.1|0\.0\.0\.0)(?::\d+)?\b/gi,
+  /\bhttps?:\/\/[a-z0-9.-]+\.vercel\.app\b/gi,
+  /\bhttps?:\/\/[a-z0-9.-]+\.netlify\.app\b/gi,
+  /\bhttps?:\/\/(?:qa|uat|dev|stage|staging)\.[a-z0-9.-]+\b/gi,
+];
+
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function waitForServer(url, timeoutMs = 45_000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    try {
+      const res = await fetch(url, { redirect: 'manual' });
+      if (res.status < 500) return;
+    } catch {
+      // retry
+    }
+    await wait(350);
+  }
+  throw new Error(`Timed out waiting for ${url}`);
+}
+
+function stopServerProcess(child) {
+  if (!child?.pid) return;
+  try {
+    if (process.platform === 'win32') {
+      execSync(`taskkill /PID ${child.pid} /T /F`, { stdio: 'ignore' });
+    } else {
+      child.kill('SIGTERM');
+    }
+  } catch {
+    // ignore cleanup errors
+  }
+}
+
+function walkSourceFiles(dirPath, collected = []) {
+  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+    const full = path.join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      walkSourceFiles(full, collected);
+    } else if (/\.(ts|tsx|json)$/.test(entry.name)) {
+      collected.push(full);
+    }
+  }
+  return collected;
+}
+
+function scanLeakedOrigins(text, allowedOrigin = '') {
+  const leaks = [];
+  const normAllowed = allowedOrigin.replace(/\/+$/, '').toLowerCase();
+  const bareAllowed = normAllowed.replace(/^https?:\/\//, '');
+
+  for (const regex of NON_PROD_ORIGIN_PATTERNS) {
+    regex.lastIndex = 0;
+    const matches = text.match(regex) ?? [];
+    for (const hit of matches) {
+      const normHit = hit.replace(/\/+$/, '').toLowerCase();
+      if (normHit && (normHit === normAllowed || normHit === bareAllowed)) {
+        continue;
+      }
+      leaks.push(hit);
+    }
+  }
+  return Array.from(new Set(leaks));
+}
+
+async function main() {
+  let server = null;
+  if (!SKIP_SERVER_SPAWN) {
+    const isWin = process.platform === 'win32';
+    server = spawn(
+      isWin ? 'cmd.exe' : 'npx',
+      isWin ? ['/c', 'npx', 'next', 'start', '-p', String(PORT)] : ['next', 'start', '-p', String(PORT)],
+      { cwd: process.cwd(), stdio: 'pipe' }
+    );
+  }
+
+  const metrics = {
+    canonicalErrors: 0,
+    entityIdentityErrors: 0,
+    locationErrors: 0,
+    serviceErrors: 0,
+    contactEntityErrors: 0,
+    sameAsErrors: 0,
+    languageErrors: 0,
+    productionOriginErrors: 0,
+    duplicateEntityErrors: 0,
+    unsupportedEntityClaims: 0,
+  };
+  const entityTypes = {};
+  const criticalFailures = [];
+  const warnings = [
+    { item: 'Advocate enrolment number, Bar Council particulars & qualifications', status: 'PENDING' },
+    { item: 'Chamber street address, direct telephone, official email & timings', status: 'PENDING' },
+    { item: 'Final binding Professional Declaration wording', status: 'PENDING' },
+    { item: 'Advocate portrait & office photography (placeholders active)', status: 'PENDING' },
+    { item: 'Pune, Nashik, Nandurbar & inactive Dhule taluka regional approvals', status: 'PENDING' },
+  ];
+  const statusReasons = [];
+
+  try {
+    await waitForServer(`${BASE_URL}/`);
+
+    // 1. Source-level host leakage check across production app/component/content files
+    for (const dirName of ['app', 'components', 'content', 'lib']) {
+      for (const file of walkSourceFiles(path.join(process.cwd(), dirName))) {
+        const rel = path.relative(process.cwd(), file).replace(/\\/g, '/');
+        if (rel === 'lib/constants.ts' || rel === 'lib/rate-limit.ts' || rel === 'lib/technical-seo-audit.ts' || rel === 'lib/entities/canonical-entities.ts' || rel === 'lib/entities/entity-consistency.ts') {
+          continue;
+        }
+        const leaks = scanLeakedOrigins(fs.readFileSync(file, 'utf8'));
+        if (leaks.length > 0) {
+          metrics.productionOriginErrors += leaks.length;
+          criticalFailures.push(`SOURCE_ORIGIN_LEAK (${rel}): ${leaks.join(', ')}`);
+        }
+      }
+    }
+
+    // 2. Discover approved indexable URLs from sitemap.xml
+    const sitemapRes = await fetch(`${BASE_URL}/sitemap.xml`);
+    const sitemapXml = await sitemapRes.text();
+    const indexableLocs = Array.from(sitemapXml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)).map((m) =>
+      m[1].trim()
+    );
+    const configuredOrigin = indexableLocs[0] ? new URL(indexableLocs[0]).origin : 'http://localhost:3000';
+
+    const browser = await chromium.launch({ headless: true });
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    await context.addInitScript((key) => {
+      window.localStorage.setItem(key, 'accepted');
+    }, ACK_STORAGE_KEY);
+    const page = await context.newPage();
+
+    const canonicalIdsByLocale = { en: new Map(), mr: new Map() };
+
+    // 3. Crawl all indexable routes
+    for (const loc of indexableLocs) {
+      const routePath = new URL(loc).pathname;
+      const isMr = routePath.startsWith('/mr/');
+      const expectedLang = isMr ? 'mr-IN' : 'en-IN';
+      const localeKey = isMr ? 'mr' : 'en';
+
+      const res = await page.goto(`${BASE_URL}${routePath}`, { waitUntil: 'domcontentloaded' });
+      if ((res?.status() ?? 0) !== 200) {
+        metrics.canonicalErrors += 1;
+        criticalFailures.push(`HTTP_${res?.status() ?? 0}: ${routePath}`);
+        continue;
+      }
+
+      const snap = await page.evaluate(() => ({
+        title: document.title || '',
+        description: document.querySelector('meta[name="description"]')?.getAttribute('content') || '',
+        canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '',
+        htmlLang: document.documentElement.getAttribute('lang') || '',
+        hreflangs: Array.from(document.querySelectorAll('link[rel="alternate"][hreflang]')).map((l) => ({
+          hreflang: l.getAttribute('hreflang') || '',
+          href: l.getAttribute('href') || '',
+        })),
+        jsonLdRaw: Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map(
+          (s) => s.textContent || ''
+        ),
+        bodyText: (document.body.innerText || '').trim(),
+      }));
+
+      if (!snap.title || !snap.description) {
+        metrics.canonicalErrors += 1;
+        criticalFailures.push(`MISSING_META: ${routePath}`);
+      }
+      if (snap.canonical !== loc || /\/en(\/|$)/i.test(new URL(snap.canonical).pathname)) {
+        metrics.canonicalErrors += 1;
+        criticalFailures.push(`CANONICAL_ERROR: ${routePath} -> "${snap.canonical}" != "${loc}"`);
+      }
+      if (snap.htmlLang !== expectedLang) {
+        metrics.languageErrors += 1;
+        criticalFailures.push(`LANG_MISMATCH: ${routePath} got "${snap.htmlLang}"`);
+      }
+
+      const nodes = [];
+      for (const rawLd of snap.jsonLdRaw) {
+        if (FORBIDDEN_UNVERIFIED_REGEX.test(rawLd)) {
+          metrics.contactEntityErrors += 1;
+          metrics.unsupportedEntityClaims += 1;
+          criticalFailures.push(`UNVERIFIED_SCHEMA_FIELD: ${routePath}`);
+        }
+        const leaks = scanLeakedOrigins(rawLd, configuredOrigin);
+        if (leaks.length > 0) {
+          metrics.productionOriginErrors += 1;
+          criticalFailures.push(`JSONLD_ORIGIN_LEAK (${routePath}): ${leaks.join(', ')}`);
+        }
+        try {
+          const parsed = JSON.parse(rawLd);
+          const list = Array.isArray(parsed) ? parsed : [parsed];
+          for (const item of list) {
+            if (item && typeof item === 'object') nodes.push(item);
+          }
+        } catch (err) {
+          metrics.entityIdentityErrors += 1;
+          criticalFailures.push(`JSONLD_PARSE_ERROR (${routePath}): ${err.message}`);
+        }
+      }
+
+      const localIds = new Map();
+      let hasWebPage = false;
+
+      for (const node of nodes) {
+        const type = node['@type'];
+        const id = node['@id'];
+        if (!node['@context'] || !type) {
+          metrics.entityIdentityErrors += 1;
+          criticalFailures.push(`MISSING_TYPE_OR_CONTEXT: ${routePath}`);
+          continue;
+        }
+        entityTypes[type] = (entityTypes[type] || 0) + 1;
+
+        if (id) {
+          if (/(?:uuid|random)/i.test(id)) {
+            metrics.entityIdentityErrors += 1;
+            criticalFailures.push(`NON_DETERMINISTIC_ID: ${routePath} -> ${id}`);
+          }
+          const prev = localIds.get(id);
+          if (prev && prev !== type) {
+            metrics.duplicateEntityErrors += 1;
+            criticalFailures.push(`DUPLICATE_CONFLICTING_ID: ${routePath} -> ${id}`);
+          }
+          localIds.set(id, type);
+          if (id.startsWith(`${configuredOrigin}/#`)) {
+            canonicalIdsByLocale[localeKey].set(type, id);
+          }
+        }
+
+        if ('sameAs' in node) {
+          const arr = Array.isArray(node.sameAs) ? node.sameAs : [node.sameAs];
+          if (arr.length === 0 || arr.some((u) => DISALLOWED_SAME_AS_HOST_REGEX.test(String(u)))) {
+            metrics.sameAsErrors += 1;
+            criticalFailures.push(`UNAUTHORIZED_SAME_AS: ${routePath}`);
+          }
+        }
+
+        if (type === 'WebPage') {
+          hasWebPage = true;
+          if (node.inLanguage !== expectedLang) {
+            metrics.languageErrors += 1;
+            criticalFailures.push(`WEBPAGE_LANG_ERROR: ${routePath}`);
+          }
+          if (node.url !== snap.canonical) {
+            metrics.canonicalErrors += 1;
+            criticalFailures.push(`WEBPAGE_URL_CANONICAL_ERROR: ${routePath}`);
+          }
+          if (!JSON.stringify(node.isPartOf || '').includes(`${configuredOrigin}/#website`)) {
+            metrics.entityIdentityErrors += 1;
+            criticalFailures.push(`WEBPAGE_ISPARTOF_ERROR: ${routePath}`);
+          }
+          if (!node.about) {
+            metrics.entityIdentityErrors += 1;
+            criticalFailures.push(`WEBPAGE_MISSING_ABOUT: ${routePath}`);
+          }
+        }
+
+        if (type === 'Person') {
+          const validName =
+            node.name === 'Adv. Chandan D. Shirsath' || node.name === 'अ‍ॅड. चंदन डी. शिरसाठ';
+          if (!validName || node['@id'] !== `${configuredOrigin}/#principal-advocate`) {
+            metrics.entityIdentityErrors += 1;
+            criticalFailures.push(`PERSON_IDENTITY_DRIFT: ${routePath}`);
+          }
+          if (Array.isArray(node.knowsAbout) && node.knowsAbout.length !== 6) {
+            metrics.serviceErrors += 1;
+            criticalFailures.push(`PERSON_KNOWS_ABOUT_COUNT: ${routePath}`);
+          }
+        }
+
+        if (type === 'Organization') {
+          const validOrg =
+            node.name === 'Shirsath & Advocates' || node.name === 'शिरसाठ अँड अ‍ॅडव्होकेट्स';
+          if (!validOrg || node['@id'] !== `${configuredOrigin}/#organization`) {
+            metrics.entityIdentityErrors += 1;
+            criticalFailures.push(`ORG_IDENTITY_DRIFT: ${routePath}`);
+          }
+        }
+
+        if (type === 'LegalService' || type === 'Service') {
+          const areaStr = JSON.stringify(node.areaServed || '').toLowerCase();
+          if (/(pune|nashik|nandurbar|sakri|shirpur|shindkheda|पुणे|नाशिक|नंदुरबार)/i.test(areaStr)) {
+            metrics.locationErrors += 1;
+            criticalFailures.push(`PENDING_LOCATION_IN_AREASERVED: ${routePath}`);
+          }
+          if (!/(dhule|धुळे)/i.test(areaStr)) {
+            metrics.locationErrors += 1;
+            criticalFailures.push(`MISSING_DHULE_IN_AREASERVED: ${routePath}`);
+          }
+        }
+
+        if (type === 'BreadcrumbList' && Array.isArray(node.itemListElement)) {
+          for (let i = 0; i < node.itemListElement.length; i += 1) {
+            const item = node.itemListElement[i];
+            if (item.position !== i + 1 || !String(item.item || '').startsWith(configuredOrigin) || /\/en(\/|$)/i.test(String(item.item || ''))) {
+              metrics.canonicalErrors += 1;
+              criticalFailures.push(`BREADCRUMB_ENTITY_ERROR: ${routePath}`);
+            }
+          }
+        }
+      }
+
+      if (!hasWebPage) {
+        metrics.entityIdentityErrors += 1;
+        criticalFailures.push(`MISSING_WEBPAGE: ${routePath}`);
+      }
+    }
+
+    // 4. Verify EN/MR universal entity IDs agree identically across locales
+    for (const sharedType of ['WebSite', 'Organization', 'LegalService', 'Person', 'AdministrativeArea']) {
+      const enId = canonicalIdsByLocale.en.get(sharedType);
+      const mrId = canonicalIdsByLocale.mr.get(sharedType);
+      if (enId && mrId && enId !== mrId) {
+        metrics.languageErrors += 1;
+        metrics.entityIdentityErrors += 1;
+        criticalFailures.push(`CROSS_LOCALE_ID_MISMATCH (${sharedType}): ${enId} != ${mrId}`);
+      }
+    }
+
+    // 5. Audit all 8 pending-review noindex routes
+    for (const pendingPath of PENDING_NOINDEX_ROUTES) {
+      const res = await page.goto(`${BASE_URL}${pendingPath}`, { waitUntil: 'domcontentloaded' });
+      if ((res?.status() ?? 0) !== 200) {
+        metrics.locationErrors += 1;
+        criticalFailures.push(`PENDING_ROUTE_BAD_STATUS (${res?.status() ?? 0}): ${pendingPath}`);
+        continue;
+      }
+      const pendingSnap = await page.evaluate(() => ({
+        robots: document.querySelector('meta[name="robots"]')?.getAttribute('content') || '',
+        jsonLdRaw: Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map(
+          (s) => s.textContent || ''
+        ),
+      }));
+      if (!pendingSnap.robots.includes('noindex')) {
+        metrics.locationErrors += 1;
+        criticalFailures.push(`PENDING_ROUTE_INDEXABLE: ${pendingPath}`);
+      }
+      const joinedLd = pendingSnap.jsonLdRaw.join(' ');
+      if (/LegalService|"areaServed"/i.test(joinedLd)) {
+        metrics.locationErrors += 1;
+        criticalFailures.push(`PENDING_ROUTE_EMITS_LEGALSERVICE: ${pendingPath}`);
+      }
+    }
+
+    // 6. Verify approved 404 routes remain 404
+    for (const badPath of EXPECTED_404_ROUTES) {
+      const res = await page.goto(`${BASE_URL}${badPath}`, { waitUntil: 'domcontentloaded' });
+      if ((res?.status() ?? 0) !== 404) {
+        metrics.locationErrors += 1;
+        criticalFailures.push(`UNAPPROVED_DOORWAY_NOT_404 (${res?.status() ?? 0}): ${badPath}`);
+      }
+    }
+
+    await browser.close();
+
+    if (indexableLocs.length !== 38) {
+      statusReasons.push(`Expected 38 indexable URLs, audited ${indexableLocs.length}`);
+    }
+    if (criticalFailures.length === 0) {
+      statusReasons.push(
+        'All 38 indexable EN/MR pages, 8 pending noindex routes, and approved 404 routes passed entity identity, regional gating, credential, contact, sameAs, and origin checks.'
+      );
+    } else {
+      statusReasons.push(`${criticalFailures.length} critical entity failures detected.`);
+    }
+
+    const totalErrors = Object.values(metrics).reduce((sum, v) => sum + v, 0);
+    const report = {
+      status: totalErrors === 0 && criticalFailures.length === 0 ? 'PASS' : 'FAIL',
+      pagesAudited: indexableLocs.length + PENDING_NOINDEX_ROUTES.length,
+      indexablePages: indexableLocs.length,
+      noindexPages: PENDING_NOINDEX_ROUTES.length,
+      entityTypes,
+      ...metrics,
+      criticalFailures,
+      warnings,
+      statusReasons,
+    };
+
+    const output = JSON.stringify(report, null, 2);
+    if (process.env.GEO_OUT_JSON) {
+      fs.writeFileSync(process.env.GEO_OUT_JSON, output, 'utf8');
+    }
+    console.log(output);
+
+    if (report.status !== 'PASS') {
+      process.exitCode = 1;
+    }
+  } finally {
+    stopServerProcess(server);
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

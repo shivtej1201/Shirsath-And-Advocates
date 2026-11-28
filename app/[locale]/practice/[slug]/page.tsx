@@ -12,7 +12,6 @@ import {
   buildPracticeAreaServiceJsonLd,
   buildWebPageJsonLd,
 } from '@/lib/seo';
-import { getSiteUrl } from '@/lib/constants';
 import { isValidLocale, localizedPath } from '@/lib/utils';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
@@ -71,6 +70,14 @@ export default async function PracticeDetailPage({
   const practicePath = localizedPath(locale, 'practice');
   const detailPath = localizedPath(locale, `practice/${area.slug}`);
 
+  const serviceJsonLd = buildPracticeAreaServiceJsonLd({
+    locale,
+    subpath: `practice/${area.slug}`,
+    practiceSlug: area.slug,
+    serviceName: area.title,
+    description: area.seoDescription,
+  });
+
   return (
     <>
       <JsonLd
@@ -80,14 +87,11 @@ export default async function PracticeDetailPage({
             subpath: `practice/${area.slug}`,
             title: area.seoTitle,
             description: area.seoDescription,
-            aboutId: `${getSiteUrl()}${detailPath}#service`,
+            aboutId: serviceJsonLd['@id'],
+            mainEntityId: serviceJsonLd['@id'],
+            hasBreadcrumb: true,
           }),
-          buildPracticeAreaServiceJsonLd({
-            locale,
-            subpath: `practice/${area.slug}`,
-            serviceName: area.title,
-            description: area.seoDescription,
-          }),
+          serviceJsonLd,
           buildBreadcrumbJsonLd([
             { name: breadcrumbs.home, path: homePath },
             { name: breadcrumbs.practice, path: practicePath },

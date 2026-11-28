@@ -9,6 +9,11 @@ import {
   buildPageMetadata,
   buildWebPageJsonLd,
 } from '@/lib/seo';
+import { getEntityIds } from '@/lib/entities/canonical-entities';
+import {
+  buildLegalServiceEntity,
+  buildVerifiedPlaceEntity,
+} from '@/lib/entities/entity-jsonld';
 import { isValidLocale, localizedPath } from '@/lib/utils';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
@@ -57,6 +62,9 @@ export default async function OfficePage({
     { icon: Compass, label: office.directionsLabel, value: office.directionsValue },
   ];
 
+  const ids = getEntityIds();
+  const dhulePlace = buildVerifiedPlaceEntity(locale, 'dhule');
+
   return (
     <>
       <JsonLd
@@ -66,7 +74,12 @@ export default async function OfficePage({
             subpath: 'office',
             title: content.seo.pages.office.title,
             description: content.seo.pages.office.description,
+            aboutId: ids.legalService,
+            mainEntityId: ids.legalService,
+            hasBreadcrumb: true,
           }),
+          buildLegalServiceEntity(locale),
+          ...(dhulePlace ? [dhulePlace] : []),
           buildBreadcrumbJsonLd([
             { name: breadcrumbs.home, path: homePath },
             { name: breadcrumbs.office, path: officePath },

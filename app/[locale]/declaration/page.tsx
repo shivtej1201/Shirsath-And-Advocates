@@ -6,6 +6,7 @@ import {
   buildPageMetadata,
   buildWebPageJsonLd,
 } from '@/lib/seo';
+import { getEntityIds } from '@/lib/entities/canonical-entities';
 import { isValidLocale, localizedPath } from '@/lib/utils';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
@@ -46,6 +47,8 @@ export default async function DeclarationPage({
   const homePath = localizedPath(locale);
   const declarationPath = localizedPath(locale, 'declaration');
 
+  const ids = getEntityIds();
+
   return (
     <>
       <JsonLd
@@ -55,6 +58,8 @@ export default async function DeclarationPage({
             subpath: 'declaration',
             title: content.seo.pages.declaration.title,
             description: content.seo.pages.declaration.description,
+            aboutId: ids.organization,
+            hasBreadcrumb: true,
           }),
           buildBreadcrumbJsonLd([
             { name: breadcrumbs.home, path: homePath },

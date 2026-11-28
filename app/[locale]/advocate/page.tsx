@@ -7,7 +7,7 @@ import {
   buildPageMetadata,
   buildWebPageJsonLd,
 } from '@/lib/seo';
-import { getSiteUrl } from '@/lib/constants';
+import { getEntityIds } from '@/lib/entities/canonical-entities';
 import { isValidLocale, localizedPath } from '@/lib/utils';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
@@ -48,6 +48,8 @@ export default async function AdvocatePage({
   const homePath = localizedPath(locale);
   const advocatePath = localizedPath(locale, 'advocate');
 
+  const ids = getEntityIds();
+
   return (
     <>
       <JsonLd
@@ -57,7 +59,9 @@ export default async function AdvocatePage({
             subpath: 'advocate',
             title: content.seo.pages.advocate.title,
             description: content.seo.pages.advocate.description,
-            aboutId: `${getSiteUrl()}/#principal-advocate`,
+            aboutId: ids.person,
+            mainEntityId: ids.person,
+            hasBreadcrumb: true,
           }),
           buildAdvocatePersonJsonLd(locale),
           buildBreadcrumbJsonLd([

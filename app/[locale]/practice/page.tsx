@@ -8,6 +8,8 @@ import {
   buildPageMetadata,
   buildWebPageJsonLd,
 } from '@/lib/seo';
+import { getEntityIds } from '@/lib/entities/canonical-entities';
+import { buildLegalServiceEntity } from '@/lib/entities/entity-jsonld';
 import { getAreasServedCopy } from '@/lib/location-directory';
 import { isValidLocale, localizedPath } from '@/lib/utils';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
@@ -50,6 +52,8 @@ export default async function PracticeIndexPage({
   const homePath = localizedPath(locale);
   const practicePath = localizedPath(locale, 'practice');
 
+  const ids = getEntityIds();
+
   return (
     <>
       <JsonLd
@@ -59,7 +63,11 @@ export default async function PracticeIndexPage({
             subpath: 'practice',
             title: content.seo.pages.practice.title,
             description: content.seo.pages.practice.description,
+            aboutId: ids.legalService,
+            mainEntityId: ids.legalService,
+            hasBreadcrumb: true,
           }),
+          buildLegalServiceEntity(locale),
           buildBreadcrumbJsonLd([
             { name: breadcrumbs.home, path: homePath },
             { name: breadcrumbs.practice, path: practicePath },

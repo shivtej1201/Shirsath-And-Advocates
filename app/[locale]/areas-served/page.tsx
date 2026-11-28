@@ -8,6 +8,11 @@ import {
   buildPageMetadata,
   buildWebPageJsonLd,
 } from '@/lib/seo';
+import { getEntityIds } from '@/lib/entities/canonical-entities';
+import {
+  buildLegalServiceEntity,
+  buildVerifiedPlaceEntity,
+} from '@/lib/entities/entity-jsonld';
 import {
   getAllDistricts,
   getAreasServedCopy,
@@ -56,6 +61,8 @@ export default async function AreasServedPage({
 
   const homePath = localizedPath(locale);
   const areasPath = localizedPath(locale, 'areas-served');
+  const ids = getEntityIds();
+  const dhulePlace = buildVerifiedPlaceEntity(locale, 'dhule');
 
   return (
     <>
@@ -66,7 +73,12 @@ export default async function AreasServedPage({
             subpath: 'areas-served',
             title: copy.seoTitle,
             description: copy.seoDescription,
+            aboutId: ids.location('dhule'),
+            mainEntityId: ids.legalService,
+            hasBreadcrumb: true,
           }),
+          ...(dhulePlace ? [dhulePlace] : []),
+          buildLegalServiceEntity(locale),
           buildBreadcrumbJsonLd([
             { name: content.breadcrumbs.home, path: homePath },
             { name: copy.breadcrumbLabel, path: areasPath },
