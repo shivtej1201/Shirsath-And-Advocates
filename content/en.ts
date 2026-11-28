@@ -84,7 +84,7 @@ export const en: SiteContent = {
     advocateEyebrow: 'Principal Advocate',
     advocateHeading: 'Adv. Chandan D. Shirsath',
     advocateSummary:
-      'Principal Advocate at Shirsath & Advocates, Dhule, Maharashtra. Detailed enrolment credentials, Bar Council particulars, and verified qualifications are maintained in the advocate profile.',
+      'Principal Advocate at Shirsath & Advocates, Dhule, Maharashtra. Enrolment credentials, Bar Council particulars, and verified academic qualifications remain subject to final chamber confirmation on the advocate profile.',
     advocateLinkLabel: 'View full advocate profile',
     practiceEyebrow: 'Practice Areas',
     practiceHeading: 'Areas of Legal Work',
@@ -647,7 +647,7 @@ export const en: SiteContent = {
       office: {
         title: 'Shirsath & Advocates | Office in Dhule',
         description:
-          'Verified-pending office location, map reference, correspondence channels, and consultation particulars for Shirsath & Advocates in Dhule, Maharashtra.',
+          'Dhule office location notice, map reference, correspondence channels, and pending street and timing particulars for Shirsath & Advocates.',
       },
       contact: {
         title: 'Contact | Shirsath & Advocates',

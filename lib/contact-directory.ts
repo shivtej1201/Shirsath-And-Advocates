@@ -39,18 +39,23 @@ export interface QuickContactContext {
   channels: ApprovedContactChannels;
 }
 
+const PLACEHOLDER_CHANNEL_PATTERN = /(to be updated|placeholder|pending|tbd|@example\.)/i;
+
 function sanitizeApprovedPhone(raw?: string | null): string | null {
   const trimmed = raw?.trim();
-  if (!trimmed) {
+  if (!trimmed || PLACEHOLDER_CHANNEL_PATTERN.test(trimmed)) {
     return null;
   }
   const normalized = trimmed.replace(/[^\d+]/g, '');
+  if (/^0+$/.test(normalized.replace(/\+/g, ''))) {
+    return null;
+  }
   return normalized.length >= 7 ? normalized : null;
 }
 
 function sanitizeApprovedEmail(raw?: string | null): string | null {
   const trimmed = raw?.trim();
-  if (!trimmed || !trimmed.includes('@') || trimmed.includes('to be updated')) {
+  if (!trimmed || !trimmed.includes('@') || PLACEHOLDER_CHANNEL_PATTERN.test(trimmed)) {
     return null;
   }
   return trimmed;

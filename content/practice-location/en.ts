@@ -90,7 +90,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       locationContextParagraph:
         'This practice area operates directly from Shirsath & Advocates in Dhule, Maharashtra, without relying on unverified satellite listings or intermediary panels.',
       officeRelationNote:
-        'Matters are coordinated through the verified chamber office in Dhule, Maharashtra.',
+        'Matters are coordinated through the Dhule chamber office, subject to confirmed street and correspondence particulars.',
       seoTitle: 'Criminal Lawyers in Dhule | Shirsath & Advocates',
       seoDescription:
         'Factual overview of criminal defence, bail applications, and trial representation by Shirsath & Advocates and Adv. Chandan D. Shirsath in Dhule.',
@@ -158,7 +158,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       locationContextParagraph:
         'Representation and structured documentation for family law proceedings are coordinated by Adv. Chandan D. Shirsath from the chamber in Dhule.',
       officeRelationNote:
-        'Discreet chamber consultations are arranged via the verified Dhule office particulars.',
+        'Chamber consultations are arranged through the Dhule office upon confirmed correspondence particulars.',
       seoTitle: 'Family Lawyers in Dhule | Shirsath & Advocates',
       seoDescription:
         'Factual information on matrimonial, custody, maintenance, and family law representation at Shirsath & Advocates in Dhule, Maharashtra.',
