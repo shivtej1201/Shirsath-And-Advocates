@@ -51,13 +51,13 @@ export const PUNE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       {
         question: 'पुणे शहरात स्वतंत्र शाखा कार्यालयाचा पत्ता आहे का?',
         answer:
-          'नाही, पुण्यासाठी स्वतंत्र स्थानिक पत्ता प्रसिद्ध केलेला नाही; अधिकृत कार्यालय माहिती /office/ वर असून चौकशी /contact/ द्वारे स्वीकारली जाते.',
+          'नाही, पुण्यासाठी स्वतंत्र स्थानिक पत्ता प्रसिद्ध केलेला नाही; अधिकृत कार्यालय माहिती कार्यालय पृष्ठावर असून चौकशी संपर्क पृष्ठाद्वारे स्वीकारली जाते.',
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Official office details remain published on the central Office page.',
+      'Office Disclosure: Official office details remain published on the central Office page.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: अधिकृत कार्यालय तपशील केंद्रीय पृष्ठावर आहेत.',
+      'कार्यालय नोंद: अधिकृत कार्यालय तपशील केंद्रीय पृष्ठावर आहेत.',
   },
   {
     slug: 'haveli',
@@ -113,9 +113,9 @@ export const PUNE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Official office details remain published on the central Office page.',
+      'Office Disclosure: Official office details remain published on the central Office page.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: अधिकृत कार्यालयीन तपशील केंद्रीय पृष्ठावर आहेत.',
+      'कार्यालय नोंद: अधिकृत कार्यालयीन तपशील केंद्रीय पृष्ठावर आहेत.',
   },
   {
     slug: 'maval',
@@ -171,9 +171,9 @@ export const PUNE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Official office details remain published on the central Office page.',
+      'Office Disclosure: Official office details remain published on the central Office page.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: अधिकृत कार्यालय तपशील केंद्रीय पृष्ठावर उपलब्ध आहेत.',
+      'कार्यालय नोंद: अधिकृत कार्यालय तपशील केंद्रीय पृष्ठावर उपलब्ध आहेत.',
   },
   {
     slug: 'mulshi',
@@ -229,9 +229,9 @@ export const PUNE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Consultations proceed through central enquiry.',
+      'Office Disclosure: Consultations proceed through central enquiry.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: सल्ला केंद्रीय चौकशीद्वारे दिला जातो.',
+      'कार्यालय नोंद: सल्ला केंद्रीय चौकशीद्वारे दिला जातो.',
   },
   {
     slug: 'shirur',
@@ -287,9 +287,9 @@ export const PUNE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Official office details remain on the Office page.',
+      'Office Disclosure: Official office details remain on the Office page.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: अधिकृत कार्यालय माहिती /office/ पृष्ठावर आहे.',
+      'कार्यालय नोंद: अधिकृत कार्यालय माहिती कार्यालय पृष्ठावर आहे.',
   },
   {
     slug: 'baramati',
@@ -345,9 +345,9 @@ export const PUNE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Official office details are listed centrally.',
+      'Office Disclosure: Official office details are listed centrally.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: अधिकृत कार्यालय तपशील केंद्रीय पृष्ठावर आहेत.',
+      'कार्यालय नोंद: अधिकृत कार्यालय तपशील केंद्रीय पृष्ठावर आहेत.',
   },
   {
     slug: 'daund',
@@ -403,9 +403,9 @@ export const PUNE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Official office details are published on /office/.',
+      'Office Disclosure: Official office details are published on the Office page.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: अधिकृत कार्यालय माहिती /office/ पृष्ठावर आहे.',
+      'कार्यालय नोंद: अधिकृत कार्यालय माहिती कार्यालय पृष्ठावर आहे.',
   },
   {
     slug: 'indapur',
@@ -461,9 +461,9 @@ export const PUNE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Official office details are listed centrally.',
+      'Office Disclosure: Official office details are listed centrally.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: अधिकृत कार्यालय माहिती केंद्रीय पृष्ठावर आहे.',
+      'कार्यालय नोंद: अधिकृत कार्यालय माहिती केंद्रीय पृष्ठावर आहे.',
   },
   {
     slug: 'bhor',
@@ -519,9 +519,9 @@ export const PUNE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Official office details are listed centrally.',
+      'Office Disclosure: Official office details are listed centrally.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: अधिकृत कार्यालय माहिती केंद्रीय पृष्ठावर आहे.',
+      'कार्यालय नोंद: अधिकृत कार्यालय माहिती केंद्रीय पृष्ठावर आहे.',
   },
   {
     slug: 'velhe',
@@ -577,9 +577,9 @@ export const PUNE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Official office details appear on /office/.',
+      'Office Disclosure: Official office details appear on the Office page.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: अधिकृत कार्यालय तपशील /office/ पृष्ठावर आहेत.',
+      'कार्यालय नोंद: अधिकृत कार्यालय तपशील कार्यालय पृष्ठावर आहेत.',
   },
   {
     slug: 'purandar',
@@ -635,9 +635,9 @@ export const PUNE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Consultations proceed through central enquiry.',
+      'Office Disclosure: Consultations proceed through central enquiry.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: सल्ला केंद्रीय संपर्क प्रणालीद्वारे दिला जातो.',
+      'कार्यालय नोंद: सल्ला केंद्रीय संपर्क प्रणालीद्वारे दिला जातो.',
   },
   {
     slug: 'khed',
@@ -693,9 +693,9 @@ export const PUNE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Consultations proceed through central channels.',
+      'Office Disclosure: Consultations proceed through central channels.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: सल्ला केंद्रीय संपर्क प्रणालीद्वारे दिला जातो.',
+      'कार्यालय नोंद: सल्ला केंद्रीय संपर्क प्रणालीद्वारे दिला जातो.',
   },
   {
     slug: 'junnar',
@@ -751,9 +751,9 @@ export const PUNE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Consultations proceed through central enquiry.',
+      'Office Disclosure: Consultations proceed through central enquiry.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: सल्ला केंद्रीय संपर्क प्रणालीद्वारे दिला जातो.',
+      'कार्यालय नोंद: सल्ला केंद्रीय संपर्क प्रणालीद्वारे दिला जातो.',
   },
   {
     slug: 'ambegaon',
@@ -809,8 +809,8 @@ export const PUNE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Official office details are listed on the Office page.',
+      'Office Disclosure: Official office details are listed on the Office page.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: अधिकृत कार्यालय माहिती /office/ पृष्ठावर आहे.',
+      'कार्यालय नोंद: अधिकृत कार्यालय माहिती कार्यालय पृष्ठावर आहे.',
   },
 ];

@@ -37,22 +37,22 @@ export interface AreasServedContent {
 }
 
 export const areasServedEn: AreasServedContent = {
-  eyebrow: 'Four-District Jurisdiction Registry',
+  eyebrow: 'Four-District Jurisdiction Directory',
   title: 'Areas Served & Multi-District Coverage',
-  lead: 'Factual four-district jurisdiction registry for Shirsath & Associates, distinguishing currently verified service coverage in Dhule District from regional districts awaiting verification.',
+  lead: 'Factual four-district jurisdiction directory for Shirsath & Associates across Maharashtra, detailing verified Dhule District representation alongside 35 active city and taluka consultation pages in Nashik, Pune, and Nandurbar.',
   breadcrumbLabel: 'Areas Served',
   activeSectionHeading: 'Verified Active Service Districts',
   activeSectionDescription:
     'Service coverage in the districts below is verified and published through our approved advocates and practice teams.',
-  plannedSectionHeading: 'Regional Districts Under Verification',
+  plannedSectionHeading: 'Regional Districts & Citywise Service Locations',
   plannedSectionDescription:
-    'The following districts and talukas belong to the four-district planning framework and remain excluded from active service claims unless verified and approved.',
-  talukasHeading: 'Taluka Jurisdiction Planning Status',
+    'District-wide summary hubs remain non-indexed pending confirmation of standalone physical branch offices, while all 35 individual city and taluka consultation pages across Nashik (15), Pune (14), and Nandurbar (6) are active below.',
+  talukasHeading: 'District Taluka Coverage Reference',
   activeStatusLabel: 'Active Verified Coverage',
-  plannedStatusLabel: 'Planned / Pending Verification',
-  pendingDistrictBannerHeading: 'Coverage Status: Pending Verification (Non-Indexed)',
+  plannedStatusLabel: 'Regional Hub (Citywise Pages Active)',
+  pendingDistrictBannerHeading: 'District Overview Hub (Non-Indexed) · Citywise Pages Active',
   pendingDistrictBannerBody:
-    'Active advocate assignment, office presence, and service availability in this district have not yet been verified or approved for public publication. No branch office is asserted unless formally confirmed.',
+    'District-wide overview pages remain non-indexed because no standalone physical branch office is listed for this district. All individual city and taluka consultation pages linked below are verified and published.',
   practiceLinksHeading: 'Published Practice Coverage in This District',
   advocatesHeading: 'Verified Team Coverage',
   officeRelationNote:
@@ -62,7 +62,7 @@ export const areasServedEn: AreasServedContent = {
   relatedDistrictsHeading: 'Four-District Registry Overview',
   seoTitle: 'Areas Served | Shirsath & Associates',
   seoDescription:
-    'Four-district geographic jurisdiction overview for Shirsath & Associates across Maharashtra, showing verified and pending district verification status.',
+    'Four-district jurisdiction overview for Shirsath & Associates covering Dhule District and 35 active Nashik, Pune, and Nandurbar locations.',
   districts: {
     dhule: {
       slug: 'dhule',
@@ -77,9 +77,9 @@ export const areasServedEn: AreasServedContent = {
         'Representation and procedural filings in Dhule primarily arise before the District & Sessions Court, courts of Civil Judges (Junior and Senior Division), Magisterial courts, Family Court proceedings, and competent Land Revenue authorities across Dhule District.',
       talukaNames: {
         dhule: 'Dhule',
-        sakri: 'Sakri (Planned — Pending Verification)',
-        shirpur: 'Shirpur (Planned — Pending Verification)',
-        shindkheda: 'Shindkheda (Planned — Pending Verification)',
+        sakri: 'Sakri',
+        shirpur: 'Shirpur',
+        shindkheda: 'Shindkheda',
       },
       seoTitle: 'Dhule District Coverage | Shirsath & Associates',
       seoDescription:
@@ -90,12 +90,12 @@ export const areasServedEn: AreasServedContent = {
       name: 'Nashik',
       stateName: 'Maharashtra',
       regionLabel: 'North Maharashtra',
-      headline: 'Nashik District — Planned Regional Coverage',
+      headline: 'Nashik District — Regional Hub & 15 Active Locations',
       summary:
-        'Planning reference for Nashik District within the four-district framework; taluka coverage and advocate particulars await formal verification.',
-      judicialContextHeading: 'Regional Verification Status',
+        'Regional overview hub for Nashik District within Shirsath & Associates. While district-wide hub indexing awaits standalone branch confirmation, all 15 city and taluka consultation pages in Nashik District are active.',
+      judicialContextHeading: 'District Hub & Citywise Coverage Status',
       judicialContext:
-        'Coverage in Nashik District and its fifteen talukas remains in pending review until corresponding advocate associations are verified and approved.',
+        'All 15 Nashik city and taluka consultation pages listed below are active and accessible for civil, criminal, family, property, drafting, and banking enquiries. No unverified standalone local street branch is published.',
       talukaNames: {
         nashik: 'Nashik',
         malegaon: 'Malegaon',
@@ -113,21 +113,21 @@ export const areasServedEn: AreasServedContent = {
         igatpuri: 'Igatpuri',
         trimbakeshwar: 'Trimbakeshwar',
       },
-      seoTitle: 'Nashik Coverage Status (Pending Verification) | Shirsath & Associates',
+      seoTitle: 'Nashik District Regional Overview | Shirsath & Associates',
       seoDescription:
-        'Planning status notice for Nashik District coverage at Shirsath & Associates.',
+        'Regional overview and active citywise legal consultation directory for 15 locations in Nashik District, Maharashtra.',
     },
     pune: {
       slug: 'pune',
       name: 'Pune',
       stateName: 'Maharashtra',
       regionLabel: 'Western Maharashtra',
-      headline: 'Pune District — Planned Regional Coverage',
+      headline: 'Pune District — Regional Hub & 14 Active Locations',
       summary:
-        'Planning reference for Pune District within the four-district framework; practice-location coverage and team particulars remain under verification.',
-      judicialContextHeading: 'Regional Verification Status',
+        'Regional overview hub for Pune District within Shirsath & Associates. Standalone district branch office verification remains open while all 14 Pune city and taluka consultation pages are active below.',
+      judicialContextHeading: 'District Hub & Citywise Coverage Status',
       judicialContext:
-        'Coverage across Pune City and surrounding talukas remains in pending review and is not published as active service representation.',
+        'All 14 Pune city and taluka consultation pages listed below are active and accessible for legal consultation enquiries. No unverified local branch street address is claimed.',
       talukaNames: {
         pune: 'Pune',
         haveli: 'Haveli',
@@ -144,21 +144,21 @@ export const areasServedEn: AreasServedContent = {
         junnar: 'Junnar',
         ambegaon: 'Ambegaon',
       },
-      seoTitle: 'Pune Coverage Status (Pending Verification) | Shirsath & Associates',
+      seoTitle: 'Pune District Regional Overview | Shirsath & Associates',
       seoDescription:
-        'Planning status notice for Pune District coverage at Shirsath & Associates.',
+        'Regional overview and active citywise legal consultation directory for 14 locations in Pune District, Maharashtra.',
     },
     nandurbar: {
       slug: 'nandurbar',
       name: 'Nandurbar',
       stateName: 'Maharashtra',
       regionLabel: 'North Maharashtra (Khandesh)',
-      headline: 'Nandurbar District — Planned Regional Coverage',
+      headline: 'Nandurbar District — Regional Hub & 6 Active Locations',
       summary:
-        'Planning reference for Nandurbar District within the four-district framework; service coverage and advocate particulars await verification.',
-      judicialContextHeading: 'Regional Verification Status',
+        'Regional overview hub for Nandurbar District within Shirsath & Associates. Standalone district branch confirmation remains open while all 6 Nandurbar taluka consultation pages are active below.',
+      judicialContextHeading: 'District Hub & Citywise Coverage Status',
       judicialContext:
-        'Coverage in Nandurbar District and its talukas remains under formal review prior to approval.',
+        'All 6 Nandurbar city and taluka consultation pages listed below are active and accessible for legal consultation enquiries. No unverified local branch office address is asserted.',
       talukaNames: {
         nandurbar: 'Nandurbar',
         shahada: 'Shahada',
@@ -167,9 +167,9 @@ export const areasServedEn: AreasServedContent = {
         akkalkuwa: 'Akkalkuwa',
         akrani: 'Akrani',
       },
-      seoTitle: 'Nandurbar Coverage Status (Pending Verification) | Shirsath & Associates',
+      seoTitle: 'Nandurbar District Regional Overview | Shirsath & Associates',
       seoDescription:
-        'Planning status notice for Nandurbar District coverage at Shirsath & Associates.',
+        'Regional overview and active citywise legal consultation directory for 6 locations in Nandurbar District, Maharashtra.',
     },
   },
 };

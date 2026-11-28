@@ -188,8 +188,8 @@ async function main() {
 
         const expectedStatusToken = loc.expectedIndexable
           ? locale === 'en'
-            ? 'Approved Location Coverage'
-            : 'मान्यताप्राप्त कार्यक्षेत्र नोंद'
+            ? 'Verified Location Coverage'
+            : 'सक्रिय कायदेशीर कार्यक्षेत्र नोंद'
           : locale === 'en'
             ? 'Planned / Pending Verification'
             : 'नियोजित / पडताळणीच्या अधीन';
@@ -212,7 +212,12 @@ async function main() {
             pendingLegalServiceLeakCount += 1;
             failures.push(`ACTIVATED_MISSING_SERVICE_SCHEMA: ${routePath}`);
           }
-          if (/"@type"\s*:\s*"Person"/i.test(joinedLd) || /\b(?:John|Sunny|Shiva|Modi)\b|जॉन|सनी|शिवा|मोदी/i.test(snap.mainText)) {
+          if (
+          /"@type"\s*:\s*"Person"/i.test(joinedLd) ||
+          /\b(?:John|Sunny|Shiva|Modi)\b|(?:^|[^\u0900-\u097F])(?:जॉन|सनी|शिवा|मोदी)(?=$|[^\u0900-\u097F])/i.test(
+            snap.mainText
+          )
+        ) {
             fakePersonEntitiesCount += 1;
             failures.push(`ACTIVATED_PLACEHOLDER_ADVOCATE_LEAK: ${routePath}`);
           }
@@ -248,49 +253,21 @@ async function main() {
       );
     }
 
-    // 2. Audit dummy advocate placeholder profiles (4 EN + 4 MR = 8)
+    // 2. Audit removed dummy advocate paths return 404 and stay out of sitemap
     for (const dummySlug of DUMMY_ADVOCATE_SLUGS) {
       for (const locale of ['en', 'mr']) {
         const routePath = locale === 'en' ? `/advocates/${dummySlug}/` : `/mr/advocates/${dummySlug}/`;
         const res = await page.goto(`${BASE_URL}${routePath}`, { waitUntil: 'domcontentloaded' });
         const status = res?.status() ?? 0;
 
-        if (status !== 200) {
+        if (status !== 404) {
           brokenPagesCount += 1;
-          failures.push(`DUMMY_ADVOCATE_HTTP_${status}: ${routePath}`);
+          failures.push(`DUMMY_ADVOCATE_EXPECTED_404_GOT_${status}: ${routePath}`);
           continue;
-        }
-
-        const snap = await page.evaluate(() => ({
-          robots:
-            document.querySelector('meta[name="robots"]')?.getAttribute('content')?.trim() || '',
-          mainText: (document.querySelector('main')?.innerText || '').trim(),
-          jsonLdRaw: Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map(
-            (s) => s.textContent || ''
-          ),
-        }));
-
-        if (!/\bnoindex\b/i.test(snap.robots)) {
-          pendingNoindexFailedCount += 1;
-          failures.push(`DUMMY_ADVOCATE_INDEXABLE_LEAK: ${routePath}`);
         }
         if (sitemapPaths.has(routePath)) {
           pendingSitemapLeakCount += 1;
           failures.push(`DUMMY_ADVOCATE_IN_SITEMAP: ${routePath}`);
-        }
-        const placeholderToken = locale === 'en' ? 'Development Placeholder' : 'विकास प्लेसहोल्डर';
-        if (!snap.mainText.includes(placeholderToken)) {
-          missingPendingStatusCount += 1;
-          failures.push(`DUMMY_ADVOCATE_MISSING_PLACEHOLDER_BADGE: ${routePath}`);
-        }
-        if (/\b(LL\.B|LL\.M|MH\/\d|Bar Council of Maharashtra Registration No\.)\b/i.test(snap.mainText)) {
-          fakeCredentialsCount += 1;
-          failures.push(`DUMMY_ADVOCATE_FABRICATED_CREDENTIAL: ${routePath}`);
-        }
-        const joinedLd = snap.jsonLdRaw.join(' ');
-        if (/"@type"\s*:\s*"Person"/i.test(joinedLd)) {
-          fakePersonEntitiesCount += 1;
-          failures.push(`DUMMY_ADVOCATE_FAKE_PERSON_JSONLD: ${routePath}`);
         }
       }
     }

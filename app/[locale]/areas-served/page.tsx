@@ -168,19 +168,28 @@ export default async function AreasServedPage({
               description={copy.plannedSectionDescription}
             />
 
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <div className="mt-8 space-y-10">
               {plannedDistricts.map((district) => {
                 const serviceLocs = getServiceLocationsByDistrict(district.slug);
                 const locBySlug = new Map(serviceLocs.map((loc) => [loc.slug, loc]));
+                const activeLocationsLabel = isMr
+                  ? `${serviceLocs.length} सक्रिय शहरे व तालुके`
+                  : `${serviceLocs.length} Active City & Taluka Pages`;
                 return (
                   <article
                     key={district.slug}
-                    className="border border-charcoal/14 bg-ivory/45 p-6"
+                    id={district.slug}
+                    className="border-t-2 border-charcoal/20 bg-ivory/35 p-6 sm:p-7"
                   >
-                    <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-muted">
-                      {copy.plannedStatusLabel}
-                    </p>
-                    <h3 className="mt-2 font-serif text-2xl font-medium text-charcoal">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-gold-accessible">
+                        {activeLocationsLabel} · {district.regionLabel}
+                      </p>
+                      <span className="font-sans text-xs text-muted">
+                        {district.stateName}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 font-serif text-2xl font-medium text-charcoal sm:text-3xl">
                       <Link
                         href={district.hubHref}
                         className="inline-flex min-h-[44px] items-center gap-2 underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold-accessible"
@@ -191,10 +200,10 @@ export default async function AreasServedPage({
                         <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
                       </Link>
                     </h3>
-                    <p className="mt-2 font-sans text-xs leading-relaxed text-muted">
+                    <p className="mt-2 max-w-[75ch] font-sans text-sm leading-relaxed text-muted">
                       {district.summary}
                     </p>
-                    <ul className="mt-4 divide-y divide-charcoal/10 border-y border-charcoal/10">
+                    <ul className="mt-5 grid gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
                       {district.talukas.map((t) => {
                         const svc = locBySlug.get(t.slug);
                         const href = svc
@@ -206,9 +215,9 @@ export default async function AreasServedPage({
                           <li key={t.slug}>
                             <Link
                               href={href}
-                              className="group flex min-h-[44px] items-center justify-between gap-2 py-2 font-sans text-xs font-medium text-charcoal transition-colors hover:text-gold-accessible"
+                              className="group flex min-h-[44px] items-center justify-between gap-2 border border-charcoal/14 bg-white px-3.5 py-2 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
                             >
-                              <span>{t.name}</span>
+                              <span className="truncate">{t.name}</span>
                               <ArrowRight
                                 aria-hidden="true"
                                 className="h-3.5 w-3.5 shrink-0 text-gold-accessible transition-transform group-hover:translate-x-0.5"

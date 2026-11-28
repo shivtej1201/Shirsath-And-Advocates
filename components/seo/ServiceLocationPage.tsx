@@ -85,9 +85,11 @@ export function ServiceLocationPage({
         />
         <SectionHeading
           as="h1"
-          eyebrow={`${
-            isPending ? ui.statusBadgePending : ui.statusBadgeVerified
-          } · ${districtName} · ${subregionLabel}`}
+          eyebrow={
+            isPending
+              ? `${ui.statusBadgePending} · ${districtName} · ${subregionLabel}`
+              : `${districtName} · ${subregionLabel}`
+          }
           title={pageHeadline}
           description={location.description[locale]}
         />
@@ -170,33 +172,33 @@ export function ServiceLocationPage({
               </ul>
             </article>
 
-            <article>
-              <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
-                {isPending ? ui.practiceMatrixHeading : ui.practiceMatrixHeadingVerified}
-              </h2>
-              <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
-              <p className="mt-3 max-w-[65ch] font-sans text-sm leading-relaxed text-muted">
-                {isPending ? ui.practiceMatrixDescription : ui.practiceMatrixDescriptionVerified}
-              </p>
-              <ul className="mt-4 divide-y divide-charcoal/12 border-y border-charcoal/12">
-                {siteContent.practice.areas.map((area) => (
-                  <li
-                    key={area.slug}
-                    className="flex flex-wrap items-center justify-between gap-2 py-3 font-sans text-sm"
-                  >
-                    <Link
-                      href={localizedPath(locale, `practice/${area.slug}`)}
-                      className="font-medium text-charcoal underline decoration-gold/60 underline-offset-4 hover:text-gold-accessible"
+            {isPending ? (
+              <article>
+                <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
+                  {ui.practiceMatrixHeading}
+                </h2>
+                <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
+                <p className="mt-3 max-w-[65ch] font-sans text-sm leading-relaxed text-muted">
+                  {ui.practiceMatrixDescription}
+                </p>
+                <ul className="mt-4 divide-y divide-charcoal/12 border-y border-charcoal/12">
+                  {siteContent.practice.areas.map((area) => (
+                    <li
+                      key={area.slug}
+                      className="flex flex-wrap items-center justify-between gap-2 py-3 font-sans text-sm"
                     >
-                      {locationName} × {area.title}
-                    </Link>
-                    <span className="text-xs text-muted">
-                      {isPending ? ui.statusBadgePending : ui.statusBadgeVerified}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </article>
+                      <Link
+                        href={localizedPath(locale, `practice/${area.slug}`)}
+                        className="font-medium text-charcoal underline decoration-gold/60 underline-offset-4 hover:text-gold-accessible"
+                      >
+                        {locationName} × {area.title}
+                      </Link>
+                      <span className="text-xs text-muted">{ui.statusBadgePending}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ) : null}
 
             {locationFaqs.length > 0 ? (
               <article className="border-t border-charcoal/14 pt-8">
@@ -307,26 +309,24 @@ export function ServiceLocationPage({
                       : ui.coverageStatusValues.verifiedStatus}
                   </dd>
                 </div>
-                <div className="py-2.5">
-                  <dt className="font-medium uppercase tracking-[0.14em] text-muted">
-                    {ui.coverageStatusLabels.indexationStatus}
-                  </dt>
-                  <dd className="mt-1 text-muted">
-                    {isPending
-                      ? ui.coverageStatusValues.noindexValue
-                      : ui.coverageStatusValues.indexableValue}
-                  </dd>
-                </div>
-                <div className="py-2.5">
-                  <dt className="font-medium uppercase tracking-[0.14em] text-muted">
-                    {ui.coverageStatusLabels.sitemapInclusion}
-                  </dt>
-                  <dd className="mt-1 text-muted">
-                    {isPending
-                      ? ui.coverageStatusValues.sitemapExcludedValue
-                      : ui.coverageStatusValues.sitemapIncludedValue}
-                  </dd>
-                </div>
+                {isPending ? (
+                  <>
+                    <div className="py-2.5">
+                      <dt className="font-medium uppercase tracking-[0.14em] text-muted">
+                        {ui.coverageStatusLabels.indexationStatus}
+                      </dt>
+                      <dd className="mt-1 text-muted">{ui.coverageStatusValues.noindexValue}</dd>
+                    </div>
+                    <div className="py-2.5">
+                      <dt className="font-medium uppercase tracking-[0.14em] text-muted">
+                        {ui.coverageStatusLabels.sitemapInclusion}
+                      </dt>
+                      <dd className="mt-1 text-muted">
+                        {ui.coverageStatusValues.sitemapExcludedValue}
+                      </dd>
+                    </div>
+                  </>
+                ) : null}
                 <div className="py-2.5">
                   <dt className="font-medium uppercase tracking-[0.14em] text-muted">
                     {ui.coverageStatusLabels.branchOfficeStatus}

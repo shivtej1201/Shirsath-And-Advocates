@@ -5,7 +5,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
 import { getTeamMembers } from '@/lib/advocate-directory';
-import { getAllDistricts } from '@/lib/location-directory';
+import {
+  getAllDistricts,
+  getServiceLocationsByDistrict,
+} from '@/lib/location-directory';
 import {
   buildPageMetadata,
   buildTeamDirectoryEntityGraph,
@@ -109,33 +112,39 @@ export default async function AdvocatesTeamPage({
                 {team.coverageDescription}
               </p>
               <ul className="mt-4 divide-y divide-charcoal/12 border-y border-charcoal/12">
-                {allDistricts.map((district) => (
-                  <li key={district.slug} className="flex items-center justify-between gap-3 py-2.5">
-                    {district.isIndexable ? (
+                {allDistricts.map((district) => {
+                  const activeCityCount = getServiceLocationsByDistrict(district.slug).filter(
+                    (loc) => loc.isIndexable
+                  ).length;
+                  const statusText = district.isIndexable
+                    ? locale === 'mr'
+                      ? 'सक्रिय जिल्हा कार्यक्षेत्र'
+                      : 'Verified District Coverage'
+                    : activeCityCount > 0
+                      ? locale === 'mr'
+                        ? `${activeCityCount} शहर/तालुका पृष्ठे सक्रिय`
+                        : `${activeCityCount} Locations Active`
+                      : locale === 'mr'
+                        ? 'माहिती आढावा'
+                        : 'Regional Directory';
+
+                  return (
+                    <li key={district.slug} className="flex items-center justify-between gap-3 py-2.5">
                       <Link
-                        href={district.hubHref}
+                        href={
+                          district.isIndexable
+                            ? district.hubHref
+                            : localizedPath(locale, `areas-served#${district.slug}`)
+                        }
                         className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
                       >
                         <MapPin aria-hidden="true" className="h-4 w-4 text-gold-accessible" />
                         <span>{district.name}</span>
                       </Link>
-                    ) : (
-                      <span className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm text-muted">
-                        <MapPin aria-hidden="true" className="h-4 w-4 text-muted" />
-                        <span>{district.name}</span>
-                      </span>
-                    )}
-                    <span className="font-sans text-xs text-muted">
-                      {district.isIndexable
-                        ? locale === 'mr'
-                          ? 'सक्रिय व प्रमाणित'
-                          : 'Verified Active'
-                        : locale === 'mr'
-                          ? 'पडताळणी प्रलंबित'
-                          : 'Pending Verification'}
-                    </span>
-                  </li>
-                ))}
+                      <span className="font-sans text-xs text-muted">{statusText}</span>
+                    </li>
+                  );
+                })}
               </ul>
               <div className="mt-4">
                 <Link
@@ -222,43 +231,26 @@ export default async function AdvocatesTeamPage({
               {pendingMembers.map((slot) => (
                 <article
                   key={slot.id}
-                  className="flex flex-col justify-between border border-charcoal/14 bg-ivory/45 p-5"
+                  className="flex flex-col justify-between border-t-2 border-charcoal/30 bg-ivory/40 px-5 py-5"
                 >
                   <div>
-                    <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-muted">
+                    <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-gold-accessible">
                       {slot.role}
                     </p>
-                    <h3 className="mt-2 font-serif text-2xl font-medium text-charcoal">
+                    <h3 className="mt-2 font-serif text-xl font-medium text-charcoal">
                       {slot.name}
                     </h3>
-                    <p className="mt-2 inline-block border border-gold/50 bg-white px-2.5 py-1 font-sans text-[11px] font-medium text-gold-accessible">
-                      {slot.placeholderNotice ??
-                        (locale === 'mr'
-                          ? 'विकास प्लेसहोल्डर — पडताळणी प्रलंबित'
-                          : 'Development Placeholder — Pending Verification')}
-                    </p>
                     <p className="mt-3 font-sans text-xs leading-relaxed text-muted">
                       {team.pendingPositionDescription}
                     </p>
                   </div>
                   <div className="mt-4 border-t border-charcoal/10 pt-3">
                     <p className="font-sans text-xs text-charcoal/75">
-                      {team.pendingCredentialsLabel}:{' '}
-                      {locale === 'mr' ? 'पडताळणी प्रलंबित' : 'Pending Verification'}
+                      {slot.placeholderNotice ??
+                        (locale === 'mr'
+                          ? 'तपशील व नोंदणी माहिती पुष्टीच्या अधीन'
+                          : 'Profile particulars awaiting confirmation')}
                     </p>
-                    {slot.profileHref ? (
-                      <div className="mt-2">
-                        <Link
-                          href={slot.profileHref}
-                          className="inline-flex min-h-[44px] items-center gap-1.5 font-sans text-xs font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
-                        >
-                          <span>
-                            {locale === 'mr' ? 'प्लेसहोल्डर पृष्ठ पहा' : 'View placeholder profile'}
-                          </span>
-                          <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-                        </Link>
-                      </div>
-                    ) : null}
                   </div>
                 </article>
               ))}

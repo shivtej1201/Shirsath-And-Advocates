@@ -318,7 +318,7 @@ describe('US-12 Citywise Indexation Activation Lifecycle & Governance', () => {
     }
 
     const placeholders = getPlaceholderTeamMembers('en');
-    expect(placeholders.map((p) => p.slug)).toEqual(['john', 'sunny', 'shiva', 'modi']);
+    expect(placeholders.map((p) => p.slug)).toEqual([null, null, null, null]);
     const publishedTeam = getPublishedTeamMembers('en');
     expect(publishedTeam.map((m) => m.slug)).toEqual(['chandan-shirsath']);
 
@@ -384,7 +384,7 @@ describe('US-12 Citywise Indexation Activation Lifecycle & Governance', () => {
 
     const summary = getPageInventorySummary();
     expect(summary.indexableLocalizedRoutes).toBe(110);
-    expect(summary.noindexLocalizedRoutes).toBe(38);
-    expect(summary.allLivePublicUrls).toHaveLength(148);
+    expect(summary.noindexLocalizedRoutes).toBe(30);
+    expect(summary.allLivePublicUrls).toHaveLength(140);
   });
 });

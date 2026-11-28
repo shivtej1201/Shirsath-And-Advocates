@@ -60,8 +60,8 @@ test.describe('US-11 City/Taluka-Wise Location Pages & Internal Hierarchy', () =
       expect(enRes?.status()).toBe(200);
       await expect(page.locator('html')).toHaveAttribute('lang', 'en-IN');
       await expect(page.locator('h1')).toContainText(item.nameEn);
-      await expect(page.locator('main')).toContainText('Approved Location Coverage');
-      await expect(page.locator('main')).toContainText(`${item.nameEn} × Criminal Law`);
+      await expect(page.locator('main')).toContainText('Verified Location Coverage');
+      await expect(page.locator('main a[href="/practice/criminal-law/"]')).toBeVisible();
       await expect(page.locator('main nav[aria-label="Breadcrumb"]')).toContainText(item.district);
 
       const enRobots = await page.locator('meta[name="robots"]').first().getAttribute('content');
@@ -85,7 +85,7 @@ test.describe('US-11 City/Taluka-Wise Location Pages & Internal Hierarchy', () =
       expect(mrRes?.status()).toBe(200);
       await expect(page.locator('html')).toHaveAttribute('lang', 'mr-IN');
       await expect(page.locator('h1')).toContainText(item.nameMr);
-      await expect(page.locator('main')).toContainText('मान्यताप्राप्त कार्यक्षेत्र नोंद');
+      await expect(page.locator('main')).toContainText('सक्रिय कायदेशीर कार्यक्षेत्र नोंद');
       const mrRobots = await page.locator('meta[name="robots"]').first().getAttribute('content');
       expect(mrRobots).toContain('index');
       expect(mrRobots).not.toContain('noindex');
@@ -97,7 +97,7 @@ test.describe('US-11 City/Taluka-Wise Location Pages & Internal Hierarchy', () =
     await page.getByRole('button', { name: 'Quick Contact' }).click();
     const modal = page.getByRole('dialog');
     await expect(modal).toContainText('Malegaon');
-    await expect(modal).toContainText('Advocate coverage verification pending');
+    await expect(modal).toContainText('Specific branch counsel and office details for this district are awaiting confirmation.');
     await page.keyboard.press('Escape');
 
     // Invalid sub-routes return 404

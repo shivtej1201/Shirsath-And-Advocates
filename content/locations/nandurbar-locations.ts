@@ -55,9 +55,9 @@ export const NANDURBAR_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Official office particulars appear on the central Office page.',
+      'Office Disclosure: Official office particulars appear on the central Office page.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: अधिकृत कार्यालय तपशील केंद्रीय पृष्ठावर आहेत.',
+      'कार्यालय नोंद: अधिकृत कार्यालय तपशील केंद्रीय पृष्ठावर आहेत.',
   },
   {
     slug: 'shahada',
@@ -113,9 +113,9 @@ export const NANDURBAR_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Official office details are listed centrally.',
+      'Office Disclosure: Official office details are listed centrally.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: अधिकृत कार्यालय माहिती केंद्रीय पृष्ठावर आहे.',
+      'कार्यालय नोंद: अधिकृत कार्यालय माहिती केंद्रीय पृष्ठावर आहे.',
   },
   {
     slug: 'taloda',
@@ -171,9 +171,9 @@ export const NANDURBAR_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Official office details appear on /office/.',
+      'Office Disclosure: Official office details appear on the Office page.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: अधिकृत कार्यालय माहिती /office/ पृष्ठावर आहे.',
+      'कार्यालय नोंद: अधिकृत कार्यालय माहिती कार्यालय पृष्ठावर आहे.',
   },
   {
     slug: 'navapur',
@@ -229,9 +229,9 @@ export const NANDURBAR_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Official office details appear on /office/.',
+      'Office Disclosure: Official office details appear on the Office page.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: अधिकृत कार्यालय माहिती /office/ पृष्ठावर आहे.',
+      'कार्यालय नोंद: अधिकृत कार्यालय माहिती कार्यालय पृष्ठावर आहे.',
   },
   {
     slug: 'akkalkuwa',
@@ -287,9 +287,9 @@ export const NANDURBAR_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Consultations proceed through central enquiry.',
+      'Office Disclosure: Consultations proceed through central enquiry.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: सल्ला केंद्रीय संपर्क प्रणालीद्वारे दिला जातो.',
+      'कार्यालय नोंद: सल्ला केंद्रीय संपर्क प्रणालीद्वारे दिला जातो.',
   },
   {
     slug: 'akrani',
@@ -345,8 +345,8 @@ export const NANDURBAR_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Official office details appear on /office/.',
+      'Office Disclosure: Official office details appear on the Office page.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: अधिकृत कार्यालय तपशील /office/ पृष्ठावर आहेत.',
+      'कार्यालय नोंद: अधिकृत कार्यालय तपशील कार्यालय पृष्ठावर आहेत.',
   },
 ];

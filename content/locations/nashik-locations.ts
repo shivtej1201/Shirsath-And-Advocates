@@ -79,13 +79,13 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       {
         question: 'नाशिकमध्ये स्वतंत्र शाखा कार्यालय आहे का व संपर्क कसा करावा?',
         answer:
-          'नाशिकसाठी स्वतंत्र स्थानिक शाखा कार्यालय घोषित केलेले नाही; अधिकृत कार्यालय तपशील /office/ पृष्ठावर असून लेखी चौकशी /contact/ द्वारे नोंदविता येते.',
+          'नाशिकसाठी स्वतंत्र स्थानिक शाखा कार्यालय घोषित केलेले नाही; अधिकृत कार्यालय तपशील कार्यालय पृष्ठावर असून लेखी चौकशी संपर्क पृष्ठाद्वारे नोंदविता येते.',
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: No independent local street branch is published for Nashik.',
+      'Office Disclosure: No independent local street branch is published for Nashik.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: नाशिक येथे स्वतंत्र स्थानिक शाखा पत्ता प्रसिद्ध केलेला नाही.',
+      'कार्यालय नोंद: नाशिक येथे स्वतंत्र स्थानिक शाखा पत्ता प्रसिद्ध केलेला नाही.',
   },
   {
     slug: 'malegaon',
@@ -141,9 +141,9 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: No independent branch office is claimed for Malegaon.',
+      'Office Disclosure: No independent branch office is claimed for Malegaon.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: मालेगावसाठी कोणतेही स्वतंत्र शाखा कार्यालय घोषित नाही.',
+      'कार्यालय नोंद: मालेगावसाठी कोणतेही स्वतंत्र शाखा कार्यालय घोषित नाही.',
   },
   {
     slug: 'sinnar',
@@ -173,7 +173,7 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
     serviceExplanationEn:
       'Shirsath & Associates assists businesses and landholders in Sinnar with vetting MIDC-adjacent tenancy documentation, boundary mutation records, and statutory notices prior to filing or defence.',
     serviceExplanationMr:
-      'सिन्नर येथील उद्योग व जमीनधारकांना औद्योगिक करार, फेरफार नोंदी तपासणी आणि वैधानिक नोटिसा तयार करण्यासाठी नियोजित कायदेशीर साहाय्य दिले जाते.',
+      'सिन्नर येथील उद्योग व जमीनधारकांना औद्योगिक करार, फेरफार नोंदी तपासणी आणि वैधानिक नोटिसा तयार करण्यासाठी वस्तुनिष्ठ कायदेशीर साहाय्य दिले जाते.',
     faqsEn: [
       {
         question: 'Does legal support in Sinnar cover industrial lease and land title review?',
@@ -199,9 +199,9 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: No independent local office address is listed for Sinnar.',
+      'Office Disclosure: No independent local office address is listed for Sinnar.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: सिन्नर येथे स्वतंत्र स्थानिक पत्ता घोषित नाही.',
+      'कार्यालय नोंद: सिन्नर येथे स्वतंत्र स्थानिक पत्ता घोषित नाही.',
   },
   {
     slug: 'niphad',
@@ -257,9 +257,9 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: No standalone office is published in Niphad.',
+      'Office Disclosure: No standalone office is published in Niphad.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: निफाडमध्ये स्वतंत्र कार्यालय प्रसिद्ध नाही.',
+      'कार्यालय नोंद: निफाडमध्ये स्वतंत्र कार्यालय प्रसिद्ध नाही.',
   },
   {
     slug: 'yeola',
@@ -315,9 +315,9 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Official office details appear on the central Office page.',
+      'Office Disclosure: Official office details appear on the central Office page.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: अधिकृत कार्यालय तपशील /office/ पृष्ठावर उपलब्ध आहेत.',
+      'कार्यालय नोंद: अधिकृत कार्यालय तपशील कार्यालय पृष्ठावर उपलब्ध आहेत.',
   },
   {
     slug: 'nandgaon',
@@ -373,9 +373,9 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Official consultations proceed via central scheduling.',
+      'Office Disclosure: Official consultations proceed via central scheduling.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: सल्ला पूर्वनोंदणीनुसार केंद्रीय कार्यालयाद्वारे दिला जातो.',
+      'कार्यालय नोंद: सल्ला पूर्वनोंदणीनुसार केंद्रीय कार्यालयाद्वारे दिला जातो.',
   },
   {
     slug: 'chandwad',
@@ -431,9 +431,9 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: No unverified local branch office is claimed for Chandwad.',
+      'Office Disclosure: No unverified local branch office is claimed for Chandwad.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: चांदवडसाठी स्वतंत्र शाखा कार्यालय घोषित केलेले नाही.',
+      'कार्यालय नोंद: चांदवडसाठी स्वतंत्र शाखा कार्यालय घोषित केलेले नाही.',
   },
   {
     slug: 'deola',
@@ -489,9 +489,9 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Official contact options appear exclusively on Contact/Office pages.',
+      'Office Disclosure: Official contact options appear exclusively on Contact/Office pages.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: अधिकृत संपर्क तपशील केवळ /office/ व /contact/ वर उपलब्ध आहेत.',
+      'कार्यालय नोंद: अधिकृत संपर्क तपशील केवळ कार्यालय व संपर्क पृष्ठांवर उपलब्ध आहेत.',
   },
   {
     slug: 'baglan',
@@ -547,9 +547,9 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: No independent local street branch is published in Satana/Baglan.',
+      'Office Disclosure: No independent local street branch is published in Satana/Baglan.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: सटाणा/बागलाण येथे स्वतंत्र शाखा पत्ता घोषित नाही.',
+      'कार्यालय नोंद: सटाणा/बागलाण येथे स्वतंत्र शाखा पत्ता घोषित नाही.',
   },
   {
     slug: 'kalwan',
@@ -605,9 +605,9 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Official office details appear on the Office page.',
+      'Office Disclosure: Official office details appear on the Office page.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: अधिकृत कार्यालय तपशील /office/ पृष्ठावर आहेत.',
+      'कार्यालय नोंद: अधिकृत कार्यालय तपशील कार्यालय पृष्ठावर आहेत.',
   },
   {
     slug: 'dindori',
@@ -663,9 +663,9 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: No independent local office is listed in Dindori.',
+      'Office Disclosure: No independent local office is listed in Dindori.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: दिंडोरीमध्ये स्वतंत्र स्थानिक कार्यालय घोषित नाही.',
+      'कार्यालय नोंद: दिंडोरीमध्ये स्वतंत्र स्थानिक कार्यालय घोषित नाही.',
   },
   {
     slug: 'peth',
@@ -721,9 +721,9 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Official office details remain published centrally.',
+      'Office Disclosure: Official office details remain published centrally.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: अधिकृत कार्यालयीन तपशील केंद्रीय पृष्ठावर आहेत.',
+      'कार्यालय नोंद: अधिकृत कार्यालयीन तपशील केंद्रीय पृष्ठावर आहेत.',
   },
   {
     slug: 'surgana',
@@ -779,9 +779,9 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Consultations proceed through central channels.',
+      'Office Disclosure: Consultations proceed through central channels.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: सल्ला केंद्रीय संपर्क प्रणालीद्वारे दिला जातो.',
+      'कार्यालय नोंद: सल्ला केंद्रीय संपर्क प्रणालीद्वारे दिला जातो.',
   },
   {
     slug: 'igatpuri',
@@ -837,9 +837,9 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: No independent local office address is published in Igatpuri.',
+      'Office Disclosure: No independent local office address is published in Igatpuri.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: इगतपुरीमध्ये स्वतंत्र शाखा पत्ता घोषित नाही.',
+      'कार्यालय नोंद: इगतपुरीमध्ये स्वतंत्र शाखा पत्ता घोषित नाही.',
   },
   {
     slug: 'trimbakeshwar',
@@ -895,8 +895,8 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Planned / Pending Verification: Consultations proceed through central channels.',
+      'Office Disclosure: Consultations proceed through central channels.',
     verificationNoteMr:
-      'नियोजित / पडताळणीच्या अधीन: सल्ला केंद्रीय संपर्क माध्यमाद्वारे घेतला जातो.',
+      'कार्यालय नोंद: सल्ला केंद्रीय संपर्क माध्यमाद्वारे घेतला जातो.',
   },
 ];

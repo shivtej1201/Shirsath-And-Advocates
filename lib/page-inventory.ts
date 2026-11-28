@@ -226,35 +226,16 @@ export function getMasterPageInventory(): MasterPageInventoryEntry[] {
         httpStatusExpected: 200,
         ownerGate: 'Advocate enrolment, Bar Council & qualifications verification (PENDING)',
       });
-    } else if (member.slug) {
-      entries.push({
-        id,
-        page: `Dummy Placeholder Profile — ${member.name}`,
-        enRoute: localizedPath('en', `advocates/${member.slug}`),
-        mrRoute: localizedPath('mr', `advocates/${member.slug}`),
-        type: 'Advocate Profile',
-        required: true,
-        exists: true,
-        contentStatus: 'DUMMY_PLACEHOLDER_EN_MR (Pending Verification)',
-        approved: false,
-        published: false,
-        indexable: false,
-        inSitemap: false,
-        schemaSummary: 'WebPage, BreadcrumbList (Person suppressed for placeholder)',
-        status: 'PENDING_REVIEW',
-        httpStatusExpected: 200,
-        ownerGate: 'Real associate advocate name, credentials & bio awaiting owner submission',
-      });
     } else {
       entries.push({
         id,
         page: `Team Slot ${idx + 1} — ${member.role}`,
-        enRoute: 'N/A (Pending Profile Creation)',
-        mrRoute: 'N/A (Pending Profile Creation)',
+        enRoute: 'N/A (Profile Not Published)',
+        mrRoute: 'N/A (Profile Not Published)',
         type: 'Advocate Profile',
         required: false,
         exists: false,
-        contentStatus: 'PENDING_OWNER_DATA',
+        contentStatus: 'AWAITING_OWNER_DATA',
         approved: false,
         published: false,
         indexable: false,

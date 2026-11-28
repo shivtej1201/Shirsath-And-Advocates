@@ -61,8 +61,8 @@ test.describe('US-06 Compliance, Professional Identity & Content QA', () => {
     await page.goto('/office/');
     const officeMain = await page.locator('main').innerText();
     expect(officeMain).toMatch(/marked for verification/i);
-    expect(officeMain).toMatch(/Placeholder Notice:/i);
-    expect(officeMain).toMatch(/to be updated/i);
+    expect(officeMain).toMatch(/Verification Notice:/i);
+    expect(officeMain).toMatch(/will be updated/i);
   });
 
   test('Contact form disclosures and Quick Contact contextual isolation comply on mobile & desktop', async ({

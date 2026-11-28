@@ -13,7 +13,7 @@ import {
 import { buildTeamDirectoryEntityGraph } from '@/lib/entities/entity-jsonld';
 
 describe('US-10A & US-11 Advocate Team Model, Placeholder Profiles & Governance', () => {
-  it('configures a 5-position advocate team framework with 1 verified profile and 4 explicit development placeholders', () => {
+  it('configures a 5-position advocate team framework with 1 verified profile and 4 neutral unconfirmed slots (zero dummy names or routes)', () => {
     const enTeam = getTeamMembers('en');
     const mrTeam = getTeamMembers('mr');
     const matrixRecords = getMatrixAdvocates();
@@ -42,15 +42,17 @@ describe('US-10A & US-11 Advocate Team Model, Placeholder Profiles & Governance'
     const placeholdersMr = getPlaceholderTeamMembers('mr');
     expect(placeholdersEn).toHaveLength(4);
     expect(placeholdersMr).toHaveLength(4);
-    expect(placeholdersEn.map((p) => p.name)).toEqual(['John', 'Sunny', 'Shiva', 'Modi']);
-    expect(placeholdersEn.map((p) => p.slug)).toEqual(['john', 'sunny', 'shiva', 'modi']);
 
-    for (const slot of placeholdersEn) {
+    for (const slot of [...placeholdersEn, ...placeholdersMr]) {
       expect(slot.isPlaceholder).toBe(true);
       expect(slot.approved).toBe(false);
       expect(slot.status).toBe('pending_verification');
-      expect(slot.placeholderNotice).toContain('Development Placeholder');
-      expect(slot.profileHref).toBe(`/advocates/${slot.slug}/`);
+      expect(slot.slug).toBeNull();
+      expect(slot.profileHref).toBeNull();
+      expect(slot.name).not.toMatch(
+        /\b(John|Sunny|Shiva|Modi)\b|(?:^|[^\u0900-\u097F])(?:जॉन|सनी|शिवा|मोदी)(?=$|[^\u0900-\u097F])/i
+      );
+      expect(slot.placeholderNotice).not.toMatch(/Development Placeholder|विकास प्लेसहोल्डर/i);
       expect(slot.enrolmentStatus).toBe('pending_verification');
       expect(slot.qualifications).toBeUndefined();
       expect(slot.enrolment).toBeUndefined();
@@ -61,7 +63,7 @@ describe('US-10A & US-11 Advocate Team Model, Placeholder Profiles & Governance'
     }
   });
 
-  it('keeps placeholder advocates excluded from getPublishedTeamMemberBySlug while resolving routes cleanly via getTeamMemberBySlug', () => {
+  it('keeps unconfirmed team slots and dummy slugs excluded from both getPublishedTeamMemberBySlug and getTeamMemberBySlug', () => {
     const foundEn = getPublishedTeamMemberBySlug('en', 'chandan-shirsath');
     const foundMr = getPublishedTeamMemberBySlug('mr', 'chandan-shirsath');
     expect(foundEn?.name).toBe('Adv. Chandan D. Shirsath');
@@ -70,15 +72,11 @@ describe('US-10A & US-11 Advocate Team Model, Placeholder Profiles & Governance'
     for (const dummySlug of ['john', 'sunny', 'shiva', 'modi']) {
       expect(getPublishedTeamMemberBySlug('en', dummySlug)).toBeUndefined();
       expect(getPublishedTeamMemberBySlug('mr', dummySlug)).toBeUndefined();
-
-      const slotEn = getTeamMemberBySlug('en', dummySlug);
-      const slotMr = getTeamMemberBySlug('mr', dummySlug);
-      expect(slotEn?.isPlaceholder).toBe(true);
-      expect(slotEn?.approved).toBe(false);
-      expect(slotMr?.profileHref).toBe(`/mr/advocates/${dummySlug}/`);
+      expect(getTeamMemberBySlug('en', dummySlug)).toBeUndefined();
+      expect(getTeamMemberBySlug('mr', dummySlug)).toBeUndefined();
     }
 
-    expect(getAllTeamProfileMembers('en')).toHaveLength(5);
+    expect(getAllTeamProfileMembers('en')).toHaveLength(1);
     expect(getTeamMemberBySlug('en', 'nonexistent')).toBeUndefined();
   });
 

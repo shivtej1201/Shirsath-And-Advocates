@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('US-10A & US-11 Team Architecture, Dummy Placeholders, Profile Routing & Redirects', () => {
+test.describe('US-10A & Final Quality Pass: Team Directory, Profile Routing & Dummy Removal', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
       window.localStorage.setItem('shirsath_disclaimer_ack_v1', 'accepted');
     });
   });
 
-  test('Team directory (/advocates/ and /mr/advocates/) presents Principal Advocate and 4 dummy placeholder slots without invented credentials', async ({
+  test('Team directory (/advocates/ and /mr/advocates/) presents Principal Advocate and 4 neutral position slots without dummy person names', async ({
     page,
     isMobile,
   }) => {
@@ -17,13 +17,11 @@ test.describe('US-10A & US-11 Team Architecture, Dummy Placeholders, Profile Rou
     expect(resEn?.status()).toBe(200);
     await expect(page.locator('h1')).toContainText('Advocates & Professional Team');
     await expect(page.locator('main')).toContainText('Adv. Chandan D. Shirsath');
-    for (const dummyName of ['John', 'Sunny', 'Shiva', 'Modi']) {
-      await expect(page.locator('main')).toContainText(dummyName);
-      await expect(
-        page.locator(`main a[href="/advocates/${dummyName.toLowerCase()}/"]`)
-      ).toBeVisible();
-    }
-    await expect(page.locator('main')).toContainText('Development Placeholder — Pending Verification');
+    const enMain = await page.locator('main').innerText();
+    expect(enMain).not.toMatch(/\b(John|Sunny|Shiva|Modi)\b/);
+    expect(enMain).not.toContain('Development Placeholder');
+    await expect(page.locator('main')).toContainText('Associate Advocate — Position 1');
+    await expect(page.locator('main')).toContainText('Additional Advocate — Position 4');
 
     const profileLink = page.locator('main a[href="/advocates/chandan-shirsath/"]');
     await expect(profileLink).toBeVisible();
@@ -39,58 +37,28 @@ test.describe('US-10A & US-11 Team Architecture, Dummy Placeholders, Profile Rou
     await page.goto('/mr/advocates/');
     await expect(page.locator('h1')).toContainText('अधिवक्ते व विधी पथक');
     await expect(page.locator('main')).toContainText('अ‍ॅड. चंदन डी. शिरसाठ');
-    await expect(page.locator('main')).toContainText('विकास प्लेसहोल्डर — पडताळणी प्रलंबित');
+    const mrMain = await page.locator('main').innerText();
+    expect(mrMain).not.toMatch(/(?:^|[^\u0900-\u097F])(?:जॉन|सनी|शिवा|मोदी)(?=$|[^\u0900-\u097F])|विकास प्लेसहोल्डर/);
+    await expect(page.locator('main')).toContainText('सहयोगी अधिवक्ता — पद १');
   });
 
-  test('Dummy placeholder profiles (/advocates/john..modi/ EN & MR) render 200 noindex without Person JSON-LD and stay out of sitemap', async ({
+  test('Removed dummy advocate profile paths (/advocates/john..modi/ EN & MR) strictly return 404 and stay out of sitemap', async ({
     page,
     request,
     isMobile,
   }) => {
-    test.skip(isMobile, 'Placeholder profile governance verification');
+    test.skip(isMobile, 'Dummy advocate route removal verification');
 
     const sitemapXml = await (await request.get('/sitemap.xml')).text();
 
-    for (const dummy of [
-      { slug: 'john', nameEn: 'John', nameMr: 'जॉन' },
-      { slug: 'sunny', nameEn: 'Sunny', nameMr: 'सनी' },
-      { slug: 'shiva', nameEn: 'Shiva', nameMr: 'शिवा' },
-      { slug: 'modi', nameEn: 'Modi', nameMr: 'मोदी' },
-    ]) {
-      const enPath = `/advocates/${dummy.slug}/`;
-      const mrPath = `/mr/advocates/${dummy.slug}/`;
-
-      const enRes = await page.goto(enPath);
-      expect(enRes?.status()).toBe(200);
-      await expect(page.locator('h1')).toContainText(dummy.nameEn);
-      await expect(page.locator('main')).toContainText('Development Placeholder');
-      await expect(page.locator('main')).toContainText(
-        'Credentials & Enrolment: Pending Verification'
-      );
-      await expect(page.locator('main')).toContainText(
-        'Profile details pending final owner confirmation.'
-      );
-      const enRobots = await page.locator('meta[name="robots"]').first().getAttribute('content');
-      expect(enRobots).toContain('noindex');
-      const enLd = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(
-        ' '
-      );
-      expect(enLd).toContain('WebPage');
-      expect(enLd).not.toContain('"Person"');
-
-      const mrRes = await page.goto(mrPath);
-      expect(mrRes?.status()).toBe(200);
-      await expect(page.locator('h1')).toContainText(dummy.nameMr);
-      await expect(page.locator('main')).toContainText('विकास प्लेसहोल्डर');
-      const mrRobots = await page.locator('meta[name="robots"]').first().getAttribute('content');
-      expect(mrRobots).toContain('noindex');
-      const mrLd = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(
-        ' '
-      );
-      expect(mrLd).not.toContain('"Person"');
-
-      expect(sitemapXml).not.toContain(enPath);
-      expect(sitemapXml).not.toContain(mrPath);
+    for (const dummySlug of ['john', 'sunny', 'shiva', 'modi']) {
+      for (const path of [`/advocates/${dummySlug}/`, `/mr/advocates/${dummySlug}/`]) {
+        const res = await page.goto(path);
+        expect(res?.status(), `Expected 404 for removed dummy route ${path}`).toBe(404);
+        const robots = await page.locator('meta[name="robots"]').first().getAttribute('content');
+        expect(robots).toContain('noindex');
+        expect(sitemapXml).not.toContain(path);
+      }
     }
   });
 
@@ -123,7 +91,7 @@ test.describe('US-10A & US-11 Team Architecture, Dummy Placeholders, Profile Rou
     }
   });
 
-  test('Team, verified profile, and placeholder pages fit cleanly at 320px and 1280px without horizontal overflow', async ({
+  test('Team and verified profile pages fit cleanly at 320px and 1280px without horizontal overflow', async ({
     page,
   }) => {
     for (const width of [320, 1280]) {
@@ -133,8 +101,6 @@ test.describe('US-10A & US-11 Team Architecture, Dummy Placeholders, Profile Rou
         '/mr/advocates/',
         '/advocates/chandan-shirsath/',
         '/mr/advocates/chandan-shirsath/',
-        '/advocates/john/',
-        '/mr/advocates/modi/',
       ]) {
         const res = await page.goto(route);
         expect(res?.status()).toBe(200);

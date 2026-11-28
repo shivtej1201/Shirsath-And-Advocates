@@ -1,6 +1,10 @@
 import Link from 'next/link';
 import { ArrowRight, MapPin } from 'lucide-react';
-import { getAllDistricts, getAreasServedCopy } from '@/lib/location-directory';
+import {
+  getAllDistricts,
+  getAreasServedCopy,
+  getServiceLocationsByDistrict,
+} from '@/lib/location-directory';
 import { getIndexablePracticeLocationEntries } from '@/lib/practice-directory';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
@@ -14,6 +18,7 @@ interface OfficePreviewProps {
 
 export function OfficePreview({ content }: OfficePreviewProps) {
   const { locale, home, office } = content;
+  const isMr = locale === 'mr';
   const areasCopy = getAreasServedCopy(locale);
   const allDistricts = getAllDistricts(locale);
   const activeSeoPages = getIndexablePracticeLocationEntries(locale);
@@ -27,29 +32,33 @@ export function OfficePreview({ content }: OfficePreviewProps) {
             title={home.coverageHeading}
             description={home.coverageSummary}
           />
-          <ul className="mt-7 grid grid-cols-2 gap-3 border-t border-charcoal/14 pt-6 sm:grid-cols-4 lg:grid-cols-2">
-            {allDistricts.map((district) => (
-              <li
-                key={district.slug}
-                className="border border-charcoal/14 bg-ivory/40 px-3.5 py-2.5"
-              >
-                {district.isIndexable ? (
+          <ul className="mt-7 grid grid-cols-1 gap-3 border-t border-charcoal/14 pt-6 sm:grid-cols-2">
+            {allDistricts.map((district) => {
+              const cityCount = getServiceLocationsByDistrict(district.slug).length;
+              const statusText = district.isIndexable
+                ? areasCopy.activeStatusLabel
+                : isMr
+                  ? `${cityCount} सक्रिय शहर/तालुका पृष्ठे`
+                  : `${cityCount} Active City/Taluka Pages`;
+              const href = district.isIndexable
+                ? district.hubHref
+                : `${localizedPath(locale, 'areas-served')}#${district.slug}`;
+              return (
+                <li
+                  key={district.slug}
+                  className="border border-charcoal/14 bg-ivory/40 px-4 py-3"
+                >
                   <Link
-                    href={district.hubHref}
-                    className="inline-flex min-h-[44px] items-center font-serif text-lg font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                    href={href}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 font-serif text-lg font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
                   >
-                    {district.name}
+                    <span>{district.name}</span>
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-gold-accessible" />
                   </Link>
-                ) : (
-                  <p className="inline-flex min-h-[44px] items-center font-serif text-lg font-medium text-charcoal/80">
-                    {district.name}
-                  </p>
-                )}
-                <p className="font-sans text-[11px] text-muted">
-                  {district.isIndexable ? areasCopy.activeStatusLabel : areasCopy.plannedStatusLabel}
-                </p>
-              </li>
-            ))}
+                  <p className="font-sans text-xs text-muted">{statusText}</p>
+                </li>
+              );
+            })}
           </ul>
         </div>
 

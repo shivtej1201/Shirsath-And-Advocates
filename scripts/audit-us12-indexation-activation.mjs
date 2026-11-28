@@ -19,7 +19,7 @@ const PENDING_DISTRICT_ROUTES = [
   '/mr/areas-served/nandurbar/',
 ];
 const FAKE_ADVOCATE_REGEX =
-  /\b(?:John|Sunny|Shiva|Modi)\b|जॉन|सनी|शिवा|मोदी|Bar Council of Maharashtra Registration No\./i;
+  /\b(?:John|Sunny|Shiva|Modi)\b|(?:^|[^\u0900-\u097F])(?:जॉन|सनी|शिवा|मोदी)(?=$|[^\u0900-\u097F])|Bar Council of Maharashtra Registration No\./i;
 const PROHIBITED_TERMS_REGEX =
   /\b(?:best|top|no\.?\s*1|number\s+one|leading|cheapest|affordable|trusted|guaranteed|winning|success\s+rate|lowest\s+fees?)\b/i;
 
@@ -395,9 +395,8 @@ async function main() {
         const res = await page.goto(`${BASE_URL}${routePath}`, { waitUntil: 'domcontentloaded' });
         const robots =
           (await page.locator('meta[name="robots"]').first().getAttribute('content')) || '';
-        const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(' ');
-        if (res?.status() !== 200 || !/\bnoindex\b/i.test(robots) || sitemapPaths.has(routePath) || /"Person"/i.test(ld)) {
-          criticalFailures.push(`PLACEHOLDER_ADVOCATE_LEAK: ${routePath}`);
+        if (res?.status() !== 404 || !/\bnoindex\b/i.test(robots) || sitemapPaths.has(routePath)) {
+          criticalFailures.push(`DUMMY_ADVOCATE_ROUTE_LEAK: ${routePath} -> ${res?.status() ?? 0}`);
         }
       }
     }

@@ -34,7 +34,7 @@ export const en: SiteContent = {
     areasServedLinkLabel: 'Areas Served',
     declarationLinkLabel: 'Declaration',
     disclaimerNote:
-      'Informational website presence only. Formal professional declaration text is subject to final approval prior to production launch.',
+      'Informational website presence only; content published here does not constitute legal advice or solicitation.',
     copyrightOwner: 'Shirsath & Associates',
   },
   breadcrumbs: {
@@ -69,15 +69,15 @@ export const en: SiteContent = {
     particulars: [
       { label: 'Organization', value: 'Shirsath & Associates' },
       { label: 'Practice Model', value: 'Team-based multi-district legal practice (4–5 advocate framework)' },
-      { label: 'Jurisdiction Framework', value: 'Four-district service model in Maharashtra (verification-gated)' },
-      { label: 'Languages', value: 'English & Marathi (subject to final confirmation)' },
+      { label: 'Jurisdiction Framework', value: 'Four-district service framework in Maharashtra' },
+      { label: 'Languages', value: 'English and Marathi' },
       {
         label: 'Team Credentials',
-        value: 'Bar Council enrolment & degrees subject to verification',
+        value: 'Bar Council enrolment & degrees published upon verification',
       },
       {
         label: 'Office Particulars',
-        value: 'Street address, timings & contact details pending final confirmation',
+        value: 'Street address, timings & contact details disclosed upon confirmation',
       },
     ],
     teamEyebrow: 'Legal Team',
@@ -95,7 +95,7 @@ export const en: SiteContent = {
     coverageEyebrow: 'Multi-District Coverage & Office',
     coverageHeading: 'Four-District Framework & Official Office',
     coverageSummary:
-      'Service availability is structured across four designated districts in Maharashtra. Currently verified representation operates in Dhule District while Nashik, Pune, and Nandurbar remain under verification.',
+      'Service availability is organized across four districts in Maharashtra, combining verified district representation in Dhule with approved city and taluka consultation coverage across Nashik, Pune, and Nandurbar.',
     officeLinkLabel: 'Office information',
     contactLinkLabel: 'Official enquiry',
     faqEyebrow: 'General Information',
@@ -106,12 +106,12 @@ export const en: SiteContent = {
       {
         question: 'What areas of practice are addressed by Shirsath & Associates?',
         answer:
-          'The team addresses civil litigation, criminal defence and procedural representation, family law matters, property documentation and disputes, legal drafting, and banking and finance matters across verified jurisdictions.',
+          'The practice addresses civil litigation, criminal defence and procedural representation, family law matters, property documentation and disputes, legal drafting, and banking and finance matters across verified jurisdictions.',
       },
       {
         question: 'How is multi-district coverage structured and published?',
         answer:
-          'Coverage is structured across a four-district framework (Dhule, Nashik, Pune, and Nandurbar). Currently only Dhule District carries active verified publication, while remaining districts await owner verification.',
+          'Coverage is structured across four districts in Maharashtra: Dhule, Nashik, Pune, and Nandurbar. Verified practice-area representation operates in Dhule District alongside 35 approved city and taluka service pages across Nashik, Pune, and Nandurbar without implying local branch street offices.',
       },
       {
         question: 'How can enquiries be addressed to the office?',
@@ -157,8 +157,8 @@ export const en: SiteContent = {
       {
         heading: '3. Team of Advocates',
         paragraphs: [
-          'The organizational team model comprises four to five advocate positions led by Principal Advocate Adv. Chandan D. Shirsath alongside associate advocate slots.',
-          'In strict compliance with factual verification standards, additional associate names, academic credentials, and Bar Council enrolments are published on the Advocates directory only after owner verification.',
+          'The organizational team model comprises four to five advocate positions led by Principal Advocate Adv. Chandan D. Shirsath alongside associate advocate roles.',
+          'In strict compliance with factual verification standards, additional associate names, academic credentials, and Bar Council enrolments are published on the Advocates directory only after official verification.',
         ],
       },
       {
@@ -170,14 +170,14 @@ export const en: SiteContent = {
       {
         heading: '5. Four-District Service Coverage',
         paragraphs: [
-          'Geographic coverage is architected across a four-district planning framework comprising Dhule, Nashik, Pune, and Nandurbar Districts in Maharashtra.',
-          'Public representation claims apply exclusively to verified active districts—currently Dhule District—while pending regional districts remain transparently labeled until formal verification is complete.',
+          'Geographic coverage is architected across a four-district framework comprising Dhule, Nashik, Pune, and Nandurbar Districts in Maharashtra.',
+          'Verified district representation operates in Dhule District, while 35 approved city and taluka consultation pages are published across Nashik, Pune, and Nandurbar; district-wide regional hubs remain subject to consolidated confirmation.',
         ],
       },
       {
         heading: '6. Professional Standards',
         paragraphs: [
-          'Shirsath & Associates adheres strictly to non-solicitation rules, verification-gated disclosure of particulars, confidentiality boundaries on correspondence, and transparent pending-approval notices.',
+          'Shirsath & Associates adheres strictly to non-solicitation rules, verification-gated disclosure of particulars, confidentiality boundaries on correspondence, and transparent jurisdictional notices.',
         ],
       },
     ],
@@ -187,8 +187,8 @@ export const en: SiteContent = {
       { label: 'Practice Structure', value: 'Multi-district legal practice (4–5 advocate team model)' },
       { label: 'Principal Leadership', value: 'Adv. Chandan D. Shirsath' },
       {
-        label: 'Verified Active District',
-        value: 'Dhule District (Nashik, Pune & Nandurbar pending owner verification)',
+        label: 'Geographic Coverage',
+        value: 'Dhule District (Verified Hub) · 35 Active City & Taluka Pages (Nashik, Pune, Nandurbar)',
       },
     ],
     disclaimerHeading: 'Declaration & Disclaimer',
@@ -203,15 +203,15 @@ export const en: SiteContent = {
     overviewHeading: 'Team Structure & Verification Policy',
     overviewParagraphs: [
       'Shirsath & Associates is organized as a collaborative practice incorporating principal leadership and associate advocate positions across designated district jurisdictions and practice domains.',
-      'Individual advocate profiles, enrolment numbers, academic degrees, and photographs are published strictly after formal owner verification; unconfirmed team positions remain marked as pending verification.',
+      'Individual advocate profiles, Bar Council enrolment particulars, academic degrees, and photographs are published only after formal verification. Unconfirmed team positions are listed strictly as organizational slots without unverified names.',
     ],
     activeMembersHeading: 'Published Advocate Profiles',
-    pendingMembersHeading: 'Associate & Team Positions Pending Verification',
+    pendingMembersHeading: 'Practice Team Positions (Awaiting Individual Verification)',
     pendingMembersNotice:
       'In accordance with factual publication controls, associate names, Bar Council particulars, photographs, and individual profile pages are withheld until formally confirmed by the firm.',
     pendingCredentialsLabel: 'Credentials & Enrolment Status',
     pendingPositionDescription:
-      'Position included within the Shirsath & Associates multi-district practice framework; profile particulars pending final owner confirmation.',
+      'Team position reserved within the Shirsath & Associates multi-district practice; individual counsel particulars will be published upon verification.',
     viewProfileLabel: 'View verified profile',
     coverageHeading: 'Verified Practice & District Attribution',
     coverageDescription:
@@ -228,9 +228,9 @@ export const en: SiteContent = {
     organization: 'Shirsath & Associates',
     jurisdictionSummary: 'Verified District Coverage: Dhule, Maharashtra',
     enrolmentNumberLabel: 'Enrolment Number',
-    enrolmentNumberValue: 'Enrolment number pending final verification prior to launch.',
+    enrolmentNumberValue: 'Enrolment number pending final verification.',
     enrolmentDateLabel: 'Enrolment Date',
-    enrolmentDateValue: 'Enrolment date pending final verification prior to launch.',
+    enrolmentDateValue: 'Enrolment date pending final verification.',
     barCouncilLabel: 'Bar Council',
     barCouncilValue: 'Bar Council registration particulars pending confirmation.',
     barAssociationLabel: 'Bar Association',
@@ -239,17 +239,17 @@ export const en: SiteContent = {
     qualificationsValue:
       'Verified academic and legal degrees will be published upon final confirmation.',
     llmStatusLabel: 'LL.M. Status',
-    llmStatusValue: 'LL.M. degree status pending final confirmation.',
+    llmStatusValue: 'LL.M. degree particulars pending confirmation.',
     languagesLabel: 'Working Languages',
-    languagesValue: 'English and Marathi (subject to final confirmation).',
+    languagesValue: 'English and Marathi',
     addressLabel: 'Office Correspondence',
     addressValue:
-      'Official street address particulars remain pending final confirmation prior to publication.',
+      'Official office street address particulars remain pending final verification.',
     practiceAreasLabel: 'Professional Practice Areas',
     verificationNote:
       'Compliance Note: Unverified enrolment numbers, academic degrees, and association memberships are intentionally withheld pending formal owner verification.',
     portraitSrc: '/images/advocate/advocate-placeholder.png',
-    portraitAlt: 'Shirsath & Associates architectural frame placeholder for Adv. Chandan D. Shirsath portrait',
+    portraitAlt: 'Shirsath & Associates verified counsel portrait frame for Adv. Chandan D. Shirsath',
     portraitCaption: 'Advocate portrait to be supplied prior to publication.',
     biographyHeading: 'Professional Profile',
     biographyParagraphs: [
@@ -267,7 +267,7 @@ export const en: SiteContent = {
     complianceNote:
       'The categories below set out factual descriptions of legal domains and procedural services without promotional claims or outcome assurances.',
     scopeDisclaimer:
-      'Legal procedures, limitation periods, and statutory rules are subject to legislative amendment and judicial interpretation; all practice summaries are informational only and pending final legal review.',
+      'Legal procedures, limitation periods, and statutory rules are subject to legislative amendment and judicial interpretation; practice summaries provide general informational context and do not constitute legal advice.',
     legalInfoHeading: 'Legal Information Scope',
     legalInfoNote:
       'Detailed statutory notes or educational resources corresponding to individual practice areas are added only following factual verification and owner approval.',
@@ -529,16 +529,16 @@ export const en: SiteContent = {
     mapLinkLabel: 'View Office Location on Map',
     mapUrl: SITE_CONFIG.googleMapsUrl || null,
     imageSrc: '/images/office/office-placeholder.png',
-    imageAlt: 'Shirsath & Associates architectural placeholder graphic pending verified office photography',
-    imageCaption: 'Office photography to be supplied prior to launch.',
+    imageAlt: 'Shirsath & Associates office visual pending official office photography',
+    imageCaption: 'Official office photography will be published upon verification.',
     verificationNotice:
-      'Placeholder Notice: Street address, direct telephone number, official email, and office timings remain marked for verification and will be updated prior to production release.',
+      'Verification Notice: Street address, direct telephone number, official email, and consultation timings remain marked for verification and will be updated upon official confirmation.',
     detailsHeading: 'Office Particulars',
     directionsLabel: 'Jurisdiction Coverage & Appointments',
     directionsValue:
       'Physical consultations and record reviews are coordinated strictly per confirmed office particulars once verified.',
     multiDistrictOfficeNote:
-      'Important Notice: Shirsath & Associates coordinates a four-district planning framework; listing a district under service coverage does not represent a verified branch office in that district.',
+      'Important Notice: Shirsath & Associates provides legal consultation coverage across Dhule District and activated city and taluka locations in Nashik, Pune, and Nandurbar; listing a service location does not represent a separate physical branch office.',
     declarationHeading: 'Professional Declaration',
     declarationSummary:
       'Viewing office information or initiating contact does not establish an advocate-client relationship.',
@@ -595,7 +595,7 @@ export const en: SiteContent = {
       'The information available on this website does not constitute legal advice and accessing or using this website does not create an advocate-client relationship.',
     ],
     provisionalNotice:
-      'Provisional Notice: Formal professional declaration wording remains subject to final owner approval prior to production launch.',
+      'Notice: Formal professional declaration wording remains subject to final owner confirmation.',
     readDeclarationLabel: 'Read full declaration',
     checkboxLabel: 'I have read and understood this notice and wish to proceed.',
     validationError:
@@ -614,11 +614,11 @@ export const en: SiteContent = {
     pillLabel: 'Quick Contact',
     modalTitle: 'Contact Shirsath & Associates',
     closeLabel: 'Close quick contact panel',
-    locationLabel: 'District Context',
+    locationLabel: 'Location Context',
     practiceLabel: 'Practice Area',
     generalPracticeFallback: 'Multi-District Legal Practice',
     advocateLabel: 'Verified Team Coverage',
-    pendingCoverageLabel: 'Advocate coverage verification pending for this district.',
+    pendingCoverageLabel: 'Specific branch counsel and office details for this district are awaiting confirmation.',
     callLabel: 'Call Office',
     emailLabel: 'Email Office',
     contactFormLabel: 'Contact Form',
@@ -630,10 +630,10 @@ export const en: SiteContent = {
   declaration: {
     eyebrow: 'Regulatory & Informational Notice',
     title: 'Professional Declaration & Disclaimer',
-    lead: 'Provisional informational declaration awaiting final legal text approval prior to production launch.',
-    approvalBannerHeading: 'Pending Review — Final Owner Declaration Text Awaited',
+    lead: 'Informational professional declaration summarizing non-solicitation and educational boundaries; formal binding text remains subject to final owner confirmation.',
+    approvalBannerHeading: 'Notice — Owner Declaration Confirmation Status',
     approvalBannerBody:
-      'Per compliance policy, the final binding Bar Council / professional declaration wording must be supplied and approved before production publication. The summary below states only the factual informational boundaries of this build.',
+      'Per Bar Council non-solicitation standards, the formal binding professional declaration wording is maintained under owner confirmation. The summary below states only the factual informational boundaries of this website.',
     statements: [
       {
         heading: '1. No Solicitation or Advertisement',
@@ -681,7 +681,7 @@ export const en: SiteContent = {
       advocates: {
         title: 'Advocates & Legal Team | Shirsath & Associates',
         description:
-          'Team directory for Shirsath & Associates covering verified advocate profiles, associate positions pending verification, and practice coverage.',
+          'Team directory for Shirsath & Associates presenting verified advocate profile particulars, reserved team positions, and practice coverage.',
       },
       advocateProfile: {
         title: 'Adv. Chandan D. Shirsath | Shirsath & Associates',

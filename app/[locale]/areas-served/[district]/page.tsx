@@ -71,6 +71,7 @@ export default async function DistrictHubPage({
     notFound();
   }
 
+  const isMr = locale === 'mr';
   const content = getContent(locale);
   const copy = getAreasServedCopy(locale);
   const allDistricts = getAllDistricts(locale);
@@ -185,7 +186,11 @@ export default async function DistrictHubPage({
                       </span>
                     </Link>
                     <span className="text-xs text-muted">
-                      {other.isIndexable ? copy.activeStatusLabel : copy.plannedStatusLabel}
+                      {other.isIndexable
+                        ? copy.activeStatusLabel
+                        : isMr
+                          ? `${getServiceLocationsByDistrict(other.slug).length} सक्रिय ठिकाणे`
+                          : `${getServiceLocationsByDistrict(other.slug).length} Active Locations`}
                     </span>
                   </li>
                 ))}
@@ -300,7 +305,11 @@ export default async function DistrictHubPage({
                             : 'text-xs text-muted'
                         }
                       >
-                        {taluka.isActive ? copy.activeStatusLabel : copy.plannedStatusLabel}
+                        {taluka.isActive
+                          ? copy.activeStatusLabel
+                          : isMr
+                            ? 'धुळे मुख्य कार्यक्षेत्राशी संलग्न'
+                            : 'Covered via Dhule District Desk'}
                       </span>
                     </li>
                   ))}

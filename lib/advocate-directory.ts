@@ -81,17 +81,19 @@ function resolveMemberStatus(record: MatrixAdvocateRecord): AdvocateTeamMember['
   return 'pending_verification';
 }
 
-const PLACEHOLDER_NAMES_MR: Record<string, string> = {
-  John: 'जॉन (John)',
-  Sunny: 'सनी (Sunny)',
-  Shiva: 'शिवा (Shiva)',
-  Modi: 'मोदी (Modi)',
-};
+const MARATHI_DIGITS = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+
+function toMarathiNumber(value: number): string {
+  return String(value)
+    .split('')
+    .map((ch) => MARATHI_DIGITS[Number(ch)] ?? ch)
+    .join('');
+}
 
 /**
  * Returns the full 4–5 advocate team model configured in `approval-matrix.json`.
- * Pending positions expose only explicit development placeholder names and remain
- * strictly unverified without fabricated credentials, biographies, or photos.
+ * Unconfirmed associate positions render as neutral non-person team slots without
+ * exposing dummy personal names or fabricated credentials, biographies, or photos.
  */
 export function getTeamMembers(locale: Locale): AdvocateTeamMember[] {
   const siteContent = getContent(locale);
@@ -145,26 +147,19 @@ export function getTeamMembers(locale: Locale): AdvocateTeamMember[] {
     const localizedRole =
       record.role === 'Additional Advocate'
         ? isMr
-          ? 'सहयोगी / अतिरिक्त अधिवक्ता'
+          ? 'अतिरिक्त अधिवक्ता'
           : 'Additional Advocate'
         : isMr
           ? 'सहयोगी अधिवक्ता'
           : 'Associate Advocate';
 
-    const basePlaceholderName = record.placeholderName?.trim();
-    const resolvedName = basePlaceholderName
-      ? isMr
-        ? PLACEHOLDER_NAMES_MR[basePlaceholderName] ?? basePlaceholderName
-        : basePlaceholderName
-      : isMr
-        ? `${localizedRole} (पद ${index + 1} — पडताळणी प्रलंबित)`
-        : `${localizedRole} (Position ${index + 1} — Pending Verification)`;
-
-    const placeholderSlug = record.slug ?? null;
+    const resolvedName = isMr
+      ? `${localizedRole} — पद ${toMarathiNumber(index)}`
+      : `${localizedRole} — Position ${index}`;
 
     return {
       id: record.id,
-      slug: placeholderSlug,
+      slug: null,
       name: resolvedName,
       role: localizedRole,
       qualifications: undefined,
@@ -173,15 +168,15 @@ export function getTeamMembers(locale: Locale): AdvocateTeamMember[] {
       districtIds: [],
       bio: undefined,
       photo: undefined,
-      profileHref: placeholderSlug ? localizedPath(locale, `advocates/${placeholderSlug}`) : null,
+      profileHref: null,
       status: 'pending_verification',
       approved: false,
       enrolmentStatus: 'pending_verification',
       isPrincipal: false,
       isPlaceholder: Boolean(record.isPlaceholder ?? true),
       placeholderNotice: isMr
-        ? 'विकास प्लेसहोल्डर — पडताळणी प्रलंबित'
-        : 'Development Placeholder — Pending Verification',
+        ? 'तपशील व नोंदणी माहिती पुष्टीच्या अधीन'
+        : 'Profile particulars awaiting confirmation',
     };
   });
 }
@@ -189,7 +184,7 @@ export function getTeamMembers(locale: Locale): AdvocateTeamMember[] {
 /**
  * Returns strictly verified, approved, and published advocate profiles eligible for
  * individual public profile indexation, sitemap inclusion, and Person JSON-LD nodes.
- * Dummy placeholders (`isPlaceholder: true`) are strictly excluded.
+ * Unconfirmed associate slots (`isPlaceholder: true`) are strictly excluded.
  */
 export function getPublishedTeamMembers(locale: Locale): AdvocateTeamMember[] {
   return getTeamMembers(locale).filter(
@@ -202,9 +197,7 @@ export function getPublishedTeamMembers(locale: Locale): AdvocateTeamMember[] {
 }
 
 export function getPlaceholderTeamMembers(locale: Locale): AdvocateTeamMember[] {
-  return getTeamMembers(locale).filter(
-    (member) => member.isPlaceholder && !member.approved && Boolean(member.slug)
-  );
+  return getTeamMembers(locale).filter((member) => member.isPlaceholder && !member.approved);
 }
 
 export function getAllTeamProfileMembers(locale: Locale): AdvocateTeamMember[] {

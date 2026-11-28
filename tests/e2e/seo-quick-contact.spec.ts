@@ -105,7 +105,9 @@ test.describe('Practice-Location SEO, Pending Approval Gating & Quick Contact', 
     await expect(page.getByRole('button', { name: 'Quick Contact' })).toBeVisible();
     await page.getByRole('button', { name: 'Quick Contact' }).click();
     const modal = page.getByRole('dialog');
-    await expect(modal).toContainText('Advocate coverage verification pending');
+    await expect(modal).toContainText(
+      'Specific branch counsel and office details for this district are awaiting confirmation.'
+    );
   });
 
   test('Marathi practice-location page and mobile Quick Contact respect 44px targets and zero overflow at 320px/360px/390px', async ({

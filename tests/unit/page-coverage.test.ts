@@ -7,7 +7,7 @@ import {
 } from '@/lib/page-inventory';
 
 describe('US-10A & US-11 Complete Website Page Coverage & Inventory Parity', () => {
-  it('achieves zero missing required pages and complete EN/MR bilingual parity across all 148 live pages', () => {
+  it('achieves complete EN/MR bilingual parity across all 140 live pages without exposing dummy advocate routes', () => {
     const inventory = getMasterPageInventory();
     const summary = getPageInventorySummary();
 
@@ -16,9 +16,9 @@ describe('US-10A & US-11 Complete Website Page Coverage & Inventory Parity', () 
     expect(summary.requiredBilingualSpecs).toBe(summary.implementedBilingualSpecs);
     // 20 EN + 20 MR core approved pages + 35 EN + 35 MR approved citywise pages = 110
     expect(summary.indexableLocalizedRoutes).toBe(110);
-    // 3 pending districts*2 (6) + 12 pending practice-location*2 (24) + 4 dummy advocates*2 (8) = 38
-    expect(summary.noindexLocalizedRoutes).toBe(38);
-    expect(summary.allLivePublicUrls).toHaveLength(148);
+    // 3 pending districts*2 (6) + 12 pending practice-location*2 (24) = 30 (dummy advocate routes removed)
+    expect(summary.noindexLocalizedRoutes).toBe(30);
+    expect(summary.allLivePublicUrls).toHaveLength(140);
     expect(summary.publishedTeamMembersCount).toBe(1);
     expect(summary.totalTeamSlotsCount).toBe(5);
     expect(summary.dummyTeamSlotsCount).toBe(4);
@@ -33,7 +33,7 @@ describe('US-10A & US-11 Complete Website Page Coverage & Inventory Parity', () 
     const requiredBilingualRows = inventory.filter(
       (item) => item.required && item.type !== 'System / API'
     );
-    expect(requiredBilingualRows).toHaveLength(74);
+    expect(requiredBilingualRows).toHaveLength(70);
     for (const row of requiredBilingualRows) {
       expect(row.exists).toBe(true);
       expect(row.enRoute.startsWith('/')).toBe(true);

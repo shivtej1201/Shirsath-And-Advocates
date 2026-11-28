@@ -102,7 +102,7 @@ test.describe('US-12 Citywise Indexation Activation E2E Verification', () => {
       const mrMainText = await page.locator('main').innerText();
       expect(mrMainText).toMatch(/[\u0900-\u097F]/);
       expect(mrMainText).not.toContain('नियोजित / पडताळणीच्या अधीन');
-      expect(mrMainText).not.toMatch(/जॉन|सनी|शिवा|मोदी/);
+      expect(mrMainText).not.toMatch(/(?:^|[^\u0900-\u097F])(?:जॉन|सनी|शिवा|मोदी)(?=$|[^\u0900-\u097F])/);
     }
   });
 
@@ -157,17 +157,13 @@ test.describe('US-12 Citywise Indexation Activation E2E Verification', () => {
       expect(sitemapPaths.has(distPath)).toBe(false);
     }
 
-    // 3. Placeholder advocates remain non-indexable without Person schema
+    // 3. Removed dummy advocate routes strictly return 404 and stay excluded from sitemap
     for (const dummy of ['john', 'sunny', 'shiva', 'modi']) {
       for (const path of [`/advocates/${dummy}/`, `/mr/advocates/${dummy}/`]) {
         const res = await page.goto(path);
-        expect(res?.status()).toBe(200);
+        expect(res?.status()).toBe(404);
         await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute('content', /noindex/);
         expect(sitemapPaths.has(path)).toBe(false);
-        const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(
-          ' '
-        );
-        expect(ld).not.toContain('"Person"');
       }
     }
 
