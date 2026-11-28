@@ -19,15 +19,15 @@ import { QuickContact } from '@/components/contact/QuickContact';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
+  weight: ['400', '500', '600'],
+  style: ['normal'],
   variable: '--font-cormorant',
   display: 'swap',
 });
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '500'],
   variable: '--font-inter',
   display: 'swap',
 });
@@ -41,7 +41,7 @@ const notoSerifDevanagari = Noto_Serif_Devanagari({
 
 const notoSansDevanagari = Noto_Sans_Devanagari({
   subsets: ['devanagari'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '500'],
   variable: '--font-devanagari-sans',
   display: 'swap',
 });
@@ -86,7 +86,10 @@ export default async function LocaleLayout({
 
   const content = getContent(locale);
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
-  const fontClasses = `${cormorant.variable} ${inter.variable} ${notoSerifDevanagari.variable} ${notoSansDevanagari.variable}`;
+  const fontClasses =
+    locale === 'mr'
+      ? `${cormorant.variable} ${inter.variable} ${notoSerifDevanagari.variable} ${notoSansDevanagari.variable}`
+      : `${cormorant.variable} ${inter.variable}`;
 
   return (
     <html lang={content.htmlLang} className={fontClasses}>

@@ -98,10 +98,11 @@ export default async function OfficePage({
                 <Image
                   src={office.imageSrc}
                   alt={office.imageAlt}
-                  width={1200}
-                  height={800}
+                  width={614}
+                  height={409}
+                  priority
                   className="h-full w-full object-cover"
-                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  sizes="(max-width: 1024px) 100vw, 480px"
                 />
               </div>
               <figcaption className="mt-3 font-sans text-xs text-muted">

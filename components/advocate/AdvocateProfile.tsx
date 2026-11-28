@@ -31,11 +31,11 @@ export function AdvocateProfile({ content }: AdvocateProfileProps) {
             <Image
               src={advocate.portraitSrc}
               alt={advocate.portraitAlt}
-              width={800}
-              height={1000}
+              width={512}
+              height={640}
               priority
               className="h-full w-full object-cover"
-              sizes="(max-width: 1024px) 100vw, 40vw"
+              sizes="(max-width: 1024px) 100vw, 440px"
             />
           </div>
           <figcaption className="mt-3 font-sans text-xs leading-relaxed text-muted">

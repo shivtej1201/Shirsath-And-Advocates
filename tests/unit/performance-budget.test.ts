@@ -1,0 +1,121 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const ROOT = process.cwd();
+
+function collectSourceFiles(dirs: string[]): string[] {
+  const files: string[] = [];
+  const walk = (dir: string) => {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (/\.(ts|tsx)$/.test(entry.name)) {
+        files.push(full);
+      }
+    }
+  };
+  for (const dir of dirs) walk(path.join(ROOT, dir));
+  return files;
+}
+
+describe('US-05 deterministic performance & bundle regression guards', () => {
+  it('keeps "use client" boundaries strictly scoped and excludes heavy animation runtimes', () => {
+    const files = collectSourceFiles(['app', 'components', 'lib']);
+    const clientFiles: string[] = [];
+
+    for (const file of files) {
+      const rel = path.relative(ROOT, file).replace(/\\/g, '/');
+      const content = fs.readFileSync(file, 'utf8');
+
+      if (/^['"]use client['"];?/m.test(content)) {
+        clientFiles.push(rel);
+        expect(rel, 'Pages and layouts must remain Server Components').not.toMatch(
+          /\/(page|layout)\.tsx$/
+        );
+      }
+
+      expect(
+        content,
+        `Heavy client animation runtime prohibited in ${rel}`
+      ).not.toMatch(/from\s+['"](?:framer-motion|gsap|lottie-web|three)['"]/);
+    }
+
+    expect(clientFiles.length).toBeLessThanOrEqual(9);
+  });
+
+  it('defers QuickContactModal lazily via next/dynamic', () => {
+    const qcSource = fs.readFileSync(
+      path.join(ROOT, 'components', 'contact', 'QuickContact.tsx'),
+      'utf8'
+    );
+    expect(qcSource).toContain("import dynamic from 'next/dynamic'");
+    expect(qcSource).toContain('QuickContactModal');
+    expect(qcSource).toContain('ssr: false');
+  });
+
+  it('keeps public image/logo assets compact and enforces priority + explicit dimensions on LCP candidates', () => {
+    const publicDir = path.join(ROOT, 'public');
+    const checkAssetDir = (dir: string) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          checkAssetDir(full);
+        } else {
+          const size = fs.statSync(full).size;
+          const rel = path.relative(ROOT, full).replace(/\\/g, '/');
+          if (/\.svg$/i.test(entry.name)) {
+            expect(size, `SVG ${rel} exceeds 10 KB`).toBeLessThanOrEqual(10 * 1024);
+          } else {
+            expect(size, `Raster image ${rel} exceeds 100 KB`).toBeLessThanOrEqual(100 * 1024);
+          }
+        }
+      }
+    };
+    checkAssetDir(publicDir);
+
+    const advocateProfile = fs.readFileSync(
+      path.join(ROOT, 'components', 'advocate', 'AdvocateProfile.tsx'),
+      'utf8'
+    );
+    expect(advocateProfile).toContain('priority');
+    expect(advocateProfile).toMatch(/width=\{512\}/);
+    expect(advocateProfile).toMatch(/height=\{640\}/);
+
+    const officePage = fs.readFileSync(
+      path.join(ROOT, 'app', '[locale]', 'office', 'page.tsx'),
+      'utf8'
+    );
+    expect(officePage).toContain('priority');
+    expect(officePage).toMatch(/width=\{614\}/);
+    expect(officePage).toMatch(/height=\{409\}/);
+  });
+
+  it('prunes unused font weights/styles and scopes Devanagari fonts to Marathi routes', () => {
+    const layoutSource = fs.readFileSync(
+      path.join(ROOT, 'app', '[locale]', 'layout.tsx'),
+      'utf8'
+    );
+    expect(layoutSource).not.toContain("'700'");
+    expect(layoutSource).not.toContain("'italic'");
+    expect(layoutSource).toContain("display: 'swap'");
+    expect(layoutSource).toContain("locale === 'mr'");
+  });
+
+  it('excludes static assets from proxy execution and configures asset & API cache rules', () => {
+    const proxySource = fs.readFileSync(path.join(ROOT, 'proxy.ts'), 'utf8');
+    expect(proxySource).toContain('_next/static');
+    expect(proxySource).toContain('_next/image');
+    expect(proxySource).toContain('images');
+    expect(proxySource).toContain('favicon');
+    expect(proxySource).toContain('robots');
+    expect(proxySource).toContain('sitemap');
+
+    const nextConfigSource = fs.readFileSync(path.join(ROOT, 'next.config.ts'), 'utf8');
+    expect(nextConfigSource).toContain('/images/:path*');
+    expect(nextConfigSource).toContain('/api/:path*');
+    expect(nextConfigSource).toContain('no-store');
+  });
+});

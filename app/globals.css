@@ -26,7 +26,7 @@
   body {
     background-color: var(--color-ivory);
     color: var(--color-charcoal);
-    font-family: var(--font-inter), var(--font-devanagari-sans), system-ui, sans-serif;
+    font-family: var(--font-inter), var(--font-devanagari-sans, system-ui), system-ui, sans-serif;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
@@ -35,7 +35,7 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-cormorant), var(--font-devanagari-serif), Georgia, serif;
+    font-family: var(--font-cormorant), var(--font-devanagari-serif, Georgia), Georgia, serif;
     letter-spacing: -0.015em;
   }
 
@@ -101,13 +101,41 @@ html[lang='mr-IN'] [class*='tracking-']:not(.brand-mark) {
   animation: ruleExpand 480ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
 }
 
+@keyframes drawerBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawerPanelSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.drawer-backdrop-in {
+  animation: drawerBackdropIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.drawer-panel-slide-in {
+  animation: drawerPanelSlideIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   .hero-rise,
-  .hero-rule-reveal {
+  .hero-rule-reveal,
+  .drawer-backdrop-in,
+  .drawer-panel-slide-in {
     animation: none !important;
   }
 

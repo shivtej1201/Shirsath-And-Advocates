@@ -19,13 +19,13 @@ const config: Config = {
       fontFamily: {
         serif: [
           'var(--font-cormorant)',
-          'var(--font-devanagari-serif)',
+          'var(--font-devanagari-serif, Georgia)',
           'Georgia',
           'serif',
         ],
         sans: [
           'var(--font-inter)',
-          'var(--font-devanagari-sans)',
+          'var(--font-devanagari-sans, system-ui)',
           'system-ui',
           '-apple-system',
           'sans-serif',

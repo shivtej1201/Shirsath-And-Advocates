@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import type { Locale } from '@/lib/constants';
 import type { NavigationItem } from '@/lib/types';
@@ -146,34 +145,23 @@ export function MobileMenu({
   const areasServedHref = localizedPath(locale, 'areas-served');
   const declarationHref = localizedPath(locale, 'declaration');
 
-  const drawerContent = (
-    <AnimatePresence>
-      {isOpen ? (
-        <motion.div
-          key="mobile-overlay"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 bg-charcoal/55 lg:hidden"
-          onClick={() => {
-            setOpenedPath(null);
-            triggerRef.current?.focus({ preventScroll: true });
-          }}
-        >
-          <motion.div
-            ref={drawerRef}
-            id="mobile-navigation-drawer"
-            role="dialog"
-            aria-modal="true"
-            aria-label={brandName}
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className="ml-auto flex h-full w-full max-w-sm flex-col justify-between overflow-y-auto border-l border-gold/30 bg-ivory p-6 shadow-xl"
-          >
+  const drawerContent = isOpen ? (
+    <div
+      className="drawer-backdrop-in fixed inset-0 z-50 bg-charcoal/55 lg:hidden"
+      onClick={() => {
+        setOpenedPath(null);
+        triggerRef.current?.focus({ preventScroll: true });
+      }}
+    >
+      <div
+        ref={drawerRef}
+        id="mobile-navigation-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label={brandName}
+        onClick={(e) => e.stopPropagation()}
+        className="drawer-panel-slide-in ml-auto flex h-full w-full max-w-sm flex-col justify-between overflow-y-auto border-l border-gold/30 bg-ivory p-6 shadow-xl"
+      >
             <div>
               <div className="flex items-center justify-between border-b border-charcoal/15 pb-4">
                 <span className="font-serif text-lg font-medium text-charcoal">
@@ -261,11 +249,9 @@ export function MobileMenu({
                 onSwitch={() => setOpenedPath(null)}
               />
             </div>
-          </motion.div>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
-  );
+        </div>
+    </div>
+  ) : null;
 
   return (
     <div className="lg:hidden">
