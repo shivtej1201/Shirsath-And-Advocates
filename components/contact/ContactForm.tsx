@@ -85,12 +85,12 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
       });
 
       const data = (await response.json().catch(() => null)) as
-        | { ok?: boolean; error?: string }
+        | { ok?: boolean; error?: string; message?: string; requestId?: string }
         | null;
 
       if (!response.ok || !data?.ok) {
         setSubmitState('error');
-        setServerError(data?.error || fields.errorFallback);
+        setServerError(data?.message || fields.errorFallback);
         return;
       }
 

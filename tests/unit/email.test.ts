@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   EmailConfigurationError,
   EmailDeliveryError,
+  EmailTimeoutError,
   renderContactEmailHtml,
   sendContactEmails,
 } from '@/lib/email';
@@ -139,5 +140,23 @@ describe('Contact email templates and delivery', () => {
         locale: 'en',
       })
     ).rejects.toBeInstanceOf(EmailDeliveryError);
+
+    sendMock.mockImplementationOnce(() => new Promise(() => {}));
+    await expect(
+      sendContactEmails(
+        {
+          name: 'Ramesh',
+          email: 'visitor@example.com',
+          phone: '+91 98230 12345',
+          subject: '',
+          preferredLanguage: 'en',
+          message: 'General query about chamber timings.',
+          consent: true,
+          honeypot: '',
+          locale: 'en',
+        },
+        { timeoutMs: 25 }
+      )
+    ).rejects.toBeInstanceOf(EmailTimeoutError);
   });
 });

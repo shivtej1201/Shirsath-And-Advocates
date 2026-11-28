@@ -10,8 +10,29 @@ interface RateLimitEntry {
 
 const DEFAULT_WINDOW_MS = 10 * 60 * 1000;
 const DEFAULT_MAX_REQUESTS = 5;
+const MAX_RATE_LIMIT_KEYS = 2000;
 
+/**
+ * Best-effort per-instance in-memory rate-limit bucket store.
+ * Resets across cold starts and is not globally synchronized across serverless workers.
+ */
 const store = new Map<string, RateLimitEntry>();
+
+function pruneRateLimitStore(windowStart: number): void {
+  for (const [key, entry] of store.entries()) {
+    const active = entry.timestamps.filter((ts) => ts > windowStart);
+    if (active.length === 0) {
+      store.delete(key);
+    } else if (active.length !== entry.timestamps.length) {
+      store.set(key, { timestamps: active });
+    }
+  }
+  while (store.size >= MAX_RATE_LIMIT_KEYS) {
+    const oldestKey = store.keys().next().value;
+    if (oldestKey === undefined) break;
+    store.delete(oldestKey);
+  }
+}
 
 export function checkRateLimit(
   identifier: string,
@@ -21,6 +42,10 @@ export function checkRateLimit(
   const maxRequests = options?.maxRequests ?? DEFAULT_MAX_REQUESTS;
   const now = options?.now ?? Date.now();
   const windowStart = now - windowMs;
+
+  if (!store.has(identifier) && store.size >= MAX_RATE_LIMIT_KEYS) {
+    pruneRateLimitStore(windowStart);
+  }
 
   const existing = store.get(identifier);
   const recent = existing

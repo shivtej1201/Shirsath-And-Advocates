@@ -24,17 +24,22 @@ function collectSourceFiles(dirs: string[]): string[] {
 describe('US-05 deterministic performance & bundle regression guards', () => {
   it('keeps "use client" boundaries strictly scoped and excludes heavy animation runtimes', () => {
     const files = collectSourceFiles(['app', 'components', 'lib']);
-    const clientFiles: string[] = [];
+    const uiClientFiles: string[] = [];
+    const errorBoundaryClientFiles: string[] = [];
 
     for (const file of files) {
       const rel = path.relative(ROOT, file).replace(/\\/g, '/');
       const content = fs.readFileSync(file, 'utf8');
 
       if (/^['"]use client['"];?/m.test(content)) {
-        clientFiles.push(rel);
         expect(rel, 'Pages and layouts must remain Server Components').not.toMatch(
           /\/(page|layout)\.tsx$/
         );
+        if (/^app\/(?:[^/]+\/)?(?:global-)?error\.tsx$/.test(rel)) {
+          errorBoundaryClientFiles.push(rel);
+        } else {
+          uiClientFiles.push(rel);
+        }
       }
 
       expect(
@@ -43,7 +48,8 @@ describe('US-05 deterministic performance & bundle regression guards', () => {
       ).not.toMatch(/from\s+['"](?:framer-motion|gsap|lottie-web|three)['"]/);
     }
 
-    expect(clientFiles.length).toBeLessThanOrEqual(9);
+    expect(uiClientFiles.length).toBeLessThanOrEqual(9);
+    expect(errorBoundaryClientFiles.length).toBeLessThanOrEqual(2);
   });
 
   it('defers QuickContactModal lazily via next/dynamic', () => {

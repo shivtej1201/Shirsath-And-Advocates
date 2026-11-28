@@ -1,0 +1,88 @@
+'use client';
+
+import Link from 'next/link';
+import { useEffect } from 'react';
+import { OPERATIONAL_EVENTS } from '@/lib/observability/errors';
+
+export default function GlobalError({
+  error,
+  retry,
+}: {
+  error: (Error & { digest?: string }) | unknown;
+  retry: () => void;
+}) {
+  useEffect(() => {
+    const digest =
+      error && typeof error === 'object' && 'digest' in error
+        ? String((error as { digest?: unknown }).digest || '')
+        : '';
+    console.error(
+      JSON.stringify({
+        level: 'error',
+        event: OPERATIONAL_EVENTS.HTTP_REQUEST_FAILED,
+        timestamp: new Date().toISOString(),
+        route: 'global-error',
+        ...(digest ? { digest } : {}),
+      })
+    );
+  }, [error]);
+
+  return (
+    <html lang="en-IN">
+      <head>
+        <title>Temporary Service Interruption | Shirsath &amp; Advocates</title>
+      </head>
+      <body className="flex min-h-screen flex-col bg-[#F7F3EA] text-[#171717] antialiased">
+        <header className="border-b border-[#171717]/15 px-6 py-5">
+          <div className="mx-auto flex max-w-4xl items-center justify-between">
+            <Link href="/" className="font-serif text-lg font-semibold text-[#171717]">
+              Shirsath &amp; Advocates
+            </Link>
+            <div className="flex gap-4 text-xs font-medium">
+              <Link href="/" lang="en" className="underline">
+                EN
+              </Link>
+              <Link href="/mr/" lang="mr" className="underline">
+                मराठी
+              </Link>
+            </div>
+          </div>
+        </header>
+
+        <main id="main-content" className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center px-6 py-16">
+          <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#7D5F32]">
+            Service Notice · सेवा सूचना
+          </p>
+          <h1 className="mt-3 font-serif text-3xl font-medium text-[#171717]">
+            We encountered a temporary interruption
+          </h1>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#6F6A62]">
+            Please try reloading the page or return to the homepage. तात्पुरत्या तांत्रिक अडचणीमुळे
+            पृष्ठ लोड होऊ शकले नाही; कृपया पुन्हा प्रयत्न करा.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <button
+              type="button"
+              onClick={() => retry()}
+              className="min-h-[44px] border border-[#171717] bg-[#171717] px-6 py-2.5 text-sm font-medium text-[#F7F3EA]"
+            >
+              Try Again / पुन्हा प्रयत्न करा
+            </button>
+            <Link
+              href="/"
+              className="inline-flex min-h-[44px] items-center border border-[#171717]/30 px-6 py-2.5 text-sm font-medium text-[#171717]"
+            >
+              Return Home
+            </Link>
+          </div>
+        </main>
+
+        <footer className="border-t border-[#B08D57]/30 bg-[#171717] px-6 py-5 text-xs text-[#F7F3EA]/80">
+          <div className="mx-auto max-w-4xl">
+            Shirsath &amp; Advocates · Dhule, Maharashtra
+          </div>
+        </footer>
+      </body>
+    </html>
+  );
+}
