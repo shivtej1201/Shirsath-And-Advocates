@@ -135,10 +135,42 @@ export default async function DistrictHubPage({
                 {district.talukas.map((taluka) => (
                   <li
                     key={taluka.slug}
-                    className="flex flex-wrap items-center justify-between gap-2 py-3 font-sans text-sm text-charcoal"
+                    className="flex flex-wrap items-center justify-between gap-2 py-2.5 font-sans text-sm text-charcoal"
                   >
-                    <span>{taluka.name}</span>
+                    <Link
+                      href={localizedPath(locale, `areas-served/${district.slug}/${taluka.slug}`)}
+                      className="inline-flex min-h-[44px] items-center gap-2 font-medium text-charcoal underline decoration-gold/60 underline-offset-4 hover:text-gold-accessible"
+                    >
+                      <span>{taluka.name}</span>
+                      <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-gold-accessible" />
+                    </Link>
                     <span className="text-xs text-muted">{copy.plannedStatusLabel}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="font-serif text-2xl font-medium text-charcoal">
+                {copy.relatedDistrictsHeading}
+              </h2>
+              <ul className="mt-4 divide-y divide-charcoal/12 border-y border-charcoal/12">
+                {relatedDistricts.map((other) => (
+                  <li
+                    key={other.slug}
+                    className="flex flex-wrap items-center justify-between gap-2 py-2.5 font-sans text-sm"
+                  >
+                    <Link
+                      href={other.hubHref}
+                      className="inline-flex min-h-[44px] items-center gap-2 font-medium text-charcoal underline decoration-gold/60 underline-offset-4 hover:text-gold-accessible"
+                    >
+                      <span>
+                        {other.name}, {other.stateName}
+                      </span>
+                    </Link>
+                    <span className="text-xs text-muted">
+                      {other.isIndexable ? copy.activeStatusLabel : copy.plannedStatusLabel}
+                    </span>
                   </li>
                 ))}
               </ul>

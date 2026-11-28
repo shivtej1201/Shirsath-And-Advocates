@@ -1,4 +1,5 @@
 import { PRACTICE_SLUGS, type Locale, type PracticeSlug } from '@/lib/constants';
+import type { LocationDefinitionSeed } from '@/content/locations/service-locations';
 import type { PracticeLocationCopy } from '@/content/practice-location/en';
 import type {
   DistrictSlug,
@@ -15,6 +16,8 @@ export type IndexationState =
   | 'INDEXABLE';
 
 export type RouteHttpBehavior = '200_INDEXABLE' | '200_NOINDEX' | '404_NOT_FOUND';
+
+export type ServiceLocationStatus = 'VERIFIED' | 'PENDING_VERIFICATION' | 'NOT_APPROVED';
 
 export interface PracticeLocationMatrixEntry {
   slug: string;
@@ -350,6 +353,128 @@ export function evaluatePracticeLocationIndexability(params: {
     indexable: state === 'INDEXABLE',
     httpBehavior,
     availableLocales,
+    reasons,
+  };
+}
+
+export interface ServiceLocationEvaluation {
+  status: ServiceLocationStatus;
+  approved: boolean;
+  indexable: boolean;
+  activeServiceClaim: boolean;
+  indexationState: IndexationState;
+  httpBehavior: RouteHttpBehavior;
+  practiceAreas: PracticeSlug[];
+  reasons: string[];
+}
+
+/**
+ * Single authoritative validator determining whether a planned city/taluka
+ * `ServiceLocation` may be verified, indexed, included in sitemap, or emit
+ * active `LegalService` / `areaServed` claims.
+ */
+export function evaluateServiceLocationIndexability(params: {
+  seed: LocationDefinitionSeed;
+  districtRecord?: MatrixDistrictRecord;
+  coverages: AdvocateCoverage[];
+  advocatesById: Map<string, MatrixAdvocateRecord>;
+}): ServiceLocationEvaluation {
+  const { seed, districtRecord, coverages, advocatesById } = params;
+  const reasons: string[] = [];
+
+  if (!districtRecord) {
+    reasons.push('missing_district');
+    return {
+      status: 'NOT_APPROVED',
+      approved: false,
+      indexable: false,
+      activeServiceClaim: false,
+      indexationState: 'DRAFT',
+      httpBehavior: '404_NOT_FOUND',
+      practiceAreas: [],
+      reasons,
+    };
+  }
+
+  if (!districtRecord.talukas.includes(seed.slug)) {
+    reasons.push('unknown_location');
+  }
+  if (!districtRecord.approved) {
+    reasons.push('district_not_approved');
+  }
+  if (districtRecord.editorialStatus !== 'published') {
+    reasons.push(`editorial_status_${districtRecord.editorialStatus}`);
+  }
+  if (!districtRecord.activeTalukas.includes(seed.slug)) {
+    reasons.push('location_pending_verification');
+  }
+
+  const verifiedPracticeAreas: PracticeSlug[] = [];
+  for (const areaSlug of PRACTICE_SLUGS) {
+    const check = hasVerifiedCoverageForLocation({
+      districtRecord,
+      locationSlug: seed.slug,
+      practiceAreaSlug: areaSlug,
+      coverages,
+      advocatesById,
+    });
+    if (check.valid) {
+      verifiedPracticeAreas.push(areaSlug);
+    }
+  }
+
+  if (verifiedPracticeAreas.length === 0) {
+    reasons.push('missing_verified_advocate_coverage');
+  }
+
+  const combinedCopy = [
+    seed.seoTitleEn,
+    seed.seoTitleMr,
+    seed.seoDescriptionEn,
+    seed.seoDescriptionMr,
+    seed.descriptionEn,
+    seed.descriptionMr,
+    seed.districtRelationshipEn,
+    seed.planningContextEn,
+    seed.verificationNoteEn,
+  ].join(' ');
+  const hasProhibitedText = PROHIBITED_SEO_PATTERNS.some((pattern) => pattern.test(combinedCopy));
+  if (hasProhibitedText) {
+    reasons.push('prohibited_claims');
+  }
+
+  const hasSubstantiveCopy =
+    seed.seoTitleEn.trim().length > 10 &&
+    seed.seoTitleMr.trim().length > 10 &&
+    seed.seoDescriptionEn.trim().length >= 40 &&
+    seed.seoDescriptionMr.trim().length >= 40 &&
+    seed.descriptionEn.trim().length >= 80 &&
+    seed.descriptionMr.trim().length >= 80;
+  if (!hasSubstantiveCopy) {
+    reasons.push('thin_content');
+  }
+
+  const verified = reasons.length === 0;
+  const approved =
+    verified &&
+    districtRecord.approved &&
+    districtRecord.editorialStatus === 'published' &&
+    districtRecord.activeTalukas.includes(seed.slug);
+
+  const indexationState: IndexationState = verified
+    ? 'INDEXABLE'
+    : districtRecord.editorialStatus === 'draft'
+      ? 'DRAFT'
+      : 'PENDING_REVIEW';
+
+  return {
+    status: verified ? 'VERIFIED' : 'PENDING_VERIFICATION',
+    approved,
+    indexable: verified && approved,
+    activeServiceClaim: verified && approved,
+    indexationState,
+    httpBehavior: verified ? '200_INDEXABLE' : '200_NOINDEX',
+    practiceAreas: verified ? verifiedPracticeAreas : [...PRACTICE_SLUGS],
     reasons,
   };
 }

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { getContent } from '@/content';
 import { areasServedEn } from '@/content/locations/en';
 import { areasServedMr } from '@/content/locations/mr';
+import { ALL_NON_DHULE_LOCATION_SEEDS } from '@/content/locations/service-locations';
 import { practiceLocationEn } from '@/content/practice-location/en';
 import { practiceLocationMr } from '@/content/practice-location/mr';
 import { getMatrixAdvocates } from '@/lib/advocate-directory';
@@ -67,6 +68,7 @@ describe('US-06 legal compliance, professional identity & data boundaries', () =
       getContent('mr'),
       areasServedEn,
       areasServedMr,
+      ALL_NON_DHULE_LOCATION_SEEDS,
       practiceLocationEn,
       practiceLocationMr,
     ];

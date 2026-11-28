@@ -84,8 +84,9 @@ async function main() {
   );
 
   const publishedAdvocates = matrix.advocates.filter(
-    (a) => a.approved && a.editorialStatus === 'published' && a.slug
+    (a) => a.approved && a.editorialStatus === 'published' && a.slug && !a.isPlaceholder
   );
+  const dummyAdvocates = matrix.advocates.filter((a) => !a.approved && a.slug);
   const pendingAdvocateSlots = matrix.advocates.filter((a) => !a.approved);
   const activeDistricts = matrix.districts.filter(
     (d) => d.approved && d.editorialStatus === 'published'
@@ -109,6 +110,10 @@ async function main() {
     expectedIndexableSet.add(`/advocates/${adv.slug}/`);
     expectedIndexableSet.add(`/mr/advocates/${adv.slug}/`);
   }
+  for (const adv of dummyAdvocates) {
+    expectedNoindexSet.add(`/advocates/${adv.slug}/`);
+    expectedNoindexSet.add(`/mr/advocates/${adv.slug}/`);
+  }
   for (const pSlug of PRACTICE_SLUGS) {
     expectedIndexableSet.add(`/practice/${pSlug}/`);
     expectedIndexableSet.add(`/mr/practice/${pSlug}/`);
@@ -120,9 +125,15 @@ async function main() {
     expectedIndexableSet.add(`/areas-served/${dist.slug}/`);
     expectedIndexableSet.add(`/mr/areas-served/${dist.slug}/`);
   }
+  let citywiseLocationPagesCount = 0;
   for (const dist of pendingDistricts) {
     expectedNoindexSet.add(`/areas-served/${dist.slug}/`);
     expectedNoindexSet.add(`/mr/areas-served/${dist.slug}/`);
+    for (const locSlug of dist.talukas) {
+      expectedNoindexSet.add(`/areas-served/${dist.slug}/${locSlug}/`);
+      expectedNoindexSet.add(`/mr/areas-served/${dist.slug}/${locSlug}/`);
+      citywiseLocationPagesCount += 2;
+    }
   }
   for (const locPage of activePracticeLocation) {
     expectedIndexableSet.add(`/${locPage.slug}/`);
@@ -388,7 +399,7 @@ async function main() {
     }
 
     for (const invalidPath of [
-      '/advocates/associate-2/',
+      '/advocates/associate-99/',
       '/advocates/nonexistent/',
       '/criminal-lawyers-in-haveli/',
     ]) {
@@ -422,11 +433,11 @@ async function main() {
     }
 
     const requiredPagesCount = expectedIndexableSet.size + expectedNoindexSet.size;
-    const teamPagesCount = 2 + publishedAdvocates.length * 2; // 4 (/advocates/, /mr/advocates/, + chandan-shirsath EN/MR)
-    const districtPagesCount = 2 + (activeDistricts.length + pendingDistricts.length) * 2; // 2 hubs + 8 district pages
-    const practicePagesCount = 2 + PRACTICE_SLUGS.length * 2; // 14
+    const teamPagesCount = 2 + (publishedAdvocates.length + dummyAdvocates.length) * 2;
+    const districtPagesCount = 2 + (activeDistricts.length + pendingDistricts.length) * 2;
+    const practicePagesCount = 2 + PRACTICE_SLUGS.length * 2;
     const practiceDistrictPagesCount =
-      (activePracticeLocation.length + pendingPracticeLocation.length) * 2; // 32
+      (activePracticeLocation.length + pendingPracticeLocation.length) * 2;
 
     const report = {
       status: criticalFailures.length === 0 ? 'PASS' : 'FAIL',
@@ -441,6 +452,7 @@ async function main() {
       publishedTeamMembers: publishedAdvocates.length,
       pendingTeamSlots: pendingAdvocateSlots.length,
       districtHubsAndDistrictPages: districtPagesCount,
+      citywiseLocationPages: citywiseLocationPagesCount,
       practicePages: practicePagesCount,
       practiceDistrictPages: practiceDistrictPagesCount,
       metadataComplete: metadataCompleteCount,

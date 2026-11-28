@@ -12,7 +12,9 @@
     },
     {
       "id": "adv-associate-1",
-      "slug": null,
+      "slug": "john",
+      "placeholderName": "John",
+      "isPlaceholder": true,
       "role": "Associate Advocate",
       "isPrincipal": false,
       "editorialStatus": "pending_review",
@@ -21,7 +23,9 @@
     },
     {
       "id": "adv-associate-2",
-      "slug": null,
+      "slug": "sunny",
+      "placeholderName": "Sunny",
+      "isPlaceholder": true,
       "role": "Associate Advocate",
       "isPrincipal": false,
       "editorialStatus": "pending_review",
@@ -30,7 +34,9 @@
     },
     {
       "id": "adv-associate-3",
-      "slug": null,
+      "slug": "shiva",
+      "placeholderName": "Shiva",
+      "isPlaceholder": true,
       "role": "Associate Advocate",
       "isPrincipal": false,
       "editorialStatus": "pending_review",
@@ -39,7 +45,9 @@
     },
     {
       "id": "adv-additional-1",
-      "slug": null,
+      "slug": "modi",
+      "placeholderName": "Modi",
+      "isPlaceholder": true,
       "role": "Additional Advocate",
       "isPrincipal": false,
       "editorialStatus": "pending_review",

@@ -6,27 +6,33 @@ import {
   getTeamCoverageSummary,
 } from '@/lib/page-inventory';
 
-describe('US-10A Complete Website Page Coverage & Inventory Parity', () => {
-  it('achieves zero missing required pages and complete EN/MR bilingual parity', () => {
+describe('US-10A & US-11 Complete Website Page Coverage & Inventory Parity', () => {
+  it('achieves zero missing required pages and complete EN/MR bilingual parity across all 148 live pages', () => {
     const inventory = getMasterPageInventory();
     const summary = getPageInventorySummary();
 
     expect(summary.requiredLocalizedRoutes).toBe(summary.implementedLocalizedRoutes);
     expect(summary.missingLocalizedRoutes).toBe(0);
     expect(summary.requiredBilingualSpecs).toBe(summary.implementedBilingualSpecs);
+    // 20 EN + 20 MR approved indexable pages stay unchanged
     expect(summary.indexableLocalizedRoutes).toBe(40);
-    expect(summary.noindexLocalizedRoutes).toBe(30);
-    expect(summary.allLivePublicUrls).toHaveLength(70);
+    // 3 pending districts*2 (6) + 12 pending practice-location*2 (24) + 35 non-Dhule locations*2 (70) + 4 dummy advocates*2 (8) = 108
+    expect(summary.noindexLocalizedRoutes).toBe(108);
+    expect(summary.allLivePublicUrls).toHaveLength(148);
     expect(summary.publishedTeamMembersCount).toBe(1);
     expect(summary.totalTeamSlotsCount).toBe(5);
+    expect(summary.dummyTeamSlotsCount).toBe(4);
     expect(summary.districtCount).toBe(4);
     expect(summary.verifiedDistrictCount).toBe(1);
+    expect(summary.plannedLocationsTotalCount).toBe(39);
+    expect(summary.nonDhulePendingLocationsCount).toBe(35);
     expect(summary.systemRoutes).toBe(5);
     expect(summary.notRequiredUtilitySpecs).toBe(3);
 
     const requiredBilingualRows = inventory.filter(
       (item) => item.required && item.type !== 'System / API'
     );
+    expect(requiredBilingualRows).toHaveLength(74);
     for (const row of requiredBilingualRows) {
       expect(row.exists).toBe(true);
       expect(row.enRoute.startsWith('/')).toBe(true);
@@ -43,7 +49,6 @@ describe('US-10A Complete Website Page Coverage & Inventory Parity', () => {
 
   it('tracks all 6 practices × 39 regional nodes in getFullPracticeLocationMatrix', () => {
     const rows = getFullPracticeLocationMatrix();
-    // 6 practice areas * 39 districts/talukas across 4 districts = 234 matrix intersections
     expect(rows).toHaveLength(234);
 
     const indexableRows = rows.filter((r) => r.indexable);

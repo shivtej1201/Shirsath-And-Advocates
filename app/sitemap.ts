@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { LOCALES, PRACTICE_SLUGS, STATIC_PAGE_PATHS, getSiteUrl } from '@/lib/constants';
 import { getPublishedTeamMembers } from '@/lib/advocate-directory';
-import { getPublishedDistricts } from '@/lib/location-directory';
+import { getPublishedDistricts, getPublishedServiceLocations } from '@/lib/location-directory';
 import { getIndexablePracticeLocationEntries } from '@/lib/practice-directory';
 import { localizedPath } from '@/lib/utils';
 
@@ -66,6 +66,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Approved + Published districts only
   for (const district of getPublishedDistricts('en')) {
     pushBilingualPair(`areas-served/${district.slug}`, 'monthly', 0.8);
+  }
+
+  // Approved + Verified + Published sub-district ServiceLocation pages only
+  for (const location of getPublishedServiceLocations()) {
+    if (!location.indexable || !location.approved || location.status !== 'VERIFIED') {
+      continue;
+    }
+    pushBilingualPair(`areas-served/${location.districtId}/${location.slug}`, 'monthly', 0.8);
   }
 
   // Approved + Published Practice + Location pages only

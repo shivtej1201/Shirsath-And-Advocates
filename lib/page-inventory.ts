@@ -12,8 +12,10 @@ import {
 } from '@/lib/constants';
 import {
   getAllDistricts,
+  getAllServiceLocations,
   getDistrictRecordBySlug,
   getServiceDistricts,
+  getTotalPlannedLocationsCount,
   type DistrictSlug,
 } from '@/lib/location-directory';
 import {
@@ -40,6 +42,7 @@ export type InventoryPageType =
   | 'Practice Detail'
   | 'Geographic Hub'
   | 'District Page'
+  | 'Location Page'
   | 'Practice × District'
   | 'Legacy Redirect'
   | 'System / API'
@@ -222,6 +225,25 @@ export function getMasterPageInventory(): MasterPageInventoryEntry[] {
         httpStatusExpected: 200,
         ownerGate: 'Advocate enrolment, Bar Council & qualifications verification (PENDING)',
       });
+    } else if (member.slug) {
+      entries.push({
+        id,
+        page: `Dummy Placeholder Profile — ${member.name}`,
+        enRoute: localizedPath('en', `advocates/${member.slug}`),
+        mrRoute: localizedPath('mr', `advocates/${member.slug}`),
+        type: 'Advocate Profile',
+        required: true,
+        exists: true,
+        contentStatus: 'DUMMY_PLACEHOLDER_EN_MR (Pending Verification)',
+        approved: false,
+        published: false,
+        indexable: false,
+        inSitemap: false,
+        schemaSummary: 'WebPage, BreadcrumbList (Person suppressed for placeholder)',
+        status: 'PENDING_REVIEW',
+        httpStatusExpected: 200,
+        ownerGate: 'Real associate advocate name, credentials & bio awaiting owner submission',
+      });
     } else {
       entries.push({
         id,
@@ -308,6 +330,33 @@ export function getMasterPageInventory(): MasterPageInventoryEntry[] {
       httpStatusExpected: 200,
       ...(!isActive
         ? { ownerGate: `${district.name} district regional approval & team verification (PENDING)` }
+        : {}),
+    });
+  });
+
+  const serviceLocations = getAllServiceLocations();
+  serviceLocations.forEach((loc, index) => {
+    const isActive = loc.indexable && loc.status === 'VERIFIED' && loc.approved;
+    entries.push({
+      id: `LOC-${String(index + 1).padStart(2, '0')}`,
+      page: `${loc.name} (${loc.districtName.en} District)`,
+      enRoute: loc.enHref,
+      mrRoute: loc.mrHref,
+      type: 'Location Page',
+      required: true,
+      exists: true,
+      contentStatus: isActive ? 'COMPLETE_EN_MR' : 'PLANNED_DIFFERENTIATED_EN_MR',
+      approved: loc.approved,
+      published: isActive,
+      indexable: isActive,
+      inSitemap: isActive,
+      schemaSummary: isActive
+        ? 'WebPage, AdministrativeArea, LegalService, BreadcrumbList'
+        : 'WebPage, BreadcrumbList (LegalService & areaServed suppressed)',
+      status: isActive ? 'INDEXABLE' : 'PENDING_REVIEW',
+      httpStatusExpected: loc.httpBehavior === '404_NOT_FOUND' ? 404 : 200,
+      ...(!isActive
+        ? { ownerGate: `${loc.name} (${loc.districtName.en}) coverage & advocate verification (PENDING)` }
         : {}),
     });
   });
@@ -588,6 +637,9 @@ export interface PageInventorySummary {
   totalTeamSlotsCount: number;
   districtCount: number;
   verifiedDistrictCount: number;
+  plannedLocationsTotalCount: number;
+  nonDhulePendingLocationsCount: number;
+  dummyTeamSlotsCount: number;
   systemRoutes: number;
   notRequiredUtilitySpecs: number;
   expectedSitemapUrls: string[];
@@ -624,6 +676,9 @@ export function getPageInventorySummary(): PageInventorySummary {
 
   const requiredLocalizedRoutes = bilingualRequired.length * 2;
   const serviceDistricts = getServiceDistricts('en');
+  const allTeam = getTeamMembers('en');
+  const allServiceLocations = getAllServiceLocations();
+
   return {
     requiredBilingualSpecs: bilingualRequired.length,
     implementedBilingualSpecs: bilingualRequired.filter((item) => item.exists).length,
@@ -633,9 +688,12 @@ export function getPageInventorySummary(): PageInventorySummary {
     indexableLocalizedRoutes: expectedSitemapUrls.length,
     noindexLocalizedRoutes: expectedNoindexUrls.length,
     publishedTeamMembersCount: getPublishedTeamMembers('en').length,
-    totalTeamSlotsCount: getTeamMembers('en').length,
+    totalTeamSlotsCount: allTeam.length,
     districtCount: serviceDistricts.length,
     verifiedDistrictCount: serviceDistricts.filter((d) => d.verifiedCoverage).length,
+    plannedLocationsTotalCount: getTotalPlannedLocationsCount(),
+    nonDhulePendingLocationsCount: allServiceLocations.filter((l) => !l.indexable).length,
+    dummyTeamSlotsCount: allTeam.filter((m) => m.isPlaceholder).length,
     systemRoutes: systemRoutes.length,
     notRequiredUtilitySpecs: notRequired.length,
     expectedSitemapUrls,

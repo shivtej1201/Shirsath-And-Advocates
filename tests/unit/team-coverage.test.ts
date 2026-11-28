@@ -2,21 +2,22 @@ import { NextRequest } from 'next/server';
 import { describe, expect, it } from 'vitest';
 import { proxy } from '@/proxy';
 import {
+  getAllTeamProfileMembers,
   getMatrixAdvocates,
+  getPlaceholderTeamMembers,
   getPublishedTeamMemberBySlug,
   getPublishedTeamMembers,
+  getTeamMemberBySlug,
   getTeamMembers,
 } from '@/lib/advocate-directory';
 import { buildTeamDirectoryEntityGraph } from '@/lib/entities/entity-jsonld';
 
-describe('US-10A Advocate Team Model & Verification Gating', () => {
-  it('configures a 4–5 advocate team framework with 1 verified profile and 4 pending slots', () => {
+describe('US-10A & US-11 Advocate Team Model, Placeholder Profiles & Governance', () => {
+  it('configures a 5-position advocate team framework with 1 verified profile and 4 explicit development placeholders', () => {
     const enTeam = getTeamMembers('en');
     const mrTeam = getTeamMembers('mr');
     const matrixRecords = getMatrixAdvocates();
 
-    expect(enTeam.length).toBeGreaterThanOrEqual(4);
-    expect(enTeam.length).toBeLessThanOrEqual(5);
     expect(enTeam).toHaveLength(5);
     expect(mrTeam).toHaveLength(5);
     expect(matrixRecords).toHaveLength(5);
@@ -29,6 +30,7 @@ describe('US-10A Advocate Team Model & Verification Gating', () => {
     const principal = publishedEn[0];
     expect(principal.slug).toBe('chandan-shirsath');
     expect(principal.isPrincipal).toBe(true);
+    expect(principal.isPlaceholder).toBe(false);
     expect(principal.approved).toBe(true);
     expect(principal.status).toBe('published');
     expect(principal.profileHref).toBe('/advocates/chandan-shirsath/');
@@ -36,12 +38,19 @@ describe('US-10A Advocate Team Model & Verification Gating', () => {
     expect(principal.enrolment).toBeUndefined();
     expect(principal.qualifications).toBeUndefined();
 
-    const pendingSlots = enTeam.filter((member) => member.status === 'pending_verification');
-    expect(pendingSlots).toHaveLength(4);
-    for (const slot of pendingSlots) {
+    const placeholdersEn = getPlaceholderTeamMembers('en');
+    const placeholdersMr = getPlaceholderTeamMembers('mr');
+    expect(placeholdersEn).toHaveLength(4);
+    expect(placeholdersMr).toHaveLength(4);
+    expect(placeholdersEn.map((p) => p.name)).toEqual(['John', 'Sunny', 'Shiva', 'Modi']);
+    expect(placeholdersEn.map((p) => p.slug)).toEqual(['john', 'sunny', 'shiva', 'modi']);
+
+    for (const slot of placeholdersEn) {
+      expect(slot.isPlaceholder).toBe(true);
       expect(slot.approved).toBe(false);
-      expect(slot.slug).toBeNull();
-      expect(slot.profileHref).toBeNull();
+      expect(slot.status).toBe('pending_verification');
+      expect(slot.placeholderNotice).toContain('Development Placeholder');
+      expect(slot.profileHref).toBe(`/advocates/${slot.slug}/`);
       expect(slot.enrolmentStatus).toBe('pending_verification');
       expect(slot.qualifications).toBeUndefined();
       expect(slot.enrolment).toBeUndefined();
@@ -52,14 +61,25 @@ describe('US-10A Advocate Team Model & Verification Gating', () => {
     }
   });
 
-  it('resolves only verified slugs via getPublishedTeamMemberBySlug and rejects unverified slots', () => {
+  it('keeps placeholder advocates excluded from getPublishedTeamMemberBySlug while resolving routes cleanly via getTeamMemberBySlug', () => {
     const foundEn = getPublishedTeamMemberBySlug('en', 'chandan-shirsath');
     const foundMr = getPublishedTeamMemberBySlug('mr', 'chandan-shirsath');
     expect(foundEn?.name).toBe('Adv. Chandan D. Shirsath');
     expect(foundMr?.name).toBe('अ‍ॅड. चंदन डी. शिरसाठ');
 
-    expect(getPublishedTeamMemberBySlug('en', 'associate-2')).toBeUndefined();
-    expect(getPublishedTeamMemberBySlug('en', 'nonexistent')).toBeUndefined();
+    for (const dummySlug of ['john', 'sunny', 'shiva', 'modi']) {
+      expect(getPublishedTeamMemberBySlug('en', dummySlug)).toBeUndefined();
+      expect(getPublishedTeamMemberBySlug('mr', dummySlug)).toBeUndefined();
+
+      const slotEn = getTeamMemberBySlug('en', dummySlug);
+      const slotMr = getTeamMemberBySlug('mr', dummySlug);
+      expect(slotEn?.isPlaceholder).toBe(true);
+      expect(slotEn?.approved).toBe(false);
+      expect(slotMr?.profileHref).toBe(`/mr/advocates/${dummySlug}/`);
+    }
+
+    expect(getAllTeamProfileMembers('en')).toHaveLength(5);
+    expect(getTeamMemberBySlug('en', 'nonexistent')).toBeUndefined();
   });
 
   it('redirects legacy /advocate/, /mr/advocate/, and /en/advocate/ in 1 hop 308 to /advocates/chandan-shirsath/', () => {
@@ -89,7 +109,7 @@ describe('US-10A Advocate Team Model & Verification Gating', () => {
     }
   });
 
-  it('emits clean Organization + verified Person JSON-LD for /advocates/ without unverified credentials', () => {
+  it('emits clean Organization + ONLY verified Person JSON-LD for /advocates/ excluding all 4 dummy placeholders', () => {
     const graph = buildTeamDirectoryEntityGraph({
       locale: 'en',
       title: 'Advocates & Legal Team | Shirsath & Associates',
@@ -106,5 +126,8 @@ describe('US-10A Advocate Team Model & Verification Gating', () => {
     expect(people).toHaveLength(1);
     expect(people[0]?.name).toBe('Adv. Chandan D. Shirsath');
     expect(people[0]).not.toHaveProperty('hasCredential');
+
+    const serialized = JSON.stringify(graph);
+    expect(serialized).not.toMatch(/\b(John|Sunny|Shiva|Modi)\b/);
   });
 });

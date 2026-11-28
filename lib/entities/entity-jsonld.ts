@@ -1,5 +1,5 @@
 import { PRACTICE_SLUGS, SITE_CONFIG, type Locale, type PracticeSlug } from '@/lib/constants';
-import type { DistrictSlug, ResolvedDistrict } from '@/lib/location-directory';
+import type { DistrictSlug, ResolvedDistrict, ServiceLocation } from '@/lib/location-directory';
 import type { PracticeLocationEntry } from '@/lib/practice-directory';
 import { localizedPath } from '@/lib/utils';
 import {
@@ -622,6 +622,86 @@ export function buildPracticeLocationEntityGraph(params: {
         contactType: locale === 'mr' ? 'अधिकृत लेखी चौकशी' : 'Official Enquiries',
         url: model.contact.contactPageUrl,
         availableLanguage: ['English', 'Marathi'],
+      },
+    },
+  ];
+}
+
+/**
+ * Emits structured data for city/taluka `ServiceLocation` pages.
+ * Pending locations strictly emit ONLY `WebPage` + `BreadcrumbList` without `LegalService`
+ * or `areaServed` claims.
+ */
+export function buildServiceLocationEntityGraph(params: {
+  locale: Locale;
+  location: ServiceLocation;
+  breadcrumbs: BreadcrumbSchemaEntry[];
+}): Record<string, unknown>[] {
+  const { locale, location, breadcrumbs } = params;
+  const model = buildCanonicalEntityModel(locale);
+  const breadcrumbLd = buildBreadcrumbEntity(breadcrumbs);
+  const title = location.seoTitle[locale];
+  const description = location.seoDescription[locale];
+  const subpath = `areas-served/${location.districtId}/${location.slug}`;
+
+  if (!location.indexable || !location.activeServiceClaim) {
+    const webPageLd = buildWebPageEntity(
+      {
+        locale,
+        subpath,
+        title,
+        description,
+        aboutId: model.website.id,
+        hasBreadcrumb: true,
+      },
+      model
+    );
+    return [webPageLd, breadcrumbLd];
+  }
+
+  const pageUrl = buildAbsoluteCanonicalUrl(localizedPath(locale, subpath), model.origin);
+  const serviceId = model.ids.districtLegalService(pageUrl);
+  const placeName = locale === 'mr' ? `${location.nameMr}, ${location.stateMr}` : `${location.name}, ${location.state}`;
+  const placeId = `${model.origin}/#place-${location.districtId}-${location.slug}`;
+
+  const webPageLd = buildWebPageEntity(
+    {
+      locale,
+      subpath,
+      title,
+      description,
+      aboutId: placeId,
+      mainEntityId: serviceId,
+      hasBreadcrumb: true,
+    },
+    model
+  );
+
+  return [
+    webPageLd,
+    breadcrumbLd,
+    {
+      '@context': SCHEMA_CONTEXT,
+      '@type': 'AdministrativeArea',
+      '@id': placeId,
+      name: placeName,
+      url: pageUrl,
+    },
+    {
+      '@context': SCHEMA_CONTEXT,
+      '@type': 'LegalService',
+      '@id': serviceId,
+      name: `${model.organization.name} — ${placeName}`,
+      url: pageUrl,
+      areaServed: {
+        '@type': 'AdministrativeArea',
+        '@id': placeId,
+        name: placeName,
+      },
+      parentOrganization: {
+        '@type': 'Organization',
+        '@id': model.organization.id,
+        name: model.organization.name,
       },
     },
   ];

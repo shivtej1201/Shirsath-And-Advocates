@@ -16,6 +16,8 @@ export interface AdvocateCoverage {
 export interface MatrixAdvocateRecord {
   id: string;
   slug?: string | null;
+  placeholderName?: string;
+  isPlaceholder?: boolean;
   role?: string;
   isPrincipal?: boolean;
   editorialStatus: EditorialStatus;
@@ -40,6 +42,8 @@ export interface AdvocateTeamMember {
   approved: boolean;
   enrolmentStatus: 'pending_verification' | 'verified';
   isPrincipal?: boolean;
+  isPlaceholder: boolean;
+  placeholderNotice?: string;
 }
 
 export interface VerifiedAdvocateCoverageProfile {
@@ -77,9 +81,17 @@ function resolveMemberStatus(record: MatrixAdvocateRecord): AdvocateTeamMember['
   return 'pending_verification';
 }
 
+const PLACEHOLDER_NAMES_MR: Record<string, string> = {
+  John: 'जॉन (John)',
+  Sunny: 'सनी (Sunny)',
+  Shiva: 'शिवा (Shiva)',
+  Modi: 'मोदी (Modi)',
+};
+
 /**
  * Returns the full 4–5 advocate team model configured in `approval-matrix.json`.
- * Never fabricates names, credentials, biographies, or profile URLs for pending slots.
+ * Pending positions expose only explicit development placeholder names and remain
+ * strictly unverified without fabricated credentials, biographies, or photos.
  */
 export function getTeamMembers(locale: Locale): AdvocateTeamMember[] {
   const siteContent = getContent(locale);
@@ -102,7 +114,12 @@ export function getTeamMembers(locale: Locale): AdvocateTeamMember[] {
       .filter((t): t is string => Boolean(t));
     const districtIds = Array.from(new Set(activeCoverages.map((cov) => cov.districtSlug)));
 
-    if (record.id === 'adv-chandan-shirsath' && status === 'published' && record.slug) {
+    if (
+      record.id === 'adv-chandan-shirsath' &&
+      status === 'published' &&
+      record.slug &&
+      !record.isPlaceholder
+    ) {
       return {
         id: record.id,
         slug: record.slug,
@@ -121,6 +138,7 @@ export function getTeamMembers(locale: Locale): AdvocateTeamMember[] {
         approved: record.approved,
         enrolmentStatus: record.enrolmentStatus,
         isPrincipal: Boolean(record.isPrincipal),
+        isPlaceholder: false,
       };
     }
 
@@ -133,12 +151,21 @@ export function getTeamMembers(locale: Locale): AdvocateTeamMember[] {
           ? 'सहयोगी अधिवक्ता'
           : 'Associate Advocate';
 
+    const basePlaceholderName = record.placeholderName?.trim();
+    const resolvedName = basePlaceholderName
+      ? isMr
+        ? PLACEHOLDER_NAMES_MR[basePlaceholderName] ?? basePlaceholderName
+        : basePlaceholderName
+      : isMr
+        ? `${localizedRole} (पद ${index + 1} — पडताळणी प्रलंबित)`
+        : `${localizedRole} (Position ${index + 1} — Pending Verification)`;
+
+    const placeholderSlug = record.slug ?? null;
+
     return {
       id: record.id,
-      slug: null,
-      name: isMr
-        ? `${localizedRole} (पद ${index + 1} — पडताळणी प्रलंबित)`
-        : `${localizedRole} (Position ${index + 1} — Pending Verification)`,
+      slug: placeholderSlug,
+      name: resolvedName,
       role: localizedRole,
       qualifications: undefined,
       enrolment: undefined,
@@ -146,23 +173,49 @@ export function getTeamMembers(locale: Locale): AdvocateTeamMember[] {
       districtIds: [],
       bio: undefined,
       photo: undefined,
-      profileHref: null,
+      profileHref: placeholderSlug ? localizedPath(locale, `advocates/${placeholderSlug}`) : null,
       status: 'pending_verification',
       approved: false,
       enrolmentStatus: 'pending_verification',
       isPrincipal: false,
+      isPlaceholder: Boolean(record.isPlaceholder ?? true),
+      placeholderNotice: isMr
+        ? 'विकास प्लेसहोल्डर — पडताळणी प्रलंबित'
+        : 'Development Placeholder — Pending Verification',
     };
   });
 }
 
 /**
  * Returns strictly verified, approved, and published advocate profiles eligible for
- * individual public profile URLs (`/advocates/[slug]/`) and Person JSON-LD nodes.
+ * individual public profile indexation, sitemap inclusion, and Person JSON-LD nodes.
+ * Dummy placeholders (`isPlaceholder: true`) are strictly excluded.
  */
 export function getPublishedTeamMembers(locale: Locale): AdvocateTeamMember[] {
   return getTeamMembers(locale).filter(
-    (member) => member.status === 'published' && member.approved && Boolean(member.slug)
+    (member) =>
+      !member.isPlaceholder &&
+      member.status === 'published' &&
+      member.approved &&
+      Boolean(member.slug)
   );
+}
+
+export function getPlaceholderTeamMembers(locale: Locale): AdvocateTeamMember[] {
+  return getTeamMembers(locale).filter(
+    (member) => member.isPlaceholder && !member.approved && Boolean(member.slug)
+  );
+}
+
+export function getAllTeamProfileMembers(locale: Locale): AdvocateTeamMember[] {
+  return getTeamMembers(locale).filter((member) => Boolean(member.slug));
+}
+
+export function getTeamMemberBySlug(
+  locale: Locale,
+  slug: string
+): AdvocateTeamMember | undefined {
+  return getAllTeamProfileMembers(locale).find((member) => member.slug === slug);
 }
 
 export function getPublishedTeamMemberBySlug(

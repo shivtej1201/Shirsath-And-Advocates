@@ -222,21 +222,44 @@ export default async function AdvocatesTeamPage({
               {pendingMembers.map((slot) => (
                 <article
                   key={slot.id}
-                  className="border border-charcoal/14 bg-ivory/45 p-5"
+                  className="flex flex-col justify-between border border-charcoal/14 bg-ivory/45 p-5"
                 >
-                  <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-muted">
-                    {slot.role}
-                  </p>
-                  <h3 className="mt-2 font-serif text-xl font-medium text-charcoal">
-                    {slot.name}
-                  </h3>
-                  <p className="mt-2 font-sans text-xs leading-relaxed text-muted">
-                    {team.pendingPositionDescription}
-                  </p>
-                  <p className="mt-3 border-t border-charcoal/10 pt-3 font-sans text-xs text-charcoal/75">
-                    {team.pendingCredentialsLabel}:{' '}
-                    {locale === 'mr' ? 'पडताळणी प्रलंबित' : 'Pending Verification'}
-                  </p>
+                  <div>
+                    <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-muted">
+                      {slot.role}
+                    </p>
+                    <h3 className="mt-2 font-serif text-2xl font-medium text-charcoal">
+                      {slot.name}
+                    </h3>
+                    <p className="mt-2 inline-block border border-gold/50 bg-white px-2.5 py-1 font-sans text-[11px] font-medium text-gold-accessible">
+                      {slot.placeholderNotice ??
+                        (locale === 'mr'
+                          ? 'विकास प्लेसहोल्डर — पडताळणी प्रलंबित'
+                          : 'Development Placeholder — Pending Verification')}
+                    </p>
+                    <p className="mt-3 font-sans text-xs leading-relaxed text-muted">
+                      {team.pendingPositionDescription}
+                    </p>
+                  </div>
+                  <div className="mt-4 border-t border-charcoal/10 pt-3">
+                    <p className="font-sans text-xs text-charcoal/75">
+                      {team.pendingCredentialsLabel}:{' '}
+                      {locale === 'mr' ? 'पडताळणी प्रलंबित' : 'Pending Verification'}
+                    </p>
+                    {slot.profileHref ? (
+                      <div className="mt-2">
+                        <Link
+                          href={slot.profileHref}
+                          className="inline-flex min-h-[44px] items-center gap-1.5 font-sans text-xs font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                        >
+                          <span>
+                            {locale === 'mr' ? 'प्लेसहोल्डर पृष्ठ पहा' : 'View placeholder profile'}
+                          </span>
+                          <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
+                    ) : null}
+                  </div>
                 </article>
               ))}
             </div>

@@ -176,7 +176,15 @@ export default async function AreasServedPage({
                     {copy.plannedStatusLabel}
                   </p>
                   <h3 className="mt-2 font-serif text-2xl font-medium text-charcoal">
-                    {district.name}, {district.stateName}
+                    <Link
+                      href={district.hubHref}
+                      className="inline-flex min-h-[44px] items-center gap-2 underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold-accessible"
+                    >
+                      <span>
+                        {district.name}, {district.stateName}
+                      </span>
+                      <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                    </Link>
                   </h3>
                   <p className="mt-2 font-sans text-xs leading-relaxed text-muted">
                     {district.summary}

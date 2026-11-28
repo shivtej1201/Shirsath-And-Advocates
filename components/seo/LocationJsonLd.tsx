@@ -3,8 +3,9 @@ import type { BreadcrumbEntry } from '@/lib/seo';
 import {
   buildAreasServedDistrictEntityGraph,
   buildPracticeLocationEntityGraph,
+  buildServiceLocationEntityGraph,
 } from '@/lib/entities/entity-jsonld';
-import type { ResolvedDistrict } from '@/lib/location-directory';
+import type { ResolvedDistrict, ServiceLocation } from '@/lib/location-directory';
 import type { PracticeLocationEntry } from '@/lib/practice-directory';
 import { JsonLd } from '@/components/common/JsonLd';
 
@@ -22,6 +23,14 @@ export function buildPracticeLocationJsonLd(params: {
   breadcrumbs: BreadcrumbEntry[];
 }): Record<string, unknown>[] {
   return buildPracticeLocationEntityGraph(params);
+}
+
+export function buildServiceLocationJsonLd(params: {
+  locale: Locale;
+  location: ServiceLocation;
+  breadcrumbs: BreadcrumbEntry[];
+}): Record<string, unknown>[] {
+  return buildServiceLocationEntityGraph(params);
 }
 
 interface LocationJsonLdProps {

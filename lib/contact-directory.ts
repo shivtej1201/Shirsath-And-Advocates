@@ -7,6 +7,7 @@ import {
 import {
   getAllDistrictSlugs,
   getDistrictBySlug,
+  getServiceLocationBySlug,
   type DistrictSlug,
 } from '@/lib/location-directory';
 import { getPracticeLocationEntry } from '@/lib/practice-directory';
@@ -124,11 +125,24 @@ export function resolveQuickContactContext(params: {
     }
   }
 
-  // 2. Check /areas-served/[district]/
+  // 2. Check /areas-served/[district]/ or /areas-served/[district]/[location]/
+  let resolvedLocationLabel: string | null = null;
+  let locationActiveVerified = true;
+
   if (withoutLocale[0] === 'areas-served' && withoutLocale[1]) {
     const maybeDistrict = withoutLocale[1] as DistrictSlug;
     if (getAllDistrictSlugs().includes(maybeDistrict)) {
       districtSlug = maybeDistrict;
+    }
+    if (withoutLocale[2]) {
+      const locationEntry = getServiceLocationBySlug(districtSlug, withoutLocale[2]);
+      if (locationEntry) {
+        resolvedLocationLabel =
+          locale === 'mr'
+            ? `${locationEntry.nameMr}, ${locationEntry.districtName.mr}`
+            : `${locationEntry.name}, ${locationEntry.districtName.en}`;
+        locationActiveVerified = Boolean(locationEntry.activeServiceClaim && locationEntry.indexable);
+      }
     }
   }
 
@@ -145,17 +159,19 @@ export function resolveQuickContactContext(params: {
     ? siteContent.practice.areas.find((a) => a.slug === practiceAreaSlug) ?? null
     : null;
 
-  const advocates = getVerifiedAdvocatesForCoverage({
-    locale,
-    districtSlug: district.slug,
-    practiceAreaSlug: practiceAreaSlug ?? undefined,
-  });
+  const advocates = locationActiveVerified
+    ? getVerifiedAdvocatesForCoverage({
+        locale,
+        districtSlug: district.slug,
+        practiceAreaSlug: practiceAreaSlug ?? undefined,
+      })
+    : [];
 
   return {
     locale,
     districtSlug: district.slug,
-    districtName: district.name,
-    isCoverageVerified: district.isIndexable && advocates.length > 0,
+    districtName: resolvedLocationLabel ?? district.name,
+    isCoverageVerified: district.isIndexable && locationActiveVerified && advocates.length > 0,
     practiceAreaSlug,
     practiceAreaTitle: matchedPractice?.title ?? null,
     advocates,

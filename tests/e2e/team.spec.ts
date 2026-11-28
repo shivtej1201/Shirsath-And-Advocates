@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('US-10A Team Architecture, Profile Routing & Redirects', () => {
+test.describe('US-10A & US-11 Team Architecture, Dummy Placeholders, Profile Routing & Redirects', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
       window.localStorage.setItem('shirsath_disclaimer_ack_v1', 'accepted');
     });
   });
 
-  test('Team directory (/advocates/ and /mr/advocates/) presents Principal Advocate and 4 pending associate slots without invented credentials', async ({
+  test('Team directory (/advocates/ and /mr/advocates/) presents Principal Advocate and 4 dummy placeholder slots without invented credentials', async ({
     page,
     isMobile,
   }) => {
@@ -17,10 +17,13 @@ test.describe('US-10A Team Architecture, Profile Routing & Redirects', () => {
     expect(resEn?.status()).toBe(200);
     await expect(page.locator('h1')).toContainText('Advocates & Professional Team');
     await expect(page.locator('main')).toContainText('Adv. Chandan D. Shirsath');
-    await expect(page.locator('main')).toContainText('Associate Advocate (Position 2 — Pending Verification)');
-    await expect(page.locator('main')).toContainText('Associate Advocate (Position 3 — Pending Verification)');
-    await expect(page.locator('main')).toContainText('Associate Advocate (Position 4 — Pending Verification)');
-    await expect(page.locator('main')).toContainText('Additional Advocate (Position 5 — Pending Verification)');
+    for (const dummyName of ['John', 'Sunny', 'Shiva', 'Modi']) {
+      await expect(page.locator('main')).toContainText(dummyName);
+      await expect(
+        page.locator(`main a[href="/advocates/${dummyName.toLowerCase()}/"]`)
+      ).toBeVisible();
+    }
+    await expect(page.locator('main')).toContainText('Development Placeholder — Pending Verification');
 
     const profileLink = page.locator('main a[href="/advocates/chandan-shirsath/"]');
     await expect(profileLink).toBeVisible();
@@ -36,10 +39,62 @@ test.describe('US-10A Team Architecture, Profile Routing & Redirects', () => {
     await page.goto('/mr/advocates/');
     await expect(page.locator('h1')).toContainText('अधिवक्ते व विधी पथक');
     await expect(page.locator('main')).toContainText('अ‍ॅड. चंदन डी. शिरसाठ');
-    await expect(page.locator('main a[href="/mr/advocates/chandan-shirsath/"]')).toBeVisible();
+    await expect(page.locator('main')).toContainText('विकास प्लेसहोल्डर — पडताळणी प्रलंबित');
   });
 
-  test('Legacy /advocate/ paths redirect 1-hop 308 to canonical profile and unapproved associate profile slugs return 404', async ({
+  test('Dummy placeholder profiles (/advocates/john..modi/ EN & MR) render 200 noindex without Person JSON-LD and stay out of sitemap', async ({
+    page,
+    request,
+    isMobile,
+  }) => {
+    test.skip(isMobile, 'Placeholder profile governance verification');
+
+    const sitemapXml = await (await request.get('/sitemap.xml')).text();
+
+    for (const dummy of [
+      { slug: 'john', nameEn: 'John', nameMr: 'जॉन' },
+      { slug: 'sunny', nameEn: 'Sunny', nameMr: 'सनी' },
+      { slug: 'shiva', nameEn: 'Shiva', nameMr: 'शिवा' },
+      { slug: 'modi', nameEn: 'Modi', nameMr: 'मोदी' },
+    ]) {
+      const enPath = `/advocates/${dummy.slug}/`;
+      const mrPath = `/mr/advocates/${dummy.slug}/`;
+
+      const enRes = await page.goto(enPath);
+      expect(enRes?.status()).toBe(200);
+      await expect(page.locator('h1')).toContainText(dummy.nameEn);
+      await expect(page.locator('main')).toContainText('Development Placeholder');
+      await expect(page.locator('main')).toContainText(
+        'Credentials & Enrolment: Pending Verification'
+      );
+      await expect(page.locator('main')).toContainText(
+        'Profile details pending final owner confirmation.'
+      );
+      const enRobots = await page.locator('meta[name="robots"]').first().getAttribute('content');
+      expect(enRobots).toContain('noindex');
+      const enLd = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(
+        ' '
+      );
+      expect(enLd).toContain('WebPage');
+      expect(enLd).not.toContain('"Person"');
+
+      const mrRes = await page.goto(mrPath);
+      expect(mrRes?.status()).toBe(200);
+      await expect(page.locator('h1')).toContainText(dummy.nameMr);
+      await expect(page.locator('main')).toContainText('विकास प्लेसहोल्डर');
+      const mrRobots = await page.locator('meta[name="robots"]').first().getAttribute('content');
+      expect(mrRobots).toContain('noindex');
+      const mrLd = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(
+        ' '
+      );
+      expect(mrLd).not.toContain('"Person"');
+
+      expect(sitemapXml).not.toContain(enPath);
+      expect(sitemapXml).not.toContain(mrPath);
+    }
+  });
+
+  test('Legacy /advocate/ paths redirect 1-hop 308 to canonical profile and unmapped associate profile slugs return 404', async ({
     request,
     page,
     isMobile,
@@ -56,7 +111,11 @@ test.describe('US-10A Team Architecture, Profile Routing & Redirects', () => {
       expect(res.headers().location).toMatch(check.target);
     }
 
-    for (const invalidProfile of ['/advocates/associate-2/', '/advocates/nonexistent/', '/mr/advocates/nonexistent/']) {
+    for (const invalidProfile of [
+      '/advocates/associate-99/',
+      '/advocates/nonexistent/',
+      '/mr/advocates/nonexistent/',
+    ]) {
       const res = await page.goto(invalidProfile);
       expect(res?.status()).toBe(404);
       const robots = await page.locator('meta[name="robots"]').first().getAttribute('content');
@@ -64,7 +123,7 @@ test.describe('US-10A Team Architecture, Profile Routing & Redirects', () => {
     }
   });
 
-  test('Team and advocate pages fit cleanly at 320px and 1280px without horizontal overflow', async ({
+  test('Team, verified profile, and placeholder pages fit cleanly at 320px and 1280px without horizontal overflow', async ({
     page,
   }) => {
     for (const width of [320, 1280]) {
@@ -74,6 +133,8 @@ test.describe('US-10A Team Architecture, Profile Routing & Redirects', () => {
         '/mr/advocates/',
         '/advocates/chandan-shirsath/',
         '/mr/advocates/chandan-shirsath/',
+        '/advocates/john/',
+        '/mr/advocates/modi/',
       ]) {
         const res = await page.goto(route);
         expect(res?.status()).toBe(200);
