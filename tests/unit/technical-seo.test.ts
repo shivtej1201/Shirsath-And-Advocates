@@ -82,8 +82,8 @@ describe('US-04 technical SEO hardening & validation', () => {
     const meta = buildPageMetadata({
       locale: 'en',
       subpath: 'about',
-      title: 'About | Shirsath & Advocates',
-      description: 'Chamber overview.',
+      title: 'About | Shirsath & Associates',
+      description: 'Organization overview.',
     });
 
     const ok = validateCanonicalUrl({
@@ -154,7 +154,7 @@ describe('US-04 technical SEO hardening & validation', () => {
 
     const sitemapReport = validateSitemapXml(xml, 'https://shirsathadvocates.in');
     expect(sitemapReport.valid).toBe(true);
-    expect(sitemapReport.entries).toHaveLength(38);
+    expect(sitemapReport.entries).toHaveLength(40);
   });
 
   it('detects host leakage and validates external URLs', () => {
@@ -179,7 +179,7 @@ describe('US-04 technical SEO hardening & validation', () => {
       h1: 'Civil Lawyers in Dhule',
       subtitle: 'Civil representation in Dhule.',
       introParagraphs: [
-        'Shirsath & Advocates addresses civil suits, contracts, injunctions, and appellate matters before civil courts in Dhule, Maharashtra.',
+        'Shirsath & Associates addresses civil suits, contracts, injunctions, and appellate matters before civil courts in Dhule, Maharashtra.',
         'Matters are examined through statutory limitation analysis, pleadings review, and documentary title records.',
       ],
       workHeading: 'Scope',
@@ -193,9 +193,9 @@ describe('US-04 technical SEO hardening & validation', () => {
       recordsHeading: 'Records',
       recordsItems: ['Executed contracts and correspondence.', 'Revenue extracts and pleadings.'],
       locationContextHeading: 'Context',
-      locationContextParagraph: 'Chamber representation covers Dhule district civil courts.',
-      officeRelationNote: 'Dhule main chamber.',
-      seoTitle: 'Civil Lawyers in Dhule | Shirsath & Advocates',
+      locationContextParagraph: 'District representation covers Dhule district civil courts.',
+      officeRelationNote: 'Dhule verified jurisdiction.',
+      seoTitle: 'Civil Lawyers in Dhule | Shirsath & Associates',
       seoDescription: 'Factual overview of civil litigation representation in Dhule District by Adv. Chandan D. Shirsath.',
     };
 

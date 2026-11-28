@@ -88,7 +88,7 @@ async function main() {
     }, ACK_STORAGE_KEY);
     const page = await desktopCtx.newPage();
 
-    // 1. Audit all 38 indexable pages + pending regional page via axe-core & structural DOM checks
+    // 1. Audit all 40 indexable pages + pending regional page via axe-core & structural DOM checks
     for (const routePath of routesToAudit) {
       const expectedLang = routePath.startsWith('/mr/') ? 'mr-IN' : 'en-IN';
       const res = await page.goto(`${BASE_URL}${routePath}`, { waitUntil: 'domcontentloaded' });

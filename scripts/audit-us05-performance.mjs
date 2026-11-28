@@ -12,7 +12,8 @@ const ROUTE_SPECS = [
   { path: '/', category: 'Homepage', locale: 'en' },
   { path: '/mr/', category: 'Homepage', locale: 'mr' },
   { path: '/about/', category: 'About', locale: 'en' },
-  { path: '/advocate/', category: 'Advocate', locale: 'en' },
+  { path: '/advocates/', category: 'Team', locale: 'en' },
+  { path: '/advocates/chandan-shirsath/', category: 'Advocate Profile', locale: 'en' },
   { path: '/practice/', category: 'Practice', locale: 'en' },
   { path: '/practice/criminal-law/', category: 'Practice Detail', locale: 'en' },
   { path: '/criminal-lawyers-in-dhule/', category: 'Practice Location', locale: 'en' },
@@ -218,7 +219,7 @@ async function measureRoute(browser, spec, viewportConfig, throttled) {
   const navStatus = response?.status() ?? 0;
 
   // Trigger real UI interaction (Quick Contact open + Escape, or FAQ button on home) to measure INP cleanly
-  const faqBtn = page.locator('button[id^="chamber-faq-trigger-"]').first();
+  const faqBtn = page.locator('button[id^="practice-faq-trigger-"]').first();
   if ((await faqBtn.count()) > 0 && (await faqBtn.isVisible())) {
     await faqBtn.click();
   } else {
@@ -358,7 +359,7 @@ async function auditImagesAndFonts(browser, baseUrl) {
     }
   });
 
-  for (const route of ['/', '/advocate/', '/office/']) {
+  for (const route of ['/', '/advocates/', '/advocates/chandan-shirsath/', '/office/']) {
     await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle' });
     await page.evaluate(async () => {
       window.scrollTo(0, document.body.scrollHeight);

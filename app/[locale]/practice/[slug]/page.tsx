@@ -213,11 +213,16 @@ export default async function PracticeDetailPage({
               </ul>
             </div>
 
-            <div className="border-l-2 border-gold py-1 pl-5">
-              <p className="font-sans text-xs leading-relaxed text-muted">
-                {practice.complianceNote}
+            <div className="border-t border-charcoal/14 pt-6">
+              <h2 className="font-serif text-xl font-medium text-charcoal">
+                {locale === 'mr' ? 'सक्रिय न्यायिक कार्यक्षेत्र' : 'Verified District Coverage'}
+              </h2>
+              <p className="mt-2 font-sans text-xs leading-relaxed text-muted">
+                {locale === 'mr'
+                  ? 'शिरसाठ अँड असोसिएट्सच्या चार-जिल्हा कार्यरचनेअंतर्गत प्रमाणित सक्रिय जिल्ह्यात हाताळले जाणारे विधी कामकाज.'
+                  : 'Delivered through Shirsath & Associates within verified active district coverage across Maharashtra.'}
               </p>
-              <div className="mt-4 flex flex-col gap-1">
+              <div className="mt-3 flex flex-col gap-1">
                 {regionalEntries.map((entry) => (
                   <Link
                     key={entry.slug}
@@ -228,16 +233,48 @@ export default async function PracticeDetailPage({
                   </Link>
                 ))}
                 <Link
-                  href={localizedPath(locale, 'declaration')}
+                  href={localizedPath(locale, 'areas-served/dhule')}
                   className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
                 >
-                  {content.footer.declarationLinkLabel}
+                  {locale === 'mr' ? 'धुळे जिल्हा कार्यक्षेत्र' : 'Dhule District Coverage'}
+                </Link>
+                <Link
+                  href={localizedPath(locale, 'areas-served')}
+                  className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 hover:decoration-charcoal"
+                >
+                  {content.footer.areasServedLinkLabel}
+                </Link>
+              </div>
+            </div>
+
+            <div className="border-l-2 border-gold py-1 pl-5">
+              <p className="font-sans text-xs leading-relaxed text-muted">
+                {practice.complianceNote}
+              </p>
+              <div className="mt-4 flex flex-col gap-1">
+                <Link
+                  href={localizedPath(locale, 'advocates')}
+                  className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                >
+                  {practice.advocatesLinkLabel}
+                </Link>
+                <Link
+                  href={localizedPath(locale, 'advocates/chandan-shirsath')}
+                  className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                >
+                  {content.home.advocateLinkLabel}
                 </Link>
                 <Link
                   href={localizedPath(locale, 'office')}
                   className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
                 >
                   {content.home.officeLinkLabel}
+                </Link>
+                <Link
+                  href={localizedPath(locale, 'declaration')}
+                  className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 hover:text-charcoal"
+                >
+                  {content.footer.declarationLinkLabel}
                 </Link>
                 <Link
                   href={localizedPath(locale, 'contact')}

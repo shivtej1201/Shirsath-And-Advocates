@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, MapPin } from 'lucide-react';
-import { getAreasServedCopy } from '@/lib/location-directory';
+import { getAllDistricts, getAreasServedCopy } from '@/lib/location-directory';
 import { getIndexablePracticeLocationEntries } from '@/lib/practice-directory';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
@@ -15,18 +15,44 @@ interface OfficePreviewProps {
 export function OfficePreview({ content }: OfficePreviewProps) {
   const { locale, home, office } = content;
   const areasCopy = getAreasServedCopy(locale);
+  const allDistricts = getAllDistricts(locale);
   const activeSeoPages = getIndexablePracticeLocationEntries(locale);
 
   return (
     <Section surface="white">
-      <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
         <div className="lg:col-span-6">
           <SectionHeading
-            eyebrow={home.officeEyebrow}
-            title={home.officeHeading}
-            description={home.officeSummary}
+            eyebrow={home.coverageEyebrow}
+            title={home.coverageHeading}
+            description={home.coverageSummary}
           />
+          <ul className="mt-7 grid grid-cols-2 gap-3 border-t border-charcoal/14 pt-6 sm:grid-cols-4 lg:grid-cols-2">
+            {allDistricts.map((district) => (
+              <li
+                key={district.slug}
+                className="border border-charcoal/14 bg-ivory/40 px-3.5 py-2.5"
+              >
+                {district.isIndexable ? (
+                  <Link
+                    href={district.hubHref}
+                    className="inline-flex min-h-[44px] items-center font-serif text-lg font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                  >
+                    {district.name}
+                  </Link>
+                ) : (
+                  <p className="inline-flex min-h-[44px] items-center font-serif text-lg font-medium text-charcoal/80">
+                    {district.name}
+                  </p>
+                )}
+                <p className="font-sans text-[11px] text-muted">
+                  {district.isIndexable ? areasCopy.activeStatusLabel : areasCopy.plannedStatusLabel}
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
+
         <div className="flex flex-col gap-6 border-t border-charcoal/14 pt-7 lg:col-span-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
           <div className="flex items-start gap-3.5">
             <MapPin aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-gold-accessible" />
@@ -41,15 +67,15 @@ export function OfficePreview({ content }: OfficePreviewProps) {
           </div>
           <div className="h-px w-full bg-charcoal/10" aria-hidden="true" />
           <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
-            <LinkButton href={localizedPath(locale, 'office')} variant="primary">
-              {home.officeLinkLabel}
+            <LinkButton href={localizedPath(locale, 'areas-served')} variant="primary">
+              {areasCopy.breadcrumbLabel}
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </LinkButton>
             <Link
-              href={localizedPath(locale, 'areas-served')}
+              href={localizedPath(locale, 'office')}
               className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 transition-colors hover:text-gold-accessible"
             >
-              {areasCopy.breadcrumbLabel}
+              {home.officeLinkLabel}
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
             <Link

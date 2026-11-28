@@ -19,7 +19,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: '404 — Page Not Found | Shirsath & Advocates',
+  title: '404 — Page Not Found | Shirsath & Associates',
   description: en.notFound.description,
   robots: {
     index: false,
@@ -49,10 +49,10 @@ export default function GlobalNotFound() {
               />
               <span className="flex flex-col">
                 <span className="font-serif text-lg font-semibold leading-tight text-charcoal sm:text-xl">
-                  Shirsath &amp; Advocates
+                  Shirsath &amp; Associates
                 </span>
                 <span className="font-sans text-[10px] uppercase tracking-[0.18em] text-muted">
-                  Dhule, Maharashtra
+                  Advocates &amp; Legal Associates · Maharashtra
                 </span>
               </span>
             </Link>
@@ -115,7 +115,7 @@ export default function GlobalNotFound() {
 
         <footer className="border-t border-gold/30 bg-charcoal py-6 text-ivory">
           <div className="mx-auto max-w-6xl px-5 font-sans text-xs text-ivory/80 sm:px-8">
-            © {new Date().getFullYear()} Shirsath &amp; Advocates · Dhule, Maharashtra
+            © {new Date().getFullYear()} Shirsath &amp; Associates · Maharashtra, India
           </div>
         </footer>
       </body>

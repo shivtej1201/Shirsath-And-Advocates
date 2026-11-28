@@ -40,6 +40,17 @@ export interface ResolvedDistrict {
   seoDescription: string;
 }
 
+export interface ServiceDistrict {
+  id: string;
+  name: string;
+  slug: DistrictSlug;
+  status: EditorialStatus;
+  verifiedCoverage: boolean;
+  indexationState: IndexationState;
+  practiceAreas: string[];
+  teamMemberIds: string[];
+}
+
 export function isApprovedPublished(
   editorialStatus: EditorialStatus,
   approved: boolean
@@ -127,4 +138,49 @@ export function getAllDistricts(locale: Locale): ResolvedDistrict[] {
 
 export function getPublishedDistricts(locale: Locale): ResolvedDistrict[] {
   return getAllDistricts(locale).filter((d) => d.isIndexable);
+}
+
+/**
+ * Resolves the four-district `ServiceDistrict` model populated strictly from
+ * `approval-matrix.json` and active verified advocate coverages.
+ */
+export function getServiceDistricts(locale: Locale): ServiceDistrict[] {
+  const advocatesById = new Map(
+    (matrix.advocates as MatrixAdvocateRecord[]).map((item) => [item.id, item])
+  );
+  const coverages = matrix.coverages as AdvocateCoverage[];
+
+  return getAllDistricts(locale).map((district) => {
+    const activeDistrictCoverages = coverages.filter((cov) => {
+      if (!cov.approved || cov.availabilityStatus !== 'active') return false;
+      if (cov.districtSlug !== district.slug) return false;
+      const adv = advocatesById.get(cov.advocateId);
+      return Boolean(adv && isApprovedPublished(adv.editorialStatus, adv.approved));
+    });
+
+    const teamMemberIds = Array.from(
+      new Set(activeDistrictCoverages.map((cov) => cov.advocateId))
+    );
+    const practiceAreas = Array.from(
+      new Set(activeDistrictCoverages.flatMap((cov) => cov.practiceAreaSlugs))
+    );
+
+    return {
+      id: `district-${district.slug}`,
+      name: district.name,
+      slug: district.slug,
+      status: district.editorialStatus,
+      verifiedCoverage: district.isIndexable && teamMemberIds.length > 0,
+      indexationState: district.indexationState,
+      practiceAreas: district.isIndexable ? practiceAreas : [],
+      teamMemberIds: district.isIndexable ? teamMemberIds : [],
+    };
+  });
+}
+
+export function getServiceDistrictBySlug(
+  locale: Locale,
+  slug: string
+): ServiceDistrict | undefined {
+  return getServiceDistricts(locale).find((d) => d.slug === slug);
 }

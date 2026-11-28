@@ -1,9 +1,15 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
+import { LOCALES } from '@/lib/constants';
+import {
+  getPublishedTeamMemberBySlug,
+  getPublishedTeamMembers,
+} from '@/lib/advocate-directory';
 import {
   buildAdvocatePersonJsonLd,
   buildBreadcrumbJsonLd,
+  buildNotFoundMetadata,
   buildPageMetadata,
   buildWebPageJsonLd,
 } from '@/lib/seo';
@@ -15,40 +21,63 @@ import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { AdvocateProfile } from '@/components/advocate/AdvocateProfile';
 
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return LOCALES.flatMap((locale) =>
+    getPublishedTeamMembers(locale)
+      .filter((member): member is typeof member & { slug: string } => Boolean(member.slug))
+      .map((member) => ({ locale, slug: member.slug }))
+  );
+}
+
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ locale: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
+  const { locale, slug } = await params;
   if (!isValidLocale(locale)) {
-    return {};
+    return buildNotFoundMetadata('en');
   }
+
+  const member = getPublishedTeamMemberBySlug(locale, slug);
+  if (!member) {
+    return buildNotFoundMetadata(locale);
+  }
+
   const content = getContent(locale);
   return buildPageMetadata({
     locale,
-    subpath: 'advocate',
-    title: content.seo.pages.advocate.title,
-    description: content.seo.pages.advocate.description,
+    subpath: `advocates/${member.slug}`,
+    title: content.seo.pages.advocateProfile.title,
+    description: content.seo.pages.advocateProfile.description,
   });
 }
 
-export default async function AdvocatePage({
+export default async function AdvocateMemberProfilePage({
   params,
 }: {
-  params: Promise<{ locale: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }) {
-  const { locale } = await params;
+  const { locale, slug } = await params;
   if (!isValidLocale(locale)) {
+    notFound();
+  }
+
+  const member = getPublishedTeamMemberBySlug(locale, slug);
+  if (!member || !member.slug) {
     notFound();
   }
 
   const content = getContent(locale);
   const { advocate, breadcrumbs } = content;
   const homePath = localizedPath(locale);
-  const advocatePath = localizedPath(locale, 'advocate');
+  const teamPath = localizedPath(locale, 'advocates');
+  const profilePath = localizedPath(locale, `advocates/${member.slug}`);
 
   const ids = getEntityIds();
+  const personId = ids.teamMember(member.slug);
 
   return (
     <>
@@ -56,17 +85,18 @@ export default async function AdvocatePage({
         data={[
           buildWebPageJsonLd({
             locale,
-            subpath: 'advocate',
-            title: content.seo.pages.advocate.title,
-            description: content.seo.pages.advocate.description,
-            aboutId: ids.person,
-            mainEntityId: ids.person,
+            subpath: `advocates/${member.slug}`,
+            title: content.seo.pages.advocateProfile.title,
+            description: content.seo.pages.advocateProfile.description,
+            aboutId: personId,
+            mainEntityId: personId,
             hasBreadcrumb: true,
           }),
-          buildAdvocatePersonJsonLd(locale),
+          buildAdvocatePersonJsonLd(locale, member.slug),
           buildBreadcrumbJsonLd([
             { name: breadcrumbs.home, path: homePath },
-            { name: breadcrumbs.advocate, path: advocatePath },
+            { name: breadcrumbs.advocates, path: teamPath },
+            { name: member.name, path: profilePath },
           ]),
         ]}
       />
@@ -76,13 +106,14 @@ export default async function AdvocatePage({
           ariaLabel={breadcrumbs.ariaLabel}
           items={[
             { label: breadcrumbs.home, href: homePath },
-            { label: breadcrumbs.advocate },
+            { label: breadcrumbs.advocates, href: teamPath },
+            { label: member.name },
           ]}
         />
         <SectionHeading
           as="h1"
           eyebrow={advocate.eyebrow}
-          title={advocate.pageTitle}
+          title={member.name}
           description={advocate.pageLead}
         />
       </Section>

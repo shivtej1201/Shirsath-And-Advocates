@@ -12,7 +12,7 @@ interface FaqSectionProps {
 
 export function FaqSection({ content }: FaqSectionProps) {
   const { home } = content;
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <Section surface="ivory">
@@ -29,8 +29,8 @@ export function FaqSection({ content }: FaqSectionProps) {
           <div className="divide-y divide-charcoal/14 border-y border-charcoal/14">
             {home.faqs.map((item, index) => {
               const isOpen = openIndex === index;
-              const panelId = `chamber-faq-panel-${index}`;
-              const buttonId = `chamber-faq-trigger-${index}`;
+              const panelId = `practice-faq-panel-${index}`;
+              const buttonId = `practice-faq-trigger-${index}`;
 
               return (
                 <div key={item.question}>

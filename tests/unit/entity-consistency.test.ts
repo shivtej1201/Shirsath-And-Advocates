@@ -142,8 +142,8 @@ describe('US-07 GEO / Entity / Knowledge-Graph readiness', () => {
     process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_EMAIL = 'tbd@example.com';
     const contactGraph = buildContactPageEntityGraph({
       locale: 'en',
-      title: 'Contact | Shirsath & Advocates',
-      description: 'Chamber contact instructions.',
+      title: 'Contact | Shirsath & Associates',
+      description: 'Official office correspondence instructions.',
       breadcrumbs: [
         { name: 'Home', path: '/' },
         { name: 'Contact', path: '/contact/' },
@@ -246,9 +246,10 @@ describe('US-07 GEO / Entity / Knowledge-Graph readiness', () => {
 
   it('classifies canonical vs drift entity name variants cleanly', () => {
     expect(classifyEntityNameVariant('Adv. Chandan D. Shirsath')).toBe('canonical');
-    expect(classifyEntityNameVariant('Shirsath & Advocates')).toBe('canonical');
-    expect(classifyEntityNameVariant('Shirsath & Advocates, Dhule')).toBe('acceptable_contextual');
+    expect(classifyEntityNameVariant('Shirsath & Associates')).toBe('canonical');
+    expect(classifyEntityNameVariant('Shirsath & Associates, Maharashtra')).toBe('acceptable_contextual');
     expect(classifyEntityNameVariant('Advocate Chandan D. Shirsath')).toBe('needs_correction');
+    expect(classifyEntityNameVariant('Shirsath & Advocates')).toBe('needs_correction');
     expect(classifyEntityNameVariant('Shirsath and Advocates')).toBe('needs_correction');
   });
 });

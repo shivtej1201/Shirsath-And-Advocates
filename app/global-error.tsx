@@ -30,13 +30,13 @@ export default function GlobalError({
   return (
     <html lang="en-IN">
       <head>
-        <title>Temporary Service Interruption | Shirsath &amp; Advocates</title>
+        <title>Temporary Service Interruption | Shirsath &amp; Associates</title>
       </head>
       <body className="flex min-h-screen flex-col bg-[#F7F3EA] text-[#171717] antialiased">
         <header className="border-b border-[#171717]/15 px-6 py-5">
           <div className="mx-auto flex max-w-4xl items-center justify-between">
             <Link href="/" className="font-serif text-lg font-semibold text-[#171717]">
-              Shirsath &amp; Advocates
+              Shirsath &amp; Associates
             </Link>
             <div className="flex gap-4 text-xs font-medium">
               <Link href="/" lang="en" className="underline">
@@ -79,7 +79,7 @@ export default function GlobalError({
 
         <footer className="border-t border-[#B08D57]/30 bg-[#171717] px-6 py-5 text-xs text-[#F7F3EA]/80">
           <div className="mx-auto max-w-4xl">
-            Shirsath &amp; Advocates · Dhule, Maharashtra
+            Shirsath &amp; Associates · Advocates &amp; Legal Practice · Maharashtra
           </div>
         </footer>
       </body>

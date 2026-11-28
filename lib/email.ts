@@ -117,7 +117,7 @@ export async function renderContactEmailHtml(
 
 /**
  * Performs a single controlled dispatch attempt (no blind retries to avoid
- * duplicate client/chamber emails) protected by an explicit bounded timeout.
+ * duplicate client/office emails) protected by an explicit bounded timeout.
  */
 export async function sendContactEmails(
   payload: ValidatedContactPayload,
@@ -139,8 +139,8 @@ export async function sendContactEmails(
 
   const ackSubject =
     payload.preferredLanguage === 'mr'
-      ? 'संपर्क पोचपावती — शिरसाठ अँड अ‍ॅडव्होकेट्स'
-      : 'Thank you for contacting Shirsath & Advocates';
+      ? 'संपर्क पोचपावती — शिरसाठ अँड असोसिएट्स'
+      : 'Thank you for contacting Shirsath & Associates';
 
   const adminResponse = await runWithTimeout(
     resend.emails.send({
@@ -154,7 +154,7 @@ export async function sendContactEmails(
   );
 
   if (adminResponse.error) {
-    throw new EmailDeliveryError('Failed to deliver chamber notification.');
+    throw new EmailDeliveryError('Failed to deliver office notification.');
   }
 
   const ackResponse = await runWithTimeout(

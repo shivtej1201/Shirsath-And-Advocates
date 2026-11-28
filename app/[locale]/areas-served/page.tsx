@@ -188,6 +188,35 @@ export default async function AreasServedPage({
               ))}
             </div>
           </div>
+
+          <div className="flex flex-wrap items-center gap-6 border-t border-charcoal/14 pt-8">
+            <Link
+              href={localizedPath(locale, 'practice')}
+              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+            >
+              {content.home.practiceViewAllLabel}
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+            <Link
+              href={localizedPath(locale, 'advocates')}
+              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+            >
+              {content.home.teamLinkLabel}
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+            <Link
+              href={localizedPath(locale, 'office')}
+              className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-8 hover:decoration-charcoal"
+            >
+              {content.home.officeLinkLabel}
+            </Link>
+            <Link
+              href={localizedPath(locale, 'contact')}
+              className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-8 hover:decoration-charcoal"
+            >
+              {content.home.contactLinkLabel}
+            </Link>
+          </div>
         </div>
       </Section>
     </>

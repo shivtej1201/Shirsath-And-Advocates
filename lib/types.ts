@@ -1,7 +1,14 @@
 import type { Locale, PracticeSlug } from './constants';
 
 export interface NavigationItem {
-  id: 'home' | 'about' | 'advocate' | 'practice' | 'office' | 'contact';
+  id:
+    | 'home'
+    | 'about'
+    | 'advocates'
+    | 'practice'
+    | 'areas-served'
+    | 'office'
+    | 'contact';
   label: string;
   href: string;
 }
@@ -9,8 +16,8 @@ export interface NavigationItem {
 export interface Advocate {
   name: string;
   designation: string;
-  chamber: string;
-  location: string;
+  organization: string;
+  jurisdictionSummary: string;
   enrolmentNumberLabel: string;
   enrolmentNumberValue: string;
   enrolmentDateLabel: string;
@@ -32,6 +39,23 @@ export interface Advocate {
   portraitSrc: string;
   portraitAlt: string;
   portraitCaption: string;
+}
+
+export interface TeamDirectoryContent {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  overviewHeading: string;
+  overviewParagraphs: string[];
+  activeMembersHeading: string;
+  pendingMembersHeading: string;
+  pendingMembersNotice: string;
+  pendingCredentialsLabel: string;
+  pendingPositionDescription: string;
+  viewProfileLabel: string;
+  coverageHeading: string;
+  coverageDescription: string;
+  backToTeamLabel: string;
 }
 
 export interface PracticeArea {
@@ -56,7 +80,7 @@ export interface PracticeArea {
 
 export interface DisclaimerModalContent {
   eyebrow: string;
-  chamberSubtitle: string;
+  organizationSubtitle: string;
   title: string;
   noticeParagraphs: string[];
   provisionalNotice: string;
@@ -86,7 +110,7 @@ export interface Office {
   mapHeading: string;
   mapDescription: string;
   mapLinkLabel: string;
-  mapUrl: string;
+  mapUrl: string | null;
   imageSrc: string;
   imageAlt: string;
   imageCaption: string;
@@ -152,10 +176,10 @@ export interface SiteContent {
   };
   navigation: NavigationItem[];
   footer: {
-    chamberName: string;
-    chamberDesignation: string;
+    organizationName: string;
+    organizationDesignation: string;
     location: string;
-    principalAdvocate: string;
+    practiceSummary: string;
     navigationHeading: string;
     areasServedLinkLabel: string;
     declarationLinkLabel: string;
@@ -166,8 +190,9 @@ export interface SiteContent {
     ariaLabel: string;
     home: string;
     about: string;
-    advocate: string;
+    advocates: string;
     practice: string;
+    areasServed: string;
     office: string;
     contact: string;
     declaration: string;
@@ -176,8 +201,8 @@ export interface SiteContent {
     eyebrow: string;
     title: string;
     subtitle: string;
-    chamberDesignation: string;
-    chamberLocation: string;
+    organizationDesignation: string;
+    serviceScopeLabel: string;
     factualDescription: string;
     primaryCta: string;
     secondaryCta: string;
@@ -190,18 +215,19 @@ export interface SiteContent {
       label: string;
       value: string;
     }[];
-    advocateEyebrow: string;
-    advocateHeading: string;
-    advocateSummary: string;
+    teamEyebrow: string;
+    teamHeading: string;
+    teamSummary: string;
+    teamLinkLabel: string;
     advocateLinkLabel: string;
     practiceEyebrow: string;
     practiceHeading: string;
     practiceDescription: string;
     practiceViewAllLabel: string;
     practiceItemLinkLabel: string;
-    officeEyebrow: string;
-    officeHeading: string;
-    officeSummary: string;
+    coverageEyebrow: string;
+    coverageHeading: string;
+    coverageSummary: string;
     officeLinkLabel: string;
     contactLinkLabel: string;
     faqEyebrow: string;
@@ -233,6 +259,7 @@ export interface SiteContent {
     disclaimerText: string;
     disclaimerLinkLabel: string;
   };
+  team: TeamDirectoryContent;
   advocate: Advocate & {
     eyebrow: string;
     pageTitle: string;
@@ -255,7 +282,7 @@ export interface SiteContent {
     relatedHeading: string;
     backToAllLabel: string;
     detailLinkLabel: string;
-    advocateLinkLabel: string;
+    advocatesLinkLabel: string;
     contactLinkLabel: string;
     areas: PracticeArea[];
   };
@@ -266,6 +293,7 @@ export interface SiteContent {
     detailsHeading: string;
     directionsLabel: string;
     directionsValue: string;
+    multiDistrictOfficeNote: string;
     declarationHeading: string;
     declarationSummary: string;
     declarationLinkLabel: string;
@@ -308,7 +336,7 @@ export interface SiteContent {
     defaultTitle: string;
     defaultDescription: string;
     pages: Record<
-      'home' | 'about' | 'advocate' | 'practice' | 'office' | 'contact' | 'declaration',
+      'home' | 'about' | 'advocates' | 'advocateProfile' | 'practice' | 'office' | 'contact' | 'declaration',
       {
         title: string;
         description: string;

@@ -6,6 +6,7 @@ import {
   buildAbsoluteCanonicalUrl,
   buildCanonicalEntityModel,
   type CanonicalEntityModel,
+  type CanonicalTeamMemberEntity,
   type CanonicalVerifiedLocation,
 } from './canonical-entities';
 
@@ -72,6 +73,46 @@ function buildAreaServedRef(location: CanonicalVerifiedLocation, locale: Locale)
   };
 }
 
+function buildPersonNode(
+  member: CanonicalTeamMemberEntity,
+  model: CanonicalEntityModel
+): Record<string, unknown> {
+  const person: Record<string, unknown> = {
+    '@context': SCHEMA_CONTEXT,
+    '@type': 'Person',
+    '@id': member.id,
+    name: member.name,
+    alternateName: member.alternateName,
+    jobTitle: member.role,
+    url: member.url,
+    worksFor: {
+      '@type': 'Organization',
+      '@id': model.organization.id,
+      name: model.organization.name,
+    },
+    knowsAbout: member.knowsAbout,
+    address: {
+      '@type': 'PostalAddress',
+      addressRegion: model.contact.addressRegion,
+      addressCountry: model.contact.addressCountry,
+    },
+  };
+
+  if (member.image) {
+    person.image = member.image;
+  }
+
+  if (model.verifiedLocations.length > 0) {
+    person.workLocation = buildAreaServedRef(model.verifiedLocations[0], model.locale);
+  }
+
+  if (model.sameAs.length > 0) {
+    person.sameAs = model.sameAs;
+  }
+
+  return person;
+}
+
 export function buildWebsiteEntity(locale: Locale, model = buildCanonicalEntityModel(locale)) {
   return {
     '@context': SCHEMA_CONTEXT,
@@ -90,48 +131,31 @@ export function buildWebsiteEntity(locale: Locale, model = buildCanonicalEntityM
   };
 }
 
-export function buildPersonEntity(locale: Locale, model = buildCanonicalEntityModel(locale)) {
-  const person: Record<string, unknown> = {
-    '@context': SCHEMA_CONTEXT,
-    '@type': 'Person',
-    '@id': model.person.id,
-    name: model.person.name,
-    alternateName: model.person.alternateName,
-    jobTitle: model.person.role,
-    url: model.person.url,
-    worksFor: {
-      '@type': 'Organization',
-      '@id': model.organization.id,
-      name: model.organization.name,
-    },
-    knowsAbout: model.person.knowsAbout,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: model.contact.addressLocality,
-      addressRegion: model.contact.addressRegion,
-      addressCountry: model.contact.addressCountry,
-    },
-  };
+export function buildPersonEntity(
+  locale: Locale,
+  model = buildCanonicalEntityModel(locale),
+  slug?: string
+) {
+  const matched = slug
+    ? model.team.find((member) => member.slug === slug) ?? model.person
+    : model.person;
+  return buildPersonNode(matched, model);
+}
 
-  if (model.person.image) {
-    person.image = model.person.image;
-  }
-
-  if (model.verifiedLocations.length > 0) {
-    person.workLocation = buildAreaServedRef(model.verifiedLocations[0], locale);
-  }
-
-  if (model.sameAs.length > 0) {
-    person.sameAs = model.sameAs;
-  }
-
-  return person;
+export function buildTeamEntities(locale: Locale, model = buildCanonicalEntityModel(locale)) {
+  return model.team.map((member) => buildPersonNode(member, model));
 }
 
 export function buildOrganizationEntity(
   locale: Locale,
   model = buildCanonicalEntityModel(locale)
 ) {
+  const memberRefs = model.team.map((member) => ({
+    '@type': 'Person',
+    '@id': member.id,
+    name: member.name,
+  }));
+
   const organization: Record<string, unknown> = {
     '@context': SCHEMA_CONTEXT,
     '@type': 'Organization',
@@ -143,25 +167,20 @@ export function buildOrganizationEntity(
     logo: model.organization.logo,
     address: {
       '@type': 'PostalAddress',
-      addressLocality: model.contact.addressLocality,
       addressRegion: model.contact.addressRegion,
       addressCountry: model.contact.addressCountry,
     },
-    founder: {
-      '@type': 'Person',
-      '@id': model.person.id,
-      name: model.person.name,
-    },
-    member: {
-      '@type': 'Person',
-      '@id': model.person.id,
-      name: model.person.name,
-    },
+    ...(model.team.find((m) => m.isPrincipal)
+      ? {
+          founder: {
+            '@type': 'Person',
+            '@id': model.person.id,
+            name: model.person.name,
+          },
+        }
+      : {}),
+    ...(memberRefs.length > 0 ? { member: memberRefs } : {}),
   };
-
-  if (model.verifiedLocations.length > 0) {
-    organization.location = buildAreaServedRef(model.verifiedLocations[0], locale);
-  }
 
   if (model.sameAs.length > 0) {
     organization.sameAs = model.sameAs;
@@ -174,6 +193,12 @@ export function buildLegalServiceEntity(
   locale: Locale,
   model = buildCanonicalEntityModel(locale)
 ) {
+  const providerRefs = model.team.map((member) => ({
+    '@type': 'Person',
+    '@id': member.id,
+    name: member.name,
+  }));
+
   const legalService: Record<string, unknown> = {
     '@context': SCHEMA_CONTEXT,
     '@type': 'LegalService',
@@ -186,15 +211,10 @@ export function buildLegalServiceEntity(
     serviceType: model.practiceAreas.map((area) => area.title),
     address: {
       '@type': 'PostalAddress',
-      addressLocality: model.contact.addressLocality,
       addressRegion: model.contact.addressRegion,
       addressCountry: model.contact.addressCountry,
     },
-    provider: {
-      '@type': 'Person',
-      '@id': model.person.id,
-      name: model.person.name,
-    },
+    ...(providerRefs.length === 1 ? { provider: providerRefs[0] } : { provider: providerRefs }),
     parentOrganization: {
       '@type': 'Organization',
       '@id': model.organization.id,
@@ -303,22 +323,16 @@ export function buildServiceEntity(params: {
 
   const model = buildCanonicalEntityModel(locale);
   const pageUrl = buildAbsoluteCanonicalUrl(localizedPath(locale, subpath), model.origin);
-  const primaryVerifiedLocation = model.verifiedLocations[0];
 
-  const areaServed = primaryVerifiedLocation
-    ? {
-        '@type': 'AdministrativeArea',
-        '@id': primaryVerifiedLocation.id,
-        name: `${primaryVerifiedLocation.canonicalNameEn}, ${primaryVerifiedLocation.state}`,
-        alternateName:
-          locale === 'mr'
-            ? `${primaryVerifiedLocation.name}, ${primaryVerifiedLocation.state}`
-            : undefined,
-      }
-    : {
-        '@type': 'AdministrativeArea',
-        name: `${SITE_CONFIG.city}, ${SITE_CONFIG.state}`,
-      };
+  const areaServed =
+    model.verifiedLocations.length > 0
+      ? model.verifiedLocations.length === 1
+        ? buildAreaServedRef(model.verifiedLocations[0], locale)
+        : model.verifiedLocations.map((loc) => buildAreaServedRef(loc, locale))
+      : {
+          '@type': 'AdministrativeArea',
+          name: `${SITE_CONFIG.region}, ${SITE_CONFIG.country}`,
+        };
 
   return {
     '@context': SCHEMA_CONTEXT,
@@ -333,11 +347,15 @@ export function buildServiceEntity(params: {
       '@type': 'Organization',
       '@id': model.organization.id,
       name: model.organization.name,
-      founder: {
-        '@type': 'Person',
-        '@id': model.person.id,
-        name: model.person.name,
-      },
+      ...(model.team.length > 0
+        ? {
+            member: model.team.map((member) => ({
+              '@type': 'Person',
+              '@id': member.id,
+              name: member.name,
+            })),
+          }
+        : {}),
     },
     areaServed,
   };
@@ -358,7 +376,7 @@ export function buildHomeEntityGraph(params: {
         title,
         description,
         aboutId: model.organization.id,
-        mainEntityId: model.organization.legalServiceId,
+        mainEntityId: model.organization.id,
         hasBreadcrumb: false,
       },
       model
@@ -366,7 +384,7 @@ export function buildHomeEntityGraph(params: {
     buildWebsiteEntity(locale, model),
     buildOrganizationEntity(locale, model),
     buildLegalServiceEntity(locale, model),
-    buildPersonEntity(locale, model),
+    ...buildTeamEntities(locale, model),
   ];
 
   for (const loc of model.verifiedLocations) {
@@ -374,6 +392,34 @@ export function buildHomeEntityGraph(params: {
   }
 
   return nodes;
+}
+
+export function buildTeamDirectoryEntityGraph(params: {
+  locale: Locale;
+  title: string;
+  description: string;
+  breadcrumbs: BreadcrumbSchemaEntry[];
+}): Record<string, unknown>[] {
+  const { locale, title, description, breadcrumbs } = params;
+  const model = buildCanonicalEntityModel(locale);
+
+  return [
+    buildWebPageEntity(
+      {
+        locale,
+        subpath: 'advocates',
+        title,
+        description,
+        aboutId: model.organization.id,
+        mainEntityId: model.organization.id,
+        hasBreadcrumb: true,
+      },
+      model
+    ),
+    buildOrganizationEntity(locale, model),
+    ...buildTeamEntities(locale, model),
+    buildBreadcrumbEntity(breadcrumbs),
+  ];
 }
 
 export function buildContactPageEntityGraph(params: {
@@ -393,7 +439,7 @@ export function buildContactPageEntityGraph(params: {
         subpath: 'contact',
         title,
         description,
-        aboutIds: [model.organization.id, model.person.id],
+        aboutIds: [model.organization.id],
         mainEntityId: model.ids.contactPoint(contactUrl),
         hasBreadcrumb: true,
       },
@@ -403,7 +449,7 @@ export function buildContactPageEntityGraph(params: {
       '@context': SCHEMA_CONTEXT,
       '@type': 'ContactPoint',
       '@id': model.ids.contactPoint(contactUrl),
-      contactType: locale === 'mr' ? 'चेंबर लेखी चौकशी' : 'Chamber Written Enquiries',
+      contactType: locale === 'mr' ? 'अधिकृत लेखी चौकशी' : 'Official Written Enquiries',
       url: contactUrl,
       availableLanguage: ['English', 'Marathi'],
       parentOrganization: {
@@ -425,7 +471,6 @@ export function buildAreasServedDistrictEntityGraph(params: {
   const model = buildCanonicalEntityModel(locale);
   const breadcrumbLd = buildBreadcrumbEntity(breadcrumbs);
 
-  // Strictly suppress LegalService and areaServed on non-indexable pending districts
   if (!district.isIndexable) {
     const webPageLd = buildWebPageEntity(
       {
@@ -445,6 +490,12 @@ export function buildAreasServedDistrictEntityGraph(params: {
   const districtUrl = buildAbsoluteCanonicalUrl(district.hubHref, model.origin);
   const districtServiceId = model.ids.districtLegalService(districtUrl);
   const verifiedPlace = model.verifiedLocations.find((loc) => loc.slug === district.slug);
+  const providerRefs = model.team.map((member) => ({
+    '@type': 'Person',
+    '@id': member.id,
+    name: member.name,
+    url: member.url,
+  }));
 
   const webPageLd = buildWebPageEntity(
     {
@@ -473,16 +524,10 @@ export function buildAreasServedDistrictEntityGraph(params: {
         },
     address: {
       '@type': 'PostalAddress',
-      addressLocality: model.contact.addressLocality,
       addressRegion: model.contact.addressRegion,
       addressCountry: model.contact.addressCountry,
     },
-    provider: {
-      '@type': 'Person',
-      '@id': model.person.id,
-      name: model.person.name,
-      url: model.person.url,
-    },
+    provider: providerRefs.length === 1 ? providerRefs[0] : providerRefs,
     parentOrganization: {
       '@type': 'Organization',
       '@id': model.organization.id,
@@ -509,7 +554,6 @@ export function buildPracticeLocationEntityGraph(params: {
   const title = entry.copy?.seoTitle ?? `${entry.practiceAreaTitle} — ${entry.district.name}`;
   const description = entry.copy?.seoDescription ?? entry.district.summary;
 
-  // Strictly suppress LegalService and areaServed on unapproved / pending locations
   if (!entry.isIndexable || entry.verifiedAdvocates.length === 0) {
     const webPageLd = buildWebPageEntity(
       {
@@ -528,7 +572,13 @@ export function buildPracticeLocationEntityGraph(params: {
   const pageUrl = buildAbsoluteCanonicalUrl(entry.href, model.origin);
   const serviceId = model.ids.service(pageUrl);
   const verifiedPlace = model.verifiedLocations.find((loc) => loc.slug === entry.district.slug);
-  const primaryAdvocate = entry.verifiedAdvocates[0];
+  const providers = entry.verifiedAdvocates.map((advProfile) => ({
+    '@type': 'Person',
+    '@id': model.ids.teamMember(advProfile.slug),
+    name: advProfile.name,
+    jobTitle: advProfile.designation,
+    url: buildAbsoluteCanonicalUrl(advProfile.profileHref, model.origin),
+  }));
 
   const webPageLd = buildWebPageEntity(
     {
@@ -560,13 +610,7 @@ export function buildPracticeLocationEntityGraph(params: {
             '@type': 'AdministrativeArea',
             name: `${entry.district.name}, ${entry.district.stateName}`,
           },
-      provider: {
-        '@type': 'Person',
-        '@id': model.person.id,
-        name: primaryAdvocate.name,
-        jobTitle: primaryAdvocate.designation,
-        url: buildAbsoluteCanonicalUrl(primaryAdvocate.profileHref, model.origin),
-      },
+      provider: providers.length === 1 ? providers[0] : providers,
       parentOrganization: {
         '@type': 'Organization',
         '@id': model.organization.id,
@@ -575,7 +619,7 @@ export function buildPracticeLocationEntityGraph(params: {
       },
       contactPoint: {
         '@type': 'ContactPoint',
-        contactType: locale === 'mr' ? 'चेंबर चौकशी' : 'Chamber Enquiries',
+        contactType: locale === 'mr' ? 'अधिकृत लेखी चौकशी' : 'Official Enquiries',
         url: model.contact.contactPageUrl,
         availableLanguage: ['English', 'Marathi'],
       },

@@ -62,7 +62,7 @@ function sanitizeApprovedEmail(raw?: string | null): string | null {
 }
 
 /**
- * Resolves approved chamber communication channels.
+ * Resolves approved office communication channels.
  * Only renders `tel:` / `mailto:` links when explicitly verified numbers/emails exist.
  */
 export function getContactChannels(
@@ -73,11 +73,11 @@ export function getContactChannels(
   const envPhone =
     overrides && 'phone' in overrides
       ? overrides.phone
-      : process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_PHONE;
+      : process.env.NEXT_PUBLIC_VERIFIED_OFFICE_PHONE ?? process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_PHONE;
   const envEmail =
     overrides && 'email' in overrides
       ? overrides.email
-      : process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_EMAIL;
+      : process.env.NEXT_PUBLIC_VERIFIED_OFFICE_EMAIL ?? process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_EMAIL;
 
   const approvedPhone = sanitizeApprovedPhone(envPhone);
   const approvedEmail = sanitizeApprovedEmail(envEmail);

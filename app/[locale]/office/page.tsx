@@ -12,7 +12,6 @@ import {
 import { getEntityIds } from '@/lib/entities/canonical-entities';
 import {
   buildLegalServiceEntity,
-  buildVerifiedPlaceEntity,
 } from '@/lib/entities/entity-jsonld';
 import { isValidLocale, localizedPath } from '@/lib/utils';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
@@ -63,7 +62,6 @@ export default async function OfficePage({
   ];
 
   const ids = getEntityIds();
-  const dhulePlace = buildVerifiedPlaceEntity(locale, 'dhule');
 
   return (
     <>
@@ -79,7 +77,6 @@ export default async function OfficePage({
             hasBreadcrumb: true,
           }),
           buildLegalServiceEntity(locale),
-          ...(dhulePlace ? [dhulePlace] : []),
           buildBreadcrumbJsonLd([
             { name: breadcrumbs.home, path: homePath },
             { name: breadcrumbs.office, path: officePath },
@@ -130,12 +127,17 @@ export default async function OfficePage({
               <p className="mt-2 max-w-[65ch] font-sans text-sm leading-relaxed text-muted">
                 {office.mapDescription}
               </p>
-              <div className="mt-5">
-                <LinkButton href={office.mapUrl} external variant="secondary">
-                  {office.mapLinkLabel}
-                  <ExternalLink aria-hidden="true" className="h-4 w-4" />
-                </LinkButton>
-              </div>
+              <p className="mt-3 max-w-[65ch] border-l-2 border-gold py-1 pl-4 font-sans text-xs leading-relaxed text-muted">
+                {office.multiDistrictOfficeNote}
+              </p>
+              {office.mapUrl ? (
+                <div className="mt-5">
+                  <LinkButton href={office.mapUrl} external variant="secondary">
+                    {office.mapLinkLabel}
+                    <ExternalLink aria-hidden="true" className="h-4 w-4" />
+                  </LinkButton>
+                </div>
+              ) : null}
             </div>
           </div>
 
@@ -185,6 +187,18 @@ export default async function OfficePage({
                 >
                   {office.contactLinkLabel}
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </Link>
+                <Link
+                  href={localizedPath(locale, 'areas-served')}
+                  className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+                >
+                  {breadcrumbs.areasServed}
+                </Link>
+                <Link
+                  href={localizedPath(locale, 'advocates')}
+                  className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-muted underline decoration-charcoal/25 underline-offset-8 hover:text-charcoal"
+                >
+                  {breadcrumbs.advocates}
                 </Link>
                 <Link
                   href={localizedPath(locale, 'declaration')}

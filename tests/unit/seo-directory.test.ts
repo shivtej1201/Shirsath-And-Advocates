@@ -60,12 +60,12 @@ describe('Single-source directory, approval gating, and Quick Contact context', 
 
     const verifiedChannels = getContactChannels('en', {
       phone: '+91 98230 12345',
-      email: 'chamber@shirsathadvocates.in',
+      email: 'office@shirsathadvocates.in',
     });
     expect(verifiedChannels.hasVerifiedPhone).toBe(true);
     expect(verifiedChannels.phoneHref).toBe('tel:+919823012345');
     expect(verifiedChannels.hasVerifiedEmail).toBe(true);
-    expect(verifiedChannels.emailHref).toBe('mailto:chamber@shirsathadvocates.in');
+    expect(verifiedChannels.emailHref).toBe('mailto:office@shirsathadvocates.in');
   });
 
   it('resolves Quick Contact context from single source of truth for EN and MR routes', () => {

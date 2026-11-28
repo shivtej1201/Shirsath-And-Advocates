@@ -30,7 +30,7 @@ test.describe('Practice-Location SEO, Pending Approval Gating & Quick Contact', 
     await expect(trigger).toBeVisible();
     await trigger.click();
 
-    const modal = page.getByRole('dialog', { name: 'Quick Contact' });
+    const modal = page.getByRole('dialog', { name: 'Contact Shirsath & Associates' });
     await expect(modal).toBeVisible();
     await expect(modal).toContainText('Dhule');
     await expect(modal).toContainText('Criminal Law');

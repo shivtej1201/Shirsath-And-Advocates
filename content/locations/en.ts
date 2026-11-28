@@ -28,48 +28,50 @@ export interface AreasServedContent {
   pendingDistrictBannerBody: string;
   practiceLinksHeading: string;
   advocatesHeading: string;
-  chamberOfficeNote: string;
+  officeRelationNote: string;
   noConfirmedBranchNote: string;
+  relatedDistrictsHeading: string;
   seoTitle: string;
   seoDescription: string;
   districts: Record<DistrictLocalizedCopy['slug'], DistrictLocalizedCopy>;
 }
 
 export const areasServedEn: AreasServedContent = {
-  eyebrow: 'Geographic Coverage Registry',
-  title: 'Areas Served & Chamber Jurisdiction',
-  lead: 'Factual geographic registry distinguishing active chamber coverage in Dhule, Maharashtra from planned regional districts awaiting verification.',
+  eyebrow: 'Four-District Jurisdiction Registry',
+  title: 'Areas Served & Multi-District Coverage',
+  lead: 'Factual four-district jurisdiction registry for Shirsath & Associates, distinguishing currently verified service coverage in Dhule District from regional districts awaiting verification.',
   breadcrumbLabel: 'Areas Served',
-  activeSectionHeading: 'Verified Active Jurisdiction',
+  activeSectionHeading: 'Verified Active Service Districts',
   activeSectionDescription:
-    'The chamber currently maintains active verified coverage in Dhule, led by Principal Advocate Adv. Chandan D. Shirsath.',
+    'Service coverage in the districts below is verified and published through our approved advocates and practice teams.',
   plannedSectionHeading: 'Regional Districts Under Verification',
   plannedSectionDescription:
-    'The following districts and talukas are documented strictly as planning inputs and are excluded from active service claims unless verified and approved.',
+    'The following districts and talukas belong to the four-district planning framework and remain excluded from active service claims unless verified and approved.',
   talukasHeading: 'Taluka Jurisdiction Planning Status',
   activeStatusLabel: 'Active Verified Coverage',
   plannedStatusLabel: 'Planned / Pending Verification',
   pendingDistrictBannerHeading: 'Coverage Status: Pending Verification (Non-Indexed)',
   pendingDistrictBannerBody:
-    'Active advocate assignment, office presence, and service availability in this district have not yet been verified or approved for public publication. No chamber branch office exists outside confirmed particulars.',
-  practiceLinksHeading: 'Published Practice Areas in This Jurisdiction',
-  advocatesHeading: 'Verified Advocate Coverage',
-  chamberOfficeNote:
-    'Chamber correspondence and consultations operate through the Dhule office, Maharashtra.',
+    'Active advocate assignment, office presence, and service availability in this district have not yet been verified or approved for public publication. No branch office is asserted unless formally confirmed.',
+  practiceLinksHeading: 'Published Practice Coverage in This District',
+  advocatesHeading: 'Verified Team Coverage',
+  officeRelationNote:
+    'Correspondence and consultations follow verified Shirsath & Associates office particulars without implying separate branch offices in every covered district.',
   noConfirmedBranchNote:
-    'No separate branch office is maintained in this district. Written enquiries may be directed to the Dhule chamber.',
-  seoTitle: 'Areas Served | Shirsath & Advocates, Dhule',
+    'No separate physical branch office is published for this district. Written enquiries may be addressed through the contact page.',
+  relatedDistrictsHeading: 'Four-District Registry Overview',
+  seoTitle: 'Areas Served | Shirsath & Associates',
   seoDescription:
-    'Geographic jurisdiction overview for Shirsath & Advocates in Dhule, Maharashtra, alongside regional verification status.',
+    'Four-district geographic jurisdiction overview for Shirsath & Associates across Maharashtra, showing verified and pending district verification status.',
   districts: {
     dhule: {
       slug: 'dhule',
       name: 'Dhule',
       stateName: 'Maharashtra',
       regionLabel: 'North Maharashtra (Khandesh)',
-      headline: 'Legal Chamber Coverage in Dhule District',
+      headline: 'Legal Service Coverage in Dhule District',
       summary:
-        'Shirsath & Advocates maintains its principal chamber presence in Dhule, Maharashtra, handling civil, criminal, family, property, legal drafting, and banking matters across competent courts in Dhule.',
+        'Shirsath & Associates maintains verified active legal representation in Dhule District, Maharashtra, across civil, criminal, family, property, legal drafting, and banking matters.',
       judicialContextHeading: 'Dhule Judicial & Revenue Forum Context',
       judicialContext:
         'Representation and procedural filings in Dhule primarily arise before the District & Sessions Court, courts of Civil Judges (Junior and Senior Division), Magisterial courts, Family Court proceedings, and competent Land Revenue authorities across Dhule District.',
@@ -79,9 +81,9 @@ export const areasServedEn: AreasServedContent = {
         shirpur: 'Shirpur (Planned — Pending Verification)',
         shindkheda: 'Shindkheda (Planned — Pending Verification)',
       },
-      seoTitle: 'Dhule District Coverage | Shirsath & Advocates',
+      seoTitle: 'Dhule District Coverage | Shirsath & Associates',
       seoDescription:
-        'Verified advocate representation and practice overview for Shirsath & Advocates in Dhule District, Maharashtra.',
+        'Verified advocate representation and approved practice-area overview for Shirsath & Associates in Dhule District, Maharashtra.',
     },
     nashik: {
       slug: 'nashik',
@@ -90,7 +92,7 @@ export const areasServedEn: AreasServedContent = {
       regionLabel: 'North Maharashtra',
       headline: 'Nashik District — Planned Regional Coverage',
       summary:
-        'Planning reference for Nashik District; individual taluka coverage and advocate representation await formal chamber verification.',
+        'Planning reference for Nashik District within the four-district framework; taluka coverage and advocate particulars await formal verification.',
       judicialContextHeading: 'Regional Verification Status',
       judicialContext:
         'Coverage in Nashik District and its fifteen talukas remains in pending review until corresponding advocate associations are verified and approved.',
@@ -111,9 +113,9 @@ export const areasServedEn: AreasServedContent = {
         igatpuri: 'Igatpuri',
         trimbakeshwar: 'Trimbakeshwar',
       },
-      seoTitle: 'Nashik Coverage Status (Pending Verification) | Shirsath & Advocates',
+      seoTitle: 'Nashik Coverage Status (Pending Verification) | Shirsath & Associates',
       seoDescription:
-        'Planning status notice for Nashik District coverage at Shirsath & Advocates.',
+        'Planning status notice for Nashik District coverage at Shirsath & Associates.',
     },
     pune: {
       slug: 'pune',
@@ -122,10 +124,10 @@ export const areasServedEn: AreasServedContent = {
       regionLabel: 'Western Maharashtra',
       headline: 'Pune District — Planned Regional Coverage',
       summary:
-        'Planning reference for Pune District; practice-location coverage and advocate particulars remain under verification.',
+        'Planning reference for Pune District within the four-district framework; practice-location coverage and team particulars remain under verification.',
       judicialContextHeading: 'Regional Verification Status',
       judicialContext:
-        'Coverage across Pune City and surrounding talukas remains in pending review and is not published as active chamber representation.',
+        'Coverage across Pune City and surrounding talukas remains in pending review and is not published as active service representation.',
       talukaNames: {
         pune: 'Pune',
         haveli: 'Haveli',
@@ -142,9 +144,9 @@ export const areasServedEn: AreasServedContent = {
         junnar: 'Junnar',
         ambegaon: 'Ambegaon',
       },
-      seoTitle: 'Pune Coverage Status (Pending Verification) | Shirsath & Advocates',
+      seoTitle: 'Pune Coverage Status (Pending Verification) | Shirsath & Associates',
       seoDescription:
-        'Planning status notice for Pune District coverage at Shirsath & Advocates.',
+        'Planning status notice for Pune District coverage at Shirsath & Associates.',
     },
     nandurbar: {
       slug: 'nandurbar',
@@ -153,10 +155,10 @@ export const areasServedEn: AreasServedContent = {
       regionLabel: 'North Maharashtra (Khandesh)',
       headline: 'Nandurbar District — Planned Regional Coverage',
       summary:
-        'Planning reference for Nandurbar District; service coverage and advocate particulars await chamber confirmation.',
+        'Planning reference for Nandurbar District within the four-district framework; service coverage and advocate particulars await verification.',
       judicialContextHeading: 'Regional Verification Status',
       judicialContext:
-        'Coverage in Nandurbar District and its talukas remains under formal chamber review prior to approval.',
+        'Coverage in Nandurbar District and its talukas remains under formal review prior to approval.',
       talukaNames: {
         nandurbar: 'Nandurbar',
         shahada: 'Shahada',
@@ -165,9 +167,9 @@ export const areasServedEn: AreasServedContent = {
         akkalkuwa: 'Akkalkuwa',
         akrani: 'Akrani',
       },
-      seoTitle: 'Nandurbar Coverage Status (Pending Verification) | Shirsath & Advocates',
+      seoTitle: 'Nandurbar Coverage Status (Pending Verification) | Shirsath & Associates',
       seoDescription:
-        'Planning status notice for Nandurbar District coverage at Shirsath & Advocates.',
+        'Planning status notice for Nandurbar District coverage at Shirsath & Associates.',
     },
   },
 };

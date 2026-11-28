@@ -73,7 +73,7 @@ export function buildPageMetadata({
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: `${SITE_CONFIG.siteName} — ${SITE_CONFIG.principalAdvocate}`,
+          alt: SITE_CONFIG.siteName,
         },
       ],
     },
@@ -108,8 +108,8 @@ export function buildNotFoundMetadata(locale: Locale): Metadata {
       ? `४०४ — पृष्ठ सापडले नाही | ${SITE_CONFIG.siteNameMr}`
       : `404 — Page Not Found | ${SITE_CONFIG.siteName}`,
     description: isMr
-      ? 'विनंती केलेले पृष्ठ शिरसाठ अँड अ‍ॅडव्होकेट्स संकेतस्थळावर उपलब्ध नाही.'
-      : 'The requested page could not be located within Shirsath & Advocates.',
+      ? 'विनंती केलेले पृष्ठ शिरसाठ अँड असोसिएट्स संकेतस्थळावर उपलब्ध नाही.'
+      : 'The requested page could not be located within Shirsath & Associates.',
     robots: {
       index: false,
       follow: false,
@@ -123,6 +123,8 @@ import {
   buildOrganizationEntity,
   buildPersonEntity,
   buildServiceEntity,
+  buildTeamDirectoryEntityGraph,
+  buildTeamEntities,
   buildWebPageEntity,
   buildWebsiteEntity,
 } from './entities/entity-jsonld';
@@ -135,9 +137,11 @@ export function buildOrganizationAndLegalServiceJsonLd(locale: Locale) {
   return [buildOrganizationEntity(locale), buildLegalServiceEntity(locale)];
 }
 
-export function buildAdvocatePersonJsonLd(locale: Locale) {
-  return buildPersonEntity(locale);
+export function buildAdvocatePersonJsonLd(locale: Locale, slug?: string) {
+  return buildPersonEntity(locale, undefined, slug);
 }
+
+export { buildTeamDirectoryEntityGraph, buildTeamEntities };
 
 export interface WebPageJsonLdInput {
   locale: Locale;

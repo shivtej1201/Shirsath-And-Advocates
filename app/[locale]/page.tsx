@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
+import { getTeamMembers } from '@/lib/advocate-directory';
 import { buildPageMetadata } from '@/lib/seo';
 import { buildHomeEntityGraph } from '@/lib/entities/entity-jsonld';
 import { isValidLocale, localizedPath } from '@/lib/utils';
@@ -47,6 +48,12 @@ export default async function HomePage({
 
   const content = getContent(locale);
   const { home, advocate } = content;
+  const teamMembers = getTeamMembers(locale);
+  const publishedMembers = teamMembers.filter(
+    (m) => m.status === 'published' && m.approved && Boolean(m.profileHref)
+  );
+  const primaryProfileHref =
+    publishedMembers[0]?.profileHref ?? localizedPath(locale, 'advocates/chandan-shirsath');
 
   const jsonLd = buildHomeEntityGraph({
     locale,
@@ -60,7 +67,7 @@ export default async function HomePage({
       <Hero content={content} />
       <IntroSection content={content} />
 
-      {/* Principal Advocate Preview */}
+      {/* Legal Team & Leadership Preview */}
       <Section surface="white">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="lg:col-span-5">
@@ -78,11 +85,19 @@ export default async function HomePage({
 
           <div className="lg:col-span-7 lg:pl-6">
             <SectionHeading
-              eyebrow={home.advocateEyebrow}
-              title={home.advocateHeading}
-              description={home.advocateSummary}
+              eyebrow={home.teamEyebrow}
+              title={home.teamHeading}
+              description={home.teamSummary}
             />
             <div className="mt-7 grid gap-5 border-y border-charcoal/14 py-5 sm:grid-cols-2">
+              <div>
+                <p className="font-sans text-xs uppercase tracking-[0.16em] text-muted">
+                  {advocate.designation}
+                </p>
+                <p className="mt-1 font-sans text-sm font-medium text-charcoal">
+                  {advocate.name}
+                </p>
+              </div>
               <div>
                 <p className="font-sans text-xs uppercase tracking-[0.16em] text-muted">
                   {advocate.enrolmentNumberLabel}
@@ -91,20 +106,18 @@ export default async function HomePage({
                   {advocate.enrolmentNumberValue}
                 </p>
               </div>
-              <div>
-                <p className="font-sans text-xs uppercase tracking-[0.16em] text-muted">
-                  {advocate.languagesLabel}
-                </p>
-                <p className="mt-1 font-sans text-sm text-charcoal">
-                  {advocate.languagesValue}
-                </p>
-              </div>
             </div>
-            <div className="mt-8">
-              <LinkButton href={localizedPath(locale, 'advocate')} variant="primary">
-                {home.advocateLinkLabel}
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <LinkButton href={localizedPath(locale, 'advocates')} variant="primary">
+                {home.teamLinkLabel}
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </LinkButton>
+              <Link
+                href={primaryProfileHref}
+                className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+              >
+                {home.advocateLinkLabel}
+              </Link>
             </div>
           </div>
         </div>

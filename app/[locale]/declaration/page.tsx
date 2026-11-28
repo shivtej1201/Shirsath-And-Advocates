@@ -108,9 +108,15 @@ export default async function DeclarationPage({
             ))}
           </div>
 
-          <div>
+          <div className="flex flex-wrap items-center gap-6">
             <LinkButton href={homePath} variant="primary">
               {declaration.backHomeLabel}
+            </LinkButton>
+            <LinkButton href={localizedPath(locale, 'about')} variant="secondary">
+              {breadcrumbs.about}
+            </LinkButton>
+            <LinkButton href={localizedPath(locale, 'contact')} variant="secondary">
+              {breadcrumbs.contact}
             </LinkButton>
           </div>
         </div>

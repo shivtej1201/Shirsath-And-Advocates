@@ -30,7 +30,7 @@ export type PracticeSlug = (typeof PRACTICE_SLUGS)[number];
 export const STATIC_PAGE_PATHS = [
   '',
   '/about',
-  '/advocate',
+  '/advocates',
   '/practice',
   '/office',
   '/contact',
@@ -75,15 +75,13 @@ export function isIndexingAllowed(): boolean {
 }
 
 export const SITE_CONFIG = {
-  siteName: 'Shirsath & Advocates',
-  siteNameMr: 'शिरसाठ अँड अ‍ॅडव्होकेट्स',
+  siteName: 'Shirsath & Associates',
+  siteNameMr: 'शिरसाठ अँड असोसिएट्स',
   principalAdvocate: 'Adv. Chandan D. Shirsath',
   principalAdvocateMr: 'अ‍ॅड. चंदन डी. शिरसाठ',
-  city: 'Dhule',
-  state: 'Maharashtra',
+  region: 'Maharashtra',
+  regionMr: 'महाराष्ट्र',
   country: 'India',
   defaultOgImage: '/images/og-default.png',
-  googleMapsUrl:
-    process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL?.trim() ||
-    'https://www.google.com/maps/search/?api=1&query=Dhule,+Maharashtra',
+  googleMapsUrl: process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL?.trim() || '',
 } as const;

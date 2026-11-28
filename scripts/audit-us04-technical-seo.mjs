@@ -46,7 +46,10 @@ const REDIRECT_CASES = [
   { from: '/en/', expectedStatus: 308, expectedPath: '/' },
   { from: '/en', expectedStatus: 308, expectedPath: '/' },
   { from: '/en/about/', expectedStatus: 308, expectedPath: '/about/' },
-  { from: '/en/advocate/', expectedStatus: 308, expectedPath: '/advocate/' },
+  { from: '/en/advocates/', expectedStatus: 308, expectedPath: '/advocates/' },
+  { from: '/advocate/', expectedStatus: 308, expectedPath: '/advocates/chandan-shirsath/' },
+  { from: '/mr/advocate/', expectedStatus: 308, expectedPath: '/mr/advocates/chandan-shirsath/' },
+  { from: '/en/advocate/', expectedStatus: 308, expectedPath: '/advocates/chandan-shirsath/' },
   { from: '/en/practice/', expectedStatus: 308, expectedPath: '/practice/' },
   { from: '/en/practice/criminal-law/', expectedStatus: 308, expectedPath: '/practice/criminal-law/' },
   { from: '/en/contact/', expectedStatus: 308, expectedPath: '/contact/' },
@@ -688,7 +691,7 @@ async function main() {
       });
     }
 
-    // 5. Hreflang reciprocal audit across all 38 indexable pages
+    // 5. Hreflang reciprocal audit across all 40 indexable pages
     for (const [routePath, record] of pageRecords.entries()) {
       const byLang = Object.fromEntries(record.alternates.map((a) => [a.hreflang, a.href]));
       for (const reqLang of ['en-IN', 'mr-IN', 'x-default']) {
@@ -943,7 +946,7 @@ async function main() {
       }).observe({ type: 'event', durationThreshold: 16, buffered: true });
     }, ACK_STORAGE_KEY);
 
-    for (const target of ['/', '/advocate/', '/practice/criminal-law/', '/criminal-lawyers-in-dhule/', '/mr/']) {
+    for (const target of ['/', '/advocates/', '/advocates/chandan-shirsath/', '/practice/criminal-law/', '/criminal-lawyers-in-dhule/', '/mr/']) {
       const cwvPage = await cwvCtx.newPage();
       await cwvPage.goto(`${BASE_URL}${target}`, { waitUntil: 'networkidle' });
       const trigger = cwvPage.locator('[data-quick-contact="true"] button');

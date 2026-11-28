@@ -173,7 +173,7 @@ async function main() {
 
     scanClientSourceForLeaks(findings);
 
-    // 2. Discover all 38 indexable URLs from sitemap.xml
+    // 2. Discover all 40 indexable URLs from sitemap.xml
     const sitemapRes = await fetch(`${BASE_URL}/sitemap.xml`);
     const sitemapXml = await sitemapRes.text();
     const indexableUrls = Array.from(sitemapXml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)).map(
@@ -320,7 +320,7 @@ async function main() {
 
       // Check JSON-LD strict compliance
       const expectedAdvName = lang === 'mr-IN' ? 'अ‍ॅड. चंदन डी. शिरसाठ' : 'Adv. Chandan D. Shirsath';
-      const expectedFirmName = lang === 'mr-IN' ? 'शिरसाठ अँड अ‍ॅडव्होकेट्स' : 'Shirsath & Advocates';
+      const expectedFirmName = lang === 'mr-IN' ? 'शिरसाठ अँड असोसिएट्स' : 'Shirsath & Associates';
       for (const raw of snap.jsonLdRaw) {
         if (/AggregateRating|"Review"|"@type":\s*"Award"|"@type":\s*"Rating"|"telephone"|"email"|"openingHours"/i.test(raw)) {
           findings.push({
@@ -348,7 +348,7 @@ async function main() {
           findings.push({
             url: routePath,
             language: lang,
-            claim: `Organization JSON-LD missing expected chamber name "${expectedFirmName}"`,
+            claim: `Organization JSON-LD missing expected organization name "${expectedFirmName}"`,
             category: 'Entity Consistency',
             severity: 'HIGH',
             source: 'json-ld',
@@ -357,12 +357,12 @@ async function main() {
         }
       }
 
-      // Advocate & Footer consistent identity check
-      if (!snap.footerText.includes(expectedAdvName) || !snap.footerText.includes(expectedFirmName)) {
+      // Footer consistent organization identity check
+      if (!snap.footerText.includes(expectedFirmName)) {
         findings.push({
           url: routePath,
           language: lang,
-          claim: 'Footer missing consistent advocate or chamber identity',
+          claim: 'Footer missing consistent organization identity',
           category: 'Identity Consistency',
           severity: 'HIGH',
           source: 'footer',
@@ -443,10 +443,10 @@ async function main() {
     // Informational warnings tracking genuinely pending owner approvals
     const warnings = [
       { item: 'Advocate enrolment number, Bar Council particulars & qualifications', status: 'PENDING' },
-      { item: 'Chamber street address, direct telephone, official email & timings', status: 'PENDING' },
+      { item: 'Office street address, direct telephone, official email & timings', status: 'PENDING' },
       { item: 'Final binding Professional Declaration wording', status: 'PENDING' },
       { item: 'Advocate portrait & office photography (placeholders currently active)', status: 'PENDING' },
-      { item: 'Pune, Nashik, Nandurbar & inactive Dhule taluka regional approvals', status: 'PENDING' },
+      { item: 'Associate advocate team verification (4 pending slots) & Nashik, Pune, Nandurbar regional approvals', status: 'PENDING' },
     ];
 
     await ctx.close();

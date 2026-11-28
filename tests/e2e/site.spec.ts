@@ -5,8 +5,10 @@ const INDEXABLE_ROUTES = [
   { path: '/mr/', altPath: '/', lang: 'mr-IN' },
   { path: '/about/', altPath: '/mr/about/', lang: 'en-IN' },
   { path: '/mr/about/', altPath: '/about/', lang: 'mr-IN' },
-  { path: '/advocate/', altPath: '/mr/advocate/', lang: 'en-IN' },
-  { path: '/mr/advocate/', altPath: '/advocate/', lang: 'mr-IN' },
+  { path: '/advocates/', altPath: '/mr/advocates/', lang: 'en-IN' },
+  { path: '/mr/advocates/', altPath: '/advocates/', lang: 'mr-IN' },
+  { path: '/advocates/chandan-shirsath/', altPath: '/mr/advocates/chandan-shirsath/', lang: 'en-IN' },
+  { path: '/mr/advocates/chandan-shirsath/', altPath: '/advocates/chandan-shirsath/', lang: 'mr-IN' },
   { path: '/practice/', altPath: '/mr/practice/', lang: 'en-IN' },
   { path: '/mr/practice/', altPath: '/practice/', lang: 'mr-IN' },
   { path: '/practice/civil-law/', altPath: '/mr/practice/civil-law/', lang: 'en-IN' },
@@ -43,7 +45,7 @@ const INDEXABLE_ROUTES = [
 
 const BREAKPOINTS = [320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440];
 
-test.describe('Shirsath & Advocates E2E Flows', () => {
+test.describe('Shirsath & Associates E2E Flows', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
       window.localStorage.setItem('shirsath_disclaimer_ack_v1', 'accepted');
@@ -62,11 +64,11 @@ test.describe('Shirsath & Advocates E2E Flows', () => {
     expect(page.url()).not.toContain('/en/');
 
     await expect(page.locator('header')).toBeVisible();
-    await expect(page.locator('h1')).toContainText('Shirsath & Advocates');
+    await expect(page.locator('h1')).toContainText('Shirsath & Associates');
     await expect(page.locator('footer')).toBeVisible();
-    await expect(page.locator('footer')).toContainText('Shirsath & Advocates');
+    await expect(page.locator('footer')).toContainText('Shirsath & Associates');
 
-    const secondFaqButton = page.getByRole('button', { name: /Where is the chamber office located/ });
+    const secondFaqButton = page.getByRole('button', { name: /How is multi-district coverage structured/i });
     await expect(secondFaqButton).toHaveAttribute('aria-expanded', 'false');
     await secondFaqButton.click();
     await expect(secondFaqButton).toHaveAttribute('aria-expanded', 'true');
@@ -80,16 +82,16 @@ test.describe('Shirsath & Advocates E2E Flows', () => {
   }) => {
     test.skip(isMobile, 'Desktop language switcher tested in desktop project');
 
-    await page.goto('/advocate/');
+    await page.goto('/advocates/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en-IN');
     await expect(
       page.locator('header nav a[aria-current="page"]')
-    ).toHaveAttribute('href', '/advocate/');
+    ).toHaveAttribute('href', '/advocates/');
 
     await page.getByRole('link', { name: 'मराठी', exact: true }).first().click();
-    await expect(page).toHaveURL(/\/mr\/advocate\/$/);
+    await expect(page).toHaveURL(/\/mr\/advocates\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'mr-IN');
-    await expect(page.locator('h1')).toContainText('अ‍ॅड. चंदन डी. शिरसाठ');
+    await expect(page.locator('h1')).toContainText('अधिवक्ते व विधी पथक');
 
     await page.goto('/practice/civil-law/');
     await expect(
@@ -237,7 +239,9 @@ test.describe('Shirsath & Advocates E2E Flows', () => {
   }) => {
     for (const redirectCheck of [
       { from: '/en/', target: /\/$/ },
-      { from: '/en/advocate/', target: /\/advocate\/$/ },
+      { from: '/advocate/', target: /\/advocates\/chandan-shirsath\/$/ },
+      { from: '/mr/advocate/', target: /\/mr\/advocates\/chandan-shirsath\/$/ },
+      { from: '/en/advocate/', target: /\/advocates\/chandan-shirsath\/$/ },
       { from: '/EN/About', target: /\/about\/$/ },
       { from: '/About', target: /\/about\/$/ },
       { from: '/mr', target: /\/mr\/$/ },
@@ -293,8 +297,10 @@ test.describe('Shirsath & Advocates E2E Flows', () => {
       for (const path of [
         '/',
         '/mr/',
-        '/advocate/',
-        '/mr/advocate/',
+        '/advocates/',
+        '/mr/advocates/',
+        '/advocates/chandan-shirsath/',
+        '/mr/advocates/chandan-shirsath/',
         '/contact/',
         '/mr/contact/',
         '/areas-served/dhule/',
@@ -318,7 +324,7 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
     });
   });
 
-  test('All 38 indexable routes pass metadata, self-canonical (no /en/), reciprocal hreflang, H1, heading order, and JSON-LD', async ({
+  test('All 40 indexable routes pass metadata, self-canonical (no /en/), reciprocal hreflang, H1, heading order, and JSON-LD', async ({
     page,
     isMobile,
   }) => {
@@ -472,7 +478,9 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
     const sitemapRes = await request.get('/sitemap.xml');
     expect(sitemapRes.status()).toBe(200);
     const sitemapText = await sitemapRes.text();
-    expect(sitemapText).toContain('/advocate/');
+    expect(sitemapText).toContain('/advocates/');
+    expect(sitemapText).toContain('/advocates/chandan-shirsath/');
+    expect(sitemapText).toContain('/mr/advocates/chandan-shirsath/');
     expect(sitemapText).toContain('/mr/practice/property-law/');
     expect(sitemapText).toContain('/criminal-lawyers-in-dhule/');
     expect(sitemapText).toContain('/mr/areas-served/dhule/');

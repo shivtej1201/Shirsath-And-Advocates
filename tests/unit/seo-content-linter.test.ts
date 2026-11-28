@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getContent } from '@/content';
+import { getPublishedTeamMembers } from '@/lib/advocate-directory';
 import { LOCALES, SITE_CONFIG, getSiteUrl } from '@/lib/constants';
 import { getAreasServedCopy, getPublishedDistricts } from '@/lib/location-directory';
 import { getIndexablePracticeLocationEntries } from '@/lib/practice-directory';
@@ -22,27 +23,27 @@ import { localizedPath } from '@/lib/utils';
 function makeValidSnapshot(overrides: Partial<PageSeoSnapshot> = {}): PageSeoSnapshot {
   return {
     path: '/about/',
-    title: 'About the Chamber | Shirsath & Advocates',
+    title: 'About | Shirsath & Associates',
     description:
-      'Overview of Shirsath & Advocates, professional approach, and legal practice philosophy in Dhule, Maharashtra.',
+      'Overview of Shirsath & Associates, professional approach, and legal practice principles across Maharashtra districts.',
     canonical: `${getSiteUrl()}/about/`,
     og: {
-      title: 'About the Chamber | Shirsath & Advocates',
+      title: 'About | Shirsath & Associates',
       description:
-        'Overview of Shirsath & Advocates, professional approach, and legal practice philosophy in Dhule, Maharashtra.',
+        'Overview of Shirsath & Associates, professional approach, and legal practice principles across Maharashtra districts.',
       type: 'website',
       url: `${getSiteUrl()}/about/`,
       image: `${getSiteUrl()}${SITE_CONFIG.defaultOgImage}`,
     },
-    h1Texts: ['About Shirsath & Advocates'],
+    h1Texts: ['About Shirsath & Associates'],
     headingLevels: [1, 2, 2],
     jsonLdPayloads: [
       buildWebPageJsonLd({
         locale: 'en',
         subpath: 'about',
-        title: 'About the Chamber | Shirsath & Advocates',
+        title: 'About | Shirsath & Associates',
         description:
-          'Overview of Shirsath & Advocates, professional approach, and legal practice philosophy in Dhule, Maharashtra.',
+          'Overview of Shirsath & Associates, professional approach, and legal practice principles across Maharashtra districts.',
       }),
       buildBreadcrumbJsonLd([
         { name: 'Home', path: '/' },
@@ -50,8 +51,8 @@ function makeValidSnapshot(overrides: Partial<PageSeoSnapshot> = {}): PageSeoSna
       ]),
     ],
     bodyText:
-      'Shirsath & Advocates operates in Dhule, Maharashtra, addressing civil litigation, criminal defence, property disputes, and legal drafting through factual record review and statutory procedure.',
-    internalLinks: ['/', '/advocate/', '/practice/', '/contact/'],
+      'Shirsath & Associates addresses civil litigation, criminal defence, property disputes, and legal drafting through factual record review and statutory procedure.',
+    internalLinks: ['/', '/advocates/', '/practice/', '/contact/'],
     images: [
       {
         src: '/images/brand/sa-monogram.svg',
@@ -64,7 +65,7 @@ function makeValidSnapshot(overrides: Partial<PageSeoSnapshot> = {}): PageSeoSna
 }
 
 describe('seo-content-linter configurable rule engine', () => {
-  it('passes factual legal chamber pages without flagging natural legal terms', () => {
+  it('passes factual legal practice pages without flagging natural legal terms', () => {
     const result = lintPageSnapshot(makeValidSnapshot());
     expect(result.passed).toBe(true);
     expect(result.errors).toEqual([]);
@@ -127,8 +128,8 @@ describe('seo-content-linter configurable rule engine', () => {
           buildWebPageJsonLd({
             locale: 'en',
             subpath: 'about',
-            title: 'About the Chamber',
-            description: 'Overview of Shirsath & Advocates in Dhule.',
+            title: 'About Shirsath & Associates',
+            description: 'Overview of Shirsath & Associates legal practice.',
           }),
         ],
       })
@@ -150,7 +151,7 @@ describe('seo-content-linter configurable rule engine', () => {
     expect(consecutiveStuffing.flagged).toBe(true);
 
     const stuffedBody = Array.from({ length: 12 }, () => 'dhule dhule').join(' ') +
-      ' civil property suit documentation court representation chamber.';
+      ' civil property suit documentation court representation office.';
     const stuffed = lintPageSnapshot(makeValidSnapshot({ bodyText: stuffedBody }));
     expect(stuffed.errors.some((i) => i.ruleId === 'keyword-stuffing')).toBe(true);
 
@@ -167,7 +168,7 @@ describe('seo-content-linter configurable rule engine', () => {
   });
 
   it('detects broken internal links, /en/ links, missing image alt, and cross-page duplicates', () => {
-    const knownPaths = new Set(['/', '/about/', '/advocate/', '/practice/', '/contact/']);
+    const knownPaths = new Set(['/', '/about/', '/advocates/', '/practice/', '/contact/']);
     const badLinksAndImage = lintPageSnapshot(
       makeValidSnapshot({
         internalLinks: ['/en/about/', '/nonexistent-page/'],
@@ -190,7 +191,7 @@ describe('seo-content-linter configurable rule engine', () => {
     expect(dupReport.errors.some((i) => i.ruleId === 'duplicate-h1')).toBe(true);
   });
 
-  it('passes all 38 indexable bilingual pages cleanly without SEO or content errors', () => {
+  it('passes all 40 indexable bilingual pages cleanly without SEO or content errors', () => {
     const snapshots: PageSeoSnapshot[] = [];
     const baseUrl = getSiteUrl();
 
@@ -277,14 +278,26 @@ describe('seo-content-linter configurable rule engine', () => {
       );
 
       pushPage(
-        'advocate',
-        content.seo.pages.advocate.title,
-        content.seo.pages.advocate.description,
-        content.advocate.pageTitle,
-        [content.advocate.pageLead, ...content.advocate.biographyParagraphs].join(' '),
-        [buildAdvocatePersonJsonLd(locale)],
-        content.breadcrumbs.advocate
+        'advocates',
+        content.seo.pages.advocates.title,
+        content.seo.pages.advocates.description,
+        content.team.title,
+        [content.team.lead, ...content.team.overviewParagraphs].join(' '),
+        [],
+        content.breadcrumbs.advocates
       );
+
+      for (const member of getPublishedTeamMembers(locale)) {
+        pushPage(
+          `advocates/${member.slug}`,
+          content.seo.pages.advocateProfile.title,
+          content.seo.pages.advocateProfile.description,
+          member.name,
+          [content.advocate.pageLead, ...content.advocate.biographyParagraphs].join(' '),
+          [buildAdvocatePersonJsonLd(locale)],
+          member.name
+        );
+      }
 
       pushPage(
         'practice',
@@ -400,7 +413,7 @@ describe('seo-content-linter configurable rule engine', () => {
     }
 
     const report = lintSiteSnapshots(snapshots);
-    expect(report.totalPages).toBe(38);
+    expect(report.totalPages).toBe(40);
     expect(report.errors).toEqual([]);
     expect(report.warnings).toEqual([]);
     expect(report.passed).toBe(true);

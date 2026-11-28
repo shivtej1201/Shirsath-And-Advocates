@@ -26,18 +26,18 @@ describe('SEO metadata, structured data, sitemap, and robots', () => {
 
     const meta = buildPageMetadata({
       locale: 'mr',
-      subpath: 'advocate',
-      title: 'Advocate',
-      description: 'Advocate profile',
+      subpath: 'advocates',
+      title: 'Advocates',
+      description: 'Advocates directory',
     });
 
     expect(meta.alternates?.canonical).toBe(
-      'https://shirsathadvocates.in/mr/advocate/'
+      'https://shirsathadvocates.in/mr/advocates/'
     );
     expect(meta.alternates?.languages).toEqual({
-      'en-IN': 'https://shirsathadvocates.in/advocate/',
-      'mr-IN': 'https://shirsathadvocates.in/mr/advocate/',
-      'x-default': 'https://shirsathadvocates.in/advocate/',
+      'en-IN': 'https://shirsathadvocates.in/advocates/',
+      'mr-IN': 'https://shirsathadvocates.in/mr/advocates/',
+      'x-default': 'https://shirsathadvocates.in/advocates/',
     });
 
     const seoLocationMeta = buildPageMetadata({
@@ -92,7 +92,8 @@ describe('SEO metadata, structured data, sitemap, and robots', () => {
     const person = buildAdvocatePersonJsonLd('en');
     const breadcrumbs = buildBreadcrumbJsonLd([
       { name: 'Home', path: '/' },
-      { name: 'Advocate', path: '/advocate/' },
+      { name: 'Advocates', path: '/advocates/' },
+      { name: 'Adv. Chandan D. Shirsath', path: '/advocates/chandan-shirsath/' },
     ]);
 
     const serialized = JSON.stringify([
@@ -106,7 +107,7 @@ describe('SEO metadata, structured data, sitemap, and robots', () => {
     expect(serialized).not.toContain('Review');
     expect(serialized).not.toContain('award');
     expect(person['@type']).toBe('Person');
-    expect(breadcrumbs.itemListElement).toHaveLength(2);
+    expect(breadcrumbs.itemListElement).toHaveLength(3);
   });
 
   it('includes only approved+published routes in sitemap without /en/ prefixes or pending pages', () => {
@@ -114,12 +115,15 @@ describe('SEO metadata, structured data, sitemap, and robots', () => {
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
 
-    // 7 static*2 + 6 practice*2 + 1 areas-served*2 + 1 dhule-hub*2 + 4 dhule-seo*2 = 38 URLs
-    expect(urls).toHaveLength(38);
-    expect(new Set(urls).size).toBe(38);
+    // 7 static*2 + 1 advocate*2 + 6 practice*2 + 1 areas-served*2 + 1 dhule-hub*2 + 4 dhule-seo*2 = 40 URLs
+    expect(urls).toHaveLength(40);
+    expect(new Set(urls).size).toBe(40);
     expect(urls.some((u) => u.includes('/en/'))).toBe(false);
     expect(urls).toContain('https://shirsathadvocates.in/');
     expect(urls).toContain('https://shirsathadvocates.in/mr/');
+    expect(urls).toContain('https://shirsathadvocates.in/advocates/');
+    expect(urls).toContain('https://shirsathadvocates.in/advocates/chandan-shirsath/');
+    expect(urls).toContain('https://shirsathadvocates.in/mr/advocates/chandan-shirsath/');
     expect(urls).toContain('https://shirsathadvocates.in/areas-served/');
     expect(urls).toContain('https://shirsathadvocates.in/mr/areas-served/dhule/');
     expect(urls).toContain('https://shirsathadvocates.in/criminal-lawyers-in-dhule/');
@@ -139,8 +143,8 @@ describe('US-03 WebPage and Service JSON-LD schemas', () => {
     const enWebPage = buildWebPageJsonLd({
       locale: 'en',
       subpath: 'about',
-      title: 'About the Chamber | Shirsath & Advocates',
-      description: 'Overview of Shirsath & Advocates in Dhule.',
+      title: 'About | Shirsath & Associates',
+      description: 'Overview of Shirsath & Associates across Maharashtra districts.',
       aboutId: '#organization',
     });
 

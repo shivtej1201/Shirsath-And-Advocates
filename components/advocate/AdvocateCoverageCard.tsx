@@ -20,7 +20,7 @@ export function AdvocateCoverageCard({
   return (
     <div className="border-t-2 border-charcoal pt-6">
       <p className="font-sans text-xs font-medium tracking-[0.18em] uppercase text-gold-accessible">
-        {advocate.designation} · {advocate.chamber}
+        {advocate.designation} · {advocate.organization}
       </p>
       <h3 className="mt-2 font-serif text-2xl font-medium text-charcoal">
         {advocate.name}
@@ -28,7 +28,7 @@ export function AdvocateCoverageCard({
       <p className="mt-2 flex items-center gap-2 font-sans text-sm text-muted">
         <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-accessible" />
         <span>
-          {districtName} — {advocate.location}
+          {districtName}
         </span>
       </p>
 

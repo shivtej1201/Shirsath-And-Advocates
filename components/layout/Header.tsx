@@ -50,7 +50,7 @@ export function Header({ content }: HeaderProps) {
             </span>
           </Link>
 
-          <div className="hidden items-center gap-6 lg:flex xl:gap-7">
+          <div className="hidden items-center gap-4 lg:flex xl:gap-6">
             <DesktopNav
               items={navigation}
               label={
@@ -66,7 +66,6 @@ export function Header({ content }: HeaderProps) {
             <MobileMenu
               locale={locale}
               navigation={navigation}
-              areasServedLabel={footer.areasServedLinkLabel}
               declarationLabel={footer.declarationLinkLabel}
               brandName={brand.name}
               openLabel={brand.openMenuLabel}

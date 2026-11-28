@@ -9,13 +9,24 @@ function applyRobotsHeader(response: NextResponse): NextResponse {
   return response;
 }
 
+function resolveCanonicalRedirectTarget(normalizedPathname: string): string {
+  if (normalizedPathname === '/advocate/') {
+    return '/advocates/chandan-shirsath/';
+  }
+  if (normalizedPathname === '/mr/advocate/') {
+    return '/mr/advocates/chandan-shirsath/';
+  }
+  return normalizedPathname;
+}
+
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const normalizedPathname = normalizeRequestPathname(pathname);
+  const canonicalPathname = resolveCanonicalRedirectTarget(normalizedPathname);
 
-  // Single-hop canonical redirect for uppercase, duplicate slashes, missing trailing slash, and legacy /en/*
-  if (normalizedPathname !== pathname) {
-    const redirectUrl = new URL(`${normalizedPathname}${search}`, request.url);
+  // Single-hop canonical redirect for uppercase, duplicate slashes, missing trailing slash, legacy /en/*, and /advocate/ -> /advocates/chandan-shirsath/
+  if (canonicalPathname !== pathname) {
+    const redirectUrl = new URL(`${canonicalPathname}${search}`, request.url);
     return applyRobotsHeader(NextResponse.redirect(redirectUrl, 308));
   }
 

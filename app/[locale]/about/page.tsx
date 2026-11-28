@@ -140,6 +140,34 @@ export default async function AboutPage({
                 <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
               </Link>
             </div>
+
+            <div className="border-t border-charcoal/14 pt-6">
+              <h2 className="font-serif text-xl font-medium text-charcoal">
+                {content.footer.navigationHeading}
+              </h2>
+              <ul className="mt-3 divide-y divide-charcoal/12 border-y border-charcoal/12">
+                {[
+                  { label: content.home.teamLinkLabel, href: localizedPath(locale, 'advocates') },
+                  { label: content.home.practiceViewAllLabel, href: localizedPath(locale, 'practice') },
+                  { label: content.footer.areasServedLinkLabel, href: localizedPath(locale, 'areas-served') },
+                  { label: content.home.officeLinkLabel, href: localizedPath(locale, 'office') },
+                  { label: content.home.contactLinkLabel, href: localizedPath(locale, 'contact') },
+                ].map((navLink) => (
+                  <li key={navLink.href}>
+                    <Link
+                      href={navLink.href}
+                      className="group flex min-h-[44px] items-center justify-between gap-2 py-2 font-sans text-sm font-medium text-charcoal hover:text-gold-accessible"
+                    >
+                      <span>{navLink.label}</span>
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="h-4 w-4 shrink-0 text-gold-accessible transition-transform group-hover:translate-x-0.5"
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </aside>
         </div>
       </Section>

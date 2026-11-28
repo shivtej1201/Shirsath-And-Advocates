@@ -5,11 +5,11 @@ export const en: SiteContent = {
   locale: 'en',
   htmlLang: 'en-IN',
   brand: {
-    name: 'Shirsath & Advocates',
+    name: 'Shirsath & Associates',
     shortMark: 'S&A',
-    subtitle: 'Dhule, Maharashtra',
+    subtitle: 'Advocates & Legal Associates',
     principalAdvocate: 'Adv. Chandan D. Shirsath',
-    location: 'Dhule, Maharashtra',
+    location: 'Maharashtra, India',
     skipToContent: 'Skip to main content',
     openMenuLabel: 'Open navigation menu',
     closeMenuLabel: 'Close navigation menu',
@@ -19,104 +19,104 @@ export const en: SiteContent = {
   navigation: [
     { id: 'home', label: 'Home', href: '/' },
     { id: 'about', label: 'About', href: '/about/' },
-    { id: 'advocate', label: 'Advocate', href: '/advocate/' },
-    { id: 'practice', label: 'Practice', href: '/practice/' },
+    { id: 'advocates', label: 'Advocates', href: '/advocates/' },
+    { id: 'practice', label: 'Practice Areas', href: '/practice/' },
+    { id: 'areas-served', label: 'Areas Served', href: '/areas-served/' },
     { id: 'office', label: 'Office', href: '/office/' },
     { id: 'contact', label: 'Contact', href: '/contact/' },
   ],
   footer: {
-    chamberName: 'Shirsath & Advocates',
-    chamberDesignation: "Advocates' Chambers",
-    location: 'Dhule, Maharashtra',
-    principalAdvocate: 'Adv. Chandan D. Shirsath',
-    navigationHeading: 'Chamber Directory',
+    organizationName: 'Shirsath & Associates',
+    organizationDesignation: 'Advocates & Legal Associates',
+    location: 'Maharashtra, India',
+    practiceSummary: 'Multi-district legal practice structured across a four-district framework.',
+    navigationHeading: 'Practice Directory',
     areasServedLinkLabel: 'Areas Served',
     declarationLinkLabel: 'Declaration',
     disclaimerNote:
-      'Informational chamber presence only. Formal professional declaration text is subject to final approval prior to production launch.',
-    copyrightOwner: 'Shirsath & Advocates',
+      'Informational website presence only. Formal professional declaration text is subject to final approval prior to production launch.',
+    copyrightOwner: 'Shirsath & Associates',
   },
   breadcrumbs: {
     ariaLabel: 'Breadcrumb',
     home: 'Home',
     about: 'About',
-    advocate: 'Advocate',
+    advocates: 'Advocates',
     practice: 'Practice',
+    areasServed: 'Areas Served',
     office: 'Office',
     contact: 'Contact',
     declaration: 'Declaration',
   },
   home: {
-    eyebrow: 'Legal Chamber · Dhule, Maharashtra',
-    title: 'Shirsath & Advocates',
-    subtitle: 'Adv. Chandan D. Shirsath',
-    chamberDesignation: "Advocates' Chambers",
-    chamberLocation: 'Dhule, Maharashtra',
+    eyebrow: 'Legal Practice · Multi-District Framework',
+    title: 'Shirsath & Associates',
+    subtitle: 'Advocates & Legal Practitioners',
+    organizationDesignation: 'Professional Legal Practice',
+    serviceScopeLabel: 'Four-District Framework · 4–5 Advocate Team Structure',
     factualDescription:
-      'An independent legal practice chamber in Dhule, Maharashtra, providing factual information regarding its principal advocate, areas of legal work, and chamber office.',
-    primaryCta: 'Principal Advocate Profile',
+      'An independent multi-district legal practice operating through a structured team of advocates across approved practice areas in Maharashtra.',
+    primaryCta: 'Legal Team & Advocates',
     secondaryCta: 'Areas of Practice',
-    introEyebrow: 'Chamber Overview',
+    introEyebrow: 'Organization Overview',
     introHeading: 'Measured representation grounded in statutory precision and procedural discipline.',
     introBody: [
-      'Shirsath & Advocates operates as a professional legal chamber in Dhule, Maharashtra, under the principal stewardship of Adv. Chandan D. Shirsath.',
-      'This website serves exclusively as an informational resource for litigants, institutions, and visitors seeking verified details regarding the chamber, its scope of practice, and office correspondence.',
+      'Shirsath & Associates functions as a coordinated legal practice structured around a four-district framework and a team model encompassing four to five advocate positions.',
+      'This website provides strictly factual information regarding the organization, its advocates, core areas of legal practice, district verification status, and official office correspondence.',
     ],
-    introLinkLabel: 'Read about the chamber',
-    particularsHeading: 'Professional Particulars',
+    introLinkLabel: 'About Shirsath & Associates',
+    particularsHeading: 'Organization Particulars',
     particulars: [
-      { label: 'Name', value: 'Adv. Chandan D. Shirsath' },
-      { label: 'Practice', value: 'Advocate' },
-      { label: 'Location', value: 'Dhule, Maharashtra' },
+      { label: 'Organization', value: 'Shirsath & Associates' },
+      { label: 'Practice Model', value: 'Team-based multi-district legal practice (4–5 advocate framework)' },
+      { label: 'Jurisdiction Framework', value: 'Four-district service model in Maharashtra (verification-gated)' },
+      { label: 'Languages', value: 'English & Marathi (subject to final confirmation)' },
       {
-        label: 'Languages',
-        value: 'English & Marathi (subject to final confirmation)',
+        label: 'Team Credentials',
+        value: 'Bar Council enrolment & degrees subject to verification',
       },
       {
-        label: 'Enrolment & Bar Council',
-        value: 'Pending final chamber verification',
-      },
-      {
-        label: 'Qualifications',
-        value: 'Pending final chamber verification',
+        label: 'Office Particulars',
+        value: 'Street address, timings & contact details pending final confirmation',
       },
     ],
-    advocateEyebrow: 'Principal Advocate',
-    advocateHeading: 'Adv. Chandan D. Shirsath',
-    advocateSummary:
-      'Principal Advocate at Shirsath & Advocates, Dhule, Maharashtra. Enrolment credentials, Bar Council particulars, and verified academic qualifications remain subject to final chamber confirmation on the advocate profile.',
-    advocateLinkLabel: 'View full advocate profile',
+    teamEyebrow: 'Legal Team',
+    teamHeading: 'Advocates & Professional Team',
+    teamSummary:
+      'Shirsath & Associates operates through a structured 4–5 advocate team framework covering verified legal work across approved districts. Individual profiles and enrolment credentials appear strictly upon formal verification.',
+    teamLinkLabel: 'View all advocates & team framework',
+    advocateLinkLabel: 'View principal advocate profile',
     practiceEyebrow: 'Practice Areas',
     practiceHeading: 'Areas of Legal Work',
     practiceDescription:
-      'Factual overview of the principal legal domains addressed by the chamber, outlining the nature of matters and professional services undertaken.',
+      'Factual overview of the principal legal domains addressed by the practice, outlining the nature of matters and professional services undertaken.',
     practiceViewAllLabel: 'Explore all practice areas',
     practiceItemLinkLabel: 'View scope',
-    officeEyebrow: 'Chamber Office',
-    officeHeading: 'Office in Dhule, Maharashtra',
-    officeSummary:
-      'Situated in Dhule, Maharashtra. Detailed chamber street address, verified contact particulars, and confirmed office hours are published in the office directory.',
+    coverageEyebrow: 'Multi-District Coverage & Office',
+    coverageHeading: 'Four-District Framework & Official Office',
+    coverageSummary:
+      'Service availability is structured across four designated districts in Maharashtra. Currently verified representation operates in Dhule District while Nashik, Pune, and Nandurbar remain under verification.',
     officeLinkLabel: 'Office information',
-    contactLinkLabel: 'Chamber enquiry',
+    contactLinkLabel: 'Official enquiry',
     faqEyebrow: 'General Information',
     faqHeading: 'Frequently Asked Questions',
     faqDescription:
-      'Factual answers regarding chamber scope, location, general document readiness, and the informational boundary of this website.',
+      'Factual answers regarding organization structure, district coverage, general document readiness, and the informational boundary of this website.',
     faqs: [
       {
-        question: 'What areas of practice are addressed by the Chambers?',
+        question: 'What areas of practice are addressed by Shirsath & Associates?',
         answer:
-          'The chamber handles civil litigation, criminal defence and procedural representation, family law matters, property documentation and disputes, legal drafting, and banking and finance matters in Dhule, Maharashtra.',
+          'The team addresses civil litigation, criminal defence and procedural representation, family law matters, property documentation and disputes, legal drafting, and banking and finance matters across verified jurisdictions.',
       },
       {
-        question: 'Where is the chamber office located?',
+        question: 'How is multi-district coverage structured and published?',
         answer:
-          'Shirsath & Advocates operates in Dhule, Maharashtra. Confirmed street address details, telephone number, and office hours remain pending final chamber verification before production publication.',
+          'Coverage is structured across a four-district framework (Dhule, Nashik, Pune, and Nandurbar). Currently only Dhule District carries active verified publication, while remaining districts await owner verification.',
       },
       {
-        question: 'How can I contact the Chambers?',
+        question: 'How can enquiries be addressed to the office?',
         answer:
-          'Written enquiries regarding general chamber particulars or office availability may be submitted through the Contact page, without attaching confidential or privileged case records prior to formal engagement.',
+          'Written enquiries regarding general practice information or appointment coordination may be submitted through the Contact page, without attaching confidential or privileged case records prior to formal engagement.',
       },
       {
         question: 'What general records are useful prior to an initial discussion?',
@@ -136,39 +136,59 @@ export const en: SiteContent = {
     declarationLinkLabel: 'Read declaration notice',
   },
   about: {
-    eyebrow: 'About the Chamber',
-    title: 'About Shirsath & Advocates',
-    lead: 'A factual overview of the chamber’s professional identity, structured approach to legal proceedings, and commitment to clear communication.',
+    eyebrow: 'About the Organization',
+    title: 'About Shirsath & Associates',
+    lead: 'Factual overview of Shirsath & Associates, our structured multi-district practice model, team of advocates, and commitment to clear procedural communication.',
     sections: [
       {
-        heading: 'Chamber Introduction',
+        heading: '1. Who We Are',
         paragraphs: [
-          'Shirsath & Advocates is a legal chamber based in Dhule, Maharashtra, led by Principal Advocate Adv. Chandan D. Shirsath.',
-          'The chamber maintains an orderly practice focused on civil litigation, criminal defence and representation, family matters, property documentation and disputes, legal drafting, and banking and financial matters.',
+          'Shirsath & Associates is a structured legal practice organized around a collaborative associates model rather than a single-practitioner presence.',
+          'Operating within Maharashtra, the practice combines statutory review, structured drafting, and courtroom advocacy across civil, criminal, family, property, legal drafting, and banking and financial domains.',
         ],
       },
       {
-        heading: 'Professional Approach',
+        heading: '2. Professional Approach',
         paragraphs: [
-          'Every matter is examined through careful review of factual records, statutory frameworks, and procedural timelines before determining the appropriate legal course.',
-          'Documentation, pleadings, and written opinions are prepared with clarity and restraint so clients understand the procedural posture of their matter without ambiguity.',
+          'Every matter is examined through careful scrutiny of factual records, applicable statutory frameworks, and procedural timelines prior to advising or preparing pleadings.',
+          'Written submissions, notices, and transactional instruments are drafted with clarity and restraint so parties understand procedural posture without ambiguity or speculative assurances.',
         ],
       },
       {
-        heading: 'Practice Philosophy',
+        heading: '3. Team of Advocates',
         paragraphs: [
-          'Legal representation requires candour regarding procedural risks, evidentiary requirements, and statutory remedies. The chamber avoids speculative assurances and confines every engagement to verifiable legal principles.',
+          'The organizational team model comprises four to five advocate positions led by Principal Advocate Adv. Chandan D. Shirsath alongside associate advocate slots.',
+          'In strict compliance with factual verification standards, additional associate names, academic credentials, and Bar Council enrolments are published on the Advocates directory only after owner verification.',
+        ],
+      },
+      {
+        heading: '4. Practice Areas',
+        paragraphs: [
+          'Legal representation covers Civil Law, Criminal Law, Family Law, Property Law, Legal Drafting, and Banking & Finance, with clear scope boundaries documented on each dedicated practice page.',
+        ],
+      },
+      {
+        heading: '5. Four-District Service Coverage',
+        paragraphs: [
+          'Geographic coverage is architected across a four-district planning framework comprising Dhule, Nashik, Pune, and Nandurbar Districts in Maharashtra.',
+          'Public representation claims apply exclusively to verified active districts—currently Dhule District—while pending regional districts remain transparently labeled until formal verification is complete.',
+        ],
+      },
+      {
+        heading: '6. Professional Standards',
+        paragraphs: [
+          'Shirsath & Associates adheres strictly to non-solicitation rules, verification-gated disclosure of particulars, confidentiality boundaries on correspondence, and transparent pending-approval notices.',
         ],
       },
     ],
-    identityHeading: 'Professional Identity',
+    identityHeading: 'Organization Identity',
     identityItems: [
-      { label: 'Chamber Name', value: 'Shirsath & Advocates' },
-      { label: 'Principal Advocate', value: 'Adv. Chandan D. Shirsath' },
-      { label: 'Location', value: 'Dhule, Maharashtra, India' },
+      { label: 'Organization Name', value: 'Shirsath & Associates' },
+      { label: 'Practice Structure', value: 'Multi-district legal practice (4–5 advocate team model)' },
+      { label: 'Principal Leadership', value: 'Adv. Chandan D. Shirsath' },
       {
-        label: 'Practice Structure',
-        value: 'Independent Legal Practice Chamber (Factual history pending chamber confirmation)',
+        label: 'Verified Active District',
+        value: 'Dhule District (Nashik, Pune & Nandurbar pending owner verification)',
       },
     ],
     disclaimerHeading: 'Declaration & Disclaimer',
@@ -176,65 +196,87 @@ export const en: SiteContent = {
       'The content on this page is informational only and does not create an advocate-client relationship or offer legal advice.',
     disclaimerLinkLabel: 'View full declaration page',
   },
+  team: {
+    eyebrow: 'Legal Team Registry',
+    title: 'Advocates & Professional Team',
+    lead: 'Factual overview of the Shirsath & Associates legal team structured across four to five advocate positions covering our approved practice areas and verified districts.',
+    overviewHeading: 'Team Structure & Verification Policy',
+    overviewParagraphs: [
+      'Shirsath & Associates is organized as a collaborative practice incorporating principal leadership and associate advocate positions across designated district jurisdictions and practice domains.',
+      'Individual advocate profiles, enrolment numbers, academic degrees, and photographs are published strictly after formal owner verification; unconfirmed team positions remain marked as pending verification.',
+    ],
+    activeMembersHeading: 'Published Advocate Profiles',
+    pendingMembersHeading: 'Associate & Team Positions Pending Verification',
+    pendingMembersNotice:
+      'In accordance with factual publication controls, associate names, Bar Council particulars, photographs, and individual profile pages are withheld until formally confirmed by the firm.',
+    pendingCredentialsLabel: 'Credentials & Enrolment Status',
+    pendingPositionDescription:
+      'Position included within the Shirsath & Associates multi-district practice framework; profile particulars pending final owner confirmation.',
+    viewProfileLabel: 'View verified profile',
+    coverageHeading: 'Verified Practice & District Attribution',
+    coverageDescription:
+      'Active representation across approved districts and practice categories reflects verified coverage entries only.',
+    backToTeamLabel: 'Back to all advocates',
+  },
   advocate: {
-    eyebrow: 'Principal Advocate',
+    eyebrow: 'Legal Team · Profile',
     pageTitle: 'Adv. Chandan D. Shirsath',
     pageLead:
-      'Factual professional profile and verified-pending credential registry for the Principal Advocate of Shirsath & Advocates, Dhule.',
+      'Factual professional profile and verification-gated credential registry within Shirsath & Associates.',
     name: 'Adv. Chandan D. Shirsath',
     designation: 'Principal Advocate',
-    chamber: 'Shirsath & Advocates',
-    location: 'Dhule, Maharashtra',
+    organization: 'Shirsath & Associates',
+    jurisdictionSummary: 'Verified District Coverage: Dhule, Maharashtra',
     enrolmentNumberLabel: 'Enrolment Number',
-    enrolmentNumberValue: 'Enrolment number pending final chamber verification prior to launch.',
+    enrolmentNumberValue: 'Enrolment number pending final verification prior to launch.',
     enrolmentDateLabel: 'Enrolment Date',
-    enrolmentDateValue: 'Enrolment date pending final chamber verification prior to launch.',
+    enrolmentDateValue: 'Enrolment date pending final verification prior to launch.',
     barCouncilLabel: 'Bar Council',
-    barCouncilValue: 'Bar Council registration particulars pending chamber confirmation.',
+    barCouncilValue: 'Bar Council registration particulars pending confirmation.',
     barAssociationLabel: 'Bar Association',
-    barAssociationValue: 'Bar Association membership details pending chamber confirmation.',
+    barAssociationValue: 'Bar Association membership details pending confirmation.',
     qualificationsLabel: 'Educational Qualifications',
     qualificationsValue:
-      'Verified academic and legal degrees will be published upon final chamber confirmation.',
+      'Verified academic and legal degrees will be published upon final confirmation.',
     llmStatusLabel: 'LL.M. Status',
-    llmStatusValue: 'LL.M. degree status pending final chamber confirmation.',
+    llmStatusValue: 'LL.M. degree status pending final confirmation.',
     languagesLabel: 'Working Languages',
-    languagesValue: 'English and Marathi (subject to final chamber confirmation).',
-    addressLabel: 'Professional Address',
+    languagesValue: 'English and Marathi (subject to final confirmation).',
+    addressLabel: 'Office Correspondence',
     addressValue:
-      'Dhule, Maharashtra (Specific chamber street address pending final confirmation prior to launch).',
+      'Official street address particulars remain pending final confirmation prior to publication.',
     practiceAreasLabel: 'Professional Practice Areas',
     verificationNote:
-      'Compliance Note: Unverified enrolment numbers, academic degrees, and association memberships are intentionally withheld pending formal verification by the Principal Advocate.',
+      'Compliance Note: Unverified enrolment numbers, academic degrees, and association memberships are intentionally withheld pending formal owner verification.',
     portraitSrc: '/images/advocate/advocate-placeholder.png',
-    portraitAlt: 'Shirsath & Advocates architectural frame placeholder for Adv. Chandan D. Shirsath portrait',
-    portraitCaption: 'Principal Advocate portrait to be supplied by the chamber.',
+    portraitAlt: 'Shirsath & Associates architectural frame placeholder for Adv. Chandan D. Shirsath portrait',
+    portraitCaption: 'Advocate portrait to be supplied prior to publication.',
     biographyHeading: 'Professional Profile',
     biographyParagraphs: [
-      'Adv. Chandan D. Shirsath serves as the Principal Advocate of Shirsath & Advocates in Dhule, Maharashtra.',
-      'The chamber undertakes advisory, drafting, and court representation work across civil, criminal, family, property, legal drafting, and banking and finance matters, grounded in statutory compliance and factual record review.',
+      'Adv. Chandan D. Shirsath serves as Principal Advocate at Shirsath & Associates.',
+      'Working within the team framework across verified district jurisdiction, the practice addresses civil, criminal, family, property, legal drafting, and banking and finance matters grounded in statutory compliance and factual record scrutiny.',
     ],
-    credentialsHeading: 'Credentials & Chamber Particulars',
+    credentialsHeading: 'Credentials & Practice Particulars',
     practiceLinkLabel: 'Review practice areas',
-    contactLinkLabel: 'Chamber correspondence',
+    contactLinkLabel: 'Official correspondence',
   },
   practice: {
     eyebrow: 'Practice Information',
     title: 'Areas of Practice',
-    lead: 'Practice information describing the nature of legal work undertaken by Shirsath & Advocates in Dhule, Maharashtra.',
+    lead: 'Factual overview of the legal domains and procedural services undertaken by Shirsath & Associates across verified jurisdictions.',
     complianceNote:
       'The categories below set out factual descriptions of legal domains and procedural services without promotional claims or outcome assurances.',
     scopeDisclaimer:
-      'Legal procedures, limitation periods, and statutory rules are subject to legislative amendment and judicial interpretation; all practice summaries are informational only and pending final chamber legal review.',
+      'Legal procedures, limitation periods, and statutory rules are subject to legislative amendment and judicial interpretation; all practice summaries are informational only and pending final legal review.',
     legalInfoHeading: 'Legal Information Scope',
     legalInfoNote:
-      'Detailed statutory notes or educational resources corresponding to individual practice areas are added only following factual verification and Principal Advocate approval.',
+      'Detailed statutory notes or educational resources corresponding to individual practice areas are added only following factual verification and owner approval.',
     overviewHeading: 'What This Area Involves',
     relatedHeading: 'Related Areas of Practice',
     backToAllLabel: 'All practice areas',
     detailLinkLabel: 'Read practice details',
-    advocateLinkLabel: 'Principal Advocate profile',
-    contactLinkLabel: 'Contact the chamber',
+    advocatesLinkLabel: 'Legal team & advocates',
+    contactLinkLabel: 'Contact Shirsath & Associates',
     areas: [
       {
         slug: 'civil-law',
@@ -270,9 +312,9 @@ export const en: SiteContent = {
         proceduralDisclaimer:
           'Note: Procedural steps and limitation periods vary by claim type and are subject to statutory amendment and verification.',
         relatedSlugs: ['property-law', 'legal-drafting', 'banking-finance'],
-        seoTitle: 'Civil Law Practice | Shirsath & Advocates, Dhule',
+        seoTitle: 'Civil Law Practice | Shirsath & Associates',
         seoDescription:
-          'Factual overview of civil litigation, suits, injunctions, and civil representation undertaken by Shirsath & Advocates in Dhule, Maharashtra.',
+          'Factual overview of civil litigation, suits, injunctions, and civil representation undertaken by Shirsath & Associates.',
       },
       {
         slug: 'criminal-law',
@@ -308,9 +350,9 @@ export const en: SiteContent = {
         proceduralDisclaimer:
           'Note: Procedural rules and penal provisions depend on offence classification and statutory amendments, and remain subject to formal legal verification.',
         relatedSlugs: ['civil-law', 'family-law', 'banking-finance'],
-        seoTitle: 'Criminal Law Practice | Shirsath & Advocates, Dhule',
+        seoTitle: 'Criminal Law Practice | Shirsath & Associates',
         seoDescription:
-          'Factual overview of criminal defence, bail applications, trials, and procedural representation at Shirsath & Advocates, Dhule.',
+          'Factual overview of criminal defence, bail applications, trials, and procedural representation at Shirsath & Associates.',
       },
       {
         slug: 'family-law',
@@ -346,9 +388,9 @@ export const en: SiteContent = {
         proceduralDisclaimer:
           'Note: Governing rules differ across personal laws and special family statutes and are subject to verification in individual matters.',
         relatedSlugs: ['civil-law', 'property-law', 'legal-drafting'],
-        seoTitle: 'Family Law Practice | Shirsath & Advocates, Dhule',
+        seoTitle: 'Family Law Practice | Shirsath & Associates',
         seoDescription:
-          'Factual overview of matrimonial, custody, maintenance, and family law representation at Shirsath & Advocates, Dhule.',
+          'Factual overview of matrimonial, custody, maintenance, and family law representation at Shirsath & Associates.',
       },
       {
         slug: 'property-law',
@@ -384,9 +426,9 @@ export const en: SiteContent = {
         proceduralDisclaimer:
           'Note: Scope of document scrutiny and registration-related work depends upon verified instructions and available public records; no specific historical search window is implied.',
         relatedSlugs: ['civil-law', 'legal-drafting', 'banking-finance'],
-        seoTitle: 'Property Law Practice | Shirsath & Advocates, Dhule',
+        seoTitle: 'Property Law Practice | Shirsath & Associates',
         seoDescription:
-          'Factual overview of property due diligence, title review, partition disputes, and property documentation at Shirsath & Advocates, Dhule.',
+          'Factual overview of property due diligence, title review, partition disputes, and property documentation at Shirsath & Associates.',
       },
       {
         slug: 'legal-drafting',
@@ -422,9 +464,9 @@ export const en: SiteContent = {
         proceduralDisclaimer:
           'Note: Inclusion of document categories describes general areas of drafting competence and does not imply automatic acceptance or preparation of every document type.',
         relatedSlugs: ['property-law', 'civil-law', 'banking-finance'],
-        seoTitle: 'Legal Drafting Services | Shirsath & Advocates, Dhule',
+        seoTitle: 'Legal Drafting Practice | Shirsath & Associates',
         seoDescription:
-          'Factual overview of agreements, legal notices, affidavits, declarations, correspondence, and property-related legal drafting at Shirsath & Advocates, Dhule.',
+          'Factual overview of agreements, legal notices, affidavits, declarations, correspondence, and property-related legal drafting at Shirsath & Associates.',
       },
       {
         slug: 'banking-finance',
@@ -460,41 +502,43 @@ export const en: SiteContent = {
         proceduralDisclaimer:
           'Note: Statutory timelines for negotiable instruments and financial recovery proceedings are strict and vary based on forum and enactment.',
         relatedSlugs: ['civil-law', 'criminal-law', 'legal-drafting'],
-        seoTitle: 'Banking & Finance Practice | Shirsath & Advocates, Dhule',
+        seoTitle: 'Banking & Finance Practice | Shirsath & Associates',
         seoDescription:
-          'Factual overview of negotiable instruments, recovery proceedings, and financial documentation at Shirsath & Advocates, Dhule.',
+          'Factual overview of negotiable instruments, recovery proceedings, and financial documentation at Shirsath & Associates.',
       },
     ],
   },
   office: {
-    eyebrow: 'Chamber Office',
-    title: 'Dhule Chamber Office',
-    lead: 'Official location and correspondence particulars for Shirsath & Advocates in Dhule, Maharashtra.',
-    name: 'Shirsath & Advocates',
-    location: 'Dhule, Maharashtra, India',
+    eyebrow: 'Official Office',
+    title: 'Office & Correspondence Particulars',
+    lead: 'Official office details, correspondence instructions, and multi-district verification boundary for Shirsath & Associates.',
+    name: 'Shirsath & Associates',
+    location: 'Maharashtra, India',
     addressLabel: 'Office Address',
     addressValue:
-      'Dhule, Maharashtra (Exact chamber street address and suite details to be updated upon final confirmation).',
+      'Office street address and suite details to be updated upon final owner confirmation.',
     phoneLabel: 'Telephone',
-    phoneValue: 'Chamber telephone number to be updated prior to publication.',
+    phoneValue: 'Office telephone number to be updated prior to publication.',
     emailLabel: 'Electronic Mail',
-    emailValue: 'Official chamber email to be updated prior to publication.',
+    emailValue: 'Official office email to be updated prior to publication.',
     timingsLabel: 'Office Timings',
     timingsValue: 'Office timings to be confirmed prior to publication.',
-    mapHeading: 'Geographic Location',
+    mapHeading: 'Location & Jurisdiction Boundary',
     mapDescription:
-      'The chamber operates from Dhule, Maharashtra. An exact street-level map pin will be published once the chamber street address is confirmed.',
-    mapLinkLabel: 'View Dhule, Maharashtra on Google Maps',
-    mapUrl: SITE_CONFIG.googleMapsUrl,
+      'An exact street-level map reference will be published once official office address particulars are verified. Coverage across multiple districts does not imply separate physical branch offices in every covered district.',
+    mapLinkLabel: 'View Office Location on Map',
+    mapUrl: SITE_CONFIG.googleMapsUrl || null,
     imageSrc: '/images/office/office-placeholder.png',
-    imageAlt: 'Shirsath & Advocates chamber placeholder graphic for Dhule, Maharashtra',
-    imageCaption: 'Chamber office photography to be supplied prior to launch.',
+    imageAlt: 'Shirsath & Associates architectural placeholder graphic pending verified office photography',
+    imageCaption: 'Office photography to be supplied prior to launch.',
     verificationNotice:
-      'Placeholder Notice: Street address, direct telephone number, official email, and office timings remain marked for verification and will be updated before production release.',
+      'Placeholder Notice: Street address, direct telephone number, official email, and office timings remain marked for verification and will be updated prior to production release.',
     detailsHeading: 'Office Particulars',
-    directionsLabel: 'Directions & Proximity',
+    directionsLabel: 'Jurisdiction Coverage & Appointments',
     directionsValue:
-      'Specific street directions and court-precinct landmarks in Dhule will be published once the chamber street address is confirmed.',
+      'Physical consultations and record reviews are coordinated strictly per confirmed office particulars once verified.',
+    multiDistrictOfficeNote:
+      'Important Notice: Shirsath & Associates coordinates a four-district planning framework; listing a district under service coverage does not represent a verified branch office in that district.',
     declarationHeading: 'Professional Declaration',
     declarationSummary:
       'Viewing office information or initiating contact does not establish an advocate-client relationship.',
@@ -502,14 +546,14 @@ export const en: SiteContent = {
     contactLinkLabel: 'Send a written enquiry',
   },
   contact: {
-    eyebrow: 'Chamber Correspondence',
-    title: 'Contact Shirsath & Advocates',
-    lead: 'Submit a factual written enquiry to the chamber. Please refrain from transmitting confidential or privileged case details prior to formal engagement.',
+    eyebrow: 'Official Correspondence',
+    title: 'Contact Shirsath & Associates',
+    lead: 'Submit a factual written enquiry to Shirsath & Associates. Please refrain from transmitting confidential or privileged case details prior to formal engagement.',
     formHeading: 'Written Enquiry Form',
-    detailsHeading: 'Chamber Particulars',
-    officeMapLinkLabel: 'Office location & directions',
+    detailsHeading: 'Office Particulars',
+    officeMapLinkLabel: 'Office particulars & verification status',
     declarationReminder:
-      'Submitting this form does not create an advocate-client relationship, nor does it guarantee immediate response or legal representation.',
+      'Submitting this form does not create an advocate-client relationship. Please do not include confidential or highly sensitive information.',
     declarationLinkLabel: 'Review professional declaration',
     fields: {
       name: 'Full Name',
@@ -531,12 +575,12 @@ export const en: SiteContent = {
       consent:
         'I acknowledge that this website provides factual information only, that submitting an enquiry does not establish an advocate-client relationship, and that I have avoided including confidential case details.',
       confidentialityNotice:
-        'Important Notice: Do not include confidential legal information, sensitive personal identification numbers, or privileged case records in this form.',
+        'Important Notice: Submitting this form does not create an advocate-client relationship. Please do not include confidential or highly sensitive information.',
       submit: 'Submit Enquiry',
       submitting: 'Submitting Enquiry…',
       successTitle: 'Enquiry Received',
       successMessage:
-        'Thank you for contacting Shirsath & Advocates. Your enquiry has been recorded and an acknowledgement has been dispatched to your email address.',
+        'Thank you for contacting Shirsath & Associates. Your enquiry has been recorded and an acknowledgement has been dispatched to your email address.',
       errorTitle: 'Unable to Submit Enquiry',
       errorFallback:
         'Your enquiry could not be processed at this moment. Please check your details and try again later.',
@@ -544,14 +588,14 @@ export const en: SiteContent = {
   },
   entryDisclaimer: {
     eyebrow: 'Professional Notice',
-    chamberSubtitle: "Advocates' Chambers · Dhule, Maharashtra",
+    organizationSubtitle: 'Advocates & Legal Associates · Maharashtra',
     title: 'Informational Notice & Professional Declaration',
     noticeParagraphs: [
-      'This website is intended to provide general factual information about Shirsath & Advocates and Adv. Chandan D. Shirsath in Dhule, Maharashtra, without solicitation or advertisement.',
+      'This website is intended to provide general factual information about Shirsath & Associates and its advocates without solicitation or advertisement.',
       'The information available on this website does not constitute legal advice and accessing or using this website does not create an advocate-client relationship.',
     ],
     provisionalNotice:
-      'Provisional Notice: Formal professional declaration wording remains subject to final approval by Adv. Chandan D. Shirsath prior to production launch.',
+      'Provisional Notice: Formal professional declaration wording remains subject to final owner approval prior to production launch.',
     readDeclarationLabel: 'Read full declaration',
     checkboxLabel: 'I have read and understood this notice and wish to proceed.',
     validationError:
@@ -560,7 +604,7 @@ export const en: SiteContent = {
     declineLabel: 'Decline & Exit',
     declinedHeading: 'Access Declined',
     declinedBody:
-      'You have elected not to proceed to the informational website of Shirsath & Advocates, Dhule.',
+      'You have elected not to proceed to the informational website of Shirsath & Associates.',
     declinedInstruction:
       'You may close this browser tab, navigate back to your previous page, or review the professional notice again below.',
     reopenNoticeLabel: 'Review Professional Notice',
@@ -568,40 +612,40 @@ export const en: SiteContent = {
   },
   quickContact: {
     pillLabel: 'Quick Contact',
-    modalTitle: 'Quick Contact',
+    modalTitle: 'Contact Shirsath & Associates',
     closeLabel: 'Close quick contact panel',
-    locationLabel: 'Location',
+    locationLabel: 'District Context',
     practiceLabel: 'Practice Area',
-    generalPracticeFallback: 'Chamber Legal Practice',
-    advocateLabel: 'Verified Advocate',
-    pendingCoverageLabel: 'Advocate coverage verification pending for this location.',
-    callLabel: 'Call Chamber',
-    emailLabel: 'Email Chamber',
+    generalPracticeFallback: 'Multi-District Legal Practice',
+    advocateLabel: 'Verified Team Coverage',
+    pendingCoverageLabel: 'Advocate coverage verification pending for this district.',
+    callLabel: 'Call Office',
+    emailLabel: 'Email Office',
     contactFormLabel: 'Contact Form',
     notice:
       'Submitting this form does not create an advocate-client relationship. Please do not include confidential or highly sensitive information.',
     channelsPendingNote:
-      'Direct tel: and mailto: options appear once chamber phone and email particulars are confirmed.',
+      'Direct tel: and mailto: channels appear once official office phone and email particulars are confirmed.',
   },
   declaration: {
     eyebrow: 'Regulatory & Informational Notice',
     title: 'Professional Declaration & Disclaimer',
-    lead: 'Provisional informational declaration awaiting final legal text approval by Adv. Chandan D. Shirsath prior to production launch.',
-    approvalBannerHeading: 'Draft Notice — Pending Final Chamber Approval',
+    lead: 'Provisional informational declaration awaiting final legal text approval prior to production launch.',
+    approvalBannerHeading: 'Pending Review — Final Owner Declaration Text Awaited',
     approvalBannerBody:
-      'Per chamber compliance policy, the final binding Bar Council / professional declaration text must be supplied and approved by the Principal Advocate prior to production publication. The summary below states only the factual informational boundaries of this V1 build.',
+      'Per compliance policy, the final binding Bar Council / professional declaration wording must be supplied and approved before production publication. The summary below states only the factual informational boundaries of this build.',
     statements: [
       {
         heading: '1. No Solicitation or Advertisement',
-        body: 'This website is intended solely to furnish factual information about Shirsath & Advocates and Adv. Chandan D. Shirsath in Dhule, Maharashtra. Nothing on this website should be construed as solicitation, invitation, or advertisement of legal services.',
+        body: 'This website is intended solely to furnish factual information about Shirsath & Associates and its advocates. Nothing on this website should be construed as solicitation, invitation, or advertisement of legal services.',
       },
       {
         heading: '2. Informational Purpose Only',
-        body: 'Materials describing legal practice areas are general, factual overviews of the nature of legal work undertaken by the chamber and do not constitute formal legal advice or legal opinion.',
+        body: 'Materials describing legal practice areas and district verification status are general factual overviews and do not constitute formal legal advice or legal opinion.',
       },
       {
         heading: '3. No Advocate-Client Relationship',
-        body: 'Accessing this website or submitting an enquiry through the contact page does not create an advocate-client relationship between the visitor and Shirsath & Advocates or Adv. Chandan D. Shirsath.',
+        body: 'Accessing this website or submitting an enquiry through the contact page does not create an advocate-client relationship between the visitor and Shirsath & Associates or any advocate.',
       },
       {
         heading: '4. Confidentiality Caution',
@@ -614,50 +658,55 @@ export const en: SiteContent = {
     eyebrow: '404 · Page Not Found',
     title: 'The requested page could not be located.',
     description:
-      'The link you followed may have moved or does not correspond to a published page within Shirsath & Advocates.',
+      'The link you followed may have moved or does not correspond to a published page within Shirsath & Associates.',
     homeLabel: 'Return to Home',
     practiceLabel: 'Areas of Practice',
-    contactLabel: 'Contact Chamber',
+    contactLabel: 'Contact Office',
   },
   seo: {
-    defaultTitle: 'Shirsath & Advocates | Dhule, Maharashtra',
+    defaultTitle: 'Shirsath & Associates | Advocates & Legal Practice',
     defaultDescription:
-      'Factual legal chamber website for Shirsath & Advocates and Principal Advocate Adv. Chandan D. Shirsath in Dhule, Maharashtra.',
+      'Official informational website for Shirsath & Associates, detailing its team of advocates, six practice areas, and four-district service framework in Maharashtra.',
     pages: {
       home: {
-        title: 'Shirsath & Advocates | Dhule, Maharashtra',
+        title: 'Shirsath & Associates | Advocates & Legal Practice',
         description:
-          'Official informational website of Shirsath & Advocates, led by Principal Advocate Adv. Chandan D. Shirsath in Dhule, Maharashtra.',
+          'Official informational website for Shirsath & Associates, presenting verified legal team particulars, six practice domains, and four-district framework coverage.',
       },
       about: {
-        title: 'About the Chamber | Shirsath & Advocates',
+        title: 'About | Shirsath & Associates',
         description:
-          'Overview of Shirsath & Advocates, professional approach, and legal practice philosophy in Dhule, Maharashtra.',
+          'Overview of Shirsath & Associates, team of advocates, professional approach, multi-district coverage model, and standards.',
       },
-      advocate: {
-        title: 'Adv. Chandan D. Shirsath | Shirsath & Advocates',
+      advocates: {
+        title: 'Advocates & Legal Team | Shirsath & Associates',
         description:
-          'Principal Advocate profile of Adv. Chandan D. Shirsath at Shirsath & Advocates, Dhule, Maharashtra.',
+          'Team directory for Shirsath & Associates covering verified advocate profiles, associate positions pending verification, and practice coverage.',
+      },
+      advocateProfile: {
+        title: 'Adv. Chandan D. Shirsath | Shirsath & Associates',
+        description:
+          'Principal Advocate profile of Adv. Chandan D. Shirsath within the Shirsath & Associates legal team.',
       },
       practice: {
-        title: 'Areas of Practice | Shirsath & Advocates',
+        title: 'Practice Areas | Shirsath & Associates',
         description:
-          'Factual overview of Civil Law, Criminal Law, Family Law, Property Law, Legal Drafting, and Banking & Finance at Shirsath & Advocates.',
+          'Factual overview of Civil Law, Criminal Law, Family Law, Property Law, Legal Drafting, and Banking & Finance at Shirsath & Associates.',
       },
       office: {
-        title: 'Shirsath & Advocates | Office in Dhule',
+        title: 'Office | Shirsath & Associates',
         description:
-          'Dhule office location notice, map reference, correspondence channels, and pending street and timing particulars for Shirsath & Advocates.',
+          'Official office status, verification notice, and correspondence guidelines for Shirsath & Associates.',
       },
       contact: {
-        title: 'Contact | Shirsath & Advocates',
+        title: 'Contact | Shirsath & Associates',
         description:
-          'Submit a written chamber enquiry and review correspondence instructions and office particulars for Shirsath & Advocates in Dhule, Maharashtra.',
+          'Submit a written enquiry and review official correspondence rules for Shirsath & Associates.',
       },
       declaration: {
-        title: 'Professional Declaration | Shirsath & Advocates',
+        title: 'Professional Declaration | Shirsath & Associates',
         description:
-          'Statutory declaration and informational boundary notice confirming no legal solicitation or advocate-client relationship by Shirsath & Advocates.',
+          'Statutory declaration and informational boundary notice confirming no legal solicitation or advocate-client relationship by Shirsath & Associates.',
       },
     },
   },

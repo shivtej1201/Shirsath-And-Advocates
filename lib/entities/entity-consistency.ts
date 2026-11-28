@@ -43,9 +43,9 @@ const NON_CANONICAL_DRIFT_VARIANTS = new Map<string, EntityNameVariantClass>([
   [SITE_CONFIG.siteName, 'canonical'],
   [SITE_CONFIG.siteNameMr, 'canonical'],
   ['Chandan D. Shirsath', 'acceptable_contextual'],
-  [`${SITE_CONFIG.siteName}, ${SITE_CONFIG.city}`, 'acceptable_contextual'],
   ['Advocate Chandan D. Shirsath', 'needs_correction'],
   ['Advocate Chandan Shirsath', 'needs_correction'],
+  ['Shirsath & Advocates', 'needs_correction'],
   ['Shirsath and Advocates', 'needs_correction'],
   ['Shirsath Advocates', 'needs_correction'],
 ]);
@@ -59,7 +59,10 @@ export function classifyEntityNameVariant(variant: string): EntityNameVariantCla
   if (explicit) {
     return explicit;
   }
-  if (/advocate\s+chandan/i.test(trimmed) || /shirsath\s+and\s+advocates/i.test(trimmed)) {
+  if (
+    /advocate\s+chandan/i.test(trimmed) ||
+    /shirsath\s*(?:&|and)?\s*advocates/i.test(trimmed)
+  ) {
     return 'needs_correction';
   }
   return 'acceptable_contextual';
@@ -88,7 +91,7 @@ function collectUrlStrings(value: unknown, out: string[] = []): string[] {
 
 /**
  * Validates that a page's rendered JSON-LD nodes conform strictly to the
- * canonical entity model, regional approval gates, and production-origin rules.
+ * Shirsath & Associates canonical entity model, regional approval gates, and production-origin rules.
  */
 export function validatePageEntityConsistency(
   input: PageEntityAuditInput
@@ -122,13 +125,13 @@ export function validatePageEntityConsistency(
     .filter((d) => !d.isIndexable)
     .map((d) => d.name.toLowerCase());
   const pendingSlugs = model.pendingLocationSlugs;
-  const approvedServiceTitles = new Set<string>(
-    [
-      ...getContent('en').practice.areas.map((a) => a.title.toLowerCase()),
-      ...getContent('mr').practice.areas.map((a) => a.title.toLowerCase()),
-      ...content.practice.areas.map((a) => `${a.title} — ${model.verifiedLocations[0]?.name ?? 'Dhule'}`.toLowerCase()),
-    ]
-  );
+  const approvedServiceTitles = new Set<string>([
+    ...getContent('en').practice.areas.map((a) => a.title.toLowerCase()),
+    ...getContent('mr').practice.areas.map((a) => a.title.toLowerCase()),
+    ...content.practice.areas.flatMap((a) =>
+      model.verifiedLocations.map((loc) => `${a.title} — ${loc.name}`.toLowerCase())
+    ),
+  ]);
 
   const serializedGraph = JSON.stringify(jsonLdNodes);
 
@@ -170,6 +173,11 @@ export function validatePageEntityConsistency(
     }
   }
 
+  const validTeamIds = new Set(model.team.map((m) => m.id));
+  const validTeamNames = new Set(
+    model.team.flatMap((m) => [m.canonicalNameEn, m.canonicalNameMr, m.name])
+  );
+
   let hasWebPage = false;
 
   for (const node of jsonLdNodes) {
@@ -198,7 +206,10 @@ export function validatePageEntityConsistency(
       }
       const existing = seenIds.get(nodeId);
       const nodeName = typeof node.name === 'string' ? node.name : undefined;
-      if (existing && (existing.type !== typeVal || (nodeName && existing.name && existing.name !== nodeName))) {
+      if (
+        existing &&
+        (existing.type !== typeVal || (nodeName && existing.name && existing.name !== nodeName))
+      ) {
         issues.push({
           code: 'DUPLICATE_CONFLICTING_ENTITY_ID',
           severity: 'critical',
@@ -261,23 +272,20 @@ export function validatePageEntityConsistency(
     }
 
     if (typeVal === 'Person') {
-      if (nodeId !== ids.person) {
+      if (!nodeId || !validTeamIds.has(nodeId)) {
         issues.push({
           code: 'PERSON_ID_DRIFT',
           severity: 'critical',
           routePath,
-          message: `Person @id "${String(nodeId)}" drifted from canonical "${ids.person}".`,
+          message: `Person @id "${String(nodeId)}" is not a published canonical team member ID.`,
         });
       }
-      if (
-        node.name !== model.person.canonicalNameEn &&
-        node.name !== model.person.canonicalNameMr
-      ) {
+      if (typeof node.name !== 'string' || !validTeamNames.has(node.name)) {
         issues.push({
           code: 'PERSON_NAME_DRIFT',
           severity: 'critical',
           routePath,
-          message: `Person name "${String(node.name)}" does not match approved identity.`,
+          message: `Person name "${String(node.name)}" does not match approved team identity.`,
         });
       }
       if (Array.isArray(node.knowsAbout)) {
@@ -311,7 +319,7 @@ export function validatePageEntityConsistency(
           code: 'ORGANIZATION_NAME_DRIFT',
           severity: 'critical',
           routePath,
-          message: `Organization name "${String(node.name)}" drifted from canonical identity.`,
+          message: `Organization name "${String(node.name)}" drifted from Shirsath & Associates.`,
         });
       }
     }
@@ -337,12 +345,12 @@ export function validatePageEntityConsistency(
           });
         }
       }
-      if (!/(?:dhule|धुळे)/i.test(areaServedText)) {
+      if (model.verifiedLocations.length > 0 && !/(?:dhule|धुळे)/i.test(areaServedText)) {
         issues.push({
-          code: 'MISSING_DHULE_IN_AREA_SERVED',
+          code: 'MISSING_VERIFIED_DISTRICT_IN_AREA_SERVED',
           severity: 'critical',
           routePath,
-          message: `${typeVal} areaServed must resolve strictly to verified Dhule jurisdiction.`,
+          message: `${typeVal} areaServed must resolve strictly to verified district jurisdiction.`,
         });
       }
 

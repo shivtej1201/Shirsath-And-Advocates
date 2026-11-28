@@ -25,7 +25,7 @@ export function ContactAdminEmail({
     <html lang="en">
       <head>
         <meta charSet="utf-8" />
-        <title>New website enquiry — Shirsath &amp; Advocates</title>
+        <title>New website enquiry — Shirsath &amp; Associates</title>
       </head>
       <body
         style={{
@@ -68,7 +68,7 @@ export function ContactAdminEmail({
                     marginBottom: '6px',
                   }}
                 >
-                  Shirsath &amp; Advocates · Dhule
+                  Shirsath &amp; Associates · Legal Practice &amp; Associates
                 </div>
                 <h1 style={{ margin: 0, fontSize: '24px', fontWeight: 500 }}>
                   New website enquiry

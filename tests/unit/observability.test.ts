@@ -120,7 +120,7 @@ describe('US-09 Observability, request IDs, PII redaction, and health endpoints'
     expect(JSON.stringify(notReadyJson)).not.toContain('RESEND_API_KEY');
 
     process.env.RESEND_API_KEY = 're_mock_ready';
-    process.env.CONTACT_EMAIL = 'chamber@example.in';
+    process.env.CONTACT_EMAIL = 'office@example.in';
     process.env.CONTACT_FROM_EMAIL = 'no-reply@example.in';
 
     const readyRes = await readyGet(new Request('http://localhost:3000/api/ready'));
@@ -129,6 +129,6 @@ describe('US-09 Observability, request IDs, PII redaction, and health endpoints'
     expect(readyJson.ok).toBe(true);
     expect(readyJson.status).toBe('ready');
     expect(JSON.stringify(readyJson)).not.toContain('re_mock_ready');
-    expect(JSON.stringify(readyJson)).not.toContain('chamber@example.in');
+    expect(JSON.stringify(readyJson)).not.toContain('office@example.in');
   });
 });

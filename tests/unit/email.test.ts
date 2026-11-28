@@ -47,7 +47,7 @@ describe('Contact email templates and delivery', () => {
     expect(adminHtml).not.toContain('<script>bad()</script>');
 
     expect(acknowledgementHtml).toContain(
-      'Thank you for contacting Shirsath &amp; Advocates.'
+      'Thank you for contacting Shirsath &amp; Associates.'
     );
     expect(acknowledgementHtml).toContain('Your message has been received.');
   });
@@ -68,14 +68,14 @@ describe('Contact email templates and delivery', () => {
       '2026-11-26T15:30:00.000Z'
     );
 
-    expect(acknowledgementHtml).toContain('शिरसाठ अँड अ‍ॅडव्होकेट्स');
+    expect(acknowledgementHtml).toContain('शिरसाठ अँड असोसिएट्स');
     expect(acknowledgementHtml).toContain('आपला संदेश प्राप्त झाला आहे.');
   });
 
   it('dispatches admin notification with replyTo and visitor acknowledgement via Resend', async () => {
     process.env.RESEND_API_KEY = 're_test_key';
-    process.env.CONTACT_EMAIL = 'chamber@example.in';
-    process.env.CONTACT_FROM_EMAIL = 'Shirsath & Advocates <no-reply@example.in>';
+    process.env.CONTACT_EMAIL = 'office@example.in';
+    process.env.CONTACT_FROM_EMAIL = 'Shirsath & Associates <no-reply@example.in>';
 
     sendMock
       .mockResolvedValueOnce({ data: { id: 'adm_1' }, error: null })
@@ -87,7 +87,7 @@ describe('Contact email templates and delivery', () => {
       phone: '+91 98230 12345',
       subject: 'Office hours enquiry',
       preferredLanguage: 'en',
-      message: 'Seeking chamber correspondence address and office timings.',
+      message: 'Seeking office correspondence address and office timings.',
       consent: true,
       honeypot: '',
       locale: 'en',
@@ -96,12 +96,12 @@ describe('Contact email templates and delivery', () => {
     expect(result).toEqual({ adminId: 'adm_1', acknowledgementId: 'ack_1' });
     expect(sendMock).toHaveBeenCalledTimes(2);
     expect(sendMock.mock.calls[0][0]).toMatchObject({
-      from: 'Shirsath & Advocates <no-reply@example.in>',
-      to: 'chamber@example.in',
+      from: 'Shirsath & Associates <no-reply@example.in>',
+      to: 'office@example.in',
       replyTo: 'visitor@example.com',
     });
     expect(sendMock.mock.calls[1][0]).toMatchObject({
-      from: 'Shirsath & Advocates <no-reply@example.in>',
+      from: 'Shirsath & Associates <no-reply@example.in>',
       to: 'visitor@example.com',
     });
   });
@@ -115,7 +115,7 @@ describe('Contact email templates and delivery', () => {
         phone: '+91 98230 12345',
         subject: '',
         preferredLanguage: 'en',
-        message: 'General query about chamber timings.',
+        message: 'General query about office timings.',
         consent: true,
         honeypot: '',
         locale: 'en',
@@ -123,7 +123,7 @@ describe('Contact email templates and delivery', () => {
     ).rejects.toBeInstanceOf(EmailConfigurationError);
 
     process.env.RESEND_API_KEY = 're_test_key';
-    process.env.CONTACT_EMAIL = 'chamber@example.in';
+    process.env.CONTACT_EMAIL = 'office@example.in';
     process.env.CONTACT_FROM_EMAIL = 'no-reply@example.in';
     sendMock.mockResolvedValueOnce({ data: null, error: { message: 'provider down' } });
 
@@ -134,7 +134,7 @@ describe('Contact email templates and delivery', () => {
         phone: '+91 98230 12345',
         subject: '',
         preferredLanguage: 'en',
-        message: 'General query about chamber timings.',
+        message: 'General query about office timings.',
         consent: true,
         honeypot: '',
         locale: 'en',
@@ -150,7 +150,7 @@ describe('Contact email templates and delivery', () => {
           phone: '+91 98230 12345',
           subject: '',
           preferredLanguage: 'en',
-          message: 'General query about chamber timings.',
+          message: 'General query about office timings.',
           consent: true,
           honeypot: '',
           locale: 'en',

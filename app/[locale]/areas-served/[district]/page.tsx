@@ -8,6 +8,7 @@ import { buildNotFoundMetadata, buildPageMetadata } from '@/lib/seo';
 import { getVerifiedAdvocatesForCoverage } from '@/lib/advocate-directory';
 import {
   getAllDistrictSlugs,
+  getAllDistricts,
   getAreasServedCopy,
   getDistrictBySlug,
 } from '@/lib/location-directory';
@@ -71,6 +72,8 @@ export default async function DistrictHubPage({
 
   const content = getContent(locale);
   const copy = getAreasServedCopy(locale);
+  const allDistricts = getAllDistricts(locale);
+  const relatedDistricts = allDistricts.filter((d) => d.slug !== district.slug);
   const verifiedAdvocates = getVerifiedAdvocatesForCoverage({
     locale,
     districtSlug: district.slug,
@@ -170,7 +173,7 @@ export default async function DistrictHubPage({
                   {district.judicialContext}
                 </p>
                 <p className="mt-4 max-w-[65ch] border-l-2 border-gold py-1 pl-4 font-sans text-xs leading-relaxed text-muted">
-                  {copy.chamberOfficeNote}
+                  {copy.officeRelationNote}
                 </p>
               </article>
 
@@ -209,6 +212,29 @@ export default async function DistrictHubPage({
               ) : null}
 
               <article>
+                <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
+                  {content.practice.title}
+                </h2>
+                <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
+                <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+                  {content.practice.areas.map((area) => (
+                    <li key={area.slug}>
+                      <Link
+                        href={localizedPath(locale, `practice/${area.slug}`)}
+                        className="group flex min-h-[44px] items-center justify-between border border-charcoal/14 px-4 py-2.5 font-sans text-sm font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                      >
+                        <span>{area.title}</span>
+                        <ArrowRight
+                          aria-hidden="true"
+                          className="h-4 w-4 shrink-0 text-gold-accessible transition-transform group-hover:translate-x-0.5"
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+
+              <article>
                 <h2 className="font-serif text-2xl font-medium text-charcoal">
                   {copy.talukasHeading}
                 </h2>
@@ -232,13 +258,32 @@ export default async function DistrictHubPage({
                   ))}
                 </ul>
               </article>
+
+              <article>
+                <h2 className="font-serif text-2xl font-medium text-charcoal">
+                  {copy.relatedDistrictsHeading}
+                </h2>
+                <ul className="mt-4 divide-y divide-charcoal/12 border-y border-charcoal/12">
+                  {relatedDistricts.map((other) => (
+                    <li
+                      key={other.slug}
+                      className="flex flex-wrap items-center justify-between gap-2 py-3 font-sans text-sm"
+                    >
+                      <span className="font-medium text-charcoal">
+                        {other.name}, {other.stateName}
+                      </span>
+                      <span className="text-xs text-muted">{copy.plannedStatusLabel}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
             </div>
 
             <aside className="space-y-8 lg:col-span-4">
               {verifiedAdvocates.length > 0 ? (
                 <section aria-labelledby="district-advocate-heading">
                   <h2 id="district-advocate-heading" className="sr-only">
-                    {content.home.advocateEyebrow}
+                    {copy.advocatesHeading}
                   </h2>
                   {verifiedAdvocates.map((advProfile) => (
                     <AdvocateCoverageCard
@@ -253,11 +298,31 @@ export default async function DistrictHubPage({
                 </section>
               ) : null}
 
-              <div className="border-t border-charcoal/14 pt-6">
+              <div className="flex flex-col gap-3 border-t border-charcoal/14 pt-6">
+                <LinkButton href={localizedPath(locale, 'contact')} variant="primary">
+                  {content.home.contactLinkLabel}
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </LinkButton>
+                <LinkButton href={localizedPath(locale, 'advocates')} variant="secondary">
+                  {content.home.teamLinkLabel}
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </LinkButton>
                 <LinkButton href={localizedPath(locale, 'office')} variant="secondary">
                   {content.home.officeLinkLabel}
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </LinkButton>
+                <Link
+                  href={areasPath}
+                  className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                >
+                  {copy.breadcrumbLabel}
+                </Link>
+                <Link
+                  href={localizedPath(locale, 'declaration')}
+                  className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 hover:decoration-charcoal"
+                >
+                  {content.footer.declarationLinkLabel}
+                </Link>
               </div>
             </aside>
           </div>

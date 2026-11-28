@@ -10,7 +10,7 @@ interface HeroProps {
 }
 
 export function Hero({ content }: HeroProps) {
-  const { locale, home, brand } = content;
+  const { locale, home, brand, team } = content;
 
   return (
     <section className="relative overflow-hidden border-b border-gold/25 bg-charcoal text-ivory">
@@ -31,7 +31,7 @@ export function Hero({ content }: HeroProps) {
               {home.subtitle}
             </p>
             <p className="hero-rise hero-rise-delay-3 mt-3 font-sans text-xs uppercase tracking-[0.2em] text-ivory/80">
-              {home.chamberDesignation} · {home.chamberLocation}
+              {home.organizationDesignation} · {home.serviceScopeLabel}
             </p>
             <p className="hero-rise hero-rise-delay-3 mt-2 font-sans text-xs leading-relaxed text-gold">
               {content.practice.areas.map((area) => area.title).join(' · ')}
@@ -41,7 +41,7 @@ export function Hero({ content }: HeroProps) {
               {home.factualDescription}
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <LinkButton href={localizedPath(locale, 'advocate')} variant="light">
+              <LinkButton href={localizedPath(locale, 'advocates')} variant="light">
                 {home.primaryCta}
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </LinkButton>
@@ -68,15 +68,15 @@ export function Hero({ content }: HeroProps) {
               </div>
               <div className="border-t border-ivory/12 pt-5">
                 <dt className="text-[11px] uppercase tracking-[0.22em] text-ivory/75">
-                  {content.advocate.eyebrow}
+                  {team.eyebrow}
                 </dt>
                 <dd className="mt-1 text-sm text-ivory/95">
-                  {brand.principalAdvocate}
+                  {home.teamHeading}
                 </dd>
               </div>
               <div>
                 <dt className="text-[11px] uppercase tracking-[0.22em] text-ivory/75">
-                  {content.office.eyebrow}
+                  {content.breadcrumbs.areasServed}
                 </dt>
                 <dd className="mt-1 text-sm text-ivory/95">{brand.location}</dd>
               </div>

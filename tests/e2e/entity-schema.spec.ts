@@ -54,7 +54,7 @@ test.describe('US-07 GEO / Entity / Knowledge-Graph JSON-LD Verification', () =>
   }) => {
     test.skip(isMobile, 'Desktop per-route semantic graph verification');
 
-    await page.goto('/advocate/');
+    await page.goto('/advocates/chandan-shirsath/');
     const advNodes = (
       await page.locator('script[type="application/ld+json"]').allTextContents()
     ).flatMap((r) => JSON.parse(r));

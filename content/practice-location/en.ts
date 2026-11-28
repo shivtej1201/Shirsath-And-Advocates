@@ -47,15 +47,15 @@ export const practiceLocationEn: PracticeLocationBundle = {
       'Requested practice and regional coverage has not yet been approved for publication. Active representation details are published only after verification.',
     pendingNoticeHeading: 'Verification Pending — Not Active Service Coverage',
     pendingNoticeBody:
-      'In accordance with factual publication standards, no advocate affiliation, regional office, or active representation claim is asserted for this district until formal verification is complete.',
+      'In accordance with factual publication standards, no advocate affiliation, branch office, or active representation claim is asserted for this district until formal verification is complete.',
     returnAreasLabel: 'View Areas Served Registry',
     returnPracticeLabel: 'View Approved Practice Areas',
-    relatedHeading: 'Related Practice Coverage in Jurisdiction',
+    relatedHeading: 'Related Practice Coverage in District',
     districtHubLinkLabel: 'Explore Dhule District coverage',
-    advocatesHeading: 'Verified Advocate Attribution',
-    contactSectionHeading: 'Chamber Correspondence',
+    advocatesHeading: 'Verified Advocate Coverage',
+    contactSectionHeading: 'Official Correspondence',
     contactSectionBody:
-      'Formal enquiries regarding verified practice areas or office hours may be submitted through the Dhule chamber contact page. Submitting an enquiry does not establish an advocate-client relationship.',
+      'Formal enquiries regarding verified practice areas or office appointments may be submitted through the Shirsath & Associates contact page. Submitting an enquiry does not establish an advocate-client relationship.',
     contactCtaLabel: 'Open Written Enquiry Form',
     declarationDisclaimer:
       'Informational overview only; does not constitute legal advice, solicitation, or outcome assurance.',
@@ -63,12 +63,12 @@ export const practiceLocationEn: PracticeLocationBundle = {
   pages: {
     'criminal-lawyers-in-dhule': {
       slug: 'criminal-lawyers-in-dhule',
-      eyebrow: 'Criminal Law · Dhule, Maharashtra',
+      eyebrow: 'Criminal Law · Dhule District, Maharashtra',
       h1: 'Criminal Lawyers in Dhule',
-      subtitle: 'Shirsath & Advocates — Criminal Trial, Bail & Procedural Representation in Dhule',
+      subtitle: 'Shirsath & Associates — Criminal Trial, Bail & Procedural Representation in Dhule',
       introParagraphs: [
-        'Criminal Law representation at Shirsath & Advocates in Dhule centres on procedural compliance, evidentiary scrutiny, and statutory advocacy across Magisterial and Sessions proceedings.',
-        'Led by Principal Advocate Adv. Chandan D. Shirsath from the chamber in Dhule, matters are assessed strictly on First Information Reports, remand papers, charge sheets, and applicable penal provisions.',
+        'Criminal Law representation by Shirsath & Associates in Dhule District centres on procedural compliance, evidentiary scrutiny, and statutory advocacy across Magisterial and Sessions proceedings.',
+        'Coordinated under Principal Advocate Adv. Chandan D. Shirsath within our Dhule District coverage, matters are assessed strictly on First Information Reports, remand papers, charge sheets, and applicable penal provisions.',
       ],
       workHeading: 'Scope of Criminal Proceedings Handled in Dhule',
       workItems: [
@@ -79,30 +79,30 @@ export const practiceLocationEn: PracticeLocationBundle = {
       ],
       forumHeading: 'Criminal Court & Procedural Context in Dhule',
       forumParagraph:
-        'Matters arising within Dhule typically progress through police station remand productions, judicial magistrate cognizance, bail hearings, and Sessions Court trials or appeals. Timely scrutiny of arrest memos and remand records is central to defence preparation.',
+        'Matters arising within Dhule District typically progress through police station remand productions, judicial magistrate cognizance, bail hearings, and Sessions Court trials or appeals. Timely scrutiny of arrest memos and remand records is central to defence preparation.',
       recordsHeading: 'Key Criminal Records Reviewed',
       recordsItems: [
         'First Information Report (FIR), complaint copies, and arrest or remand orders.',
         'Final report / charge sheet under criminal procedure, spot panchnamas, and witness statements.',
         'Previous bail orders, statutory demand notices (for Section 138), and surety documentation.',
       ],
-      locationContextHeading: 'Dhule Chamber Jurisdiction',
+      locationContextHeading: 'Dhule District Service Context',
       locationContextParagraph:
-        'This practice area operates directly from Shirsath & Advocates in Dhule, Maharashtra, without relying on unverified satellite listings or intermediary panels.',
+        'This verified service page reflects active Dhule District coverage delivered by Shirsath & Associates without relying on unverified satellite listings or intermediary panels.',
       officeRelationNote:
-        'Matters are coordinated through the Dhule chamber office, subject to confirmed street and correspondence particulars.',
-      seoTitle: 'Criminal Lawyers in Dhule | Shirsath & Advocates',
+        'Matters are coordinated through verified Shirsath & Associates office correspondence particulars.',
+      seoTitle: 'Criminal Lawyers in Dhule | Shirsath & Associates',
       seoDescription:
-        'Factual overview of criminal defence, bail applications, and trial representation by Shirsath & Advocates and Adv. Chandan D. Shirsath in Dhule.',
+        'Factual overview of criminal defence, bail applications, and trial representation by Shirsath & Associates in Dhule District.',
     },
     'civil-lawyers-in-dhule': {
       slug: 'civil-lawyers-in-dhule',
-      eyebrow: 'Civil Law · Dhule, Maharashtra',
+      eyebrow: 'Civil Law · Dhule District, Maharashtra',
       h1: 'Civil Lawyers in Dhule',
-      subtitle: 'Shirsath & Advocates — Civil Suits, Injunctions & Recovery Proceedings in Dhule',
+      subtitle: 'Shirsath & Associates — Civil Suits, Injunctions & Recovery Proceedings in Dhule',
       introParagraphs: [
-        'Civil litigation handled by Shirsath & Advocates in Dhule addresses private disputes involving contractual obligations, injunctions, recovery claims, and civil declaratory rights.',
-        'Adv. Chandan D. Shirsath reviews underlying agreements, notices, and limitation timelines prior to instituting or defending plaints, written statements, or appellate filings.',
+        'Civil litigation handled by Shirsath & Associates in Dhule District addresses private disputes involving contractual obligations, injunctions, recovery claims, and civil declaratory rights.',
+        'Within verified Dhule coverage led by Adv. Chandan D. Shirsath, underlying agreements, notices, and limitation timelines are reviewed prior to instituting or defending plaints, written statements, or appellate filings.',
       ],
       workHeading: 'Scope of Civil Litigation in Dhule',
       workItems: [
@@ -120,22 +120,22 @@ export const practiceLocationEn: PracticeLocationBundle = {
         'Statutory or contractual notices with dispatch receipts and reply letters.',
         'Certified court orders, plaints, written statements, or prior decree copies.',
       ],
-      locationContextHeading: 'Dhule Chamber Jurisdiction',
+      locationContextHeading: 'Dhule District Service Context',
       locationContextParagraph:
-        'Civil advisory, drafting, and courtroom appearances for Dhule matters are conducted through Shirsath & Advocates in Dhule, Maharashtra.',
+        'Civil advisory, drafting, and courtroom appearances for Dhule District matters are coordinated by Shirsath & Associates under approved district coverage.',
       officeRelationNote:
-        'Civil chamber records and appointments are managed through the Dhule office.',
-      seoTitle: 'Civil Lawyers in Dhule | Shirsath & Advocates',
+        'Civil case records and appointments are managed through confirmed office correspondence particulars.',
+      seoTitle: 'Civil Lawyers in Dhule | Shirsath & Associates',
       seoDescription:
-        'Factual overview of civil litigation, suits, injunctions, and civil appeals addressed by Shirsath & Advocates in Dhule, Maharashtra.',
+        'Factual overview of civil litigation, suits, injunctions, and civil appeals addressed by Shirsath & Associates in Dhule District, Maharashtra.',
     },
     'family-lawyers-in-dhule': {
       slug: 'family-lawyers-in-dhule',
-      eyebrow: 'Family Law · Dhule, Maharashtra',
+      eyebrow: 'Family Law · Dhule District, Maharashtra',
       h1: 'Family Lawyers in Dhule',
-      subtitle: 'Shirsath & Advocates — Matrimonial, Custody & Maintenance Representation in Dhule',
+      subtitle: 'Shirsath & Associates — Matrimonial, Custody & Maintenance Representation in Dhule',
       introParagraphs: [
-        'Family Law work at Shirsath & Advocates in Dhule deals with matrimonial petitions, child custody, maintenance claims, and settlement terms under applicable personal and secular family statutes.',
+        'Family Law work by Shirsath & Associates in Dhule District deals with matrimonial petitions, child custody, maintenance claims, and settlement terms under applicable personal and secular family statutes.',
         'Proceedings are handled with procedural discretion across reconciliation conferences, court-annexed mediation, and contested family hearings in Dhule.',
       ],
       workHeading: 'Scope of Family Law Work in Dhule',
@@ -154,22 +154,22 @@ export const practiceLocationEn: PracticeLocationBundle = {
         'Financial income/expenditure affidavits required by court directives.',
         'Prior notices, mediation terms, or earlier orders passed between parties.',
       ],
-      locationContextHeading: 'Dhule Chamber Jurisdiction',
+      locationContextHeading: 'Dhule District Service Context',
       locationContextParagraph:
-        'Representation and structured documentation for family law proceedings are coordinated by Adv. Chandan D. Shirsath from the chamber in Dhule.',
+        'Representation and structured documentation for Dhule District family law proceedings are coordinated under Adv. Chandan D. Shirsath within Shirsath & Associates.',
       officeRelationNote:
-        'Chamber consultations are arranged through the Dhule office upon confirmed correspondence particulars.',
-      seoTitle: 'Family Lawyers in Dhule | Shirsath & Advocates',
+        'Consultations for family matters are arranged through verified office correspondence particulars.',
+      seoTitle: 'Family Lawyers in Dhule | Shirsath & Associates',
       seoDescription:
-        'Factual information on matrimonial, custody, maintenance, and family law representation at Shirsath & Advocates in Dhule, Maharashtra.',
+        'Factual information on matrimonial, custody, maintenance, and family law representation at Shirsath & Associates in Dhule District, Maharashtra.',
     },
     'property-lawyers-in-dhule': {
       slug: 'property-lawyers-in-dhule',
-      eyebrow: 'Property Law · Dhule, Maharashtra',
+      eyebrow: 'Property Law · Dhule District, Maharashtra',
       h1: 'Property Lawyers in Dhule',
-      subtitle: 'Shirsath & Advocates — Property Disputes, Partition & Title Document Review in Dhule',
+      subtitle: 'Shirsath & Associates — Property Disputes, Partition & Title Document Review in Dhule',
       introParagraphs: [
-        'Property Law practice at Shirsath & Advocates in Dhule spans immovable property litigation, co-owner partition claims, revenue appeals, and scrutiny of Maharashtra title and land-revenue records.',
+        'Property Law practice at Shirsath & Associates in Dhule District spans immovable property litigation, co-owner partition claims, revenue appeals, and scrutiny of Maharashtra title and land-revenue records.',
         'Every property instruction—whether transactional document review or contested title suit—proceeds strictly on certified instruments and furnished revenue records without generalized guarantees.',
       ],
       workHeading: 'Scope of Property Law Work in Dhule',
@@ -188,14 +188,14 @@ export const practiceLocationEn: PracticeLocationBundle = {
         'Current and historical 7/12 extracts, 8A extracts, city survey Property Cards, and Ferfar registers.',
         'Encumbrance records, demarcation maps, municipal tax receipts, and tenancy agreements.',
       ],
-      locationContextHeading: 'Dhule Chamber Jurisdiction',
+      locationContextHeading: 'Dhule District Service Context',
       locationContextParagraph:
-        'All property record reviews and civil/revenue appearances are undertaken by Adv. Chandan D. Shirsath in Dhule, Maharashtra.',
+        'Property record reviews and civil/revenue appearances in Dhule District are conducted by Adv. Chandan D. Shirsath under verified district coverage.',
       officeRelationNote:
-        'Document inspection appointments are conducted through the Dhule chamber office.',
-      seoTitle: 'Property Lawyers in Dhule | Shirsath & Advocates',
+        'Document inspection appointments are scheduled through verified Shirsath & Associates contact pathways.',
+      seoTitle: 'Property Lawyers in Dhule | Shirsath & Associates',
       seoDescription:
-        'Factual overview of property due diligence, title review, partition disputes, and land documentation by Shirsath & Advocates in Dhule, Maharashtra.',
+        'Factual overview of property due diligence, title review, partition disputes, and land documentation by Shirsath & Associates in Dhule District, Maharashtra.',
     },
   },
 };

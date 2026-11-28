@@ -29,15 +29,15 @@ export function Footer({ content }: FooterProps) {
               />
               <div>
                 <p className="font-serif text-xl font-medium tracking-tight text-ivory">
-                  {footer.chamberName}
+                  {footer.organizationName}
                 </p>
                 <p className="font-sans text-xs uppercase tracking-[0.2em] text-gold">
-                  {footer.chamberDesignation} · {footer.location}
+                  {footer.organizationDesignation} · {footer.location}
                 </p>
               </div>
             </div>
             <p className="mt-5 font-sans text-sm text-ivory/85">
-              {footer.principalAdvocate}
+              {footer.practiceSummary}
             </p>
             <p className="mt-4 max-w-md font-sans text-xs leading-relaxed text-ivory/75">
               {footer.disclaimerNote}
@@ -60,14 +60,6 @@ export function Footer({ content }: FooterProps) {
                     </Link>
                   </li>
                 ))}
-                <li>
-                  <Link
-                    href={localizedPath(locale, 'areas-served')}
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center font-sans text-sm text-ivory/85 transition-colors hover:text-ivory"
-                  >
-                    {footer.areasServedLinkLabel}
-                  </Link>
-                </li>
                 <li>
                   <Link
                     href={declarationHref}

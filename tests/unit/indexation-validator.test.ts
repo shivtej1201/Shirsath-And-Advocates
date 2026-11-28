@@ -16,7 +16,7 @@ function buildSubstantiveEnCopy(slug: string, locationName: string): PracticeLoc
     slug,
     eyebrow: `Criminal Law · ${locationName}, Maharashtra`,
     h1: `Criminal Lawyers in ${locationName}`,
-    subtitle: `Shirsath & Advocates — Criminal defence, bail applications, and trial representation in ${locationName}`,
+    subtitle: `Shirsath & Associates — Criminal defence, bail applications, and trial representation in ${locationName}`,
     introParagraphs: [
       `Criminal law work coordinated in ${locationName} involves bail applications, remand hearings, and trial defence before competent courts under criminal procedure.`,
       `Matters in ${locationName} proceed strictly upon scrutiny of First Information Reports, charge sheets, witness records, and applicable statutory provisions.`,
@@ -35,9 +35,9 @@ function buildSubstantiveEnCopy(slug: string, locationName: string): PracticeLoc
       'Bail orders, panchnamas, and relevant statutory demand notices.',
     ],
     locationContextHeading: `${locationName} Jurisdiction`,
-    locationContextParagraph: `Verified regional representation in ${locationName} is documented only upon confirmed advocate coverage and chamber verification.`,
-    officeRelationNote: `Appointments and record review follow approved ${locationName} chamber particulars.`,
-    seoTitle: `Criminal Lawyers in ${locationName} | Shirsath & Advocates`,
+    locationContextParagraph: `Verified regional representation in ${locationName} is documented only upon confirmed advocate coverage and office verification.`,
+    officeRelationNote: `Appointments and record review follow approved ${locationName} office particulars.`,
+    seoTitle: `Criminal Lawyers in ${locationName} | Shirsath & Associates`,
     seoDescription: `Factual overview of criminal defence, bail proceedings, and statutory court representation coordinated in ${locationName}, Maharashtra.`,
   };
 }
@@ -47,7 +47,7 @@ function buildSubstantiveMrCopy(slug: string, locationNameMr: string): PracticeL
     slug,
     eyebrow: `फौजदारी कायदा · ${locationNameMr}, महाराष्ट्र`,
     h1: `${locationNameMr} येथील फौजदारी विधी कार्यक्षेत्र`,
-    subtitle: `शिरसाठ अँड अ‍ॅडव्होकेट्स — ${locationNameMr} येथे जामीन, फौजदारी खटले व प्रक्रियात्मक प्रतिनिधित्व`,
+    subtitle: `शिरसाठ अँड असोसिएट्स — ${locationNameMr} येथे जामीन, फौजदारी खटले व प्रक्रियात्मक प्रतिनिधित्व`,
     introParagraphs: [
       `${locationNameMr} येथील फौजदारी विधी कामकाजामध्ये न्यायदंडाधिकारी व सत्र न्यायालयांतील जामीन अर्ज, रिमांड सुनावणी आणि बचाव कामकाजाचा समावेश होतो.`,
       `${locationNameMr} येथील प्रकरणांमध्ये प्रथम माहिती अहवाल (FIR), दोषारोपपत्र आणि संबंधित कायदेशीर तरतुदींची काटेकोर पडताळणी केली जाते.`,
@@ -66,9 +66,9 @@ function buildSubstantiveMrCopy(slug: string, locationNameMr: string): PracticeL
       'जामीन आदेश, पंचनामे आणि संबंधित वैधानिक नोटिसा.',
     ],
     locationContextHeading: `${locationNameMr} कार्यक्षेत्र`,
-    locationContextParagraph: `${locationNameMr} येथील प्रमाणित विधी प्रतिनिधित्व चेंबरच्या अधिकृत पडताळणीवर आधारित असते.`,
+    locationContextParagraph: `${locationNameMr} येथील प्रमाणित विधी प्रतिनिधित्व कार्यालयाच्या अधिकृत पडताळणीवर आधारित असते.`,
     officeRelationNote: `कार्यालयीन भेटी ${locationNameMr} प्रमाणित तपशीलानुसार पार पाडल्या जातात.`,
-    seoTitle: `${locationNameMr} फौजदारी कायदा कार्यक्षेत्र | शिरसाठ अँड अ‍ॅडव्होकेट्स`,
+    seoTitle: `${locationNameMr} फौजदारी कायदा कार्यक्षेत्र | शिरसाठ अँड असोसिएट्स`,
     seoDescription: `${locationNameMr}, महाराष्ट्र येथील फौजदारी खटले, जामीन अर्ज व कायदेशीर प्रतिनिधित्वाची वस्तुनिष्ठ माहिती.`,
   };
 }

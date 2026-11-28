@@ -4,7 +4,8 @@ import { expect, test } from '@playwright/test';
 const REPRESENTATIVE_A11Y_ROUTES = [
   '/',
   '/about/',
-  '/advocate/',
+  '/advocates/',
+  '/advocates/chandan-shirsath/',
   '/practice/',
   '/practice/civil-law/',
   '/areas-served/',
@@ -15,7 +16,8 @@ const REPRESENTATIVE_A11Y_ROUTES = [
   '/criminal-lawyers-in-dhule/',
   '/mr/',
   '/mr/contact/',
-  '/mr/advocate/',
+  '/mr/advocates/',
+  '/mr/advocates/chandan-shirsath/',
   '/mr/criminal-lawyers-in-dhule/',
 ];
 
@@ -72,7 +74,7 @@ test.describe('US-08 Accessibility & UX Quality Verification', () => {
     await expect(trigger).toHaveCSS('outline-style', /solid/);
 
     await trigger.click();
-    const modal = page.getByRole('dialog', { name: 'Quick Contact' });
+    const modal = page.getByRole('dialog', { name: 'Contact Shirsath & Associates' });
     await expect(modal).toBeVisible();
     await expect(page.locator('#main-content')).toHaveAttribute('inert', '');
     await expect(page.locator('header')).toHaveAttribute('inert', '');
@@ -165,7 +167,7 @@ test.describe('US-08 Accessibility & UX Quality Verification', () => {
     await nameInput.fill('Suhas Patil');
     await page.locator('#contact-email').fill('suhas@example.com');
     await page.locator('#contact-phone').fill('+91 98230 55443');
-    await page.locator('#contact-message').fill('Requesting chamber appointment timings.');
+    await page.locator('#contact-message').fill('Requesting office correspondence appointment timings.');
     await page.locator('#contact-consent').check();
     await page.getByRole('button', { name: 'Submit Enquiry' }).click();
     await expect(page.locator('[role="status"]')).toContainText('Enquiry Received');

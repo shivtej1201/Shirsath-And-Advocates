@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { LOCALES, PRACTICE_SLUGS, STATIC_PAGE_PATHS, getSiteUrl } from '@/lib/constants';
+import { getPublishedTeamMembers } from '@/lib/advocate-directory';
 import { getPublishedDistricts } from '@/lib/location-directory';
 import { getIndexablePracticeLocationEntries } from '@/lib/practice-directory';
 import { localizedPath } from '@/lib/utils';
@@ -49,19 +50,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     );
   }
 
+  // Approved + Published individual advocate profiles only
+  for (const member of getPublishedTeamMembers('en')) {
+    if (!member.slug) continue;
+    pushBilingualPair(`advocates/${member.slug}`, 'monthly', 0.75);
+  }
+
   for (const slug of PRACTICE_SLUGS) {
     pushBilingualPair(`practice/${slug}`, 'monthly', 0.75);
   }
 
-  // Geographic coverage hub (Phase 1)
+  // Geographic coverage hub
   pushBilingualPair('areas-served', 'monthly', 0.75);
 
-  // Approved + Published district hubs only
+  // Approved + Published districts only
   for (const district of getPublishedDistricts('en')) {
     pushBilingualPair(`areas-served/${district.slug}`, 'monthly', 0.8);
   }
 
-  // Approved + Published Practice + Location pages only (single source of truth)
+  // Approved + Published Practice + Location pages only
   for (const pageEntry of getIndexablePracticeLocationEntries('en')) {
     if (!pageEntry.isIndexable || !pageEntry.availableLocales.includes('mr')) {
       continue;

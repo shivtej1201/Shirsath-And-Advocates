@@ -13,7 +13,6 @@ import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 interface MobileMenuProps {
   locale: Locale;
   navigation: NavigationItem[];
-  areasServedLabel: string;
   declarationLabel: string;
   brandName: string;
   openLabel: string;
@@ -26,7 +25,6 @@ const emptySubscribe = () => () => {};
 export function MobileMenu({
   locale,
   navigation,
-  areasServedLabel,
   declarationLabel,
   brandName,
   openLabel,
@@ -142,7 +140,6 @@ export function MobileMenu({
     };
   }, [isOpen]);
 
-  const areasServedHref = localizedPath(locale, 'areas-served');
   const declarationHref = localizedPath(locale, 'declaration');
 
   const drawerContent = isOpen ? (
@@ -191,9 +188,12 @@ export function MobileMenu({
               >
                 <ul className="space-y-1">
                   {navigation.map((item) => {
-                    const isPracticeNested =
-                      item.id === 'practice' && pathname.startsWith(item.href);
-                    const active = pathname === item.href || isPracticeNested;
+                    const isNestedSection =
+                      (item.id === 'advocates' ||
+                        item.id === 'practice' ||
+                        item.id === 'areas-served') &&
+                      pathname.startsWith(item.href);
+                    const active = pathname === item.href || isNestedSection;
                     return (
                       <li key={item.id}>
                         <Link
@@ -212,21 +212,6 @@ export function MobileMenu({
                       </li>
                     );
                   })}
-                  <li>
-                    <Link
-                      href={areasServedHref}
-                      onClick={() => setOpenedPath(null)}
-                      aria-current={pathname.startsWith(areasServedHref) ? 'page' : undefined}
-                      className={cn(
-                        'flex min-h-[44px] items-center border-b border-charcoal/10 py-2.5 font-sans text-sm transition-colors',
-                        pathname.startsWith(areasServedHref)
-                          ? 'font-medium text-charcoal underline decoration-gold underline-offset-8'
-                          : 'text-muted hover:text-charcoal'
-                      )}
-                    >
-                      {areasServedLabel}
-                    </Link>
-                  </li>
                   <li>
                     <Link
                       href={declarationHref}

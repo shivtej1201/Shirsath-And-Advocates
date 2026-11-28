@@ -3,8 +3,47 @@
   "advocates": [
     {
       "id": "adv-chandan-shirsath",
+      "slug": "chandan-shirsath",
+      "role": "Principal Advocate",
+      "isPrincipal": true,
       "editorialStatus": "published",
       "approved": true,
+      "enrolmentStatus": "pending_verification"
+    },
+    {
+      "id": "adv-associate-1",
+      "slug": null,
+      "role": "Associate Advocate",
+      "isPrincipal": false,
+      "editorialStatus": "pending_review",
+      "approved": false,
+      "enrolmentStatus": "pending_verification"
+    },
+    {
+      "id": "adv-associate-2",
+      "slug": null,
+      "role": "Associate Advocate",
+      "isPrincipal": false,
+      "editorialStatus": "pending_review",
+      "approved": false,
+      "enrolmentStatus": "pending_verification"
+    },
+    {
+      "id": "adv-associate-3",
+      "slug": null,
+      "role": "Associate Advocate",
+      "isPrincipal": false,
+      "editorialStatus": "pending_review",
+      "approved": false,
+      "enrolmentStatus": "pending_verification"
+    },
+    {
+      "id": "adv-additional-1",
+      "slug": null,
+      "role": "Additional Advocate",
+      "isPrincipal": false,
+      "editorialStatus": "pending_review",
+      "approved": false,
       "enrolmentStatus": "pending_verification"
     }
   ],

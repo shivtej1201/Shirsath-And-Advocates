@@ -46,7 +46,7 @@ export function AdvocateProfile({ content }: AdvocateProfileProps) {
 
       <div className="lg:col-span-7">
         <p className="font-sans text-xs font-medium uppercase tracking-[0.22em] text-gold-accessible">
-          {advocate.designation} · {advocate.chamber} · {advocate.location}
+          {advocate.designation} · {advocate.organization} · {advocate.jurisdictionSummary}
         </p>
         <h2 className="mt-2 font-serif text-3xl font-medium text-charcoal sm:text-4xl">
           {advocate.biographyHeading}
@@ -107,11 +107,29 @@ export function AdvocateProfile({ content }: AdvocateProfileProps) {
 
         <div className="mt-8 flex flex-wrap gap-6">
           <Link
+            href={localizedPath(locale, 'advocates')}
+            className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 transition-colors hover:text-gold-accessible"
+          >
+            {content.team.backToTeamLabel}
+          </Link>
+          <Link
             href={localizedPath(locale, 'practice')}
             className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 transition-colors hover:text-gold-accessible"
           >
             {advocate.practiceLinkLabel}
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </Link>
+          <Link
+            href={localizedPath(locale, 'areas-served/dhule')}
+            className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 transition-colors hover:text-gold-accessible"
+          >
+            {locale === 'mr' ? 'धुळे जिल्हा कार्यक्षेत्र' : 'Dhule District Coverage'}
+          </Link>
+          <Link
+            href={localizedPath(locale, 'declaration')}
+            className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-8 transition-colors hover:decoration-charcoal"
+          >
+            {content.footer.declarationLinkLabel}
           </Link>
           <Link
             href={localizedPath(locale, 'contact')}

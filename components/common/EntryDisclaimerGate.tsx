@@ -15,7 +15,7 @@ const DISCLAIMER_CHANGE_EVENT = 'shirsath-disclaimer-change';
 
 interface EntryDisclaimerGateProps {
   locale: Locale;
-  chamberName: string;
+  organizationName: string;
   content: DisclaimerModalContent;
   version?: string;
   children: ReactNode;
@@ -32,7 +32,7 @@ function subscribeToDisclaimerStore(callback: () => void) {
 
 export function EntryDisclaimerGate({
   locale,
-  chamberName,
+  organizationName,
   content,
   version = DISCLAIMER_VERSION,
   children,
@@ -175,10 +175,10 @@ export function EntryDisclaimerGate({
                 />
                 <div>
                   <p className="font-serif text-lg font-semibold leading-tight text-charcoal sm:text-xl">
-                    {chamberName}
+                    {organizationName}
                   </p>
                   <p className="font-sans text-[11px] tracking-[0.14em] uppercase text-muted sm:text-xs">
-                    {content.chamberSubtitle}
+                    {content.organizationSubtitle}
                   </p>
                 </div>
               </div>
@@ -296,9 +296,9 @@ export function EntryDisclaimerGate({
                 className="h-10 w-10 shrink-0 border border-gold/50"
               />
               <div>
-                <p className="font-serif text-lg font-medium text-ivory">{chamberName}</p>
+                <p className="font-serif text-lg font-medium text-ivory">{organizationName}</p>
                 <p className="font-sans text-xs tracking-[0.14em] uppercase text-gold">
-                  {content.chamberSubtitle}
+                  {content.organizationSubtitle}
                 </p>
               </div>
             </div>

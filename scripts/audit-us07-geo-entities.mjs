@@ -127,10 +127,10 @@ async function main() {
   const criticalFailures = [];
   const warnings = [
     { item: 'Advocate enrolment number, Bar Council particulars & qualifications', status: 'PENDING' },
-    { item: 'Chamber street address, direct telephone, official email & timings', status: 'PENDING' },
+    { item: 'Office street address, direct telephone, official email & timings', status: 'PENDING' },
     { item: 'Final binding Professional Declaration wording', status: 'PENDING' },
     { item: 'Advocate portrait & office photography (placeholders active)', status: 'PENDING' },
-    { item: 'Pune, Nashik, Nandurbar & inactive Dhule taluka regional approvals', status: 'PENDING' },
+    { item: 'Associate advocate team verification (4 pending slots) & Nashik, Pune, Nandurbar regional approvals', status: 'PENDING' },
   ];
   const statusReasons = [];
 
@@ -307,7 +307,7 @@ async function main() {
 
         if (type === 'Organization') {
           const validOrg =
-            node.name === 'Shirsath & Advocates' || node.name === 'शिरसाठ अँड अ‍ॅडव्होकेट्स';
+            node.name === 'Shirsath & Associates' || node.name === 'शिरसाठ अँड असोसिएट्स';
           if (!validOrg || node['@id'] !== `${configuredOrigin}/#organization`) {
             metrics.entityIdentityErrors += 1;
             criticalFailures.push(`ORG_IDENTITY_DRIFT: ${routePath}`);
@@ -390,12 +390,12 @@ async function main() {
 
     await browser.close();
 
-    if (indexableLocs.length !== 38) {
-      statusReasons.push(`Expected 38 indexable URLs, audited ${indexableLocs.length}`);
+    if (indexableLocs.length !== 40) {
+      statusReasons.push(`Expected 40 indexable URLs, audited ${indexableLocs.length}`);
     }
     if (criticalFailures.length === 0) {
       statusReasons.push(
-        'All 38 indexable EN/MR pages, 8 pending noindex routes, and approved 404 routes passed entity identity, regional gating, credential, contact, sameAs, and origin checks.'
+        'All 40 indexable EN/MR pages, 8 sampled pending noindex routes, and approved 404 routes passed entity identity, regional gating, credential, contact, sameAs, and origin checks.'
       );
     } else {
       statusReasons.push(`${criticalFailures.length} critical entity failures detected.`);

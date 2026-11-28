@@ -96,7 +96,7 @@ export default async function LocaleLayout({
       <body className="flex min-h-screen flex-col bg-ivory font-sans text-charcoal">
         <EntryDisclaimerGate
           locale={locale}
-          chamberName={content.brand.name}
+          organizationName={content.brand.name}
           content={content.entryDisclaimer}
         >
           <Header content={content} />

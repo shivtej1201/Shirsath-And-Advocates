@@ -80,17 +80,20 @@ describe('US-06 legal compliance, professional identity & data boundaries', () =
     const en = getContent('en');
     const mr = getContent('mr');
 
+    expect(en.brand.name).toBe('Shirsath & Associates');
+    expect(mr.brand.name).toBe('शिरसाठ अँड असोसिएट्स');
     expect(en.brand.principalAdvocate).toBe('Adv. Chandan D. Shirsath');
+    expect(mr.brand.principalAdvocate).toBe('अ‍ॅड. चंदन डी. शिरसाठ');
     expect(en.advocate.name).toBe('Adv. Chandan D. Shirsath');
     expect(mr.advocate.name).toBe('अ‍ॅड. चंदन डी. शिरसाठ');
-    expect(en.footer.principalAdvocate).toBe('Adv. Chandan D. Shirsath');
-    expect(mr.footer.principalAdvocate).toBe('अ‍ॅड. चंदन डी. शिरसाठ');
+    expect(en.footer.organizationName).toBe('Shirsath & Associates');
+    expect(mr.footer.organizationName).toBe('शिरसाठ अँड असोसिएट्स');
 
     const [advRecord] = getMatrixAdvocates();
     expect(advRecord.enrolmentStatus).toBe('pending_verification');
     expect(en.advocate.enrolmentNumberValue.toLowerCase()).toContain('pending');
-    expect(en.home.advocateSummary.toLowerCase()).toContain('confirmation');
-    expect(mr.home.advocateSummary).toContain('अधीन');
+    expect(en.home.teamSummary.toLowerCase()).toContain('verification');
+    expect(mr.home.teamSummary).toContain('पडताळणी');
   });
 
   it('preserves US-02 regional gates and isolates unapproved locations cleanly', () => {
