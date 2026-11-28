@@ -39,7 +39,7 @@ export function Footer({ content }: FooterProps) {
             <p className="mt-5 font-sans text-sm text-ivory/85">
               {footer.principalAdvocate}
             </p>
-            <p className="mt-4 max-w-md font-sans text-xs leading-relaxed text-ivory/65">
+            <p className="mt-4 max-w-md font-sans text-xs leading-relaxed text-ivory/75">
               {footer.disclaimerNote}
             </p>
           </div>
@@ -48,34 +48,36 @@ export function Footer({ content }: FooterProps) {
             <p className="font-sans text-xs font-medium uppercase tracking-[0.22em] text-gold">
               {footer.navigationHeading}
             </p>
-            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-0.5">
-              {navigation.map((item) => (
-                <li key={item.id}>
+            <nav aria-label={footer.navigationHeading}>
+              <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-0.5">
+                {navigation.map((item) => (
+                  <li key={item.id}>
+                    <Link
+                      href={item.href}
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center font-sans text-sm text-ivory/85 transition-colors hover:text-ivory"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+                <li>
                   <Link
-                    href={item.href}
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center font-sans text-sm text-ivory/80 transition-colors hover:text-ivory"
+                    href={localizedPath(locale, 'areas-served')}
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center font-sans text-sm text-ivory/85 transition-colors hover:text-ivory"
                   >
-                    {item.label}
+                    {footer.areasServedLinkLabel}
                   </Link>
                 </li>
-              ))}
-              <li>
-                <Link
-                  href={localizedPath(locale, 'areas-served')}
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center font-sans text-sm text-ivory/80 transition-colors hover:text-ivory"
-                >
-                  {footer.areasServedLinkLabel}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={declarationHref}
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center font-sans text-sm text-ivory/80 transition-colors hover:text-ivory"
-                >
-                  {footer.declarationLinkLabel}
-                </Link>
-              </li>
-            </ul>
+                <li>
+                  <Link
+                    href={declarationHref}
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center font-sans text-sm text-ivory/85 transition-colors hover:text-ivory"
+                  >
+                    {footer.declarationLinkLabel}
+                  </Link>
+                </li>
+              </ul>
+            </nav>
           </div>
 
           <div className="flex flex-col justify-between md:col-span-2">
@@ -83,7 +85,11 @@ export function Footer({ content }: FooterProps) {
               <p className="font-sans text-xs font-medium uppercase tracking-[0.22em] text-gold">
                 {content.brand.languageLabel}
               </p>
-              <div className="mt-3 flex flex-col font-sans text-sm">
+              <div
+                role="group"
+                aria-label={content.brand.switchLanguageLabel}
+                className="mt-3 flex flex-col font-sans text-sm"
+              >
                 <Link
                   href={localizedPath('en')}
                   hrefLang="en-IN"
@@ -92,7 +98,7 @@ export function Footer({ content }: FooterProps) {
                   className={
                     locale === 'en'
                       ? 'inline-flex min-h-[44px] min-w-[44px] items-center font-medium text-ivory'
-                      : 'inline-flex min-h-[44px] min-w-[44px] items-center text-ivory/75 transition-colors hover:text-ivory'
+                      : 'inline-flex min-h-[44px] min-w-[44px] items-center text-ivory/80 transition-colors hover:text-ivory'
                   }
                 >
                   English
@@ -105,7 +111,7 @@ export function Footer({ content }: FooterProps) {
                   className={
                     locale === 'mr'
                       ? 'inline-flex min-h-[44px] min-w-[44px] items-center font-medium text-ivory'
-                      : 'inline-flex min-h-[44px] min-w-[44px] items-center text-ivory/75 transition-colors hover:text-ivory'
+                      : 'inline-flex min-h-[44px] min-w-[44px] items-center text-ivory/80 transition-colors hover:text-ivory'
                   }
                 >
                   मराठी
@@ -117,13 +123,13 @@ export function Footer({ content }: FooterProps) {
 
         <Divider tone="dark" />
 
-        <div className="flex flex-col gap-3 py-5 pb-20 font-sans text-xs text-ivory/65 sm:flex-row sm:items-center sm:justify-between md:pb-16">
+        <div className="flex flex-col gap-3 py-5 pb-20 font-sans text-xs text-ivory/75 sm:flex-row sm:items-center sm:justify-between md:pb-16">
           <p>
             © {currentYear} {footer.copyrightOwner}
           </p>
           <Link
             href={declarationHref}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center text-ivory/75 underline decoration-gold/60 underline-offset-4 transition-colors hover:text-ivory"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center text-ivory/85 underline decoration-gold/60 underline-offset-4 transition-colors hover:text-ivory"
           >
             {footer.declarationLinkLabel}
           </Link>

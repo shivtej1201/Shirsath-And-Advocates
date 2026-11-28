@@ -114,6 +114,13 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
     }
   };
 
+  const inputControlClasses =
+    'mt-2 block min-h-[44px] w-full border border-charcoal/30 bg-ivory/35 px-3.5 py-2.5 font-sans text-sm text-charcoal placeholder:text-muted focus:border-charcoal focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold';
+  const selectControlClasses =
+    'mt-2 block min-h-[44px] w-full border border-charcoal/30 bg-ivory/35 px-3.5 py-2.5 font-sans text-sm text-charcoal focus:border-charcoal focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold';
+  const textareaControlClasses =
+    'mt-2 block w-full border border-charcoal/30 bg-ivory/35 px-3.5 py-3 font-sans text-sm leading-relaxed text-charcoal placeholder:text-muted focus:border-charcoal focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold';
+
   return (
     <div className="border border-charcoal/14 bg-white p-6 sm:p-10">
       <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
@@ -166,6 +173,7 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
 
       <form
         noValidate
+        aria-busy={isSubmitting}
         onSubmit={handleSubmit(onSubmit)}
         onFocus={handleFirstInteraction}
         className="mt-7 space-y-6"
@@ -199,7 +207,7 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? 'contact-name-error' : undefined}
               {...register('name')}
-              className="mt-2 block min-h-[44px] w-full border border-charcoal/25 bg-ivory/35 px-3.5 py-2.5 font-sans text-sm text-charcoal placeholder:text-muted/70 focus:border-charcoal focus:bg-white focus:outline-none"
+              className={inputControlClasses}
             />
             {errors.name ? (
               <p id="contact-name-error" role="alert" className="mt-1.5 font-sans text-xs text-red-800">
@@ -224,7 +232,7 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? 'contact-email-error' : undefined}
               {...register('email')}
-              className="mt-2 block min-h-[44px] w-full border border-charcoal/25 bg-ivory/35 px-3.5 py-2.5 font-sans text-sm text-charcoal placeholder:text-muted/70 focus:border-charcoal focus:bg-white focus:outline-none"
+              className={inputControlClasses}
             />
             {errors.email ? (
               <p id="contact-email-error" role="alert" className="mt-1.5 font-sans text-xs text-red-800">
@@ -251,7 +259,7 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
               aria-invalid={Boolean(errors.phone)}
               aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
               {...register('phone')}
-              className="mt-2 block min-h-[44px] w-full border border-charcoal/25 bg-ivory/35 px-3.5 py-2.5 font-sans text-sm text-charcoal placeholder:text-muted/70 focus:border-charcoal focus:bg-white focus:outline-none"
+              className={inputControlClasses}
             />
             {errors.phone ? (
               <p id="contact-phone-error" role="alert" className="mt-1.5 font-sans text-xs text-red-800">
@@ -274,7 +282,7 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
                 errors.preferredLanguage ? 'contact-language-error' : undefined
               }
               {...register('preferredLanguage')}
-              className="mt-2 block min-h-[44px] w-full border border-charcoal/25 bg-ivory/35 px-3.5 py-2.5 font-sans text-sm text-charcoal focus:border-charcoal focus:bg-white focus:outline-none"
+              className={selectControlClasses}
             >
               <option value="en">{fields.preferredLanguageOptions.en}</option>
               <option value="mr">{fields.preferredLanguageOptions.mr}</option>
@@ -301,7 +309,7 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
             aria-invalid={Boolean(errors.subject)}
             aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
             {...register('subject')}
-            className="mt-2 block min-h-[44px] w-full border border-charcoal/25 bg-ivory/35 px-3.5 py-2.5 font-sans text-sm text-charcoal placeholder:text-muted/70 focus:border-charcoal focus:bg-white focus:outline-none"
+            className={inputControlClasses}
           />
           {errors.subject ? (
             <p id="contact-subject-error" role="alert" className="mt-1.5 font-sans text-xs text-red-800">
@@ -325,7 +333,7 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? 'contact-message-error' : undefined}
             {...register('message')}
-            className="mt-2 block w-full border border-charcoal/25 bg-ivory/35 px-3.5 py-3 font-sans text-sm leading-relaxed text-charcoal placeholder:text-muted/70 focus:border-charcoal focus:bg-white focus:outline-none"
+            className={textareaControlClasses}
           />
           {errors.message ? (
             <p id="contact-message-error" role="alert" className="mt-1.5 font-sans text-xs text-red-800">

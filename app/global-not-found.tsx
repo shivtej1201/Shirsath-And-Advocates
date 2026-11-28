@@ -32,8 +32,14 @@ export default function GlobalNotFound() {
     <html lang="en-IN" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="flex min-h-screen flex-col bg-ivory font-sans text-charcoal">
         <header className="border-b border-charcoal/12 bg-ivory py-4">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:border focus:border-gold focus:bg-charcoal focus:px-4 focus:py-2 focus:text-sm focus:text-ivory"
+          >
+            {en.brand.skipToContent}
+          </a>
           <div className="mx-auto flex max-w-6xl items-center justify-between px-5 sm:px-8">
-            <Link href="/" className="flex items-center gap-3">
+            <Link href="/" className="flex min-h-[44px] items-center gap-3">
               <Image
                 src="/logo/sa-monogram.svg"
                 alt=""
@@ -50,15 +56,19 @@ export default function GlobalNotFound() {
                 </span>
               </span>
             </Link>
-            <div className="flex gap-1 font-sans text-xs font-medium">
+            <div role="group" aria-label="Language" className="flex gap-1 font-sans text-xs font-medium">
               <Link
                 href="/"
+                hrefLang="en-IN"
+                lang="en"
                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 underline decoration-gold underline-offset-4"
               >
                 EN
               </Link>
               <Link
                 href="/mr/"
+                hrefLang="mr-IN"
+                lang="mr"
                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 underline decoration-gold underline-offset-4"
               >
                 मराठी
@@ -67,7 +77,11 @@ export default function GlobalNotFound() {
           </div>
         </header>
 
-        <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 py-20 sm:px-8">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 py-20 sm:px-8"
+        >
           <div className="max-w-2xl">
             <p className="font-sans text-xs font-medium uppercase tracking-[0.22em] text-gold-accessible">
               {en.notFound.eyebrow}
@@ -100,7 +114,7 @@ export default function GlobalNotFound() {
         </main>
 
         <footer className="border-t border-gold/30 bg-charcoal py-6 text-ivory">
-          <div className="mx-auto max-w-6xl px-5 font-sans text-xs text-ivory/70 sm:px-8">
+          <div className="mx-auto max-w-6xl px-5 font-sans text-xs text-ivory/80 sm:px-8">
             © {new Date().getFullYear()} Shirsath &amp; Advocates · Dhule, Maharashtra
           </div>
         </footer>

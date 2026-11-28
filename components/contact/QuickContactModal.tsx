@@ -31,6 +31,19 @@ export function QuickContactModal({
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    const backgroundNodes = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        'header, #main-content, footer, [data-quick-contact="true"]'
+      )
+    );
+    const previousInert = backgroundNodes.map((el) => el.inert);
+    const previousAriaHidden = backgroundNodes.map((el) => el.getAttribute('aria-hidden'));
+    for (const el of backgroundNodes) {
+      el.inert = true;
+      el.setAttribute('aria-hidden', 'true');
+    }
+
     closeButtonRef.current?.focus({ preventScroll: true });
     const triggerButton = returnFocusRef.current;
 
@@ -71,6 +84,15 @@ export function QuickContactModal({
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
+      backgroundNodes.forEach((el, idx) => {
+        el.inert = previousInert[idx];
+        const prevHidden = previousAriaHidden[idx];
+        if (prevHidden === null) {
+          el.removeAttribute('aria-hidden');
+        } else {
+          el.setAttribute('aria-hidden', prevHidden);
+        }
+      });
       window.removeEventListener('keydown', handleKeyDown);
       triggerButton?.focus({ preventScroll: true });
     };
@@ -122,26 +144,22 @@ export function QuickContactModal({
           </div>
 
           <dl className="mt-5 divide-y divide-charcoal/12 border-b border-charcoal/12 text-sm">
-            <div className="flex items-start gap-3 py-3">
-              <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-gold-accessible" />
-              <div>
-                <dt className="font-sans text-[11px] font-medium tracking-[0.14em] uppercase text-muted">
-                  {copy.locationLabel}
-                </dt>
-                <dd className="mt-0.5 font-sans text-charcoal">{context.districtName}</dd>
-              </div>
+            <div className="py-3">
+              <dt className="flex items-center gap-3 font-sans text-[11px] font-medium tracking-[0.14em] uppercase text-muted">
+                <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-accessible" />
+                <span>{copy.locationLabel}</span>
+              </dt>
+              <dd className="mt-0.5 pl-7 font-sans text-charcoal">{context.districtName}</dd>
             </div>
 
-            <div className="flex items-start gap-3 py-3">
-              <Scale aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-gold-accessible" />
-              <div>
-                <dt className="font-sans text-[11px] font-medium tracking-[0.14em] uppercase text-muted">
-                  {copy.practiceLabel}
-                </dt>
-                <dd className="mt-0.5 font-sans text-charcoal">
-                  {context.practiceAreaTitle ?? copy.generalPracticeFallback}
-                </dd>
-              </div>
+            <div className="py-3">
+              <dt className="flex items-center gap-3 font-sans text-[11px] font-medium tracking-[0.14em] uppercase text-muted">
+                <Scale aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-accessible" />
+                <span>{copy.practiceLabel}</span>
+              </dt>
+              <dd className="mt-0.5 pl-7 font-sans text-charcoal">
+                {context.practiceAreaTitle ?? copy.generalPracticeFallback}
+              </dd>
             </div>
 
             <div className="py-3">

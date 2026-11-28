@@ -56,7 +56,7 @@ export function MobileMenu({
 
     const backgroundNodes = Array.from(
       document.querySelectorAll<HTMLElement>(
-        '#main-content, footer, [data-quick-contact="true"]'
+        '[data-header-brand="true"], #main-content, footer, [data-quick-contact="true"]'
       )
     );
     const previousInert = backgroundNodes.map((el) => el.inert);
@@ -160,7 +160,7 @@ export function MobileMenu({
         aria-modal="true"
         aria-label={brandName}
         onClick={(e) => e.stopPropagation()}
-        className="drawer-panel-slide-in ml-auto flex h-full w-full max-w-sm flex-col justify-between overflow-y-auto border-l border-gold/30 bg-ivory p-6 shadow-xl"
+        className="drawer-panel-slide-in ml-auto flex h-full w-full max-w-sm flex-col justify-between overflow-y-auto border-l border-gold/30 bg-ivory p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] shadow-xl"
       >
             <div>
               <div className="flex items-center justify-between border-b border-charcoal/15 pb-4">
@@ -181,7 +181,14 @@ export function MobileMenu({
                 </button>
               </div>
 
-              <nav aria-label={brandName} className="mt-6">
+              <nav
+                aria-label={
+                  locale === 'mr'
+                    ? `${brandName} मोबाईल नेव्हिगेशन`
+                    : `${brandName} mobile navigation`
+                }
+                className="mt-6"
+              >
                 <ul className="space-y-1">
                   {navigation.map((item) => {
                     const isPracticeNested =

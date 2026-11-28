@@ -235,16 +235,23 @@ export default async function DistrictHubPage({
             </div>
 
             <aside className="space-y-8 lg:col-span-4">
-              {verifiedAdvocates.map((advProfile) => (
-                <AdvocateCoverageCard
-                  key={advProfile.advocateId}
-                  advocate={advProfile}
-                  districtName={district.name}
-                  enrolmentLabel={content.advocate.enrolmentNumberLabel}
-                  languagesLabel={content.advocate.languagesLabel}
-                  profileLinkLabel={content.home.advocateLinkLabel}
-                />
-              ))}
+              {verifiedAdvocates.length > 0 ? (
+                <section aria-labelledby="district-advocate-heading">
+                  <h2 id="district-advocate-heading" className="sr-only">
+                    {content.home.advocateEyebrow}
+                  </h2>
+                  {verifiedAdvocates.map((advProfile) => (
+                    <AdvocateCoverageCard
+                      key={advProfile.advocateId}
+                      advocate={advProfile}
+                      districtName={district.name}
+                      enrolmentLabel={content.advocate.enrolmentNumberLabel}
+                      languagesLabel={content.advocate.languagesLabel}
+                      profileLinkLabel={content.home.advocateLinkLabel}
+                    />
+                  ))}
+                </section>
+              ) : null}
 
               <div className="border-t border-charcoal/14 pt-6">
                 <LinkButton href={localizedPath(locale, 'office')} variant="secondary">

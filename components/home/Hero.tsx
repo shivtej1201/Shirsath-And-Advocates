@@ -30,10 +30,10 @@ export function Hero({ content }: HeroProps) {
             <p className="hero-rise hero-rise-delay-2 mt-4 font-serif text-2xl font-normal text-ivory/92 sm:text-3xl">
               {home.subtitle}
             </p>
-            <p className="hero-rise hero-rise-delay-3 mt-3 font-sans text-xs uppercase tracking-[0.2em] text-ivory/70">
+            <p className="hero-rise hero-rise-delay-3 mt-3 font-sans text-xs uppercase tracking-[0.2em] text-ivory/80">
               {home.chamberDesignation} · {home.chamberLocation}
             </p>
-            <p className="hero-rise hero-rise-delay-3 mt-2 font-sans text-xs leading-relaxed text-gold/90">
+            <p className="hero-rise hero-rise-delay-3 mt-2 font-sans text-xs leading-relaxed text-gold">
               {content.practice.areas.map((area) => area.title).join(' · ')}
             </p>
             <div aria-hidden="true" className="hero-rule-reveal mt-7 h-px w-20 bg-gold/80" />
@@ -66,20 +66,19 @@ export function Hero({ content }: HeroProps) {
                 </dt>
                 <dd className="mt-1 font-serif text-xl text-ivory">{brand.name}</dd>
               </div>
-              <div className="h-px bg-ivory/12" />
-              <div>
-                <dt className="text-[11px] uppercase tracking-[0.22em] text-ivory/60">
+              <div className="border-t border-ivory/12 pt-5">
+                <dt className="text-[11px] uppercase tracking-[0.22em] text-ivory/75">
                   {content.advocate.eyebrow}
                 </dt>
-                <dd className="mt-1 text-sm text-ivory/90">
+                <dd className="mt-1 text-sm text-ivory/95">
                   {brand.principalAdvocate}
                 </dd>
               </div>
               <div>
-                <dt className="text-[11px] uppercase tracking-[0.22em] text-ivory/60">
+                <dt className="text-[11px] uppercase tracking-[0.22em] text-ivory/75">
                   {content.office.eyebrow}
                 </dt>
-                <dd className="mt-1 text-sm text-ivory/90">{brand.location}</dd>
+                <dd className="mt-1 text-sm text-ivory/95">{brand.location}</dd>
               </div>
             </dl>
           </aside>

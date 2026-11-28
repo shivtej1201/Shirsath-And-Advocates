@@ -149,19 +149,17 @@ export default async function OfficePage({
               {officeRows.map((row) => {
                 const Icon = row.icon;
                 return (
-                  <div key={row.label} className="flex items-start gap-4 py-5">
-                    <Icon
-                      aria-hidden="true"
-                      className="mt-0.5 h-5 w-5 shrink-0 text-gold-accessible"
-                    />
-                    <div>
-                      <dt className="font-sans text-xs font-medium uppercase tracking-[0.16em] text-muted">
-                        {row.label}
-                      </dt>
-                      <dd className="mt-1.5 font-sans text-sm leading-relaxed text-charcoal">
-                        {row.value}
-                      </dd>
-                    </div>
+                  <div key={row.label} className="py-5">
+                    <dt className="flex items-center gap-4 font-sans text-xs font-medium uppercase tracking-[0.16em] text-muted">
+                      <Icon
+                        aria-hidden="true"
+                        className="h-5 w-5 shrink-0 text-gold-accessible"
+                      />
+                      <span>{row.label}</span>
+                    </dt>
+                    <dd className="mt-1.5 pl-9 font-sans text-sm leading-relaxed text-charcoal">
+                      {row.value}
+                    </dd>
                   </div>
                 );
               })}

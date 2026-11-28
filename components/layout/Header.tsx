@@ -19,7 +19,8 @@ export function Header({ content }: HeaderProps) {
     <header className="sticky top-0 z-40 border-b border-charcoal/12 bg-ivory">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-charcoal focus:px-4 focus:py-2 focus:text-sm focus:text-ivory"
+        data-header-brand="true"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:border focus:border-gold focus:bg-charcoal focus:px-4 focus:py-2 focus:text-sm focus:text-ivory"
       >
         {brand.skipToContent}
       </a>
@@ -28,6 +29,7 @@ export function Header({ content }: HeaderProps) {
         <div className="flex h-20 items-center justify-between gap-3 sm:gap-4">
           <Link
             href={homeHref}
+            data-header-brand="true"
             className="group flex min-h-[44px] min-w-0 items-center gap-2.5 sm:gap-3.5 focus-visible:outline-2"
           >
             <Image
@@ -49,7 +51,14 @@ export function Header({ content }: HeaderProps) {
           </Link>
 
           <div className="hidden items-center gap-6 lg:flex xl:gap-7">
-            <DesktopNav items={navigation} label={brand.name} />
+            <DesktopNav
+              items={navigation}
+              label={
+                locale === 'mr'
+                  ? `${brand.name} मुख्य नेव्हिगेशन`
+                  : `${brand.name} primary navigation`
+              }
+            />
             <LanguageSwitcher locale={locale} label={brand.switchLanguageLabel} />
           </div>
 

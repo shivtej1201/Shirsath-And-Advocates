@@ -48,19 +48,17 @@ export function ContactDetails({ content }: ContactDetailsProps) {
           {items.map((item) => {
             const Icon = item.icon;
             return (
-              <div key={item.label} className="flex items-start gap-3.5 py-4">
-                <Icon
-                  aria-hidden="true"
-                  className="mt-0.5 h-4 w-4 shrink-0 text-gold-accessible"
-                />
-                <div>
-                  <dt className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
-                    {item.label}
-                  </dt>
-                  <dd className="mt-1 font-sans text-sm leading-relaxed text-charcoal">
-                    {item.value}
-                  </dd>
-                </div>
+              <div key={item.label} className="py-4">
+                <dt className="flex items-center gap-3.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                  <Icon
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-gold-accessible"
+                  />
+                  <span>{item.label}</span>
+                </dt>
+                <dd className="mt-1 pl-[1.875rem] font-sans text-sm leading-relaxed text-charcoal">
+                  {item.value}
+                </dd>
               </div>
             );
           })}
