@@ -1,11 +1,19 @@
 import type { NextConfig } from 'next';
 
 const isDev = process.env.NODE_ENV === 'development';
-const siteUrl =
+const rawProdDomain =
+  process.env.VERCEL_ENV === 'production'
+    ? process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim()
+    : undefined;
+const rawSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-  (process.env.VERCEL_URL?.trim()
-    ? `https://${process.env.VERCEL_URL.trim()}`
-    : 'http://localhost:3000');
+  rawProdDomain ||
+  process.env.VERCEL_URL?.trim();
+const siteUrl = rawSiteUrl
+  ? /^https?:\/\//i.test(rawSiteUrl)
+    ? rawSiteUrl
+    : `https://${rawSiteUrl}`
+  : 'http://localhost:3000';
 const isHttpsSite = siteUrl.startsWith('https://');
 const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 const hasGa = Boolean(gaId);
@@ -26,6 +34,8 @@ const cspDirectives = [
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
+  skipTrailingSlashRedirect: true,
+  skipProxyUrlNormalize: true,
   poweredByHeader: false,
   experimental: {
     globalNotFound: true,

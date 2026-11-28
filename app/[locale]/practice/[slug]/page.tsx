@@ -7,6 +7,7 @@ import { LOCALES, PRACTICE_SLUGS } from '@/lib/constants';
 import { getPracticeLocationLinksForPractice } from '@/lib/practice-directory';
 import {
   buildBreadcrumbJsonLd,
+  buildNotFoundMetadata,
   buildPageMetadata,
   buildPracticeAreaServiceJsonLd,
   buildWebPageJsonLd,
@@ -31,11 +32,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isValidLocale(locale)) {
-    return {};
+    return buildNotFoundMetadata('en');
   }
   const area = getPracticeArea(locale, slug);
   if (!area) {
-    return {};
+    return buildNotFoundMetadata(locale);
   }
 
   return buildPageMetadata({

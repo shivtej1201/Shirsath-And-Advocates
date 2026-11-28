@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
 import { LOCALES } from '@/lib/constants';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildNotFoundMetadata, buildPageMetadata } from '@/lib/seo';
 import { getVerifiedAdvocatesForCoverage } from '@/lib/advocate-directory';
 import {
   getAllDistrictSlugs,
@@ -38,11 +38,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, district } = await params;
   if (!isValidLocale(locale)) {
-    return {};
+    return buildNotFoundMetadata('en');
   }
   const resolved = getDistrictBySlug(locale, district);
   if (!resolved) {
-    return {};
+    return buildNotFoundMetadata(locale);
   }
 
   return buildPageMetadata({

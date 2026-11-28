@@ -31,7 +31,10 @@ export function PracticeLocationPage({
   const areasPath = localizedPath(locale, 'areas-served');
   const channels = getContactChannels(locale);
 
-  const pageTitle = entry.copy?.h1 ?? `${entry.practiceAreaTitle} — ${entry.district.name}`;
+  const pageTitle =
+    entry.isIndexable && entry.copy
+      ? entry.copy.h1
+      : `${entry.practiceAreaTitle} — ${entry.district.name}`;
   const breadcrumbEntries = [
     { name: breadcrumbs.home, path: homePath },
     { name: areasServedLabel, path: areasPath },

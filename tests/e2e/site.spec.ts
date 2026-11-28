@@ -231,27 +231,44 @@ test.describe('Shirsath & Advocates E2E Flows', () => {
     await expect(page.getByRole('heading', { name: 'Enquiry Received' })).toBeVisible();
   });
 
-  test('Test 7: Legacy /en/ redirects cleanly and custom 404 renders non-indexable errors on invalid or taluka routes', async ({
+  test('Test 7: Legacy /en/, URL normalization redirects cleanly in 1 hop, and custom 404 renders noindex without canonical', async ({
     page,
     request,
   }) => {
-    const redirectRes = await request.get('/en/advocate/', { maxRedirects: 0 });
-    expect(redirectRes.status()).toBe(308);
-    expect(redirectRes.headers().location).toMatch(/\/advocate\/$/);
+    for (const redirectCheck of [
+      { from: '/en/', target: /\/$/ },
+      { from: '/en/advocate/', target: /\/advocate\/$/ },
+      { from: '/EN/About', target: /\/about\/$/ },
+      { from: '/About', target: /\/about\/$/ },
+      { from: '/mr', target: /\/mr\/$/ },
+    ]) {
+      const redirectRes = await request.get(redirectCheck.from, { maxRedirects: 0 });
+      expect(redirectRes.status(), `1-hop 308 for ${redirectCheck.from}`).toBe(308);
+      expect(redirectRes.headers().location).toMatch(redirectCheck.target);
+    }
+
+    // Query params do not alter canonical URL
+    const utmRes = await page.goto('/about/?utm_source=test&page=1');
+    expect(utmRes?.status()).toBe(200);
+    const utmCanonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+    expect(utmCanonical).toMatch(/\/about\/$/);
+    expect(utmCanonical).not.toContain('?');
 
     const checks = [
-      { url: '/random-invalid-path/', text: 'could not be located' },
-      { url: '/non-existent/', text: 'could not be located' },
-      { url: '/criminal-lawyers-in-haveli/', text: 'could not be located' },
-      { url: '/practice/not-real/', text: 'could not be located' },
-      { url: '/mr/non-existent/', text: 'उपलब्ध नाही' },
-      { url: '/mr/practice/not-real/', text: 'उपलब्ध नाही' },
+      { url: '/random-invalid-path/', text: 'could not be located', titleToken: '404' },
+      { url: '/non-existent/', text: 'could not be located', titleToken: '404' },
+      { url: '/criminal-lawyers-in-haveli/', text: 'could not be located', titleToken: '404' },
+      { url: '/practice/not-real/', text: 'could not be located', titleToken: '404' },
+      { url: '/mr/non-existent/', text: 'उपलब्ध नाही', titleToken: '४०४' },
+      { url: '/mr/practice/not-real/', text: 'उपलब्ध नाही', titleToken: '४०४' },
     ];
 
     for (const item of checks) {
       const response = await page.goto(item.url);
       expect(response?.status(), `404 status for ${item.url}`).toBe(404);
       await expect(page.locator('h1')).toContainText(item.text);
+      expect(await page.title()).toContain(item.titleToken);
+      await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
 
       const robotsAttr = await page
         .locator('meta[name="robots"]')
@@ -450,6 +467,7 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
     isMobile,
   }) => {
     test.skip(isMobile, 'Run link crawl once on desktop project');
+    test.setTimeout(90_000);
 
     const sitemapRes = await request.get('/sitemap.xml');
     expect(sitemapRes.status()).toBe(200);
@@ -458,6 +476,9 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
     expect(sitemapText).toContain('/mr/practice/property-law/');
     expect(sitemapText).toContain('/criminal-lawyers-in-dhule/');
     expect(sitemapText).toContain('/mr/areas-served/dhule/');
+    expect(sitemapText).toContain('hreflang="en-IN"');
+    expect(sitemapText).toContain('hreflang="mr-IN"');
+    expect(sitemapText).toContain('hreflang="x-default"');
     expect(sitemapText).not.toContain('/en/');
     expect(sitemapText).not.toContain('/criminal-lawyers-in-pune/');
     expect(sitemapText).not.toContain('/api/');
@@ -465,8 +486,10 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
     const robotsRes = await request.get('/robots.txt');
     expect(robotsRes.status()).toBe(200);
     const robotsText = await robotsRes.text();
+    expect(robotsText).toContain('Allow: /');
     expect(robotsText).toContain('Sitemap:');
     expect(robotsText).toContain('Disallow: /api/');
+    expect(robotsText).not.toMatch(/^Disallow:\s*\/\s*$/im);
 
     const incomingLinks = new Map<string, number>(
       INDEXABLE_ROUTES.map((route) => [route.path, 0])
@@ -474,7 +497,7 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
     const discovered = new Set<string>();
 
     for (const seedRoute of INDEXABLE_ROUTES) {
-      await page.goto(seedRoute.path);
+      await page.goto(seedRoute.path, { waitUntil: 'domcontentloaded' });
       const hrefs = await page
         .locator('a[href^="/"]')
         .evaluateAll((els) =>

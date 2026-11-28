@@ -15,6 +15,36 @@ export function resolveLocale(value?: string | null): Locale {
   return DEFAULT_LOCALE;
 }
 
+const STATIC_ASSET_EXT_REGEX = /\.[a-z0-9]{1,8}$/i;
+
+/**
+ * Normalizes incoming HTTP request pathnames in a single idempotent pass:
+ * - Collapses duplicate slashes (`//about//` -> `/about/`)
+ * - Lowercases route paths without static file extensions (`/About/` -> `/about/`)
+ * - Strips legacy `/en` prefix case-insensitively (`/EN/about` -> `/about/`)
+ * - Enforces trailing slash on non-file routes (`/contact` -> `/contact/`)
+ */
+export function normalizeRequestPathname(pathname: string): string {
+  const safePath = pathname.replace(/\\/g, '/');
+  const leadingPath = safePath.startsWith('/') ? safePath : `/${safePath}`;
+  let normalized = leadingPath.replace(/\/{2,}/g, '/') || '/';
+
+  if (!STATIC_ASSET_EXT_REGEX.test(normalized)) {
+    normalized = normalized.toLowerCase();
+  }
+
+  if (/^\/en(\/|$)/i.test(normalized)) {
+    const remainder = normalized.slice(3);
+    normalized = remainder ? (remainder.startsWith('/') ? remainder : `/${remainder}`) : '/';
+  }
+
+  if (normalized !== '/' && !normalized.endsWith('/') && !STATIC_ASSET_EXT_REGEX.test(normalized)) {
+    normalized = `${normalized}/`;
+  }
+
+  return normalized || '/';
+}
+
 /**
  * Normalizes internal routes with a leading and trailing slash (matching trailingSlash: true).
  * English (default locale) uses clean root paths without `/en/`; Marathi uses `/mr/`.

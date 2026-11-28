@@ -101,6 +101,22 @@ export function buildPageMetadata({
   };
 }
 
+export function buildNotFoundMetadata(locale: Locale): Metadata {
+  const isMr = locale === 'mr';
+  return {
+    title: isMr
+      ? `४०४ — पृष्ठ सापडले नाही | ${SITE_CONFIG.siteNameMr}`
+      : `404 — Page Not Found | ${SITE_CONFIG.siteName}`,
+    description: isMr
+      ? 'विनंती केलेले पृष्ठ शिरसाठ अँड अ‍ॅडव्होकेट्स संकेतस्थळावर उपलब्ध नाही.'
+      : 'The requested page could not be located within Shirsath & Advocates.',
+    robots: {
+      index: false,
+      follow: false,
+    },
+  };
+}
+
 export function buildWebsiteJsonLd(locale: Locale) {
   const siteUrl = getSiteUrl();
   return {

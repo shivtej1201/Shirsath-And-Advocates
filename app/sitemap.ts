@@ -9,6 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   const entries: MetadataRoute.Sitemap = [];
 
+  const seenUrls = new Set<string>();
+
   const pushBilingualPair = (
     subpath: string,
     changeFrequency: 'weekly' | 'monthly',
@@ -18,8 +20,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const mrUrl = `${baseUrl}${localizedPath('mr', subpath)}`;
 
     for (const locale of LOCALES) {
+      const url = `${baseUrl}${localizedPath(locale, subpath)}`;
+      if (seenUrls.has(url)) {
+        continue;
+      }
+      seenUrls.add(url);
       entries.push({
-        url: `${baseUrl}${localizedPath(locale, subpath)}`,
+        url,
         lastModified,
         changeFrequency,
         priority,
@@ -27,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           languages: {
             'en-IN': enUrl,
             'mr-IN': mrUrl,
+            'x-default': enUrl,
           },
         },
       });

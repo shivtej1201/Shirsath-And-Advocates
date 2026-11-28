@@ -9,7 +9,7 @@ import {
   getPracticeLocationLinksForDistrict,
   getPracticeLocationUi,
 } from '@/lib/practice-directory';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildNotFoundMetadata, buildPageMetadata } from '@/lib/seo';
 import { isValidLocale } from '@/lib/utils';
 import { PracticeLocationPage } from '@/components/seo/PracticeLocationPage';
 
@@ -28,11 +28,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, seoSlug } = await params;
   if (!isValidLocale(locale)) {
-    return {};
+    return buildNotFoundMetadata('en');
   }
   const entry = getPracticeLocationEntry(locale, seoSlug);
   if (!entry || entry.httpBehavior === '404_NOT_FOUND') {
-    return {};
+    return buildNotFoundMetadata(locale);
   }
 
   const title = entry.copy?.seoTitle ?? `${entry.practiceAreaTitle} — ${entry.district.name}`;

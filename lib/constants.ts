@@ -37,19 +37,28 @@ export const STATIC_PAGE_PATHS = [
   '/declaration',
 ] as const;
 
+function normalizeBaseUrl(rawUrl: string): string {
+  const withScheme = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
+  return withScheme.replace(/\/+$/, '');
+}
+
 export function getSiteUrl(): string {
   const explicitUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (explicitUrl) {
-    return explicitUrl.replace(/\/+$/, '');
+    return normalizeBaseUrl(explicitUrl);
+  }
+
+  if (process.env.VERCEL_ENV === 'production') {
+    const productionDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+    if (productionDomain) {
+      return normalizeBaseUrl(productionDomain);
+    }
   }
 
   const vercelUrl =
     process.env.VERCEL_URL?.trim() || process.env.NEXT_PUBLIC_VERCEL_URL?.trim();
   if (vercelUrl) {
-    const normalized = vercelUrl.startsWith('http')
-      ? vercelUrl
-      : `https://${vercelUrl}`;
-    return normalized.replace(/\/+$/, '');
+    return normalizeBaseUrl(vercelUrl);
   }
 
   return 'http://localhost:3000';
