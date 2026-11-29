@@ -219,16 +219,12 @@ async function measureRoute(browser, spec, viewportConfig, throttled) {
   const response = await page.goto(`${BASE_URL}${spec.path}`, { waitUntil: 'networkidle' });
   const navStatus = response?.status() ?? 0;
 
-  // Trigger real UI interaction (Direct Connect open + Escape, or FAQ button on home) to measure INP cleanly
+  // Trigger real UI interaction (FAQ button on home/practice, or main heading click) to measure INP cleanly
   const faqBtn = page.locator('button[id^="practice-faq-trigger-"]').first();
   if ((await faqBtn.count()) > 0 && (await faqBtn.isVisible())) {
     await faqBtn.click();
   } else {
-    const dcBtn = page.locator('[data-direct-connect="true"] button');
-    if ((await dcBtn.count()) > 0) {
-      await dcBtn.click();
-      await page.keyboard.press('Escape');
-    }
+    await page.locator('main h1').first().click();
   }
   await page.waitForTimeout(250);
   const interactionElapsed = Math.round(performance.now() - navStart);

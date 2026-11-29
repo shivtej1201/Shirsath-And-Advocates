@@ -41,7 +41,7 @@ export function ServiceLocationPage({
 }: ServiceLocationPageProps) {
   const isMr = locale === 'mr';
   const homePath = localizedPath(locale);
-  const areasPath = localizedPath(locale, 'areas-served');
+  const areasPath = localizedPath(locale, 'areas');
   const districtPath = localizedPath(locale, `areas-served/${location.districtId}`);
   const locationPath = isMr ? location.mrHref : location.enHref;
   const locationName = isMr ? location.nameMr : location.name;

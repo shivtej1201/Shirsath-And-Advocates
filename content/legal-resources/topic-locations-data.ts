@@ -590,7 +590,7 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
       subtitle:
         'Civil title suits, ancestral partition, and revenue mutation dispute guidance across Dhule by Adv. Chandan D. Shirsath.',
       localFocusParagraph:
-        'Property disputes across Dhule City and Taluka span municipal housing parcels, Avdhan MIDC industrial leases, agricultural heritage partitions, and contested revenue Ferfar entries coordinated from Pimpalner.',
+        'Property disputes across Dhule City and Taluka span municipal housing parcels, Avdhan MIDC industrial leases, agricultural heritage partitions, and contested revenue Ferfar entries overseen by Adv. Chandan D. Shirsath.',
       localForumConsiderations: [
         'Declaratory and partition suits fall before Civil Judges (Senior/Junior Division) at Dhule District Court, with civil appeals before the District Court in Dhule.',
         'Revenue mutation appeals under the Maharashtra Land Revenue Code proceed before Dhule Tahsildar, SDO, and District Collectorate.',

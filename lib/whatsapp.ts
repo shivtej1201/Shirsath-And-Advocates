@@ -92,7 +92,7 @@ export function resolveWhatsAppPlaceLabel(
   const withoutLocale =
     segments[0] === 'mr' || segments[0] === 'en' ? segments.slice(1) : segments;
 
-  if (withoutLocale[0] === 'areas-served') {
+  if (withoutLocale[0] === 'areas-served' || withoutLocale[0] === 'areas') {
     const targetSlug = (withoutLocale[2] ?? withoutLocale[1])?.toLowerCase();
     if (targetSlug && SLUG_PLACE_LABELS[targetSlug]) {
       return SLUG_PLACE_LABELS[targetSlug][locale];

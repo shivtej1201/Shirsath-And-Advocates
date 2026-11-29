@@ -136,16 +136,12 @@ test.describe('Service × Location Matrix End-to-End Verification', () => {
       expect(ldEn).toContain(item.advEn);
       expect(ldEn).not.toMatch(item.forbiddenEn);
 
-      // Direct Connect WhatsApp prefill on Service x Location EN
-      await page.getByRole('button', { name: 'Direct Connect' }).click();
-      const waEn = await page
-        .locator('#direct-connect-menu a[data-direct-connect-action="whatsapp"]')
-        .getAttribute('href');
+      // Header contextual WhatsApp prefill on Service x Location EN
+      const waEn = await page.locator('header a[data-header-contact="whatsapp"]').getAttribute('href');
       expect(waEn).toMatch(/^https:\/\/wa\.me\/917887512383\?text=/);
       const textEn = new URL(waEn!).searchParams.get('text') || '';
       expect(textEn).toContain(item.serviceEn);
       expect(textEn).toContain(item.placeEn);
-      await page.keyboard.press('Escape');
 
       // MR counterpart
       const mrRes = await page.goto(item.mr);
@@ -155,14 +151,10 @@ test.describe('Service × Location Matrix End-to-End Verification', () => {
       expect(mainTextMr).toContain(item.advMr);
       expect(mainTextMr).toMatch(/[\u0900-\u097F]/);
 
-      await page.locator('[data-direct-connect="true"] button').click();
-      const waMr = await page
-        .locator('#direct-connect-menu a[data-direct-connect-action="whatsapp"]')
-        .getAttribute('href');
+      const waMr = await page.locator('header a[data-header-contact="whatsapp"]').getAttribute('href');
       const textMr = new URL(waMr!).searchParams.get('text') || '';
       expect(textMr).toContain(item.serviceMr);
       expect(textMr).toContain(item.placeMr);
-      await page.keyboard.press('Escape');
     }
 
     // 1-hop 308 redirect for pune-city alias and 404 boundary for nonexistent locations

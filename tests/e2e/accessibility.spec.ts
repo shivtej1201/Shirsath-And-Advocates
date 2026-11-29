@@ -10,7 +10,7 @@ const REPRESENTATIVE_A11Y_ROUTES = [
   '/advocates/yugandhara-gadage/',
   '/practice/',
   '/practice/civil-law/',
-  '/areas-served/',
+  '/areas/',
   '/areas-served/dhule/',
   '/areas-served/pune/pune/',
   '/contact/',
@@ -65,37 +65,40 @@ test.describe('US-08 Accessibility & UX Quality Verification', () => {
     await expect(page.locator('#main-content')).toBeFocused();
   });
 
-  test('Direct Connect control supports keyboard focus, aria-expanded/controls, Escape focus restore, and passes axe-core', async ({
+  test('Header phone and WhatsApp contact controls support keyboard focus, aria-labels, 44px hit targets, and pass axe-core', async ({
     page,
     isMobile,
   }) => {
-    test.skip(isMobile, 'Desktop Direct Connect accessibility flow');
+    test.skip(isMobile, 'Desktop header contact control accessibility flow');
 
     await page.goto('/criminal-lawyers-in-dhule/');
-    const trigger = page.getByRole('button', { name: 'Direct Connect' });
-    await trigger.focus();
-    await expect(trigger).toHaveCSS('outline-style', /solid/);
-    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
-    await expect(trigger).toHaveAttribute('aria-controls', 'direct-connect-menu');
+    await expect(page.locator('[data-direct-connect]')).toHaveCount(0);
 
-    await trigger.click();
-    const menu = page.locator('#direct-connect-menu');
-    await expect(menu).toBeVisible();
-    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    const phoneLink = page.getByRole('link', { name: 'Call Shirsath & Associates' });
+    const whatsappLink = page.getByRole('link', { name: 'WhatsApp Shirsath & Associates' });
 
-    const menuAxe = await new AxeBuilder({ page })
-      .include('#direct-connect-menu')
+    await expect(phoneLink).toBeVisible();
+    await expect(whatsappLink).toBeVisible();
+    await phoneLink.focus();
+    await expect(phoneLink).toHaveCSS('outline-style', /solid/);
+    await whatsappLink.focus();
+    await expect(whatsappLink).toHaveCSS('outline-style', /solid/);
+
+    const phoneBox = await phoneLink.boundingBox();
+    const waBox = await whatsappLink.boundingBox();
+    expect(phoneBox?.width ?? 0).toBeGreaterThanOrEqual(43.5);
+    expect(phoneBox?.height ?? 0).toBeGreaterThanOrEqual(43.5);
+    expect(waBox?.width ?? 0).toBeGreaterThanOrEqual(43.5);
+    expect(waBox?.height ?? 0).toBeGreaterThanOrEqual(43.5);
+
+    const headerAxe = await new AxeBuilder({ page })
+      .include('header')
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
-    const menuBlocking = menuAxe.violations.filter(
+    const headerBlocking = headerAxe.violations.filter(
       (v) => v.impact === 'critical' || v.impact === 'serious'
     );
-    expect(menuBlocking).toEqual([]);
-
-    await page.keyboard.press('Escape');
-    await expect(menu).toBeHidden();
-    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
-    await expect(trigger).toBeFocused();
+    expect(headerBlocking).toEqual([]);
   });
 
   test('Mobile navigation drawer traps focus, isolates background, passes 320px/414px overflow, and restores focus', async ({

@@ -14,7 +14,7 @@ describe('Complete Website Page Coverage & Inventory Parity', () => {
     expect(summary.requiredLocalizedRoutes).toBe(summary.implementedLocalizedRoutes);
     expect(summary.missingLocalizedRoutes).toBe(0);
     expect(summary.requiredBilingualSpecs).toBe(summary.implementedBilingualSpecs);
-    // 7 static*2 (14) + 3 advocates*2 (6) + 6 practice*2 (12) + 1 areas-served*2 (2)
+    // 7 static*2 (14) + 3 advocates*2 (6) + 6 practice*2 (12) + 1 areas*2 (2)
     // + 4 districts*2 (8) + 39 citywise locations*2 (78) + 16 practice-district*2 (32)
     // + 234 Service × Location*2 (468) + 1 Legal Resources Hub*2 (2)
     // + 18 Legal Topics*2 (36) + 18 Selective Topic × Location*2 (36) = 694

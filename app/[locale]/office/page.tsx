@@ -74,15 +74,15 @@ export default async function OfficePage({
 
   const officeRows: Array<{ label: string; value: string; href?: string | null; isExternal?: boolean }> = [
     { label: office.addressLabel, value: office.addressValue },
-    { label: office.phoneLabel, value: channels.phoneDisplay, href: channels.phoneHref },
+    { label: office.phoneLabel, value: office.phoneValue, href: channels.phoneHref },
   ];
 
   if (whatsappHref) {
     officeRows.push({
-      label: content.directConnect.whatsappLabel,
+      label: office.whatsappLabel ?? (isMr ? 'व्हॉट्सअ‍ॅप' : 'WhatsApp'),
       value: isMr
-        ? `व्हॉट्सअ‍ॅप (${channels.phoneDisplay})`
-        : `WhatsApp (${channels.phoneDisplay})`,
+        ? `व्हॉट्सअ‍ॅप (${office.phoneValue})`
+        : `WhatsApp (${office.phoneValue})`,
       href: whatsappHref,
       isExternal: true,
     });
@@ -105,6 +105,7 @@ export default async function OfficePage({
 
   officeRows.push(
     { label: office.timingsLabel, value: office.timingsValue },
+    { label: office.languagesLabel, value: office.languagesValue },
     { label: office.directionsLabel, value: office.directionsValue }
   );
 

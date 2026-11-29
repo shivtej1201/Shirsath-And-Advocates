@@ -146,8 +146,8 @@ test.describe('Master Task & US-12 Full Indexation & Advocate Mapping Verificati
       )
     );
 
-    // 1. Internal discovery path: Areas Served -> Nashik -> Malegaon
-    await page.goto('/areas-served/');
+    // 1. Internal discovery path: Areas -> Nashik -> Malegaon
+    await page.goto('/areas/');
     await page.locator('main a[href="/areas-served/nashik/"]').click();
     await expect(page).toHaveURL(/\/areas-served\/nashik\/$/);
     await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute('content', /index,\s*follow/);
@@ -158,17 +158,13 @@ test.describe('Master Task & US-12 Full Indexation & Advocate Mapping Verificati
       /index,\s*follow/
     );
 
-    // Direct Connect opens cleanly with contextual Malegaon WhatsApp link and zero unverified Email links
-    await page.getByRole('button', { name: 'Direct Connect' }).click();
-    const dcMenu = page.locator('#direct-connect-menu');
-    await expect(dcMenu).toBeVisible();
-    const dcText = await dcMenu.innerText();
-    expect(dcText).not.toMatch(/\b(John|Sunny|Shiva|Modi)\b/);
-    const waHref = await dcMenu.locator('a[data-direct-connect-action="whatsapp"]').getAttribute('href');
+    // Header contact controls provide contextual Malegaon WhatsApp link without floating Direct Connect or unverified Email links
+    await expect(page.locator('[data-direct-connect]')).toHaveCount(0);
+    await expect(page.locator('header a[data-header-contact="phone"]')).toHaveAttribute('href', 'tel:+917887512383');
+    const waHref = await page.locator('header a[data-header-contact="whatsapp"]').getAttribute('href');
     expect(waHref).toMatch(/^https:\/\/wa\.me\/917887512383\?text=/);
     expect(new URL(waHref!).searchParams.get('text')).toContain('Malegaon');
-    await expect(dcMenu.locator('a[href^="mailto:"]')).toHaveCount(0);
-    await page.keyboard.press('Escape');
+    await expect(page.locator('header a[href^="mailto:"]')).toHaveCount(0);
 
     // 2. All 4 District hubs are 200 indexable and in sitemap
     for (const distPath of [

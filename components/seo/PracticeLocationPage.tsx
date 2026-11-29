@@ -28,7 +28,7 @@ export function PracticeLocationPage({
 }: PracticeLocationPageProps) {
   const { locale, breadcrumbs, advocate, footer } = siteContent;
   const homePath = localizedPath(locale);
-  const areasPath = localizedPath(locale, 'areas-served');
+  const areasPath = localizedPath(locale, 'areas');
   const channels = getContactChannels(locale);
 
   const pageTitle =

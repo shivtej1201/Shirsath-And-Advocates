@@ -11,12 +11,10 @@ import {
 import type { ReactNode } from 'react';
 import { getContent } from '@/content';
 import { LOCALES, getSiteUrl } from '@/lib/constants';
-import { getDirectConnectConfig } from '@/lib/contact-directory';
 import { isValidLocale } from '@/lib/utils';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { EntryDisclaimerGate } from '@/components/common/EntryDisclaimerGate';
-import { DirectConnect } from '@/components/contact/DirectConnect';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -87,7 +85,6 @@ export default async function LocaleLayout({
   }
 
   const content = getContent(locale);
-  const directConnectConfig = getDirectConnectConfig(locale);
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
   const fontClasses =
     locale === 'mr'
@@ -107,11 +104,6 @@ export default async function LocaleLayout({
             {children}
           </main>
           <Footer content={content} />
-          <DirectConnect
-            locale={locale}
-            copy={content.directConnect}
-            config={directConnectConfig}
-          />
         </EntryDisclaimerGate>
 
         {gaId ? (

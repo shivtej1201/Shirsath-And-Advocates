@@ -450,28 +450,30 @@ async function main() {
     }
 
     await page.goto(`${BASE_URL}/criminal-lawyers-in-dhule/`, { waitUntil: 'domcontentloaded' });
-    await page.locator('[data-direct-connect="true"] button').click();
-    const dcMenu = page.locator('#direct-connect-menu');
-    await dcMenu.waitFor({ state: 'visible', timeout: 5000 });
-    const dcText = await dcMenu.innerText();
-    const waHref = await dcMenu.locator('a[data-direct-connect-action="whatsapp"]').getAttribute('href');
-    const validWa = Boolean(waHref && waHref.startsWith('https://wa.me/917887512383?text='));
+    const dcRemaining = await page.locator('[data-direct-connect]').count();
+    const phoneHref = await page.locator('header a[data-header-contact="phone"]').getAttribute('href');
+    const waHref = await page.locator('header a[data-header-contact="whatsapp"]').getAttribute('href');
+    const validPhone = phoneHref === 'tel:+917887512383';
+    const validWa = Boolean(
+      waHref &&
+        waHref.startsWith('https://wa.me/917887512383?text=') &&
+        (new URL(waHref).searchParams.get('text') || '').includes('Dhule')
+    );
     const hasUnverifiedEmail =
       !process.env.NEXT_PUBLIC_VERIFIED_OFFICE_EMAIL &&
       !process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_EMAIL &&
-      (await dcMenu.locator('a[href^="mailto:"]').count()) > 0;
-    if (!dcText.includes('advocate-client relationship') || !validWa || hasUnverifiedEmail) {
+      (await page.locator('header a[href^="mailto:"]').count()) > 0;
+    if (dcRemaining > 0 || !validPhone || !validWa || hasUnverifiedEmail) {
       findings.push({
         url: '/criminal-lawyers-in-dhule/',
         language: 'en-IN',
-        claim: 'Direct Connect missing non-relationship disclaimer, valid contextual WhatsApp, or exposed unverified Email',
-        category: 'Direct Connect Compliance',
+        claim: 'Header Phone/WhatsApp invalid, floating Direct Connect still mounted, or exposed unverified Email',
+        category: 'Header Contact Compliance',
         severity: 'CRITICAL',
-        source: 'direct-connect',
+        source: 'header-contact',
         status: 'VIOLATION',
       });
     }
-    await page.keyboard.press('Escape');
 
     // Informational warnings tracking genuinely withheld owner particulars
     const warnings = [

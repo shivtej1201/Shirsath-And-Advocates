@@ -46,9 +46,9 @@ export interface AreasServedContent {
 
 export const areasServedEn: AreasServedContent = {
   eyebrow: 'Maharashtra Jurisdiction & Court Coverage',
-  title: 'Areas Served & Maharashtra Court Presence',
+  title: 'Areas & Maharashtra Court Coverage',
   lead: 'Serving Legal Needs Across Maharashtra — structured coverage across the High Court at Aurangabad (Chhatrapati Sambhajinagar) and District and Taluka Courts across Dhule, Nandurbar (Khandesh), Nashik, and Pune with assigned counsel.',
-  breadcrumbLabel: 'Areas Served',
+  breadcrumbLabel: 'Areas',
   courtHierarchyEyebrow: 'Location & Court Hierarchy',
   courtHierarchyHeading: 'High Court, District & Taluka Courts in Maharashtra',
   courtHierarchySummary:
@@ -69,17 +69,17 @@ export const areasServedEn: AreasServedContent = {
   talukasHeading: 'District City & Taluka Pages',
   activeStatusLabel: 'Assigned Advocate Coverage',
   plannedStatusLabel: 'Covered City / Taluka',
-  pendingDistrictBannerHeading: 'Central Office Coordination Disclosure',
+  pendingDistrictBannerHeading: 'Jurisdictional Coverage Disclosure',
   pendingDistrictBannerBody:
-    'Main office particulars are situated at Pimpalner, Tal. Sakri, Dist. Dhule 424306. Listing a district, taluka, or High Court bench indicates practice coverage only and does not assert a standalone local street office in that town.',
+    'Listing a district, taluka, or High Court bench indicates practice coverage by assigned counsel and does not assert a standalone local street branch at every venue. Official office particulars appear on the Office page.',
   practiceLinksHeading: 'Published Practice Coverage in This District',
   advocatesHeading: 'Responsible Advocate for This District',
   officeRelationNote:
-    'All consultations and enquiries are coordinated with the Pimpalner office (Pimpalner, Tal. Sakri, Dist. Dhule 424306) without claiming separate local branch offices in every covered district or court.',
+    'Listing any district, court, or city indicates assigned advocate practice coverage across Maharashtra and does not imply separate standalone branch offices at each venue. Office details appear on the Office page.',
   noConfirmedBranchNote:
-    'Official office address: Pimpalner, Tal. Sakri, Dist. Dhule 424306. Listing a covered court, town, or taluka reflects practice jurisdiction only and not a standalone street branch.',
+    'Listing a covered court, town, or taluka reflects practice jurisdiction only and not a standalone street branch; see the Office page for official office particulars.',
   relatedDistrictsHeading: 'Maharashtra Coverage Directory',
-  seoTitle: 'Areas Served Across Maharashtra | Shirsath & Associates',
+  seoTitle: 'Areas & Court Coverage Across Maharashtra | Shirsath & Associates',
   seoDescription:
     'Jurisdiction directory for Shirsath & Associates covering High Court at Aurangabad (Chhatrapati Sambhajinagar) and District and Taluka Courts across Maharashtra.',
   districts: {
@@ -90,10 +90,10 @@ export const areasServedEn: AreasServedContent = {
       regionLabel: 'North Maharashtra (Khandesh)',
       headline: 'Dhule District — District & Taluka Court Coverage',
       summary:
-        'Shirsath & Associates is anchored from its office at Pimpalner, Tal. Sakri, Dist. Dhule 424306, under Principal Advocate Adv. Chandan D. Shirsath across civil, criminal, family, property, legal drafting, and banking matters.',
+        'Shirsath & Associates undertakes civil, criminal, family, property, legal drafting, and banking matters across Dhule District under Principal Advocate Adv. Chandan D. Shirsath.',
       judicialContextHeading: 'Dhule Judicial & Revenue Forum Context',
       judicialContext:
-        'Representation and procedural filings across Dhule, Sakri (including Pimpalner), Shirpur, and Shindkheda primarily arise before the District & Sessions Court at Dhule, Civil Judges (Junior and Senior Division), Magisterial courts, Family Court proceedings, and competent Land Revenue authorities across Dhule District.',
+        'Representation and procedural filings across Dhule, Sakri, Shirpur, and Shindkheda primarily arise before the District & Sessions Court at Dhule, Civil Judges (Junior and Senior Division), Magisterial courts, Family Court proceedings, and competent Land Revenue authorities across Dhule District.',
       talukaNames: {
         dhule: 'Dhule',
         sakri: 'Sakri',
@@ -114,7 +114,7 @@ export const areasServedEn: AreasServedContent = {
         'Legal representation and documentation review across Nashik City and surrounding Nashik District taluka courts, mapped to Adv. Himanshu Sonawane within Shirsath & Associates.',
       judicialContextHeading: 'Nashik District Courts & Jurisdictional Context',
       judicialContext:
-        'Matters arising across Nashik City and surrounding talukas are overseen under Adv. Himanshu Sonawane across civil, criminal, family, property, legal drafting, and banking domains. Consultations coordinate centrally with the official Pimpalner office without asserting a standalone Nashik street branch.',
+        'Matters arising across Nashik City and surrounding talukas are overseen under Adv. Himanshu Sonawane across civil, criminal, family, property, legal drafting, and banking domains without asserting a standalone Nashik street branch.',
       talukaNames: {
         nashik: 'Nashik',
         malegaon: 'Malegaon',
@@ -146,7 +146,7 @@ export const areasServedEn: AreasServedContent = {
         'Legal representation and documentation review across Pune City and surrounding Pune District taluka courts, mapped to Adv. Yugandhara Gadage within Shirsath & Associates.',
       judicialContextHeading: 'Pune District Courts & Jurisdictional Context',
       judicialContext:
-        'Matters arising in Pune City and surrounding Pune District talukas are overseen under Adv. Yugandhara Gadage across civil, criminal, family, property conveyance, legal drafting, and negotiable instrument proceedings. Consultations coordinate centrally with the Pimpalner office without claiming a separate standalone Pune street branch.',
+        'Matters arising in Pune City and surrounding Pune District talukas are overseen under Adv. Yugandhara Gadage across civil, criminal, family, property conveyance, legal drafting, and negotiable instrument proceedings without claiming a separate standalone Pune street branch.',
       talukaNames: {
         pune: 'Pune',
         haveli: 'Haveli',
@@ -177,7 +177,7 @@ export const areasServedEn: AreasServedContent = {
         'Legal representation and documentation review across Nandurbar District taluka courts in the Khandesh region, mapped to Principal Advocate Adv. Chandan D. Shirsath.',
       judicialContextHeading: 'Nandurbar District Courts & Khandesh Context',
       judicialContext:
-        'Proceedings across Nandurbar, Shahada, Taloda, Navapur, Akkalkuwa, and Akrani within the Khandesh belt are handled under Adv. Chandan D. Shirsath, coordinating from the firm’s official office at Pimpalner, Tal. Sakri, Dist. Dhule 424306.',
+        'Proceedings across Nandurbar, Shahada, Taloda, Navapur, Akkalkuwa, and Akrani within the Khandesh belt are handled under Adv. Chandan D. Shirsath across District, Magisterial, Civil, and Land Revenue forums.',
       talukaNames: {
         nandurbar: 'Nandurbar',
         shahada: 'Shahada',

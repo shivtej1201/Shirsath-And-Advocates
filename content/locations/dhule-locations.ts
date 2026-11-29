@@ -19,9 +19,9 @@ export const DHULE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
     descriptionMr:
       'धुळे शहर हे उत्तर महाराष्ट्रातील खान्देश विभागातील मुख्य न्यायिक व प्रशासकीय केंद्र आहे. धुळे शहर व तालुक्यातील जिल्हा व सत्र न्यायालय, दिवाणी न्यायालये, कौटुंबिक प्रकरणे आणि महसूल मंचांपुढील कामकाज अ‍ॅड. चंदन डी. शिरसाठ यांच्याद्वारे पाहिले जाते.',
     districtRelationshipEn:
-      'Dhule City anchors original trial, sessions, family, and district appellate filings for Dhule Taluka and the broader Khandesh region, with central coordination from our Pimpalner office in Sakri Taluka.',
+      'Dhule City anchors original trial, sessions, family, and district appellate filings for Dhule Taluka and the broader Khandesh region.',
     districtRelationshipMr:
-      'धुळे शहर संपूर्ण धुळे तालुका व खान्देश परिसरातील मूळ दिवाणी, सत्र, कौटुंबिक आणि जिल्हा अपील कामकाजाचे मुख्य केंद्र असून पिंपळनेर कार्यालयातून याचे समन्वयन केले जाते.',
+      'धुळे शहर संपूर्ण धुळे तालुका व खान्देश परिसरातील मूळ दिवाणी, सत्र, कौटुंबिक आणि जिल्हा अपील कामकाजाचे मुख्य केंद्र आहे.',
     planningContextEn:
       'Common matters connected with Dhule City include municipal and MIDC industrial property disputes, commercial recovery suits, negotiable instruments cases under Section 138, bail applications, and family settlement proceedings.',
     planningContextMr:
@@ -37,9 +37,9 @@ export const DHULE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
           'Adv. Chandan D. Shirsath oversees matters arising across Dhule City, Dhule District, Nandurbar District, and the Khandesh region through Shirsath & Associates.',
       },
       {
-        question: 'Where is the office of Shirsath & Associates situated for Dhule matters?',
+        question: 'How may residents of Dhule City initiate an enquiry?',
         answer:
-          'The office is situated at Pimpalner, Tal. Sakri, Dist. Dhule 424306, with telephone and WhatsApp contact at 7887512383 (Office Hours: 08:00 AM – 7:00 PM, all days).',
+          'Telephone and WhatsApp enquiries are accepted on +91 7887512383 (Office Hours: 08:00 AM – 7:00 PM, All days) alongside the written Contact form; official office particulars appear on the Office page.',
       },
     ],
     faqsMr: [
@@ -49,15 +49,15 @@ export const DHULE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
           'शिरसाठ अँड असोसिएट्सतर्फे धुळे शहर, धुळे जिल्हा, नंदुरबार जिल्हा आणि खान्देश परिसरातील कामकाज प्रमुख अधिवक्ता अ‍ॅड. चंदन डी. शिरसाठ पाहतात.',
       },
       {
-        question: 'धुळे जिल्ह्यातील कामकाजासाठी कार्यालय कोठे आहे?',
+        question: 'धुळे शहरातील नागरिकांनी चौकशीसाठी संपर्क कसा साधावा?',
         answer:
-          'कार्यालय पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६ येथे असून संपर्क क्रमांक व व्हॉट्सअ‍ॅप ७८८७५१२३८३ आहे (कार्यालयीन वेळ: सकाळी ०८:०० ते सायंकाळी ०७:००, सर्व दिवस).',
+          'संपर्क क्रमांक व व्हॉट्सअ‍ॅप +91 7887512383 (कार्यालयीन वेळ: सकाळी ०८:०० ते सायंकाळी ०७:००, सर्व दिवस) किंवा लेखी संपर्क अर्जाद्वारे चौकशी नोंदविता येते; अधिकृत कार्यालय पत्ता कार्यालय पृष्ठावर आहे.',
       },
     ],
     verificationNoteEn:
-      'Official Office Address: Pimpalner, Tal. Sakri, Dist. Dhule 424306.',
+      'Office Disclosure: Official office details appear on the dedicated Office page.',
     verificationNoteMr:
-      'अधिकृत कार्यालय पत्ता: पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६.',
+      'कार्यालय नोंद: अधिकृत कार्यालय तपशील कार्यालय पृष्ठावर उपलब्ध आहेत.',
   },
   {
     slug: 'sakri',
@@ -155,7 +155,7 @@ export const DHULE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       {
         question: 'How may Shirpur residents coordinate an enquiry with Shirsath & Associates?',
         answer:
-          'Written enquiries may be submitted via the Contact page, or appointments may be coordinated via 7887512383 / WhatsApp through the Pimpalner, Tal. Sakri, Dist. Dhule office.',
+          'Written enquiries may be submitted via the Contact page, or appointments may be coordinated via +91 7887512383 / WhatsApp (Office Hours: 08:00 AM – 7:00 PM, All days).',
       },
     ],
     faqsMr: [
@@ -167,13 +167,13 @@ export const DHULE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       {
         question: 'शिरपूरमधील नागरिकांनी चौकशीसाठी संपर्क कसा करावा?',
         answer:
-          'संपर्क पृष्ठावरील लेखी अर्ज किंवा ७८८७५१२३८३ / व्हॉट्सअ‍ॅपद्वारे पिंपळनेर, ता. साक्री, जि. धुळे येथील कार्यालयाशी समन्वय साधता येतो.',
+          'संपर्क पृष्ठावरील लेखी अर्ज किंवा +91 7887512383 / व्हॉट्सअ‍ॅपद्वारे संपर्क समन्वय साधता येतो.',
       },
     ],
     verificationNoteEn:
-      'Office Disclosure: Coordinated through the Shirsath & Associates office at Pimpalner, Tal. Sakri, Dist. Dhule 424306.',
+      'Office Disclosure: Official office details appear on the Office page.',
     verificationNoteMr:
-      'कार्यालय खुलासा: पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६ कार्यालयातून कामकाजाचे समन्वयन केले जाते.',
+      'कार्यालय नोंद: अधिकृत कार्यालय तपशील कार्यालय पृष्ठावर पहा.',
   },
   {
     slug: 'shindkheda',
@@ -213,7 +213,7 @@ export const DHULE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       {
         question: 'Where do in-person consultations take place for Shindkheda clients?',
         answer:
-          'Consultations are coordinated through the main office at Pimpalner, Tal. Sakri, Dist. Dhule 424306 by prior scheduling via 7887512383 or the Contact page.',
+          'Consultations are coordinated by prior scheduling via +91 7887512383 or the Contact page (Office Hours: 08:00 AM – 7:00 PM, All days); official office particulars appear on the Office page.',
       },
     ],
     faqsMr: [
@@ -225,12 +225,12 @@ export const DHULE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       {
         question: 'शिंदखेडा भागातील पक्षकारांनी सल्ल्यासाठी कोठे संपर्क साधावा?',
         answer:
-          'पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६ येथील मुख्य कार्यालयाशी ७८८७५१२३८३ किंवा संपर्क पृष्ठाद्वारे पूर्वनियोजित वेळ निश्चित करता येते.',
+          '+91 7887512383 किंवा संपर्क पृष्ठाद्वारे पूर्वनियोजित वेळ निश्चित करता येते; अधिकृत कार्यालय पत्ता कार्यालय पृष्ठावर आहे.',
       },
     ],
     verificationNoteEn:
-      'Office Disclosure: Coordinated through the Shirsath & Associates office at Pimpalner, Tal. Sakri, Dist. Dhule 424306.',
+      'Office Disclosure: Official office details appear on the Office page.',
     verificationNoteMr:
-      'कार्यालय खुलासा: पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६ कार्यालयातून कामकाजाचे समन्वयन केले जाते.',
+      'कार्यालय नोंद: अधिकृत कार्यालय तपशील कार्यालय पृष्ठावर उपलब्ध आहेत.',
   },
 ];

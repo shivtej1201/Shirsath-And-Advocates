@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getVerifiedAdvocatesForCoverage } from '@/lib/advocate-directory';
 import { getContactChannels } from '@/lib/contact-directory';
-import { SITE_CONFIG } from '@/lib/constants';
 import {
   getLegalResourcesUi,
   type TopicLocationEntry,
@@ -51,8 +50,6 @@ export function TopicLocationPage({
     { name: entry.locationDisplay, path: entry.href },
   ];
 
-  const officeAddress = isMr ? SITE_CONFIG.officeAddressMr : SITE_CONFIG.officeAddress;
-
   return (
     <>
       <LocationJsonLd
@@ -90,8 +87,8 @@ export function TopicLocationPage({
               </p>
               <p className="mt-2 font-sans text-xs leading-relaxed text-charcoal/85">
                 {isMr
-                  ? `कार्यालय पत्ता: ${officeAddress}. उपलब्धता: २४/७ · कार्यालय वेळ: सकाळी ०८:०० ते सायं. ७:०० (सर्व दिवस).`
-                  : `Office address: ${officeAddress}. Availability: 24/7 · Office Hours: 08:00 AM – 7:00 PM, all days.`}
+                  ? `संपर्क व व्हॉट्सअ‍ॅप: +91 7887512383 · उपलब्धता: २४/७ · कार्यालय वेळ: सकाळी ०८:०० ते सायंकाळी ०७:०० (सर्व दिवस) · अधिकृत कार्यालय तपशील कार्यालय पृष्ठावर पहा.`
+                  : `Mobile & WhatsApp: +91 7887512383 · Availability: 24/7 · Office Hours: 08:00 AM – 7:00 PM, All days · Central office particulars on the Office page.`}
               </p>
             </div>
 
@@ -320,7 +317,7 @@ export function TopicLocationPage({
                     href={channels.phoneHref}
                     className="inline-flex min-h-[44px] items-center justify-center border border-charcoal/20 px-4 py-2 font-sans text-xs font-medium tracking-[0.14em] text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
                   >
-                    {channels.phoneDisplay}
+                    {siteContent.office.phoneValue}
                   </a>
                 ) : null}
               </div>

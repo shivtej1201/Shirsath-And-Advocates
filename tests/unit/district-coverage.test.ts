@@ -54,7 +54,7 @@ describe('Multi-District Service Coverage Model (4 Districts)', () => {
         district,
         breadcrumbs: [
           { name: 'Home', path: '/' },
-          { name: 'Areas Served', path: '/areas-served/' },
+          { name: 'Areas', path: '/areas/' },
           { name: district.name, path: `/areas-served/${slug}/` },
         ],
       });

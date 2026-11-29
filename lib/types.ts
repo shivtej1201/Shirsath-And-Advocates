@@ -6,7 +6,7 @@ export interface NavigationItem {
     | 'about'
     | 'advocates'
     | 'practice'
-    | 'areas-served'
+    | 'areas'
     | 'office'
     | 'contact';
   label: string;
@@ -103,12 +103,15 @@ export interface Office {
   addressValue: string;
   phoneLabel: string;
   phoneValue: string;
+  whatsappLabel?: string;
   emailLabel: string;
   emailValue: string;
   availabilityLabel?: string;
   availabilityValue?: string;
   timingsLabel: string;
   timingsValue: string;
+  languagesLabel: string;
+  languagesValue: string;
   mapHeading: string;
   mapDescription: string;
   mapLinkLabel: string;
@@ -172,6 +175,8 @@ export interface SiteContent {
     closeMenuLabel: string;
     languageLabel: string;
     switchLanguageLabel: string;
+    callAriaLabel: string;
+    whatsappAriaLabel: string;
   };
   navigation: NavigationItem[];
   footer: {
@@ -180,7 +185,7 @@ export interface SiteContent {
     location: string;
     practiceSummary: string;
     navigationHeading: string;
-    areasServedLinkLabel: string;
+    areasLinkLabel: string;
     legalResourcesLinkLabel?: string;
     declarationLinkLabel: string;
     disclaimerNote: string;
@@ -192,7 +197,7 @@ export interface SiteContent {
     about: string;
     advocates: string;
     practice: string;
-    areasServed: string;
+    areas: string;
     legalResources?: string;
     office: string;
     contact: string;

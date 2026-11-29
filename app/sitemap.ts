@@ -66,7 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   // Geographic coverage hub
-  pushBilingualPair('areas-served', 'monthly', 0.75);
+  pushBilingualPair('areas', 'monthly', 0.75);
 
   // Approved + Published districts only
   for (const district of getPublishedDistricts('en')) {

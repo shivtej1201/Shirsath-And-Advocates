@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { getContactChannels } from '@/lib/contact-directory';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
 import { Container } from '@/components/layout/Container';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import { DesktopNav } from '@/components/layout/DesktopNav';
+import { HeaderContactControls } from '@/components/layout/HeaderContactControls';
 import { MobileMenu } from '@/components/layout/MobileMenu';
 
 interface HeaderProps {
@@ -14,6 +16,7 @@ interface HeaderProps {
 export function Header({ content }: HeaderProps) {
   const { locale, brand, navigation, footer } = content;
   const homeHref = localizedPath(locale);
+  const channels = getContactChannels(locale);
 
   return (
     <header className="sticky top-0 z-40 border-b border-charcoal/12 bg-ivory">
@@ -26,11 +29,11 @@ export function Header({ content }: HeaderProps) {
       </a>
 
       <Container>
-        <div className="flex h-20 items-center justify-between gap-3 sm:gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 py-2 sm:min-h-20 sm:flex-nowrap sm:gap-4 sm:py-0">
           <Link
             href={homeHref}
             data-header-brand="true"
-            className="group flex min-h-[44px] min-w-0 items-center gap-2.5 sm:gap-3.5 focus-visible:outline-2"
+            className="group order-1 flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 sm:flex-initial sm:gap-3.5 focus-visible:outline-2"
           >
             <Image
               src="/logo/sa-monogram.svg"
@@ -50,19 +53,7 @@ export function Header({ content }: HeaderProps) {
             </span>
           </Link>
 
-          <div className="hidden items-center gap-4 lg:flex xl:gap-6">
-            <DesktopNav
-              items={navigation}
-              label={
-                locale === 'mr'
-                  ? `${brand.name} मुख्य नेव्हिगेशन`
-                  : `${brand.name} primary navigation`
-              }
-            />
-            <LanguageSwitcher locale={locale} label={brand.switchLanguageLabel} />
-          </div>
-
-          <div className="flex shrink-0 items-center gap-2 lg:hidden">
+          <div className="order-2 flex shrink-0 items-center sm:order-4 lg:hidden">
             <MobileMenu
               locale={locale}
               navigation={navigation}
@@ -71,6 +62,30 @@ export function Header({ content }: HeaderProps) {
               openLabel={brand.openMenuLabel}
               closeLabel={brand.closeMenuLabel}
               languageLabel={brand.languageLabel}
+            />
+          </div>
+
+          <div
+            data-header-inert="true"
+            className="order-3 flex w-full items-center justify-between gap-2 border-t border-charcoal/10 pt-1.5 sm:order-3 sm:w-auto sm:justify-end sm:border-t-0 sm:pt-0 lg:gap-4"
+          >
+            <div className="hidden lg:block">
+              <DesktopNav
+                items={navigation}
+                label={
+                  locale === 'mr'
+                    ? `${brand.name} मुख्य नेव्हिगेशन`
+                    : `${brand.name} primary navigation`
+                }
+              />
+            </div>
+            <LanguageSwitcher locale={locale} label={brand.switchLanguageLabel} />
+            <HeaderContactControls
+              locale={locale}
+              phoneHref={channels.phoneHref}
+              whatsappBaseHref={channels.whatsapp.enabled ? channels.whatsapp.href : null}
+              callAriaLabel={brand.callAriaLabel}
+              whatsappAriaLabel={brand.whatsappAriaLabel}
             />
           </div>
         </div>

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Clock, Globe, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { getContactChannels } from '@/lib/contact-directory';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
@@ -56,7 +56,7 @@ export function ContactDetails({ content }: ContactDetailsProps) {
                   href={channels.phoneHref}
                   className="inline-flex min-h-[44px] items-center font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
                 >
-                  {channels.phoneDisplay}
+                  {office.phoneValue}
                 </a>
               ) : (
                 office.phoneValue
@@ -71,7 +71,7 @@ export function ContactDetails({ content }: ContactDetailsProps) {
                   aria-hidden="true"
                   className="h-4 w-4 shrink-0 text-gold-accessible"
                 />
-                <span>{content.directConnect.whatsappLabel}</span>
+                <span>{office.whatsappLabel ?? (isMr ? 'व्हॉट्सअ‍ॅप' : 'WhatsApp')}</span>
               </dt>
               <dd className="mt-1 pl-[1.875rem] font-sans text-sm leading-relaxed text-charcoal">
                 <a
@@ -81,8 +81,8 @@ export function ContactDetails({ content }: ContactDetailsProps) {
                   className="inline-flex min-h-[44px] items-center font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
                 >
                   {isMr
-                    ? `व्हॉट्सअ‍ॅप (${channels.phoneDisplay})`
-                    : `WhatsApp (${channels.phoneDisplay})`}
+                    ? `व्हॉट्सअ‍ॅप (${office.phoneValue})`
+                    : `WhatsApp (${office.phoneValue})`}
                 </a>
               </dd>
             </div>
@@ -124,6 +124,16 @@ export function ContactDetails({ content }: ContactDetailsProps) {
             </dt>
             <dd className="mt-1 pl-[1.875rem] font-sans text-sm leading-relaxed text-charcoal">
               {office.timingsValue}
+            </dd>
+          </div>
+
+          <div className="py-4">
+            <dt className="flex items-center gap-3.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
+              <Globe aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-accessible" />
+              <span>{office.languagesLabel}</span>
+            </dt>
+            <dd className="mt-1 pl-[1.875rem] font-sans text-sm leading-relaxed text-charcoal">
+              {office.languagesValue}
             </dd>
           </div>
         </dl>

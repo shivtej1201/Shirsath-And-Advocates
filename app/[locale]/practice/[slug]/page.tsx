@@ -352,10 +352,10 @@ export default async function PracticeDetailPage({
                   {locale === 'mr' ? 'धुळे जिल्हा कार्यक्षेत्र' : 'Dhule District Coverage'}
                 </Link>
                 <Link
-                  href={localizedPath(locale, 'areas-served')}
+                  href={localizedPath(locale, 'areas')}
                   className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 hover:decoration-charcoal"
                 >
-                  {content.footer.areasServedLinkLabel}
+                  {content.footer.areasLinkLabel}
                 </Link>
               </div>
             </div>

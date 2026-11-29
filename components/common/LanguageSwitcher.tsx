@@ -27,7 +27,7 @@ export function LanguageSwitcher({
       role="group"
       aria-label={label}
       className={cn(
-        'inline-flex items-center border border-charcoal/20 bg-white/70 px-1 py-0.5 text-xs font-medium tracking-wider',
+        'inline-flex items-center border border-charcoal/15 bg-white/55 px-1 text-[11px] font-medium tracking-wider',
         className
       )}
     >
@@ -38,15 +38,15 @@ export function LanguageSwitcher({
         onClick={onSwitch}
         aria-current={locale === 'en' ? 'true' : undefined}
         className={cn(
-          'brand-mark inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-3 transition-colors',
+          'brand-mark inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 transition-colors',
           locale === 'en'
-            ? 'bg-charcoal text-ivory'
-            : 'text-charcoal/75 hover:text-charcoal'
+            ? 'font-semibold text-charcoal underline decoration-gold decoration-2 underline-offset-4'
+            : 'text-charcoal/65 hover:text-charcoal'
         )}
       >
         EN
       </Link>
-      <span aria-hidden="true" className="px-0.5 text-charcoal/25">
+      <span aria-hidden="true" className="text-charcoal/25">
         |
       </span>
       <Link
@@ -56,10 +56,10 @@ export function LanguageSwitcher({
         onClick={onSwitch}
         aria-current={locale === 'mr' ? 'true' : undefined}
         className={cn(
-          'inline-flex min-h-[44px] min-w-[48px] items-center justify-center px-3 transition-colors',
+          'inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 transition-colors',
           locale === 'mr'
-            ? 'bg-charcoal text-ivory'
-            : 'text-charcoal/75 hover:text-charcoal'
+            ? 'font-semibold text-charcoal underline decoration-gold decoration-2 underline-offset-4'
+            : 'text-charcoal/65 hover:text-charcoal'
         )}
       >
         मराठी

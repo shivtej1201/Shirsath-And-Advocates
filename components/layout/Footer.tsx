@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { getContactChannels } from '@/lib/contact-directory';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
 import { Container } from '@/components/layout/Container';
@@ -10,10 +11,12 @@ interface FooterProps {
 }
 
 export function Footer({ content }: FooterProps) {
-  const { locale, navigation, footer } = content;
+  const { locale, navigation, footer, office } = content;
   const currentYear = new Date().getFullYear();
+  const areasHref = localizedPath(locale, 'areas');
   const declarationHref = localizedPath(locale, 'declaration');
   const legalResourcesHref = localizedPath(locale, 'legal-resources');
+  const channels = getContactChannels(locale);
 
   return (
     <footer className="border-t border-gold/30 bg-charcoal text-ivory">
@@ -43,6 +46,28 @@ export function Footer({ content }: FooterProps) {
             <p className="mt-5 font-sans text-sm text-ivory/85">
               {footer.practiceSummary}
             </p>
+            <div className="mt-4 space-y-1 font-sans text-xs text-ivory/80">
+              <p>
+                <span className="text-ivory/65">{office.phoneLabel}: </span>
+                {channels.phoneHref ? (
+                  <a
+                    href={channels.phoneHref}
+                    className="text-ivory underline decoration-gold/60 underline-offset-4 hover:text-gold"
+                  >
+                    {office.phoneValue}
+                  </a>
+                ) : (
+                  office.phoneValue
+                )}
+                <span className="mx-2 text-ivory/35">·</span>
+                <span className="text-ivory/65">{office.timingsLabel}: </span>
+                <span>{office.timingsValue}</span>
+              </p>
+              <p>
+                <span className="text-ivory/65">{office.languagesLabel}: </span>
+                <span>{office.languagesValue}</span>
+              </p>
+            </div>
             <p className="mt-4 max-w-md font-sans text-xs leading-relaxed text-ivory/75">
               {footer.disclaimerNote}
             </p>
@@ -64,6 +89,14 @@ export function Footer({ content }: FooterProps) {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href={areasHref}
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center font-sans text-sm text-ivory/85 transition-colors hover:text-ivory"
+                  >
+                    {footer.areasLinkLabel}
+                  </Link>
+                </li>
                 <li>
                   <Link
                     href={legalResourcesHref}
@@ -127,7 +160,7 @@ export function Footer({ content }: FooterProps) {
 
         <Divider tone="dark" />
 
-        <div className="flex flex-col gap-3 py-5 pb-20 font-sans text-xs text-ivory/75 sm:flex-row sm:items-center sm:justify-between md:pb-20">
+        <div className="flex flex-col gap-3 py-6 font-sans text-xs text-ivory/75 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {currentYear} {footer.copyrightOwner}
           </p>

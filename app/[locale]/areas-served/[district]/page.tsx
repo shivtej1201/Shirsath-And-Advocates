@@ -87,7 +87,7 @@ export default async function DistrictHubPage({
   );
 
   const homePath = localizedPath(locale);
-  const areasPath = localizedPath(locale, 'areas-served');
+  const areasPath = localizedPath(locale, 'areas');
   const breadcrumbEntries = [
     { name: content.breadcrumbs.home, path: homePath },
     { name: copy.breadcrumbLabel, path: areasPath },

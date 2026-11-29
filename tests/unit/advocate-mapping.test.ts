@@ -22,16 +22,19 @@ describe('Advocate Mapping, Owner Source of Truth & WhatsApp Quick Connect', () 
 
     expect(SITE_CONFIG.officeAddress).toBe('Pimpalner, Tal. Sakri, Dist. Dhule 424306');
     expect(SITE_CONFIG.officePhone).toBe('7887512383');
+    expect(SITE_CONFIG.officePhoneDisplay).toBe('+91 7887512383');
     expect(SITE_CONFIG.availability).toBe('24/7');
-    expect(SITE_CONFIG.officeHours).toBe('08:00 AM – 7:00 PM, all days');
+    expect(SITE_CONFIG.officeHours).toBe('08:00 AM – 7:00 PM, All days');
 
     expect(en.office.addressValue).toBe('Pimpalner, Tal. Sakri, Dist. Dhule 424306');
-    expect(en.office.phoneValue).toBe('7887512383');
+    expect(en.office.phoneValue).toBe('+91 7887512383');
     expect(en.office.availabilityValue).toBe('24/7');
-    expect(en.office.timingsValue).toBe('08:00 AM – 7:00 PM, all days');
+    expect(en.office.timingsValue).toBe('08:00 AM – 7:00 PM, All days');
+    expect(en.office.languagesValue).toBe('English, Hindi and Marathi');
     expect(mr.office.addressValue).toContain('पिंपळनेर');
-    expect(mr.office.phoneValue).toBe('7887512383');
+    expect(mr.office.phoneValue).toBe('+91 7887512383');
     expect(mr.office.availabilityValue).toBe('२४/७');
+    expect(mr.office.languagesValue).toBe('इंग्रजी, हिंदी आणि मराठी');
 
     // Separate concepts: must never merge into "Office available 24/7"
     expect(JSON.stringify(en)).not.toMatch(/Office\s+available\s+24\/7/i);
@@ -127,6 +130,8 @@ describe('Advocate Mapping, Owner Source of Truth & WhatsApp Quick Connect', () 
       { from: 'https://shirsathadvocates.in/mr/advocate/', to: 'https://shirsathadvocates.in/mr/advocates/chandan-d-shirsath/' },
       { from: 'https://shirsathadvocates.in/advocates/chandan-shirsath/', to: 'https://shirsathadvocates.in/advocates/chandan-d-shirsath/' },
       { from: 'https://shirsathadvocates.in/mr/advocates/chandan-shirsath/', to: 'https://shirsathadvocates.in/mr/advocates/chandan-d-shirsath/' },
+      { from: 'https://shirsathadvocates.in/areas-served/', to: 'https://shirsathadvocates.in/areas/' },
+      { from: 'https://shirsathadvocates.in/mr/areas-served/', to: 'https://shirsathadvocates.in/mr/areas/' },
       { from: 'https://shirsathadvocates.in/areas-served/pune/pune-city/', to: 'https://shirsathadvocates.in/areas-served/pune/pune/' },
       { from: 'https://shirsathadvocates.in/mr/areas-served/pune/pune-city/', to: 'https://shirsathadvocates.in/mr/areas-served/pune/pune/' },
       { from: 'https://shirsathadvocates.in/practice/criminal-law/pune-city/', to: 'https://shirsathadvocates.in/practice/criminal-law/pune/' },

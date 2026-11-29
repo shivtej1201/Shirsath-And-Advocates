@@ -1,18 +1,18 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('Practice-Location SEO, Mapping & Direct Connect Contextual Safety', () => {
+test.describe('Practice-Location SEO, Mapping & Header Contact Contextual Safety', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
       window.localStorage.setItem('shirsath_disclaimer_ack_v1', 'accepted');
     });
   });
 
-  test('Verified Practice-District pages pass canonical/hreflang/JSON-LD and Direct Connect pre-fills contextual WhatsApp without mailto', async ({
+  test('Verified Practice-District pages pass canonical/hreflang/JSON-LD and Header WhatsApp pre-fills contextual message without mailto', async ({
     page,
     request,
     isMobile,
   }) => {
-    test.skip(isMobile, 'Desktop SEO + Direct Connect verification');
+    test.skip(isMobile, 'Desktop SEO + Header contact verification');
 
     const legacyRes = await request.get('/en/criminal-lawyers-in-dhule/', { maxRedirects: 0 });
     expect(legacyRes.status()).toBe(308);
@@ -26,23 +26,14 @@ test.describe('Practice-Location SEO, Mapping & Direct Connect Contextual Safety
     expect(jsonLdText.join(' ')).toContain('Dhule');
     expect(jsonLdText.join(' ')).not.toContain('Adv. Yugandhara Gadage');
 
-    const trigger = page.getByRole('button', { name: 'Direct Connect' });
-    await expect(trigger).toBeVisible();
-    await trigger.click();
-
-    const menu = page.locator('#direct-connect-menu');
-    await expect(menu).toBeVisible();
-    await expect(menu).toContainText('advocate-client relationship');
-
-    const waHref = await menu.locator('a[data-direct-connect-action="whatsapp"]').getAttribute('href');
+    await expect(page.locator('[data-direct-connect]')).toHaveCount(0);
+    await expect(page.locator('header a[data-header-contact="phone"]')).toHaveAttribute('href', 'tel:+917887512383');
+    const waLink = page.locator('header a[data-header-contact="whatsapp"]');
+    await expect(waLink).toBeVisible();
+    const waHref = await waLink.getAttribute('href');
     expect(waHref).toMatch(/^https:\/\/wa\.me\/917887512383\?text=/);
     expect(new URL(waHref!).searchParams.get('text')).toContain('Dhule');
-    await expect(menu.locator('a[href^="mailto:"]')).toHaveCount(0);
-
-    // Keyboard Escape closes menu and restores focus cleanly to Direct Connect pill
-    await page.keyboard.press('Escape');
-    await expect(menu).toBeHidden();
-    await expect(trigger).toBeFocused();
+    await expect(page.locator('header a[href^="mailto:"]')).toHaveCount(0);
   });
 
   test('All four districts and Practice-District routes are indexable with exact advocate mapping while unapproved taluka doorways stay 404', async ({
@@ -91,46 +82,36 @@ test.describe('Practice-Location SEO, Mapping & Direct Connect Contextual Safety
     }
 
     await page.goto('/criminal-lawyers-in-pune/');
-    const directConnectBtn = page.getByRole('button', { name: 'Direct Connect' });
-    await expect(directConnectBtn).toBeVisible();
-    await directConnectBtn.click();
-    const dcMenu = page.locator('#direct-connect-menu');
-    await expect(dcMenu).toBeVisible();
-    const puneWaHref = await dcMenu.locator('a[data-direct-connect-action="whatsapp"]').getAttribute('href');
+    const puneWaHref = await page.locator('header a[data-header-contact="whatsapp"]').getAttribute('href');
     expect(puneWaHref).toMatch(/^https:\/\/wa\.me\/917887512383\?text=/);
     expect(new URL(puneWaHref!).searchParams.get('text')).toContain('Pune');
-    await expect(dcMenu.locator('a[href^="mailto:"]')).toHaveCount(0);
+    await expect(page.locator('header a[href^="mailto:"]')).toHaveCount(0);
   });
 
-  test('Marathi practice-location page and mobile Direct Connect respect 44px targets and zero overflow at 320px/360px/390px', async ({
+  test('Marathi practice-location page and mobile Header Contact controls respect 44px targets and zero overflow at 320px/360px/390px', async ({
     page,
     isMobile,
   }) => {
-    test.skip(!isMobile, 'Mobile Direct Connect & responsive tests run in mobile project');
+    test.skip(!isMobile, 'Mobile Header contact & responsive tests run in mobile project');
 
     for (const width of [320, 360, 390]) {
       await page.setViewportSize({ width, height: 740 });
       await page.goto('/mr/criminal-lawyers-in-dhule/');
       await expect(page.locator('h1')).toContainText('धुळे येथील फौजदारी विधी कार्यक्षेत्र');
 
-      const pill = page.getByRole('button', { name: 'थेट संपर्क' });
-      const pillBox = await pill.boundingBox();
-      expect(pillBox?.height ?? 0).toBeGreaterThanOrEqual(43.5);
-      expect(pillBox?.width ?? 0).toBeGreaterThanOrEqual(43.5);
+      const phoneEl = page.locator('header a[data-header-contact="phone"]');
+      const waEl = page.locator('header a[data-header-contact="whatsapp"]');
+      const phoneBox = await phoneEl.boundingBox();
+      const waBox = await waEl.boundingBox();
+      expect(phoneBox?.height ?? 0).toBeGreaterThanOrEqual(43.5);
+      expect(phoneBox?.width ?? 0).toBeGreaterThanOrEqual(43.5);
+      expect(waBox?.height ?? 0).toBeGreaterThanOrEqual(43.5);
+      expect(waBox?.width ?? 0).toBeGreaterThanOrEqual(43.5);
 
-      const overflowBefore = await page.evaluate(
+      const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth
       );
-      expect(overflowBefore, `No horizontal overflow before opening Direct Connect at ${width}px`).toBe(false);
-
-      await pill.click();
-      const menu = page.locator('#direct-connect-menu');
-      await expect(menu).toBeVisible();
-      await expect(menu).toContainText('वकील-पक्षकार संबंध प्रस्थापित होत नाही');
-      await expect(menu.locator('a[data-direct-connect-action="whatsapp"]')).toHaveCount(1);
-
-      await page.keyboard.press('Escape');
-      await expect(menu).toBeHidden();
+      expect(overflow, `No horizontal overflow at ${width}px`).toBe(false);
     }
   });
 });

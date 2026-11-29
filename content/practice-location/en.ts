@@ -45,11 +45,11 @@ export const practiceLocationEn: PracticeLocationBundle = {
     pendingTitlePrefix: 'District Practice Overview',
     pendingLead:
       'Informational overview of practice domains and regional jurisdiction within Shirsath & Associates.',
-    pendingNoticeHeading: 'Main Office Coordination Notice',
+    pendingNoticeHeading: 'Practice Coverage Disclosure',
     pendingNoticeBody:
-      'Instructions across Dhule, Nandurbar, Khandesh, Nashik, and Pune are overseen by the assigned advocate alongside central coordination at Pimpalner, Tal. Sakri, Dist. Dhule 424306.',
-    returnAreasLabel: 'View Areas Served Directory',
-    returnPracticeLabel: 'View All Practice Areas',
+      'Instructions across Dhule, Nandurbar, Khandesh, Nashik, and Pune are overseen by the assigned advocate; official office particulars are published on the Office page.',
+    returnAreasLabel: 'View Areas Directory',
+    returnPracticeLabel: 'View All Practices',
     relatedHeading: 'Related Practice Coverage in District',
     districtHubLinkLabel: 'Explore district coverage',
     advocatesHeading: 'Assigned Advocate Coverage',
@@ -88,9 +88,9 @@ export const practiceLocationEn: PracticeLocationBundle = {
       ],
       locationContextHeading: 'Dhule District Service Context',
       locationContextParagraph:
-        'Criminal defence and bail representation in Dhule District (including Dhule, Sakri, Shirpur, and Shindkheda) is overseen by Adv. Chandan D. Shirsath through the Pimpalner office.',
+        'Criminal defence and bail representation in Dhule District (including Dhule, Sakri, Shirpur, and Shindkheda) is overseen by Adv. Chandan D. Shirsath within Shirsath & Associates.',
       officeRelationNote:
-        'Main Office: Pimpalner, Tal. Sakri, Dist. Dhule 424306 (Mobile / WhatsApp: 7887512383).',
+        'Mobile / WhatsApp: +91 7887512383 · Office Hours: 08:00 AM – 7:00 PM, All days · Office particulars on the Office page.',
       seoTitle: 'Criminal Lawyers in Dhule | Shirsath & Associates',
       seoDescription:
         'Factual overview of criminal defence, bail applications, and trial representation by Adv. Chandan D. Shirsath in Dhule District.',
@@ -122,9 +122,9 @@ export const practiceLocationEn: PracticeLocationBundle = {
       ],
       locationContextHeading: 'Dhule District Service Context',
       locationContextParagraph:
-        'Civil representation, pleadings drafting, and consultation for Dhule District are conducted by Adv. Chandan D. Shirsath from Pimpalner, Tal. Sakri, Dist. Dhule 424306.',
+        'Civil representation, pleadings drafting, and consultation for Dhule District are conducted by Adv. Chandan D. Shirsath within Shirsath & Associates.',
       officeRelationNote:
-        'Civil consultations are scheduled during Office Hours (08:00 AM – 7:00 PM) via 7887512383.',
+        'Civil consultations are scheduled during Office Hours (08:00 AM – 7:00 PM, All days) via +91 7887512383.',
       seoTitle: 'Civil Lawyers in Dhule | Shirsath & Associates',
       seoDescription:
         'Factual overview of civil litigation, suits, injunctions, and civil appeals addressed by Shirsath & Associates in Dhule District.',
@@ -158,7 +158,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       locationContextParagraph:
         'Representation and structured documentation for Dhule District family law proceedings are coordinated under Adv. Chandan D. Shirsath within Shirsath & Associates.',
       officeRelationNote:
-        'Consultations for family matters are arranged via Pimpalner, Tal. Sakri, Dist. Dhule 424306.',
+        'Consultations for family matters are arranged via +91 7887512383 or the Contact page (Office Hours: 08:00 AM – 7:00 PM, All days).',
       seoTitle: 'Family Lawyers in Dhule | Shirsath & Associates',
       seoDescription:
         'Factual information on matrimonial, custody, maintenance, and family law representation at Shirsath & Associates in Dhule District.',
@@ -192,7 +192,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       locationContextParagraph:
         'Property record reviews and civil/revenue appearances in Dhule District are conducted by Adv. Chandan D. Shirsath.',
       officeRelationNote:
-        'Document inspection appointments coordinate with the Pimpalner office (7887512383).',
+        'Document inspection appointments coordinate via +91 7887512383 or the Contact page; office particulars appear on the Office page.',
       seoTitle: 'Property Lawyers in Dhule | Shirsath & Associates',
       seoDescription:
         'Factual overview of property due diligence, title review, partition disputes, and land documentation in Dhule District.',
@@ -228,7 +228,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       locationContextParagraph:
         'Adv. Yugandhara Gadage serves as the responsible advocate for criminal matters mapped to Pune City and all fourteen Pune District locations without asserting a separate Pune street branch.',
       officeRelationNote:
-        'Central Office: Pimpalner, Tal. Sakri, Dist. Dhule 424306 (Enquiries: 7887512383).',
+        'Enquiries via +91 7887512383 or the Contact page; office particulars are set out on the Office page.',
       seoTitle: 'Criminal Lawyers in Pune | Shirsath & Associates',
       seoDescription:
         'Factual overview of criminal defence, bail applications, and Section 138 matters handled by Adv. Yugandhara Gadage in Pune.',
@@ -294,7 +294,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       ],
       locationContextHeading: 'Pune District Advocate Responsibility',
       locationContextParagraph:
-        'Family law enquiries arising in Pune District are addressed by Adv. Yugandhara Gadage in coordination with the firm’s central Pimpalner office.',
+        'Family law enquiries arising in Pune District are addressed by Adv. Yugandhara Gadage within Shirsath & Associates.',
       officeRelationNote:
         'Please avoid sending confidential family records before formal consultation confirmation.',
       seoTitle: 'Family Lawyers in Pune | Shirsath & Associates',
@@ -366,7 +366,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       locationContextParagraph:
         'Adv. Himanshu Sonawane is the assigned advocate for Nashik District and its fifteen mapped cities and talukas without asserting a standalone Nashik street branch.',
       officeRelationNote:
-        'Main Office: Pimpalner, Tal. Sakri, Dist. Dhule 424306 (Mobile / WhatsApp: 7887512383).',
+        'Mobile / WhatsApp: +91 7887512383 · Office Hours: 08:00 AM – 7:00 PM, All days · Office particulars appear on the Office page.',
       seoTitle: 'Criminal Lawyers in Nashik | Shirsath & Associates',
       seoDescription:
         'Factual overview of criminal defence, bail applications, and trial advocacy by Adv. Himanshu Sonawane in Nashik District.',
@@ -468,7 +468,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       locationContextParagraph:
         'Adv. Himanshu Sonawane conducts property documentation scrutiny and representation across all 15 Nashik locations.',
       officeRelationNote:
-        'Consultations coordinate via Pimpalner office (Mobile / WhatsApp: 7887512383).',
+        'Property document consultations coordinate via +91 7887512383 or the Contact page (Office Hours: 08:00 AM – 7:00 PM, All days).',
       seoTitle: 'Property Lawyers in Nashik | Shirsath & Associates',
       seoDescription:
         'Agricultural and urban property due diligence, partition suits, and title review by Adv. Himanshu Sonawane in Nashik.',
@@ -502,9 +502,9 @@ export const practiceLocationEn: PracticeLocationBundle = {
       ],
       locationContextHeading: 'Nandurbar & Khandesh Advocate Coverage',
       locationContextParagraph:
-        'Adv. Chandan D. Shirsath oversees criminal matters across all 6 Nandurbar talukas alongside Dhule District from the Pimpalner office.',
+        'Adv. Chandan D. Shirsath oversees criminal matters across all 6 Nandurbar talukas alongside Dhule District within Shirsath & Associates.',
       officeRelationNote:
-        'Main Office: Pimpalner, Tal. Sakri, Dist. Dhule 424306 (Mobile / WhatsApp: 7887512383).',
+        'Mobile / WhatsApp: +91 7887512383 · Office Hours: 08:00 AM – 7:00 PM, All days · Office particulars appear on the Office page.',
       seoTitle: 'Criminal Lawyers in Nandurbar | Shirsath & Associates',
       seoDescription:
         'Factual overview of criminal defence and bail advocacy by Adv. Chandan D. Shirsath across Nandurbar and Khandesh.',
@@ -536,9 +536,9 @@ export const practiceLocationEn: PracticeLocationBundle = {
       ],
       locationContextHeading: 'Nandurbar & Khandesh Advocate Coverage',
       locationContextParagraph:
-        'Adv. Chandan D. Shirsath represents clients across Nandurbar, Shahada, Taloda, Navapur, Akkalkuwa, and Akrani from the Pimpalner, Tal. Sakri office.',
+        'Adv. Chandan D. Shirsath represents clients across Nandurbar, Shahada, Taloda, Navapur, Akkalkuwa, and Akrani within Shirsath & Associates.',
       officeRelationNote:
-        'Office Hours: 08:00 AM – 7:00 PM, all days (Mobile / WhatsApp: 7887512383).',
+        'Office Hours: 08:00 AM – 7:00 PM, All days (Mobile / WhatsApp: +91 7887512383).',
       seoTitle: 'Civil Lawyers in Nandurbar | Shirsath & Associates',
       seoDescription:
         'Civil litigation, injunctions, and contractual disputes handled by Adv. Chandan D. Shirsath in Nandurbar District.',
@@ -572,7 +572,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       locationContextParagraph:
         'Adv. Chandan D. Shirsath coordinates Nandurbar District family matters cleanly alongside nearby Dhule District coverage.',
       officeRelationNote:
-        'Consultations arrange through Pimpalner, Tal. Sakri, Dist. Dhule 424306 (7887512383).',
+        'Consultations arrange via +91 7887512383 or the Contact page (Office Hours: 08:00 AM – 7:00 PM, All days); office particulars appear on the Office page.',
       seoTitle: 'Family Lawyers in Nandurbar | Shirsath & Associates',
       seoDescription:
         'Matrimonial, maintenance, and child custody representation by Adv. Chandan D. Shirsath across Nandurbar District.',
@@ -604,9 +604,9 @@ export const practiceLocationEn: PracticeLocationBundle = {
       ],
       locationContextHeading: 'Nandurbar & Khandesh Advocate Coverage',
       locationContextParagraph:
-        'Adv. Chandan D. Shirsath handles Nandurbar District and Khandesh property litigation and revenue compliance from Pimpalner, Tal. Sakri, Dist. Dhule 424306.',
+        'Adv. Chandan D. Shirsath handles Nandurbar District and Khandesh property litigation and revenue compliance within Shirsath & Associates.',
       officeRelationNote:
-        'Review appointments coordinate via 7887512383 (Office Hours: 08:00 AM – 7:00 PM).',
+        'Review appointments coordinate via +91 7887512383 (Office Hours: 08:00 AM – 7:00 PM, All days); official office details appear on the Office page.',
       seoTitle: 'Property Lawyers in Nandurbar | Shirsath & Associates',
       seoDescription:
         'Property due diligence, land revenue compliance, and partition suits by Adv. Chandan D. Shirsath in Nandurbar.',

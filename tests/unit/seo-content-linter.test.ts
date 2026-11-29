@@ -375,7 +375,7 @@ describe('seo-content-linter configurable rule engine', () => {
       );
 
       pushPage(
-        'areas-served',
+        'areas',
         areasCopy.seoTitle,
         areasCopy.seoDescription,
         areasCopy.title,
@@ -438,7 +438,7 @@ describe('seo-content-linter configurable rule engine', () => {
           location: loc,
           breadcrumbs: [
             { name: content.breadcrumbs.home, path: homePath },
-            { name: areasCopy.breadcrumbLabel, path: localizedPath(locale, 'areas-served') },
+            { name: areasCopy.breadcrumbLabel, path: localizedPath(locale, 'areas') },
             {
               name: loc.districtName[locale],
               path: localizedPath(locale, `areas-served/${loc.districtId}`),

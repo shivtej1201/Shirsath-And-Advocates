@@ -48,7 +48,9 @@ const REDIRECT_CASES = [
   { from: '/en/practice/', expectedStatus: 308, expectedPath: '/practice/' },
   { from: '/en/practice/criminal-law/', expectedStatus: 308, expectedPath: '/practice/criminal-law/' },
   { from: '/en/contact/', expectedStatus: 308, expectedPath: '/contact/' },
-  { from: '/en/areas-served/', expectedStatus: 308, expectedPath: '/areas-served/' },
+  { from: '/en/areas/', expectedStatus: 308, expectedPath: '/areas/' },
+  { from: '/areas-served/', expectedStatus: 308, expectedPath: '/areas/' },
+  { from: '/mr/areas-served/', expectedStatus: 308, expectedPath: '/mr/areas/' },
   { from: '/en/criminal-lawyers-in-dhule/', expectedStatus: 308, expectedPath: '/criminal-lawyers-in-dhule/' },
   { from: '/About', expectedStatus: 308, expectedPath: '/about/' },
   { from: '/EN/About', expectedStatus: 308, expectedPath: '/about/' },
@@ -720,7 +722,14 @@ async function main() {
           if (leaks.length > 0) {
             criticalFailures.push(`EXTERNAL_HOST_LEAK: ${routePath} links to ${anchor.href}`);
           }
-          externalLinksFound.set(anchor.href, routePath);
+          const extParsed = new URL(anchor.href);
+          const extKey =
+            extParsed.hostname === 'wa.me'
+              ? `${extParsed.origin}${extParsed.pathname}`
+              : anchor.href;
+          if (!externalLinksFound.has(extKey)) {
+            externalLinksFound.set(extKey, routePath);
+          }
         }
       }
       outboundAdjacency.set(routePath, neighbors);
@@ -1011,10 +1020,11 @@ async function main() {
     for (const target of ['/', '/advocates/', '/advocates/chandan-d-shirsath/', '/practice/criminal-law/', '/criminal-lawyers-in-dhule/', '/mr/']) {
       const cwvPage = await cwvCtx.newPage();
       await cwvPage.goto(`${BASE_URL}${target}`, { waitUntil: 'networkidle' });
-      const trigger = cwvPage.locator('[data-direct-connect="true"] button');
-      if ((await trigger.count()) > 0) {
+      const trigger = cwvPage.locator('button[id^="practice-faq-trigger-"]').first();
+      if ((await trigger.count()) > 0 && (await trigger.isVisible())) {
         await trigger.click();
-        await cwvPage.keyboard.press('Escape');
+      } else {
+        await cwvPage.locator('main h1').first().click();
       }
       await cwvPage.waitForTimeout(200);
 

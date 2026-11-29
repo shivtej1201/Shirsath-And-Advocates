@@ -161,7 +161,7 @@ describe('Complete City/Taluka-Wise Location Architecture Governance', () => {
         location: loc,
         breadcrumbs: [
           { name: 'Home', path: '/' },
-          { name: 'Areas Served', path: '/areas-served/' },
+          { name: 'Areas', path: '/areas/' },
           { name: loc.districtName.en, path: `/areas-served/${loc.districtId}/` },
           { name: loc.name, path: loc.enHref },
         ],

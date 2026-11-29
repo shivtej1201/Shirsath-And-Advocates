@@ -132,7 +132,7 @@ export default async function PracticeIndexPage({
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
             <Link
-              href={localizedPath(locale, 'areas-served')}
+              href={localizedPath(locale, 'areas')}
               className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
             >
               {areasCopy.breadcrumbLabel}

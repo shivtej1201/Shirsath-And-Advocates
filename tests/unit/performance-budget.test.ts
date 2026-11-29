@@ -52,14 +52,13 @@ describe('US-05 deterministic performance & bundle regression guards', () => {
     expect(errorBoundaryClientFiles.length).toBeLessThanOrEqual(2);
   });
 
-  it('defers DirectConnectMenu lazily via next/dynamic', () => {
-    const dcSource = fs.readFileSync(
-      path.join(ROOT, 'components', 'contact', 'DirectConnect.tsx'),
+  it('keeps header contact controls free of bloated menu runtimes and respects compact UI client file cap', () => {
+    const controlsSource = fs.readFileSync(
+      path.join(ROOT, 'components', 'layout', 'HeaderContactControls.tsx'),
       'utf8'
     );
-    expect(dcSource).toContain("import dynamic from 'next/dynamic'");
-    expect(dcSource).toContain('DirectConnectMenu');
-    expect(dcSource).toContain('ssr: false');
+    expect(controlsSource).toContain('buildContextualWhatsAppHref');
+    expect(controlsSource).not.toContain('DirectConnect');
   });
 
   it('keeps public image/logo assets compact and enforces priority + explicit dimensions on LCP candidates', () => {

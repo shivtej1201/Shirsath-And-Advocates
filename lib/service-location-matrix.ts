@@ -258,19 +258,11 @@ function buildEntryForLocale(params: {
   const introParagraphs: string[] = isMr
     ? [
         `${locWithDistrictMr} (${subregionLabel}) परिसरातील ${serviceTitle} संबंधित प्रकरणांमध्ये ${serviceArea.overview} ${template.statuteScopeNote}`,
-        `${location.description.mr} ${advocateName} हे या कार्यक्षेत्रासाठी जबाबदार अधिवक्ता असून, प्रत्यक्ष कामकाज ${
-          isPimpalnerHome
-            ? `पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६ येथील मुख्य कार्यालयातून व साक्री परिसरातून`
-            : `मुख्य कार्यालय (पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६) समन्वयाने`
-        } पाहिले जाते.`,
+        `${location.description.mr} ${advocateName} हे या कार्यक्षेत्रासाठी जबाबदार अधिवक्ता असून, उपलब्ध दस्तऐवजांच्या तपासणीनुसार ${locDisplay} व ${districtName} जिल्ह्यातील कामकाज पाहिले जाते.`,
       ]
     : [
         `For matters relating to ${serviceTitle} arising in ${locWithDistrictEn} (${subregionLabel}), ${serviceArea.overview} ${template.statuteScopeNote}`,
-        `${location.description.en} ${advocateName} oversees ${serviceTitle} instructions for ${locWithDistrictEn}, ${
-          isPimpalnerHome
-            ? 'anchored directly from our office at Pimpalner, Tal. Sakri, Dist. Dhule 424306,'
-            : 'with central coordination from our office at Pimpalner, Tal. Sakri, Dist. Dhule 424306,'
-        } subject to factual verification of records on hand.`,
+        `${location.description.en} ${advocateName} oversees ${serviceTitle} instructions for ${locWithDistrictEn} within Shirsath & Associates' court coverage for ${districtName} District, subject to factual verification of records on hand.`,
       ];
 
   const workItems: string[] = [
@@ -295,12 +287,16 @@ function buildEntryForLocale(params: {
     : `${advocateName} (${advocateDesignation}) serves as the assigned counsel for ${serviceTitle} matters in ${locWithDistrictEn} within ${advocateDef.coveredRegionLabels.en}. Initial enquiries may be submitted through 7887512383 (WhatsApp/telephone) or the Contact page without establishing an advocate-client relationship.`;
 
   const officeRelationNote = isMr
-    ? isPimpalnerHome
-      ? `अधिकृत कार्यालय: पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६ · संपर्क / व्हॉट्सअ‍ॅप: ७८८७५१२३८३ · कार्यालयीन वेळ: सकाळी ०८:०० ते सायंकाळी ०७:०० (सर्व दिवस) · चौकशी उपलब्धता: २४/७.`
-      : `मुख्य कार्यालय: पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६ · संपर्क / व्हॉट्सअ‍ॅप: ७८८७५१२३८३ · ${locDisplay} साठी स्वतंत्र स्थानिक शाखा पत्ता घोषित नाही.`
-    : isPimpalnerHome
-      ? `Official Office: Pimpalner, Tal. Sakri, Dist. Dhule 424306 · Mobile & WhatsApp: 7887512383 · Office Hours: 08:00 AM – 7:00 PM (all days) · Availability: 24/7.`
-      : `Central Office: Pimpalner, Tal. Sakri, Dist. Dhule 424306 · Mobile & WhatsApp: 7887512383 · No separate standalone street office is claimed in ${locDisplay}.`;
+    ? `नियुक्त अधिवक्ता कार्यक्षेत्र: ${locDisplay}, ${districtName} · संपर्क / व्हॉट्सअ‍ॅप: +91 7887512383 · कार्यालयीन वेळ: सकाळी ०८:०० ते सायंकाळी ०७:०० (सर्व दिवस) · ${
+        isPimpalnerHome
+          ? 'अधिकृत कार्यालय तपशीलासाठी कार्यालय पृष्ठ पहा.'
+          : `${locDisplay} साठी स्वतंत्र स्थानिक शाखा पत्ता घोषित नाही; कार्यालय तपशील कार्यालय पृष्ठावर पहा.`
+      }`
+    : `Assigned Counsel Coverage: ${locDisplay}, ${districtName} · Mobile & WhatsApp: +91 7887512383 · Office Hours: 08:00 AM – 7:00 PM, All days · ${
+        isPimpalnerHome
+          ? 'See the Office page for official office particulars.'
+          : `No standalone street branch is claimed in ${locDisplay}; official office particulars appear on the Office page.`
+      }`;
 
   const faqs: ServiceLocationMatrixFaq[] = isMr
     ? [
@@ -328,7 +324,7 @@ function buildEntryForLocale(params: {
         },
         {
           question: `How can an enquiry for ${serviceTitle} in ${locDisplay} be initiated without sharing confidential facts?`,
-          answer: `You may briefly outline the general subject via WhatsApp or telephone on 7887512383 or the written Contact form (Availability: 24/7; Office Hours at Pimpalner, Dist. Dhule 424306: 08:00 AM – 7:00 PM, all days) without transmitting privileged attachments.`,
+          answer: `You may briefly outline the general subject via WhatsApp or telephone on +91 7887512383 or the written Contact form (Availability: 24/7; Office Hours: 08:00 AM – 7:00 PM, All days) without transmitting privileged attachments.`,
         },
       ];
 

@@ -38,13 +38,13 @@ export async function generateMetadata({
   const copy = getAreasServedCopy(locale);
   return buildPageMetadata({
     locale,
-    subpath: 'areas-served',
+    subpath: 'areas',
     title: copy.seoTitle,
     description: copy.seoDescription,
   });
 }
 
-export default async function AreasServedPage({
+export default async function AreasPage({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -61,7 +61,7 @@ export default async function AreasServedPage({
   const publishedPracticeLocationPages = getIndexablePracticeLocationEntries(locale);
 
   const homePath = localizedPath(locale);
-  const areasPath = localizedPath(locale, 'areas-served');
+  const areasPath = localizedPath(locale, 'areas');
   const ids = getEntityIds();
   const verifiedPlaces = allDistricts
     .map((d) => buildVerifiedPlaceEntity(locale, d.slug))
@@ -73,7 +73,7 @@ export default async function AreasServedPage({
         data={[
           buildWebPageJsonLd({
             locale,
-            subpath: 'areas-served',
+            subpath: 'areas',
             title: copy.seoTitle,
             description: copy.seoDescription,
             aboutId: ids.legalService,

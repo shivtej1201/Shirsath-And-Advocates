@@ -367,7 +367,7 @@ describe('US-12 Citywise Indexation Activation Lifecycle & Governance', () => {
       location: nashikLoc,
       breadcrumbs: [
         { name: 'Home', path: '/' },
-        { name: 'Areas Served', path: '/areas-served/' },
+        { name: 'Areas', path: '/areas/' },
         { name: 'Nashik', path: '/areas-served/nashik/' },
         { name: 'Nashik', path: '/areas-served/nashik/nashik/' },
       ],

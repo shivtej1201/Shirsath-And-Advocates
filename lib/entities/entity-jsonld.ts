@@ -261,7 +261,7 @@ export function buildLegalServiceEntity(
   const availableChannel: Record<string, unknown> = {
     '@type': 'ServiceChannel',
     serviceUrl: model.contact.contactPageUrl,
-    availableLanguage: ['English', 'Marathi'],
+    availableLanguage: ['English', 'Hindi', 'Marathi'],
     hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
   };
   if (model.contact.telephone) {
@@ -269,7 +269,7 @@ export function buildLegalServiceEntity(
       '@type': 'ContactPoint',
       telephone: model.contact.telephone,
       contactType: 'enquiries',
-      availableLanguage: ['English', 'Marathi'],
+      availableLanguage: ['English', 'Hindi', 'Marathi'],
     };
   }
 
@@ -444,7 +444,7 @@ export function buildServiceEntity(params: {
     availableChannel: {
       '@type': 'ServiceChannel',
       serviceUrl: model.contact.contactPageUrl,
-      availableLanguage: ['English', 'Marathi'],
+      availableLanguage: ['English', 'Hindi', 'Marathi'],
       hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
     },
   };
@@ -560,7 +560,7 @@ export function buildContactPageEntityGraph(params: {
     '@id': model.ids.contactPoint(contactUrl),
     contactType: 'enquiries',
     url: contactUrl,
-    availableLanguage: ['English', 'Marathi'],
+    availableLanguage: ['English', 'Hindi', 'Marathi'],
     hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
   };
 
@@ -651,7 +651,7 @@ export function buildAreasServedDistrictEntityGraph(params: {
     availableChannel: {
       '@type': 'ServiceChannel',
       serviceUrl: model.contact.contactPageUrl,
-      availableLanguage: ['English', 'Marathi'],
+      availableLanguage: ['English', 'Hindi', 'Marathi'],
       hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
     },
   };
@@ -760,7 +760,7 @@ export function buildPracticeLocationEntityGraph(params: {
       availableChannel: {
         '@type': 'ServiceChannel',
         serviceUrl: model.contact.contactPageUrl,
-        availableLanguage: ['English', 'Marathi'],
+        availableLanguage: ['English', 'Hindi', 'Marathi'],
         hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
       },
     },
@@ -840,7 +840,7 @@ export function buildServiceLocationEntityGraph(params: {
   const availableChannel: Record<string, unknown> = {
     '@type': 'ServiceChannel',
     serviceUrl: model.contact.contactPageUrl,
-    availableLanguage: ['English', 'Marathi'],
+    availableLanguage: ['English', 'Hindi', 'Marathi'],
     hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
   };
   if (model.contact.telephone) {
@@ -848,7 +848,7 @@ export function buildServiceLocationEntityGraph(params: {
       '@type': 'ContactPoint',
       telephone: model.contact.telephone,
       contactType: 'enquiries',
-      availableLanguage: ['English', 'Marathi'],
+      availableLanguage: ['English', 'Hindi', 'Marathi'],
     };
   }
 
@@ -986,7 +986,7 @@ export function buildServiceLocationMatrixEntityGraph(params: {
   const availableChannel: Record<string, unknown> = {
     '@type': 'ServiceChannel',
     serviceUrl: model.contact.contactPageUrl,
-    availableLanguage: ['English', 'Marathi'],
+    availableLanguage: ['English', 'Hindi', 'Marathi'],
     hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
   };
   if (model.contact.telephone) {
@@ -994,7 +994,7 @@ export function buildServiceLocationMatrixEntityGraph(params: {
       '@type': 'ContactPoint',
       telephone: model.contact.telephone,
       contactType: 'enquiries',
-      availableLanguage: ['English', 'Marathi'],
+      availableLanguage: ['English', 'Hindi', 'Marathi'],
     };
   }
 
@@ -1197,7 +1197,7 @@ export function buildLegalTopicEntityGraph(params: {
   const availableChannel: Record<string, unknown> = {
     '@type': 'ServiceChannel',
     serviceUrl: model.contact.contactPageUrl,
-    availableLanguage: ['English', 'Marathi'],
+    availableLanguage: ['English', 'Hindi', 'Marathi'],
     hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
   };
   if (model.contact.telephone) {
@@ -1205,7 +1205,7 @@ export function buildLegalTopicEntityGraph(params: {
       '@type': 'ContactPoint',
       telephone: model.contact.telephone,
       contactType: 'enquiries',
-      availableLanguage: ['English', 'Marathi'],
+      availableLanguage: ['English', 'Hindi', 'Marathi'],
     };
   }
 
@@ -1329,7 +1329,7 @@ export function buildTopicLocationEntityGraph(params: {
   const availableChannel: Record<string, unknown> = {
     '@type': 'ServiceChannel',
     serviceUrl: model.contact.contactPageUrl,
-    availableLanguage: ['English', 'Marathi'],
+    availableLanguage: ['English', 'Hindi', 'Marathi'],
     hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
   };
   if (model.contact.telephone) {
@@ -1337,7 +1337,7 @@ export function buildTopicLocationEntityGraph(params: {
       '@type': 'ContactPoint',
       telephone: model.contact.telephone,
       contactType: 'enquiries',
-      availableLanguage: ['English', 'Marathi'],
+      availableLanguage: ['English', 'Hindi', 'Marathi'],
     };
   }
 

@@ -118,7 +118,7 @@ describe('SEO metadata, structured data, sitemap, and robots', () => {
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
 
-    // 7 static*2 (14) + 3 advocates*2 (6) + 6 practice*2 (12) + 1 areas-served*2 (2)
+    // 7 static*2 (14) + 3 advocates*2 (6) + 6 practice*2 (12) + 1 areas*2 (2)
     // + 4 districts*2 (8) + 39 citywise*2 (78) + 16 practice-district*2 (32)
     // + 234 Service x Location*2 (468) + 1 Legal Resources Hub*2 (2)
     // + 18 Legal Topics*2 (36) + 18 Topic x Location*2 (36) = 694 URLs
@@ -139,7 +139,10 @@ describe('SEO metadata, structured data, sitemap, and robots', () => {
     expect(urls).toContain('https://shirsathadvocates.in/mr/advocates/chandan-d-shirsath/');
     expect(urls).toContain('https://shirsathadvocates.in/advocates/himanshu-sonawane/');
     expect(urls).toContain('https://shirsathadvocates.in/advocates/yugandhara-gadage/');
-    expect(urls).toContain('https://shirsathadvocates.in/areas-served/');
+    expect(urls).toContain('https://shirsathadvocates.in/areas/');
+    expect(urls).toContain('https://shirsathadvocates.in/mr/areas/');
+    expect(urls).not.toContain('https://shirsathadvocates.in/areas-served/');
+    expect(urls).not.toContain('https://shirsathadvocates.in/mr/areas-served/');
     expect(urls).toContain('https://shirsathadvocates.in/mr/areas-served/dhule/');
     expect(urls).toContain('https://shirsathadvocates.in/areas-served/dhule/sakri/');
     expect(urls).toContain('https://shirsathadvocates.in/areas-served/nashik/nashik/');

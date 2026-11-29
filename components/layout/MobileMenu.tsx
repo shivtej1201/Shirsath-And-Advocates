@@ -55,7 +55,7 @@ export function MobileMenu({
 
     const backgroundNodes = Array.from(
       document.querySelectorAll<HTMLElement>(
-        '[data-header-brand="true"], #main-content, footer, [data-direct-connect="true"]'
+        '[data-header-brand="true"], [data-header-inert="true"], #main-content, footer'
       )
     );
     const previousInert = backgroundNodes.map((el) => el.inert);
@@ -162,7 +162,11 @@ export function MobileMenu({
       >
             <div>
               <div className="flex items-center justify-between border-b border-charcoal/15 pb-4">
-                <div className="flex min-w-0 items-center gap-2.5">
+                <Link
+                  href={localizedPath(locale)}
+                  onClick={() => setOpenedPath(null)}
+                  className="flex min-h-[44px] min-w-0 items-center gap-2.5 focus-visible:outline-2"
+                >
                   <Image
                     src="/logo/sa-monogram.svg"
                     alt=""
@@ -173,7 +177,7 @@ export function MobileMenu({
                   <span className="truncate font-serif text-lg font-medium text-charcoal">
                     {brandName}
                   </span>
-                </div>
+                </Link>
                 <button
                   ref={closeButtonRef}
                   type="button"
@@ -201,7 +205,7 @@ export function MobileMenu({
                     const isNestedSection =
                       (item.id === 'advocates' ||
                         item.id === 'practice' ||
-                        item.id === 'areas-served') &&
+                        item.id === 'areas') &&
                       pathname.startsWith(item.href);
                     const active = pathname === item.href || isNestedSection;
                     return (

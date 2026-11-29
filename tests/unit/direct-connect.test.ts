@@ -2,30 +2,26 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
 import { describe, expect, it } from 'vitest';
 import { getContent } from '@/content';
-import {
-  getContactChannels,
-  getDirectConnectConfig,
-} from '@/lib/contact-directory';
-import { DirectConnectMenu } from '@/components/contact/DirectConnectMenu';
+import { getContactChannels } from '@/lib/contact-directory';
+import { HeaderContactControls } from '@/components/layout/HeaderContactControls';
+import { buildContextualWhatsAppHref } from '@/lib/whatsapp';
 
-describe('Direct Connect channel resolution and rendering safety', () => {
-  it('disables WhatsApp and Email cleanly when environment particulars are unset', () => {
-    const config = getDirectConnectConfig('en', {
+describe('Header Phone & WhatsApp channel resolution and rendering safety', () => {
+  it('resolves tel:+917887512383 and wa.me/917887512383 cleanly while supporting overrides', () => {
+    const channels = getContactChannels('en');
+    expect(channels.hasVerifiedPhone).toBe(true);
+    expect(channels.phoneHref).toBe('tel:+917887512383');
+    expect(channels.whatsapp.enabled).toBe(true);
+    expect(channels.whatsapp.href).toBe('https://wa.me/917887512383');
+
+    const emptyChannels = getContactChannels('en', {
       phone: null,
       email: null,
       whatsappNumber: null,
     });
-
-    expect(config.whatsapp).toEqual({
-      enabled: false,
-      number: null,
-      href: null,
-    });
-    expect(config.email).toEqual({
-      enabled: false,
-      address: null,
-      href: null,
-    });
+    expect(emptyChannels.phoneHref).toBeNull();
+    expect(emptyChannels.whatsapp.enabled).toBe(false);
+    expect(emptyChannels.whatsapp.href).toBeNull();
   });
 
   it('never derives a WhatsApp number from a general office voice number', () => {
@@ -42,91 +38,43 @@ describe('Direct Connect channel resolution and rendering safety', () => {
     expect(channels.whatsapp.href).toBeNull();
   });
 
-  it('rejects placeholder values and formats verified WhatsApp and Email links accurately', () => {
-    const rejected = getDirectConnectConfig('en', {
-      whatsappNumber: '0000000000',
-      email: 'pending@example.com',
-    });
-    expect(rejected.whatsapp.enabled).toBe(false);
-    expect(rejected.whatsapp.href).toBeNull();
-    expect(rejected.email.enabled).toBe(false);
-    expect(rejected.email.href).toBeNull();
-
-    const approved = getDirectConnectConfig('en', {
-      whatsappNumber: '+91 98230 12345',
-      email: 'office@shirsathadvocates.in',
-    });
-    expect(approved.whatsapp).toEqual({
-      enabled: true,
-      number: '919823012345',
-      href: 'https://wa.me/919823012345',
-    });
-    expect(approved.email).toEqual({
-      enabled: true,
-      address: 'office@shirsathadvocates.in',
-      href: 'mailto:office@shirsathadvocates.in',
-    });
-  });
-
-  it('renders WhatsApp and Email menu actions strictly only when their respective verified channels exist', () => {
+  it('renders HeaderContactControls with accessible labels and contextual WhatsApp hrefs', () => {
     const en = getContent('en');
+    const mr = getContent('mr');
 
-    const unconfiguredHtml = renderToStaticMarkup(
-      createElement(DirectConnectMenu, {
+    const enHtml = renderToStaticMarkup(
+      createElement(HeaderContactControls, {
         locale: 'en',
-        copy: en.directConnect,
-        config: getDirectConnectConfig('en', { whatsappNumber: null, email: null }),
-        onClose: () => {},
+        phoneHref: 'tel:+917887512383',
+        whatsappBaseHref: 'https://wa.me/917887512383',
+        callAriaLabel: en.brand.callAriaLabel,
+        whatsappAriaLabel: en.brand.whatsappAriaLabel,
       })
     );
-    expect(unconfiguredHtml).not.toContain('href=');
-    expect(unconfiguredHtml).not.toContain('wa.me');
-    expect(unconfiguredHtml).not.toContain('mailto:');
-    expect(unconfiguredHtml).toContain(en.directConnect.channelsPendingNote);
-    expect(unconfiguredHtml).toContain('advocate-client relationship');
+    expect(enHtml).toContain('href="tel:+917887512383"');
+    expect(enHtml).toContain('aria-label="Call Shirsath &amp; Associates"');
+    expect(enHtml).toContain('https://wa.me/917887512383?text=');
+    expect(enHtml).toContain('aria-label="WhatsApp Shirsath &amp; Associates"');
+    expect(enHtml).not.toContain('Direct Connect');
+    expect(enHtml).not.toContain('mailto:');
 
-    const whatsappOnlyHtml = renderToStaticMarkup(
-      createElement(DirectConnectMenu, {
-        locale: 'en',
-        copy: en.directConnect,
-        config: getDirectConnectConfig('en', { whatsappNumber: '+91 98230 12345', email: null }),
-        onClose: () => {},
+    const mrHtml = renderToStaticMarkup(
+      createElement(HeaderContactControls, {
+        locale: 'mr',
+        phoneHref: 'tel:+917887512383',
+        whatsappBaseHref: 'https://wa.me/917887512383',
+        callAriaLabel: mr.brand.callAriaLabel,
+        whatsappAriaLabel: mr.brand.whatsappAriaLabel,
       })
     );
-    expect(whatsappOnlyHtml).toContain('https://wa.me/919823012345');
-    expect(whatsappOnlyHtml).toContain('WhatsApp');
-    expect(whatsappOnlyHtml).not.toContain('mailto:');
+    expect(mrHtml).toContain('href="tel:+917887512383"');
+    expect(mrHtml).toContain('https://wa.me/917887512383?text=');
 
-    const emailOnlyHtml = renderToStaticMarkup(
-      createElement(DirectConnectMenu, {
-        locale: 'en',
-        copy: en.directConnect,
-        config: getDirectConnectConfig('en', {
-          whatsappNumber: null,
-          email: 'office@shirsathadvocates.in',
-        }),
-        onClose: () => {},
-      })
-    );
-    expect(emailOnlyHtml).toContain('mailto:office@shirsathadvocates.in');
-    expect(emailOnlyHtml).toContain('aria-label="Email Shirsath &amp; Associates"');
-    expect(emailOnlyHtml).not.toContain('wa.me');
-
-    const bothConfiguredHtml = renderToStaticMarkup(
-      createElement(DirectConnectMenu, {
-        locale: 'en',
-        copy: en.directConnect,
-        config: getDirectConnectConfig('en', {
-          whatsappNumber: '+91 98230 12345',
-          email: 'office@shirsathadvocates.in',
-        }),
-        onClose: () => {},
-      })
-    );
-    expect(bothConfiguredHtml).toContain('https://wa.me/919823012345');
-    expect(bothConfiguredHtml).toContain('mailto:office@shirsathadvocates.in');
-    expect(bothConfiguredHtml).toContain('role="menu"');
-    expect(bothConfiguredHtml).toContain('role="menuitem"');
-    expect(bothConfiguredHtml).not.toContain(en.directConnect.channelsPendingNote);
+    const areasWaHref = buildContextualWhatsAppHref({
+      baseHref: 'https://wa.me/917887512383',
+      locale: 'en',
+      pathname: '/areas-served/pune/pune/',
+    });
+    expect(decodeURIComponent(areasWaHref)).toContain('Pune');
   });
 });

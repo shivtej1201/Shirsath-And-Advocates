@@ -149,7 +149,7 @@ export default async function AboutPage({
                 {[
                   { label: content.home.teamLinkLabel, href: localizedPath(locale, 'advocates') },
                   { label: content.home.practiceViewAllLabel, href: localizedPath(locale, 'practice') },
-                  { label: content.footer.areasServedLinkLabel, href: localizedPath(locale, 'areas-served') },
+                  { label: content.footer.areasLinkLabel, href: localizedPath(locale, 'areas') },
                   { label: content.home.officeLinkLabel, href: localizedPath(locale, 'office') },
                   { label: content.home.contactLinkLabel, href: localizedPath(locale, 'contact') },
                 ].map((navLink) => (

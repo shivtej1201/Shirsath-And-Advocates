@@ -151,8 +151,8 @@ async function main() {
     }
 
     const hubRoutesToDiscover = [
-      '/areas-served/',
-      '/mr/areas-served/',
+      '/areas/',
+      '/mr/areas/',
       ...ACTIVE_DISTRICT_ROUTES,
     ];
     for (const hubRoute of hubRoutesToDiscover) {

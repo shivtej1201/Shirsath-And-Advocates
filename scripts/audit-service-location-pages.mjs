@@ -526,7 +526,7 @@ async function main() {
       criticalFailures.push(`INVALID_MATRIX_ROUTE_NOT_404 (${badRes?.status() ?? 0})`);
     }
 
-    // Contextual WhatsApp Direct Connect across representative district + language pairs
+    // Contextual Header WhatsApp link across representative district + language pairs
     let directConnectPassed = 0;
     for (const dc of [
       { route: '/practice/criminal-law/pune/', expected: ['Criminal Law', 'Pune'] },
@@ -537,20 +537,20 @@ async function main() {
       { route: '/mr/practice/legal-drafting/nashik/', expected: ['नाशिक'] },
     ]) {
       await page.goto(`${BASE_URL}${dc.route}`, { waitUntil: 'domcontentloaded' });
-      await page.locator('[data-direct-connect="true"] button').click();
+      const dcRemaining = await page.locator('[data-direct-connect]').count();
       const waHref = await page
-        .locator('#direct-connect-menu a[data-direct-connect-action="whatsapp"]')
+        .locator('header a[data-header-contact="whatsapp"]')
         .getAttribute('href');
       const decoded = waHref ? new URL(waHref).searchParams.get('text') || '' : '';
       const ok =
+        dcRemaining === 0 &&
         Boolean(waHref?.startsWith('https://wa.me/917887512383?text=')) &&
         dc.expected.every((token) => decoded.includes(token));
       if (!ok) {
-        criticalFailures.push(`DIRECT_CONNECT_PREFILL_FAIL (${decoded}): ${dc.route}`);
+        criticalFailures.push(`HEADER_WA_PREFILL_FAIL (${decoded}): ${dc.route}`);
       } else {
         directConnectPassed += 1;
       }
-      await page.keyboard.press('Escape');
     }
 
     // Responsive check (320px, 375px, 1280px)

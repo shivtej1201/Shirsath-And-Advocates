@@ -324,7 +324,7 @@ export function ServiceLocationMatrixPage({
                     <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
                   </Link>
                   <Link
-                    href={localizedPath(locale, 'areas-served')}
+                    href={localizedPath(locale, 'areas')}
                     className="inline-flex min-h-[44px] items-center gap-1 font-sans text-xs font-medium text-muted underline decoration-charcoal/25 underline-offset-4 hover:text-gold-accessible"
                   >
                     <span>{ui.allAreasServedLabel}</span>

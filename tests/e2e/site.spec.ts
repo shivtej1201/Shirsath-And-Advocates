@@ -33,8 +33,8 @@ const INDEXABLE_ROUTES = [
   { path: '/mr/contact/', altPath: '/contact/', lang: 'mr-IN' },
   { path: '/declaration/', altPath: '/mr/declaration/', lang: 'en-IN' },
   { path: '/mr/declaration/', altPath: '/declaration/', lang: 'mr-IN' },
-  { path: '/areas-served/', altPath: '/mr/areas-served/', lang: 'en-IN' },
-  { path: '/mr/areas-served/', altPath: '/areas-served/', lang: 'mr-IN' },
+  { path: '/areas/', altPath: '/mr/areas/', lang: 'en-IN' },
+  { path: '/mr/areas/', altPath: '/areas/', lang: 'mr-IN' },
   { path: '/areas-served/dhule/', altPath: '/mr/areas-served/dhule/', lang: 'en-IN' },
   { path: '/mr/areas-served/dhule/', altPath: '/areas-served/dhule/', lang: 'mr-IN' },
   { path: '/areas-served/nashik/', altPath: '/mr/areas-served/nashik/', lang: 'en-IN' },
@@ -88,9 +88,19 @@ test.describe('Shirsath & Associates E2E Flows', () => {
     expect(page.url()).not.toContain('/en/');
 
     await expect(page.locator('header')).toBeVisible();
+    await expect(page.locator('header')).toContainText('Practices');
+    await expect(page.locator('header')).not.toContainText('Areas Served');
+    await expect(page.locator('header')).not.toContainText('Practice Areas');
+    await expect(page.locator('header')).not.toContainText('Direct Connect');
+    await expect(page.locator('header a[data-header-contact="phone"]')).toHaveAttribute('href', 'tel:+917887512383');
+    await expect(page.locator('header a[data-header-contact="whatsapp"]')).toHaveAttribute(
+      'href',
+      /^https:\/\/wa\.me\/917887512383\?text=/
+    );
     await expect(page.locator('h1')).toContainText('Shirsath & Associates');
     await expect(page.locator('footer')).toBeVisible();
     await expect(page.locator('footer')).toContainText('Shirsath & Associates');
+    await expect(page.locator('footer a[href="/areas/"]')).toHaveText('Areas');
 
     const secondFaqButton = page.getByRole('button', { name: /Where are office details and consultation timings listed/i });
     await expect(secondFaqButton).toHaveAttribute('aria-expanded', 'false');
@@ -130,7 +140,7 @@ test.describe('Shirsath & Associates E2E Flows', () => {
     expect(page.url()).not.toContain('/en/');
   });
 
-  test('Test 4: Mobile header fits 320-414px EN/MR without clipping, traps drawer focus, covers Quick Contact, and closes cleanly', async ({
+  test('Test 4: Mobile header fits 320-414px EN/MR without clipping, traps drawer focus, covers contact icons, and closes cleanly', async ({
     page,
     isMobile,
   }) => {
@@ -143,25 +153,28 @@ test.describe('Shirsath & Associates E2E Flows', () => {
 
         const headerState = await page.evaluate(() => {
           const header = document.querySelector('header');
-          const headerRect = header?.getBoundingClientRect();
           const brandTitle = header?.querySelector('a span span:first-child');
           const menuBtn = header?.querySelector('button');
-          const dcBtn = document.querySelector('[data-direct-connect="true"] button');
-          const dcRect = dcBtn?.getBoundingClientRect();
+          const phoneEl = header?.querySelector('a[data-header-contact="phone"]');
+          const waEl = header?.querySelector('a[data-header-contact="whatsapp"]');
 
           return {
             overflow: document.documentElement.scrollWidth > window.innerWidth,
             brandClipped: brandTitle ? brandTitle.scrollWidth > brandTitle.clientWidth + 1 : true,
             menuRect: menuBtn ? menuBtn.getBoundingClientRect() : null,
-            dcOverlapsHeader: Boolean(dcRect && headerRect && dcRect.top < headerRect.bottom),
+            phoneRect: phoneEl ? phoneEl.getBoundingClientRect() : null,
+            waRect: waEl ? waEl.getBoundingClientRect() : null,
+            directConnectCount: document.querySelectorAll('[data-direct-connect]').length,
           };
         });
 
         expect(headerState.overflow, `No header overflow at ${width}px (${path})`).toBe(false);
         expect(headerState.brandClipped, `No brand clipping at ${width}px (${path})`).toBe(false);
-        expect(headerState.dcOverlapsHeader, `Direct Connect below header at ${width}px (${path})`).toBe(false);
+        expect(headerState.directConnectCount, `No floating Direct Connect at ${width}px (${path})`).toBe(0);
         expect(headerState.menuRect?.width ?? 0).toBeGreaterThanOrEqual(44);
         expect(headerState.menuRect?.height ?? 0).toBeGreaterThanOrEqual(44);
+        expect(headerState.phoneRect?.height ?? 0).toBeGreaterThanOrEqual(44);
+        expect(headerState.waRect?.height ?? 0).toBeGreaterThanOrEqual(44);
       }
     }
 
@@ -268,6 +281,8 @@ test.describe('Shirsath & Associates E2E Flows', () => {
       { from: '/en/advocate/', target: /\/advocates\/chandan-d-shirsath\/$/ },
       { from: '/advocates/chandan-shirsath/', target: /\/advocates\/chandan-d-shirsath\/$/ },
       { from: '/mr/advocates/chandan-shirsath/', target: /\/mr\/advocates\/chandan-d-shirsath\/$/ },
+      { from: '/areas-served/', target: /\/areas\/$/ },
+      { from: '/mr/areas-served/', target: /\/mr\/areas\/$/ },
       { from: '/areas-served/pune/pune-city/', target: /\/areas-served\/pune\/pune\/$/ },
       { from: '/mr/areas-served/pune/pune-city/', target: /\/mr\/areas-served\/pune\/pune\/$/ },
       { from: '/EN/About', target: /\/about\/$/ },
@@ -516,6 +531,10 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
     expect(sitemapText).toContain('/mr/practice/property-law/');
     expect(sitemapText).toContain('/criminal-lawyers-in-dhule/');
     expect(sitemapText).toContain('/criminal-lawyers-in-pune/');
+    expect(sitemapText).toContain('/areas/');
+    expect(sitemapText).toContain('/mr/areas/');
+    expect(sitemapText).not.toMatch(/<loc>https?:\/\/[^<]+\/areas-served\/<\/loc>/i);
+    expect(sitemapText).not.toMatch(/<loc>https?:\/\/[^<]+\/mr\/areas-served\/<\/loc>/i);
     expect(sitemapText).toContain('/areas-served/dhule/sakri/');
     expect(sitemapText).toContain('/mr/areas-served/dhule/');
     expect(sitemapText).toContain('hreflang="en-IN"');

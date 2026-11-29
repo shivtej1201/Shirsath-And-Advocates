@@ -101,10 +101,10 @@ export function OfficePreview({ content }: OfficePreviewProps) {
                       href={channels.phoneHref}
                       className="text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
                     >
-                      {channels.phoneDisplay}
+                      {office.phoneValue}
                     </a>
                   ) : (
-                    channels.phoneDisplay
+                    office.phoneValue
                   )}
                 </div>
                 <div>
@@ -116,12 +116,16 @@ export function OfficePreview({ content }: OfficePreviewProps) {
                   <span className="font-medium text-charcoal">{office.timingsLabel}: </span>
                   <span>{office.timingsValue}</span>
                 </div>
+                <div>
+                  <span className="font-medium text-charcoal">{office.languagesLabel}: </span>
+                  <span>{office.languagesValue}</span>
+                </div>
               </div>
             </div>
           </div>
           <div className="h-px w-full bg-charcoal/10" aria-hidden="true" />
           <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
-            <LinkButton href={localizedPath(locale, 'areas-served')} variant="primary">
+            <LinkButton href={localizedPath(locale, 'areas')} variant="primary">
               {areasCopy.breadcrumbLabel}
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </LinkButton>

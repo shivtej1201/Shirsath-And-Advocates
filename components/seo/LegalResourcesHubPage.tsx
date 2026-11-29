@@ -225,7 +225,7 @@ export function LegalResourcesHubPage({
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
               <Link
-                href={localizedPath(locale, 'areas-served')}
+                href={localizedPath(locale, 'areas')}
                 className="inline-flex min-h-[44px] items-center gap-1.5 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
               >
                 <span>{areasCopy.breadcrumbLabel}</span>

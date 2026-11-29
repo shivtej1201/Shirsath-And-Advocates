@@ -74,27 +74,32 @@ test.describe('US-06 Compliance, Professional Identity & Content QA', () => {
     await page.goto('/office/');
     const officeMain = await page.locator('main').innerText();
     expect(officeMain).toContain('Pimpalner, Tal. Sakri, Dist. Dhule 424306');
-    expect(officeMain).toContain('7887512383');
-    expect(officeMain).toMatch(/Availability/i);
-    expect(officeMain).toMatch(/24\/7/);
+    expect(officeMain).toContain('+91 7887512383');
+    expect(officeMain).toContain('English, Hindi and Marathi');
     expect(officeMain).toMatch(/Office Hours/i);
     expect(officeMain).toMatch(/08:00 AM\s*[–-]\s*7:00 PM/i);
     expect(officeMain).not.toMatch(/Office available 24\/7/i);
   });
 
-  test('Contact form disclosures, Pune regional attribution, and Direct Connect WhatsApp prefill comply on mobile & desktop', async ({
+  test('Contact form disclosures, Pune regional attribution, and Header Phone/WhatsApp prefill comply on mobile & desktop', async ({
     page,
   }) => {
     await page.goto('/contact/');
     const contactMain = await page.locator('main').innerText();
     expect(contactMain).toContain('does not create an advocate-client relationship');
     expect(contactMain).toMatch(/do not include confidential or highly sensitive information/i);
+    expect(contactMain).toContain('+91 7887512383');
+    expect(contactMain).toContain('English, Hindi and Marathi');
 
     await page.goto('/mr/contact/');
     const mrContactMain = await page.locator('main').innerText();
     expect(mrContactMain).toContain('वकील-पक्षकार संबंध प्रस्थापित होत नाही');
 
+    await page.goto('/areas/');
+    expect(await page.locator('main').innerText()).not.toContain('coordinated with the Pimpalner office');
+
     await page.goto('/areas-served/pune/');
+    expect(await page.locator('main').innerText()).not.toContain('coordinated with the Pimpalner office');
     const puneRobots = await page.locator('meta[name="robots"]').first().getAttribute('content');
     expect(puneRobots).toContain('index');
     expect(puneRobots).not.toContain('noindex');

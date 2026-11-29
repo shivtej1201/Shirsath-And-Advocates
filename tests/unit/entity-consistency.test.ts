@@ -100,7 +100,7 @@ describe('US-07 GEO / Entity / Knowledge-Graph readiness', () => {
         district: distResolved,
         breadcrumbs: [
           { name: 'Home', path: '/' },
-          { name: 'Areas Served', path: '/areas-served/' },
+          { name: 'Areas', path: '/areas/' },
           { name: distResolved.name, path: `/areas-served/${slug}/` },
         ],
       });
@@ -140,7 +140,7 @@ describe('US-07 GEO / Entity / Knowledge-Graph readiness', () => {
       entry: puneCrim,
       breadcrumbs: [
         { name: 'Home', path: '/' },
-        { name: 'Areas Served', path: '/areas-served/' },
+        { name: 'Areas', path: '/areas/' },
         { name: 'Pune', path: '/areas-served/pune/' },
         { name: 'Criminal Law — Pune', path: '/criminal-lawyers-in-pune/' },
       ],
@@ -191,7 +191,7 @@ describe('US-07 GEO / Entity / Knowledge-Graph readiness', () => {
       entry: crimDhule,
       breadcrumbs: [
         { name: 'Home', path: '/' },
-        { name: 'Areas Served', path: '/areas-served/' },
+        { name: 'Areas', path: '/areas/' },
         { name: 'Dhule', path: '/areas-served/dhule/' },
         { name: crimDhule.copy!.h1, path: crimDhule.href },
       ],

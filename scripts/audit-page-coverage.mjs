@@ -118,8 +118,8 @@ async function main() {
     expectedIndexableSet.add(`/practice/${pSlug}/`);
     expectedIndexableSet.add(`/mr/practice/${pSlug}/`);
   }
-  expectedIndexableSet.add('/areas-served/');
-  expectedIndexableSet.add('/mr/areas-served/');
+  expectedIndexableSet.add('/areas/');
+  expectedIndexableSet.add('/mr/areas/');
 
   let citywiseLocationPagesCount = 0;
   const locationApprovals = Array.isArray(matrix.locationCoverageApprovals)
@@ -442,6 +442,8 @@ async function main() {
       { from: '/en/advocate/', target: '/advocates/chandan-d-shirsath/' },
       { from: '/advocates/chandan-shirsath/', target: '/advocates/chandan-d-shirsath/' },
       { from: '/mr/advocates/chandan-shirsath/', target: '/mr/advocates/chandan-d-shirsath/' },
+      { from: '/areas-served/', target: '/areas/' },
+      { from: '/mr/areas-served/', target: '/mr/areas/' },
       { from: '/areas-served/pune/pune-city/', target: '/areas-served/pune/pune/' },
       { from: '/mr/areas-served/pune/pune-city/', target: '/mr/areas-served/pune/pune/' },
     ]) {

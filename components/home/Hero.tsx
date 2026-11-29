@@ -76,7 +76,7 @@ export function Hero({ content }: HeroProps) {
               </div>
               <div>
                 <dt className="text-[11px] uppercase tracking-[0.22em] text-ivory/75">
-                  {content.breadcrumbs.areasServed}
+                  {content.breadcrumbs.areas}
                 </dt>
                 <dd className="mt-1 text-sm text-ivory/95">{home.serviceScopeLabel}</dd>
               </div>

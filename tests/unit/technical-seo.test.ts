@@ -339,13 +339,13 @@ describe('US-04 technical SEO hardening & validation', () => {
     const parity = validateBreadcrumbParity(
       [
         { label: 'Home', href: '/' },
-        { label: 'Areas Served', href: '/areas-served/' },
+        { label: 'Areas', href: '/areas/' },
         { label: 'Dhule', href: '/areas-served/dhule/' },
         { label: 'Criminal Lawyers in Dhule' },
       ],
       [
         { position: 1, name: 'Home', item: 'https://shirsathadvocates.in/' },
-        { position: 2, name: 'Areas Served', item: 'https://shirsathadvocates.in/areas-served/' },
+        { position: 2, name: 'Areas', item: 'https://shirsathadvocates.in/areas/' },
         { position: 3, name: 'Dhule', item: 'https://shirsathadvocates.in/areas-served/dhule/' },
         {
           position: 4,

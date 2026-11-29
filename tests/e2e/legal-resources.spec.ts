@@ -103,17 +103,14 @@ test.describe('Legal Resources Hub, Topics & Selective Topic x Location E2E', ()
         expect(mainText).not.toMatch(forbidden);
       }
 
-      // Contextual Direct Connect WhatsApp URL
-      const dcButton = page.locator('[data-direct-connect="true"] button');
-      await dcButton.click();
+      // Contextual Header WhatsApp URL
       const waHref = await page
-        .locator('#direct-connect-menu a[data-direct-connect-action="whatsapp"]')
+        .locator('header a[data-header-contact="whatsapp"]')
         .getAttribute('href');
       expect(waHref).toBeTruthy();
       const waMsg = new URL(waHref!).searchParams.get('text') || '';
       expect(waMsg).toContain(item.expectedWaToken);
       expect(waMsg).toContain(item.expectedPlaceToken);
-      await page.keyboard.press('Escape');
 
       // Responsive 375px horizontal overflow check
       await page.setViewportSize({ width: 375, height: 844 });

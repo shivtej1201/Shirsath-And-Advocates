@@ -110,13 +110,13 @@ test.describe('US-11 City/Taluka-Wise Location Pages & Internal Hierarchy', () =
     });
   });
 
-  test('Areas Served -> District Hub -> City/Taluka internal linking hierarchy covers all 39 locations across 4 districts cleanly', async ({
+  test('Areas -> District Hub -> City/Taluka internal linking hierarchy covers all 39 locations across 4 districts cleanly', async ({
     page,
     isMobile,
   }) => {
     test.skip(isMobile, 'Desktop internal link hierarchy verification');
 
-    await page.goto('/areas-served/');
+    await page.goto('/areas/');
     await expect(page.locator('main a[href="/areas-served/dhule/"]')).toBeVisible();
     await expect(page.locator('main a[href="/areas-served/nashik/"]')).toBeVisible();
     await expect(page.locator('main a[href="/areas-served/pune/"]')).toBeVisible();
@@ -191,17 +191,14 @@ test.describe('US-11 City/Taluka-Wise Location Pages & Internal Hierarchy', () =
       expect(sitemapXml).toContain(item.mr);
     }
 
-    // Direct Connect on city/taluka page pre-fills contextual neutral message for that location
+    // Header contact controls on city/taluka page provide tel:+917887512383 and contextual WhatsApp for that location
     await page.goto('/areas-served/nashik/malegaon/');
-    await page.getByRole('button', { name: 'Direct Connect' }).click();
-    const dcMenu = page.locator('#direct-connect-menu');
-    await expect(dcMenu).toBeVisible();
-    await expect(dcMenu).toContainText('does not by itself create an advocate-client relationship');
-    const waHref = await dcMenu.locator('a[data-direct-connect-action="whatsapp"]').getAttribute('href');
+    await expect(page.locator('[data-direct-connect]')).toHaveCount(0);
+    await expect(page.locator('header a[data-header-contact="phone"]')).toHaveAttribute('href', 'tel:+917887512383');
+    const waHref = await page.locator('header a[data-header-contact="whatsapp"]').getAttribute('href');
     expect(waHref).toMatch(/^https:\/\/wa\.me\/917887512383\?text=/);
     expect(new URL(waHref!).searchParams.get('text')).toContain('Malegaon');
-    await expect(dcMenu.locator('a[href^="mailto:"]')).toHaveCount(0);
-    await page.keyboard.press('Escape');
+    await expect(page.locator('header a[href^="mailto:"]')).toHaveCount(0);
 
     // Invalid sub-routes return 404
     const badSubRoute = await page.goto('/areas-served/nashik/unknown-place/');

@@ -263,36 +263,30 @@ async function main() {
       criticalFailures.push('CONTACT_FORM_VALIDATION_FOCUS_OR_ARIA_FAILED');
     }
 
-    // Direct Connect trigger, expanded panel keyboard Escape, and focus restore
-    const dcBtn = page.locator('[data-direct-connect="true"] button');
-    await dcBtn.click();
-    await page.locator('#direct-connect-menu').waitFor({
-      state: 'visible',
-      timeout: 5000,
+    // Header Phone + WhatsApp contact links accessible labels, focus, and hit targets (floating Direct Connect removed)
+    const dcCount = await page.locator('[data-direct-connect]').count();
+    const headerContactMetrics = await page.evaluate(() => {
+      const phone = document.querySelector('header a[data-header-contact="phone"]');
+      const wa = document.querySelector('header a[data-header-contact="whatsapp"]');
+      const phoneRect = phone?.getBoundingClientRect();
+      const waRect = wa?.getBoundingClientRect();
+      return {
+        hasPhone: Boolean(phone && phone.getAttribute('aria-label')),
+        hasWa: Boolean(wa && wa.getAttribute('aria-label')),
+        phoneOkSize: Boolean(phoneRect && phoneRect.width >= 43.5 && phoneRect.height >= 43.5),
+        waOkSize: Boolean(waRect && waRect.width >= 43.5 && waRect.height >= 43.5),
+      };
     });
-    const dcState = await page.evaluate(() => ({
-      openPanel: Boolean(document.querySelector('#direct-connect-menu')),
-      expanded: document.querySelector('[data-direct-connect="true"] button')?.getAttribute('aria-expanded') === 'true',
-    }));
-    if (!dcState.openPanel || !dcState.expanded) {
+    if (
+      dcCount > 0 ||
+      !headerContactMetrics.hasPhone ||
+      !headerContactMetrics.hasWa ||
+      !headerContactMetrics.phoneOkSize ||
+      !headerContactMetrics.waOkSize
+    ) {
       counts.high += 1;
       checks.aria.pass = false;
-      criticalFailures.push('DIRECT_CONNECT_PANEL_OR_ARIA_EXPANDED_MISSING');
-    }
-    await page.keyboard.press('Escape');
-    await page.locator('#direct-connect-menu').waitFor({
-      state: 'hidden',
-      timeout: 5000,
-    });
-    const restoredDc = await page.evaluate(
-      () =>
-        document.activeElement?.getAttribute('aria-controls') === 'direct-connect-menu' &&
-        document.activeElement?.getAttribute('aria-expanded') === 'false'
-    );
-    if (!restoredDc) {
-      counts.high += 1;
-      checks.focus.pass = false;
-      criticalFailures.push('DIRECT_CONNECT_FOCUS_RESTORE_FAILED');
+      criticalFailures.push('HEADER_CONTACT_CONTROLS_A11Y_OR_DIRECT_CONNECT_REMOVAL_FAILED');
     }
 
     // 4. 200% Zoom reflow check (640px CSS width from 1280px)

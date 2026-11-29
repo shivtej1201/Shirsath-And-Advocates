@@ -16,12 +16,12 @@ export function DesktopNav({ items, label }: DesktopNavProps) {
 
   return (
     <nav aria-label={label}>
-      <ul className="flex items-center gap-2.5 xl:gap-5">
+      <ul className="flex items-center gap-2 xl:gap-4">
         {items.map((item) => {
           const isNestedSection =
             (item.id === 'advocates' ||
               item.id === 'practice' ||
-              item.id === 'areas-served') &&
+              item.id === 'areas') &&
             pathname.startsWith(item.href);
           const isActive = pathname === item.href || isNestedSection;
 

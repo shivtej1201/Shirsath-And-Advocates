@@ -7,13 +7,13 @@ test.describe('US-10A Four-District Coverage, Advocate Mapping & Practice × Dis
     });
   });
 
-  test('/areas-served/ and /mr/areas-served/ cover all four active districts with assigned advocate links', async ({
+  test('/areas/ and /mr/areas/ cover all four active districts with assigned advocate links', async ({
     page,
     isMobile,
   }) => {
     test.skip(isMobile, 'Desktop 4-district coverage verification');
 
-    await page.goto('/areas-served/');
+    await page.goto('/areas/');
     const main = page.locator('main');
     await expect(main).toContainText('Dhule');
     await expect(main).toContainText('Nashik');
@@ -28,7 +28,7 @@ test.describe('US-10A Four-District Coverage, Advocate Mapping & Practice × Dis
     await expect(main.locator('a[href="/areas-served/nandurbar/"]')).toBeVisible();
     await expect(main.locator('a[href="/criminal-lawyers-in-dhule/"]')).toBeVisible();
 
-    await page.goto('/mr/areas-served/');
+    await page.goto('/mr/areas/');
     const mrMain = page.locator('main');
     await expect(mrMain).toContainText('धुळे');
     await expect(mrMain).toContainText('नाशिक');

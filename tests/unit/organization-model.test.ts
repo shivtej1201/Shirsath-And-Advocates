@@ -43,8 +43,21 @@ describe('US-10A Shirsath & Associates Organization Model & Rebrand', () => {
     expect(mr.footer.organizationName).toBe('शिरसाठ अँड असोसिएट्स');
     expect(en.footer.location).toBe('Pimpalner, Tal. Sakri, Dist. Dhule 424306');
     expect(mr.footer.location).toBe('पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६');
-    expect(en.directConnect.pillLabel).toBe('Direct Connect');
-    expect(en.directConnect.emailAriaLabel).toBe('Email Shirsath & Associates');
+    expect(en.navigation.map((item) => item.label)).toEqual([
+      'About',
+      'Advocates',
+      'Practices',
+      'Office',
+      'Contact',
+    ]);
+    expect(en.navigation.some((item) => /Areas/i.test(item.label))).toBe(false);
+    expect(en.footer.areasLinkLabel).toBe('Areas');
+    expect(en.breadcrumbs.areas).toBe('Areas');
+    expect(en.brand.callAriaLabel).toBe('Call Shirsath & Associates');
+    expect(en.brand.whatsappAriaLabel).toBe('WhatsApp Shirsath & Associates');
+    expect(en.office.phoneValue).toBe('+91 7887512383');
+    expect(en.office.timingsValue).toBe('08:00 AM – 7:00 PM, All days');
+    expect(en.office.languagesValue).toBe('English, Hindi and Marathi');
   });
 
   it('models Organization as multi-district legal practice without Dhule-only default identity', () => {

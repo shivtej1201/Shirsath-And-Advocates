@@ -34,6 +34,8 @@ const OBSOLETE_PUBLIC_PATTERNS = [
   { id: 'chamber_term', regex: /\bchambers?\b|चेंबर/i },
   { id: 'frame_placeholder', regex: /frame\s+placeholder/i },
   { id: 'obsolete_quick_contact', regex: /\bQuick\s*(?:Contact|Connect)\b|त्वरित\s+संपर्क/i },
+  { id: 'obsolete_direct_connect', regex: /\bDirect\s+Connect\b/i },
+  { id: 'repeated_pimpalner_coordination', regex: /coordinated\s+with\s+the\s+Pimpalner\s+office/i },
   { id: 'office_24_7_claim', regex: /Office\s+available\s+24\/7|कार्यालय\s+२४\/७\s+सुरू/i },
 ];
 
@@ -63,8 +65,8 @@ const RESPONSIVE_ROUTES = [
   '/advocates/yugandhara-gadage/',
   '/office/',
   '/mr/office/',
-  '/areas-served/',
-  '/mr/areas-served/',
+  '/areas/',
+  '/mr/areas/',
   '/areas-served/dhule/',
   '/areas-served/dhule/sakri/',
   '/areas-served/nashik/nashik/',

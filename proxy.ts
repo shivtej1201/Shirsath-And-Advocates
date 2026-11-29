@@ -21,6 +21,12 @@ function resolveCanonicalRedirectTarget(normalizedPathname: string): string {
   ) {
     return '/mr/advocates/chandan-d-shirsath/';
   }
+  if (normalizedPathname === '/areas-served/') {
+    return '/areas/';
+  }
+  if (normalizedPathname === '/mr/areas-served/') {
+    return '/mr/areas/';
+  }
   if (normalizedPathname === '/areas-served/pune/pune-city/') {
     return '/areas-served/pune/pune/';
   }

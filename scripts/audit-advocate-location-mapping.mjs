@@ -57,6 +57,8 @@ const REDIRECT_CASES = [
   { from: '/en/advocate/', target: '/advocates/chandan-d-shirsath/' },
   { from: '/advocates/chandan-shirsath/', target: '/advocates/chandan-d-shirsath/' },
   { from: '/mr/advocates/chandan-shirsath/', target: '/mr/advocates/chandan-d-shirsath/' },
+  { from: '/areas-served/', target: '/areas/' },
+  { from: '/mr/areas-served/', target: '/mr/areas/' },
   { from: '/areas-served/pune/pune-city/', target: '/areas-served/pune/pune/' },
   { from: '/mr/areas-served/pune/pune-city/', target: '/mr/areas-served/pune/pune/' },
   { from: '/practice/civil-law/pune-city/', target: '/practice/civil-law/pune/' },
@@ -376,30 +378,32 @@ async function main() {
       }
     }
 
-    // 5. Verify Owner Office Facts & Contextual Direct Connect WhatsApp behavior
+    // 5. Verify Owner Office Facts & Contextual Header Contact (Phone + WhatsApp) behavior
     await page.goto(`${BASE_URL}/office/`, { waitUntil: 'domcontentloaded' });
     const officeEnText = await page.locator('main').innerText();
     if (
       !officeEnText.includes('Pimpalner, Tal. Sakri, Dist. Dhule 424306') ||
-      !officeEnText.includes('7887512383') ||
-      !/Availability/i.test(officeEnText) ||
+      !officeEnText.includes('+91 7887512383') ||
+      !officeEnText.includes('English, Hindi and Marathi') ||
       !/Office Hours/i.test(officeEnText) ||
+      !/08:00 AM\s*[–-]\s*7:00 PM,\s*All days/i.test(officeEnText) ||
       /Office available 24\/7/i.test(officeEnText)
     ) {
-      failures.push('OFFICE_EN_FACTS_OR_HOURS_SEPARATION_FAIL');
+      failures.push('OFFICE_EN_FACTS_OR_HOURS_FAIL');
     }
 
     await page.goto(`${BASE_URL}/mr/office/`, { waitUntil: 'domcontentloaded' });
     const officeMrText = await page.locator('main').innerText();
     if (
       !officeMrText.includes('पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६') ||
-      !officeMrText.includes('7887512383')
+      !officeMrText.includes('+91 7887512383')
     ) {
       failures.push('OFFICE_MR_FACTS_FAIL');
     }
 
     const dcChecks = [
       { route: '/', expectedPlace: 'enquire regarding a legal matter', isMr: false },
+      { route: '/areas/', expectedPlace: 'enquire regarding a legal matter', isMr: false },
       { route: '/areas-served/pune/pune/', expectedPlace: 'Pune', isMr: false },
       { route: '/areas-served/nashik/malegaon/', expectedPlace: 'Malegaon', isMr: false },
       { route: '/mr/areas-served/pune/pune/', expectedPlace: 'पुणे', isMr: true },
@@ -408,28 +412,28 @@ async function main() {
     ];
     for (const check of dcChecks) {
       await page.goto(`${BASE_URL}${check.route}`, { waitUntil: 'domcontentloaded' });
-      const dcCount = await page.locator('[data-direct-connect="true"]').count();
-      if (dcCount !== 1) {
-        failures.push(`DIRECT_CONNECT_COUNT_${dcCount}: ${check.route}`);
+      const dcCount = await page.locator('[data-direct-connect]').count();
+      if (dcCount !== 0) {
+        failures.push(`DEPRECATED_DIRECT_CONNECT_PRESENT_${dcCount}: ${check.route}`);
         continue;
       }
-      await page.locator('[data-direct-connect="true"] button').click();
-      const menu = page.locator('#direct-connect-menu');
-      const waHref = await menu.locator('a[data-direct-connect-action="whatsapp"]').getAttribute('href');
-      const emailCount = await menu.locator('a[data-direct-connect-action="email"]').count();
-      if (!waHref || !waHref.startsWith('https://wa.me/917887512383?text=')) {
-        failures.push(`DIRECT_CONNECT_WA_HREF_FAIL (${waHref}): ${check.route}`);
+      const phoneHref = await page.locator('header a[data-header-contact="phone"]').getAttribute('href');
+      const waHref = await page.locator('header a[data-header-contact="whatsapp"]').getAttribute('href');
+      const emailCount = await page.locator('header a[href^="mailto:"]').count();
+      if (phoneHref !== 'tel:+917887512383') {
+        failures.push(`HEADER_PHONE_HREF_FAIL (${phoneHref}): ${check.route}`);
+      } else if (!waHref || !waHref.startsWith('https://wa.me/917887512383?text=')) {
+        failures.push(`HEADER_WA_HREF_FAIL (${waHref}): ${check.route}`);
       } else {
         const decodedText = new URL(waHref).searchParams.get('text') || '';
         if (!decodedText.includes(check.expectedPlace)) {
-          failures.push(`DIRECT_CONNECT_PREFILL_MISSING_PLACE (${check.expectedPlace} in "${decodedText}"): ${check.route}`);
+          failures.push(`HEADER_WA_PREFILL_MISSING_PLACE (${check.expectedPlace} in "${decodedText}"): ${check.route}`);
         } else if (emailCount !== 0) {
-          failures.push(`DIRECT_CONNECT_UNCONFIGURED_EMAIL_SHOWN: ${check.route}`);
+          failures.push(`HEADER_UNCONFIGURED_EMAIL_SHOWN: ${check.route}`);
         } else {
           directConnectChecksPassed += 1;
         }
       }
-      await page.keyboard.press('Escape');
     }
 
     await ctx.close();
