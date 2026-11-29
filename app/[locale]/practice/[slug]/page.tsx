@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { getContent, getPracticeArea, getRelatedPracticeAreas } from '@/content';
 import { LOCALES, PRACTICE_SLUGS } from '@/lib/constants';
 import { getAllDistricts } from '@/lib/location-directory';
+import { getLegalTopicsForPractice } from '@/lib/legal-topics';
 import { getPracticeLocationLinksForPractice } from '@/lib/practice-directory';
 import { getServiceLocationEntriesForService } from '@/lib/service-location-matrix';
 import {
@@ -247,6 +248,49 @@ export default async function PracticeDetailPage({
                 </div>
               </article>
             ) : null}
+
+            {(() => {
+              const relatedTopics = getLegalTopicsForPractice(locale, area.slug);
+              if (relatedTopics.length === 0) return null;
+              return (
+                <article className="border-t border-charcoal/14 pt-10">
+                  <div className="flex flex-wrap items-baseline justify-between gap-4">
+                    <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
+                      {locale === 'mr'
+                        ? `${area.title} — संबंधित विधी माहिती विषय`
+                        : `${area.title} — Related Legal Guides`}
+                    </h2>
+                    <Link
+                      href={localizedPath(locale, 'legal-resources')}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                    >
+                      <span>
+                        {locale === 'mr' ? 'विधी माहिती केंद्र' : 'Legal Resources'}
+                      </span>
+                      <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                  <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+                    {relatedTopics.map((topic) => (
+                      <li key={topic.slug}>
+                        <Link
+                          href={topic.href}
+                          className="flex min-h-[44px] flex-col justify-between border border-charcoal/14 bg-ivory/40 p-4 transition-colors hover:border-gold"
+                        >
+                          <span className="font-serif text-base font-medium text-charcoal hover:text-gold-accessible">
+                            {topic.title}
+                          </span>
+                          <span className="mt-2 inline-flex items-center gap-1 font-sans text-xs font-medium text-gold-accessible">
+                            <span>{locale === 'mr' ? 'संदर्भ वाचा' : 'Read Guide'}</span>
+                            <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              );
+            })()}
 
             <div className="border-t border-charcoal/12 pt-6">
               <Link

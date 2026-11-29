@@ -124,6 +124,14 @@ export default async function PracticeIndexPage({
           </div>
           <div className="flex flex-wrap items-center gap-6 lg:col-span-5 lg:justify-end">
             <Link
+              href={localizedPath(locale, 'legal-resources')}
+              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+            >
+              {content.footer.legalResourcesLinkLabel ??
+                (locale === 'mr' ? 'विधी माहिती केंद्र' : 'Legal Resources')}
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+            <Link
               href={localizedPath(locale, 'areas-served')}
               className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
             >

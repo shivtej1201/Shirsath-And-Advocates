@@ -337,6 +337,10 @@ export function getAdvocateForPage(input: PageAdvocateContextInput): ResolvedPag
       return toResolvedPageAdvocate(getAdvocateForLocation(withoutLocale[2]), locale);
     }
 
+    if (withoutLocale[0] === 'legal-resources' && withoutLocale[2]) {
+      return toResolvedPageAdvocate(getAdvocateForLocation(withoutLocale[2]), locale);
+    }
+
     if (withoutLocale.length === 1) {
       const pl = (
         matrix.practiceLocationPages as Array<{ slug: string; districtSlug: string }>

@@ -5,6 +5,11 @@ import type { AdvocateTeamMember } from '@/lib/advocate-directory';
 import { getContactChannels } from '@/lib/contact-directory';
 import { SITE_CONFIG } from '@/lib/constants';
 import type { ResolvedDistrict, ServiceLocation } from '@/lib/location-directory';
+import type { ResponsibleAdvocateId } from '@/lib/advocate-mapping';
+import {
+  getLegalTopicsForAdvocate,
+  getTopicLocationEntriesForAdvocate,
+} from '@/lib/legal-topics';
 import { getServiceLocationEntriesForLocation } from '@/lib/service-location-matrix';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
@@ -213,6 +218,65 @@ export function AdvocateProfile({
               })}
             </div>
           </div>
+
+          {(() => {
+            const advocateId = member.id as ResponsibleAdvocateId;
+            const selectiveGuides = getTopicLocationEntriesForAdvocate(locale, advocateId);
+            const topicGuides = getLegalTopicsForAdvocate(locale, advocateId);
+            if (selectiveGuides.length === 0 && topicGuides.length === 0) {
+              return null;
+            }
+            return (
+              <div className="border-t border-charcoal/14 pt-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-3">
+                  <h2 className="font-serif text-xl font-medium text-charcoal">
+                    {isMr
+                      ? 'संबंधित विधी माहिती व शहर मार्गदर्शक'
+                      : 'Covered Legal Topics & Regional Guides'}
+                  </h2>
+                  <Link
+                    href={localizedPath(locale, 'legal-resources')}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 font-sans text-xs font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                  >
+                    <span>{isMr ? 'सर्व विधी संदर्भ' : 'All Legal Resources'}</span>
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+                {selectiveGuides.length > 0 ? (
+                  <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                    {selectiveGuides.map((guide) => (
+                      <li key={guide.key}>
+                        <Link
+                          href={guide.href}
+                          className="flex min-h-[44px] items-center justify-between border border-charcoal/14 bg-ivory/40 px-3.5 py-2.5 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                        >
+                          <span>{guide.h1}</span>
+                          <ArrowRight
+                            aria-hidden="true"
+                            className="h-3.5 w-3.5 shrink-0 text-gold-accessible"
+                          />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                {topicGuides.length > 0 ? (
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {topicGuides.map((topic) => (
+                      <li key={topic.slug}>
+                        <Link
+                          href={topic.href}
+                          className="inline-flex min-h-[44px] items-center border border-charcoal/12 bg-white px-3 py-1.5 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                        >
+                          {topic.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            );
+          })()}
 
           <div className="flex flex-wrap items-center gap-6">
             <LinkButton href={localizedPath(locale, 'practice')} variant="primary">

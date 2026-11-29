@@ -5,6 +5,10 @@ import {
   type VerifiedAdvocateCoverageProfile,
 } from '@/lib/advocate-directory';
 import {
+  getLegalTopicBySlug,
+  getTopicLocationEntry,
+} from '@/lib/legal-topics';
+import {
   getAllDistrictSlugs,
   getAllServiceLocations,
   getDistrictBySlug,
@@ -231,6 +235,30 @@ export function resolveContactContext(params: {
             ? `${matchedLoc.nameMr}, ${matchedLoc.districtName.mr}`
             : `${matchedLoc.name}, ${matchedLoc.districtName.en}`;
         locationActiveVerified = Boolean(matchedLoc.activeServiceClaim && matchedLoc.indexable);
+      }
+    }
+  }
+
+  // 4. Check /legal-resources/[topic]/ and /legal-resources/[topic]/[location]/
+  if (withoutLocale[0] === 'legal-resources' && withoutLocale[1]) {
+    const topicSlug = withoutLocale[1];
+    if (withoutLocale[2]) {
+      const targetLocSlug = withoutLocale[2] === 'pune-city' ? 'pune' : withoutLocale[2];
+      const topicLocEntry = getTopicLocationEntry(locale, topicSlug, targetLocSlug);
+      if (topicLocEntry) {
+        practiceAreaSlug = topicLocEntry.practiceSlug;
+        districtSlug = topicLocEntry.districtSlug;
+        resolvedLocationSlug = topicLocEntry.locationSlug;
+        resolvedLocationLabel =
+          locale === 'mr'
+            ? `${topicLocEntry.locationName}, ${topicLocEntry.districtName}`
+            : `${topicLocEntry.locationName}, ${topicLocEntry.districtName}`;
+        locationActiveVerified = topicLocEntry.isIndexable;
+      }
+    } else {
+      const topicEntry = getLegalTopicBySlug(locale, topicSlug);
+      if (topicEntry) {
+        practiceAreaSlug = topicEntry.practiceSlug;
       }
     }
   }

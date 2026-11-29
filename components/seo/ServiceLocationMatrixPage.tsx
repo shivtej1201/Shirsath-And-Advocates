@@ -3,6 +3,10 @@ import { ArrowRight } from 'lucide-react';
 import { SERVICE_MATRIX_UI } from '@/content/service-location/matrix-copy';
 import { getVerifiedAdvocatesForCoverage } from '@/lib/advocate-directory';
 import { getContactChannels } from '@/lib/contact-directory';
+import {
+  getLegalTopicsForPractice,
+  getTopicLocationEntriesForLocation,
+} from '@/lib/legal-topics';
 import type { ServiceLocationMatrixEntry } from '@/lib/service-location-matrix';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
@@ -347,6 +351,63 @@ export function ServiceLocationMatrixPage({
                 </Link>
               </div>
             ) : null}
+
+            {(() => {
+              const serviceTopics = getLegalTopicsForPractice(locale, entry.serviceSlug);
+              const localSelectiveGuides = getTopicLocationEntriesForLocation(
+                locale,
+                entry.locationSlug
+              );
+              if (serviceTopics.length === 0 && localSelectiveGuides.length === 0) {
+                return null;
+              }
+              return (
+                <div className="border-t border-charcoal/14 pt-6">
+                  <h2 className="font-serif text-xl font-medium text-charcoal">
+                    {isMr
+                      ? `${entry.serviceTitle} — संबंधित विधी माहिती`
+                      : `Related Legal Resources`}
+                  </h2>
+                  <ul className="mt-4 divide-y divide-charcoal/12 border-y border-charcoal/12">
+                    {localSelectiveGuides.map((guide) => (
+                      <li key={guide.key}>
+                        <Link
+                          href={guide.href}
+                          className="group flex min-h-[44px] items-center justify-between gap-2 py-2.5 font-sans text-sm font-medium text-charcoal hover:text-gold-accessible"
+                        >
+                          <span>{guide.h1}</span>
+                          <ArrowRight
+                            aria-hidden="true"
+                            className="h-4 w-4 shrink-0 text-gold-accessible"
+                          />
+                        </Link>
+                      </li>
+                    ))}
+                    {serviceTopics.map((topic) => (
+                      <li key={topic.slug}>
+                        <Link
+                          href={topic.href}
+                          className="group flex min-h-[44px] items-center justify-between gap-2 py-2.5 font-sans text-sm font-medium text-charcoal hover:text-gold-accessible"
+                        >
+                          <span>{topic.title}</span>
+                          <ArrowRight
+                            aria-hidden="true"
+                            className="h-4 w-4 shrink-0 text-gold-accessible"
+                          />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href={localizedPath(locale, 'legal-resources')}
+                    className="mt-3 inline-flex min-h-[44px] items-center gap-1 font-sans text-xs font-medium text-muted underline decoration-charcoal/25 underline-offset-4 hover:text-gold-accessible"
+                  >
+                    <span>{isMr ? 'सर्व विधी माहिती विषय' : 'All Legal Resources'}</span>
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              );
+            })()}
 
             <div className="border-l-2 border-gold py-1 pl-4">
               <p className="font-sans text-xs leading-relaxed text-muted">

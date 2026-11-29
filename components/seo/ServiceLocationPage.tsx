@@ -5,6 +5,10 @@ import { getContactChannels } from '@/lib/contact-directory';
 import { SITE_CONFIG, type Locale } from '@/lib/constants';
 import type { ServiceLocation, ServiceLocationUiCopy } from '@/lib/location-directory';
 import { getPracticeLocationLinksForDistrict } from '@/lib/practice-directory';
+import {
+  getLegalTopicsForLocation,
+  getTopicLocationEntriesForLocation,
+} from '@/lib/legal-topics';
 import { getServiceLocationEntriesForLocation } from '@/lib/service-location-matrix';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
@@ -215,6 +219,64 @@ export function ServiceLocationPage({
                 </div>
               ) : null}
             </article>
+
+            {(() => {
+              const localTopicGuides = getTopicLocationEntriesForLocation(locale, location.slug);
+              const domainTopics = getLegalTopicsForLocation(locale, location.slug, 6);
+              if (localTopicGuides.length === 0 && domainTopics.length === 0) {
+                return null;
+              }
+              return (
+                <article className="border-t border-charcoal/14 pt-8">
+                  <div className="flex flex-wrap items-baseline justify-between gap-4">
+                    <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
+                      {isMr
+                        ? `${locationName} — संबंधित विधी माहिती व विषय`
+                        : `Relevant Legal Guides for ${locationName}`}
+                    </h2>
+                    <Link
+                      href={localizedPath(locale, 'legal-resources')}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                    >
+                      <span>{isMr ? 'सर्व विधी संदर्भ' : 'All Legal Resources'}</span>
+                      <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                  {localTopicGuides.length > 0 ? (
+                    <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                      {localTopicGuides.map((guide) => (
+                        <li key={guide.key}>
+                          <Link
+                            href={guide.href}
+                            className="flex min-h-[44px] items-center justify-between border border-gold/40 bg-ivory/60 px-4 py-3 font-sans text-sm font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                          >
+                            <span>{guide.h1}</span>
+                            <ArrowRight
+                              aria-hidden="true"
+                              className="h-4 w-4 shrink-0 text-gold-accessible"
+                            />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {domainTopics.length > 0 ? (
+                    <ul className="mt-4 flex flex-wrap gap-2">
+                      {domainTopics.map((topic) => (
+                        <li key={topic.slug}>
+                          <Link
+                            href={topic.href}
+                            className="inline-flex min-h-[44px] items-center border border-charcoal/14 bg-white px-3.5 py-2 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                          >
+                            {topic.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </article>
+              );
+            })()}
 
             {locationFaqs.length > 0 ? (
               <article className="border-t border-charcoal/14 pt-8">

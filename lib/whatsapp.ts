@@ -1,4 +1,12 @@
 import type { Locale } from '@/lib/constants';
+import { LEGAL_TOPIC_DEFINITIONS } from '@/content/legal-resources/topics-data';
+
+const TOPIC_TITLES_BY_SLUG: Record<string, PlaceLabel> = Object.fromEntries(
+  LEGAL_TOPIC_DEFINITIONS.map((topic) => [
+    topic.slug,
+    { en: topic.en.title, mr: topic.mr.title },
+  ])
+);
 
 interface PlaceLabel {
   en: string;
@@ -98,6 +106,13 @@ export function resolveWhatsAppPlaceLabel(
     }
   }
 
+  if (withoutLocale[0] === 'legal-resources' && withoutLocale[2]) {
+    const locSlug = withoutLocale[2].toLowerCase();
+    if (SLUG_PLACE_LABELS[locSlug]) {
+      return SLUG_PLACE_LABELS[locSlug][locale];
+    }
+  }
+
   if (withoutLocale.length === 1) {
     const single = withoutLocale[0].toLowerCase();
     const matchedDistrict = ['dhule', 'nashik', 'pune', 'nandurbar'].find((d) =>
@@ -144,6 +159,13 @@ export function resolveWhatsAppServiceLabel(
     const label = PRACTICE_TOPIC_LABELS[withoutLocale[1].toLowerCase()];
     if (label) {
       return label[locale];
+    }
+  }
+
+  if (withoutLocale[0] === 'legal-resources' && withoutLocale[1]) {
+    const topicLabel = TOPIC_TITLES_BY_SLUG[withoutLocale[1].toLowerCase()];
+    if (topicLabel) {
+      return topicLabel[locale];
     }
   }
 

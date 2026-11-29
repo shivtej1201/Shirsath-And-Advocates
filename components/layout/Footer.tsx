@@ -13,6 +13,7 @@ export function Footer({ content }: FooterProps) {
   const { locale, navigation, footer } = content;
   const currentYear = new Date().getFullYear();
   const declarationHref = localizedPath(locale, 'declaration');
+  const legalResourcesHref = localizedPath(locale, 'legal-resources');
 
   return (
     <footer className="border-t border-gold/30 bg-charcoal text-ivory">
@@ -60,6 +61,14 @@ export function Footer({ content }: FooterProps) {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href={legalResourcesHref}
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center font-sans text-sm text-ivory/85 transition-colors hover:text-ivory"
+                  >
+                    {footer.legalResourcesLinkLabel ?? (locale === 'mr' ? 'विधी माहिती केंद्र' : 'Legal Resources')}
+                  </Link>
+                </li>
                 <li>
                   <Link
                     href={declarationHref}
