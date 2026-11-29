@@ -160,8 +160,8 @@ async function main() {
       normalizePath(new URL(m[1].trim()).pathname)
     );
 
-    if (sitemapPaths.length !== 620) {
-      criticalFailures.push(`SITEMAP_COUNT_MISMATCH: expected 620, got ${sitemapPaths.length}`);
+    if (sitemapPaths.length !== 694) {
+      criticalFailures.push(`SITEMAP_COUNT_MISMATCH: expected 694, got ${sitemapPaths.length}`);
     }
 
     // 1. Source hygiene scan (production UI/content/emails)

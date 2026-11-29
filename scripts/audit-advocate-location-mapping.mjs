@@ -140,8 +140,8 @@ async function main() {
     );
     const sitemapSet = new Set(sitemapPaths);
 
-    if (sitemapPaths.length !== 620) {
-      failures.push(`EXPECTED_620_SITEMAP_URLS_GOT_${sitemapPaths.length}`);
+    if (sitemapPaths.length !== 694) {
+      failures.push(`EXPECTED_694_SITEMAP_URLS_GOT_${sitemapPaths.length}`);
     }
 
     // 1. Verify legacy redirects + 404 isolation

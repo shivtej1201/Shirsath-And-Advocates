@@ -5,9 +5,17 @@ import { LOCALES, SITE_CONFIG, getSiteUrl } from '@/lib/constants';
 import { getAreasServedCopy, getPublishedDistricts, getPublishedServiceLocations, getServiceLocationUi } from '@/lib/location-directory';
 import { getIndexablePracticeLocationEntries } from '@/lib/practice-directory';
 import {
+  buildLegalResourcesHubEntityGraph,
+  buildLegalTopicEntityGraph,
   buildServiceLocationEntityGraph,
   buildServiceLocationMatrixEntityGraph,
+  buildTopicLocationEntityGraph,
 } from '@/lib/entities/entity-jsonld';
+import {
+  getIndexableLegalTopics,
+  getIndexableTopicLocationEntries,
+  getLegalResourcesUi,
+} from '@/lib/legal-topics';
 import { getIndexableServiceLocationMatrixEntries } from '@/lib/service-location-matrix';
 import {
   buildAdvocatePersonJsonLd,
@@ -196,7 +204,7 @@ describe('seo-content-linter configurable rule engine', () => {
     expect(dupReport.errors.some((i) => i.ruleId === 'duplicate-h1')).toBe(true);
   });
 
-  it('passes all 620 indexable bilingual pages cleanly without SEO or content errors', () => {
+  it('passes all 694 indexable bilingual pages cleanly without SEO or content errors', () => {
     const snapshots: PageSeoSnapshot[] = [];
     const baseUrl = getSiteUrl();
 
@@ -490,12 +498,83 @@ describe('seo-content-linter configurable rule engine', () => {
           `${entry.serviceTitle} ${entry.locationName}`
         );
       }
+
+      // Legal Resources Hub
+      const legalUi = getLegalResourcesUi(locale);
+      const hubTopics = getIndexableLegalTopics(locale);
+      const hubTopicLocations = getIndexableTopicLocationEntries(locale);
+      const hubPath = localizedPath(locale, 'legal-resources');
+      const hubGraph = buildLegalResourcesHubEntityGraph({
+        locale,
+        title: legalUi.hubSeoTitle,
+        description: legalUi.hubSeoDescription,
+        topics: hubTopics,
+        topicLocations: hubTopicLocations,
+        breadcrumbs: [
+          { name: content.breadcrumbs.home, path: homePath },
+          { name: content.breadcrumbs.legalResources ?? legalUi.backToHubLabel, path: hubPath },
+        ],
+      });
+      pushPage(
+        'legal-resources',
+        legalUi.hubSeoTitle,
+        legalUi.hubSeoDescription,
+        legalUi.hubTitle,
+        [legalUi.hubLead, legalUi.hubComplianceNote, legalUi.disclaimerNote].join(' '),
+        hubGraph,
+        content.breadcrumbs.legalResources ?? legalUi.backToHubLabel
+      );
+
+      // 18 Legal Topic pages per locale (36 total)
+      for (const topic of hubTopics) {
+        const topicGraph = buildLegalTopicEntityGraph({
+          locale,
+          entry: topic,
+          breadcrumbs: [
+            { name: content.breadcrumbs.home, path: homePath },
+            { name: content.breadcrumbs.legalResources ?? legalUi.backToHubLabel, path: hubPath },
+            { name: topic.title, path: topic.href },
+          ],
+        });
+        pushPage(
+          topic.subpath,
+          topic.seoTitle,
+          topic.seoDescription,
+          topic.h1,
+          topic.fullFingerprintText,
+          topicGraph,
+          topic.title
+        );
+      }
+
+      // 18 Selective Topic x Location pages per locale (36 total)
+      for (const tl of hubTopicLocations) {
+        const tlGraph = buildTopicLocationEntityGraph({
+          locale,
+          entry: tl,
+          breadcrumbs: [
+            { name: content.breadcrumbs.home, path: homePath },
+            { name: content.breadcrumbs.legalResources ?? legalUi.backToHubLabel, path: hubPath },
+            { name: tl.topicTitle, path: tl.topicHref },
+            { name: tl.locationDisplay, path: tl.href },
+          ],
+        });
+        pushPage(
+          tl.subpath,
+          tl.seoTitle,
+          tl.seoDescription,
+          tl.h1,
+          tl.fullFingerprintText,
+          tlGraph,
+          tl.locationDisplay
+        );
+      }
     }
 
     const report = lintSiteSnapshots(snapshots);
-    expect(report.totalPages).toBe(620);
+    expect(report.totalPages).toBe(694);
     expect(report.errors).toEqual([]);
     expect(report.warnings).toEqual([]);
     expect(report.passed).toBe(true);
-  }, 25_000);
+  }, 30_000);
 });

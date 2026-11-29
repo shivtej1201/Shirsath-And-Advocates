@@ -120,9 +120,14 @@ describe('SEO metadata, structured data, sitemap, and robots', () => {
 
     // 7 static*2 (14) + 3 advocates*2 (6) + 6 practice*2 (12) + 1 areas-served*2 (2)
     // + 4 districts*2 (8) + 39 citywise*2 (78) + 16 practice-district*2 (32)
-    // + 234 Service x Location*2 (468) = 620 URLs
-    expect(urls).toHaveLength(620);
-    expect(new Set(urls).size).toBe(620);
+    // + 234 Service x Location*2 (468) + 1 Legal Resources Hub*2 (2)
+    // + 18 Legal Topics*2 (36) + 18 Topic x Location*2 (36) = 694 URLs
+    expect(urls).toHaveLength(694);
+    expect(new Set(urls).size).toBe(694);
+    expect(urls).toContain('https://shirsathadvocates.in/legal-resources/');
+    expect(urls).toContain('https://shirsathadvocates.in/mr/legal-resources/');
+    expect(urls).toContain('https://shirsathadvocates.in/legal-resources/property-disputes/pune/');
+    expect(urls).toContain('https://shirsathadvocates.in/mr/legal-resources/bail/');
     expect(urls).toContain('https://shirsathadvocates.in/practice/civil-law/pune/');
     expect(urls).toContain('https://shirsathadvocates.in/mr/practice/criminal-law/nashik/');
     expect(urls).toContain('https://shirsathadvocates.in/practice/family-law/sakri/');

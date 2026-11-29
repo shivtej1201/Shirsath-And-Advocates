@@ -332,11 +332,16 @@ async function main() {
       const svcLocMatch = routePath.match(
         /^\/(?:mr\/)?practice\/(?:civil-law|criminal-law|family-law|property-law|legal-drafting|banking-finance)\/([^/]+)\/$/
       );
+      const topicLocMatch = routePath.match(
+        /^\/(?:mr\/)?legal-resources\/([^/]+)\/([^/]+)\/$/
+      );
       const resolvedDistrictSlug = distMatch
         ? distMatch[1]
         : svcLocMatch
           ? locationToDistrict.get(svcLocMatch[1]) || null
-          : null;
+          : topicLocMatch
+            ? locationToDistrict.get(topicLocMatch[2]) || null
+            : null;
       const expectedAdvName = resolvedDistrictSlug ? expectedAdvByDistrict[resolvedDistrictSlug] : null;
       const expectedFirmName = lang === 'mr-IN' ? 'शिरसाठ अँड असोसिएट्स' : 'Shirsath & Associates';
       for (const raw of snap.jsonLdRaw) {

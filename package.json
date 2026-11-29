@@ -15,7 +15,8 @@
     "audit:us12": "node scripts/audit-us12-indexation-activation.mjs",
     "audit:final": "node scripts/audit-final-content-ui.mjs",
     "audit:mapping": "node scripts/audit-advocate-location-mapping.mjs",
-    "audit:service-location": "node scripts/audit-service-location-pages.mjs"
+    "audit:service-location": "node scripts/audit-service-location-pages.mjs",
+    "audit:seo-content": "node scripts/audit-seo-content-quality.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",

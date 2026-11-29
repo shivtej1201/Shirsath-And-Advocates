@@ -7,7 +7,7 @@ import {
 } from '@/lib/page-inventory';
 
 describe('Complete Website Page Coverage & Inventory Parity', () => {
-  it('achieves complete EN/MR bilingual parity across all 620 live indexable pages without dummy slots', () => {
+  it('achieves complete EN/MR bilingual parity across all 694 live indexable pages without dummy slots', () => {
     const inventory = getMasterPageInventory();
     const summary = getPageInventorySummary();
 
@@ -16,10 +16,11 @@ describe('Complete Website Page Coverage & Inventory Parity', () => {
     expect(summary.requiredBilingualSpecs).toBe(summary.implementedBilingualSpecs);
     // 7 static*2 (14) + 3 advocates*2 (6) + 6 practice*2 (12) + 1 areas-served*2 (2)
     // + 4 districts*2 (8) + 39 citywise locations*2 (78) + 16 practice-district*2 (32)
-    // + 234 Service × Location*2 (468) = 620
-    expect(summary.indexableLocalizedRoutes).toBe(620);
+    // + 234 Service × Location*2 (468) + 1 Legal Resources Hub*2 (2)
+    // + 18 Legal Topics*2 (36) + 18 Selective Topic × Location*2 (36) = 694
+    expect(summary.indexableLocalizedRoutes).toBe(694);
     expect(summary.noindexLocalizedRoutes).toBe(0);
-    expect(summary.allLivePublicUrls).toHaveLength(620);
+    expect(summary.allLivePublicUrls).toHaveLength(694);
     expect(summary.publishedTeamMembersCount).toBe(3);
     expect(summary.totalTeamSlotsCount).toBe(3);
     expect(summary.dummyTeamSlotsCount).toBe(0);
@@ -34,7 +35,7 @@ describe('Complete Website Page Coverage & Inventory Parity', () => {
     const requiredBilingualRows = inventory.filter(
       (item) => item.required && item.type !== 'System / API'
     );
-    expect(requiredBilingualRows).toHaveLength(310);
+    expect(requiredBilingualRows).toHaveLength(347);
     for (const row of requiredBilingualRows) {
       expect(row.exists).toBe(true);
       expect(row.enRoute.startsWith('/')).toBe(true);

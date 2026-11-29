@@ -326,6 +326,12 @@ async function main() {
           const svcLocMatch = routePath.match(
             /^\/(?:mr\/)?practice\/(?:civil-law|criminal-law|family-law|property-law|legal-drafting|banking-finance)\/([^/]+)\/$/
           );
+          const topicLocMatch = routePath.match(
+            /^\/(?:mr\/)?legal-resources\/([^/]+)\/([^/]+)\/$/
+          );
+          const legalTopicMatch = routePath.match(
+            /^\/(?:mr\/)?legal-resources\/([^/]+)\/$/
+          );
           if (locMatch) {
             const [, distSlug, locSlug] = locMatch;
             if (locSlug && !approvedLocationSet.has(`${distSlug}:${locSlug}`)) {
@@ -350,6 +356,21 @@ async function main() {
             } else if (!areaStr || areaStr === '""') {
               metrics.locationErrors += 1;
               criticalFailures.push(`MISSING_SERVICE_LOC_AREASERVED: ${routePath}`);
+            }
+          } else if (topicLocMatch) {
+            const [, , locSlug] = topicLocMatch;
+            const distSlug = locationToDistrict.get(locSlug);
+            if (!distSlug || !approvedLocationSet.has(`${distSlug}:${locSlug}`)) {
+              metrics.locationErrors += 1;
+              criticalFailures.push(`UNAPPROVED_TOPIC_LOC_AREASERVED: ${routePath}`);
+            } else if (!areaStr || areaStr === '""') {
+              metrics.locationErrors += 1;
+              criticalFailures.push(`MISSING_TOPIC_LOC_AREASERVED: ${routePath}`);
+            }
+          } else if (legalTopicMatch) {
+            if (!/(dhule|nandurbar|nashik|pune|धुळे|नंदुरबार|नाशिक|पुणे)/i.test(areaStr)) {
+              metrics.locationErrors += 1;
+              criticalFailures.push(`MISSING_DISTRICT_IN_TOPIC_AREASERVED: ${routePath}`);
             }
           } else {
             const lowerAreaStr = areaStr.toLowerCase();
@@ -424,7 +445,7 @@ async function main() {
 
     await browser.close();
 
-    const expectedIndexableCount = 620;
+    const expectedIndexableCount = 694;
     if (indexableLocs.length !== expectedIndexableCount) {
       statusReasons.push(`Expected ${expectedIndexableCount} indexable URLs, audited ${indexableLocs.length}`);
     }

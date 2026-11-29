@@ -13,7 +13,7 @@ describe('Indexation Governance & Sitemap 1-to-1 Parity', () => {
     }
   });
 
-  it('matches sitemap.xml URLs 1-to-1 with ALL 620 approved indexable routes across EN and MR', () => {
+  it('matches sitemap.xml URLs 1-to-1 with ALL 694 approved indexable routes across EN and MR', () => {
     process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsathadvocates.in';
     const sitemapEntries = sitemap();
     const sitemapPathnames = sitemapEntries
@@ -23,10 +23,10 @@ describe('Indexation Governance & Sitemap 1-to-1 Parity', () => {
     const summary = getPageInventorySummary();
     const expectedSorted = [...summary.expectedSitemapUrls].sort();
 
-    expect(sitemapEntries).toHaveLength(620);
+    expect(sitemapEntries).toHaveLength(694);
     expect(sitemapPathnames).toEqual(expectedSorted);
-    expect(sitemapPathnames.filter((p) => !p.startsWith('/mr/'))).toHaveLength(310);
-    expect(sitemapPathnames.filter((p) => p.startsWith('/mr/'))).toHaveLength(310);
+    expect(sitemapPathnames.filter((p) => !p.startsWith('/mr/'))).toHaveLength(347);
+    expect(sitemapPathnames.filter((p) => p.startsWith('/mr/'))).toHaveLength(347);
 
     expect(sitemapPathnames).toContain('/advocates/chandan-d-shirsath/');
     expect(sitemapPathnames).toContain('/advocates/himanshu-sonawane/');

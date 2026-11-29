@@ -608,6 +608,12 @@ async function main() {
               const svcLocMatch = routePath.match(
                 /^\/(?:mr\/)?practice\/(?:civil-law|criminal-law|family-law|property-law|legal-drafting|banking-finance)\/([^/]+)\/$/
               );
+              const topicLocMatch = routePath.match(
+                /^\/(?:mr\/)?legal-resources\/([^/]+)\/([^/]+)\/$/
+              );
+              const legalTopicMatch = routePath.match(
+                /^\/(?:mr\/)?legal-resources\/([^/]+)\/$/
+              );
               if (locMatch) {
                 const [, distSlug, locSlug] = locMatch;
                 if (locSlug && !approvedLocationSet.has(`${distSlug}:${locSlug}`)) {
@@ -627,6 +633,18 @@ async function main() {
                   structuredDataErrors.push(`${routePath} unapproved service-location route emitted ${t}`);
                 } else if (!new RegExp(distSlug, 'i').test(areaJson) && !/[\u0900-\u097F]/.test(areaJson)) {
                   structuredDataErrors.push(`${routePath} ${t} areaServed missing approved district ${distSlug}`);
+                }
+              } else if (topicLocMatch) {
+                const [, , locSlug] = topicLocMatch;
+                const distSlug = locationToDistrict.get(locSlug);
+                if (!distSlug || !approvedLocationSet.has(`${distSlug}:${locSlug}`)) {
+                  structuredDataErrors.push(`${routePath} unapproved topic-location route emitted ${t}`);
+                } else if (!new RegExp(distSlug, 'i').test(areaJson) && !/[\u0900-\u097F]/.test(areaJson)) {
+                  structuredDataErrors.push(`${routePath} ${t} areaServed missing approved district ${distSlug}`);
+                }
+              } else if (legalTopicMatch) {
+                if (!/(?:Dhule|Nandurbar|Nashik|Pune|धुळे|नंदुरबार|नाशिक|पुणे)/i.test(areaJson)) {
+                  structuredDataErrors.push(`${routePath} ${t} areaServed missing verified district`);
                 }
               } else if (!/(?:Dhule|धुळे)/i.test(areaJson)) {
                 structuredDataErrors.push(`${routePath} ${t} areaServed missing Dhule / धुळे`);

@@ -165,6 +165,35 @@ async function main() {
     expectedNoindexSet.add(`/mr/${locPage.slug}/`);
   }
 
+  // Legal Resources Hub + 18 Legal Topics + 18 Selective Topic x Location Pages (74 EN/MR routes)
+  expectedIndexableSet.add('/legal-resources/');
+  expectedIndexableSet.add('/mr/legal-resources/');
+
+  const topicsTsText = fs.readFileSync(
+    path.join(process.cwd(), 'content', 'legal-resources', 'topics-data.ts'),
+    'utf8'
+  );
+  const topicsDefsSection = topicsTsText.split('export const LEGAL_TOPIC_DEFINITIONS')[1] || '';
+  const approvedTopicSlugs = Array.from(
+    topicsDefsSection.matchAll(/^\s*slug:\s*'([^']+)'/gm)
+  ).map((m) => m[1]);
+  for (const tSlug of approvedTopicSlugs) {
+    expectedIndexableSet.add(`/legal-resources/${tSlug}/`);
+    expectedIndexableSet.add(`/mr/legal-resources/${tSlug}/`);
+  }
+
+  const topicLocTsText = fs.readFileSync(
+    path.join(process.cwd(), 'content', 'legal-resources', 'topic-locations-data.ts'),
+    'utf8'
+  );
+  const topicLocMatches = Array.from(
+    topicLocTsText.matchAll(/topicSlug:\s*'([^']+)'[\s\S]*?locationSlug:\s*'([^']+)'/g)
+  );
+  for (const match of topicLocMatches) {
+    expectedIndexableSet.add(`/legal-resources/${match[1]}/${match[2]}/`);
+    expectedIndexableSet.add(`/mr/legal-resources/${match[1]}/${match[2]}/`);
+  }
+
   let server = null;
   if (!SKIP_SERVER_SPAWN) {
     const isWin = process.platform === 'win32';
