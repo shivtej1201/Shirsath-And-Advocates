@@ -50,6 +50,7 @@ describe('Floating WhatsApp Control, Header Cleanup & Channel Resolution Safety'
     expect(headerHtml).not.toContain('Direct Connect');
     expect(headerHtml).toContain('aria-label="Shirsath &amp; Associates"');
     expect(headerHtml).toContain('shirsath-associates-logo');
+    expect(headerHtml.match(/data-language-switcher=/g)).toHaveLength(1);
 
     const enFloating = renderToStaticMarkup(
       createElement(FloatingContact, {

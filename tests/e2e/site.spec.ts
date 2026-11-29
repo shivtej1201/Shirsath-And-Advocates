@@ -154,6 +154,7 @@ test.describe('Shirsath & Associates E2E Flows', () => {
       for (const path of ['/', '/mr/']) {
         await page.setViewportSize({ width, height: 680 });
         await page.goto(path);
+        await expect(page.locator('header [data-language-switcher]')).toHaveCount(0);
 
         const headerState = await page.evaluate(() => {
           const header = document.querySelector('header');
@@ -167,6 +168,10 @@ test.describe('Shirsath & Associates E2E Flows', () => {
           return {
             overflow: document.documentElement.scrollWidth > window.innerWidth,
             brandClipped: brandTitle ? brandTitle.scrollWidth > brandTitle.clientWidth + 1 : true,
+            headerHeight: header ? Math.round(header.getBoundingClientRect().height) : 0,
+            headerSwitcherCount: header
+              ? header.querySelectorAll('[data-language-switcher], [role="group"]').length
+              : 0,
             menuRect: menuBtn ? menuBtn.getBoundingClientRect() : null,
             floatingRect: floatingWa ? floatingWa.getBoundingClientRect() : null,
             floatingPosition: floatingStyle?.position ?? null,
@@ -178,6 +183,11 @@ test.describe('Shirsath & Associates E2E Flows', () => {
 
         expect(headerState.overflow, `No header overflow at ${width}px (${path})`).toBe(false);
         expect(headerState.brandClipped, `No brand clipping at ${width}px (${path})`).toBe(false);
+        expect(headerState.headerHeight, `Single-row mobile header at ${width}px (${path})`).toBeLessThanOrEqual(84);
+        expect(
+          headerState.headerSwitcherCount,
+          `Zero duplicate language switcher in/below mobile header at ${width}px (${path})`
+        ).toBe(0);
         expect(headerState.headerContactCount, `Zero contact buttons in header at ${width}px (${path})`).toBe(0);
         expect(headerState.directConnectCount, `No floating Direct Connect at ${width}px (${path})`).toBe(0);
         expect(headerState.floatingPosition).toBe('fixed');
@@ -221,9 +231,11 @@ test.describe('Shirsath & Associates E2E Flows', () => {
     await expect(menuButton).toBeFocused();
     await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
 
-    // Language switcher inside drawer switches EN <-> MR and closes drawer
+    // Language switcher inside drawer is the single active DOM instance, switches EN <-> MR, and closes drawer
     await menuButton.click();
     await expect(drawer).toBeVisible();
+    await expect(page.locator('[data-language-switcher]')).toHaveCount(1);
+    await expect(drawer.locator('[data-language-switcher]')).toHaveCount(1);
     await drawer.getByRole('link', { name: 'मराठी', exact: true }).click();
     await expect(page).toHaveURL(/\/mr\/practice\/civil-law\/$/);
     await expect(drawer).toBeHidden();

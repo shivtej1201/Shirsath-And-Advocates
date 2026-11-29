@@ -252,6 +252,7 @@ export function MobileMenu({
               <LanguageSwitcher
                 locale={locale}
                 label={languageLabel}
+                viewport="mobile"
                 onSwitch={() => setOpenedPath(null)}
               />
             </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import { useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { Locale } from '@/lib/constants';
@@ -9,23 +10,58 @@ interface LanguageSwitcherProps {
   locale: Locale;
   label: string;
   className?: string;
+  viewport?: 'desktop' | 'mobile' | 'all';
   onSwitch?: () => void;
+}
+
+const emptySubscribe = () => () => {};
+
+function subscribeDesktopMedia(callback: () => void) {
+  const mql = window.matchMedia('(min-width: 1024px)');
+  mql.addEventListener('change', callback);
+  return () => mql.removeEventListener('change', callback);
+}
+
+function getDesktopMediaSnapshot() {
+  return window.matchMedia('(min-width: 1024px)').matches;
 }
 
 export function LanguageSwitcher({
   locale,
   label,
   className,
+  viewport = 'all',
   onSwitch,
 }: LanguageSwitcherProps) {
   const pathname = usePathname() || `/${locale}/`;
   const enHref = switchLocaleInPath(pathname, 'en');
   const mrHref = switchLocaleInPath(pathname, 'mr');
 
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktopMedia,
+    getDesktopMediaSnapshot,
+    () => true
+  );
+
+  if (isClient) {
+    if (viewport === 'desktop' && !isDesktop) {
+      return null;
+    }
+    if (viewport === 'mobile' && isDesktop) {
+      return null;
+    }
+  }
+
   return (
     <div
       role="group"
       aria-label={label}
+      data-language-switcher={viewport}
       className={cn(
         'inline-flex items-center border border-charcoal/15 bg-white/55 px-1 text-[11px] font-medium tracking-wider',
         className

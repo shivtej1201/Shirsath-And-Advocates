@@ -33,6 +33,8 @@ test.describe('Header Cleanliness & Floating WhatsApp Accessibility, Safety & Re
       'Shirsath & Associates'
     );
     await expect(page.locator('header img[src*="shirsath-associates-logo"]')).toBeVisible();
+    await expect(page.locator('[data-language-switcher]')).toHaveCount(1);
+    await expect(page.locator('header [data-language-switcher]')).toHaveCount(1);
     await expect(page.locator('header a[href="/mr/"]')).toHaveText('मराठी');
 
     // Bottom-right floating WhatsApp link exists, is fixed bottom-right, accessible, and contextual
@@ -124,10 +126,15 @@ test.describe('Header Cleanliness & Floating WhatsApp Accessibility, Safety & Re
       }
     }
 
-    // Marathi page verification
+    // Mobile header at 390px renders strictly Logo + Menu button without duplicate switcher row below
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/mr/');
     await expect(page.locator('header [data-header-contact]')).toHaveCount(0);
+    await expect(page.locator('header [data-language-switcher]')).toHaveCount(0);
+    const mobileHeaderHeight = await page
+      .locator('header')
+      .evaluate((el) => Math.round(el.getBoundingClientRect().height));
+    expect(mobileHeaderHeight).toBeLessThanOrEqual(84);
     await expect(page.locator('a[data-floating-whatsapp="true"]')).toHaveAttribute(
       'aria-label',
       'शिरसाठ अँड असोसिएट्सशी व्हॉट्सअ‍ॅप संपर्क'
@@ -135,7 +142,7 @@ test.describe('Header Cleanliness & Floating WhatsApp Accessibility, Safety & Re
     await expect(page.locator('footer a[href="/mr/areas/"]')).toHaveText('सेवा क्षेत्रे');
   });
 
-  test('Mobile Floating WhatsApp and clean Header render without overflow or menu collision', async ({
+  test('Mobile Floating WhatsApp and single-row clean Header render without overflow, collision, or duplicate switcher', async ({
     page,
     isMobile,
   }) => {
@@ -146,7 +153,15 @@ test.describe('Header Cleanliness & Floating WhatsApp Accessibility, Safety & Re
     await expect(page.locator('header [data-header-contact]')).toHaveCount(0);
     await expect(page.locator('header a[href^="tel:"]')).toHaveCount(0);
     await expect(page.locator('header a[href*="wa.me"]')).toHaveCount(0);
+    await expect(page.locator('header [data-language-switcher]')).toHaveCount(0);
+    await expect(page.locator('[data-language-switcher]')).toHaveCount(0);
     await expect(page.locator('a[data-floating-whatsapp="true"]')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Open navigation menu' }).click();
+    await expect(page.locator('#mobile-navigation-drawer')).toBeVisible();
+    await expect(page.locator('[data-language-switcher]')).toHaveCount(1);
+    await expect(page.locator('#mobile-navigation-drawer [data-language-switcher]')).toHaveCount(1);
+    await page.keyboard.press('Escape');
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth

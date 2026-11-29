@@ -26,12 +26,12 @@ export function Header({ content }: HeaderProps) {
       </a>
 
       <Container>
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 py-2 sm:min-h-20 sm:flex-nowrap sm:gap-4 sm:py-0">
+        <div className="flex h-20 items-center justify-between gap-3 sm:gap-4">
           <Link
             href={homeHref}
             data-header-brand="true"
             aria-label={brand.name}
-            className="group order-1 flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 sm:flex-initial sm:gap-3.5 focus-visible:outline-2"
+            className="group flex min-h-[44px] min-w-0 items-center gap-2.5 sm:gap-3.5 focus-visible:outline-2"
           >
             <Image
               src="/logo/shirsath-associates-logo.webp"
@@ -46,7 +46,26 @@ export function Header({ content }: HeaderProps) {
             </span>
           </Link>
 
-          <div className="order-2 flex shrink-0 items-center sm:order-4 lg:hidden">
+          <div
+            data-header-inert="true"
+            className="hidden items-center gap-5 lg:flex"
+          >
+            <DesktopNav
+              items={navigation}
+              label={
+                locale === 'mr'
+                  ? `${brand.name} मुख्य नेव्हिगेशन`
+                  : `${brand.name} primary navigation`
+              }
+            />
+            <LanguageSwitcher
+              locale={locale}
+              label={brand.switchLanguageLabel}
+              viewport="desktop"
+            />
+          </div>
+
+          <div className="flex shrink-0 items-center lg:hidden">
             <MobileMenu
               locale={locale}
               navigation={navigation}
@@ -56,23 +75,6 @@ export function Header({ content }: HeaderProps) {
               closeLabel={brand.closeMenuLabel}
               languageLabel={brand.languageLabel}
             />
-          </div>
-
-          <div
-            data-header-inert="true"
-            className="order-3 flex w-full items-center justify-end gap-3 border-t border-charcoal/10 pt-1 sm:order-3 sm:w-auto sm:border-t-0 sm:pt-0 lg:gap-5"
-          >
-            <div className="hidden lg:block">
-              <DesktopNav
-                items={navigation}
-                label={
-                  locale === 'mr'
-                    ? `${brand.name} मुख्य नेव्हिगेशन`
-                    : `${brand.name} primary navigation`
-                }
-              />
-            </div>
-            <LanguageSwitcher locale={locale} label={brand.switchLanguageLabel} />
           </div>
         </div>
       </Container>
