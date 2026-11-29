@@ -119,8 +119,11 @@ describe('US-08 Accessibility & UX static quality invariants', () => {
     expect(mobileMenuSrc).toContain('.inert = true');
     expect(mobileMenuSrc).toContain('[data-header-inert="true"]');
     expect(mobileMenuSrc).toContain('[data-floating-inert="true"]');
+    expect(floatingContactSrc).toContain('aria-label={callAriaLabel}');
     expect(floatingContactSrc).toContain('aria-label={whatsappAriaLabel}');
     expect(floatingContactSrc).toContain('buildContextualWhatsAppHref');
+    expect(floatingContactSrc).toContain('data-floating-controls="true"');
+    expect(floatingContactSrc).toContain('data-floating-call="true"');
     expect(floatingContactSrc).toContain('data-floating-whatsapp="true"');
   });
 });

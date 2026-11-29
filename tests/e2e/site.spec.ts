@@ -96,6 +96,9 @@ test.describe('Shirsath & Associates E2E Flows', () => {
     await expect(page.locator('header [data-direct-connect]')).toHaveCount(0);
     await expect(page.locator('header a[href^="tel:"]')).toHaveCount(0);
     await expect(page.locator('header a[href*="wa.me"]')).toHaveCount(0);
+    await expect(page.locator('[data-floating-controls="true"]')).toHaveCount(1);
+    await expect(page.locator('a[data-floating-call="true"]')).toBeVisible();
+    await expect(page.locator('a[data-floating-call="true"]')).toHaveAttribute('href', 'tel:+917887512383');
     await expect(page.locator('a[data-floating-whatsapp="true"]')).toBeVisible();
     await expect(page.locator('a[data-floating-whatsapp="true"]')).toHaveAttribute(
       'href',
@@ -162,8 +165,12 @@ test.describe('Shirsath & Associates E2E Flows', () => {
             'a[href="/"][data-header-brand="true"] span, a[href="/mr/"][data-header-brand="true"] span'
           );
           const menuBtn = header?.querySelector('button');
+          const floatingGroup = document.querySelector('[data-floating-controls="true"]');
+          const floatingCall = document.querySelector('a[data-floating-call="true"]');
           const floatingWa = document.querySelector('a[data-floating-whatsapp="true"]');
-          const floatingStyle = floatingWa ? getComputedStyle(floatingWa) : null;
+          const floatingStyle = floatingGroup ? getComputedStyle(floatingGroup) : null;
+          const callRect = floatingCall ? floatingCall.getBoundingClientRect() : null;
+          const waRect = floatingWa ? floatingWa.getBoundingClientRect() : null;
 
           return {
             overflow: document.documentElement.scrollWidth > window.innerWidth,
@@ -173,7 +180,9 @@ test.describe('Shirsath & Associates E2E Flows', () => {
               ? header.querySelectorAll('[data-language-switcher], [role="group"]').length
               : 0,
             menuRect: menuBtn ? menuBtn.getBoundingClientRect() : null,
-            floatingRect: floatingWa ? floatingWa.getBoundingClientRect() : null,
+            callRect,
+            floatingRect: waRect,
+            floatingGap: callRect && waRect ? Math.round(waRect.left - callRect.right) : 0,
             floatingPosition: floatingStyle?.position ?? null,
             headerContactCount:
               document.querySelectorAll('header [data-header-contact], header a[href^="tel:"], header a[href*="wa.me"]').length,
@@ -193,8 +202,11 @@ test.describe('Shirsath & Associates E2E Flows', () => {
         expect(headerState.floatingPosition).toBe('fixed');
         expect(headerState.menuRect?.width ?? 0).toBeGreaterThanOrEqual(44);
         expect(headerState.menuRect?.height ?? 0).toBeGreaterThanOrEqual(44);
+        expect(headerState.callRect?.width ?? 0).toBeGreaterThanOrEqual(44);
+        expect(headerState.callRect?.height ?? 0).toBeGreaterThanOrEqual(44);
         expect(headerState.floatingRect?.width ?? 0).toBeGreaterThanOrEqual(44);
         expect(headerState.floatingRect?.height ?? 0).toBeGreaterThanOrEqual(44);
+        expect(headerState.floatingGap).toBeGreaterThanOrEqual(8);
       }
     }
 

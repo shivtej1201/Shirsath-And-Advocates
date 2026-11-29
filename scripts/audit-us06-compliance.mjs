@@ -453,7 +453,9 @@ async function main() {
     const obsoleteHeaderControls = await page
       .locator('[data-direct-connect], header [data-header-contact], header a[href^="tel:"], header a[href*="wa.me"]')
       .count();
+    const callHref = await page.locator('a[data-floating-call="true"]').getAttribute('href');
     const waHref = await page.locator('a[data-floating-whatsapp="true"]').getAttribute('href');
+    const validCall = callHref === 'tel:+917887512383';
     const validWa = Boolean(
       waHref &&
         waHref.startsWith('https://wa.me/917887512383?text=') &&
@@ -463,7 +465,7 @@ async function main() {
       !process.env.NEXT_PUBLIC_VERIFIED_OFFICE_EMAIL &&
       !process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_EMAIL &&
       (await page.locator('header a[href^="mailto:"]').count()) > 0;
-    if (obsoleteHeaderControls > 0 || !validWa || hasUnverifiedEmail) {
+    if (obsoleteHeaderControls > 0 || !validCall || !validWa || hasUnverifiedEmail) {
       findings.push({
         url: '/criminal-lawyers-in-dhule/',
         language: 'en-IN',

@@ -65,7 +65,7 @@ test.describe('US-08 Accessibility & UX Quality Verification', () => {
     await expect(page.locator('#main-content')).toBeFocused();
   });
 
-  test('Floating WhatsApp contact control supports keyboard focus, aria-label, 44px hit target, and passes axe-core without header contact controls', async ({
+  test('Floating Call and WhatsApp controls support independent keyboard focus, aria-labels, 44px hit targets, and pass axe-core without header contact controls', async ({
     page,
     isMobile,
   }) => {
@@ -77,19 +77,30 @@ test.describe('US-08 Accessibility & UX Quality Verification', () => {
     await expect(page.locator('header a[href^="tel:"]')).toHaveCount(0);
     await expect(page.locator('header a[href*="wa.me"]')).toHaveCount(0);
 
+    const callLink = page.getByRole('link', { name: 'Call Shirsath & Associates' });
     const whatsappLink = page.getByRole('link', { name: 'WhatsApp Shirsath & Associates' });
 
+    await expect(callLink).toBeVisible();
     await expect(whatsappLink).toBeVisible();
+
+    await callLink.focus();
+    await expect(callLink).toBeFocused();
+    await expect(callLink).toHaveCSS('outline-style', /solid/);
+
     await whatsappLink.focus();
+    await expect(whatsappLink).toBeFocused();
     await expect(whatsappLink).toHaveCSS('outline-style', /solid/);
 
+    const callBox = await callLink.boundingBox();
     const waBox = await whatsappLink.boundingBox();
+    expect(callBox?.width ?? 0).toBeGreaterThanOrEqual(43.5);
+    expect(callBox?.height ?? 0).toBeGreaterThanOrEqual(43.5);
     expect(waBox?.width ?? 0).toBeGreaterThanOrEqual(43.5);
     expect(waBox?.height ?? 0).toBeGreaterThanOrEqual(43.5);
 
     const surfaceAxe = await new AxeBuilder({ page })
       .include('header')
-      .include('a[data-floating-whatsapp="true"]')
+      .include('[data-floating-controls="true"]')
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
     const blocking = surfaceAxe.violations.filter(

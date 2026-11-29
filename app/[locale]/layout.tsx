@@ -16,7 +16,7 @@ import { isValidLocale } from '@/lib/utils';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { EntryDisclaimerGate } from '@/components/common/EntryDisclaimerGate';
-import { FloatingContact } from '@/components/contact/FloatingContact';
+import { FloatingContactControls } from '@/components/contact/FloatingContact';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -107,9 +107,11 @@ export default async function LocaleLayout({
             {children}
           </main>
           <Footer content={content} />
-          <FloatingContact
+          <FloatingContactControls
             locale={locale}
+            phoneHref={channels.phoneHref}
             whatsappBaseHref={channels.whatsapp.enabled ? channels.whatsapp.href : null}
+            callAriaLabel={content.brand.callAriaLabel}
             whatsappAriaLabel={content.brand.whatsappAriaLabel}
           />
         </EntryDisclaimerGate>

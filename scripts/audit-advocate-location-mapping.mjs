@@ -417,12 +417,17 @@ async function main() {
         failures.push(`HEADER_CONTACT_OR_DIRECT_CONNECT_PRESENT_${dcCount}: ${check.route}`);
         continue;
       }
+      const groupEl = page.locator('[data-floating-controls="true"]');
+      const callEl = page.locator('a[data-floating-call="true"]');
       const waEl = page.locator('a[data-floating-whatsapp="true"]');
+      const callHref = await callEl.getAttribute('href');
       const waHref = await waEl.getAttribute('href');
-      const waPos = await waEl.evaluate((el) => getComputedStyle(el).position);
+      const groupPos = await groupEl.evaluate((el) => getComputedStyle(el).position);
       const emailCount = await page.locator('header a[href^="mailto:"]').count();
-      if (waPos !== 'fixed') {
-        failures.push(`FLOATING_WA_NOT_FIXED (${waPos}): ${check.route}`);
+      if (groupPos !== 'fixed') {
+        failures.push(`FLOATING_GROUP_NOT_FIXED (${groupPos}): ${check.route}`);
+      } else if (callHref !== 'tel:+917887512383') {
+        failures.push(`FLOATING_CALL_HREF_FAIL (${callHref}): ${check.route}`);
       } else if (!waHref || !waHref.startsWith('https://wa.me/917887512383?text=')) {
         failures.push(`FLOATING_WA_HREF_FAIL (${waHref}): ${check.route}`);
       } else {

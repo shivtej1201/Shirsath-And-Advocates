@@ -263,29 +263,36 @@ async function main() {
       criticalFailures.push('CONTACT_FORM_VALIDATION_FOCUS_OR_ARIA_FAILED');
     }
 
-    // Header clean (zero header contact buttons / Direct Connect) + Floating WhatsApp accessible label, focus, and hit target
+    // Header clean (zero header contact buttons / Direct Connect) + Floating Call & WhatsApp accessible labels, focus, and hit targets
     const obsoleteCount = await page
       .locator('[data-direct-connect], header [data-header-contact], header a[href^="tel:"], header a[href*="wa.me"]')
       .count();
-    const floatingWaMetrics = await page.evaluate(() => {
+    const floatingControlsMetrics = await page.evaluate(() => {
+      const group = document.querySelector('[data-floating-controls="true"]');
+      const call = document.querySelector('a[data-floating-call="true"]');
       const wa = document.querySelector('a[data-floating-whatsapp="true"]');
-      const rect = wa?.getBoundingClientRect();
-      const style = wa ? getComputedStyle(wa) : null;
+      const callRect = call?.getBoundingClientRect();
+      const waRect = wa?.getBoundingClientRect();
+      const style = group ? getComputedStyle(group) : null;
       return {
+        hasCall: Boolean(call && call.getAttribute('aria-label')),
         hasWa: Boolean(wa && wa.getAttribute('aria-label')),
         isFixed: style?.position === 'fixed',
-        waOkSize: Boolean(rect && rect.width >= 43.5 && rect.height >= 43.5),
+        callOkSize: Boolean(callRect && callRect.width >= 43.5 && callRect.height >= 43.5),
+        waOkSize: Boolean(waRect && waRect.width >= 43.5 && waRect.height >= 43.5),
       };
     });
     if (
       obsoleteCount > 0 ||
-      !floatingWaMetrics.hasWa ||
-      !floatingWaMetrics.isFixed ||
-      !floatingWaMetrics.waOkSize
+      !floatingControlsMetrics.hasCall ||
+      !floatingControlsMetrics.hasWa ||
+      !floatingControlsMetrics.isFixed ||
+      !floatingControlsMetrics.callOkSize ||
+      !floatingControlsMetrics.waOkSize
     ) {
       counts.high += 1;
       checks.aria.pass = false;
-      criticalFailures.push('FLOATING_WA_A11Y_OR_HEADER_CLEANUP_FAILED');
+      criticalFailures.push('FLOATING_CONTROLS_A11Y_OR_HEADER_CLEANUP_FAILED');
     }
 
     // 4. 200% Zoom reflow check (640px CSS width from 1280px)
