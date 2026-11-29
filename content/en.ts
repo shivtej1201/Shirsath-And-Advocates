@@ -33,6 +33,7 @@ export const en: SiteContent = {
       'Practice covering Dhule, Nandurbar (Khandesh), Nashik, and Pune Districts in Maharashtra.',
     navigationHeading: 'Practice Directory',
     areasServedLinkLabel: 'Areas Served',
+    legalResourcesLinkLabel: 'Legal Resources',
     declarationLinkLabel: 'Declaration',
     disclaimerNote:
       'Informational website presence only; content published here does not constitute legal advice or solicitation.',
@@ -45,6 +46,7 @@ export const en: SiteContent = {
     advocates: 'Advocates',
     practice: 'Practice',
     areasServed: 'Areas Served',
+    legalResources: 'Legal Resources',
     office: 'Office',
     contact: 'Contact',
     declaration: 'Declaration',

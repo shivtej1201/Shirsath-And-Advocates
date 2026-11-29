@@ -7,6 +7,7 @@ import {
 import type { ResolvedDistrict, ServiceLocation } from '@/lib/location-directory';
 import type { PracticeLocationEntry } from '@/lib/practice-directory';
 import type { ServiceLocationMatrixEntry } from '@/lib/service-location-matrix';
+import type { LegalTopicEntry, TopicLocationEntry } from '@/lib/legal-topics';
 import {
   buildAbsoluteCanonicalUrl,
   buildCanonicalEntityModel,
@@ -1038,6 +1039,343 @@ export function buildServiceLocationMatrixEntityGraph(params: {
       ...areaServedPlace,
     },
     serviceNode,
+    legalServiceNode,
+    buildPersonNode(primaryProvider, model),
+  ];
+
+  if (entry.faqs.length > 0) {
+    graph.push({
+      '@context': SCHEMA_CONTEXT,
+      '@type': 'FAQPage',
+      mainEntity: entry.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+
+  graph.push(buildBreadcrumbEntity(breadcrumbs));
+  return graph;
+}
+
+export function buildLegalResourcesHubEntityGraph(params: {
+  locale: Locale;
+  title: string;
+  description: string;
+  topics: LegalTopicEntry[];
+  topicLocations: TopicLocationEntry[];
+  breadcrumbs: BreadcrumbSchemaEntry[];
+}): Record<string, unknown>[] {
+  const { locale, title, description, topics, topicLocations, breadcrumbs } = params;
+  const model = buildCanonicalEntityModel(locale);
+  const subpath = 'legal-resources';
+  const pageUrl = buildAbsoluteCanonicalUrl(
+    locale === 'mr' ? `/mr/${subpath}/` : `/${subpath}/`,
+    model.origin
+  );
+
+  const itemListId = `${pageUrl}#itemlist`;
+
+  const graph: Record<string, unknown>[] = [
+    buildWebPageEntity(
+      {
+        locale,
+        subpath,
+        title,
+        description,
+        aboutId: model.organization.id,
+        mainEntityId: itemListId,
+        hasBreadcrumb: true,
+      },
+      model
+    ),
+    {
+      '@context': SCHEMA_CONTEXT,
+      '@type': 'ItemList',
+      '@id': itemListId,
+      name: title,
+      numberOfItems: topics.length + topicLocations.length,
+      itemListElement: [
+        ...topics.map((topic, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: topic.title,
+          url: buildAbsoluteCanonicalUrl(topic.href, model.origin),
+        })),
+        ...topicLocations.map((tl, index) => ({
+          '@type': 'ListItem',
+          position: topics.length + index + 1,
+          name: tl.h1,
+          url: buildAbsoluteCanonicalUrl(tl.href, model.origin),
+        })),
+      ],
+    },
+    buildBreadcrumbEntity(breadcrumbs),
+  ];
+
+  return graph;
+}
+
+export function buildLegalTopicEntityGraph(params: {
+  locale: Locale;
+  entry: LegalTopicEntry;
+  breadcrumbs: BreadcrumbSchemaEntry[];
+}): Record<string, unknown>[] {
+  const { locale, entry, breadcrumbs } = params;
+  const model = buildCanonicalEntityModel(locale);
+  const path = locale === 'mr' ? `/mr/${entry.subpath}/` : `/${entry.subpath}/`;
+  const pageUrl = buildAbsoluteCanonicalUrl(path, model.origin);
+
+  if (!entry.isIndexable) {
+    return [
+      buildWebPageEntity(
+        {
+          locale,
+          subpath: entry.subpath,
+          title: entry.seoTitle,
+          description: entry.seoDescription,
+          aboutId: model.organization.id,
+          hasBreadcrumb: true,
+        },
+        model
+      ),
+      buildBreadcrumbEntity(breadcrumbs),
+    ];
+  }
+
+  const serviceId = model.ids.service(pageUrl);
+  const legalServiceId = model.ids.districtLegalService(pageUrl);
+  const coveredDistrictSlugs = Array.from(
+    new Set(entry.featuredLocations.map((loc) => loc.districtId))
+  );
+  const verifiedLocations = model.verifiedLocations.filter((loc) =>
+    coveredDistrictSlugs.includes(loc.slug)
+  );
+  const activeAreas =
+    verifiedLocations.length > 0 ? verifiedLocations : model.verifiedLocations;
+
+  const verifiedProviders = resolveMemberProviders(
+    model,
+    entry.assignedAdvocates.map((adv) => adv.advocateId)
+  );
+
+  const areaServedValue =
+    activeAreas.length === 1
+      ? buildAreaServedRef(activeAreas[0], locale)
+      : activeAreas.map((loc) => buildAreaServedRef(loc, locale));
+
+  const providerRefs = verifiedProviders.map((member) => ({
+    '@type': 'Person',
+    '@id': member.id,
+    name: member.name,
+    url: member.url,
+  }));
+
+  const availableChannel: Record<string, unknown> = {
+    '@type': 'ServiceChannel',
+    serviceUrl: model.contact.contactPageUrl,
+    availableLanguage: ['English', 'Marathi'],
+    hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
+  };
+  if (model.contact.telephone) {
+    availableChannel.servicePhone = {
+      '@type': 'ContactPoint',
+      telephone: model.contact.telephone,
+      contactType: 'enquiries',
+      availableLanguage: ['English', 'Marathi'],
+    };
+  }
+
+  const graph: Record<string, unknown>[] = [
+    buildWebPageEntity(
+      {
+        locale,
+        subpath: entry.subpath,
+        title: entry.seoTitle,
+        description: entry.seoDescription,
+        aboutIds: [serviceId, model.organization.id],
+        mainEntityId: serviceId,
+        hasBreadcrumb: true,
+      },
+      model
+    ),
+    {
+      '@context': SCHEMA_CONTEXT,
+      '@type': 'Service',
+      '@id': serviceId,
+      name: `${entry.title} — ${entry.practiceTitle}`,
+      serviceType: entry.practiceTitle,
+      description: entry.seoDescription,
+      url: pageUrl,
+      inLanguage: LOCALE_HTML_LANG[locale],
+      areaServed: areaServedValue,
+      provider: providerRefs.length === 1 ? providerRefs[0] : providerRefs,
+      availableChannel,
+    },
+    {
+      '@context': SCHEMA_CONTEXT,
+      '@type': 'LegalService',
+      '@id': legalServiceId,
+      name: `${model.organization.name} — ${entry.title}`,
+      description: entry.seoDescription,
+      url: pageUrl,
+      inLanguage: LOCALE_HTML_LANG[locale],
+      serviceType: entry.practiceTitle,
+      address: buildPostalAddress(model),
+      openingHoursSpecification: [VERIFIED_OFFICE_HOURS_SPEC],
+      areaServed: areaServedValue,
+      parentOrganization: {
+        '@type': 'Organization',
+        '@id': model.organization.id,
+        name: model.organization.name,
+      },
+      provider: providerRefs,
+      availableChannel,
+    },
+  ];
+
+  if (entry.faqs.length > 0) {
+    graph.push({
+      '@context': SCHEMA_CONTEXT,
+      '@type': 'FAQPage',
+      mainEntity: entry.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+
+  graph.push(buildBreadcrumbEntity(breadcrumbs));
+  return graph;
+}
+
+export function buildTopicLocationEntityGraph(params: {
+  locale: Locale;
+  entry: TopicLocationEntry;
+  breadcrumbs: BreadcrumbSchemaEntry[];
+}): Record<string, unknown>[] {
+  const { locale, entry, breadcrumbs } = params;
+  const model = buildCanonicalEntityModel(locale);
+  const path = locale === 'mr' ? `/mr/${entry.subpath}/` : `/${entry.subpath}/`;
+  const pageUrl = buildAbsoluteCanonicalUrl(path, model.origin);
+
+  if (!entry.isIndexable) {
+    return [
+      buildWebPageEntity(
+        {
+          locale,
+          subpath: entry.subpath,
+          title: entry.seoTitle,
+          description: entry.seoDescription,
+          aboutId: model.organization.id,
+          hasBreadcrumb: true,
+        },
+        model
+      ),
+      buildBreadcrumbEntity(breadcrumbs),
+    ];
+  }
+
+  const placeNodeId = `${model.origin}/#place-${entry.districtSlug}-${entry.locationSlug}`;
+  const serviceId = model.ids.service(pageUrl);
+  const legalServiceId = model.ids.districtLegalService(pageUrl);
+  const verifiedProviders = resolveMemberProviders(model, [entry.advocateId]);
+  const primaryProvider = verifiedProviders[0] ?? model.person;
+
+  const areaServedPlace = {
+    '@id': placeNodeId,
+    ...buildVerifiedPlaceHierarchy({
+      name: entry.locationName,
+      containedDistrictName: entry.districtName,
+      stateName: locale === 'mr' ? SITE_CONFIG.regionMr : SITE_CONFIG.region,
+      countryName: SITE_CONFIG.country,
+    }),
+  };
+
+  const providerRef = {
+    '@type': 'Person',
+    '@id': primaryProvider.id,
+    name: primaryProvider.name,
+    url: primaryProvider.url,
+  };
+
+  const availableChannel: Record<string, unknown> = {
+    '@type': 'ServiceChannel',
+    serviceUrl: model.contact.contactPageUrl,
+    availableLanguage: ['English', 'Marathi'],
+    hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
+  };
+  if (model.contact.telephone) {
+    availableChannel.servicePhone = {
+      '@type': 'ContactPoint',
+      telephone: model.contact.telephone,
+      contactType: 'enquiries',
+      availableLanguage: ['English', 'Marathi'],
+    };
+  }
+
+  const legalServiceNode: Record<string, unknown> = {
+    '@context': SCHEMA_CONTEXT,
+    '@type': 'LegalService',
+    '@id': legalServiceId,
+    name: `${model.organization.name} — ${entry.h1}`,
+    description: entry.seoDescription,
+    url: pageUrl,
+    inLanguage: LOCALE_HTML_LANG[locale],
+    serviceType: entry.practiceTitle,
+    address: buildPostalAddress(model),
+    openingHoursSpecification: [VERIFIED_OFFICE_HOURS_SPEC],
+    areaServed: areaServedPlace,
+    parentOrganization: {
+      '@type': 'Organization',
+      '@id': model.organization.id,
+      name: model.organization.name,
+    },
+    provider: [providerRef],
+    availableChannel,
+  };
+  if (model.contact.telephone) {
+    legalServiceNode.telephone = model.contact.telephone;
+  }
+
+  const graph: Record<string, unknown>[] = [
+    buildWebPageEntity(
+      {
+        locale,
+        subpath: entry.subpath,
+        title: entry.seoTitle,
+        description: entry.seoDescription,
+        aboutIds: [serviceId, placeNodeId],
+        mainEntityId: serviceId,
+        hasBreadcrumb: true,
+      },
+      model
+    ),
+    {
+      '@context': SCHEMA_CONTEXT,
+      ...areaServedPlace,
+    },
+    {
+      '@context': SCHEMA_CONTEXT,
+      '@type': 'Service',
+      '@id': serviceId,
+      name: entry.h1,
+      serviceType: entry.practiceTitle,
+      description: entry.seoDescription,
+      url: pageUrl,
+      inLanguage: LOCALE_HTML_LANG[locale],
+      areaServed: areaServedPlace,
+      provider: providerRef,
+      availableChannel,
+    },
     legalServiceNode,
     buildPersonNode(primaryProvider, model),
   ];

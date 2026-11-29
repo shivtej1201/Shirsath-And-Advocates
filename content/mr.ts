@@ -32,6 +32,7 @@ export const mr: SiteContent = {
     practiceSummary: 'महाराष्ट्रातील धुळे, नंदुरबार (खान्देश), नाशिक आणि पुणे जिल्ह्यांसाठी विधी सेवा.',
     navigationHeading: 'संस्था निर्देशिका',
     areasServedLinkLabel: 'सेवा क्षेत्रे',
+    legalResourcesLinkLabel: 'विधी माहिती केंद्र',
     declarationLinkLabel: 'व्यावसायिक घोषणा',
     disclaimerNote:
       'ही वेबसाइट केवळ माहितीपर उद्देशासाठी आहे; यात कोणतीही जाहिरात, कामाची विनंती किंवा वकील-पक्षकार संबंध समाविष्ट नाही.',
@@ -44,6 +45,7 @@ export const mr: SiteContent = {
     advocates: 'अधिवक्ते',
     practice: 'कार्यक्षेत्रे',
     areasServed: 'सेवा क्षेत्रे',
+    legalResources: 'विधी माहिती केंद्र',
     office: 'कार्यालय',
     contact: 'संपर्क',
     declaration: 'व्यावसायिक घोषणा',

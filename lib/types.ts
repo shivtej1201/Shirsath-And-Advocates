@@ -181,6 +181,7 @@ export interface SiteContent {
     practiceSummary: string;
     navigationHeading: string;
     areasServedLinkLabel: string;
+    legalResourcesLinkLabel?: string;
     declarationLinkLabel: string;
     disclaimerNote: string;
     copyrightOwner: string;
@@ -192,6 +193,7 @@ export interface SiteContent {
     advocates: string;
     practice: string;
     areasServed: string;
+    legalResources?: string;
     office: string;
     contact: string;
     declaration: string;

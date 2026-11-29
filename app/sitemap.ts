@@ -2,6 +2,10 @@ import type { MetadataRoute } from 'next';
 import { LOCALES, PRACTICE_SLUGS, STATIC_PAGE_PATHS, getSiteUrl } from '@/lib/constants';
 import { getPublishedTeamMembers } from '@/lib/advocate-directory';
 import { getPublishedDistricts, getPublishedServiceLocations } from '@/lib/location-directory';
+import {
+  getIndexableLegalTopics,
+  getIndexableTopicLocationEntries,
+} from '@/lib/legal-topics';
 import { getIndexablePracticeLocationEntries } from '@/lib/practice-directory';
 import { getIndexableServiceLocationMatrixEntries } from '@/lib/service-location-matrix';
 import { localizedPath } from '@/lib/utils';
@@ -97,6 +101,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
       continue;
     }
     pushBilingualPair(matrixEntry.subpath, 'monthly', 0.85);
+  }
+
+  // Legal Resources Hub + Approved Bilingual Legal Topics + Selective Topic x Location Pages
+  pushBilingualPair('legal-resources', 'monthly', 0.85);
+
+  for (const topic of getIndexableLegalTopics('en')) {
+    if (!topic.isIndexable) {
+      continue;
+    }
+    pushBilingualPair(topic.subpath, 'monthly', 0.8);
+  }
+
+  for (const topicLoc of getIndexableTopicLocationEntries('en')) {
+    if (!topicLoc.isIndexable) {
+      continue;
+    }
+    pushBilingualPair(topicLoc.subpath, 'monthly', 0.8);
   }
 
   return entries;

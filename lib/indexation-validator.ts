@@ -14,7 +14,8 @@ export type IndexationState =
   | 'APPROVED'
   | 'PUBLISHED'
   | 'VERIFIED'
-  | 'INDEXABLE';
+  | 'INDEXABLE'
+  | 'WITHHELD';
 
 export interface LocationCoverageApproval {
   district: DistrictSlug;
@@ -966,7 +967,8 @@ export function evaluateServiceLocationMatrixIndexability(params: {
   }
 
   const uniqueReasons = Array.from(new Set(reasons));
-  const published = editorial === 'published' && approvedForPublication;
+  const withheld = Boolean(override?.reason?.includes('withheld')) && !explicitlyApprovedForIndexing;
+  const published = !withheld && editorial === 'published' && approvedForPublication;
   const verified =
     published &&
     explicitlyVerified &&
@@ -982,6 +984,118 @@ export function evaluateServiceLocationMatrixIndexability(params: {
     verified,
     indexable,
     activeServiceClaim: indexable && verified,
+    indexationState: withheld ? 'WITHHELD' : indexationState,
+    httpBehavior: withheld ? '404_NOT_FOUND' : indexable ? '200_INDEXABLE' : '200_NOINDEX',
+    reasons: uniqueReasons,
+  };
+}
+
+export interface LegalTopicEvaluation {
+  applicable: boolean;
+  generated: boolean;
+  published: boolean;
+  verified: boolean;
+  indexable: boolean;
+  indexationState: IndexationState;
+  httpBehavior: RouteHttpBehavior;
+  reasons: string[];
+}
+
+export function evaluateLegalTopicIndexability(params: {
+  topicSlug: string;
+  practiceSlug: PracticeSlug;
+  hasPracticeScope: boolean;
+  withheldReason?: string | null;
+  editorialStatus: EditorialStatus;
+  verified: boolean;
+  approvedForPublication: boolean;
+  approvedForIndexing: boolean;
+  hasEnContent: boolean;
+  hasMrContent: boolean;
+  enProse: string;
+  mrProse: string;
+  fingerprintResult?: FingerprintSimilarityResult;
+}): LegalTopicEvaluation {
+  const {
+    practiceSlug,
+    hasPracticeScope,
+    withheldReason,
+    editorialStatus,
+    verified,
+    approvedForPublication,
+    approvedForIndexing,
+    hasEnContent,
+    hasMrContent,
+    enProse,
+    mrProse,
+    fingerprintResult,
+  } = params;
+
+  const reasons: string[] = [];
+
+  if (!PRACTICE_SLUGS.includes(practiceSlug) || !hasPracticeScope) {
+    reasons.push('unsupported_practice_scope');
+  }
+  if (withheldReason) {
+    reasons.push(withheldReason);
+    return {
+      applicable: false,
+      generated: false,
+      published: false,
+      verified: false,
+      indexable: false,
+      indexationState: 'WITHHELD',
+      httpBehavior: '404_NOT_FOUND',
+      reasons,
+    };
+  }
+  if (!hasEnContent || !hasMrContent) {
+    reasons.push('missing_bilingual_parity');
+  }
+  if (
+    PROHIBITED_SEO_PATTERNS.some((p) => p.test(enProse)) ||
+    PROHIBITED_SEO_PATTERNS.some((p) => p.test(mrProse))
+  ) {
+    reasons.push('prohibited_claims');
+  }
+  if (computeWordCount(enProse) < 180 || computeWordCount(mrProse) < 140) {
+    reasons.push('thin_content');
+  }
+  if (fingerprintResult && !fingerprintResult.isUnique) {
+    reasons.push('duplicate_doorway_fingerprint');
+  }
+
+  let indexationState: IndexationState = 'DRAFT';
+  if (editorialStatus === 'draft') {
+    reasons.push('editorial_status_draft');
+    indexationState = 'DRAFT';
+  } else if (editorialStatus === 'pending_review') {
+    reasons.push('editorial_status_pending_review');
+    indexationState = 'PENDING_REVIEW';
+  } else if (editorialStatus === 'approved' || !approvedForPublication) {
+    reasons.push('not_approved_for_publication');
+    indexationState = 'APPROVED';
+  } else if (!verified) {
+    reasons.push('pending_verification');
+    indexationState = 'PUBLISHED';
+  } else if (!approvedForIndexing || reasons.length > 0) {
+    if (!approvedForIndexing) reasons.push('not_approved_for_indexing');
+    indexationState = 'VERIFIED';
+  } else {
+    indexationState = 'INDEXABLE';
+  }
+
+  const uniqueReasons = Array.from(new Set(reasons));
+  const published = editorialStatus === 'published' && approvedForPublication;
+  const isVerified = published && verified;
+  const indexable = indexationState === 'INDEXABLE' && uniqueReasons.length === 0;
+
+  return {
+    applicable: true,
+    generated: true,
+    published,
+    verified: isVerified,
+    indexable,
     indexationState,
     httpBehavior: indexable ? '200_INDEXABLE' : '200_NOINDEX',
     reasons: uniqueReasons,

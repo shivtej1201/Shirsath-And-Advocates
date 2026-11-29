@@ -20,6 +20,10 @@ import {
   getAllPracticeLocationSlugs,
   getPracticeLocationEntry,
 } from '@/lib/practice-directory';
+import {
+  getIndexableLegalTopics,
+  getIndexableTopicLocationEntries,
+} from '@/lib/legal-topics';
 import { getAllServiceLocationMatrixEntries } from '@/lib/service-location-matrix';
 import { localizedPath } from '@/lib/utils';
 
@@ -31,6 +35,7 @@ export type InventoryStatus =
   | 'PUBLISHED'
   | 'VERIFIED'
   | 'INDEXABLE'
+  | 'WITHHELD'
   | 'BLOCKED'
   | 'NOT_REQUIRED';
 
@@ -45,6 +50,9 @@ export type InventoryPageType =
   | 'Location Page'
   | 'Practice × District'
   | 'Service × Location'
+  | 'Legal Resource Hub'
+  | 'Legal Topic'
+  | 'Topic × Location'
   | 'Legacy Redirect'
   | 'System / API'
   | 'Legal / Utility';
@@ -374,6 +382,70 @@ export function getMasterPageInventory(): MasterPageInventoryEntry[] {
         : 'WebPage, BreadcrumbList',
       status: entry.indexationState,
       httpStatusExpected: entry.excluded ? 404 : 200,
+    });
+  });
+
+  entries.push({
+    id: 'RES-HUB-01',
+    page: 'Legal Resources & Practice Guides Hub',
+    enRoute: localizedPath('en', 'legal-resources'),
+    mrRoute: localizedPath('mr', 'legal-resources'),
+    type: 'Legal Resource Hub',
+    required: true,
+    exists: true,
+    contentStatus: 'COMPLETE_EN_MR',
+    approved: true,
+    published: true,
+    indexable: true,
+    inSitemap: true,
+    schemaSummary: 'WebPage, ItemList, BreadcrumbList',
+    status: 'INDEXABLE',
+    httpStatusExpected: 200,
+  });
+
+  const indexableTopics = getIndexableLegalTopics('en');
+  indexableTopics.forEach((topic, index) => {
+    entries.push({
+      id: `TOPIC-${String(index + 1).padStart(2, '0')}`,
+      page: `Legal Topic: ${topic.title}`,
+      enRoute: topic.enHref,
+      mrRoute: topic.mrHref,
+      type: 'Legal Topic',
+      required: true,
+      exists: true,
+      contentStatus: 'COMPLETE_EN_MR',
+      approved: topic.isIndexable,
+      published: topic.published,
+      indexable: topic.isIndexable,
+      inSitemap: topic.isIndexable,
+      schemaSummary: topic.isIndexable
+        ? 'WebPage, BreadcrumbList, Service, LegalService, FAQPage'
+        : 'WebPage, BreadcrumbList',
+      status: topic.indexationState,
+      httpStatusExpected: topic.httpBehavior === '404_NOT_FOUND' ? 404 : 200,
+    });
+  });
+
+  const indexableTopicLocations = getIndexableTopicLocationEntries('en');
+  indexableTopicLocations.forEach((tl, index) => {
+    entries.push({
+      id: `TOPLOC-${String(index + 1).padStart(2, '0')}`,
+      page: `Selective Guide: ${tl.h1}`,
+      enRoute: tl.enHref,
+      mrRoute: tl.mrHref,
+      type: 'Topic × Location',
+      required: true,
+      exists: true,
+      contentStatus: 'COMPLETE_EN_MR',
+      approved: tl.isIndexable,
+      published: tl.published,
+      indexable: tl.isIndexable,
+      inSitemap: tl.isIndexable,
+      schemaSummary: tl.isIndexable
+        ? 'WebPage, BreadcrumbList, Service, AdministrativeArea, LegalService, Person, FAQPage'
+        : 'WebPage, BreadcrumbList',
+      status: tl.indexationState,
+      httpStatusExpected: tl.httpBehavior === '404_NOT_FOUND' ? 404 : 200,
     });
   });
 
