@@ -103,6 +103,35 @@ function normalizePath(p) {
   return cleaned.endsWith('/') ? cleaned : `${cleaned}/`;
 }
 
+function buildShingles(text, size = 4) {
+  const words = text
+    .toLowerCase()
+    .replace(/[^a-z0-9\u0900-\u097f]+/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  const set = new Set();
+  if (words.length < size) {
+    if (words.length > 0) set.add(words.join(' '));
+    return { wordCount: words.length, shingles: set };
+  }
+  for (let i = 0; i <= words.length - size; i += 1) {
+    set.add(words.slice(i, i + size).join(' '));
+  }
+  return { wordCount: words.length, shingles: set };
+}
+
+function jaccardSimilarity(a, b) {
+  if (a.size === 0 || b.size === 0) return 0;
+  let inter = 0;
+  const [small, large] = a.size <= b.size ? [a, b] : [b, a];
+  for (const item of small) {
+    if (large.has(item)) inter += 1;
+  }
+  const union = a.size + b.size - inter;
+  return union === 0 ? 0 : inter / union;
+}
+
 async function main() {
   const matrix = JSON.parse(
     fs.readFileSync(path.join(process.cwd(), 'content', 'approval-matrix.json'), 'utf8')
@@ -187,6 +216,14 @@ async function main() {
     let enVerified = 0;
     let mrVerified = 0;
     let advocateLeakCount = 0;
+    let missingSectionsCount = 0;
+    let parentPracticeLinksVerified = 0;
+    let parentLocationLinksVerified = 0;
+    const coverageByDistrict = { dhule: 0, nandurbar: 0, nashik: 0, pune: 0 };
+    const coverageByService = {};
+    const coverageByAdvocate = { chandan: 0, himanshu: 0, yugandhara: 0 };
+    const enFingerprints = [];
+    const mrFingerprints = [];
 
     // 4-worker parallel pool across all 468 Service x Location pages
     const WORKER_COUNT = 4;
@@ -231,6 +268,10 @@ async function main() {
           h1Count: document.querySelectorAll('h1').length,
           h1: (document.querySelector('h1')?.textContent || '').trim(),
           mainText: (document.querySelector('main')?.innerText || '').trim(),
+          proseText: Array.from(document.querySelectorAll('main article p, main article li'))
+            .map((el) => (el.textContent || '').trim())
+            .join(' '),
+          articleCount: document.querySelectorAll('main article').length,
           breadcrumbsCount: document.querySelectorAll('main nav ol li').length,
           advLinks: Array.from(document.querySelectorAll('main a[href*="/advocates/"]'))
             .map((a) => a.getAttribute('href') || '')
@@ -308,6 +349,36 @@ async function main() {
         if (snap.breadcrumbsCount !== 4) {
           criticalFailures.push(`BREADCRUMB_COUNT_${snap.breadcrumbsCount}: ${current.path}`);
         }
+        if (snap.articleCount < 7) {
+          missingSectionsCount += 1;
+          criticalFailures.push(`MISSING_REQUIRED_SECTIONS (${snap.articleCount}): ${current.path}`);
+        }
+
+        const expectedParentPractice = `${isMr ? '/mr' : ''}/practice/${current.serviceSlug}/`;
+        const expectedParentLocation = `${isMr ? '/mr' : ''}/areas-served/${current.districtSlug}/${current.locationSlug}/`;
+        const linkSet = new Set(snap.internalLinks.map((h) => normalizePath(h)));
+        if (linkSet.has(expectedParentPractice)) parentPracticeLinksVerified += 1;
+        else criticalFailures.push(`MISSING_PARENT_PRACTICE_LINK: ${current.path}`);
+        if (linkSet.has(expectedParentLocation)) parentLocationLinksVerified += 1;
+        else criticalFailures.push(`MISSING_PARENT_LOCATION_LINK: ${current.path}`);
+
+        const proseInfo = buildShingles(snap.proseText, 4);
+        const fullInfo = buildShingles(snap.mainText, 4);
+        (isMr ? mrFingerprints : enFingerprints).push({
+          path: current.path,
+          proseWords: proseInfo.wordCount,
+          proseShingles: proseInfo.shingles,
+          fullWords: fullInfo.wordCount,
+          fullShingles: fullInfo.shingles,
+        });
+
+        coverageByDistrict[current.districtSlug] =
+          (coverageByDistrict[current.districtSlug] || 0) + 1;
+        coverageByService[current.serviceSlug] =
+          (coverageByService[current.serviceSlug] || 0) + 1;
+        if (current.districtSlug === 'nashik') coverageByAdvocate.himanshu += 1;
+        else if (current.districtSlug === 'pune') coverageByAdvocate.yugandhara += 1;
+        else coverageByAdvocate.chandan += 1;
         if (!process.env.NEXT_PUBLIC_VERIFIED_OFFICE_EMAIL && snap.mailtoCount > 0) {
           criticalFailures.push(`UNVERIFIED_MAILTO_LEAK: ${current.path}`);
         }
@@ -341,6 +412,46 @@ async function main() {
     if (enH1s.size !== 234 || mrH1s.size !== 234) {
       criticalFailures.push(`DUPLICATE_H1S_DETECTED (en=${enH1s.size}, mr=${mrH1s.size})`);
     }
+
+    // Intra-locale anti-doorway fingerprint & thin-content evaluation across all live pages
+    const govThresholds = matrix.serviceLocationGovernance?.thresholds ?? {};
+    const maxAllowedProse = govThresholds.maxProseSimilarity ?? 0.62;
+    const maxAllowedFull = govThresholds.maxFullSimilarity ?? 0.65;
+    let duplicateFingerprintCount = 0;
+    let thinContentCount = 0;
+
+    function measureLocaleFingerprints(list, minWords) {
+      let maxProse = 0;
+      let maxFull = 0;
+      let minObservedWords = list.length > 0 ? Infinity : 0;
+      for (let i = 0; i < list.length; i += 1) {
+        if (list[i].proseWords < minObservedWords) minObservedWords = list[i].proseWords;
+        if (list[i].proseWords < minWords) {
+          thinContentCount += 1;
+          criticalFailures.push(`THIN_CONTENT (${list[i].proseWords}w < ${minWords}w): ${list[i].path}`);
+        }
+        for (let j = i + 1; j < list.length; j += 1) {
+          const pSim = jaccardSimilarity(list[i].proseShingles, list[j].proseShingles);
+          const fSim = jaccardSimilarity(list[i].fullShingles, list[j].fullShingles);
+          if (pSim > maxProse) maxProse = pSim;
+          if (fSim > maxFull) maxFull = fSim;
+          if (pSim > maxAllowedProse || fSim > maxAllowedFull) {
+            duplicateFingerprintCount += 1;
+            criticalFailures.push(
+              `HIGH_SIMILARITY (prose=${pSim.toFixed(3)}, full=${fSim.toFixed(3)}): ${list[i].path} vs ${list[j].path}`
+            );
+          }
+        }
+      }
+      return {
+        maxProse: Number(maxProse.toFixed(4)),
+        maxFull: Number(maxFull.toFixed(4)),
+        minObservedWords,
+      };
+    }
+
+    const enSimStats = measureLocaleFingerprints(enFingerprints, govThresholds.minEnWords ?? 220);
+    const mrSimStats = measureLocaleFingerprints(mrFingerprints, govThresholds.minMrWords ?? 180);
 
     // Check internal links from main across all 468 pages resolve HTTP 200
     let brokenLinksCount = 0;
@@ -462,22 +573,44 @@ async function main() {
     await ctx.close();
     await browser.close();
 
+    const theoreticalCombinations = PRACTICE_SLUGS.length * locationDistrictMap.size * 2;
+    const totalServiceLocationPages = enVerified + mrVerified;
     const report = {
       status: criticalFailures.length === 0 ? 'PASS' : 'FAIL',
       totalServices: PRACTICE_SLUGS.length,
       totalLocations: locationDistrictMap.size,
-      totalCombinations: PRACTICE_SLUGS.length * locationDistrictMap.size,
-      excludedCombinations: 0,
+      theoreticalPairs: PRACTICE_SLUGS.length * locationDistrictMap.size,
+      theoreticalCombinations,
+      applicableCombinations: expectedRoutes.length,
+      generatedCount: expectedRoutes.length,
+      publishedCount: totalServiceLocationPages,
+      verifiedCount: totalServiceLocationPages,
+      indexableCount: totalServiceLocationPages,
+      withheldCount: theoreticalCombinations - totalServiceLocationPages,
       enPagesVerified: enVerified,
       mrPagesVerified: mrVerified,
-      totalServiceLocationPages: enVerified + mrVerified,
+      totalServiceLocationPages,
       totalSitemapUrls: sitemapLocs.length,
+      coverageByDistrict,
+      coverageByService,
+      coverageByAdvocate,
       uniqueTitlesEn: enTitles.size,
       uniqueTitlesMr: mrTitles.size,
       uniqueDescriptionsEn: enDescriptions.size,
       uniqueDescriptionsMr: mrDescriptions.size,
       uniqueH1sEn: enH1s.size,
       uniqueH1sMr: mrH1s.size,
+      minWordCountEn: enSimStats.minObservedWords,
+      minWordCountMr: mrSimStats.minObservedWords,
+      maxProseSimilarityEn: enSimStats.maxProse,
+      maxProseSimilarityMr: mrSimStats.maxProse,
+      maxFullSimilarityEn: enSimStats.maxFull,
+      maxFullSimilarityMr: mrSimStats.maxFull,
+      duplicateFingerprintCount,
+      thinContentCount,
+      missingSectionsCount,
+      parentPracticeLinksVerified,
+      parentLocationLinksVerified,
       orphanCount,
       advocateLeakCount,
       internalLinksVerified: collectedInternalLinks.size,

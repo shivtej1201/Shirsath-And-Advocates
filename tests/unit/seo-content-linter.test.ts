@@ -481,6 +481,7 @@ describe('seo-content-linter configurable rule engine', () => {
             entry.forumParagraph,
             ...entry.recordsItems,
             entry.recordsNote,
+            ...entry.practicalConsiderations,
             entry.advocateRoleParagraph,
             entry.officeRelationNote,
             ...entry.faqs.flatMap((faq) => [faq.question, faq.answer]),

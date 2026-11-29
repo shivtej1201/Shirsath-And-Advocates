@@ -5,11 +5,16 @@ import { PRACTICE_SLUGS } from '@/lib/constants';
 import { resolveContactContext } from '@/lib/contact-directory';
 import { validatePageEntityConsistency } from '@/lib/entities/entity-consistency';
 import { buildServiceLocationMatrixEntityGraph } from '@/lib/entities/entity-jsonld';
+import {
+  evaluateMatrixContentSimilarity,
+  evaluateServiceLocationMatrixIndexability,
+} from '@/lib/indexation-validator';
 import { getAllServiceLocations, type DistrictSlug } from '@/lib/location-directory';
 import {
   getAllServiceLocationMatrixEntries,
   getIndexableServiceLocationMatrixEntries,
   getMatrixExclusionSummary,
+  getMatrixGovernanceReport,
   getServiceLocationEntriesForAdvocate,
   getServiceLocationEntriesForDistrict,
   getServiceLocationEntriesForLocation,
@@ -237,5 +242,118 @@ describe('Service × Location Matrix Architecture & Data Integrity', () => {
     const msgMr = buildWhatsAppPrefillMessage('mr', '/mr/practice/family-law/nashik/');
     expect(msgMr).toContain('नाशिक');
     expect(msgMr).toContain('कौटुंबिक कायदा');
+  });
+
+  it('enforces Phase 18 6-stage governance lifecycle, anti-doorway fingerprint threshold, and schema gating when withheld', () => {
+    const govReport = getMatrixGovernanceReport();
+    expect(govReport.totalServices).toBe(6);
+    expect(govReport.totalLocations).toBe(39);
+    expect(govReport.theoreticalPairs).toBe(234);
+    expect(govReport.theoreticalCombinations).toBe(468);
+    expect(govReport.applicableCombinations).toBe(468);
+    expect(govReport.generated).toBe(468);
+    expect(govReport.published).toBe(468);
+    expect(govReport.verified).toBe(468);
+    expect(govReport.indexable).toBe(468);
+    expect(govReport.withheld).toBe(0);
+    expect(govReport.maxProseSimilarityEn).toBeLessThanOrEqual(0.62);
+    expect(govReport.maxProseSimilarityMr).toBeLessThanOrEqual(0.62);
+    expect(govReport.maxFullSimilarityEn).toBeLessThanOrEqual(0.65);
+    expect(govReport.maxFullSimilarityMr).toBeLessThanOrEqual(0.65);
+
+    const sample = getServiceLocationMatrixEntry('en', 'civil-law', 'pune')!;
+    const approvedRecord = {
+      service: 'civil-law' as const,
+      editorialStatus: 'published' as const,
+      verified: true,
+      approvedForPublication: true,
+      approvedForIndexing: true,
+      approvedDistricts: ['dhule', 'nashik', 'pune', 'nandurbar'] as const,
+    };
+
+    // Walk all 5 non-indexable lifecycle states -> strictly NOINDEX & inactive Service claims
+    for (const [status, extra] of [
+      ['DRAFT', { editorialStatus: 'draft' as const, verified: false, approvedForPublication: false, approvedForIndexing: false }],
+      ['PENDING_REVIEW', { editorialStatus: 'pending_review' as const, verified: false, approvedForPublication: false, approvedForIndexing: false }],
+      ['APPROVED', { editorialStatus: 'approved' as const, verified: false, approvedForPublication: false, approvedForIndexing: false }],
+      ['PUBLISHED', { editorialStatus: 'published' as const, verified: false, approvedForPublication: true, approvedForIndexing: false }],
+      ['VERIFIED', { editorialStatus: 'published' as const, verified: true, approvedForPublication: true, approvedForIndexing: false }],
+    ] as const) {
+      const ev = evaluateServiceLocationMatrixIndexability({
+        serviceSlug: 'civil-law',
+        districtSlug: 'pune',
+        locationSlug: 'pune',
+        locale: 'en',
+        isParentLocationIndexable: true,
+        hasAdvocateCoverage: true,
+        serviceApproval: { ...approvedRecord, approvedDistricts: [...approvedRecord.approvedDistricts] },
+        override: { service: 'civil-law', location: 'pune', ...extra },
+        proseText: sample.proseFingerprintText,
+        fullText: sample.fullFingerprintText,
+      });
+      expect(ev.indexationState).toBe(status);
+      expect(ev.indexable).toBe(false);
+      expect(ev.activeServiceClaim).toBe(false);
+      expect(ev.httpBehavior).toBe('200_NOINDEX');
+    }
+
+    // Cloned / near-duplicate doorway content fails fingerprint check and stays non-indexable
+    const clonedPairSim = evaluateMatrixContentSimilarity(
+      [
+        { key: 'civil-law:a', prose: sample.proseFingerprintText, fullText: sample.fullFingerprintText },
+        { key: 'civil-law:b', prose: sample.proseFingerprintText, fullText: sample.fullFingerprintText },
+      ],
+      { maxProseSimilarity: 0.62, maxFullSimilarity: 0.65 }
+    ).get('civil-law:b')!;
+    expect(clonedPairSim.isUnique).toBe(false);
+
+    const dupEval = evaluateServiceLocationMatrixIndexability({
+      serviceSlug: 'civil-law',
+      districtSlug: 'pune',
+      locationSlug: 'pune',
+      locale: 'en',
+      isParentLocationIndexable: true,
+      hasAdvocateCoverage: true,
+      serviceApproval: { ...approvedRecord, approvedDistricts: [...approvedRecord.approvedDistricts] },
+      proseText: sample.proseFingerprintText,
+      fullText: sample.fullFingerprintText,
+      fingerprintResult: clonedPairSim,
+    });
+    expect(dupEval.indexable).toBe(false);
+    expect(dupEval.reasons).toContain('duplicate_doorway_fingerprint');
+
+    // Thin content & prohibited claim rejection
+    const thinEval = evaluateServiceLocationMatrixIndexability({
+      serviceSlug: 'civil-law',
+      districtSlug: 'pune',
+      locationSlug: 'pune',
+      locale: 'en',
+      isParentLocationIndexable: true,
+      hasAdvocateCoverage: true,
+      serviceApproval: { ...approvedRecord, approvedDistricts: [...approvedRecord.approvedDistricts] },
+      proseText: 'Short civil law text in Pune.',
+      fullText: 'Best lawyer guaranteed win in Pune civil cases.',
+    });
+    expect(thinEval.indexable).toBe(false);
+    expect(thinEval.reasons).toContain('thin_content');
+    expect(thinEval.reasons).toContain('prohibited_claims');
+
+    // Withheld entry suppresses Service & LegalService JSON-LD claims
+    const suppressedGraph = buildServiceLocationMatrixEntityGraph({
+      locale: 'en',
+      entry: { ...sample, isIndexable: false, indexationState: 'VERIFIED' },
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Practice', path: '/practice/' },
+        { name: sample.serviceTitle, path: sample.serviceHref },
+        { name: sample.locationDisplay, path: sample.href },
+      ],
+    });
+    const types = suppressedGraph.map((n) => n['@type']);
+    expect(types).toContain('WebPage');
+    expect(types).toContain('BreadcrumbList');
+    expect(types).not.toContain('Service');
+    expect(types).not.toContain('LegalService');
+    expect(types).not.toContain('Person');
   });
 });
