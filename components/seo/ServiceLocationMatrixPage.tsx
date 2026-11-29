@@ -171,6 +171,20 @@ export function ServiceLocationMatrixPage({
               </p>
             </article>
 
+            {entry.practicalConsiderations.length > 0 ? (
+              <article>
+                <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
+                  {entry.practicalConsiderationsHeading}
+                </h2>
+                <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
+                <ul className="mt-5 space-y-3 border-l border-gold/55 pl-5 font-sans text-base leading-relaxed text-charcoal/85">
+                  {entry.practicalConsiderations.map((note, idx) => (
+                    <li key={idx}>{note}</li>
+                  ))}
+                </ul>
+              </article>
+            ) : null}
+
             <article className="border-t border-charcoal/14 pt-8">
               <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
                 {entry.advocateRoleHeading}
@@ -280,11 +294,11 @@ export function ServiceLocationMatrixPage({
               <div className="border-t border-charcoal/14 pt-6">
                 <h2 className="font-serif text-xl font-medium text-charcoal">
                   {isMr
-                    ? `${entry.districtName} जिल्ह्यातील ${entry.serviceTitle}`
-                    : `${entry.serviceTitle} in ${entry.districtName} District`}
+                    ? `${entry.districtName} जिल्ह्यातील इतर ठिकाणे`
+                    : `Nearby Locations in ${entry.districtName}`}
                 </h2>
                 <ul className="mt-4 flex flex-wrap gap-2">
-                  {siblingLocationsInDistrict.map((peerLoc) => (
+                  {siblingLocationsInDistrict.slice(0, 6).map((peerLoc) => (
                     <li key={peerLoc.key}>
                       <Link
                         href={peerLoc.href}
@@ -295,6 +309,24 @@ export function ServiceLocationMatrixPage({
                     </li>
                   ))}
                 </ul>
+                <div className="mt-3 flex flex-wrap gap-4 pt-1">
+                  <Link
+                    href={entry.districtHubHref}
+                    className="inline-flex min-h-[44px] items-center gap-1 font-sans text-xs font-medium text-charcoal underline decoration-gold/70 underline-offset-4 hover:text-gold-accessible"
+                  >
+                    <span>
+                      {ui.districtHubLinkLabelPrefix} {entry.districtName}
+                    </span>
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                  </Link>
+                  <Link
+                    href={localizedPath(locale, 'areas-served')}
+                    className="inline-flex min-h-[44px] items-center gap-1 font-sans text-xs font-medium text-muted underline decoration-charcoal/25 underline-offset-4 hover:text-gold-accessible"
+                  >
+                    <span>{ui.allAreasServedLabel}</span>
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
               </div>
             ) : null}
 
