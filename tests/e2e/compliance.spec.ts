@@ -102,4 +102,35 @@ test.describe('US-06 Compliance, Professional Identity & Content QA', () => {
     expect(puneLd).toContain('LegalService');
     expect(puneLd).toContain('Adv. Yugandhara Gadage');
   });
+
+  test('Home & About reflect Maharashtra tagline, High Court Aurangabad, zero counts, logo visibility, and no Pimpalner in Home About', async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto('/');
+    await expect(page.locator('header img[src*="sa-monogram"]')).toBeVisible();
+    await expect(page.locator('footer img[src*="sa-monogram"]')).toBeVisible();
+    if (isMobile) {
+      await page.locator('header button[aria-controls="mobile-navigation-drawer"]').click();
+      await expect(page.locator('#mobile-navigation-drawer img[src*="sa-monogram"]')).toBeVisible();
+      await page.keyboard.press('Escape');
+    }
+    await expect(page.locator('body')).toContainText('Serving Legal Needs Across Maharashtra.');
+    await expect(page.locator('body')).toContainText('High Court, Aurangabad (Chhatrapati Sambhajinagar)');
+
+    const heroSection = page.locator('main section').first();
+    const introSection = page.locator('main section').nth(1);
+    expect(await heroSection.innerText()).not.toMatch(/Pimpalner/i);
+    expect(await introSection.innerText()).not.toMatch(/Pimpalner/i);
+    expect(await introSection.innerText()).toContain(
+      'Our team is engaged in a range of legal matters encompassing Civil and Criminal Law'
+    );
+
+    await page.goto('/about/');
+    const aboutMain = await page.locator('main').innerText();
+    expect(aboutMain).toContain(
+      'Shirsath & Associates is a legal practice based in Maharashtra, comprising a professional legal team engaged in civil and criminal matters'
+    );
+    expect(aboutMain).not.toMatch(/4 Districts|Four-District|4–5 Advocate/i);
+  });
 });

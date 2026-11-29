@@ -6,7 +6,6 @@ import { getContactChannels } from '@/lib/contact-directory';
 import {
   getAllDistricts,
   getAreasServedCopy,
-  getServiceLocationsByDistrict,
 } from '@/lib/location-directory';
 import { getIndexablePracticeLocationEntries } from '@/lib/practice-directory';
 import type { SiteContent } from '@/lib/types';
@@ -36,13 +35,27 @@ export function OfficePreview({ content }: OfficePreviewProps) {
             title={home.coverageHeading}
             description={home.coverageSummary}
           />
-          <ul className="mt-7 grid grid-cols-1 gap-3 border-t border-charcoal/14 pt-6 sm:grid-cols-2">
+          <div className="mt-5 border-l-2 border-gold bg-ivory/60 px-4 py-3">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-gold-accessible">
+              {isMr ? 'उच्च न्यायालय व महाराष्ट्र कार्यव्याप्ती' : 'High Court & Statewide Court Presence'}
+            </p>
+            <p className="mt-1 font-serif text-lg font-medium text-charcoal">
+              {isMr
+                ? 'उच्च न्यायालय, औरंगाबाद (छत्रपती संभाजीनगर)'
+                : 'High Court, Aurangabad (Chhatrapati Sambhajinagar)'}
+            </p>
+            <p className="mt-1 font-sans text-xs leading-relaxed text-muted">
+              {isMr
+                ? 'महाराष्ट्रातील विविध जिल्हा व तालुका न्यायालयांमध्ये व्यावसायिक प्रतिनिधित्व (हे संस्थेचे भौतिक कार्यालय पत्ता नाही).'
+                : 'Appellate and original court practice across the High Court Bench and District & Taluka Courts in Maharashtra (practice presence; not a separate court street address).'}
+            </p>
+          </div>
+          <ul className="mt-6 grid grid-cols-1 gap-3 border-t border-charcoal/14 pt-6 sm:grid-cols-2">
             {allDistricts.map((district) => {
-              const cityCount = getServiceLocationsByDistrict(district.slug).length;
               const assignedAdv = getAdvocateForPage({ locale, districtSlug: district.slug });
-              const countText = isMr
-                ? `${cityCount} शहरे व तालुके`
-                : `${cityCount} City & Taluka Pages`;
+              const courtScopeText = isMr
+                ? 'जिल्हा व तालुका न्यायालये'
+                : 'District & Taluka Courts';
               return (
                 <li
                   key={district.slug}
@@ -55,7 +68,7 @@ export function OfficePreview({ content }: OfficePreviewProps) {
                     <span>{district.name}</span>
                     <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-gold-accessible" />
                   </Link>
-                  <p className="font-sans text-xs text-muted">{countText}</p>
+                  <p className="font-sans text-xs text-muted">{courtScopeText}</p>
                   <p className="mt-1 font-sans text-xs text-charcoal/85">
                     <Link
                       href={assignedAdv.profileHref}

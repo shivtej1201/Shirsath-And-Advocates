@@ -92,7 +92,7 @@ test.describe('Shirsath & Associates E2E Flows', () => {
     await expect(page.locator('footer')).toBeVisible();
     await expect(page.locator('footer')).toContainText('Shirsath & Associates');
 
-    const secondFaqButton = page.getByRole('button', { name: /Where is the office of Shirsath & Associates located/i });
+    const secondFaqButton = page.getByRole('button', { name: /Where are office details and consultation timings listed/i });
     await expect(secondFaqButton).toHaveAttribute('aria-expanded', 'false');
     await secondFaqButton.click();
     await expect(secondFaqButton).toHaveAttribute('aria-expanded', 'true');

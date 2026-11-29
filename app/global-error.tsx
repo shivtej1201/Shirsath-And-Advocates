@@ -79,7 +79,7 @@ export default function GlobalError({
 
         <footer className="border-t border-[#B08D57]/30 bg-[#171717] px-6 py-5 text-xs text-[#F7F3EA]/80">
           <div className="mx-auto max-w-4xl">
-            Shirsath &amp; Associates · Advocates &amp; Legal Practice · Maharashtra
+            Shirsath &amp; Associates · Serving Legal Needs Across Maharashtra.
           </div>
         </footer>
       </body>

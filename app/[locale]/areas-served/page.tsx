@@ -107,6 +107,46 @@ export default async function AreasServedPage({
 
       <Section surface="white">
         <div className="space-y-14">
+          {copy.courtHierarchyHeading ? (
+            <div className="border border-charcoal/14 bg-ivory/40 p-6 sm:p-8">
+              <p className="font-sans text-xs font-medium uppercase tracking-[0.2em] text-gold-accessible">
+                {copy.courtHierarchyEyebrow}
+              </p>
+              <h2 className="mt-2 font-serif text-2xl font-medium text-charcoal sm:text-3xl">
+                {copy.courtHierarchyHeading}
+              </h2>
+              <p className="mt-2.5 max-w-[68ch] font-sans text-sm leading-relaxed text-muted">
+                {copy.courtHierarchySummary}
+              </p>
+              <div className="mt-6 grid gap-6 border-t border-charcoal/12 pt-6 md:grid-cols-2">
+                <div className="border-l-2 border-gold pl-4">
+                  <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-gold-accessible">
+                    {copy.highCourtHeading}
+                  </p>
+                  <p className="mt-1 font-serif text-xl font-medium text-charcoal">
+                    {copy.highCourtName}
+                  </p>
+                  <p className="mt-1.5 font-sans text-xs leading-relaxed text-charcoal/85">
+                    {copy.highCourtDetail}
+                  </p>
+                </div>
+                <div className="border-l-2 border-charcoal/35 pl-4">
+                  <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+                    {copy.districtCourtsHeading}
+                  </p>
+                  <p className="mt-1 font-serif text-xl font-medium text-charcoal">
+                    {isMr
+                      ? 'महाराष्ट्रातील जिल्हा व तालुका न्यायालये'
+                      : 'District & Taluka Courts across Maharashtra'}
+                  </p>
+                  <p className="mt-1.5 font-sans text-xs leading-relaxed text-charcoal/85">
+                    {copy.districtCourtsDetail}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ) : null}
+
           <div>
             <SectionHeading
               title={copy.activeSectionHeading}
@@ -118,9 +158,9 @@ export default async function AreasServedPage({
                 const serviceLocs = getServiceLocationsByDistrict(district.slug);
                 const locBySlug = new Map(serviceLocs.map((loc) => [loc.slug, loc]));
                 const assignedAdv = getAdvocateForPage({ locale, districtSlug: district.slug });
-                const locationCountLabel = isMr
-                  ? `${serviceLocs.length} शहरे व तालुके`
-                  : `${serviceLocs.length} City & Taluka Pages`;
+                const courtTypeLabel = isMr
+                  ? 'जिल्हा व तालुका न्यायालये'
+                  : 'District & Taluka Courts';
 
                 return (
                   <article
@@ -130,7 +170,7 @@ export default async function AreasServedPage({
                   >
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-gold-accessible">
-                        {locationCountLabel} · {district.regionLabel}
+                        {courtTypeLabel} · {district.regionLabel}
                       </p>
                       <span className="font-sans text-xs text-muted">{district.stateName}</span>
                     </div>

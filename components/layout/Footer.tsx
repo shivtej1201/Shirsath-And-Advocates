@@ -33,6 +33,9 @@ export function Footer({ content }: FooterProps) {
                   {footer.organizationName}
                 </p>
                 <p className="font-sans text-xs uppercase tracking-[0.2em] text-gold">
+                  {content.home.eyebrow}
+                </p>
+                <p className="mt-1 font-sans text-[11px] tracking-[0.14em] text-ivory/75">
                   {footer.organizationDesignation} · {footer.location}
                 </p>
               </div>

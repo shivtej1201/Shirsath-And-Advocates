@@ -68,6 +68,7 @@ export async function generateMetadata({
     icons: {
       icon: '/favicon/favicon.svg',
       shortcut: '/favicon/favicon.svg',
+      apple: '/logo/sa-monogram.svg',
     },
   };
 }

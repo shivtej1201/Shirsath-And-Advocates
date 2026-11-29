@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
@@ -161,9 +162,18 @@ export function MobileMenu({
       >
             <div>
               <div className="flex items-center justify-between border-b border-charcoal/15 pb-4">
-                <span className="font-serif text-lg font-medium text-charcoal">
-                  {brandName}
-                </span>
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <Image
+                    src="/logo/sa-monogram.svg"
+                    alt=""
+                    width={36}
+                    height={36}
+                    className="h-9 w-9 shrink-0 border border-gold/40"
+                  />
+                  <span className="truncate font-serif text-lg font-medium text-charcoal">
+                    {brandName}
+                  </span>
+                </div>
                 <button
                   ref={closeButtonRef}
                   type="button"

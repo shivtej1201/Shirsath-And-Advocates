@@ -255,7 +255,7 @@ export function getMasterPageInventory(): MasterPageInventoryEntry[] {
 
   entries.push({
     id: 'GEO-01',
-    page: 'Areas Served Four-District Hub',
+    page: 'Areas Served & Maharashtra Court Coverage Hub',
     enRoute: localizedPath('en', 'areas-served'),
     mrRoute: localizedPath('mr', 'areas-served'),
     type: 'Geographic Hub',

@@ -298,11 +298,30 @@ export function buildLegalServiceEntity(
     legalService.telephone = model.contact.telephone;
   }
 
+  const highCourtArea = {
+    '@type': 'AdministrativeArea',
+    '@id': `${model.origin}/#place-aurangabad-high-court`,
+    name:
+      locale === 'mr'
+        ? 'उच्च न्यायालय, औरंगाबाद (छत्रपती संभाजीनगर), महाराष्ट्र'
+        : 'High Court at Aurangabad (Chhatrapati Sambhajinagar), Maharashtra',
+    containedInPlace: {
+      '@type': 'State',
+      name: locale === 'mr' ? SITE_CONFIG.regionMr : SITE_CONFIG.region,
+      containedInPlace: {
+        '@type': 'Country',
+        name: SITE_CONFIG.country,
+      },
+    },
+  };
+
   if (model.verifiedLocations.length > 0) {
-    legalService.areaServed =
-      model.verifiedLocations.length === 1
-        ? buildAreaServedRef(model.verifiedLocations[0], locale)
-        : model.verifiedLocations.map((loc) => buildAreaServedRef(loc, locale));
+    legalService.areaServed = [
+      ...model.verifiedLocations.map((loc) => buildAreaServedRef(loc, locale)),
+      highCourtArea,
+    ];
+  } else {
+    legalService.areaServed = [highCourtArea];
   }
 
   if (model.sameAs.length > 0) {

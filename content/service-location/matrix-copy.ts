@@ -154,7 +154,7 @@ export const SERVICE_MATRIX_UI: Record<Locale, ServiceMatrixUiCopy> = {
     locationPageLinkLabelPrefix: 'Location Overview:',
     serviceOverviewLinkLabelPrefix: 'Practice Domain Overview:',
     districtHubLinkLabelPrefix: 'District Jurisdiction:',
-    allAreasServedLabel: 'All Areas Served (4 Districts)',
+    allAreasServedLabel: 'All Areas Served (Maharashtra)',
     officialCorrespondenceHeading: 'Enquiry & Document Review',
     officialCorrespondenceBody:
       'Enquiries are coordinated via 7887512383 (WhatsApp and telephone) or the written Contact form alongside our main office at Pimpalner, Tal. Sakri, Dist. Dhule 424306 (Office Hours: 08:00 AM – 7:00 PM, all days; enquiry availability: 24/7). Please avoid sending confidential records prior to formal engagement.',
@@ -178,7 +178,7 @@ export const SERVICE_MATRIX_UI: Record<Locale, ServiceMatrixUiCopy> = {
     locationPageLinkLabelPrefix: 'ठिकाण आढावा:',
     serviceOverviewLinkLabelPrefix: 'विधी विषय सविस्तर माहिती:',
     districtHubLinkLabelPrefix: 'जिल्हा कार्यक्षेत्र:',
-    allAreasServedLabel: 'सर्व कार्यक्षेत्रे (४ जिल्हे)',
+    allAreasServedLabel: 'सर्व कार्यक्षेत्रे (महाराष्ट्र)',
     officialCorrespondenceHeading: 'संपर्क व कागदपत्र तपासणी',
     officialCorrespondenceBody:
       'चौकशीसाठी ७८८७५१२३८३ (व्हॉट्सअ‍ॅप व दूरध्वनी) किंवा संपर्क पृष्ठावरील लेखी नमुना वापरता येतो. मुख्य कार्यालय: पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६ (कार्यालयीन वेळ: सकाळी ०८:०० ते सायंकाळी ०७:००, सर्व दिवस; चौकशी उपलब्धता: २४/७). औपचारिक नेमणुकीपूर्वी गोपनीय कागदपत्रे पाठवू नयेत.',

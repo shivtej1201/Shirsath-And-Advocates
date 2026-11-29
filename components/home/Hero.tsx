@@ -31,7 +31,7 @@ export function Hero({ content }: HeroProps) {
               {home.subtitle}
             </p>
             <p className="hero-rise hero-rise-delay-3 mt-3 font-sans text-xs uppercase tracking-[0.2em] text-ivory/80">
-              {home.organizationDesignation} · {home.serviceScopeLabel}
+              {home.serviceScopeLabel}
             </p>
             <p className="hero-rise hero-rise-delay-3 mt-2 font-sans text-xs leading-relaxed text-gold">
               {content.practice.areas.map((area) => area.title).join(' · ')}
@@ -78,7 +78,7 @@ export function Hero({ content }: HeroProps) {
                 <dt className="text-[11px] uppercase tracking-[0.22em] text-ivory/75">
                   {content.breadcrumbs.areasServed}
                 </dt>
-                <dd className="mt-1 text-sm text-ivory/95">{brand.location}</dd>
+                <dd className="mt-1 text-sm text-ivory/95">{home.serviceScopeLabel}</dd>
               </div>
             </dl>
           </aside>

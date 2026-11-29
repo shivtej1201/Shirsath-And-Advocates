@@ -5,7 +5,7 @@ import { getContent } from '@/content';
 import { SITE_CONFIG } from '@/lib/constants';
 import { buildCanonicalEntityModel } from '@/lib/entities/canonical-entities';
 import { classifyEntityNameVariant } from '@/lib/entities/entity-consistency';
-import { buildOrganizationEntity } from '@/lib/entities/entity-jsonld';
+import { buildLegalServiceEntity, buildOrganizationEntity } from '@/lib/entities/entity-jsonld';
 
 const PRODUCTION_SCAN_DIRS = ['app', 'components', 'content', 'emails', 'public/logo'];
 const OBSOLETE_BRAND_REGEX = /Shirsath\s*(?:&|and)\s*Advocates|Shirsath\s+Advocates|शिरसाठ\s+अँड\s+अ‍?ॅडव्होकेट्स/gi;
@@ -95,5 +95,36 @@ describe('US-10A Shirsath & Associates Organization Model & Rebrand', () => {
     }
 
     expect(findings).toEqual([]);
+  });
+
+  it('enforces Maharashtra-wide client positioning, High Court Aurangabad coverage, zero district/team counts, and no Pimpalner in Home About', () => {
+    const en = getContent('en');
+    const mr = getContent('mr');
+
+    expect(en.home.eyebrow).toBe('Serving Legal Needs Across Maharashtra.');
+    expect(mr.home.eyebrow).toBe('महाराष्ट्रभर विधी सेवांसाठी कार्यरत.');
+
+    const enHomeIntro = en.home.introBody.join(' ');
+    expect(enHomeIntro).toContain(
+      'Our team is engaged in a range of legal matters encompassing Civil and Criminal Law, with professional practice extending across various District and Taluka Courts in Maharashtra.'
+    );
+    expect(enHomeIntro).not.toMatch(/Pimpalner/i);
+    expect(JSON.stringify(en.home.particulars)).not.toMatch(/Pimpalner/i);
+
+    expect(en.about.lead).toContain(
+      'Shirsath & Associates is a legal practice based in Maharashtra, comprising a professional legal team engaged in civil and criminal matters'
+    );
+    expect(en.about.lead).not.toBe(en.home.introBody[0]);
+
+    const enSerialized = JSON.stringify(en);
+    const mrSerialized = JSON.stringify(mr);
+    expect(enSerialized).not.toMatch(/4 Districts|Four-District|4–5 Advocate|Legal Practice · Maharashtra/i);
+    expect(mrSerialized).not.toMatch(/चार-जिल्हा|तीन अधिवक्ते|विधी सेवा · महाराष्ट्र/);
+
+    const legalServiceEn = buildLegalServiceEntity('en');
+    const areaServedStr = JSON.stringify(legalServiceEn.areaServed ?? []);
+    expect(areaServedStr).toContain('Aurangabad');
+    expect(areaServedStr).toContain('Chhatrapati Sambhajinagar');
+    expect(JSON.stringify(legalServiceEn.address)).toContain('Pimpalner');
   });
 });

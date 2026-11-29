@@ -30,7 +30,7 @@ export const en: SiteContent = {
     organizationDesignation: 'Advocates & Legal Associates',
     location: 'Pimpalner, Tal. Sakri, Dist. Dhule 424306',
     practiceSummary:
-      'Practice covering Dhule, Nandurbar (Khandesh), Nashik, and Pune Districts in Maharashtra.',
+      'Serving Legal Needs Across Maharashtra — High Court at Aurangabad (Chhatrapati Sambhajinagar) and District & Taluka Courts in Dhule, Nandurbar (Khandesh), Nashik, and Pune.',
     navigationHeading: 'Practice Directory',
     areasServedLinkLabel: 'Areas Served',
     legalResourcesLinkLabel: 'Legal Resources',
@@ -52,35 +52,40 @@ export const en: SiteContent = {
     declaration: 'Declaration',
   },
   home: {
-    eyebrow: 'Legal Practice · Maharashtra',
+    eyebrow: 'Serving Legal Needs Across Maharashtra.',
     title: 'Shirsath & Associates',
-    subtitle: 'Advocates & Legal Practitioners',
-    organizationDesignation: 'Legal Practice · Pimpalner, Tal. Sakri, Dist. Dhule',
-    serviceScopeLabel: 'Dhule · Nandurbar · Khandesh · Nashik · Pune',
+    subtitle: 'Advocates & Legal Associates',
+    organizationDesignation: 'Advocates & Legal Associates',
+    serviceScopeLabel:
+      'High Court, Aurangabad (Chhatrapati Sambhajinagar) · District & Taluka Courts across Maharashtra',
     factualDescription:
-      'An independent legal practice coordinated across Maharashtra districts by Adv. Chandan D. Shirsath (Dhule, Nandurbar & Khandesh), Adv. Himanshu Sonawane (Nashik), and Adv. Yugandhara Gadage (Pune).',
+      'A legal practice engaged in civil and criminal matters with professional presence before the High Court at Aurangabad (Chhatrapati Sambhajinagar) as well as various District and Taluka Courts across Maharashtra including Dhule, Nandurbar (Khandesh), Nashik, and Pune.',
     primaryCta: 'Advocates & Coverage',
     secondaryCta: 'Areas of Practice',
-    introEyebrow: 'Practice Overview',
-    introHeading: 'Measured representation grounded in statutory precision and procedural discipline.',
+    introEyebrow: 'About Shirsath & Associates',
+    introHeading: 'Serving Legal Needs Across Maharashtra.',
     introBody: [
-      'Shirsath & Associates operates from its office at Pimpalner, Tal. Sakri, Dist. Dhule 424306, coordinating legal representation across Dhule, Nandurbar (and the broader Khandesh region), Nashik, and Pune Districts.',
-      'This website provides strictly factual information about the practising advocates, core areas of law handled, geographic responsibilities, and official contact particulars in accordance with professional norms.',
+      'Our team is engaged in a range of legal matters encompassing Civil and Criminal Law, with professional practice extending across various District and Taluka Courts in Maharashtra. The practice includes legal research, drafting, court proceedings and assistance in matters relating to property disputes, family and matrimonial disputes, criminal proceedings, financial disputes and other civil matters. Each matter is approached with diligence, legal understanding and professional responsibility.',
+      'Representation spans matters before the High Court at Aurangabad (Chhatrapati Sambhajinagar) alongside coordinated District and Taluka Court appearances overseen by dedicated counsel.',
     ],
     introLinkLabel: 'About Shirsath & Associates',
-    particularsHeading: 'Office & Practice Particulars',
+    particularsHeading: 'Practice & Correspondence Overview',
     particulars: [
       { label: 'Organization', value: 'Shirsath & Associates' },
-      { label: 'Office Address', value: SITE_CONFIG.officeAddress },
-      { label: 'Mobile & WhatsApp', value: SITE_CONFIG.officePhone },
+      { label: 'Positioning', value: 'Serving Legal Needs Across Maharashtra.' },
+      {
+        label: 'Court Coverage',
+        value:
+          'High Court, Aurangabad (Chhatrapati Sambhajinagar) · District & Taluka Courts across Maharashtra',
+      },
       { label: 'Availability', value: SITE_CONFIG.availability },
       { label: 'Office Hours', value: SITE_CONFIG.officeHours },
       { label: 'Languages', value: 'English and Marathi' },
     ],
-    teamEyebrow: 'Legal Team',
-    teamHeading: 'Advocates & Regional Coverage',
+    teamEyebrow: 'Advocates & Representation',
+    teamHeading: 'Advocates & Court Coverage',
     teamSummary:
-      'Matters across our four-district practice are overseen by Adv. Chandan D. Shirsath (Dhule, Nandurbar & Khandesh), Adv. Himanshu Sonawane (Nashik), and Adv. Yugandhara Gadage (Pune).',
+      'Matters across Maharashtra courts are coordinated by Adv. Chandan D. Shirsath (Dhule, Nandurbar & Khandesh), Adv. Himanshu Sonawane (Nashik), and Adv. Yugandhara Gadage (Pune).',
     teamLinkLabel: 'View advocates & jurisdiction map',
     advocateLinkLabel: 'View advocate profile',
     practiceEyebrow: 'Practice Areas',
@@ -89,10 +94,10 @@ export const en: SiteContent = {
       'Factual overview of the principal legal domains addressed by the practice, explaining the scope of matters, typical records involved, and procedural context.',
     practiceViewAllLabel: 'Explore all practice areas',
     practiceItemLinkLabel: 'View scope',
-    coverageEyebrow: 'District Coverage & Office',
-    coverageHeading: 'Districts Served & Main Office',
+    coverageEyebrow: 'Court Coverage & Office',
+    coverageHeading: 'High Court, District & Taluka Courts Coverage',
     coverageSummary:
-      'Legal representation covers Dhule (4 locations), Nandurbar (6 locations) and the Khandesh region under Adv. Chandan D. Shirsath, Nashik (15 locations) under Adv. Himanshu Sonawane, and Pune (14 locations) under Adv. Yugandhara Gadage.',
+      'Professional practice extending across the High Court at Aurangabad (Chhatrapati Sambhajinagar) and District & Taluka Courts in Dhule, Nandurbar (Khandesh), Nashik, and Pune, overseen by assigned advocates.',
     officeLinkLabel: 'Office particulars',
     contactLinkLabel: 'Written enquiry',
     faqEyebrow: 'General Information',
@@ -106,9 +111,9 @@ export const en: SiteContent = {
           'Adv. Chandan D. Shirsath oversees Dhule, Nandurbar, and the Khandesh region; Adv. Himanshu Sonawane oversees Nashik District; and Adv. Yugandhara Gadage oversees Pune District.',
       },
       {
-        question: 'Where is the office of Shirsath & Associates located and what are its hours?',
+        question: 'Where are office details and consultation timings listed?',
         answer:
-          'The office is situated at Pimpalner, Tal. Sakri, Dist. Dhule 424306. Office hours are 08:00 AM – 7:00 PM on all days, while enquiry availability via telephone/WhatsApp (7887512383) or the written form is accessible 24/7; specific consultations proceed after review and scheduling.',
+          'Office hours are 08:00 AM – 7:00 PM on all days, while enquiry availability via telephone/WhatsApp (7887512383) or the written form is accessible 24/7. Verified physical office address and correspondence details are set out in the Office Particulars section below and on the Office page.',
       },
       {
         question: 'How may an enquiry be submitted without sharing confidential details prematurely?',
@@ -135,13 +140,13 @@ export const en: SiteContent = {
   about: {
     eyebrow: 'About the Practice',
     title: 'About Shirsath & Associates',
-    lead: 'Factual overview of Shirsath & Associates, our advocates covering Dhule, Nandurbar (Khandesh), Nashik, and Pune Districts, and our procedural approach to client representation.',
+    lead: 'Shirsath & Associates is a legal practice based in Maharashtra, comprising a professional legal team engaged in civil and criminal matters, with professional presence across various District and Taluka Courts of Maharashtra. The practice is guided by the principles of legal integrity, diligence and professional responsibility.',
     sections: [
       {
-        heading: '1. Practice Identity & Office',
+        heading: '1. Practice Scope & Court Presence',
         paragraphs: [
-          'Shirsath & Associates is a regional legal practice anchored at Pimpalner, Tal. Sakri, Dist. Dhule 424306, under the leadership of Principal Advocate Adv. Chandan D. Shirsath.',
-          'The practice undertakes courtroom representation, statutory document scrutiny, and legal drafting across civil, criminal, family, property, banking and finance, and general legal drafting domains.',
+          'Practice engagement encompasses matters before the High Court at Aurangabad (Chhatrapati Sambhajinagar) as well as District and Taluka Courts across Maharashtra, including Dhule, Nandurbar (and the broader Khandesh region), Nashik, and Pune.',
+          'The office is situated at Pimpalner, Tal. Sakri, Dist. Dhule 424306 under Principal Advocate Adv. Chandan D. Shirsath, undertaking courtroom representation, statutory document scrutiny, and legal drafting without asserting separate physical branches at court complexes.',
         ],
       },
       {
@@ -165,10 +170,10 @@ export const en: SiteContent = {
         ],
       },
       {
-        heading: '5. Four-District Coverage Model',
+        heading: '5. High Court, District & Taluka Court Coverage',
         paragraphs: [
-          'Dedicated geographic pages cover 39 towns and talukas across Dhule (4), Nandurbar (6), Nashik (15), and Pune (14).',
-          'Listing any district or taluka identifies the geographic jurisdiction overseen by our advocates through our central office at Pimpalner, Tal. Sakri, Dist. Dhule 424306, and does not assert a standalone street office in every covered town.',
+          'Dedicated geographic pages cover courts, cities, and talukas across Maharashtra districts including Dhule, Nandurbar (Khandesh), Nashik, and Pune alongside appellate and writ practice at the High Court, Aurangabad (Chhatrapati Sambhajinagar).',
+          'Listing any court bench, district, or taluka identifies the geographic practice coverage overseen by our advocates through our office at Pimpalner, Tal. Sakri, Dist. Dhule 424306, and does not assert a standalone street office in every covered town.',
         ],
       },
       {
@@ -657,24 +662,24 @@ export const en: SiteContent = {
     contactLabel: 'Contact Office',
   },
   seo: {
-    defaultTitle: 'Shirsath & Associates | Advocates & Legal Practice',
+    defaultTitle: 'Shirsath & Associates | Serving Legal Needs Across Maharashtra',
     defaultDescription:
-      'Official informational website for Shirsath & Associates (Pimpalner, Dhule), covering Dhule, Nandurbar, Khandesh, Nashik, and Pune Districts.',
+      'Shirsath & Associates — Serving Legal Needs Across Maharashtra across the High Court at Aurangabad (Chhatrapati Sambhajinagar) and District & Taluka Courts.',
     pages: {
       home: {
-        title: 'Shirsath & Associates | Advocates & Legal Practice',
+        title: 'Shirsath & Associates | Serving Legal Needs Across Maharashtra',
         description:
-          'Informational overview of Shirsath & Associates, its three advocates, six practice areas, and practice across Dhule, Nandurbar, Nashik, and Pune.',
+          'Legal practice in Maharashtra covering Civil & Criminal Law across High Court, Aurangabad (Chhatrapati Sambhajinagar) and District and Taluka Courts.',
       },
       about: {
         title: 'About | Shirsath & Associates',
         description:
-          'Overview of Shirsath & Associates, our advocates, approach, four-district coverage across Maharashtra, and professional standards.',
+          'About Shirsath & Associates: professional legal team across High Court, Aurangabad (Chhatrapati Sambhajinagar) and District and Taluka Courts of Maharashtra.',
       },
       advocates: {
         title: 'Advocates & Regional Coverage | Shirsath & Associates',
         description:
-          'Directory of advocates at Shirsath & Associates covering Dhule, Nandurbar, Khandesh, Nashik, and Pune Districts.',
+          'Directory of advocates at Shirsath & Associates serving across High Court at Aurangabad and District and Taluka Courts in Dhule, Nandurbar, Nashik, and Pune.',
       },
       advocateProfile: {
         title: 'Adv. Chandan D. Shirsath | Shirsath & Associates',
