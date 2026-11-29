@@ -412,5 +412,78 @@
     { "district": "nandurbar", "location": "navapur", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
     { "district": "nandurbar", "location": "akkalkuwa", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" },
     { "district": "nandurbar", "location": "akrani", "editorialStatus": "published", "verified": true, "approvedForPublication": true, "approvedForIndexing": true, "approvedAt": "2026-11-28", "approvedBy": "Owner Authorization" }
-  ]
+  ],
+  "serviceLocationGovernance": {
+    "lifecycle": ["DRAFT", "PENDING_REVIEW", "APPROVED", "PUBLISHED", "VERIFIED", "INDEXABLE"],
+    "thresholds": {
+      "minEnWords": 220,
+      "minMrWords": 180,
+      "maxProseSimilarity": 0.62,
+      "maxFullSimilarity": 0.65
+    },
+    "serviceApprovals": [
+      {
+        "service": "civil-law",
+        "editorialStatus": "published",
+        "verified": true,
+        "approvedForPublication": true,
+        "approvedForIndexing": true,
+        "approvedDistricts": ["dhule", "nashik", "pune", "nandurbar"],
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Owner Authorization"
+      },
+      {
+        "service": "criminal-law",
+        "editorialStatus": "published",
+        "verified": true,
+        "approvedForPublication": true,
+        "approvedForIndexing": true,
+        "approvedDistricts": ["dhule", "nashik", "pune", "nandurbar"],
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Owner Authorization"
+      },
+      {
+        "service": "family-law",
+        "editorialStatus": "published",
+        "verified": true,
+        "approvedForPublication": true,
+        "approvedForIndexing": true,
+        "approvedDistricts": ["dhule", "nashik", "pune", "nandurbar"],
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Owner Authorization"
+      },
+      {
+        "service": "property-law",
+        "editorialStatus": "published",
+        "verified": true,
+        "approvedForPublication": true,
+        "approvedForIndexing": true,
+        "approvedDistricts": ["dhule", "nashik", "pune", "nandurbar"],
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Owner Authorization"
+      },
+      {
+        "service": "legal-drafting",
+        "editorialStatus": "published",
+        "verified": true,
+        "approvedForPublication": true,
+        "approvedForIndexing": true,
+        "approvedDistricts": ["dhule", "nashik", "pune", "nandurbar"],
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Owner Authorization"
+      },
+      {
+        "service": "banking-finance",
+        "editorialStatus": "published",
+        "verified": true,
+        "approvedForPublication": true,
+        "approvedForIndexing": true,
+        "approvedDistricts": ["dhule", "nashik", "pune", "nandurbar"],
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Owner Authorization"
+      }
+    ],
+    "combinationOverrides": [],
+    "withheldCombinations": []
+  }
 }

@@ -697,3 +697,293 @@ export function evaluateServiceLocationIndexability(params: {
     reasons,
   };
 }
+
+export interface ServiceApprovalRecord {
+  service: PracticeSlug;
+  editorialStatus: EditorialStatus;
+  verified: boolean;
+  approvedForPublication: boolean;
+  approvedForIndexing: boolean;
+  approvedDistricts: DistrictSlug[];
+  approvedAt?: string | null;
+  approvedBy?: string | null;
+}
+
+export interface ServiceLocationCombinationOverride {
+  service: PracticeSlug;
+  location: string;
+  editorialStatus?: EditorialStatus;
+  verified?: boolean;
+  approvedForPublication?: boolean;
+  approvedForIndexing?: boolean;
+  reason?: string;
+}
+
+export interface ServiceLocationMatrixEvaluation {
+  applicable: boolean;
+  generated: boolean;
+  published: boolean;
+  verified: boolean;
+  indexable: boolean;
+  activeServiceClaim: boolean;
+  indexationState: IndexationState;
+  httpBehavior: RouteHttpBehavior;
+  reasons: string[];
+}
+
+export interface FingerprintCheckInput {
+  key: string;
+  prose: string;
+  fullText: string;
+}
+
+export interface FingerprintSimilarityResult {
+  key: string;
+  maxProseSimilarity: number;
+  closestProsePeer: string | null;
+  maxFullSimilarity: number;
+  closestFullPeer: string | null;
+  isUnique: boolean;
+}
+
+export function computeWordCount(text: string): number {
+  const normalized = normalizeComparisonText(text);
+  return normalized ? normalized.split(/\s+/).filter(Boolean).length : 0;
+}
+
+export function computeShingleSet(text: string, shingleSize = 4): Set<string> {
+  const normalized = normalizeComparisonText(text);
+  const words = normalized ? normalized.split(/\s+/).filter(Boolean) : [];
+  const shingles = new Set<string>();
+  if (words.length < shingleSize) {
+    if (normalized) shingles.add(normalized);
+    return shingles;
+  }
+  for (let i = 0; i <= words.length - shingleSize; i += 1) {
+    shingles.add(words.slice(i, i + shingleSize).join(' '));
+  }
+  return shingles;
+}
+
+export function computeJaccardSimilarity(a: Set<string>, b: Set<string>): number {
+  if (a.size === 0 || b.size === 0) {
+    return 0;
+  }
+  let intersection = 0;
+  const [smaller, larger] = a.size <= b.size ? [a, b] : [b, a];
+  for (const item of smaller) {
+    if (larger.has(item)) {
+      intersection += 1;
+    }
+  }
+  const union = a.size + b.size - intersection;
+  return union === 0 ? 0 : intersection / union;
+}
+
+/**
+ * Evaluates 4-gram Jaccard content fingerprints across sibling Service × Location
+ * candidates within a single locale so template reuse never degrades into doorway pages.
+ */
+export function evaluateMatrixContentSimilarity(
+  items: FingerprintCheckInput[],
+  thresholds: { maxProseSimilarity: number; maxFullSimilarity: number }
+): Map<string, FingerprintSimilarityResult> {
+  const prepared = items.map((item) => ({
+    key: item.key,
+    proseShingles: computeShingleSet(item.prose, 4),
+    fullShingles: computeShingleSet(item.fullText, 4),
+  }));
+
+  const results = new Map<string, FingerprintSimilarityResult>();
+
+  for (let i = 0; i < prepared.length; i += 1) {
+    const current = prepared[i];
+    let maxProse = 0;
+    let closestProsePeer: string | null = null;
+    let maxFull = 0;
+    let closestFullPeer: string | null = null;
+
+    for (let j = 0; j < prepared.length; j += 1) {
+      if (i === j) continue;
+      const peer = prepared[j];
+      const proseSim = computeJaccardSimilarity(current.proseShingles, peer.proseShingles);
+      if (proseSim > maxProse) {
+        maxProse = proseSim;
+        closestProsePeer = peer.key;
+      }
+      const fullSim = computeJaccardSimilarity(current.fullShingles, peer.fullShingles);
+      if (fullSim > maxFull) {
+        maxFull = fullSim;
+        closestFullPeer = peer.key;
+      }
+    }
+
+    const isUnique =
+      maxProse <= thresholds.maxProseSimilarity && maxFull <= thresholds.maxFullSimilarity;
+
+    results.set(current.key, {
+      key: current.key,
+      maxProseSimilarity: Number(maxProse.toFixed(4)),
+      closestProsePeer,
+      maxFullSimilarity: Number(maxFull.toFixed(4)),
+      closestFullPeer,
+      isUnique,
+    });
+  }
+
+  return results;
+}
+
+/**
+ * Phase 18 6-stage lifecycle evaluator for Service × Location pages:
+ *   DRAFT -> PENDING_REVIEW -> APPROVED -> PUBLISHED -> VERIFIED -> INDEXABLE
+ * Enforces approved service, parent location verification, centralized advocate coverage,
+ * compliance patterns, substantive word count, and anti-doorway fingerprint uniqueness.
+ */
+export function evaluateServiceLocationMatrixIndexability(params: {
+  serviceSlug: PracticeSlug;
+  districtSlug: DistrictSlug;
+  locationSlug: string;
+  locale: Locale;
+  isParentLocationIndexable: boolean;
+  hasAdvocateCoverage: boolean;
+  serviceApproval?: ServiceApprovalRecord;
+  override?: ServiceLocationCombinationOverride;
+  excluded?: boolean;
+  exclusionReason?: string | null;
+  proseText: string;
+  fullText: string;
+  fingerprintResult?: FingerprintSimilarityResult;
+  minWords?: number;
+}): ServiceLocationMatrixEvaluation {
+  const {
+    serviceSlug,
+    districtSlug,
+    locale,
+    isParentLocationIndexable,
+    hasAdvocateCoverage,
+    serviceApproval,
+    override,
+    excluded = false,
+    exclusionReason = null,
+    proseText,
+    fullText,
+    fingerprintResult,
+    minWords,
+  } = params;
+
+  const reasons: string[] = [];
+
+  if (!PRACTICE_SLUGS.includes(serviceSlug)) {
+    reasons.push('unknown_service');
+    return {
+      applicable: false,
+      generated: false,
+      published: false,
+      verified: false,
+      indexable: false,
+      activeServiceClaim: false,
+      indexationState: 'DRAFT',
+      httpBehavior: '404_NOT_FOUND',
+      reasons,
+    };
+  }
+
+  if (excluded) {
+    reasons.push(exclusionReason ? `excluded:${exclusionReason}` : 'excluded_combination');
+    return {
+      applicable: false,
+      generated: false,
+      published: false,
+      verified: false,
+      indexable: false,
+      activeServiceClaim: false,
+      indexationState: 'DRAFT',
+      httpBehavior: '404_NOT_FOUND',
+      reasons,
+    };
+  }
+
+  const editorial: EditorialStatus =
+    override?.editorialStatus ?? serviceApproval?.editorialStatus ?? 'draft';
+  const approvedForPublication =
+    override?.approvedForPublication ?? serviceApproval?.approvedForPublication ?? false;
+  const approvedDistrict = serviceApproval
+    ? serviceApproval.approvedDistricts.includes(districtSlug)
+    : false;
+  const explicitlyVerified = override?.verified ?? serviceApproval?.verified ?? false;
+  const explicitlyApprovedForIndexing =
+    override?.approvedForIndexing ?? serviceApproval?.approvedForIndexing ?? false;
+
+  if (!isParentLocationIndexable) {
+    reasons.push('parent_location_not_indexable');
+  }
+  if (!hasAdvocateCoverage) {
+    reasons.push('missing_verified_advocate_coverage');
+  }
+  if (!serviceApproval || !approvedDistrict) {
+    reasons.push('service_district_not_approved');
+  }
+  if (override?.reason) {
+    reasons.push(override.reason);
+  }
+
+  const hasProhibited = PROHIBITED_SEO_PATTERNS.some((pattern) => pattern.test(fullText));
+  if (hasProhibited) {
+    reasons.push('prohibited_claims');
+  }
+
+  const wordThreshold = minWords ?? (locale === 'mr' ? 180 : 220);
+  const wordCount = computeWordCount(proseText);
+  if (wordCount < wordThreshold) {
+    reasons.push('thin_content');
+  }
+
+  if (fingerprintResult && !fingerprintResult.isUnique) {
+    reasons.push('duplicate_doorway_fingerprint');
+  }
+
+  let indexationState: IndexationState = 'DRAFT';
+  if (editorial === 'draft') {
+    reasons.push('editorial_status_draft');
+    indexationState = 'DRAFT';
+  } else if (editorial === 'pending_review') {
+    reasons.push('editorial_status_pending_review');
+    indexationState = 'PENDING_REVIEW';
+  } else if (editorial === 'approved' || !approvedForPublication) {
+    reasons.push('not_approved_for_publication');
+    indexationState = 'APPROVED';
+  } else if (!explicitlyVerified || !isParentLocationIndexable || !hasAdvocateCoverage || !approvedDistrict) {
+    reasons.push('pending_verification');
+    indexationState = 'PUBLISHED';
+  } else if (!explicitlyApprovedForIndexing || reasons.length > 0) {
+    if (!explicitlyApprovedForIndexing) {
+      reasons.push('not_approved_for_indexing');
+    }
+    indexationState = 'VERIFIED';
+  } else {
+    indexationState = 'INDEXABLE';
+  }
+
+  const uniqueReasons = Array.from(new Set(reasons));
+  const published = editorial === 'published' && approvedForPublication;
+  const verified =
+    published &&
+    explicitlyVerified &&
+    isParentLocationIndexable &&
+    hasAdvocateCoverage &&
+    approvedDistrict;
+  const indexable = indexationState === 'INDEXABLE' && uniqueReasons.length === 0;
+
+  return {
+    applicable: true,
+    generated: true,
+    published,
+    verified,
+    indexable,
+    activeServiceClaim: indexable && verified,
+    indexationState,
+    httpBehavior: indexable ? '200_INDEXABLE' : '200_NOINDEX',
+    reasons: uniqueReasons,
+  };
+}

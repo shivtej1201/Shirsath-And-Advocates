@@ -6,6 +6,7 @@ export interface ServiceMatrixUiCopy {
   scopeHeading: string;
   forumContextHeading: string;
   recordsHeading: string;
+  practicalConsiderationsHeading: string;
   advocateRoleHeading: string;
   faqsHeading: string;
   officeCoordinationHeading: string;
@@ -15,12 +16,87 @@ export interface ServiceMatrixUiCopy {
   locationPageLinkLabelPrefix: string;
   serviceOverviewLinkLabelPrefix: string;
   districtHubLinkLabelPrefix: string;
+  allAreasServedLabel: string;
   officialCorrespondenceHeading: string;
   officialCorrespondenceBody: string;
   writtenEnquiryLabel: string;
   officeParticularsLabel: string;
   disclaimerNote: string;
 }
+
+export type LocationClusterKind = 'hq' | 'corridor' | 'agrarian' | 'highland';
+
+const LOCATION_CLUSTER_MAP: Record<string, LocationClusterKind> = {
+  dhule: 'hq',
+  nandurbar: 'hq',
+  nashik: 'hq',
+  pune: 'hq',
+  haveli: 'corridor',
+  maval: 'corridor',
+  shirur: 'corridor',
+  khed: 'corridor',
+  malegaon: 'corridor',
+  sinnar: 'corridor',
+  niphad: 'corridor',
+  shirpur: 'corridor',
+  shahada: 'corridor',
+  sakri: 'agrarian',
+  shindkheda: 'agrarian',
+  yeola: 'agrarian',
+  nandgaon: 'agrarian',
+  chandwad: 'agrarian',
+  deola: 'agrarian',
+  baramati: 'agrarian',
+  daund: 'agrarian',
+  indapur: 'agrarian',
+  purandar: 'agrarian',
+  junnar: 'agrarian',
+  ambegaon: 'agrarian',
+  taloda: 'agrarian',
+  navapur: 'agrarian',
+  mulshi: 'highland',
+  bhor: 'highland',
+  velhe: 'highland',
+  baglan: 'highland',
+  kalwan: 'highland',
+  dindori: 'highland',
+  peth: 'highland',
+  surgana: 'highland',
+  igatpuri: 'highland',
+  trimbakeshwar: 'highland',
+  akkalkuwa: 'highland',
+  akrani: 'highland',
+};
+
+const CLUSTER_CONSIDERATION_NOTE: Record<
+  LocationClusterKind,
+  Record<Locale, (locDisplay: string, districtName: string, subregionLabel: string) => string>
+> = {
+  hq: {
+    en: (locDisplay, districtName, subregionLabel) =>
+      `As a district-seat urban jurisdiction (${subregionLabel}), filings in ${locDisplay} distinguish between municipal tribunals, commercial divisions, and ${districtName} civil or sessions courts.`,
+    mr: (locDisplay, districtName, subregionLabel) =>
+      `${locDisplay} हे ${subregionLabel} केंद्र असल्याने महानगर, व्यावसायिक व ${districtName} जिल्हा-सत्र न्यायालयीन अधिकारक्षेत्रानुसार अर्ज सादर केले जातात.`,
+  },
+  corridor: {
+    en: (locDisplay, districtName, subregionLabel) =>
+      `Across industrial and urbanising transit belts (${subregionLabel}), documentation scrutiny in ${locDisplay} prioritises commercial contracts, compliance approvals, and timely coordination with ${districtName} courts.`,
+    mr: (locDisplay, districtName, subregionLabel) =>
+      `${locDisplay} (${subregionLabel}) या औद्योगिक व शहरी परिघ पट्ट्यात व्यावसायिक करार, मंजुरी नोंदी व ${districtName} न्यायालयांशी वेळेत समन्वय आवश्यक ठरतो.`,
+  },
+  agrarian: {
+    en: (locDisplay, districtName, subregionLabel) =>
+      `Within agrarian and market-town circles (${subregionLabel}), evaluation for ${locDisplay} aligns revenue, irrigation, and taluka registry records with proceedings at local and ${districtName} courts.`,
+    mr: (locDisplay, districtName, subregionLabel) =>
+      `${locDisplay} (${subregionLabel}) परिसरातील कृषी व बाजारपेठ व्यवहारांत सातबारा, महसुली उतारे व स्थानिक तसेच ${districtName} न्यायालयीन टप्प्यांचा मेळ घातला जातो.`,
+  },
+  highland: {
+    en: (locDisplay, districtName, subregionLabel) =>
+      `In foothill and revenue-subdivision jurisdictions (${subregionLabel}), matters linked with ${locDisplay} closely verify statutory land-tenure restrictions, survey boundaries, and jurisdictional distance from ${districtName}.`,
+    mr: (locDisplay, districtName, subregionLabel) =>
+      `${locDisplay} (${subregionLabel}) या डोंगराळ व उपविभागीय भागांत वैधानिक जमीन हक्क मर्यादा, मोजणी नोंदी व ${districtName} मुख्यालय अंतराचा विचार केला जातो.`,
+  },
+};
 
 export interface ServiceDomainTemplate {
   en: {
@@ -29,6 +105,12 @@ export interface ServiceDomainTemplate {
     courtForumTaluka: (locDisplay: string, districtName: string) => string;
     tailoredScopePoint: (locDisplay: string, districtName: string, subregionLabel: string) => string;
     documentsReviewNote: (locDisplay: string, districtName: string) => string;
+    practicalConsiderations: (
+      locDisplay: string,
+      districtName: string,
+      subregionLabel: string,
+      locSlug: string
+    ) => string[];
   };
   mr: {
     statuteScopeNote: string;
@@ -36,7 +118,24 @@ export interface ServiceDomainTemplate {
     courtForumTaluka: (locDisplay: string, districtName: string) => string;
     tailoredScopePoint: (locDisplay: string, districtName: string, subregionLabel: string) => string;
     documentsReviewNote: (locDisplay: string, districtName: string) => string;
+    practicalConsiderations: (
+      locDisplay: string,
+      districtName: string,
+      subregionLabel: string,
+      locSlug: string
+    ) => string[];
   };
+}
+
+function getClusterNote(
+  locSlug: string,
+  locale: Locale,
+  locDisplay: string,
+  districtName: string,
+  subregionLabel: string
+): string {
+  const cluster = LOCATION_CLUSTER_MAP[locSlug] ?? 'agrarian';
+  return CLUSTER_CONSIDERATION_NOTE[cluster][locale](locDisplay, districtName, subregionLabel);
 }
 
 export const SERVICE_MATRIX_UI: Record<Locale, ServiceMatrixUiCopy> = {
@@ -45,6 +144,7 @@ export const SERVICE_MATRIX_UI: Record<Locale, ServiceMatrixUiCopy> = {
     scopeHeading: 'How Counsel Assists in This Practice Domain',
     forumContextHeading: 'Local Court, Revenue & Procedural Context',
     recordsHeading: 'Records & Documents Commonly Examined',
+    practicalConsiderationsHeading: 'Practical Procedural Considerations',
     advocateRoleHeading: 'Assigned Advocate & Office Coordination',
     faqsHeading: 'Frequently Asked Questions',
     officeCoordinationHeading: 'Central Office Coordination & Professional Notice',
@@ -54,6 +154,7 @@ export const SERVICE_MATRIX_UI: Record<Locale, ServiceMatrixUiCopy> = {
     locationPageLinkLabelPrefix: 'Location Overview:',
     serviceOverviewLinkLabelPrefix: 'Practice Domain Overview:',
     districtHubLinkLabelPrefix: 'District Jurisdiction:',
+    allAreasServedLabel: 'All Areas Served (4 Districts)',
     officialCorrespondenceHeading: 'Enquiry & Document Review',
     officialCorrespondenceBody:
       'Enquiries are coordinated via 7887512383 (WhatsApp and telephone) or the written Contact form alongside our main office at Pimpalner, Tal. Sakri, Dist. Dhule 424306 (Office Hours: 08:00 AM – 7:00 PM, all days; enquiry availability: 24/7). Please avoid sending confidential records prior to formal engagement.',
@@ -67,6 +168,7 @@ export const SERVICE_MATRIX_UI: Record<Locale, ServiceMatrixUiCopy> = {
     scopeHeading: 'या कार्यक्षेत्रातील विधी सहाय्याचे स्वरूप',
     forumContextHeading: 'स्थानिक न्यायालय, महसूल व प्रक्रियात्मक संदर्भ',
     recordsHeading: 'प्राथमिक तपासणीसाठी आवश्यक कागदपत्रे',
+    practicalConsiderationsHeading: 'प्रक्रियात्मक व व्यावहारिक बाबी',
     advocateRoleHeading: 'नियुक्त अधिवक्ता व कार्यालय समन्वय',
     faqsHeading: 'नेहमीचे प्रश्न',
     officeCoordinationHeading: 'मुख्य कार्यालय समन्वय व व्यावसायिक सूचना',
@@ -76,6 +178,7 @@ export const SERVICE_MATRIX_UI: Record<Locale, ServiceMatrixUiCopy> = {
     locationPageLinkLabelPrefix: 'ठिकाण आढावा:',
     serviceOverviewLinkLabelPrefix: 'विधी विषय सविस्तर माहिती:',
     districtHubLinkLabelPrefix: 'जिल्हा कार्यक्षेत्र:',
+    allAreasServedLabel: 'सर्व कार्यक्षेत्रे (४ जिल्हे)',
     officialCorrespondenceHeading: 'संपर्क व कागदपत्र तपासणी',
     officialCorrespondenceBody:
       'चौकशीसाठी ७८८७५१२३८३ (व्हॉट्सअ‍ॅप व दूरध्वनी) किंवा संपर्क पृष्ठावरील लेखी नमुना वापरता येतो. मुख्य कार्यालय: पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६ (कार्यालयीन वेळ: सकाळी ०८:०० ते सायंकाळी ०७:००, सर्व दिवस; चौकशी उपलब्धता: २४/७). औपचारिक नेमणुकीपूर्वी गोपनीय कागदपत्रे पाठवू नयेत.',
@@ -101,6 +204,10 @@ export const SERVICE_DOMAIN_TEMPLATES: Record<PracticeSlug, ServiceDomainTemplat
         `Assessing limitation, territorial jurisdiction, and plaint/written-statement structure for contractual, injunction, and recovery disputes connected with ${locDisplay} (${subregionLabel}, ${districtName} District).`,
       documentsReviewNote: (locDisplay, districtName) =>
         `Before advising on civil remedies in ${locDisplay} (${districtName} District), counsel reviews executed contracts, correspondence timelines, prior legal notices, and revenue or municipal records relevant to possession or monetary claims.`,
+      practicalConsiderations: (locDisplay, districtName, subregionLabel, locSlug) => [
+        `Limitation periods, valuation, and contract correspondence timelines establish civil maintainability for ${locDisplay} (${subregionLabel}).`,
+        getClusterNote(locSlug, 'en', locDisplay, districtName, subregionLabel),
+      ],
     },
     mr: {
       statuteScopeNote:
@@ -113,6 +220,10 @@ export const SERVICE_DOMAIN_TEMPLATES: Record<PracticeSlug, ServiceDomainTemplat
         `${locDisplay} (${subregionLabel}, ${districtName} जिल्हा) परिसरातील करार, ताबा, मनाई हुकूम व वसुली वादांसाठी अधिकारक्षेत्र, मुदत व लेखी जबाबाची तपासणी.`,
       documentsReviewNote: (locDisplay, districtName) =>
         `${locDisplay} (${districtName}) येथील दिवाणी प्रकरणात मूळ करार, कायदेशीर नोटिसा, पत्रव्यवहार आणि संबंधित मालमत्ता किंवा व्यवहार नोंदी तपासल्यानंतरच पुढील प्रक्रिया निश्चित केली जाते.`,
+      practicalConsiderations: (locDisplay, districtName, subregionLabel, locSlug) => [
+        `${locDisplay} (${subregionLabel}) संदर्भातील दिवाणी दाव्यांत करार व पावत्यांच्या तारखांवरून मुदत कायदा तपासला जातो.`,
+        getClusterNote(locSlug, 'mr', locDisplay, districtName, subregionLabel),
+      ],
     },
   },
   'criminal-law': {
@@ -127,6 +238,10 @@ export const SERVICE_DOMAIN_TEMPLATES: Record<PracticeSlug, ServiceDomainTemplat
         `Evaluating FIR recitals, remand grounds, bail eligibility, or private complaint maintainability for matters connected with ${locDisplay} (${subregionLabel}, ${districtName} District).`,
       documentsReviewNote: (locDisplay, districtName) =>
         `Prior to appearing or advising on criminal proceedings connected with ${locDisplay} (${districtName} District), counsel reviews certified copies of the FIR, arrest/remand papers, prior bail orders, and charge-sheet enclosures.`,
+      practicalConsiderations: (locDisplay, districtName, subregionLabel, locSlug) => [
+        `FIR registration details, remand chronology, and prior bail orders anchor criminal procedural scrutiny in ${locDisplay} (${subregionLabel}).`,
+        getClusterNote(locSlug, 'en', locDisplay, districtName, subregionLabel),
+      ],
     },
     mr: {
       statuteScopeNote:
@@ -139,6 +254,10 @@ export const SERVICE_DOMAIN_TEMPLATES: Record<PracticeSlug, ServiceDomainTemplat
         `${locDisplay} (${subregionLabel}, ${districtName} जिल्हा) संदर्भातील प्रथम माहिती अहवाल, रिमांड नोंदी, जामीन अर्ज किंवा फौजदारी तक्रारींचे कायदेशीर परीक्षण.`,
       documentsReviewNote: (locDisplay, districtName) =>
         `${locDisplay} (${districtName}) मधील फौजदारी प्रकरणात प्रथम माहिती अहवालाची प्रत, रिमांड आदेश, पूर्वीचे जामीन आदेश व दोषारोपपत्रातील कागदपत्रे तपासून मार्गदर्शन केले जाते.`,
+      practicalConsiderations: (locDisplay, districtName, subregionLabel, locSlug) => [
+        `${locDisplay} (${subregionLabel}) फौजदारी प्रकरणांत एफआयआर तपशील व रिमांड नोंदी गोपनीयता राखून तपासल्या जातात.`,
+        getClusterNote(locSlug, 'mr', locDisplay, districtName, subregionLabel),
+      ],
     },
   },
   'family-law': {
@@ -153,6 +272,10 @@ export const SERVICE_DOMAIN_TEMPLATES: Record<PracticeSlug, ServiceDomainTemplat
         `Preparing matrimonial petitions, maintenance statements of assets/liabilities, or family settlement terms for clients connected with ${locDisplay} (${subregionLabel}, ${districtName} District).`,
       documentsReviewNote: (locDisplay, districtName) =>
         `Initial review in family matters connected with ${locDisplay} (${districtName} District) examines marriage proof, residence particulars establishing jurisdiction, prior notices or orders, and succession records where inheritance is involved.`,
+      practicalConsiderations: (locDisplay, districtName, subregionLabel, locSlug) => [
+        `Marriage proofs, residence history, and confidential asset disclosures determine forum eligibility for ${locDisplay} (${subregionLabel}) family proceedings.`,
+        getClusterNote(locSlug, 'en', locDisplay, districtName, subregionLabel),
+      ],
     },
     mr: {
       statuteScopeNote:
@@ -165,6 +288,10 @@ export const SERVICE_DOMAIN_TEMPLATES: Record<PracticeSlug, ServiceDomainTemplat
         `${locDisplay} (${subregionLabel}, ${districtName} जिल्हा) संदर्भातील वैवाहिक दावे, पोटगी तपशील, बालक ताबा अर्ज व कौटुंबिक तडजोड मसुद्यांचे संकलन.`,
       documentsReviewNote: (locDisplay, districtName) =>
         `${locDisplay} (${districtName}) मधील कौटुंबिक प्रकरणांत विवाह नोंदणी पुरावे, अधिकारक्षेत्राचा राहता पत्ता, पूर्वीचे न्यायालयीन आदेश व वारसा नोंदी तपासून मार्गदर्शन केले जाते.`,
+      practicalConsiderations: (locDisplay, districtName, subregionLabel, locSlug) => [
+        `${locDisplay} (${subregionLabel}) परिसरातील कौटुंबिक दाव्यांत विवाह व राहत्या पत्त्याचे पुरावे आणि गोपनीयता जपली जाते.`,
+        getClusterNote(locSlug, 'mr', locDisplay, districtName, subregionLabel),
+      ],
     },
   },
   'property-law': {
@@ -179,6 +306,10 @@ export const SERVICE_DOMAIN_TEMPLATES: Record<PracticeSlug, ServiceDomainTemplat
         `Scrutinizing 30-year Sub-Registrar index entries, 7/12 extracts, city-survey records, and statutory permissions for immovable assets in ${locDisplay} (${subregionLabel}, ${districtName} District).`,
       documentsReviewNote: (locDisplay, districtName) =>
         `Title verification or boundary dispute assessment for land or buildings in ${locDisplay} (${districtName} District) begins with current 7/12 or PR Card extracts, mutation entries (Ferfar), prior sale/gift deeds, and sanctioned layout papers.`,
+      practicalConsiderations: (locDisplay, districtName, subregionLabel, locSlug) => [
+        `Current 7/12 or PR Card extracts, mutation entries, and Sub-Registrar searches frame property due diligence in ${locDisplay} (${subregionLabel}).`,
+        getClusterNote(locSlug, 'en', locDisplay, districtName, subregionLabel),
+      ],
     },
     mr: {
       statuteScopeNote:
@@ -191,6 +322,10 @@ export const SERVICE_DOMAIN_TEMPLATES: Record<PracticeSlug, ServiceDomainTemplat
         `${locDisplay} (${subregionLabel}, ${districtName} जिल्हा) येथील सातबारा, मिळकत पत्रिका, फेरफार नोंदी, निबंधक शोध अहवाल आणि कायदेशीर परवानग्यांची तपासणी.`,
       documentsReviewNote: (locDisplay, districtName) =>
         `${locDisplay} (${districtName}) मधील जमीन किंवा बांधकाम विषयक प्रकरणांत ताजे सातबारा/नगर भूमापन उतारे, मागील खरेदीखते, फेरफार उतारे व मोजणी कागदपत्रे तपासली जातात.`,
+      practicalConsiderations: (locDisplay, districtName, subregionLabel, locSlug) => [
+        `${locDisplay} (${subregionLabel}) मालमत्तेकरिता ताजे सातबारा, फेरफार व निबंधक शोध नोंदी तपासल्या जातात.`,
+        getClusterNote(locSlug, 'mr', locDisplay, districtName, subregionLabel),
+      ],
     },
   },
   'legal-drafting': {
@@ -205,6 +340,10 @@ export const SERVICE_DOMAIN_TEMPLATES: Record<PracticeSlug, ServiceDomainTemplat
         `Drafting or vetting agreements, release/partition deeds, wills, powers of attorney, and statutory legal notices tailored to transactions in ${locDisplay} (${subregionLabel}, ${districtName} District).`,
       documentsReviewNote: (locDisplay, districtName) =>
         `Before drafting or vetting any deed or contract for ${locDisplay} (${districtName} District), counsel verifies identity particulars, prior title or corporate authorization documents, agreed consideration terms, and prior correspondence.`,
+      practicalConsiderations: (locDisplay, districtName, subregionLabel, locSlug) => [
+        `Verified schedules, stamp-duty valuation, and registration particulars govern instrument drafting in ${locDisplay} (${subregionLabel}).`,
+        getClusterNote(locSlug, 'en', locDisplay, districtName, subregionLabel),
+      ],
     },
     mr: {
       statuteScopeNote:
@@ -217,6 +356,10 @@ export const SERVICE_DOMAIN_TEMPLATES: Record<PracticeSlug, ServiceDomainTemplat
         `${locDisplay} (${subregionLabel}, ${districtName} जिल्हा) मधील मालमत्ता व व्यावसायिक व्यवहारांसाठी करार, हक्कसोड/वाटणीपत्र, मृत्युपत्र व कायदेशीर नोटिसांचा मसुदा तयार करणे.`,
       documentsReviewNote: (locDisplay, districtName) =>
         `${locDisplay} (${districtName}) मधील दस्तऐवज मसुदा लेखनापूर्वी पक्षांची ओळख, मालमत्ता उतारे, पूर्वीचे करार व व्यवहार अटी यांची पडताळणी केली जाते.`,
+      practicalConsiderations: (locDisplay, districtName, subregionLabel, locSlug) => [
+        `${locDisplay} (${subregionLabel}) मधील दस्तऐवज लेखनासाठी चतुःसीमा, गट नोंदी व मुद्रांक शुल्क अचूक असणे महत्त्वाचे आहे.`,
+        getClusterNote(locSlug, 'mr', locDisplay, districtName, subregionLabel),
+      ],
     },
   },
   'banking-finance': {
@@ -231,6 +374,10 @@ export const SERVICE_DOMAIN_TEMPLATES: Record<PracticeSlug, ServiceDomainTemplat
         `Reviewing dishonoured cheques, statutory demand-notice timelines (15/30 days), and loan/mortgage security covenants for businesses, borrowers, or institutions in ${locDisplay} (${subregionLabel}, ${districtName} District).`,
       documentsReviewNote: (locDisplay, districtName) =>
         `Initial review in banking or Section 138 matters from ${locDisplay} (${districtName} District) depends on the original cheque, bank return memo, statutory demand notice, postal tracking receipt, and executed loan/sanction papers.`,
+      practicalConsiderations: (locDisplay, districtName, subregionLabel, locSlug) => [
+        `Original dishonoured cheques, postal tracking proofs, and statutory 30-day timelines guide banking claims in ${locDisplay} (${subregionLabel}).`,
+        getClusterNote(locSlug, 'en', locDisplay, districtName, subregionLabel),
+      ],
     },
     mr: {
       statuteScopeNote:
@@ -243,6 +390,10 @@ export const SERVICE_DOMAIN_TEMPLATES: Record<PracticeSlug, ServiceDomainTemplat
         `${locDisplay} (${subregionLabel}, ${districtName} जिल्हा) मधील धनादेश अनादर नोटिसा, १५/३० दिवसांच्या वैधानिक मुदती व कर्ज/तारण करार अटींचे कायदेशीर परीक्षण.`,
       documentsReviewNote: (locDisplay, districtName) =>
         `${locDisplay} (${districtName}) मधील बँकिंग व धनादेश प्रकरणांमध्ये मूळ धनादेश, बँक रिटर्न मेमो, वैधानिक मागणी नोटीस, टपाल पावती आणि कर्ज मंजुरी कागदपत्रे तपासली जातात.`,
+      practicalConsiderations: (locDisplay, districtName, subregionLabel, locSlug) => [
+        `${locDisplay} (${subregionLabel}) बँकिंग प्रकरणांत मूळ धनादेश, रिटर्न मेमो व ३० दिवसांच्या नोटीस मुदतीचे पालन तपासले जाते.`,
+        getClusterNote(locSlug, 'mr', locDisplay, districtName, subregionLabel),
+      ],
     },
   },
 };

@@ -22,10 +22,15 @@ import {
   type PracticeSlug,
 } from '@/lib/constants';
 import {
+  computeWordCount,
+  evaluateMatrixContentSimilarity,
+  evaluateServiceLocationMatrixIndexability,
   hasVerifiedCoverageForLocation,
   PROHIBITED_SEO_PATTERNS,
   type IndexationState,
   type RouteHttpBehavior,
+  type ServiceApprovalRecord,
+  type ServiceLocationCombinationOverride,
 } from '@/lib/indexation-validator';
 import {
   getAllServiceLocations,
@@ -95,11 +100,20 @@ export interface ServiceLocationMatrixEntry {
   recordsHeading: string;
   recordsItems: string[];
   recordsNote: string;
+  practicalConsiderationsHeading: string;
+  practicalConsiderations: string[];
   advocateRoleHeading: string;
   advocateRoleParagraph: string;
   officeRelationNote: string;
   faqs: ServiceLocationMatrixFaq[];
   practiceDistrictGuide: PracticeLocationEntry | null;
+  proseFingerprintText: string;
+  fullFingerprintText: string;
+  proseWordCount: number;
+  maxProseSimilarity: number;
+  maxFullSimilarity: number;
+  published: boolean;
+  verified: boolean;
   excluded: boolean;
   exclusionReason: string | null;
   coverageVerified: boolean;
@@ -117,6 +131,27 @@ export interface ServiceLocationMatrixSummary {
   excludedCombinations: number;
   applicableCombinations: number;
   totalBilingualPages: number;
+}
+
+export interface ServiceLocationGovernanceReport {
+  totalServices: number;
+  totalLocations: number;
+  totalDistricts: number;
+  theoreticalPairs: number;
+  theoreticalCombinations: number;
+  applicableCombinations: number;
+  generated: number;
+  published: number;
+  verified: number;
+  indexable: number;
+  withheld: number;
+  withheldReasons: string[];
+  enCount: number;
+  mrCount: number;
+  maxProseSimilarityEn: number;
+  maxProseSimilarityMr: number;
+  maxFullSimilarityEn: number;
+  maxFullSimilarityMr: number;
 }
 
 function getLocationDisplayName(loc: ServiceLocation, locale: Locale): string {
@@ -248,6 +283,12 @@ function buildEntryForLocale(params: {
     : `${courtForumNote} ${location.districtRelationshipNote.en} ${location.planningContext.en}`;
 
   const recordsNote = `${template.documentsReviewNote(locDisplay, districtName)} ${location.serviceExplanation[locale]}`;
+  const practicalConsiderations = template.practicalConsiderations(
+    locDisplay,
+    districtName,
+    subregionLabel,
+    location.slug
+  );
 
   const advocateRoleParagraph = isMr
     ? `${advocateName} (${advocateDesignation}) यांच्याकडे ${locWithDistrictMr} सह ${advocateDef.coveredRegionLabels.mr} कार्यक्षेत्रातील ${serviceTitle} प्रकरणांची जबाबदारी आहे. चौकशीसाठी ७८८७५१२३८३ वर संपर्क किंवा संपर्क नमुना उपलब्ध आहे; यामुळे परस्पर वकील-पक्षकार संबंध प्रस्थापित होत नाही.`
@@ -300,30 +341,33 @@ function buildEntryForLocale(params: {
     practiceDistrictGuides.find((item) => item.practiceAreaSlug === serviceSlug) ?? null;
 
   const subpath = `practice/${serviceSlug}/${location.slug}`;
+  const proseFingerprintText = [
+    ...introParagraphs,
+    template.tailoredScopePoint(locDisplay, districtName, subregionLabel),
+    forumParagraph,
+    recordsNote,
+    ...practicalConsiderations,
+    advocateRoleParagraph,
+  ].join(' ');
   const combinedCopy = [
     eyebrow,
     h1,
     subtitle,
     seoTitle,
     seoDescription,
-    ...introParagraphs,
+    proseFingerprintText,
     ...workItems,
-    forumParagraph,
-    recordsNote,
-    advocateRoleParagraph,
     ...faqs.flatMap((f) => [f.question, f.answer]),
   ].join(' ');
   const hasProhibited = PROHIBITED_SEO_PATTERNS.some((p) => p.test(combinedCopy));
 
-  const reasons = [...coverageCheck.reasons];
-  if (!advocateVerified) reasons.push('advocate_coverage_mismatch');
-  if (exclusion) reasons.push(`excluded:${exclusion.reason}`);
-  if (hasProhibited) reasons.push('prohibited_claims');
+  const initialReasons = [...coverageCheck.reasons];
+  if (!advocateVerified) initialReasons.push('advocate_coverage_mismatch');
+  if (exclusion) initialReasons.push(`excluded:${exclusion.reason}`);
+  if (hasProhibited) initialReasons.push('prohibited_claims');
   if (!location.isIndexable || location.indexationState !== 'INDEXABLE') {
-    reasons.push('location_not_indexable');
+    initialReasons.push('location_not_indexable');
   }
-
-  const isIndexable = reasons.length === 0 && !exclusion;
 
   return {
     key: `${serviceSlug}:${location.slug}`,
@@ -363,18 +407,27 @@ function buildEntryForLocale(params: {
     recordsHeading: serviceArea.documentationHeading,
     recordsItems: serviceArea.typicalDocuments,
     recordsNote,
+    practicalConsiderationsHeading: ui.practicalConsiderationsHeading,
+    practicalConsiderations,
     advocateRoleHeading: ui.advocateRoleHeading,
     advocateRoleParagraph,
     officeRelationNote,
     faqs,
     practiceDistrictGuide: matchingDistrictGuide,
+    proseFingerprintText,
+    fullFingerprintText: combinedCopy,
+    proseWordCount: computeWordCount(proseFingerprintText),
+    maxProseSimilarity: 0,
+    maxFullSimilarity: 0,
+    published: false,
+    verified: false,
     excluded: Boolean(exclusion),
     exclusionReason: exclusion?.reason ?? null,
     coverageVerified: coverageCheck.valid && advocateVerified,
-    isIndexable,
-    indexationState: isIndexable ? 'INDEXABLE' : 'PUBLISHED',
-    httpBehavior: exclusion ? '404_NOT_FOUND' : isIndexable ? '200_INDEXABLE' : '200_NOINDEX',
-    validationReasons: reasons,
+    isIndexable: false,
+    indexationState: 'DRAFT',
+    httpBehavior: exclusion ? '404_NOT_FOUND' : '200_NOINDEX',
+    validationReasons: initialReasons,
   };
 }
 
@@ -405,13 +458,102 @@ export function getAllServiceLocationMatrixEntries(
     practiceLinksByDistrict: new Map(),
   };
 
-  const entries: ServiceLocationMatrixEntry[] = [];
+  const rawEntries: ServiceLocationMatrixEntry[] = [];
 
   for (const serviceSlug of PRACTICE_SLUGS) {
     for (const location of locations) {
-      entries.push(buildEntryForLocale({ locale, serviceSlug, location, ctx }));
+      rawEntries.push(buildEntryForLocale({ locale, serviceSlug, location, ctx }));
     }
   }
+
+  const governanceConfig = (
+    matrix as unknown as {
+      serviceLocationGovernance?: {
+        thresholds?: {
+          minEnWords?: number;
+          minMrWords?: number;
+          maxProseSimilarity?: number;
+          maxFullSimilarity?: number;
+        };
+        serviceApprovals?: ServiceApprovalRecord[];
+        combinationOverrides?: ServiceLocationCombinationOverride[];
+      };
+    }
+  ).serviceLocationGovernance;
+
+  const thresholds = {
+    maxProseSimilarity: governanceConfig?.thresholds?.maxProseSimilarity ?? 0.62,
+    maxFullSimilarity: governanceConfig?.thresholds?.maxFullSimilarity ?? 0.65,
+  };
+  const minWords =
+    locale === 'mr'
+      ? (governanceConfig?.thresholds?.minMrWords ?? 180)
+      : (governanceConfig?.thresholds?.minEnWords ?? 220);
+
+  const serviceApprovalsMap = new Map<PracticeSlug, ServiceApprovalRecord>(
+    (governanceConfig?.serviceApprovals ?? []).map((item) => [item.service, item])
+  );
+  const overrideMap = new Map<string, ServiceLocationCombinationOverride>(
+    (governanceConfig?.combinationOverrides ?? []).map((item) => [
+      `${item.service}:${item.location}`,
+      item,
+    ])
+  );
+
+  // Run intra-locale 4-gram Jaccard fingerprint similarity across all sibling candidates
+  const similarityByKey = evaluateMatrixContentSimilarity(
+    rawEntries.map((entry) => ({
+      key: entry.key,
+      prose: entry.proseFingerprintText,
+      fullText: entry.fullFingerprintText,
+    })),
+    thresholds
+  );
+
+  const locationBySlug = new Map(locations.map((l) => [l.slug, l]));
+  const entries = rawEntries.map((entry) => {
+    const loc = locationBySlug.get(entry.locationSlug);
+    const fingerprint = similarityByKey.get(entry.key);
+    const evaluation = evaluateServiceLocationMatrixIndexability({
+      serviceSlug: entry.serviceSlug,
+      districtSlug: entry.districtSlug,
+      locationSlug: entry.locationSlug,
+      locale,
+      isParentLocationIndexable: Boolean(loc?.isIndexable && loc.indexationState === 'INDEXABLE'),
+      hasAdvocateCoverage: entry.coverageVerified,
+      serviceApproval: serviceApprovalsMap.get(entry.serviceSlug),
+      override: overrideMap.get(entry.key),
+      excluded: entry.excluded,
+      exclusionReason: entry.exclusionReason,
+      proseText: entry.proseFingerprintText,
+      fullText: entry.fullFingerprintText,
+      fingerprintResult: fingerprint,
+      minWords,
+    });
+
+    const combinedReasons = Array.from(
+      new Set([...entry.validationReasons, ...evaluation.reasons])
+    );
+
+    const finalIsIndexable = evaluation.indexable && combinedReasons.length === 0;
+    const finalIndexationState: IndexationState = finalIsIndexable
+      ? 'INDEXABLE'
+      : evaluation.indexationState === 'INDEXABLE'
+        ? 'VERIFIED'
+        : evaluation.indexationState;
+
+    return {
+      ...entry,
+      maxProseSimilarity: fingerprint?.maxProseSimilarity ?? 0,
+      maxFullSimilarity: fingerprint?.maxFullSimilarity ?? 0,
+      published: evaluation.published,
+      verified: evaluation.verified,
+      isIndexable: finalIsIndexable,
+      indexationState: finalIndexationState,
+      httpBehavior: evaluation.httpBehavior,
+      validationReasons: combinedReasons,
+    };
+  });
 
   cachedByLocale[locale] = entries;
   return entries;
@@ -421,7 +563,11 @@ export function getIndexableServiceLocationMatrixEntries(
   locale: Locale
 ): ServiceLocationMatrixEntry[] {
   return getAllServiceLocationMatrixEntries(locale).filter(
-    (entry) => !entry.excluded && entry.isIndexable && entry.httpBehavior === '200_INDEXABLE'
+    (entry) =>
+      !entry.excluded &&
+      entry.isIndexable &&
+      entry.indexationState === 'INDEXABLE' &&
+      entry.httpBehavior === '200_INDEXABLE'
   );
 }
 
@@ -500,5 +646,49 @@ export function getMatrixExclusionSummary(): ServiceLocationMatrixSummary {
     excludedCombinations: excludedCount,
     applicableCombinations: applicableCount,
     totalBilingualPages: applicableCount * 2,
+  };
+}
+
+export function getMatrixGovernanceReport(): ServiceLocationGovernanceReport {
+  const enEntries = getAllServiceLocationMatrixEntries('en');
+  const mrEntries = getAllServiceLocationMatrixEntries('mr');
+  const allLocalized = [...enEntries, ...mrEntries];
+  const totalLocations = getAllServiceLocations().length;
+  const theoreticalPairs = PRACTICE_SLUGS.length * totalLocations;
+
+  const withheldEntries = allLocalized.filter(
+    (e) => e.excluded || !e.isIndexable || e.indexationState !== 'INDEXABLE'
+  );
+  const withheldReasons = Array.from(
+    new Set(withheldEntries.flatMap((e) => e.validationReasons))
+  );
+
+  return {
+    totalServices: PRACTICE_SLUGS.length,
+    totalLocations,
+    totalDistricts: 4,
+    theoreticalPairs,
+    theoreticalCombinations: theoreticalPairs * 2,
+    applicableCombinations: allLocalized.filter((e) => !e.excluded).length,
+    generated: allLocalized.filter((e) => !e.excluded).length,
+    published: allLocalized.filter((e) => e.published).length,
+    verified: allLocalized.filter((e) => e.verified).length,
+    indexable: allLocalized.filter((e) => e.isIndexable && e.indexationState === 'INDEXABLE').length,
+    withheld: withheldEntries.length,
+    withheldReasons,
+    enCount: enEntries.filter((e) => e.isIndexable).length,
+    mrCount: mrEntries.filter((e) => e.isIndexable).length,
+    maxProseSimilarityEn: Number(
+      Math.max(...enEntries.map((e) => e.maxProseSimilarity), 0).toFixed(4)
+    ),
+    maxProseSimilarityMr: Number(
+      Math.max(...mrEntries.map((e) => e.maxProseSimilarity), 0).toFixed(4)
+    ),
+    maxFullSimilarityEn: Number(
+      Math.max(...enEntries.map((e) => e.maxFullSimilarity), 0).toFixed(4)
+    ),
+    maxFullSimilarityMr: Number(
+      Math.max(...mrEntries.map((e) => e.maxFullSimilarity), 0).toFixed(4)
+    ),
   };
 }
