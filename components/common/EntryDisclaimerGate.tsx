@@ -167,11 +167,11 @@ export function EntryDisclaimerGate({
             >
               <div className="flex items-center gap-3 border-b border-charcoal/14 pb-4 sm:gap-3.5 sm:pb-5">
                 <Image
-                  src="/logo/sa-monogram.svg"
+                  src="/logo/shirsath-associates-logo.webp"
                   alt=""
-                  width={42}
-                  height={42}
-                  className="h-9 w-9 shrink-0 border border-gold/50 bg-charcoal sm:h-10 sm:w-10"
+                  width={48}
+                  height={48}
+                  className="h-10 w-10 shrink-0 border border-gold/50 bg-charcoal object-contain sm:h-12 sm:w-12"
                 />
                 <div>
                   <p className="font-serif text-lg font-semibold leading-tight text-charcoal sm:text-xl">
@@ -289,11 +289,11 @@ export function EntryDisclaimerGate({
             >
             <div className="flex items-center gap-3.5 border-b border-ivory/15 pb-5">
               <Image
-                src="/logo/sa-monogram.svg"
+                src="/logo/shirsath-associates-logo.webp"
                 alt=""
-                width={40}
-                height={40}
-                className="h-10 w-10 shrink-0 border border-gold/50"
+                width={48}
+                height={48}
+                className="h-11 w-11 shrink-0 border border-gold/50 bg-charcoal object-contain"
               />
               <div>
                 <p className="font-serif text-lg font-medium text-ivory">{organizationName}</p>

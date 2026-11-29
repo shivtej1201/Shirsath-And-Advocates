@@ -191,11 +191,12 @@ test.describe('US-11 City/Taluka-Wise Location Pages & Internal Hierarchy', () =
       expect(sitemapXml).toContain(item.mr);
     }
 
-    // Header contact controls on city/taluka page provide tel:+917887512383 and contextual WhatsApp for that location
+    // Floating WhatsApp on city/taluka page pre-fills contextual neutral message while header stays clean
     await page.goto('/areas-served/nashik/malegaon/');
     await expect(page.locator('[data-direct-connect]')).toHaveCount(0);
-    await expect(page.locator('header a[data-header-contact="phone"]')).toHaveAttribute('href', 'tel:+917887512383');
-    const waHref = await page.locator('header a[data-header-contact="whatsapp"]').getAttribute('href');
+    await expect(page.locator('header [data-header-contact]')).toHaveCount(0);
+    await expect(page.locator('header a[href^="tel:"]')).toHaveCount(0);
+    const waHref = await page.locator('a[data-floating-whatsapp="true"]').getAttribute('href');
     expect(waHref).toMatch(/^https:\/\/wa\.me\/917887512383\?text=/);
     expect(new URL(waHref!).searchParams.get('text')).toContain('Malegaon');
     await expect(page.locator('header a[href^="mailto:"]')).toHaveCount(0);

@@ -450,10 +450,10 @@ async function main() {
     }
 
     await page.goto(`${BASE_URL}/criminal-lawyers-in-dhule/`, { waitUntil: 'domcontentloaded' });
-    const dcRemaining = await page.locator('[data-direct-connect]').count();
-    const phoneHref = await page.locator('header a[data-header-contact="phone"]').getAttribute('href');
-    const waHref = await page.locator('header a[data-header-contact="whatsapp"]').getAttribute('href');
-    const validPhone = phoneHref === 'tel:+917887512383';
+    const obsoleteHeaderControls = await page
+      .locator('[data-direct-connect], header [data-header-contact], header a[href^="tel:"], header a[href*="wa.me"]')
+      .count();
+    const waHref = await page.locator('a[data-floating-whatsapp="true"]').getAttribute('href');
     const validWa = Boolean(
       waHref &&
         waHref.startsWith('https://wa.me/917887512383?text=') &&
@@ -463,21 +463,21 @@ async function main() {
       !process.env.NEXT_PUBLIC_VERIFIED_OFFICE_EMAIL &&
       !process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_EMAIL &&
       (await page.locator('header a[href^="mailto:"]').count()) > 0;
-    if (dcRemaining > 0 || !validPhone || !validWa || hasUnverifiedEmail) {
+    if (obsoleteHeaderControls > 0 || !validWa || hasUnverifiedEmail) {
       findings.push({
         url: '/criminal-lawyers-in-dhule/',
         language: 'en-IN',
-        claim: 'Header Phone/WhatsApp invalid, floating Direct Connect still mounted, or exposed unverified Email',
-        category: 'Header Contact Compliance',
+        claim: 'Floating WhatsApp invalid, deprecated header/Direct Connect controls still mounted, or exposed unverified Email',
+        category: 'Floating Contact Compliance',
         severity: 'CRITICAL',
-        source: 'header-contact',
+        source: 'floating-contact',
         status: 'VIOLATION',
       });
     }
 
     // Informational warnings tracking genuinely withheld owner particulars
     const warnings = [
-      { item: 'Advocate enrolment number, Bar Council particulars & qualifications (intentionally omitted)', status: 'WITHHELD' },
+      { item: 'Advocate enrolment number, Bar Council particulars & associate undisclosed degrees (intentionally omitted)', status: 'WITHHELD' },
       { item: 'Direct office public email & Maps URL (intentionally omitted unless configured)', status: 'WITHHELD' },
       { item: 'Individual advocate portraits & office photography (shared brand visuals active)', status: 'WITHHELD' },
     ];

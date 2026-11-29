@@ -2,56 +2,63 @@ import { expect, test } from '@playwright/test';
 
 const RESPONSIVE_WIDTHS = [320, 360, 375, 390, 414, 768, 1024, 1280, 1440] as const;
 
-test.describe('Header Contact Controls Accessibility, Safety & Responsive Coverage', () => {
+test.describe('Header Cleanliness & Floating WhatsApp Accessibility, Safety & Responsive Coverage', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
       window.localStorage.setItem('shirsath_disclaimer_ack_v1', 'accepted');
     });
   });
 
-  test('Header Phone and WhatsApp icons replace Quick Contact / Direct Connect cleanly across EN and MR', async ({
+  test('Header omits phone/WhatsApp/Direct Connect controls and Floating WhatsApp uses contextual URL across EN and MR', async ({
     page,
     isMobile,
   }) => {
-    test.skip(isMobile, 'Desktop header contact control & removal verification');
+    test.skip(isMobile, 'Desktop header cleanliness & floating WhatsApp verification');
 
     await page.goto('/');
 
-    // Zero floating Quick Contact or Direct Connect controls anywhere
+    // Zero Direct Connect or Header phone/WhatsApp controls anywhere
     await expect(page.locator('[data-quick-contact]')).toHaveCount(0);
     await expect(page.locator('[data-direct-connect]')).toHaveCount(0);
+    await expect(page.locator('[data-header-contact]')).toHaveCount(0);
+    await expect(page.locator('header a[href^="tel:"]')).toHaveCount(0);
+    await expect(page.locator('header a[href*="wa.me"]')).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Quick Contact|Quick Connect|Direct Connect/i })).toHaveCount(0);
 
-    // Header navigation preserves exact 5 items and renames Practice Areas -> Practices
+    // Header navigation preserves exact 5 items + EN | मराठी and logo brand link
     const desktopLinks = await page.locator('header nav a').allTextContents();
     expect(desktopLinks).toEqual(['About', 'Advocates', 'Practices', 'Office', 'Contact']);
+    await expect(page.locator('header a[href="/"][data-header-brand="true"]')).toHaveAttribute(
+      'aria-label',
+      'Shirsath & Associates'
+    );
+    await expect(page.locator('header img[src*="shirsath-associates-logo"]')).toBeVisible();
+    await expect(page.locator('header a[href="/mr/"]')).toHaveText('मराठी');
 
-    // Header Phone + WhatsApp icon controls have accessible labels and exact verified URLs
-    const phoneLink = page.locator('header a[data-header-contact="phone"]');
-    const waLink = page.locator('header a[data-header-contact="whatsapp"]');
-    await expect(phoneLink).toHaveCount(1);
-    await expect(waLink).toHaveCount(1);
-    await expect(phoneLink).toHaveAttribute('aria-label', 'Call Shirsath & Associates');
-    await expect(phoneLink).toHaveAttribute('href', 'tel:+917887512383');
-    await expect(waLink).toHaveAttribute('aria-label', 'WhatsApp Shirsath & Associates');
+    // Bottom-right floating WhatsApp link exists, is fixed bottom-right, accessible, and contextual
+    const floatingWa = page.locator('a[data-floating-whatsapp="true"]');
+    await expect(floatingWa).toHaveCount(1);
+    await expect(floatingWa).toBeVisible();
+    await expect(floatingWa).toHaveAttribute('aria-label', 'WhatsApp Shirsath & Associates');
+    await expect(floatingWa).toHaveCSS('position', 'fixed');
 
-    const waHref = await waLink.getAttribute('href');
+    const waHref = await floatingWa.getAttribute('href');
     expect(waHref).toMatch(/^https:\/\/wa\.me\/917887512383\?text=/);
     expect(new URL(waHref!).searchParams.get('text')).toContain('enquire regarding a legal matter');
-    await expect(page.locator('header a[href^="mailto:"]')).toHaveCount(0);
 
-    const phoneBox = await phoneLink.boundingBox();
-    const waBox = await waLink.boundingBox();
-    expect(phoneBox?.width ?? 0).toBeGreaterThanOrEqual(43.5);
-    expect(phoneBox?.height ?? 0).toBeGreaterThanOrEqual(43.5);
-    expect(waBox?.width ?? 0).toBeGreaterThanOrEqual(43.5);
-    expect(waBox?.height ?? 0).toBeGreaterThanOrEqual(43.5);
+    const waBox = await floatingWa.boundingBox();
+    expect(waBox?.width ?? 0).toBeGreaterThanOrEqual(44);
+    expect(waBox?.height ?? 0).toBeGreaterThanOrEqual(44);
+
+    await floatingWa.focus();
+    await expect(floatingWa).toBeFocused();
+    await expect(floatingWa).toHaveCSS('outline-style', /solid/);
 
     // Footer includes Areas link to /areas/
     await expect(page.locator('footer a[href="/areas/"]')).toHaveText('Areas');
   });
 
-  test('Header contact controls fit inside viewport across 320px-1440px without overlap and preserve Marathi localization', async ({
+  test('Floating WhatsApp stays bottom-right without overflow or overlap across 320px-1440px and preserves Marathi localization', async ({
     page,
     isMobile,
   }) => {
@@ -63,63 +70,83 @@ test.describe('Header Contact Controls Accessibility, Safety & Responsive Covera
       for (const path of ['/', '/contact/', '/mr/']) {
         await page.goto(path);
 
-        const phoneLink = page.locator('header a[data-header-contact="phone"]');
-        const waLink = page.locator('header a[data-header-contact="whatsapp"]');
-        await expect(phoneLink).toBeVisible();
-        await expect(waLink).toBeVisible();
+        const floatingWa = page.locator('a[data-floating-whatsapp="true"]');
+        await expect(floatingWa).toBeVisible();
+        await expect(page.locator('header [data-header-contact]')).toHaveCount(0);
 
         const metrics = await page.evaluate(() => {
-          const phoneRect = document
-            .querySelector('header a[data-header-contact="phone"]')
-            ?.getBoundingClientRect();
-          const waRect = document
-            .querySelector('header a[data-header-contact="whatsapp"]')
-            ?.getBoundingClientRect();
+          const waEl = document.querySelector('a[data-floating-whatsapp="true"]');
+          const rect = waEl?.getBoundingClientRect();
+          const submitBtn = document.querySelector('#contact-submit, button[type="submit"]');
+          const submitRect = submitBtn?.getBoundingClientRect();
+          const style = waEl ? getComputedStyle(waEl) : null;
           return {
             overflow: document.documentElement.scrollWidth > window.innerWidth,
-            phoneRight: phoneRect ? phoneRect.right : 0,
-            waRight: waRect ? waRect.right : 0,
-            waHeight: waRect ? waRect.height : 0,
-            phoneHeight: phoneRect ? phoneRect.height : 0,
+            position: style?.position ?? null,
+            left: rect ? rect.left : 0,
+            right: rect ? rect.right : 0,
+            top: rect ? rect.top : 0,
+            bottom: rect ? rect.bottom : 0,
+            height: rect ? rect.height : 0,
+            width: rect ? rect.width : 0,
+            viewportWidth: window.innerWidth,
+            viewportHeight: window.innerHeight,
+            overlapsSubmit: Boolean(
+              submitRect &&
+                rect &&
+                !(
+                  submitRect.bottom <= rect.top ||
+                  submitRect.top >= rect.bottom ||
+                  submitRect.right <= rect.left ||
+                  submitRect.left >= rect.right
+                )
+            ),
           };
         });
 
         expect(metrics.overflow, `Zero overflow at ${width}px (${path})`).toBe(false);
-        expect(metrics.phoneRight, `Phone stays inside right bound at ${width}px (${path})`).toBeLessThanOrEqual(
+        expect(metrics.position).toBe('fixed');
+        expect(metrics.left, `Positioned in right half at ${width}px (${path})`).toBeGreaterThan(
+          metrics.viewportWidth / 2
+        );
+        expect(metrics.top, `Positioned in lower half at ${width}px (${path})`).toBeGreaterThan(
+          metrics.viewportHeight / 2
+        );
+        expect(metrics.right, `Fits within viewport width at ${width}px (${path})`).toBeLessThanOrEqual(
           width + 1
         );
-        expect(metrics.waRight, `WhatsApp stays inside right bound at ${width}px (${path})`).toBeLessThanOrEqual(
-          width + 1
+        expect(metrics.bottom, `Fits within viewport height at ${width}px (${path})`).toBeLessThanOrEqual(
+          metrics.viewportHeight + 1
         );
-        expect(metrics.phoneHeight, `Phone 44px height at ${width}px`).toBeGreaterThanOrEqual(43.5);
-        expect(metrics.waHeight, `WhatsApp 44px height at ${width}px`).toBeGreaterThanOrEqual(43.5);
+        expect(metrics.width, `Minimum 44px width at ${width}px`).toBeGreaterThanOrEqual(44);
+        expect(metrics.height, `Minimum 44px height at ${width}px`).toBeGreaterThanOrEqual(44);
+        expect(metrics.overlapsSubmit, `Does not cover contact submit at ${width}px (${path})`).toBe(false);
       }
     }
 
     // Marathi page verification
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/mr/');
-    await expect(page.locator('header a[data-header-contact="phone"]')).toHaveAttribute(
-      'aria-label',
-      'शिरसाठ अँड असोसिएट्सला कॉल करा'
-    );
-    await expect(page.locator('header a[data-header-contact="whatsapp"]')).toHaveAttribute(
+    await expect(page.locator('header [data-header-contact]')).toHaveCount(0);
+    await expect(page.locator('a[data-floating-whatsapp="true"]')).toHaveAttribute(
       'aria-label',
       'शिरसाठ अँड असोसिएट्सशी व्हॉट्सअ‍ॅप संपर्क'
     );
     await expect(page.locator('footer a[href="/mr/areas/"]')).toHaveText('सेवा क्षेत्रे');
   });
 
-  test('Mobile Header Contact Controls render cleanly without overflow or form collision', async ({
+  test('Mobile Floating WhatsApp and clean Header render without overflow or menu collision', async ({
     page,
     isMobile,
   }) => {
-    test.skip(!isMobile, 'Mobile device header contact verification');
+    test.skip(!isMobile, 'Mobile device floating WhatsApp verification');
 
     await page.goto('/contact/');
     await expect(page.locator('[data-direct-connect]')).toHaveCount(0);
-    await expect(page.locator('header a[data-header-contact="phone"]')).toBeVisible();
-    await expect(page.locator('header a[data-header-contact="whatsapp"]')).toBeVisible();
+    await expect(page.locator('header [data-header-contact]')).toHaveCount(0);
+    await expect(page.locator('header a[href^="tel:"]')).toHaveCount(0);
+    await expect(page.locator('header a[href*="wa.me"]')).toHaveCount(0);
+    await expect(page.locator('a[data-floating-whatsapp="true"]')).toBeVisible();
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth

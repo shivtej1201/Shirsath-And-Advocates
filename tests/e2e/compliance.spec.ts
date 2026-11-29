@@ -67,7 +67,13 @@ test.describe('US-06 Compliance, Professional Identity & Content QA', () => {
     await page.goto('/advocates/chandan-d-shirsath/');
     const advocateMain = await page.locator('main').innerText();
     expect(advocateMain).toMatch(/Disclosure Note:/i);
-    expect(advocateMain).toContain('unverified Bar Council enrolment numbers and academic degrees are intentionally omitted');
+    expect(advocateMain).toContain('Bar Council enrolment numbers and undisclosed particulars are intentionally omitted');
+    expect(advocateMain).toContain('B.A. LL.B. | D.T.L. | LL.M.');
+    expect(advocateMain).toContain('Principal Advocate');
+    expect(advocateMain).toContain('Dhule, Sakri and Nandurbar Districts');
+    expect(advocateMain).toContain('lower courts');
+    expect(advocateMain).not.toContain('lowers courts');
+    expect(advocateMain).toContain('Khandesh');
     expect(advocateMain).toContain('Pimpalner, Tal. Sakri, Dist. Dhule 424306');
     expect(advocateMain).toContain('7887512383');
 
@@ -113,11 +119,11 @@ test.describe('US-06 Compliance, Professional Identity & Content QA', () => {
     isMobile,
   }) => {
     await page.goto('/');
-    await expect(page.locator('header img[src*="sa-monogram"]')).toBeVisible();
-    await expect(page.locator('footer img[src*="sa-monogram"]')).toBeVisible();
+    await expect(page.locator('header img[src*="shirsath-associates-logo"]')).toBeVisible();
+    await expect(page.locator('footer img[src*="shirsath-associates-logo"]')).toBeVisible();
     if (isMobile) {
       await page.locator('header button[aria-controls="mobile-navigation-drawer"]').click();
-      await expect(page.locator('#mobile-navigation-drawer img[src*="sa-monogram"]')).toBeVisible();
+      await expect(page.locator('#mobile-navigation-drawer img[src*="shirsath-associates-logo"]')).toBeVisible();
       await page.keyboard.press('Escape');
     }
     await expect(page.locator('body')).toContainText('Serving Legal Needs Across Maharashtra.');

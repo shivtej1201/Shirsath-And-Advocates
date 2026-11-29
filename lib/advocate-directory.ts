@@ -164,7 +164,7 @@ export function getTeamMembers(locale: Locale): AdvocateTeamMember[] {
         photo: siteContent.advocate.portraitSrc,
         languages: siteContent.advocate.languagesValue,
         enrolment: undefined,
-        qualifications: undefined,
+        qualifications: def.qualifications,
         districtIds,
         citySlugs,
         practiceAreas: Array.from(practiceAreaSet),

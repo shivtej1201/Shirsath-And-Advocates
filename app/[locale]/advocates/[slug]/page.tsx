@@ -122,8 +122,13 @@ export default async function AdvocateMemberProfilePage({
           as="h1"
           eyebrow={member.designation}
           title={member.name}
-          description={member.jurisdictionSummary}
+          description={member.qualifications ?? member.jurisdictionSummary}
         />
+        {member.qualifications ? (
+          <p className="mt-3 max-w-3xl font-sans text-sm leading-relaxed text-muted">
+            {member.jurisdictionSummary}
+          </p>
+        ) : null}
       </Section>
 
       <AdvocateProfile

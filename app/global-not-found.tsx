@@ -41,11 +41,11 @@ export default function GlobalNotFound() {
           <div className="mx-auto flex max-w-6xl items-center justify-between px-5 sm:px-8">
             <Link href="/" className="flex min-h-[44px] items-center gap-3">
               <Image
-                src="/logo/sa-monogram.svg"
+                src="/logo/shirsath-associates-logo.webp"
                 alt=""
-                width={40}
-                height={40}
-                className="h-10 w-10 border border-gold/40"
+                width={44}
+                height={44}
+                className="h-11 w-11 border border-gold/45 bg-charcoal object-contain"
               />
               <span className="flex flex-col">
                 <span className="font-serif text-lg font-semibold leading-tight text-charcoal sm:text-xl">

@@ -129,6 +129,11 @@ export default async function AdvocatesDirectoryPage({
                     <h3 className="mt-1 font-serif text-2xl font-medium text-charcoal">
                       {member.name}
                     </h3>
+                    {member.qualifications ? (
+                      <p className="mt-1.5 font-sans text-xs font-medium tracking-[0.12em] text-charcoal/80">
+                        {member.qualifications}
+                      </p>
+                    ) : null}
                     <p className="mt-3 font-sans text-sm leading-relaxed text-charcoal/85">
                       {member.bio}
                     </p>

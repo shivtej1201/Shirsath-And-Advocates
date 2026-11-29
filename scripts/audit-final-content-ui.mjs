@@ -36,6 +36,7 @@ const OBSOLETE_PUBLIC_PATTERNS = [
   { id: 'obsolete_quick_contact', regex: /\bQuick\s*(?:Contact|Connect)\b|त्वरित\s+संपर्क/i },
   { id: 'obsolete_direct_connect', regex: /\bDirect\s+Connect\b/i },
   { id: 'repeated_pimpalner_coordination', regex: /coordinated\s+with\s+the\s+Pimpalner\s+office/i },
+  { id: 'lowers_courts_typo', regex: /\blowers\s+courts\b/i },
   { id: 'office_24_7_claim', regex: /Office\s+available\s+24\/7|कार्यालय\s+२४\/७\s+सुरू/i },
 ];
 

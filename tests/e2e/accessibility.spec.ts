@@ -65,40 +65,37 @@ test.describe('US-08 Accessibility & UX Quality Verification', () => {
     await expect(page.locator('#main-content')).toBeFocused();
   });
 
-  test('Header phone and WhatsApp contact controls support keyboard focus, aria-labels, 44px hit targets, and pass axe-core', async ({
+  test('Floating WhatsApp contact control supports keyboard focus, aria-label, 44px hit target, and passes axe-core without header contact controls', async ({
     page,
     isMobile,
   }) => {
-    test.skip(isMobile, 'Desktop header contact control accessibility flow');
+    test.skip(isMobile, 'Desktop floating contact accessibility flow');
 
     await page.goto('/criminal-lawyers-in-dhule/');
     await expect(page.locator('[data-direct-connect]')).toHaveCount(0);
+    await expect(page.locator('header [data-header-contact]')).toHaveCount(0);
+    await expect(page.locator('header a[href^="tel:"]')).toHaveCount(0);
+    await expect(page.locator('header a[href*="wa.me"]')).toHaveCount(0);
 
-    const phoneLink = page.getByRole('link', { name: 'Call Shirsath & Associates' });
     const whatsappLink = page.getByRole('link', { name: 'WhatsApp Shirsath & Associates' });
 
-    await expect(phoneLink).toBeVisible();
     await expect(whatsappLink).toBeVisible();
-    await phoneLink.focus();
-    await expect(phoneLink).toHaveCSS('outline-style', /solid/);
     await whatsappLink.focus();
     await expect(whatsappLink).toHaveCSS('outline-style', /solid/);
 
-    const phoneBox = await phoneLink.boundingBox();
     const waBox = await whatsappLink.boundingBox();
-    expect(phoneBox?.width ?? 0).toBeGreaterThanOrEqual(43.5);
-    expect(phoneBox?.height ?? 0).toBeGreaterThanOrEqual(43.5);
     expect(waBox?.width ?? 0).toBeGreaterThanOrEqual(43.5);
     expect(waBox?.height ?? 0).toBeGreaterThanOrEqual(43.5);
 
-    const headerAxe = await new AxeBuilder({ page })
+    const surfaceAxe = await new AxeBuilder({ page })
       .include('header')
+      .include('a[data-floating-whatsapp="true"]')
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
-    const headerBlocking = headerAxe.violations.filter(
+    const blocking = surfaceAxe.violations.filter(
       (v) => v.impact === 'critical' || v.impact === 'serious'
     );
-    expect(headerBlocking).toEqual([]);
+    expect(blocking).toEqual([]);
   });
 
   test('Mobile navigation drawer traps focus, isolates background, passes 320px/414px overflow, and restores focus', async ({

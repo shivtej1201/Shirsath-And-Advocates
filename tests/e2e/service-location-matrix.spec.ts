@@ -136,8 +136,8 @@ test.describe('Service × Location Matrix End-to-End Verification', () => {
       expect(ldEn).toContain(item.advEn);
       expect(ldEn).not.toMatch(item.forbiddenEn);
 
-      // Header contextual WhatsApp prefill on Service x Location EN
-      const waEn = await page.locator('header a[data-header-contact="whatsapp"]').getAttribute('href');
+      // Floating contextual WhatsApp prefill on Service x Location EN
+      const waEn = await page.locator('a[data-floating-whatsapp="true"]').getAttribute('href');
       expect(waEn).toMatch(/^https:\/\/wa\.me\/917887512383\?text=/);
       const textEn = new URL(waEn!).searchParams.get('text') || '';
       expect(textEn).toContain(item.serviceEn);
@@ -151,7 +151,7 @@ test.describe('Service × Location Matrix End-to-End Verification', () => {
       expect(mainTextMr).toContain(item.advMr);
       expect(mainTextMr).toMatch(/[\u0900-\u097F]/);
 
-      const waMr = await page.locator('header a[data-header-contact="whatsapp"]').getAttribute('href');
+      const waMr = await page.locator('a[data-floating-whatsapp="true"]').getAttribute('href');
       const textMr = new URL(waMr!).searchParams.get('text') || '';
       expect(textMr).toContain(item.serviceMr);
       expect(textMr).toContain(item.placeMr);

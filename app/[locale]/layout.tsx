@@ -10,11 +10,13 @@ import {
 } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { getContent } from '@/content';
+import { getContactChannels } from '@/lib/contact-directory';
 import { LOCALES, getSiteUrl } from '@/lib/constants';
 import { isValidLocale } from '@/lib/utils';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { EntryDisclaimerGate } from '@/components/common/EntryDisclaimerGate';
+import { FloatingContact } from '@/components/contact/FloatingContact';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -66,7 +68,7 @@ export async function generateMetadata({
     icons: {
       icon: '/favicon/favicon.svg',
       shortcut: '/favicon/favicon.svg',
-      apple: '/logo/sa-monogram.svg',
+      apple: '/logo/shirsath-associates-apple-icon.png',
     },
   };
 }
@@ -85,6 +87,7 @@ export default async function LocaleLayout({
   }
 
   const content = getContent(locale);
+  const channels = getContactChannels(locale);
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
   const fontClasses =
     locale === 'mr'
@@ -104,6 +107,11 @@ export default async function LocaleLayout({
             {children}
           </main>
           <Footer content={content} />
+          <FloatingContact
+            locale={locale}
+            whatsappBaseHref={channels.whatsapp.enabled ? channels.whatsapp.href : null}
+            whatsappAriaLabel={content.brand.whatsappAriaLabel}
+          />
         </EntryDisclaimerGate>
 
         {gaId ? (

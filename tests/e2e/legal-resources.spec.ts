@@ -103,9 +103,9 @@ test.describe('Legal Resources Hub, Topics & Selective Topic x Location E2E', ()
         expect(mainText).not.toMatch(forbidden);
       }
 
-      // Contextual Header WhatsApp URL
+      // Contextual Floating WhatsApp URL
       const waHref = await page
-        .locator('header a[data-header-contact="whatsapp"]')
+        .locator('a[data-floating-whatsapp="true"]')
         .getAttribute('href');
       expect(waHref).toBeTruthy();
       const waMsg = new URL(waHref!).searchParams.get('text') || '';

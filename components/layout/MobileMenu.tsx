@@ -55,7 +55,7 @@ export function MobileMenu({
 
     const backgroundNodes = Array.from(
       document.querySelectorAll<HTMLElement>(
-        '[data-header-brand="true"], [data-header-inert="true"], #main-content, footer'
+        '[data-header-brand="true"], [data-header-inert="true"], [data-floating-inert="true"], #main-content, footer'
       )
     );
     const previousInert = backgroundNodes.map((el) => el.inert);
@@ -168,11 +168,11 @@ export function MobileMenu({
                   className="flex min-h-[44px] min-w-0 items-center gap-2.5 focus-visible:outline-2"
                 >
                   <Image
-                    src="/logo/sa-monogram.svg"
+                    src="/logo/shirsath-associates-logo.webp"
                     alt=""
-                    width={36}
-                    height={36}
-                    className="h-9 w-9 shrink-0 border border-gold/40"
+                    width={44}
+                    height={44}
+                    className="h-11 w-11 shrink-0 border border-gold/45 bg-charcoal object-contain"
                   />
                   <span className="truncate font-serif text-lg font-medium text-charcoal">
                     {brandName}

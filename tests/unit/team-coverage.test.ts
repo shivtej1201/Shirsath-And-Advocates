@@ -42,15 +42,22 @@ describe('Advocate Team Model, Geographic Mapping & Governance', () => {
     expect(chandan.isPrincipal).toBe(true);
     expect(chandan.districtIds).toEqual(['dhule', 'nandurbar']);
     expect(chandan.enrolment).toBeUndefined();
-    expect(chandan.qualifications).toBeUndefined();
+    expect(chandan.qualifications).toBe('B.A. LL.B. | D.T.L. | LL.M.');
+    expect(chandan.bio).toContain('Principal Advocate');
+    expect(chandan.bio).toContain('Dhule, Sakri and Nandurbar Districts');
+    expect(chandan.bio).toContain('lower courts');
+    expect(chandan.bio).not.toContain('lowers courts');
+    expect(chandan.bio).toContain('Khandesh');
 
     const himanshu = publishedEn[1];
     expect(himanshu.name).toBe('Adv. Himanshu Sonawane');
     expect(himanshu.districtIds).toEqual(['nashik']);
+    expect(himanshu.qualifications).toBeUndefined();
 
     const yugandhara = publishedEn[2];
     expect(yugandhara.name).toBe('Adv. Yugandhara Gadage');
     expect(yugandhara.districtIds).toEqual(['pune']);
+    expect(yugandhara.qualifications).toBeUndefined();
 
     expect(getPlaceholderTeamMembers('en')).toHaveLength(0);
     expect(getPlaceholderTeamMembers('mr')).toHaveLength(0);

@@ -27,8 +27,10 @@ test.describe('Practice-Location SEO, Mapping & Header Contact Contextual Safety
     expect(jsonLdText.join(' ')).not.toContain('Adv. Yugandhara Gadage');
 
     await expect(page.locator('[data-direct-connect]')).toHaveCount(0);
-    await expect(page.locator('header a[data-header-contact="phone"]')).toHaveAttribute('href', 'tel:+917887512383');
-    const waLink = page.locator('header a[data-header-contact="whatsapp"]');
+    await expect(page.locator('header [data-header-contact]')).toHaveCount(0);
+    await expect(page.locator('header a[href^="tel:"]')).toHaveCount(0);
+    await expect(page.locator('header a[href*="wa.me"]')).toHaveCount(0);
+    const waLink = page.locator('a[data-floating-whatsapp="true"]');
     await expect(waLink).toBeVisible();
     const waHref = await waLink.getAttribute('href');
     expect(waHref).toMatch(/^https:\/\/wa\.me\/917887512383\?text=/);
@@ -82,29 +84,26 @@ test.describe('Practice-Location SEO, Mapping & Header Contact Contextual Safety
     }
 
     await page.goto('/criminal-lawyers-in-pune/');
-    const puneWaHref = await page.locator('header a[data-header-contact="whatsapp"]').getAttribute('href');
+    const puneWaHref = await page.locator('a[data-floating-whatsapp="true"]').getAttribute('href');
     expect(puneWaHref).toMatch(/^https:\/\/wa\.me\/917887512383\?text=/);
     expect(new URL(puneWaHref!).searchParams.get('text')).toContain('Pune');
     await expect(page.locator('header a[href^="mailto:"]')).toHaveCount(0);
   });
 
-  test('Marathi practice-location page and mobile Header Contact controls respect 44px targets and zero overflow at 320px/360px/390px', async ({
+  test('Marathi practice-location page and mobile Floating WhatsApp respect 44px targets and zero overflow at 320px/360px/390px', async ({
     page,
     isMobile,
   }) => {
-    test.skip(!isMobile, 'Mobile Header contact & responsive tests run in mobile project');
+    test.skip(!isMobile, 'Mobile Floating WhatsApp & responsive tests run in mobile project');
 
     for (const width of [320, 360, 390]) {
       await page.setViewportSize({ width, height: 740 });
       await page.goto('/mr/criminal-lawyers-in-dhule/');
       await expect(page.locator('h1')).toContainText('धुळे येथील फौजदारी विधी कार्यक्षेत्र');
 
-      const phoneEl = page.locator('header a[data-header-contact="phone"]');
-      const waEl = page.locator('header a[data-header-contact="whatsapp"]');
-      const phoneBox = await phoneEl.boundingBox();
+      await expect(page.locator('header [data-header-contact]')).toHaveCount(0);
+      const waEl = page.locator('a[data-floating-whatsapp="true"]');
       const waBox = await waEl.boundingBox();
-      expect(phoneBox?.height ?? 0).toBeGreaterThanOrEqual(43.5);
-      expect(phoneBox?.width ?? 0).toBeGreaterThanOrEqual(43.5);
       expect(waBox?.height ?? 0).toBeGreaterThanOrEqual(43.5);
       expect(waBox?.width ?? 0).toBeGreaterThanOrEqual(43.5);
 

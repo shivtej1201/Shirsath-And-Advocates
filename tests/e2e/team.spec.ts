@@ -18,6 +18,11 @@ test.describe('US-10A & Master Task: Team Directory, Profile Routing & Dummy Rem
     await expect(page.locator('h1')).toContainText('Advocates & Regional Coverage');
     const enMain = await page.locator('main').innerText();
     expect(enMain).toContain('Adv. Chandan D. Shirsath');
+    expect(enMain).toContain('B.A. LL.B. | D.T.L. | LL.M.');
+    expect(enMain).toContain('Principal Advocate');
+    expect(enMain).toContain('Dhule, Sakri and Nandurbar Districts');
+    expect(enMain).toContain('lower courts');
+    expect(enMain).not.toContain('lowers courts');
     expect(enMain).toContain('Adv. Himanshu Sonawane');
     expect(enMain).toContain('Adv. Yugandhara Gadage');
     expect(enMain).not.toMatch(/\b(John|Sunny|Shiva|Modi)\b/);
@@ -137,5 +142,17 @@ test.describe('US-10A & Master Task: Team Directory, Profile Routing & Dummy Rem
         expect(overflow, `No overflow on ${route} at ${width}px`).toBe(false);
       }
     }
+
+    await page.goto('/advocates/chandan-d-shirsath/');
+    const chandanText = await page.locator('main').innerText();
+    expect(chandanText).toContain('Adv. Chandan D. Shirsath');
+    expect(chandanText).toContain('B.A. LL.B. | D.T.L. | LL.M.');
+    expect(chandanText).toContain('Principal Advocate at Shirsath & Associates');
+    expect(chandanText).toContain('civil and criminal law');
+    expect(chandanText).toContain('Dhule, Sakri and Nandurbar Districts and its lower courts also');
+    expect(chandanText).toContain('Khandesh');
+    expect(chandanText).not.toContain('lowers courts');
+    const ldRaw = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(' ');
+    expect(ldRaw).not.toMatch(/hasCredential/i);
   });
 });

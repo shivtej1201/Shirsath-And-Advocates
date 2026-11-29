@@ -52,13 +52,14 @@ describe('US-05 deterministic performance & bundle regression guards', () => {
     expect(errorBoundaryClientFiles.length).toBeLessThanOrEqual(2);
   });
 
-  it('keeps header contact controls free of bloated menu runtimes and respects compact UI client file cap', () => {
-    const controlsSource = fs.readFileSync(
-      path.join(ROOT, 'components', 'layout', 'HeaderContactControls.tsx'),
+  it('keeps floating WhatsApp free of bloated menu runtimes and respects compact UI client file cap', () => {
+    const floatingSource = fs.readFileSync(
+      path.join(ROOT, 'components', 'contact', 'FloatingContact.tsx'),
       'utf8'
     );
-    expect(controlsSource).toContain('buildContextualWhatsAppHref');
-    expect(controlsSource).not.toContain('DirectConnect');
+    expect(floatingSource).toContain('buildContextualWhatsAppHref');
+    expect(floatingSource).not.toContain('DirectConnect');
+    expect(fs.existsSync(path.join(ROOT, 'components', 'layout', 'HeaderContactControls.tsx'))).toBe(false);
   });
 
   it('keeps public image/logo assets compact and enforces priority + explicit dimensions on LCP candidates', () => {

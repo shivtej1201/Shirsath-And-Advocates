@@ -92,8 +92,12 @@ test.describe('Shirsath & Associates E2E Flows', () => {
     await expect(page.locator('header')).not.toContainText('Areas Served');
     await expect(page.locator('header')).not.toContainText('Practice Areas');
     await expect(page.locator('header')).not.toContainText('Direct Connect');
-    await expect(page.locator('header a[data-header-contact="phone"]')).toHaveAttribute('href', 'tel:+917887512383');
-    await expect(page.locator('header a[data-header-contact="whatsapp"]')).toHaveAttribute(
+    await expect(page.locator('header [data-header-contact]')).toHaveCount(0);
+    await expect(page.locator('header [data-direct-connect]')).toHaveCount(0);
+    await expect(page.locator('header a[href^="tel:"]')).toHaveCount(0);
+    await expect(page.locator('header a[href*="wa.me"]')).toHaveCount(0);
+    await expect(page.locator('a[data-floating-whatsapp="true"]')).toBeVisible();
+    await expect(page.locator('a[data-floating-whatsapp="true"]')).toHaveAttribute(
       'href',
       /^https:\/\/wa\.me\/917887512383\?text=/
     );
@@ -140,7 +144,7 @@ test.describe('Shirsath & Associates E2E Flows', () => {
     expect(page.url()).not.toContain('/en/');
   });
 
-  test('Test 4: Mobile header fits 320-414px EN/MR without clipping, traps drawer focus, covers contact icons, and closes cleanly', async ({
+  test('Test 4: Mobile header fits 320-414px EN/MR without clipping, omits contact icons, traps drawer focus, and keeps floating WhatsApp clear', async ({
     page,
     isMobile,
   }) => {
@@ -153,28 +157,34 @@ test.describe('Shirsath & Associates E2E Flows', () => {
 
         const headerState = await page.evaluate(() => {
           const header = document.querySelector('header');
-          const brandTitle = header?.querySelector('a span span:first-child');
+          const brandTitle = header?.querySelector(
+            'a[href="/"][data-header-brand="true"] span, a[href="/mr/"][data-header-brand="true"] span'
+          );
           const menuBtn = header?.querySelector('button');
-          const phoneEl = header?.querySelector('a[data-header-contact="phone"]');
-          const waEl = header?.querySelector('a[data-header-contact="whatsapp"]');
+          const floatingWa = document.querySelector('a[data-floating-whatsapp="true"]');
+          const floatingStyle = floatingWa ? getComputedStyle(floatingWa) : null;
 
           return {
             overflow: document.documentElement.scrollWidth > window.innerWidth,
             brandClipped: brandTitle ? brandTitle.scrollWidth > brandTitle.clientWidth + 1 : true,
             menuRect: menuBtn ? menuBtn.getBoundingClientRect() : null,
-            phoneRect: phoneEl ? phoneEl.getBoundingClientRect() : null,
-            waRect: waEl ? waEl.getBoundingClientRect() : null,
+            floatingRect: floatingWa ? floatingWa.getBoundingClientRect() : null,
+            floatingPosition: floatingStyle?.position ?? null,
+            headerContactCount:
+              document.querySelectorAll('header [data-header-contact], header a[href^="tel:"], header a[href*="wa.me"]').length,
             directConnectCount: document.querySelectorAll('[data-direct-connect]').length,
           };
         });
 
         expect(headerState.overflow, `No header overflow at ${width}px (${path})`).toBe(false);
         expect(headerState.brandClipped, `No brand clipping at ${width}px (${path})`).toBe(false);
+        expect(headerState.headerContactCount, `Zero contact buttons in header at ${width}px (${path})`).toBe(0);
         expect(headerState.directConnectCount, `No floating Direct Connect at ${width}px (${path})`).toBe(0);
+        expect(headerState.floatingPosition).toBe('fixed');
         expect(headerState.menuRect?.width ?? 0).toBeGreaterThanOrEqual(44);
         expect(headerState.menuRect?.height ?? 0).toBeGreaterThanOrEqual(44);
-        expect(headerState.phoneRect?.height ?? 0).toBeGreaterThanOrEqual(44);
-        expect(headerState.waRect?.height ?? 0).toBeGreaterThanOrEqual(44);
+        expect(headerState.floatingRect?.width ?? 0).toBeGreaterThanOrEqual(44);
+        expect(headerState.floatingRect?.height ?? 0).toBeGreaterThanOrEqual(44);
       }
     }
 
@@ -502,7 +512,7 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
       );
       for (const img of imageMeta) {
         expect(img.alt, `Image ${img.src} has alt attribute on ${route.path}`).not.toBeNull();
-        if (img.ariaHidden !== 'true' && !img.src.includes('sa-monogram')) {
+        if (img.ariaHidden !== 'true' && !img.src.includes('shirsath-associates-logo')) {
           expect(
             img.alt?.trim().length,
             `Meaningful image ${img.src} has non-empty alt on ${route.path}`

@@ -15,6 +15,7 @@ export interface AdvocateCoverageDefinition {
   isPrincipal: boolean;
   name: Record<Locale, string>;
   designation: Record<Locale, string>;
+  qualifications?: string;
   coveredDistricts: readonly MappedDistrictSlug[];
   coveredRegionLabels: Record<Locale, string>;
   jurisdictionSummary: Record<Locale, string>;
@@ -37,6 +38,7 @@ export const ADVOCATE_COVERAGE_DEFINITIONS: readonly AdvocateCoverageDefinition[
       en: 'Principal Advocate',
       mr: 'प्रमुख अधिवक्ता',
     },
+    qualifications: 'B.A. LL.B. | D.T.L. | LL.M.',
     coveredDistricts: ['dhule', 'nandurbar'],
     coveredRegionLabels: {
       en: 'Dhule, Nandurbar & Khandesh Region',
@@ -48,14 +50,10 @@ export const ADVOCATE_COVERAGE_DEFINITIONS: readonly AdvocateCoverageDefinition[
     },
     biographyParagraphs: {
       en: [
-        'Adv. Chandan D. Shirsath serves as Principal Advocate at Shirsath & Associates, overseeing legal representation across Dhule District, Nandurbar District, and the broader Khandesh region.',
-        'Coordinating client instructions from the office at Pimpalner, Tal. Sakri, Dist. Dhule 424306, his practice addresses civil litigation, criminal defence and bail, matrimonial and family proceedings, immovable property due diligence and disputes, legal drafting, and banking or negotiable instruments matters.',
-        'Matters are approached through careful review of primary records, statutory limitation periods, and procedural posture before District, Sessions, Civil, Magisterial, and revenue forums without outcome assurances.',
+        'Adv. Chandan D. Shirsath is the Principal Advocate at Shirsath & Associates, with a professional practice spanning civil and criminal law. Primarily associated with the courts of Dhule, Sakri and Nandurbar Districts and its lower courts also, his professional jurisdiction extends across the Khandesh region of Maharashtra. His practice reflects a focused approach towards legal representation, litigation and the development of effective legal strategies.',
       ],
       mr: [
-        'अ‍ॅड. चंदन डी. शिरसाठ हे शिरसाठ अँड असोसिएट्सचे प्रमुख अधिवक्ता असून धुळे जिल्हा, नंदुरबार जिल्हा आणि खान्देश विभागातील विधी कामकाजाचे नेतृत्व करतात.',
-        'पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६ येथील कार्यालयातून दिवाणी दावे, फौजदारी व जामीन प्रकरणे, कौटुंबिक वाद, स्थावर मालमत्ता तपासणी व दावे, कायदेशीर मसुदा लेखन आणि बँकिंग व कलम १३८ प्रकरणे हाताळली जातात.',
-        'प्रत्येक प्रकरणामध्ये उपलब्ध मूळ दस्तऐवज, वैधानिक कालमर्यादा आणि जिल्हा, दिवाणी, न्यायदंडाधिकारी व महसूल मंचांपुढील प्रक्रियात्मक स्थितीचे वस्तुनिष्ठ परीक्षण केले जाते.',
+        'अ‍ॅड. चंदन डी. शिरसाठ हे शिरसाठ अँड असोसिएट्सचे प्रमुख अधिवक्ता असून दिवाणी व फौजदारी कायद्याच्या क्षेत्रात त्यांचे व्यावसायिक कार्यक्षेत्र आहे. प्रामुख्याने धुळे, साक्री व नंदुरबार जिल्ह्यांतील न्यायालये तसेच संबंधित कनिष्ठ न्यायालयांशी संलग्न असून त्यांचे कार्यक्षेत्र महाराष्ट्रातील खान्देश विभागापर्यंत विस्तारलेले आहे. विधी प्रतिनिधित्व, न्यायालयीन कामकाज आणि प्रभावी कायदेशीर रणनीती तयार करण्याकडे त्यांचा विशेष दृष्टिकोन आहे.',
       ],
     },
     practiceFocusNote: {

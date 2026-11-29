@@ -412,22 +412,23 @@ async function main() {
     ];
     for (const check of dcChecks) {
       await page.goto(`${BASE_URL}${check.route}`, { waitUntil: 'domcontentloaded' });
-      const dcCount = await page.locator('[data-direct-connect]').count();
+      const dcCount = await page.locator('[data-direct-connect], header [data-header-contact], header a[href^="tel:"], header a[href*="wa.me"]').count();
       if (dcCount !== 0) {
-        failures.push(`DEPRECATED_DIRECT_CONNECT_PRESENT_${dcCount}: ${check.route}`);
+        failures.push(`HEADER_CONTACT_OR_DIRECT_CONNECT_PRESENT_${dcCount}: ${check.route}`);
         continue;
       }
-      const phoneHref = await page.locator('header a[data-header-contact="phone"]').getAttribute('href');
-      const waHref = await page.locator('header a[data-header-contact="whatsapp"]').getAttribute('href');
+      const waEl = page.locator('a[data-floating-whatsapp="true"]');
+      const waHref = await waEl.getAttribute('href');
+      const waPos = await waEl.evaluate((el) => getComputedStyle(el).position);
       const emailCount = await page.locator('header a[href^="mailto:"]').count();
-      if (phoneHref !== 'tel:+917887512383') {
-        failures.push(`HEADER_PHONE_HREF_FAIL (${phoneHref}): ${check.route}`);
+      if (waPos !== 'fixed') {
+        failures.push(`FLOATING_WA_NOT_FIXED (${waPos}): ${check.route}`);
       } else if (!waHref || !waHref.startsWith('https://wa.me/917887512383?text=')) {
-        failures.push(`HEADER_WA_HREF_FAIL (${waHref}): ${check.route}`);
+        failures.push(`FLOATING_WA_HREF_FAIL (${waHref}): ${check.route}`);
       } else {
         const decodedText = new URL(waHref).searchParams.get('text') || '';
         if (!decodedText.includes(check.expectedPlace)) {
-          failures.push(`HEADER_WA_PREFILL_MISSING_PLACE (${check.expectedPlace} in "${decodedText}"): ${check.route}`);
+          failures.push(`FLOATING_WA_PREFILL_MISSING_PLACE (${check.expectedPlace} in "${decodedText}"): ${check.route}`);
         } else if (emailCount !== 0) {
           failures.push(`HEADER_UNCONFIGURED_EMAIL_SHOWN: ${check.route}`);
         } else {

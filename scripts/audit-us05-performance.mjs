@@ -325,7 +325,7 @@ async function auditCompression(baseUrl) {
     { path: '/', kind: 'HTML' },
     { path: '/sitemap.xml', kind: 'XML' },
     { path: '/robots.txt', kind: 'TEXT' },
-    { path: '/logo/sa-monogram.svg', kind: 'SVG' },
+    { path: '/logo/shirsath-associates-logo.webp', kind: 'WEBP' },
   ];
   const results = [];
   for (const t of targets) {

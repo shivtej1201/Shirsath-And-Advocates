@@ -107,17 +107,20 @@ describe('US-08 Accessibility & UX static quality invariants', () => {
       path.join(process.cwd(), 'components', 'layout', 'MobileMenu.tsx'),
       'utf8'
     );
-    const headerControlsSrc = fs.readFileSync(
-      path.join(process.cwd(), 'components', 'layout', 'HeaderContactControls.tsx'),
+    const floatingContactSrc = fs.readFileSync(
+      path.join(process.cwd(), 'components', 'contact', 'FloatingContact.tsx'),
       'utf8'
     );
 
     expect(headerSrc).toContain('primary navigation');
+    expect(headerSrc).toContain('aria-label={brand.name}');
+    expect(headerSrc).not.toContain('HeaderContactControls');
     expect(mobileMenuSrc).toContain('mobile navigation');
     expect(mobileMenuSrc).toContain('.inert = true');
     expect(mobileMenuSrc).toContain('[data-header-inert="true"]');
-    expect(headerControlsSrc).toContain('aria-label={callAriaLabel}');
-    expect(headerControlsSrc).toContain('aria-label={whatsappAriaLabel}');
-    expect(headerControlsSrc).toContain('buildContextualWhatsAppHref');
+    expect(mobileMenuSrc).toContain('[data-floating-inert="true"]');
+    expect(floatingContactSrc).toContain('aria-label={whatsappAriaLabel}');
+    expect(floatingContactSrc).toContain('buildContextualWhatsAppHref');
+    expect(floatingContactSrc).toContain('data-floating-whatsapp="true"');
   });
 });

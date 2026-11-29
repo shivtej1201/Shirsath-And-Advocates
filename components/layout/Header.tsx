@@ -1,12 +1,10 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { getContactChannels } from '@/lib/contact-directory';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
 import { Container } from '@/components/layout/Container';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import { DesktopNav } from '@/components/layout/DesktopNav';
-import { HeaderContactControls } from '@/components/layout/HeaderContactControls';
 import { MobileMenu } from '@/components/layout/MobileMenu';
 
 interface HeaderProps {
@@ -16,7 +14,6 @@ interface HeaderProps {
 export function Header({ content }: HeaderProps) {
   const { locale, brand, navigation, footer } = content;
   const homeHref = localizedPath(locale);
-  const channels = getContactChannels(locale);
 
   return (
     <header className="sticky top-0 z-40 border-b border-charcoal/12 bg-ivory">
@@ -33,23 +30,19 @@ export function Header({ content }: HeaderProps) {
           <Link
             href={homeHref}
             data-header-brand="true"
+            aria-label={brand.name}
             className="group order-1 flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 sm:flex-initial sm:gap-3.5 focus-visible:outline-2"
           >
             <Image
-              src="/logo/sa-monogram.svg"
+              src="/logo/shirsath-associates-logo.webp"
               alt=""
-              width={42}
-              height={42}
+              width={56}
+              height={56}
               priority
-              className="h-9 w-9 shrink-0 border border-gold/40 transition-colors duration-200 group-hover:border-gold sm:h-10 sm:w-10"
+              className="h-11 w-11 shrink-0 border border-gold/45 bg-charcoal object-contain transition-colors duration-200 group-hover:border-gold sm:h-[52px] sm:w-[52px] lg:h-14 lg:w-14"
             />
-            <span className="flex min-w-0 flex-col">
-              <span className="truncate font-serif text-base font-semibold leading-tight tracking-tight text-charcoal sm:text-lg md:text-xl">
-                {brand.name}
-              </span>
-              <span className="truncate font-sans text-[10px] uppercase tracking-[0.16em] text-muted sm:text-[11px] sm:tracking-[0.18em]">
-                {brand.subtitle}
-              </span>
+            <span className="min-w-0 truncate font-serif text-base font-semibold leading-tight tracking-tight text-charcoal sm:text-lg md:text-xl">
+              {brand.name}
             </span>
           </Link>
 
@@ -67,7 +60,7 @@ export function Header({ content }: HeaderProps) {
 
           <div
             data-header-inert="true"
-            className="order-3 flex w-full items-center justify-between gap-2 border-t border-charcoal/10 pt-1.5 sm:order-3 sm:w-auto sm:justify-end sm:border-t-0 sm:pt-0 lg:gap-4"
+            className="order-3 flex w-full items-center justify-end gap-3 border-t border-charcoal/10 pt-1 sm:order-3 sm:w-auto sm:border-t-0 sm:pt-0 lg:gap-5"
           >
             <div className="hidden lg:block">
               <DesktopNav
@@ -80,13 +73,6 @@ export function Header({ content }: HeaderProps) {
               />
             </div>
             <LanguageSwitcher locale={locale} label={brand.switchLanguageLabel} />
-            <HeaderContactControls
-              locale={locale}
-              phoneHref={channels.phoneHref}
-              whatsappBaseHref={channels.whatsapp.enabled ? channels.whatsapp.href : null}
-              callAriaLabel={brand.callAriaLabel}
-              whatsappAriaLabel={brand.whatsappAriaLabel}
-            />
           </div>
         </div>
       </Container>

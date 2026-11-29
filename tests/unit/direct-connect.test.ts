@@ -3,10 +3,11 @@ import { createElement } from 'react';
 import { describe, expect, it } from 'vitest';
 import { getContent } from '@/content';
 import { getContactChannels } from '@/lib/contact-directory';
-import { HeaderContactControls } from '@/components/layout/HeaderContactControls';
+import { FloatingContact } from '@/components/contact/FloatingContact';
+import { Header } from '@/components/layout/Header';
 import { buildContextualWhatsAppHref } from '@/lib/whatsapp';
 
-describe('Header Phone & WhatsApp channel resolution and rendering safety', () => {
+describe('Floating WhatsApp Control, Header Cleanup & Channel Resolution Safety', () => {
   it('resolves tel:+917887512383 and wa.me/917887512383 cleanly while supporting overrides', () => {
     const channels = getContactChannels('en');
     expect(channels.hasVerifiedPhone).toBe(true);
@@ -38,37 +39,41 @@ describe('Header Phone & WhatsApp channel resolution and rendering safety', () =
     expect(channels.whatsapp.href).toBeNull();
   });
 
-  it('renders HeaderContactControls with accessible labels and contextual WhatsApp hrefs', () => {
+  it('renders Header without phone or WhatsApp controls and renders FloatingContact with contextual WhatsApp hrefs', () => {
     const en = getContent('en');
     const mr = getContent('mr');
 
-    const enHtml = renderToStaticMarkup(
-      createElement(HeaderContactControls, {
+    const headerHtml = renderToStaticMarkup(createElement(Header, { content: en }));
+    expect(headerHtml).not.toContain('tel:+917887512383');
+    expect(headerHtml).not.toContain('wa.me');
+    expect(headerHtml).not.toContain('data-header-contact');
+    expect(headerHtml).not.toContain('Direct Connect');
+    expect(headerHtml).toContain('aria-label="Shirsath &amp; Associates"');
+    expect(headerHtml).toContain('shirsath-associates-logo');
+
+    const enFloating = renderToStaticMarkup(
+      createElement(FloatingContact, {
         locale: 'en',
-        phoneHref: 'tel:+917887512383',
         whatsappBaseHref: 'https://wa.me/917887512383',
-        callAriaLabel: en.brand.callAriaLabel,
         whatsappAriaLabel: en.brand.whatsappAriaLabel,
       })
     );
-    expect(enHtml).toContain('href="tel:+917887512383"');
-    expect(enHtml).toContain('aria-label="Call Shirsath &amp; Associates"');
-    expect(enHtml).toContain('https://wa.me/917887512383?text=');
-    expect(enHtml).toContain('aria-label="WhatsApp Shirsath &amp; Associates"');
-    expect(enHtml).not.toContain('Direct Connect');
-    expect(enHtml).not.toContain('mailto:');
+    expect(enFloating).toContain('data-floating-whatsapp="true"');
+    expect(enFloating).toContain('https://wa.me/917887512383?text=');
+    expect(enFloating).toContain('aria-label="WhatsApp Shirsath &amp; Associates"');
+    expect(enFloating).not.toContain('Direct Connect');
+    expect(enFloating).not.toContain('tel:');
+    expect(enFloating).not.toContain('mailto:');
 
-    const mrHtml = renderToStaticMarkup(
-      createElement(HeaderContactControls, {
+    const mrFloating = renderToStaticMarkup(
+      createElement(FloatingContact, {
         locale: 'mr',
-        phoneHref: 'tel:+917887512383',
         whatsappBaseHref: 'https://wa.me/917887512383',
-        callAriaLabel: mr.brand.callAriaLabel,
         whatsappAriaLabel: mr.brand.whatsappAriaLabel,
       })
     );
-    expect(mrHtml).toContain('href="tel:+917887512383"');
-    expect(mrHtml).toContain('https://wa.me/917887512383?text=');
+    expect(mrFloating).toContain('data-floating-whatsapp="true"');
+    expect(mrFloating).toContain('https://wa.me/917887512383?text=');
 
     const areasWaHref = buildContextualWhatsAppHref({
       baseHref: 'https://wa.me/917887512383',

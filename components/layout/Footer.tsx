@@ -21,15 +21,15 @@ export function Footer({ content }: FooterProps) {
   return (
     <footer className="border-t border-gold/30 bg-charcoal text-ivory">
       <Container>
-        <div className="grid gap-10 py-14 md:grid-cols-12 md:py-20">
+        <div className="grid gap-10 pt-14 pb-24 md:grid-cols-12 md:pt-20 md:pb-24">
           <div className="md:col-span-5">
             <div className="flex items-center gap-3.5">
               <Image
-                src="/logo/sa-monogram.svg"
+                src="/logo/shirsath-associates-logo.webp"
                 alt=""
-                width={44}
-                height={44}
-                className="h-11 w-11 border border-gold/50"
+                width={52}
+                height={52}
+                className="h-12 w-12 shrink-0 border border-gold/50 bg-charcoal object-contain sm:h-[52px] sm:w-[52px]"
               />
               <div>
                 <p className="font-serif text-xl font-medium tracking-tight text-ivory">

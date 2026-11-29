@@ -330,7 +330,7 @@ export function buildCanonicalEntityModel(locale: Locale): CanonicalEntityModel 
       alternateName: locale === 'mr' ? SITE_CONFIG.siteName : SITE_CONFIG.siteNameMr,
       url: buildAbsoluteCanonicalUrl(localizedPath(locale), origin),
       teamDirectoryUrl: buildAbsoluteCanonicalUrl(localizedPath(locale, 'advocates'), origin),
-      logo: buildAbsoluteCanonicalUrl('/logo/sa-monogram.svg', origin),
+      logo: buildAbsoluteCanonicalUrl('/logo/shirsath-associates-logo.webp', origin),
       image: buildAbsoluteCanonicalUrl(SITE_CONFIG.defaultOgImage, origin),
       description: content.seo.defaultDescription,
       practiceStructure: 'multi_district_legal_practice',

@@ -158,10 +158,11 @@ test.describe('Master Task & US-12 Full Indexation & Advocate Mapping Verificati
       /index,\s*follow/
     );
 
-    // Header contact controls provide contextual Malegaon WhatsApp link without floating Direct Connect or unverified Email links
+    // Floating WhatsApp provides contextual Malegaon link while header remains free of Direct Connect / contact controls
     await expect(page.locator('[data-direct-connect]')).toHaveCount(0);
-    await expect(page.locator('header a[data-header-contact="phone"]')).toHaveAttribute('href', 'tel:+917887512383');
-    const waHref = await page.locator('header a[data-header-contact="whatsapp"]').getAttribute('href');
+    await expect(page.locator('header [data-header-contact]')).toHaveCount(0);
+    await expect(page.locator('header a[href^="tel:"]')).toHaveCount(0);
+    const waHref = await page.locator('a[data-floating-whatsapp="true"]').getAttribute('href');
     expect(waHref).toMatch(/^https:\/\/wa\.me\/917887512383\?text=/);
     expect(new URL(waHref!).searchParams.get('text')).toContain('Malegaon');
     await expect(page.locator('header a[href^="mailto:"]')).toHaveCount(0);

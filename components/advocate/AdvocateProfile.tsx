@@ -38,6 +38,9 @@ export function AdvocateProfile({
   const availability = isMr ? SITE_CONFIG.availabilityMr : SITE_CONFIG.availability;
 
   const particulars = [
+    ...(member.qualifications
+      ? [{ label: advocate.qualificationsLabel, value: member.qualifications }]
+      : []),
     { label: advocate.languagesLabel, value: member.languages ?? advocate.languagesValue },
     {
       label: isMr ? 'कार्यक्षेत्र' : 'Assigned Coverage',
@@ -80,6 +83,11 @@ export function AdvocateProfile({
             <p className="mt-3 px-1 pb-1 font-sans text-xs leading-relaxed text-muted">
               {member.name} · {member.designation}
             </p>
+            {member.qualifications ? (
+              <p className="px-1 pb-1 font-sans text-xs font-medium tracking-[0.08em] text-charcoal/80">
+                {member.qualifications}
+              </p>
+            ) : null}
           </div>
           <p className="mt-4 max-w-sm border-l-2 border-gold py-1 pl-4 font-sans text-xs leading-relaxed text-muted">
             {advocate.verificationNote}
@@ -92,8 +100,13 @@ export function AdvocateProfile({
               {member.designation} · {advocate.organization}
             </p>
             <h2 className="mt-2 font-serif text-3xl font-medium text-charcoal sm:text-4xl">
-              {advocate.biographyHeading}
+              {member.name}
             </h2>
+            {member.qualifications ? (
+              <p className="mt-2 font-sans text-sm font-medium tracking-[0.12em] text-charcoal/80">
+                {member.qualifications}
+              </p>
+            ) : null}
             <div aria-hidden="true" className="mt-4 h-px w-12 bg-gold/75" />
             <div className="mt-6 max-w-[65ch] space-y-4 font-sans text-base leading-[1.72] text-charcoal/85">
               {member.biographyParagraphs.map((paragraph, idx) => (
