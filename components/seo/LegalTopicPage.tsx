@@ -308,7 +308,13 @@ export function LegalTopicPage({
             ) : null}
 
             <div className="border border-charcoal/14 bg-ivory/60 p-6">
-              <p className="font-sans text-xs leading-relaxed text-charcoal/85">
+              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-gold-accessible">
+                {ui.statutoryReviewLabel}
+              </p>
+              <p className="mt-1 font-sans text-xs leading-relaxed text-charcoal/85">
+                {ui.statutoryReviewStatus}
+              </p>
+              <p className="mt-3 border-t border-charcoal/12 pt-3 font-sans text-xs leading-relaxed text-charcoal/85">
                 {ui.disclaimerNote}
               </p>
               <div className="mt-5 flex flex-col gap-3">

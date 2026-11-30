@@ -317,7 +317,7 @@ export const NANDURBAR_LOCATION_SEEDS: LocationDefinitionSeed[] = [
     planningContextMr:
       'अक्राणी-धडगावमध्ये वनहक्क व अनुसूचित क्षेत्र तरतुदी, कौटुंबिक वारसा नोंदी, दिवाणी दस्तऐवज व वैधानिक अपिलांचा समावेश होतो.',
     serviceExplanationEn:
-      'Consultations for Dhadgaon and Akrani prioritize clear explanation of statutory rights, certified revenue/forest extract verification, and practical procedural filings before appropriate authorities.',
+      'Consultations for Dhadgaon and Akrani prioritise clear explanation of statutory rights, certified revenue/forest extract verification, and practical procedural filings before appropriate authorities.',
     serviceExplanationMr:
       'धडगाव व अक्राणीमधील पक्षकारांना वैधानिक हक्क, प्रमाणित महसूल व वनहक्क नोंदी तसेच सक्षम अधिकाऱ्यांसमोरील कार्यपद्धतीची स्पष्ट माहिती दिली जाते.',
     faqsEn: [

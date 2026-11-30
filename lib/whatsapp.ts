@@ -43,7 +43,7 @@ const SLUG_PLACE_LABELS: Record<string, PlaceLabel> = {
   nandgaon: { en: 'Nandgaon', mr: 'नांदगाव' },
   chandwad: { en: 'Chandwad', mr: 'चांदवड' },
   deola: { en: 'Deola', mr: 'देवळा' },
-  baglan: { en: 'Baglan', mr: 'बागलाण' },
+  baglan: { en: 'Satana', mr: 'सटाणा' },
   kalwan: { en: 'Kalwan', mr: 'कळवण' },
   dindori: { en: 'Dindori', mr: 'दिंडोरी' },
   peth: { en: 'Peth', mr: 'पेठ' },

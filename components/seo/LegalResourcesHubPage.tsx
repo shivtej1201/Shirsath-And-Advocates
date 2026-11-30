@@ -74,6 +74,12 @@ export function LegalResourcesHubPage({
           <p className="font-sans text-xs leading-relaxed text-charcoal/85">
             {ui.hubComplianceNote}
           </p>
+          <p className="mt-2 font-sans text-[11px] font-medium text-charcoal/75">
+            <span className="uppercase tracking-[0.14em] text-gold-accessible">
+              {ui.statutoryReviewLabel}:{' '}
+            </span>
+            <span>{ui.statutoryReviewStatus}</span>
+          </p>
         </div>
       </Section>
 

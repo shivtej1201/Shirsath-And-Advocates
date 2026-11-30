@@ -44,8 +44,8 @@ describe('Advocate Team Model, Geographic Mapping & Governance', () => {
     expect(chandan.enrolment).toBeUndefined();
     expect(chandan.qualifications).toBe('B.A. LL.B. | D.T.L. | LL.M.');
     expect(chandan.bio).toContain('Principal Advocate');
-    expect(chandan.bio).toContain('Dhule, Sakri and Nandurbar Districts');
-    expect(chandan.bio).toContain('lower courts');
+    expect(chandan.bio).toContain('Dhule (including Sakri) and Nandurbar Districts');
+    expect(chandan.bio).toContain('subordinate courts');
     expect(chandan.bio).not.toContain('lowers courts');
     expect(chandan.bio).toContain('Khandesh');
 

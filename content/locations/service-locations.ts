@@ -62,13 +62,13 @@ export const SERVICE_LOCATION_UI: Record<Locale, ServiceLocationUiCopy> = {
   en: {
     statusBadgePending: 'Directory Reference',
     statusBadgeVerified: 'Assigned Advocate Coverage',
-    bannerHeadingPending: 'Jurisdiction Information Notice',
+    bannerHeadingPending: 'Court Coverage Information Notice',
     bannerBodyPending:
       'Information on this page reflects geographic planning within Shirsath & Associates without implying a standalone local branch office at this town.',
-    bannerHeadingVerified: 'Jurisdiction & Counsel Coverage Notice',
+    bannerHeadingVerified: 'Court Coverage & Counsel Coordination Notice',
     bannerBodyVerified:
-      'Matters connected with this jurisdiction are overseen by the assigned advocate shown on this page through Shirsath & Associates. Specific legal advice depends on examination of the relevant facts and documents; office particulars are available on the dedicated Office page.',
-    introHeading: 'Jurisdiction Profile & Local Legal Context',
+      'Matters connected with this court region are overseen by the assigned advocate shown on this page through Shirsath & Associates. Specific legal advice depends on examination of the relevant facts and documents; office particulars are available on the dedicated Office page.',
+    introHeading: 'Local Legal & Court Context',
     districtRelationshipHeading: 'District Relationship & Administrative Placement',
     planningContextHeading: 'Primary Legal Domains & Procedural Scope',
     serviceExplanationHeading: 'Role of Counsel & Consultation Scope',
@@ -90,7 +90,7 @@ export const SERVICE_LOCATION_UI: Record<Locale, ServiceLocationUiCopy> = {
       'Matters are allocated within the Shirsath & Associates team across verified district assignments.',
     teamFrameworkBodyVerified:
       'Geographic coverage within Shirsath & Associates is allocated by district so visitors can identify the advocate responsible for each area prior to initiating an enquiry.',
-    coverageStatusHeading: 'Jurisdiction Summary',
+    coverageStatusHeading: 'Coverage Summary',
     coverageStatusLabels: {
       district: 'District',
       location: 'Location',
@@ -104,7 +104,7 @@ export const SERVICE_LOCATION_UI: Record<Locale, ServiceLocationUiCopy> = {
       pendingStatus: 'Written Enquiry Only',
       verifiedStatus: '24/7 Enquiry Availability · Appointment via Office',
       noindexValue: 'Main Office',
-      indexableValue: '7887512383 (WhatsApp & Telephone)',
+      indexableValue: '+91 7887512383 (WhatsApp & Telephone)',
       sitemapExcludedValue: '08:00 AM – 7:00 PM, All days',
       sitemapIncludedValue: '08:00 AM – 7:00 PM, All days',
       noBranchValue: 'Practice coverage only; official office details on Office page',
@@ -163,7 +163,7 @@ export const SERVICE_LOCATION_UI: Record<Locale, ServiceLocationUiCopy> = {
       pendingStatus: 'लेखी चौकशी उपलब्ध',
       verifiedStatus: '२४/७ चौकशी उपलब्धता · पूर्वनियोजित भेट',
       noindexValue: 'मुख्य कार्यालय',
-      indexableValue: '७८८७५१२३८३ (व्हॉट्सअ‍ॅप व दूरध्वनी)',
+      indexableValue: '+91 7887512383 (व्हॉट्सअ‍ॅप व दूरध्वनी)',
       sitemapExcludedValue: 'सकाळी ०८:०० – सायंकाळी ०७:००, सर्व दिवस',
       sitemapIncludedValue: 'सकाळी ०८:०० – सायंकाळी ०७:००, सर्व दिवस',
       noBranchValue: 'स्वतंत्र स्थानिक शाखा नाही; कार्यालय तपशीलासाठी कार्यालय पृष्ठ पहा',
@@ -175,7 +175,7 @@ export const SERVICE_LOCATION_UI: Record<Locale, ServiceLocationUiCopy> = {
     teamDirectoryLinkLabel: 'सर्व अधिवक्ते पहा',
     officeInfoLinkLabel: 'कार्यालय तपशील पहा',
     contactEnquiryLinkLabel: 'लेखी चौकशी पाठवा',
-    titlePrefix: 'विधी सेवा व सल्ला केंद्र —',
+    titlePrefix: 'विधी सेवा —',
   },
 };
 

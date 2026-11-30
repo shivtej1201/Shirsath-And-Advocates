@@ -96,7 +96,7 @@ export function TopicLocationPage({
               <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
                 {isMr
                   ? `${entry.locationDisplay} येथील कायदेशीर संदर्भ`
-                  : `Jurisdictional Context in ${entry.locationDisplay}`}
+                  : `Local Court & Procedural Context in ${entry.locationDisplay}`}
               </h2>
               <div aria-hidden="true" className="h-px w-12 bg-gold/75" />
               <p className="font-sans text-base leading-relaxed text-charcoal/90">
@@ -305,7 +305,13 @@ export function TopicLocationPage({
             ) : null}
 
             <div className="border border-charcoal/14 bg-ivory/60 p-6">
-              <p className="font-sans text-xs leading-relaxed text-charcoal/85">
+              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-gold-accessible">
+                {ui.statutoryReviewLabel}
+              </p>
+              <p className="mt-1 font-sans text-xs leading-relaxed text-charcoal/85">
+                {ui.statutoryReviewStatus}
+              </p>
+              <p className="mt-3 border-t border-charcoal/12 pt-3 font-sans text-xs leading-relaxed text-charcoal/85">
                 {ui.disclaimerNote}
               </p>
               <div className="mt-5 flex flex-col gap-3">

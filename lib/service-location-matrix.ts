@@ -4,6 +4,7 @@ import {
   HQ_CITY_SLUGS,
   SERVICE_DOMAIN_TEMPLATES,
   SERVICE_MATRIX_UI,
+  getLocationLocalContext,
 } from '@/content/service-location/matrix-copy';
 import {
   getMatrixAdvocates,
@@ -227,9 +228,15 @@ function buildEntryForLocale(params: {
   const locWithDistrictEn = isHqCity ? `${locDisplay}` : `${locDisplay}, ${districtName}`;
   const locWithDistrictMr = isHqCity ? `${locDisplay}` : `${locDisplay}, ${districtName}`;
 
+  const baseTitleEn = `${serviceTitle} in ${locWithDistrictEn} | ${SITE_CONFIG.siteName}`;
+  const baseTitleMr = `${serviceTitle} — ${locWithDistrictMr} | ${SITE_CONFIG.siteNameMr}`;
   const seoTitle = isMr
-    ? `${serviceTitle} — ${locWithDistrictMr} | ${SITE_CONFIG.siteNameMr}`
-    : `${serviceTitle} in ${locWithDistrictEn} | ${SITE_CONFIG.siteName}`;
+    ? baseTitleMr.length > 65
+      ? `${serviceTitle} — ${locDisplay} | ${SITE_CONFIG.siteNameMr}`
+      : baseTitleMr
+    : baseTitleEn.length > 65
+      ? `${serviceTitle} in ${locDisplay} | ${SITE_CONFIG.siteName}`
+      : baseTitleEn;
 
   const seoDescription = isMr
     ? `${locWithDistrictMr} येथील ${serviceTitle} कामकाजासाठी ${advocateName} (${SITE_CONFIG.siteNameMr}) — विषय व्याप्ती, कागदपत्रे व संपर्क.`
@@ -270,21 +277,34 @@ function buildEntryForLocale(params: {
     ...serviceArea.servicesProvided,
   ];
 
-  const forumParagraph = isMr
-    ? `${courtForumNote} ${location.districtRelationshipNote.mr} ${location.planningContext.mr}`
-    : `${courtForumNote} ${location.districtRelationshipNote.en} ${location.planningContext.en}`;
-
-  const recordsNote = `${template.documentsReviewNote(locDisplay, districtName)} ${location.serviceExplanation[locale]}`;
-  const practicalConsiderations = template.practicalConsiderations(
+  const isPropertyDomain = serviceSlug === 'property-law';
+  const domainConsiderations = template.practicalConsiderations(
     locDisplay,
     districtName,
     subregionLabel,
     location.slug
   );
 
+  const localCtx = getLocationLocalContext(location.slug, locale);
+
+  const forumParagraph = isPropertyDomain
+    ? isMr
+      ? `${courtForumNote} ${location.districtRelationshipNote.mr} ${location.planningContext.mr}`
+      : `${courtForumNote} ${location.districtRelationshipNote.en} ${location.planningContext.en}`
+    : isMr
+      ? `${courtForumNote} ${location.districtRelationshipNote.mr} स्थानिक व्याप्तीमध्ये ${localCtx.civic} यांचा समावेश होतो.`
+      : `${courtForumNote} ${location.districtRelationshipNote.en} Forum assessment encompasses ${localCtx.civic}.`;
+
+  const recordsNote = isPropertyDomain
+    ? `${template.documentsReviewNote(locDisplay, districtName)} ${location.serviceExplanation[locale]}`
+    : isMr
+      ? `${template.documentsReviewNote(locDisplay, districtName)} ${localCtx.community} संदर्भातील उपलब्ध कागदपत्रे तपासतात.`
+      : `${template.documentsReviewNote(locDisplay, districtName)} Evidentiary scrutiny reflects furnished records from ${localCtx.community}.`;
+  const practicalConsiderations = domainConsiderations;
+
   const advocateRoleParagraph = isMr
-    ? `${advocateName} (${advocateDesignation}) यांच्याकडे ${locWithDistrictMr} सह ${advocateDef.coveredRegionLabels.mr} कार्यक्षेत्रातील ${serviceTitle} प्रकरणांची जबाबदारी आहे. चौकशीसाठी ७८८७५१२३८३ वर संपर्क किंवा संपर्क नमुना उपलब्ध आहे; यामुळे परस्पर वकील-पक्षकार संबंध प्रस्थापित होत नाही.`
-    : `${advocateName} (${advocateDesignation}) serves as the assigned counsel for ${serviceTitle} matters in ${locWithDistrictEn} within ${advocateDef.coveredRegionLabels.en}. Initial enquiries may be submitted through 7887512383 (WhatsApp/telephone) or the Contact page without establishing an advocate-client relationship.`;
+    ? `${advocateName} (${advocateDesignation}) यांच्याकडे ${locWithDistrictMr} सह ${advocateDef.coveredRegionLabels.mr} कार्यक्षेत्रातील ${serviceTitle} प्रकरणांची जबाबदारी आहे. चौकशीसाठी +91 7887512383 वर संपर्क किंवा संपर्क नमुना उपलब्ध आहे; यामुळे परस्पर वकील-पक्षकार संबंध प्रस्थापित होत नाही.`
+    : `${advocateName} (${advocateDesignation}) serves as the assigned counsel for ${serviceTitle} matters in ${locWithDistrictEn} within ${advocateDef.coveredRegionLabels.en}. Initial enquiries may be submitted through +91 7887512383 (WhatsApp/telephone) or the Contact page without establishing an advocate-client relationship.`;
 
   const officeRelationNote = isMr
     ? `नियुक्त अधिवक्ता कार्यक्षेत्र: ${locDisplay}, ${districtName} · संपर्क / व्हॉट्सअ‍ॅप: +91 7887512383 · कार्यालयीन वेळ: सकाळी ०८:०० ते सायंकाळी ०७:०० (सर्व दिवस) · ${
@@ -310,7 +330,7 @@ function buildEntryForLocale(params: {
         },
         {
           question: `${locDisplay} मधून ${serviceTitle} विषयावर संपर्क कसा साधावा आणि कार्यालयीन वेळ काय आहे?`,
-          answer: `कार्यालयीन वेळ सकाळी ०८:०० ते सायंकाळी ०७:०० (सर्व दिवस) असून दूरध्वनी/व्हॉट्सअ‍ॅप (७८८७५१२३८३) व संपर्क पृष्ठावर २४/७ चौकशी नोंदविता येते. कृपया औपचारिक चर्चेपूर्वी गोपनीय कागदपत्रे पाठवू नयेत.`,
+          answer: `कार्यालयीन वेळ सकाळी ०८:०० ते सायंकाळी ०७:०० (सर्व दिवस) असून दूरध्वनी/व्हॉट्सअ‍ॅप (+91 7887512383) व संपर्क पृष्ठावर २४/७ चौकशी नोंदविता येते. कृपया औपचारिक चर्चेपूर्वी गोपनीय कागदपत्रे पाठवू नयेत.`,
         },
       ]
     : [

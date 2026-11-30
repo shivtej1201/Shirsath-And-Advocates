@@ -111,10 +111,10 @@ describe('Service × Location Matrix Architecture & Data Integrity', () => {
       for (const entry of entries) {
         expect(entry.excluded).toBe(false);
         expect(entry.coverageVerified).toBe(true);
+        expect(entry.validationReasons, `${entry.key} (${locale})`).toEqual([]);
         expect(entry.isIndexable).toBe(true);
         expect(entry.indexationState).toBe('INDEXABLE');
         expect(entry.httpBehavior).toBe('200_INDEXABLE');
-        expect(entry.validationReasons).toEqual([]);
 
         titles.add(entry.seoTitle);
         descriptions.add(entry.seoDescription);
@@ -138,6 +138,7 @@ describe('Service × Location Matrix Architecture & Data Integrity', () => {
           ...entry.workItems,
           entry.forumParagraph,
           entry.recordsNote,
+          ...entry.practicalConsiderations,
           entry.advocateRoleParagraph,
           entry.officeRelationNote,
           ...entry.faqs.flatMap((f) => [f.question, f.answer]),
@@ -146,6 +147,18 @@ describe('Service × Location Matrix Architecture & Data Integrity', () => {
           locale === 'mr' ? expected.forbiddenMr : expected.forbiddenEn
         );
         expect(serializedCopy).not.toMatch(/\b(John|Sunny|Shiva|Modi)\b/i);
+        expect(serializedCopy).not.toMatch(/30[\s-]?year|तीस\s*वर्षा|केंद्र\s+केंद्र|coastal-ghat|\bBaglan\b|बागलाण/i);
+
+        // Enforce strict domain isolation: Criminal, Family, and Banking matrix entries must never inherit property/land/MIDC clauses
+        if (
+          entry.serviceSlug === 'criminal-law' ||
+          entry.serviceSlug === 'family-law' ||
+          entry.serviceSlug === 'banking-finance'
+        ) {
+          expect(
+            `${entry.forumParagraph} ${entry.recordsNote} ${entry.practicalConsiderations.join(' ')}`
+          ).not.toMatch(/7\/12|Ferfar|MIDC|सातबारा|फेरफार|Sub-Registrar|eco-sensitive/i);
+        }
 
         // Verify page-level advocate & contact context resolvers match
         const resolvedAdv = getAdvocateForPage({ locale, pathname: entry.href });

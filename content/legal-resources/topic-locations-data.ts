@@ -26,7 +26,7 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
       localFocusParagraph:
         'In Pune City, immovable property controversies frequently span deemed conveyance disputes of cooperative housing societies, co-heir apartment partitions, agreement enforcement claims, and competing boundary or easement assertions before Pune Civil Courts and City Survey authorities.',
       localForumConsiderations: [
-        'Substantive title declaration, cancellation, and partition suits proceed before Pune Civil Judge (Senior/Junior Division) Courts at Shivajinagar.',
+        'Substantive title declaration, cancellation, and partition suits proceed before Pune Civil Judge (Junior/Senior Division) Courts at Shivajinagar.',
         'Housing society share, bylaw, and deemed conveyance issues engage Deputy Registrar Cooperative forums alongside Civil Courts where title clouds arise.',
       ],
       documentsLocalNote:
@@ -118,7 +118,7 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
       subtitle:
         'Commercial recovery, injunctive suits, and civil representation in Pune courts coordinated by Adv. Yugandhara Gadage.',
       localFocusParagraph:
-        'As Western Maharashtra’s commercial and technological center, civil litigation in Pune routinely entails IT/corporate service contract breaches, vendor recovery claims, commercial lease disputes, and District appellate matters.',
+        'As Western Maharashtra’s commercial and technological centre, civil litigation in Pune routinely entails IT/corporate service contract breaches, vendor recovery claims, commercial lease disputes, and District appellate matters.',
       localForumConsiderations: [
         'Matters are filed before Pune Civil Judge Courts or designated Commercial Courts depending on subject nature and statutory specified value.',
         'District-level civil appeals and miscellaneous challenges proceed before the District Court in Pune.',
@@ -168,7 +168,7 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
         'Pune’s active startup, manufacturing, IT service, and residential leasing ecosystem calls for clearly scoped contracts covering IP deliverables, SLA breach cures, Section 55 leave-and-licence registration, and Maharashtra stamp compliance.',
       localForumConsiderations: [
         'Dispute-resolution and exclusive court jurisdiction clauses in Pune agreements must reflect lawful party residence or place of performance.',
-        'Residential and commercial Leave & Licence agreements in Pune utilize Sub-Registrar e-registration with statutory witness/Aadhaar authentication.',
+        'Residential and commercial Leave & Licence agreements in Pune utilise Sub-Registrar e-registration with statutory witness/Aadhaar authentication.',
       ],
       documentsLocalNote:
         'Contract vetting in Pune aligns entity incorporation documents (MCA / Partnership registration), scope annexes, and stamp valuation schedules cleanly prior to execution.',
@@ -214,11 +214,11 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
       localFocusParagraph:
         'Matrimonial filings in Pune frequently address dual-career spousal mediation, apartment co-ownership settlements, cross-city residence jurisdiction tests, and structured consent terms presented before the Pune Family Court.',
       localForumConsiderations: [
-        'Petitions falling under Pune municipal jurisdiction are filed before the Family Courts at Pune (Shivajinagar), engaging mandatory marriage counsellors and mediation centers.',
+        'Petitions falling under Pune municipal jurisdiction are filed before the Family Courts at Pune (Shivajinagar), engaging mandatory marriage counsellors and mediation centres.',
         'Proper proof of Pune marriage solemnization or last marital cohabitation prevents jurisdictional objections.',
       ],
       documentsLocalNote:
-        'Pune Family Court filings utilize marriage certificate records, Pune residential proofs, notarized mutual consent terms, and child parenting schedules where applicable.',
+        'Pune Family Court filings utilise marriage certificate records, Pune residential proofs, notarised mutual consent terms, and child parenting schedules where applicable.',
       faqQuestion: 'Where are matrimonial petitions filed for spouses residing within Pune City?',
       faqAnswer:
         'Matrimonial petitions within Pune urban jurisdiction are heard before the designated Family Courts at Pune, overseen by Adv. Yugandhara Gadage.',
@@ -252,7 +252,7 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
     approvedForPublication: true,
     approvedForIndexing: true,
     en: {
-      seoTitle: 'Financial & Cooperative Recovery in Baramati | Shirsath & Associates',
+      seoTitle: 'Cooperative & Debt Recovery in Baramati | Shirsath & Associates',
       seoDescription:
         'Agricultural credit recovery, cooperative society claims (MCS Act), and Section 138 matters in Baramati by Adv. Yugandhara Gadage.',
       h1: 'Debt & Cooperative Recovery in Baramati, Pune',
@@ -592,7 +592,7 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
       localFocusParagraph:
         'Property disputes across Dhule City and Taluka span municipal housing parcels, Avdhan MIDC industrial leases, agricultural heritage partitions, and contested revenue Ferfar entries overseen by Adv. Chandan D. Shirsath.',
       localForumConsiderations: [
-        'Declaratory and partition suits fall before Civil Judges (Senior/Junior Division) at Dhule District Court, with civil appeals before the District Court in Dhule.',
+        'Declaratory and partition suits fall before Civil Judges (Junior/Senior Division) at Dhule District Court, with civil appeals before the District Court in Dhule.',
         'Revenue mutation appeals under the Maharashtra Land Revenue Code proceed before Dhule Tahsildar, SDO, and District Collectorate.',
       ],
       documentsLocalNote:
@@ -701,7 +701,7 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
         'धुळे सत्र न्यायालयातील अटकपूर्व जामीन अर्ज, पोलीस ठाणे कार्यक्षेत्र व अटींबाबत अ‍ॅड. चंदन डी. शिरसाठ यांची माहिती.',
       h1: 'धुळे जिल्ह्यातील अटकपूर्व जामीन कार्यवाही',
       subtitle:
-        'धुळे जिल्हा व तालुका पोलीस ठाण्यांतील प्रकरणांसाठी धुळे सत्र न्यायालयातील अटकपूर्व जामीन प्रक्रियेची माहिती.',
+        'धुळे तालुका व जिल्हा पोलीस ठाण्यांतील प्रकरणांसाठी धुळे सत्र न्यायालयातील अटकपूर्व जामीन प्रक्रियेची माहिती.',
       localFocusParagraph:
         'धुळे शहर, साक्री, शिरपूर आणि शिंदखेडा पोलीस ठाण्यांतर्गत दाखल गुन्ह्यांमधील अटकपूर्व जामिनाचे सर्व अर्ज धुळे जिल्हा व सत्र न्यायालयापुढे सुनावले जातात.',
       localForumConsiderations: [
@@ -740,7 +740,7 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
         'Review verifies birth certificates, Shirpur school enrollment proof establishing ordinary residence, and prior family correspondence.',
       faqQuestion: 'Can parents residing in Shirpur apply for structured child visitation during pending family proceedings?',
       faqAnswer:
-        'Yes; courts regularly evaluate interim parenting and weekend/holiday visitation requests prioritized around the minor’s schooling stability.',
+        'Yes; courts regularly evaluate interim parenting and weekend/holiday visitation requests prioritised around the minor’s schooling stability.',
     },
     mr: {
       seoTitle: 'शिरपूर येथील बालक ताबा व भेट अधिकार | शिरसाठ अँड असोसिएट्स',

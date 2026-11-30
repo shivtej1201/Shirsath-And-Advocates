@@ -70,8 +70,8 @@ test.describe('US-06 Compliance, Professional Identity & Content QA', () => {
     expect(advocateMain).toContain('Bar Council enrolment numbers and undisclosed particulars are intentionally omitted');
     expect(advocateMain).toContain('B.A. LL.B. | D.T.L. | LL.M.');
     expect(advocateMain).toContain('Principal Advocate');
-    expect(advocateMain).toContain('Dhule, Sakri and Nandurbar Districts');
-    expect(advocateMain).toContain('lower courts');
+    expect(advocateMain).toContain('Dhule (including Sakri) and Nandurbar Districts');
+    expect(advocateMain).toContain('subordinate courts');
     expect(advocateMain).not.toContain('lowers courts');
     expect(advocateMain).toContain('Khandesh');
     expect(advocateMain).toContain('Pimpalner, Tal. Sakri, Dist. Dhule 424306');

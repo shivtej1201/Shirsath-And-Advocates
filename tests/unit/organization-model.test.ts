@@ -119,7 +119,7 @@ describe('US-10A Shirsath & Associates Organization Model & Rebrand', () => {
 
     const enHomeIntro = en.home.introBody.join(' ');
     expect(enHomeIntro).toContain(
-      'Our team is engaged in a range of legal matters encompassing Civil and Criminal Law, with professional practice extending across various District and Taluka Courts in Maharashtra.'
+      'Our team is engaged in a range of legal matters encompassing Civil and Criminal Law, with professional practice extending across various Taluka and District Courts in Maharashtra.'
     );
     expect(enHomeIntro).not.toMatch(/Pimpalner/i);
     expect(JSON.stringify(en.home.particulars)).not.toMatch(/Pimpalner/i);
@@ -139,5 +139,36 @@ describe('US-10A Shirsath & Associates Organization Model & Rebrand', () => {
     expect(areaServedStr).toContain('Aurangabad');
     expect(areaServedStr).toContain('Chhatrapati Sambhajinagar');
     expect(JSON.stringify(legalServiceEn.address)).toContain('Pimpalner');
+
+    // Enforce bottom-up court hierarchy: Taluka Courts -> District Courts -> High Court
+    const enHierarchyBlocks = [
+      en.home.factualDescription,
+      en.home.serviceScopeLabel,
+      ...en.home.introBody,
+      en.home.coverageHeading,
+      en.home.coverageSummary,
+      en.about.lead,
+      ...en.about.sections.flatMap((s) => [s.heading, ...s.paragraphs]),
+    ];
+    expect(enHierarchyBlocks.join('\n')).toContain('Taluka and District Courts');
+    for (const block of enHierarchyBlocks) {
+      expect(block).not.toMatch(/High Court[^.\n]*(?:District|Taluka)/i);
+      expect(block).not.toMatch(/District\s*(?:&|and|,)\s*Taluka/i);
+    }
+
+    const mrHierarchyBlocks = [
+      mr.home.factualDescription,
+      mr.home.serviceScopeLabel,
+      ...mr.home.introBody,
+      mr.home.coverageHeading,
+      mr.home.coverageSummary,
+      mr.about.lead,
+      ...mr.about.sections.flatMap((s) => [s.heading, ...s.paragraphs]),
+    ];
+    expect(mrHierarchyBlocks.join('\n')).toContain('तालुका व जिल्हा न्यायालये');
+    for (const block of mrHierarchyBlocks) {
+      expect(block).not.toMatch(/उच्च\s+न्यायाल[याये][^.\n]*(?:जिल्हा|तालुका)/u);
+      expect(block).not.toMatch(/जिल्हा\s*(?:व|आणि)\s*तालुका/u);
+    }
   });
 });

@@ -47,7 +47,7 @@ describe('Complete City/Taluka-Wise Location Architecture Governance', () => {
       'Nandgaon',
       'Chandwad',
       'Deola',
-      'Baglan',
+      'Satana',
       'Kalwan',
       'Dindori',
       'Peth',

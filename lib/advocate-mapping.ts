@@ -45,15 +45,15 @@ export const ADVOCATE_COVERAGE_DEFINITIONS: readonly AdvocateCoverageDefinition[
       mr: 'धुळे, नंदुरबार आणि खान्देश विभाग',
     },
     jurisdictionSummary: {
-      en: 'Jurisdiction Coverage: Dhule District, Nandurbar District & Khandesh Region, Maharashtra',
-      mr: 'कार्यक्षेत्र व्याप्ती: धुळे जिल्हा, नंदुरबार जिल्हा आणि खान्देश विभाग, महाराष्ट्र',
+      en: 'Covered Courts: Dhule District, Nandurbar District & Khandesh Region, Maharashtra',
+      mr: 'नेमलेले कार्यक्षेत्र: धुळे जिल्हा, नंदुरबार जिल्हा आणि खान्देश विभाग, महाराष्ट्र',
     },
     biographyParagraphs: {
       en: [
-        'Adv. Chandan D. Shirsath is the Principal Advocate at Shirsath & Associates, with a professional practice spanning civil and criminal law. Primarily associated with the courts of Dhule, Sakri and Nandurbar Districts and its lower courts also, his professional jurisdiction extends across the Khandesh region of Maharashtra. His practice reflects a focused approach towards legal representation, litigation and the development of effective legal strategies.',
+        'Adv. Chandan D. Shirsath is the Principal Advocate at Shirsath & Associates, with a professional practice spanning civil and criminal law. Primarily appearing before Taluka Courts, subordinate courts, and District Courts of Dhule (including Sakri) and Nandurbar Districts, his professional practice extends across the Khandesh region of Maharashtra. His work reflects a focused approach towards legal representation, litigation, and matter-specific legal strategy.',
       ],
       mr: [
-        'अ‍ॅड. चंदन डी. शिरसाठ हे शिरसाठ अँड असोसिएट्सचे प्रमुख अधिवक्ता असून दिवाणी व फौजदारी कायद्याच्या क्षेत्रात त्यांचे व्यावसायिक कार्यक्षेत्र आहे. प्रामुख्याने धुळे, साक्री व नंदुरबार जिल्ह्यांतील न्यायालये तसेच संबंधित कनिष्ठ न्यायालयांशी संलग्न असून त्यांचे कार्यक्षेत्र महाराष्ट्रातील खान्देश विभागापर्यंत विस्तारलेले आहे. विधी प्रतिनिधित्व, न्यायालयीन कामकाज आणि प्रभावी कायदेशीर रणनीती तयार करण्याकडे त्यांचा विशेष दृष्टिकोन आहे.',
+        'अ‍ॅड. चंदन डी. शिरसाठ हे शिरसाठ अँड असोसिएट्सचे प्रमुख अधिवक्ता असून दिवाणी व फौजदारी कायद्याच्या क्षेत्रात ते कार्यरत आहेत. प्रामुख्याने धुळे (साक्रीसह) व नंदुरबार जिल्ह्यांतील तालुका, अधीनस्थ व जिल्हा न्यायालयांमध्ये कामकाज करत असून त्यांची व्यावसायिक सेवा महाराष्ट्रातील खान्देश विभागापर्यंत विस्तारलेली आहे. विधी प्रतिनिधित्व, न्यायालयीन कामकाज आणि प्रकरणनिहाय कायदेशीर धोरण आखण्याकडे त्यांचा विशेष दृष्टिकोन आहे.',
       ],
     },
     practiceFocusNote: {
@@ -87,8 +87,8 @@ export const ADVOCATE_COVERAGE_DEFINITIONS: readonly AdvocateCoverageDefinition[
       mr: 'नाशिक जिल्हा (१५ शहरे व तालुके)',
     },
     jurisdictionSummary: {
-      en: 'Jurisdiction Coverage: Nashik District (all 15 city and taluka locations), Maharashtra',
-      mr: 'कार्यक्षेत्र व्याप्ती: नाशिक जिल्हा (सर्व १५ शहरे व तालुके), महाराष्ट्र',
+      en: 'Covered Courts: Nashik District (all 15 city and taluka locations), Maharashtra',
+      mr: 'नेमलेले कार्यक्षेत्र: नाशिक जिल्हा (सर्व १५ शहरे व तालुके), महाराष्ट्र',
     },
     biographyParagraphs: {
       en: [
@@ -103,8 +103,8 @@ export const ADVOCATE_COVERAGE_DEFINITIONS: readonly AdvocateCoverageDefinition[
       ],
     },
     practiceFocusNote: {
-      en: 'Responsible advocate for all 15 Nashik locations: Nashik, Malegaon, Sinnar, Niphad, Yeola, Nandgaon, Chandwad, Deola, Baglan, Kalwan, Dindori, Peth, Surgana, Igatpuri, and Trimbakeshwar.',
-      mr: 'नाशिक जिल्ह्यातील सर्व १५ ठिकाणांसाठी (नाशिक, मालेगाव, सिन्नर, निफाड, येवला, नांदगाव, चांदवड, देवळा, बागलाण, कळवण, दिंडोरी, पेठ, सुरगाणा, इगतपुरी, त्र्यंबकेश्वर) जबाबदार अधिवक्ता.',
+      en: 'Responsible advocate for all 15 Nashik locations: Nashik, Malegaon, Sinnar, Niphad, Yeola, Nandgaon, Chandwad, Deola, Satana, Kalwan, Dindori, Peth, Surgana, Igatpuri, and Trimbakeshwar.',
+      mr: 'नाशिक जिल्ह्यातील सर्व १५ ठिकाणांसाठी (नाशिक, मालेगाव, सिन्नर, निफाड, येवला, नांदगाव, चांदवड, देवळा, सटाणा, कळवण, दिंडोरी, पेठ, सुरगाणा, इगतपुरी, त्र्यंबकेश्वर) जबाबदार अधिवक्ता.',
     },
     seoTitle: {
       en: 'Adv. Himanshu Sonawane | Nashik | Shirsath & Associates',
@@ -133,8 +133,8 @@ export const ADVOCATE_COVERAGE_DEFINITIONS: readonly AdvocateCoverageDefinition[
       mr: 'पुणे जिल्हा (१४ शहरे व तालुके)',
     },
     jurisdictionSummary: {
-      en: 'Jurisdiction Coverage: Pune District (all 14 city and taluka locations), Maharashtra',
-      mr: 'कार्यक्षेत्र व्याप्ती: पुणे जिल्हा (सर्व १४ शहरे व तालुके), महाराष्ट्र',
+      en: 'Covered Courts: Pune District (all 14 city and taluka locations), Maharashtra',
+      mr: 'नेमलेले कार्यक्षेत्र: पुणे जिल्हा (सर्व १४ शहरे व तालुके), महाराष्ट्र',
     },
     biographyParagraphs: {
       en: [

@@ -43,7 +43,7 @@ export function AdvocateProfile({
       : []),
     { label: advocate.languagesLabel, value: member.languages ?? advocate.languagesValue },
     {
-      label: isMr ? 'कार्यक्षेत्र' : 'Assigned Coverage',
+      label: isMr ? 'नेमलेले कार्यक्षेत्र' : 'Assigned Coverage',
       value: member.jurisdictionSummary,
     },
     { label: advocate.addressLabel, value: officeAddress },
@@ -72,7 +72,7 @@ export function AdvocateProfile({
             <div className="relative aspect-[4/5] w-full overflow-hidden bg-sand">
               <Image
                 src={member.photo ?? advocate.portraitSrc}
-                alt={`${member.name} — ${content.brand.name}`}
+                alt={advocate.portraitAlt || `${member.name} — ${content.brand.name}`}
                 width={512}
                 height={640}
                 sizes="(max-width: 1024px) 100vw, 384px"
@@ -81,7 +81,8 @@ export function AdvocateProfile({
               />
             </div>
             <p className="mt-3 px-1 pb-1 font-sans text-xs leading-relaxed text-muted">
-              {member.name} · {member.designation}
+              {member.name} · {member.designation} ·{' '}
+              {isMr ? 'अधिकृत छायाचित्र उपलब्ध नाही' : 'Official Portrait Omitted'}
             </p>
             {member.qualifications ? (
               <p className="px-1 pb-1 font-sans text-xs font-medium tracking-[0.08em] text-charcoal/80">

@@ -277,7 +277,7 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
     descriptionEn:
       'Yeola sits on the eastern boundary of Nashik District, known regionally for handloom weaving guilds, agrarian trade, and rail commerce. Shirsath & Associates handles contractual drafting, property conveyancing, and civil dispute advisory for clients from Yeola.',
     descriptionMr:
-      'येवला हा नाशिक जिल्ह्याच्या पूर्व सीमेवरील पैठणी वस्त्रनिर्मिती, कृषी व्यापार आणि रेल्वे दळणवळणासाठी प्रसिद्ध तालुका आहे. येथील व्यापारी व नागरी प्रकरणांसाठी शिरसाठ अँड असोसिएट्स विधी मार्गदर्शन करते.',
+      'येवला हा नाशिक जिल्ह्याच्या पूर्व सीमेवरील पैठणी वस्त्रनिर्मिती, कृषी व्यापार आणि रेल्वे दळणवळणासाठी ओळखला जाणारा तालुका आहे. येथील व्यापारी व नागरी प्रकरणांसाठी शिरसाठ अँड असोसिएट्स विधी मार्गदर्शन करते.',
     districtRelationshipEn:
       'Situated along eastern district highways bordering Chhatrapati Sambhajinagar and Ahmednagar districts, Yeola anchors eastern Nashik trade.',
     districtRelationshipMr:
@@ -399,7 +399,7 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
     districtRelationshipMr:
       'नाशिक व मालेगाव दरम्यान महामार्गावर स्थित असल्यामुळे चांदवड दोन्ही विभागांशी सुलभ दळणवळणाने जोडलेला आहे.',
     planningContextEn:
-      'Matters in Chandwad center around agrarian easement disputes, highway-frontage sale conveyancing, agricultural credit recovery defence, family property divisions, and general litigation.',
+      'Matters in Chandwad centre around agrarian easement disputes, highway-frontage sale conveyancing, agricultural credit recovery defence, family property divisions, and general litigation.',
     planningContextMr:
       'चांदवड परिसरात शेती रस्ता व हद्द वाद, महामार्गालगतच्या जमिनींचे खरेदी-विक्री दस्तऐवज, कर्ज वसुली व कौटुंबिक वाटप प्रकरणे महत्त्वाची ठरतात.',
     serviceExplanationEn:
@@ -496,49 +496,49 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
   {
     slug: 'baglan',
     districtSlug: 'nashik',
-    nameEn: 'Baglan',
-    nameMr: 'बागलाण',
+    nameEn: 'Satana',
+    nameMr: 'सटाणा',
     subregionLabelEn: 'Satana Valley & Northern Foothill Subdivision',
     subregionLabelMr: 'सटाणा खोरे व उत्तर डोंगररांग उपविभाग',
-    seoTitleEn: 'Baglan (Satana) Legal Services | Shirsath & Associates',
-    seoTitleMr: 'बागलाण (सटाणा) विधी सेवा व मार्गदर्शन | शिरसाठ अँड असोसिएट्स',
+    seoTitleEn: 'Satana Legal Services & Counsel | Shirsath & Associates',
+    seoTitleMr: 'सटाणा विधी सेवा व मार्गदर्शन | शिरसाठ अँड असोसिएट्स',
     seoDescriptionEn:
-      'Legal advisory for horticultural leases, partition suits, civil injunctions, and criminal defence in Baglan (Satana), Nashik District.',
+      'Legal advisory for horticultural leases, partition suits, civil injunctions, and criminal defence in Satana, Nashik District.',
     seoDescriptionMr:
-      'नाशिक जिल्ह्यातील बागलाण (सटाणा) तालुक्यातील बागायती करार, वाटप दावे, दिवाणी व फौजदारी प्रकरणांसाठी कायदेशीर सल्ला.',
+      'नाशिक जिल्ह्यातील सटाणा तालुक्यातील बागायती करार, वाटप दावे, दिवाणी व फौजदारी प्रकरणांसाठी कायदेशीर सल्ला.',
     descriptionEn:
-      'Baglan (administered through Satana) spans northern Nashik foothill valleys bordering Dhule District. Shirsath & Associates supports matters across Satana and Baglan villages spanning real estate documentation, civil litigation, family disputes, and criminal defence.',
+      'Satana anchors the northern Nashik foothill valley corridor bordering Dhule District. Shirsath & Associates supports matters across Satana town and surrounding villages spanning real estate documentation, civil litigation, family disputes, and criminal defence.',
     descriptionMr:
-      'बागलाण (सटाणा) तालुका नाशिकच्या उत्तर भागातील डोंगरदऱ्या व धुळे जिल्हा सीमेलगत पसरलेला आहे. सटाणा व बागलाण परिसरातील मालमत्ता, दिवाणी आणि कौटुंबिक विधी विषयांवर शिरसाठ अँड असोसिएट्स मार्गदर्शन करते.',
+      'सटाणा हा नाशिकच्या उत्तर भागातील डोंगरदऱ्या व धुळे जिल्हा सीमेलगतचा प्रमुख उपविभाग आहे. सटाणा शहर व परिसरातील मालमत्ता, दिवाणी आणि कौटुंबिक विधी विषयांवर शिरसाठ अँड असोसिएट्स मार्गदर्शन करते.',
     districtRelationshipEn:
-      'Sitting directly south of Sakri and Malegaon borders, Baglan maintains strong cultural and commercial proximity to Dhule District.',
+      'Sitting directly south of Sakri and Malegaon borders, Satana maintains strong cultural and commercial proximity to Dhule District.',
     districtRelationshipMr:
-      'साक्री व मालेगावच्या सीमेला लागून असलेला बागलाण तालुका धुळे जिल्ह्याशी भौगोलिक व व्यापारीदृष्ट्या जोडलेला आहे.',
+      'साक्री व मालेगावच्या सीमेला लागून असलेला सटाणा विभाग धुळे जिल्ह्याशी भौगोलिक व व्यापारीदृष्ट्या जोडलेला आहे.',
     planningContextEn:
-      'Practical focus in Baglan includes orchard-land leases, partition suits, civil injunction applications, motor and commercial disputes, and district appellate filings.',
+      'Practical focus in Satana includes orchard-land leases, partition suits, civil injunction applications, motor and commercial disputes, and district appellate filings.',
     planningContextMr:
-      'बागलाणमध्ये बागायती जमीन भाडेकरार, दिवाणी वाटप दावे, मनाई आदेश अर्ज आणि जिल्हा स्तरीय अपिलांचे कामकाज प्रामुख्याने पाहिले जाते.',
+      'सटाण्यामध्ये बागायती जमीन भाडेकरार, दिवाणी वाटप दावे, मनाई आदेश अर्ज आणि जिल्हा स्तरीय अपिलांचे कामकाज प्रामुख्याने पाहिले जाते.',
     serviceExplanationEn:
-      'With geographic closeness to northern Maharashtra jurisdictions, Shirsath & Associates evaluates Satana court filings, revenue appellate records, and sale-agreement drafts objectively before accepting instructions.',
+      'With geographic closeness to northern Maharashtra regions, Shirsath & Associates evaluates Satana court filings, revenue appellate records, and sale-agreement drafts objectively before accepting instructions.',
     serviceExplanationMr:
       'सटाणा न्यायालय व महसुली अपिलांशी संबंधित कागदपत्रांचा वस्तुनिष्ठ अभ्यास करूनच पुढील कायदेशीर दिशा व मसुदे निश्चित केले जातात.',
     faqsEn: [
       {
-        question: 'Does Baglan coverage include Satana court and subdivision revenue matters?',
+        question: 'Does Satana coverage include local court and subdivision revenue matters?',
         answer:
-          'Yes, legal assistance covers matters arising in Satana town and surrounding villages across Baglan taluka including property and revenue appeals.',
+          'Yes, legal assistance covers matters arising in Satana town and surrounding taluka villages including property and revenue appeals.',
       },
       {
-        question: 'Are written sale agreements and lease contracts vetted for Baglan land?',
+        question: 'Are written sale agreements and lease contracts vetted for Satana land?',
         answer:
-          'Yes, prior title verification and agreement drafting are performed for residential, commercial, and horticultural parcels in Baglan.',
+          'Yes, prior title verification and agreement drafting are performed for residential, commercial, and horticultural parcels in Satana.',
       },
     ],
     faqsMr: [
       {
-        question: 'बागलाण सेवेत सटाणा शहर व महसुली उपविभागातील कामे येतात का?',
+        question: 'सटाणा सेवेत शहर व महसुली उपविभागातील कामे येतात का?',
         answer:
-          'होय, सटाणा नगर व बागलाण तालुक्यातील सर्व गावांतील जमीन व दिवाणी प्रकरणांसाठी सल्ला दिला जातो.',
+          'होय, सटाणा नगर व परिसरातील सर्व गावांतील जमीन व दिवाणी प्रकरणांसाठी सल्ला दिला जातो.',
       },
       {
         question: 'जमीन खरेदीखत व बागायती भाडेकरार तपासणीची सुविधा आहे का?',
@@ -547,9 +547,9 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       },
     ],
     verificationNoteEn:
-      'Office Disclosure: No independent local street branch is published in Satana/Baglan.',
+      'Office Disclosure: No independent local street branch is published in Satana.',
     verificationNoteMr:
-      'कार्यालय नोंद: सटाणा/बागलाण येथे स्वतंत्र शाखा पत्ता घोषित नाही.',
+      'कार्यालय नोंद: सटाणा येथे स्वतंत्र शाखा पत्ता घोषित नाही.',
   },
   {
     slug: 'kalwan',
@@ -790,7 +790,7 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
     nameMr: 'इगतपुरी',
     subregionLabelEn: 'Thal Ghat Corridor & Southern Foothill Taluka',
     subregionLabelMr: 'थळ घाट महामार्ग व दक्षिण पायथा तालुका',
-    seoTitleEn: 'Igatpuri Legal Services & Property Counsel | Shirsath & Associates',
+    seoTitleEn: 'Igatpuri Legal Services & Counsel | Shirsath & Associates',
     seoTitleMr: 'इगतपुरी विधी सेवा व मालमत्ता सल्ला | शिरसाठ अँड असोसिएट्स',
     seoDescriptionEn:
       'Hospitality lease review, hillside land title verification, transport contracts, and civil litigation support in Igatpuri, Nashik.',
@@ -809,9 +809,9 @@ export const NASHIK_LOCATION_SEEDS: LocationDefinitionSeed[] = [
     planningContextMr:
       'इगतपुरीमध्ये डोंगरी मालमत्ता व रिसॉर्ट भाडेपट्टे, अकृषिक जमीन परवाने, खरेदी साखळी तपासणी, बांधकाम करार व दिवाणी दावे प्रामुख्याने आढळतात.',
     serviceExplanationEn:
-      'Given brisk highway-corridor property demand around Igatpuri, Shirsath & Associates emphasizes thorough 30-year title search scrutiny, zoning verification, and clear sale-deed or development-agreement drafting.',
+      'Given brisk highway-corridor property demand around Igatpuri, Shirsath & Associates emphasises structured Sub-Registrar index and title-chain scrutiny based on available records, zoning verification, and clear sale-deed or development-agreement drafting.',
     serviceExplanationMr:
-      'इगतपुरी पट्ट्यातील वाढत्या मालमत्ता व्यवहारांच्या पार्श्वभूमीवर तीस वर्षांचा हक्क तपास, झोन व अकृषिक नोंदी आणि स्पष्ट करार मसुदे तयार करण्यावर भर दिला जातो.',
+      'इगतपुरी पट्ट्यातील वाढत्या मालमत्ता व्यवहारांच्या पार्श्वभूमीवर उपलब्ध अभिलेखांनुसार निबंधक इंडेक्स व मालकी हक्क तपासणी, झोन व अकृषिक नोंदी आणि स्पष्ट करार मसुदे तयार करण्यावर भर दिला जातो.',
     faqsEn: [
       {
         question: 'Why is detailed title due diligence important for Igatpuri land purchases?',

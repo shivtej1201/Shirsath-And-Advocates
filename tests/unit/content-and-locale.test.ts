@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { getContent, getPracticeArea, getRelatedPracticeAreas } from '@/content';
+import { LEGAL_TOPIC_DEFINITIONS } from '@/content/legal-resources/topics-data';
+import { SELECTIVE_TOPIC_LOCATION_SEEDS } from '@/content/legal-resources/topic-locations-data';
 import { areasServedEn } from '@/content/locations/en';
 import { areasServedMr } from '@/content/locations/mr';
+import { ALL_LOCATION_SEEDS } from '@/content/locations/service-locations';
 import { practiceLocationEn } from '@/content/practice-location/en';
 import { practiceLocationMr } from '@/content/practice-location/mr';
 import { PRACTICE_SLUGS } from '@/lib/constants';
@@ -136,5 +139,49 @@ describe('Bilingual content, structural parity, and compliance checks', () => {
         expect(pattern.test(serialized), `Prohibited term matched ${pattern}`).toBe(false);
       }
     }
+  });
+
+  it('prevents editorial regressions: no Baglan display leakage, 30-year guarantees, Bombay Civil Courts Act, coastal-ghat, or doubled typos across locations & legal resources', () => {
+    for (const seed of ALL_LOCATION_SEEDS) {
+      const displayBundle = JSON.stringify({
+        nameEn: seed.nameEn,
+        nameMr: seed.nameMr,
+        subregionLabelEn: seed.subregionLabelEn,
+        subregionLabelMr: seed.subregionLabelMr,
+        seoTitleEn: seed.seoTitleEn,
+        seoTitleMr: seed.seoTitleMr,
+        seoDescriptionEn: seed.seoDescriptionEn,
+        seoDescriptionMr: seed.seoDescriptionMr,
+        descriptionEn: seed.descriptionEn,
+        descriptionMr: seed.descriptionMr,
+        districtRelationshipEn: seed.districtRelationshipEn,
+        districtRelationshipMr: seed.districtRelationshipMr,
+        planningContextEn: seed.planningContextEn,
+        planningContextMr: seed.planningContextMr,
+        serviceExplanationEn: seed.serviceExplanationEn,
+        serviceExplanationMr: seed.serviceExplanationMr,
+        faqsEn: seed.faqsEn,
+        faqsMr: seed.faqsMr,
+        verificationNoteEn: seed.verificationNoteEn,
+        verificationNoteMr: seed.verificationNoteMr,
+      });
+      expect(displayBundle, `Seed ${seed.slug}`).not.toMatch(/\bBaglan\b|बागलाण|coastal-ghat|30[\s-]?year|तीस\s*वर्षा/i);
+    }
+
+    const legalResourcesDump = JSON.stringify({
+      topics: LEGAL_TOPIC_DEFINITIONS,
+      topicLocations: SELECTIVE_TOPIC_LOCATION_SEEDS,
+    });
+    expect(legalResourcesDump).not.toMatch(/Bombay Civil Courts Act|notice\s+notice|30[\s-]?year|तीस\s*वर्षा/i);
+
+    const areasAndPracticeDump = JSON.stringify({
+      en: getContent('en'),
+      mr: getContent('mr'),
+      areasServedEn,
+      areasServedMr,
+      practiceLocationEn,
+      practiceLocationMr,
+    });
+    expect(areasAndPracticeDump).not.toMatch(/\bBaglan\b|बागलाण/);
   });
 });

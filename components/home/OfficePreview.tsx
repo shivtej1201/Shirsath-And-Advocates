@@ -35,27 +35,12 @@ export function OfficePreview({ content }: OfficePreviewProps) {
             title={home.coverageHeading}
             description={home.coverageSummary}
           />
-          <div className="mt-5 border-l-2 border-gold bg-ivory/60 px-4 py-3">
-            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-gold-accessible">
-              {isMr ? 'उच्च न्यायालय व महाराष्ट्र कार्यव्याप्ती' : 'High Court & Statewide Court Presence'}
-            </p>
-            <p className="mt-1 font-serif text-lg font-medium text-charcoal">
-              {isMr
-                ? 'उच्च न्यायालय, औरंगाबाद (छत्रपती संभाजीनगर)'
-                : 'High Court, Aurangabad (Chhatrapati Sambhajinagar)'}
-            </p>
-            <p className="mt-1 font-sans text-xs leading-relaxed text-muted">
-              {isMr
-                ? 'महाराष्ट्रातील विविध जिल्हा व तालुका न्यायालयांमध्ये व्यावसायिक प्रतिनिधित्व (हे संस्थेचे भौतिक कार्यालय पत्ता नाही).'
-                : 'Appellate and original court practice across the High Court Bench and District & Taluka Courts in Maharashtra (practice presence; not a separate court street address).'}
-            </p>
-          </div>
-          <ul className="mt-6 grid grid-cols-1 gap-3 border-t border-charcoal/14 pt-6 sm:grid-cols-2">
+          <ul className="mt-5 grid grid-cols-1 gap-3 border-b border-charcoal/14 pb-6 sm:grid-cols-2">
             {allDistricts.map((district) => {
               const assignedAdv = getAdvocateForPage({ locale, districtSlug: district.slug });
               const courtScopeText = isMr
-                ? 'जिल्हा व तालुका न्यायालये'
-                : 'District & Taluka Courts';
+                ? 'तालुका व जिल्हा न्यायालये'
+                : 'Taluka & District Courts';
               return (
                 <li
                   key={district.slug}
@@ -81,6 +66,21 @@ export function OfficePreview({ content }: OfficePreviewProps) {
               );
             })}
           </ul>
+          <div className="mt-5 border-l-2 border-gold bg-ivory/60 px-4 py-3">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-gold-accessible">
+              {isMr ? 'उच्च न्यायालय — औरंगाबाद' : 'High Court — Aurangabad'}
+            </p>
+            <p className="mt-1 font-serif text-lg font-medium text-charcoal">
+              {isMr
+                ? 'उच्च न्यायालय, औरंगाबाद (छत्रपती संभाजीनगर)'
+                : 'High Court, Aurangabad (Chhatrapati Sambhajinagar)'}
+            </p>
+            <p className="mt-1 font-sans text-xs leading-relaxed text-muted">
+              {isMr
+                ? 'तालुका व जिल्हा न्यायालयांसोबतच जामीन अर्ज, रिट याचिका, जनहित याचिका (PIL), फौजदारी व दिवाणी अपिले तसेच इतर घटनात्मक व कायदेशीर कार्यवाहीसह मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठापर्यंत कामकाज विस्तारलेले आहे (हे संस्थेचे भौतिक कार्यालय नाही).'
+                : 'Legal practice extends to matters before the Bombay High Court, Bench at Aurangabad, including bail applications, writ petitions, Public Interest Litigations (PILs), criminal and civil appeals, and other constitutional and legal proceedings (court appearance coverage; not a separate court street address).'}
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-col gap-6 border-t border-charcoal/14 pt-7 lg:col-span-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">

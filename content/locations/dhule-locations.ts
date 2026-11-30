@@ -15,9 +15,9 @@ export const DHULE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
     seoDescriptionMr:
       'धुळे शहरातील दिवाणी, फौजदारी, कौटुंबिक, मालमत्ता व बँकिंग प्रकरणांसाठी अ‍ॅड. चंदन डी. शिरसाठ (शिरसाठ अँड असोसिएट्स) यांचे विधी कार्यक्षेत्र.',
     descriptionEn:
-      'Dhule City serves as the district judicial and administrative headquarters in the Khandesh region of North Maharashtra. Matters arising in Dhule City and Taluka before the District & Sessions Court, Civil Courts, Family Court, and revenue offices are handled under Adv. Chandan D. Shirsath.',
+      'Dhule City serves as the district judicial and administrative headquarters in the Khandesh region of North Maharashtra. Matters arising in Dhule City and Taluka before Civil Courts, Family Court, revenue offices, and the District & Sessions Court are handled under Adv. Chandan D. Shirsath.',
     descriptionMr:
-      'धुळे शहर हे उत्तर महाराष्ट्रातील खान्देश विभागातील मुख्य न्यायिक व प्रशासकीय केंद्र आहे. धुळे शहर व तालुक्यातील जिल्हा व सत्र न्यायालय, दिवाणी न्यायालये, कौटुंबिक प्रकरणे आणि महसूल मंचांपुढील कामकाज अ‍ॅड. चंदन डी. शिरसाठ यांच्याद्वारे पाहिले जाते.',
+      'धुळे शहर हे उत्तर महाराष्ट्रातील खान्देश विभागातील मुख्य न्यायिक व प्रशासकीय केंद्र आहे. धुळे शहर व तालुक्यातील दिवाणी न्यायालये, कौटुंबिक प्रकरणे, महसूल मंचे आणि जिल्हा व सत्र न्यायालयापुढील कामकाज अ‍ॅड. चंदन डी. शिरसाठ यांच्याद्वारे पाहिले जाते.',
     districtRelationshipEn:
       'Dhule City anchors original trial, sessions, family, and district appellate filings for Dhule Taluka and the broader Khandesh region.',
     districtRelationshipMr:
@@ -92,7 +92,7 @@ export const DHULE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       {
         question: 'Where is the Pimpalner / Sakri office located and what are office hours?',
         answer:
-          'The office is located at Pimpalner, Tal. Sakri, Dist. Dhule 424306. Office hours are 08:00 AM – 7:00 PM on all days, while enquiry availability is open 24/7 via 7887512383 or the written enquiry form.',
+          'The office is located at Pimpalner, Tal. Sakri, Dist. Dhule 424306. Office hours are 08:00 AM – 7:00 PM on all days, while enquiry availability is open 24/7 via +91 7887512383 or the written enquiry form.',
       },
       {
         question: 'Which matters are coordinated from the Pimpalner, Tal. Sakri office?',
@@ -104,7 +104,7 @@ export const DHULE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       {
         question: 'पिंपळनेर / साक्री कार्यालयाचा पत्ता व कार्यालयीन वेळ काय आहे?',
         answer:
-          'कार्यालय पत्ता: पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६. कार्यालयीन वेळ सर्व दिवस सकाळी ०८:०० ते सायंकाळी ०७:०० आहे; संपर्क समन्वयासाठी ७८८७५१२३८३ उपलब्ध आहे.',
+          'कार्यालय पत्ता: पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६. कार्यालयीन वेळ सर्व दिवस सकाळी ०८:०० ते सायंकाळी ०७:०० आहे; संपर्क समन्वयासाठी +91 7887512383 उपलब्ध आहे.',
       },
       {
         question: 'पिंपळनेर, ता. साक्री कार्यालयातून कोणती कायदेशीर कामे पाहिली जातात?',

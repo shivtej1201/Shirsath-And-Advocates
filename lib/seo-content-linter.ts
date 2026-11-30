@@ -52,7 +52,7 @@ export interface SeoLintConfig {
 
 export const DEFAULT_SEO_LINT_RULES: SeoLintConfig = {
   titleMinLength: 15,
-  titleMaxLength: 75,
+  titleMaxLength: 65,
   descriptionMinLength: 60,
   descriptionMaxLength: 165,
   requireSingleH1: true,

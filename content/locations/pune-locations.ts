@@ -104,7 +104,7 @@ export const PUNE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       {
         question: 'हवेली तालुक्यातील प्लॉट किंवा फ्लॅट खरेदीपूर्वी दस्तऐवज तपासणी होते का?',
         answer:
-          'होय, खरेदी करार मसुदा, इंडेक्स-२ नोंदी आणि तीस वर्षांची हक्क साखळी नोंदणीपूर्वी तपासली जाते.',
+          'होय, खरेदी करार मसुदा, इंडेक्स-२ नोंदी आणि उपलब्ध कागदपत्रांनुसार मागील मालकी हक्क साखळी नोंदणीपूर्वी तपासली जाते.',
       },
       {
         question: 'हवेलीतील गावांमधील हद्द व वहिवाटीच्या वादांवर सल्ला मिळतो का?',
@@ -143,7 +143,7 @@ export const PUNE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
     planningContextMr:
       'मावळमध्ये गोदाम व लॉजिस्टिक करार, डोंगरी विभाग झोन नियम, मालमत्ता टायटल तपासणी आणि वडगाव-मावळ न्यायालयीन कामकाजाचा समावेश होतो.',
     serviceExplanationEn:
-      'Property and enterprise clients in Maval benefit from verification of coastal-ghat eco-restrictions, development permissions, and registered lease protections tailored to the expressway corridor.',
+      'Property and enterprise clients in Maval benefit from verification of Sahyadri Western Ghats eco-sensitive zone restrictions, development permissions, and registered lease protections tailored to the expressway corridor.',
     serviceExplanationMr:
       'द्रुतगती महामार्गालगतच्या जमिनी व उद्योगांसाठी पर्यावरण व विकास झोन अटी, अकृषिक परवाने आणि भाडेकरार सुरक्षा तरतुदी तपासल्या जातात.',
     faqsEn: [
@@ -305,7 +305,7 @@ export const PUNE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
     seoDescriptionMr:
       'दक्षिण-पूर्व पुणे जिल्ह्यातील बारामती तालुक्यातील सहकारी संस्था, बँकिंग दस्तऐवज, जमीन वाटप व दिवाणी प्रकरणांवर विधी सल्ला.',
     descriptionEn:
-      'Baramati serves as a major agro-processing, cooperative banking, and educational center across southeastern Pune District along the Karha basin. Shirsath & Associates provides procedural legal advice covering property, cooperative finance, drafting, family law, and civil litigation in Baramati.',
+      'Baramati serves as a major agro-processing, cooperative banking, and educational centre across southeastern Pune District along the Karha basin. Shirsath & Associates provides procedural legal advice covering property, cooperative finance, drafting, family law, and civil litigation in Baramati.',
     descriptionMr:
       'बारामती हे दक्षिण-पूर्व पुणे जिल्ह्यातील प्रमुख कृषी-प्रक्रिया, सहकार व शैक्षणिक केंद्र आहे. बारामती परिसरातील मालमत्ता हक्क, सहकार व बँकिंग प्रकरणे आणि दिवाणी दाव्यांवर शिरसाठ अँड असोसिएट्स मार्गदर्शन करते.',
     districtRelationshipEn:
@@ -541,7 +541,7 @@ export const PUNE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
     descriptionMr:
       'वेल्हे (राजगड) हा पानशेत-वरसगाव धरण परिसर आणि सह्याद्रीच्या डोंगररांगांमध्ये वसलेला नैऋत्य पुण्याचा तालुका आहे. येथील पर्यावरण झोन नियम, महसुली उतारे व जमीन व्यवहारांबाबत शिरसाठ अँड असोसिएट्स मार्गदर्शन करते.',
     districtRelationshipEn:
-      'Situated southwest of Haveli beside Mulshi and Bhor, Velhe comprises rural catchment circles governed by specialized regional planning rules.',
+      'Situated southwest of Haveli beside Mulshi and Bhor, Velhe comprises rural catchment circles governed by specialised regional planning rules.',
     districtRelationshipMr:
       'हवेलीच्या नैऋत्येस आणि मुळशी-भोरच्या दरम्यान असलेला वेल्हे तालुका विशेष प्रादेशिक झोन नियमांच्या कक्षेत येतो.',
     planningContextEn:
@@ -677,7 +677,7 @@ export const PUNE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       {
         question: 'Can residential and agricultural land titles around Rajgurunagar be checked?',
         answer:
-          'Yes, full 30-year title diligence, mutation tracking, and registered sale-deed review are available via consultation.',
+          'Yes, structured title due diligence across available historical title records, mutation tracking, and registered sale-deed review are available via consultation.',
       },
     ],
     faqsMr: [
@@ -689,7 +689,7 @@ export const PUNE_LOCATION_SEEDS: LocationDefinitionSeed[] = [
       {
         question: 'राजगुरूनगर परिसरातील जमीन खरेदी दस्तऐवजांची पडताळणी करून मिळते का?',
         answer:
-          'होय, तीस वर्षांची मालकी साखळी, फेरफार व खरेदी मसुद्यांची नोंदणीपूर्वी तपासणी केली जाते.',
+          'होय, उपलब्ध कागदपत्रांनुसार मागील मालकी हक्क साखळी, फेरफार व खरेदी मसुद्यांची नोंदणीपूर्वी तपासणी केली जाते.',
       },
     ],
     verificationNoteEn:

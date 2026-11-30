@@ -20,8 +20,8 @@ test.describe('US-10A & Master Task: Team Directory, Profile Routing & Dummy Rem
     expect(enMain).toContain('Adv. Chandan D. Shirsath');
     expect(enMain).toContain('B.A. LL.B. | D.T.L. | LL.M.');
     expect(enMain).toContain('Principal Advocate');
-    expect(enMain).toContain('Dhule, Sakri and Nandurbar Districts');
-    expect(enMain).toContain('lower courts');
+    expect(enMain).toContain('Dhule (including Sakri) and Nandurbar Districts');
+    expect(enMain).toContain('subordinate courts');
     expect(enMain).not.toContain('lowers courts');
     expect(enMain).toContain('Adv. Himanshu Sonawane');
     expect(enMain).toContain('Adv. Yugandhara Gadage');
@@ -149,7 +149,7 @@ test.describe('US-10A & Master Task: Team Directory, Profile Routing & Dummy Rem
     expect(chandanText).toContain('B.A. LL.B. | D.T.L. | LL.M.');
     expect(chandanText).toContain('Principal Advocate at Shirsath & Associates');
     expect(chandanText).toContain('civil and criminal law');
-    expect(chandanText).toContain('Dhule, Sakri and Nandurbar Districts and its lower courts also');
+    expect(chandanText).toContain('Dhule (including Sakri) and Nandurbar Districts');
     expect(chandanText).toContain('Khandesh');
     expect(chandanText).not.toContain('lowers courts');
     const ldRaw = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(' ');

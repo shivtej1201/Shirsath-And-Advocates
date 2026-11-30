@@ -102,6 +102,8 @@ export const LEGAL_RESOURCES_UI: Record<
     relatedTopicsHeading: string;
     selectiveGuidesHeading: string;
     disclaimerNote: string;
+    statutoryReviewLabel: string;
+    statutoryReviewStatus: string;
     contactEnquiryLabel: string;
     backToHubLabel: string;
   }
@@ -110,14 +112,14 @@ export const LEGAL_RESOURCES_UI: Record<
     hubEyebrow: 'Legal Information & Reference',
     hubTitle: 'Legal Resources & Practice Guides',
     hubLead:
-      'Structured legal reference notes organized by practice area and Maharashtra jurisdiction to clarify general statutory procedures, document readiness, and applicable counsel coverage.',
+      'Structured legal reference notes organized by practice area and Maharashtra location coverage to clarify general statutory procedures, document readiness, and applicable counsel assignment.',
     hubSeoTitle: 'Legal Resources & Guides | Shirsath & Associates',
     hubSeoDescription:
       'Factual legal reference guides across Civil, Criminal, Family, Property, Legal Drafting, and Banking domains in Maharashtra by Shirsath & Associates.',
     hubComplianceNote:
       'Notice: Articles in this reference directory explain general legal procedures and document considerations only. They do not constitute legal advice, advertisement, or solicitation.',
     hubSectionTopicsHeading: 'Reference Guides by Practice Domain',
-    hubSectionSelectiveHeading: 'Jurisdiction-Specific Legal Topic Guides',
+    hubSectionSelectiveHeading: 'Location-Specific Legal Topic Guides',
     hubSectionSelectiveLead:
       'Selected topic and location guides combining procedural information with verified district and advocate coverage across Dhule, Nandurbar, Nashik, and Pune.',
     hubLinkLabel: 'Explore Legal Resources',
@@ -134,7 +136,10 @@ export const LEGAL_RESOURCES_UI: Record<
     relatedTopicsHeading: 'Related Legal Topics',
     selectiveGuidesHeading: 'Available City-Specific Guides for This Topic',
     disclaimerNote:
-      'Informational note: Reading this page or submitting an initial enquiry via WhatsApp/telephone (7887512383) or written form does not create an advocate-client relationship.',
+      'Informational note: Reading this page or submitting an initial enquiry via WhatsApp/telephone (+91 7887512383) or written form does not create an advocate-client relationship.',
+    statutoryReviewLabel: 'Statutory Currency & Editorial Review',
+    statutoryReviewStatus:
+      'General Statutory Reference (BNS / BNSS / BSA & Maharashtra Statutes) · Pending Advocate Sign-Off Review Date',
     contactEnquiryLabel: 'Request Procedural Consultation',
     backToHubLabel: 'All Legal Resources',
   },
@@ -142,7 +147,7 @@ export const LEGAL_RESOURCES_UI: Record<
     hubEyebrow: 'कायदेशीर माहिती व संदर्भ केंद्र',
     hubTitle: 'विधी माहिती व मार्गदर्शन संदर्भ',
     hubLead:
-      'महाराष्ट्रातील विविध कार्यक्षेत्रांनुसार दिवाणी, फौजदारी, कौटुंबिक, मालमत्ता, दस्तऐवज लेखन व बँकिंग प्रक्रियांबाबत सामान्य कायदेशीर माहिती व कागदपत्र संदर्भांची सुसंगत मांडणी.',
+      'महाराष्ट्रातील विविध सेवा क्षेत्रांनुसार दिवाणी, फौजदारी, कौटुंबिक, मालमत्ता, दस्तऐवज लेखन व बँकिंग प्रक्रियांबाबत सामान्य कायदेशीर माहिती व कागदपत्र संदर्भांची सुसंगत मांडणी.',
     hubSeoTitle: 'विधी माहिती व मार्गदर्शन | शिरसाठ अँड असोसिएट्स',
     hubSeoDescription:
       'धुळे, नंदुरबार, नाशिक व पुणे कार्यक्षेत्रांसाठी दिवाणी, फौजदारी, कौटुंबिक, मालमत्ता, दस्तऐवज लेखन व बँकिंग कायद्यावरील वस्तुनिष्ठ माहिती.',
@@ -159,14 +164,17 @@ export const LEGAL_RESOURCES_UI: Record<
     processHeading: 'सामान्य न्यायालयीन व वैधानिक प्रक्रिया',
     whenAdviceHeading: 'औपचारिक कायदेशीर सल्ला केव्हा आवश्यक ठरतो',
     faqsHeading: 'नेहमी विचारले जाणारे प्रश्न',
-    relatedPracticeHeading: 'संबंधित मुख्य कार्यक्षेत्र',
+    relatedPracticeHeading: 'संबंधित मुख्य विभाग',
     relatedLocationsHeading: 'संबंधित शहरे व जिल्हे',
     serviceLocationLinksHeading: 'ठिकाणनिहाय सेवा पृष्ठे',
     responsibleAdvocatesHeading: 'नियुक्त जिल्हा अधिवक्ता',
     relatedTopicsHeading: 'संबंधित इतर विधी विषय',
     selectiveGuidesHeading: 'या विषयावरील शहरनिहाय विशेष मार्गदर्शक',
     disclaimerNote:
-      'सूचना: येथील माहिती केवळ सामान्य परिचयासाठी आहे; ७८८७५१२३८३ किंवा संपर्क अर्जाद्वारे चौकशी केल्याने वकील-पक्षकार संबंध निर्माण होत नाही.',
+      'सूचना: येथील माहिती केवळ सामान्य परिचयासाठी आहे; +91 7887512383 किंवा संपर्क अर्जाद्वारे चौकशी केल्याने वकील-पक्षकार संबंध निर्माण होत नाही.',
+    statutoryReviewLabel: 'वैधानिक अद्ययावत स्थिती व परीक्षण',
+    statutoryReviewStatus:
+      'सामान्य वैधानिक संदर्भ (BNS / BNSS / BSA व महाराष्ट्र अधिनियम) · अंतिम अधिवक्ता स्वाक्षरी परीक्षण प्रलंबित',
     contactEnquiryLabel: 'सल्लामसलत चौकशी करा',
     backToHubLabel: 'सर्व विधी संदर्भ पहा',
   },
@@ -287,7 +295,7 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
         {
           question: 'How is the proper Civil Court decided for filing a suit in Maharashtra?',
           answer:
-            'Jurisdiction depends on both where the cause of action arose or property sits and the pecuniary valuation of the claim under the Bombay Civil Courts Act and CPC provisions.',
+            'Jurisdiction depends on both where the cause of action arose or property sits and the pecuniary valuation of the claim under the Maharashtra Civil Courts Act and CPC provisions.',
         },
         {
           question: 'Are contracts reviewed before issuing a civil suit plaint?',
@@ -553,7 +561,7 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
         'Charge-sheet copy (if filed), medical/age particulars, and surety solvency/identity records.',
       ],
       generalProcess:
-        'Upon scrutinizing FIR allegations, custody dates, and investigation progress, counsel prepares the bail application setting out factual grounds, serves notice on the Public Prosecutor, and advances submissions upon production of case papers before the Magistrate or Sessions Court.',
+        'Upon scrutinising FIR allegations, custody dates, and investigation progress, counsel prepares the bail application setting out factual grounds, serves notice on the Public Prosecutor, and advances submissions upon production of case papers before the Magistrate or Sessions Court.',
       whenAdviceRelevant:
         'Prompt procedural review of remand grounds and charge-sheet status ensures bail applications rely accurately on recorded materials rather than unverified assumptions.',
       faqs: [
@@ -636,7 +644,7 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
       commonSituations: [
         'Reasonable apprehension of arrest arising out of commercial, family, or civil disputes converted into non-bailable criminal complaints.',
         'Co-accused or family members named generally in FIRs seeking pre-arrest scrutiny of custodial necessity.',
-        'Transit anticipatory applications where an FIR is registered outside local residence limits (subject to High Court/Sessions norms).',
+        'Transit anticipatory applications where an FIR is registered outside local residence limits (subject to Sessions/High Court norms).',
       ],
       relevantDocuments: [
         'Copy of FIR (if available from police portal/court), police call notices (41A CrPC / 35 BNSS), or civil background complaints.',
@@ -715,7 +723,7 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
       title: 'Private Criminal Complaints & Magisterial Procedure',
       h1: 'Criminal Complaints & Magisterial Procedure Guide',
       eyebrow: 'Criminal Law · Complaint Procedure',
-      seoTitle: 'Private Criminal Complaints & Court Process | Shirsath & Associates',
+      seoTitle: 'Private Criminal Complaints Guide | Shirsath & Associates',
       seoDescription:
         'Overview of private complaints before Judicial Magistrates, verification on oath, Section 175(3)/156(3) applications, and process issuance.',
       introduction:
@@ -806,7 +814,7 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
       title: 'Matrimonial & Divorce Proceedings',
       h1: 'Matrimonial & Divorce Proceedings Guide',
       eyebrow: 'Family Law · Matrimonial Procedure',
-      seoTitle: 'Matrimonial & Mutual Consent Divorce Guide | Shirsath & Associates',
+      seoTitle: 'Matrimonial & Mutual Divorce Guide | Shirsath & Associates',
       seoDescription:
         'Overview of contested and mutual consent divorce petitions under personal laws, Family Court jurisdiction, mediation, and consent terms.',
       introduction:
@@ -826,7 +834,7 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
         'Prior notices, mediation correspondence, or any parallel domestic proceedings.',
       ],
       generalProcess:
-        'After verifying jurisdiction and statutory separation periods, petitions are presented before the Family Court (or Senior Civil Court at taluka/district centers without a dedicated Family Court), passing through verification, mediation, second-motion confirmation (in mutual consent), or evidence trial.',
+        'After verifying jurisdiction and statutory separation periods, petitions are presented before the Family Court (or Senior Civil Court at taluka/district centres without a dedicated Family Court), passing through verification, mediation, second-motion confirmation (in mutual consent), or evidence trial.',
       whenAdviceRelevant:
         'Structured legal scrutiny prior to filing ensures jurisdictional validity, clear unambiguous consent terms, and avoidance of avoidable procedural challenges.',
       faqs: [
@@ -897,7 +905,7 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
       title: 'Maintenance & Interim Support',
       h1: 'Maintenance & Interim Support Guide',
       eyebrow: 'Family Law · Financial Support',
-      seoTitle: 'Maintenance Applications & Income Disclosures | Shirsath & Associates',
+      seoTitle: 'Maintenance & Income Disclosure Guide | Shirsath & Associates',
       seoDescription:
         'Overview of statutory maintenance under BNSS 144 / CrPC 125, Domestic Violence and personal law provisions, and Rajnesh v. Neha disclosures.',
       introduction:
@@ -924,7 +932,7 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
         {
           question: 'Is an Affidavit of Assets and Liabilities mandatory in all maintenance applications?',
           answer:
-            'Yes; per Supreme Court directions, both claimant and respondent are required to file standardized sworn financial disclosures.',
+            'Yes; per Supreme Court directions, both claimant and respondent are required to file standardised sworn financial disclosures.',
         },
         {
           question: 'Can maintenance already awarded in one case be adjusted in another proceeding?',
@@ -1267,7 +1275,7 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
       introduction:
         'A Sale Deed (Conveyance) is the registered legal instrument under Section 54 of the Transfer of Property Act that effects final transfer of ownership over immovable property from vendor to purchaser.',
       generalMeaning: [
-        'Under Section 17 of the Indian Registration Act and the Transfer of Property Act, transfer of tangible immovable property valued above rupees one hundred does not convey legal title merely through an Agreement to Sell (Sathekhat) or notarized document—compulsory registration with proper stamp duty is mandatory.',
+        'Under Section 17 of the Indian Registration Act and the Transfer of Property Act, transfer of tangible immovable property valued above rupees one hundred does not convey legal title merely through an Agreement to Sell (Sathekhat) or notarised document—compulsory registration with proper stamp duty is mandatory.',
         'Drafting precision covers property schedule measurements, boundaries, encumbrance indemnities, payment receipts, and possession delivery covenants.',
       ],
       commonSituations: [
@@ -1286,7 +1294,7 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
         'Pre-execution scrutiny ensures all conditions precedent, tax/TDS receipts, and boundary recitals are legally accurate before permanent registration.',
       faqs: [
         {
-          question: 'Does a notarized sale agreement or unregistered Sathekhat transfer legal ownership?',
+          question: 'Does a notarised sale agreement or unregistered Sathekhat transfer legal ownership?',
           answer:
             'No; settled law clarifies that immovable property ownership transfers only through a duly stamped and registered Sale Deed before the Sub-Registrar.',
         },
@@ -1716,7 +1724,7 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
       title: 'Banking Disputes & Section 138 Cheque Dishonour',
       h1: 'Section 138 Cheque Dishonour & Banking Disputes Guide',
       eyebrow: 'Banking & Finance · Negotiable Instruments',
-      seoTitle: 'Section 138 Cheque Dishonour & Banking Law | Shirsath & Associates',
+      seoTitle: 'Section 138 Cheque Dishonour Guide | Shirsath & Associates',
       seoDescription:
         'Overview of Section 138 NI Act cheque dishonour procedure, statutory 30/15/30-day deadlines, branch jurisdiction, and defence principles.',
       introduction:
@@ -1738,7 +1746,7 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
       generalProcess:
         'Strict timeline verification confirms jurisdiction and notice compliance prior to presenting a sworn Section 138 complaint before the Judicial Magistrate First Class, followed by verification, process issuance, plea recording, interim deposit consideration (Section 143A), cross-examination, and judgment.',
       whenAdviceRelevant:
-        'Missing a single statutory day under Section 138 or sending an ambiguous notice notice can defeat an otherwise valid dishonour proceeding.',
+        'Missing a single statutory day under Section 138 or sending an ambiguous statutory notice can defeat an otherwise valid dishonour proceeding.',
       faqs: [
         {
           question: 'Which court holds jurisdiction for an account-payee cheque dishonour complaint?',

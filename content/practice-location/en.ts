@@ -55,7 +55,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
     advocatesHeading: 'Assigned Advocate Coverage',
     contactSectionHeading: 'Official Correspondence',
     contactSectionBody:
-      'Written enquiries regarding practice domains or consultation scheduling may be submitted via the Contact page or 7887512383 (Office Hours: 08:00 AM – 7:00 PM, all days). Sending an enquiry does not establish an advocate-client relationship.',
+      'Written enquiries regarding practice domains or consultation scheduling may be submitted via the Contact page or +91 7887512383 (Office Hours: 08:00 AM – 7:00 PM, all days). Sending an enquiry does not establish an advocate-client relationship.',
     contactCtaLabel: 'Open Written Enquiry Form',
     declarationDisclaimer:
       'Informational overview only; does not constitute legal advice, solicitation, or outcome assurance.',
@@ -217,7 +217,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       ],
       forumHeading: 'Criminal Court Structure Across Pune District',
       forumParagraph:
-        'Proceedings in Pune arise across Shivajinagar District & Sessions Court, Pimpri-Chinchwad and Pune Municipal Magisterial courts, and outstation taluka JMFC courts such as Baramati, Maval, Khed, Shirur, and Junnar.',
+        'Proceedings in Pune arise across outstation taluka JMFC courts such as Baramati, Maval, Khed, Shirur, and Junnar, Pimpri-Chinchwad and Pune Municipal Magisterial courts, and Shivajinagar District & Sessions Court.',
       recordsHeading: 'Criminal & Procedural Records Examined',
       recordsItems: [
         'First Information Report (FIR), police remand papers, and station diary or arrest memos.',
@@ -251,7 +251,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       ],
       forumHeading: 'Civil Courts & Commercial Forums in Pune',
       forumParagraph:
-        'Civil matters in Pune District are adjudicated before Pune Civil Judges (Senior and Junior Division), designated Commercial Courts at Shivajinagar, and Civil Courts across Haveli, Baramati, Maval, and Khed.',
+        'Civil matters in Pune District are adjudicated before Civil Courts across Haveli, Baramati, Maval, and Khed, Pune Civil Judges (Junior and Senior Division), and designated Commercial Courts at Shivajinagar.',
       recordsHeading: 'Civil Litigation Records Reviewed',
       recordsItems: [
         'Executed contracts, service agreements, vendor work orders, invoices, and bank trails.',
@@ -262,7 +262,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       locationContextParagraph:
         'Civil and commercial litigation enquiries across Pune’s 14 mapped cities and talukas are handled under Adv. Yugandhara Gadage within Shirsath & Associates.',
       officeRelationNote:
-        'Consultations coordinate centrally via 7887512383 and the Contact enquiry workflow.',
+        'Consultations coordinate centrally via +91 7887512383 and the Contact enquiry workflow.',
       seoTitle: 'Civil Lawyers in Pune | Shirsath & Associates',
       seoDescription:
         'Civil suits, commercial contracts, injunctions, and appellate representation by Adv. Yugandhara Gadage in Pune District.',
@@ -285,7 +285,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       ],
       forumHeading: 'Family Court & Mediation Process in Pune',
       forumParagraph:
-        'Matrimonial and custody cases in Pune progress through the Family Courts at Pune and competent Civil Courts in outer talukas, incorporating statutory marriage counselling and mediation.',
+        'Matrimonial and custody cases in Pune progress through competent Civil Courts in outer talukas and the Family Courts at Pune, incorporating statutory marriage counselling and mediation.',
       recordsHeading: 'Matrimonial Records & Disclosures Reviewed',
       recordsItems: [
         'Marriage registration certificate, identity documents, and address/jurisdiction proofs.',
@@ -330,7 +330,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       locationContextParagraph:
         'Adv. Yugandhara Gadage handles Pune District immovable property documentation and disputes under Shirsath & Associates.',
       officeRelationNote:
-        'Consultations coordinate via 7887512383 (Office Hours: 08:00 AM – 7:00 PM, all days).',
+        'Consultations coordinate via +91 7887512383 (Office Hours: 08:00 AM – 7:00 PM, all days).',
       seoTitle: 'Property Lawyers in Pune | Shirsath & Associates',
       seoDescription:
         'Title scrutiny, conveyance drafting, and immovable property disputes handled by Adv. Yugandhara Gadage in Pune District.',
@@ -355,7 +355,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       ],
       forumHeading: 'Criminal Court Structure in Nashik District',
       forumParagraph:
-        'Proceedings in Nashik progress through the District & Sessions Court at Nashik Road / CBS, Malegaon Additional Sessions divisions, and Taluka Judicial Magistrate courts across Sinnar, Niphad, Yeola, and Igatpuri.',
+        'Proceedings in Nashik progress through Taluka Judicial Magistrate courts across Sinnar, Niphad, Yeola, and Igatpuri, Malegaon Additional Sessions divisions, and the District & Sessions Court at Nashik Road / CBS.',
       recordsHeading: 'Criminal Defence Records Inspected',
       recordsItems: [
         'First Information Report (FIR), remand applications, and station diary extracts.',
@@ -389,7 +389,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       ],
       forumHeading: 'Civil Courts & Subdivision Forums in Nashik',
       forumParagraph:
-        'Civil suits in Nashik District proceed before courts of Civil Judge (Senior and Junior Division) and District Courts at Nashik, Malegaon, Niphad, Sinnar, and Yeola in accordance with territorial and pecuniary rules.',
+        'Civil suits in Nashik District proceed before courts of Civil Judge (Junior and Senior Division) and District Courts at Nashik, Malegaon, Niphad, Sinnar, and Yeola in accordance with territorial and pecuniary rules.',
       recordsHeading: 'Core Civil Documentation Examined',
       recordsItems: [
         'Signed trade agreements, partnership deeds, purchase orders, and delivery acknowledgements.',
@@ -400,7 +400,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       locationContextParagraph:
         'Civil litigation and consultation across all 15 Nashik locations are overseen by Adv. Himanshu Sonawane in coordination with the central office.',
       officeRelationNote:
-        'Enquiries coordinate via 7887512383 or the written Contact enquiry page.',
+        'Enquiries coordinate via +91 7887512383 or the written Contact enquiry page.',
       seoTitle: 'Civil Lawyers in Nashik | Shirsath & Associates',
       seoDescription:
         'Civil suits, commercial contracts, injunctions, and appellate matters overseen by Adv. Himanshu Sonawane in Nashik.',
@@ -423,7 +423,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       ],
       forumHeading: 'Family Court & Mediation Structure in Nashik',
       forumParagraph:
-        'Matrimonial proceedings in Nashik arise before the Family Court at Nashik and Civil Courts at Malegaon, Niphad, Yeola, and Baglan, incorporating statutory mediation intervals.',
+        'Matrimonial proceedings in Nashik arise before Civil Courts at Malegaon, Niphad, Yeola, and Satana and the Family Court at Nashik, incorporating statutory mediation intervals.',
       recordsHeading: 'Family Law Records Examined',
       recordsItems: [
         'Marriage registration particulars, residential records, and party identification.',
@@ -445,7 +445,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       h1: 'Property Lawyers in Nashik',
       subtitle: 'Shirsath & Associates — Agricultural & Urban Title Review in Nashik',
       introParagraphs: [
-        'Property Law practice across Nashik City and agrarian/viticulture talukas (Niphad, Dindori, Sinnar, Baglan, Kalwan, and Igatpuri) is overseen by Adv. Himanshu Sonawane.',
+        'Property Law practice across Nashik City and agrarian/viticulture talukas (Niphad, Dindori, Sinnar, Satana, Kalwan, and Igatpuri) is overseen by Adv. Himanshu Sonawane.',
         'Services span agricultural and urban title due diligence, 7/12 and Ferfar mutation appeals, partition litigation, lease vetting, and immovable property conveyancing.',
       ],
       workHeading: 'Scope of Property Work in Nashik',
@@ -493,7 +493,7 @@ export const practiceLocationEn: PracticeLocationBundle = {
       ],
       forumHeading: 'Criminal Court Forums in Nandurbar District',
       forumParagraph:
-        'Matters arise before the District & Sessions Court at Nandurbar, courts at Shahada and Taloda, and Taluka Magistrate courts serving Navapur, Akkalkuwa, and Akrani in the Khandesh belt.',
+        'Matters arise before Taluka Magistrate courts serving Navapur, Akkalkuwa, and Akrani, courts at Shahada and Taloda, and the District & Sessions Court at Nandurbar in the Khandesh belt.',
       recordsHeading: 'Criminal Records Reviewed for Nandurbar Matters',
       recordsItems: [
         'First Information Report (FIR), arrest memo, and police remand orders.',

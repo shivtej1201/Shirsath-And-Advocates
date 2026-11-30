@@ -119,6 +119,17 @@ export default async function AreasPage({
                 {copy.courtHierarchySummary}
               </p>
               <div className="mt-6 grid gap-6 border-t border-charcoal/12 pt-6 md:grid-cols-2">
+                <div className="border-l-2 border-charcoal/35 pl-4">
+                  <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+                    {copy.districtCourtsHeading}
+                  </p>
+                  <p className="mt-1 font-serif text-xl font-medium text-charcoal">
+                    {copy.districtCourtsHeading}
+                  </p>
+                  <p className="mt-1.5 font-sans text-xs leading-relaxed text-charcoal/85">
+                    {copy.districtCourtsDetail}
+                  </p>
+                </div>
                 <div className="border-l-2 border-gold pl-4">
                   <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-gold-accessible">
                     {copy.highCourtHeading}
@@ -128,19 +139,6 @@ export default async function AreasPage({
                   </p>
                   <p className="mt-1.5 font-sans text-xs leading-relaxed text-charcoal/85">
                     {copy.highCourtDetail}
-                  </p>
-                </div>
-                <div className="border-l-2 border-charcoal/35 pl-4">
-                  <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-                    {copy.districtCourtsHeading}
-                  </p>
-                  <p className="mt-1 font-serif text-xl font-medium text-charcoal">
-                    {isMr
-                      ? 'महाराष्ट्रातील जिल्हा व तालुका न्यायालये'
-                      : 'District & Taluka Courts across Maharashtra'}
-                  </p>
-                  <p className="mt-1.5 font-sans text-xs leading-relaxed text-charcoal/85">
-                    {copy.districtCourtsDetail}
                   </p>
                 </div>
               </div>
@@ -159,8 +157,8 @@ export default async function AreasPage({
                 const locBySlug = new Map(serviceLocs.map((loc) => [loc.slug, loc]));
                 const assignedAdv = getAdvocateForPage({ locale, districtSlug: district.slug });
                 const courtTypeLabel = isMr
-                  ? 'जिल्हा व तालुका न्यायालये'
-                  : 'District & Taluka Courts';
+                  ? 'तालुका व जिल्हा न्यायालये'
+                  : 'Taluka & District Courts';
 
                 return (
                   <article
