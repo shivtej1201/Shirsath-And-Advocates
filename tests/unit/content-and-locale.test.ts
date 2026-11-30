@@ -62,21 +62,21 @@ describe('Bilingual content, structural parity, and compliance checks', () => {
     expect(isValidLocale('fr')).toBe(false);
 
     expect(localizedPath('en')).toBe('/');
-    expect(localizedPath('en', 'advocates')).toBe('/advocates/');
-    expect(localizedPath('en', 'advocates/chandan-shirsath')).toBe('/advocates/chandan-shirsath/');
-    expect(localizedPath('en', 'criminal-lawyers-in-dhule')).toBe('/criminal-lawyers-in-dhule/');
-    expect(localizedPath('mr')).toBe('/mr/');
-    expect(localizedPath('mr', 'advocates')).toBe('/mr/advocates/');
-    expect(localizedPath('mr', 'advocates/chandan-shirsath')).toBe('/mr/advocates/chandan-shirsath/');
-    expect(switchLocaleInPath('/practice/civil-law/', 'mr')).toBe(
-      '/mr/practice/civil-law/'
+    expect(localizedPath('en', 'advocates')).toBe('/advocates');
+    expect(localizedPath('en', 'advocates/chandan-shirsath')).toBe('/advocates/chandan-shirsath');
+    expect(localizedPath('en', 'criminal-lawyers-in-dhule')).toBe('/criminal-lawyers-in-dhule');
+    expect(localizedPath('mr')).toBe('/mr');
+    expect(localizedPath('mr', 'advocates')).toBe('/mr/advocates');
+    expect(localizedPath('mr', 'advocates/chandan-shirsath')).toBe('/mr/advocates/chandan-shirsath');
+    expect(switchLocaleInPath('/practice/civil-law', 'mr')).toBe(
+      '/mr/practice/civil-law'
     );
-    expect(switchLocaleInPath('/mr/office/', 'en')).toBe('/office/');
-    expect(switchLocaleInPath('/criminal-lawyers-in-dhule/', 'mr')).toBe(
-      '/mr/criminal-lawyers-in-dhule/'
+    expect(switchLocaleInPath('/mr/office/', 'en')).toBe('/office');
+    expect(switchLocaleInPath('/criminal-lawyers-in-dhule', 'mr')).toBe(
+      '/mr/criminal-lawyers-in-dhule'
     );
     expect(switchLocaleInPath('/mr/criminal-lawyers-in-dhule/', 'en')).toBe(
-      '/criminal-lawyers-in-dhule/'
+      '/criminal-lawyers-in-dhule'
     );
   });
 

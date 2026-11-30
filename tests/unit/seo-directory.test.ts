@@ -80,7 +80,7 @@ describe('Single-source directory, approval gating, and advocate coverage contex
     expect(overriddenNull.hasVerifiedPhone).toBe(false);
     expect(overriddenNull.phoneHref).toBeNull();
     expect(overriddenNull.whatsapp.enabled).toBe(false);
-    expect(overriddenNull.contactFormHref).toBe('/contact/');
+    expect(overriddenNull.contactFormHref).toBe('/contact');
 
     const verifiedChannels = getContactChannels('en', {
       phone: '+91 98230 12345',
@@ -118,7 +118,7 @@ describe('Single-source directory, approval gating, and advocate coverage contex
     expect(nashikCrim.districtSlug).toBe('nashik');
     expect(nashikCrim.isCoverageVerified).toBe(true);
     expect(nashikCrim.advocates[0]?.name).toBe('अ‍ॅड. हिमांशू सोनवणे');
-    expect(nashikCrim.channels.contactFormHref).toBe('/mr/contact/');
+    expect(nashikCrim.channels.contactFormHref).toBe('/mr/contact');
   });
 
   it('builds factual entity JSON-LD with verified responsible advocate on all Practice-Location routes', () => {

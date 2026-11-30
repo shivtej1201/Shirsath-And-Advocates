@@ -33,7 +33,7 @@ export function LanguageSwitcher({
   viewport = 'all',
   onSwitch,
 }: LanguageSwitcherProps) {
-  const pathname = usePathname() || `/${locale}/`;
+  const pathname = usePathname() || (locale === 'en' ? '/' : `/${locale}`);
   const enHref = switchLocaleInPath(pathname, 'en');
   const mrHref = switchLocaleInPath(pathname, 'mr');
 

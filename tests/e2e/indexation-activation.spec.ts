@@ -10,8 +10,8 @@ const CITYWISE_PATHS = (matrix.districts as MatrixDist[]).flatMap((d) =>
   d.talukas.map((loc) => ({
     district: d.slug,
     location: loc,
-    en: `/areas-served/${d.slug}/${loc}/`,
-    mr: `/mr/areas-served/${d.slug}/${loc}/`,
+    en: `/areas-served/${d.slug}/${loc}`,
+    mr: `/mr/areas-served/${d.slug}/${loc}`,
   }))
 );
 
@@ -147,12 +147,12 @@ test.describe('Master Task & US-12 Full Indexation & Advocate Mapping Verificati
     );
 
     // 1. Internal discovery path: Areas -> Nashik -> Malegaon
-    await page.goto('/areas/');
-    await page.locator('main a[href="/areas-served/nashik/"]').click();
-    await expect(page).toHaveURL(/\/areas-served\/nashik\/$/);
+    await page.goto('/areas');
+    await page.locator('main a[href="/areas-served/nashik"]').click();
+    await expect(page).toHaveURL(/\/areas-served\/nashik$/);
     await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute('content', /index,\s*follow/);
-    await page.locator('main a[href="/areas-served/nashik/malegaon/"]').click();
-    await expect(page).toHaveURL(/\/areas-served\/nashik\/malegaon\/$/);
+    await page.locator('main a[href="/areas-served/nashik/malegaon"]').click();
+    await expect(page).toHaveURL(/\/areas-served\/nashik\/malegaon$/);
     await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute(
       'content',
       /index,\s*follow/
@@ -169,14 +169,14 @@ test.describe('Master Task & US-12 Full Indexation & Advocate Mapping Verificati
 
     // 2. All 4 District hubs are 200 indexable and in sitemap
     for (const distPath of [
-      '/areas-served/dhule/',
-      '/areas-served/nashik/',
-      '/areas-served/pune/',
-      '/areas-served/nandurbar/',
-      '/mr/areas-served/dhule/',
-      '/mr/areas-served/nashik/',
-      '/mr/areas-served/pune/',
-      '/mr/areas-served/nandurbar/',
+      '/areas-served/dhule',
+      '/areas-served/nashik',
+      '/areas-served/pune',
+      '/areas-served/nandurbar',
+      '/mr/areas-served/dhule',
+      '/mr/areas-served/nashik',
+      '/mr/areas-served/pune',
+      '/mr/areas-served/nandurbar',
     ]) {
       const res = await page.goto(distPath);
       expect(res?.status()).toBe(200);
@@ -186,7 +186,7 @@ test.describe('Master Task & US-12 Full Indexation & Advocate Mapping Verificati
 
     // 3. Removed dummy advocate routes strictly return 404 and stay excluded from sitemap
     for (const dummy of ['john', 'sunny', 'shiva', 'modi']) {
-      for (const path of [`/advocates/${dummy}/`, `/mr/advocates/${dummy}/`]) {
+      for (const path of [`/advocates/${dummy}`, `/mr/advocates/${dummy}`]) {
         const res = await page.goto(path);
         expect(res?.status()).toBe(404);
         await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute('content', /noindex/);
@@ -195,7 +195,7 @@ test.describe('Master Task & US-12 Full Indexation & Advocate Mapping Verificati
     }
 
     // 4. Invalid city sub-route stays 404
-    const notFoundRes = await page.goto('/areas-served/pune/nonexistent-city/');
+    const notFoundRes = await page.goto('/areas-served/pune/nonexistent-city');
     expect(notFoundRes?.status()).toBe(404);
   });
 });

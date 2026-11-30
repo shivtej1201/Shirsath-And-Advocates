@@ -19,11 +19,11 @@ export const mr: SiteContent = {
     whatsappAriaLabel: 'शिरसाठ अँड असोसिएट्सशी व्हॉट्सअ‍ॅप संपर्क',
   },
   navigation: [
-    { id: 'about', label: 'संस्थेविषयी', href: '/mr/about/' },
-    { id: 'advocates', label: 'अधिवक्ते', href: '/mr/advocates/' },
-    { id: 'practice', label: 'विधी सेवा विभाग', href: '/mr/practice/' },
-    { id: 'office', label: 'कार्यालय', href: '/mr/office/' },
-    { id: 'contact', label: 'संपर्क', href: '/mr/contact/' },
+    { id: 'about', label: 'संस्थेविषयी', href: '/mr/about' },
+    { id: 'advocates', label: 'अधिवक्ते', href: '/mr/advocates' },
+    { id: 'practice', label: 'विधी सेवा विभाग', href: '/mr/practice' },
+    { id: 'office', label: 'कार्यालय', href: '/mr/office' },
+    { id: 'contact', label: 'संपर्क', href: '/mr/contact' },
   ],
   footer: {
     organizationName: 'शिरसाठ अँड असोसिएट्स',

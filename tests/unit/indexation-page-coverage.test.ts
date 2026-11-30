@@ -25,20 +25,21 @@ describe('Indexation Governance & Sitemap 1-to-1 Parity', () => {
 
     expect(sitemapEntries).toHaveLength(694);
     expect(sitemapPathnames).toEqual(expectedSorted);
-    expect(sitemapPathnames.filter((p) => !p.startsWith('/mr/'))).toHaveLength(347);
-    expect(sitemapPathnames.filter((p) => p.startsWith('/mr/'))).toHaveLength(347);
+    expect(sitemapPathnames.every((p) => p === '/' || !p.endsWith('/'))).toBe(true);
+    expect(sitemapPathnames.filter((p) => !/^\/mr(\/|$)/.test(p))).toHaveLength(347);
+    expect(sitemapPathnames.filter((p) => /^\/mr(\/|$)/.test(p))).toHaveLength(347);
 
-    expect(sitemapPathnames).toContain('/advocates/chandan-d-shirsath/');
-    expect(sitemapPathnames).toContain('/advocates/himanshu-sonawane/');
-    expect(sitemapPathnames).toContain('/advocates/yugandhara-gadage/');
-    expect(sitemapPathnames).toContain('/areas-served/dhule/sakri/');
-    expect(sitemapPathnames).not.toContain('/advocate/');
-    expect(sitemapPathnames).not.toContain('/mr/advocate/');
-    expect(sitemapPathnames).not.toContain('/advocates/chandan-shirsath/');
-    expect(sitemapPathnames).not.toContain('/areas-served/pune/pune-city/');
+    expect(sitemapPathnames).toContain('/advocates/chandan-d-shirsath');
+    expect(sitemapPathnames).toContain('/advocates/himanshu-sonawane');
+    expect(sitemapPathnames).toContain('/advocates/yugandhara-gadage');
+    expect(sitemapPathnames).toContain('/areas-served/dhule/sakri');
+    expect(sitemapPathnames).not.toContain('/advocate');
+    expect(sitemapPathnames).not.toContain('/mr/advocate');
+    expect(sitemapPathnames).not.toContain('/advocates/chandan-shirsath');
+    expect(sitemapPathnames).not.toContain('/areas-served/pune/pune-city');
     for (const dummy of ['john', 'sunny', 'shiva', 'modi']) {
-      expect(sitemapPathnames).not.toContain(`/advocates/${dummy}/`);
-      expect(sitemapPathnames).not.toContain(`/mr/advocates/${dummy}/`);
+      expect(sitemapPathnames).not.toContain(`/advocates/${dummy}`);
+      expect(sitemapPathnames).not.toContain(`/mr/advocates/${dummy}`);
     }
     expect(sitemapPathnames.some((p) => p.startsWith('/en/'))).toBe(false);
   });

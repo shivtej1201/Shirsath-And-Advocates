@@ -54,8 +54,8 @@ function normalizePath(rawPath) {
   let p = rawPath.split('#')[0].split('?')[0];
   if (!p.startsWith('/')) p = `/${p}`;
   p = p.replace(/\/{2,}/g, '/') || '/';
-  if (p !== '/' && !p.endsWith('/') && !/\.[a-z0-9]{1,8}$/i.test(p)) {
-    p = `${p}/`;
+  if (p !== '/' && p.endsWith('/')) {
+    p = p.replace(/\/+$/, '') || '/';
   }
   return p;
 }
@@ -85,8 +85,8 @@ async function main() {
         district: dist.slug,
         slug: locSlug,
         expectedIndexable: approvedLocationSet.has(`${dist.slug}:${locSlug}`),
-        en: `/areas-served/${dist.slug}/${locSlug}/`,
-        mr: `/mr/areas-served/${dist.slug}/${locSlug}/`,
+        en: `/areas-served/${dist.slug}/${locSlug}`,
+        mr: `/mr/areas-served/${dist.slug}/${locSlug}`,
       });
     }
   }
@@ -246,7 +246,7 @@ async function main() {
     // 2. Audit removed dummy advocate paths return 404 and stay out of sitemap
     for (const dummySlug of DUMMY_ADVOCATE_SLUGS) {
       for (const locale of ['en', 'mr']) {
-        const routePath = locale === 'en' ? `/advocates/${dummySlug}/` : `/mr/advocates/${dummySlug}/`;
+        const routePath = locale === 'en' ? `/advocates/${dummySlug}` : `/mr/advocates/${dummySlug}`;
         const res = await page.goto(`${BASE_URL}${routePath}`, { waitUntil: 'domcontentloaded' });
         const status = res?.status() ?? 0;
 
@@ -263,10 +263,10 @@ async function main() {
     }
 
     // 3. Audit verified Dhule district preservation
-    await page.goto(`${BASE_URL}/areas-served/dhule/`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${BASE_URL}/areas-served/dhule`, { waitUntil: 'domcontentloaded' });
     const dhuleRobots = await page.locator('meta[name="robots"]').first().getAttribute('content');
     const dhuleLd = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(' ');
-    if (/\bnoindex\b/i.test(dhuleRobots || '') || !dhuleLd.includes('LegalService') || !sitemapPaths.has('/areas-served/dhule/')) {
+    if (/\bnoindex\b/i.test(dhuleRobots || '') || !dhuleLd.includes('LegalService') || !sitemapPaths.has('/areas-served/dhule')) {
       failures.push('VERIFIED_DHULE_COVERAGE_REGRESSION');
     }
 

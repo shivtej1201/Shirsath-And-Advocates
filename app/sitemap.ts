@@ -8,7 +8,7 @@ import {
 } from '@/lib/legal-topics';
 import { getIndexablePracticeLocationEntries } from '@/lib/practice-directory';
 import { getIndexableServiceLocationMatrixEntries } from '@/lib/service-location-matrix';
-import { localizedPath } from '@/lib/utils';
+import { canonical, localizedPath } from '@/lib/utils';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
@@ -22,11 +22,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'weekly' | 'monthly',
     priority: number
   ) => {
-    const enUrl = `${baseUrl}${localizedPath('en', subpath)}`;
-    const mrUrl = `${baseUrl}${localizedPath('mr', subpath)}`;
+    const enUrl = canonical(localizedPath('en', subpath), baseUrl);
+    const mrUrl = canonical(localizedPath('mr', subpath), baseUrl);
 
     for (const locale of LOCALES) {
-      const url = `${baseUrl}${localizedPath(locale, subpath)}`;
+      const url = canonical(localizedPath(locale, subpath), baseUrl);
       if (seenUrls.has(url)) {
         continue;
       }

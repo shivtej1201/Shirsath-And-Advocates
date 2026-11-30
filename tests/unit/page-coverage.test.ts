@@ -40,7 +40,9 @@ describe('Complete Website Page Coverage & Inventory Parity', () => {
       expect(row.exists).toBe(true);
       expect(row.enRoute.startsWith('/')).toBe(true);
       expect(row.enRoute.startsWith('/en/')).toBe(false);
-      expect(row.mrRoute.startsWith('/mr/')).toBe(true);
+      expect(/^\/mr(\/|$)/.test(row.mrRoute)).toBe(true);
+      expect(row.enRoute === '/' || !row.enRoute.endsWith('/')).toBe(true);
+      expect(!row.mrRoute.endsWith('/')).toBe(true);
       expect(row.httpStatusExpected).toBe(200);
     }
 

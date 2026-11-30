@@ -100,7 +100,7 @@ test.describe('Entry Disclaimer Modal Compliance & Accessibility', () => {
     await expect(dialog).toBeVisible();
 
     await dialog.getByRole('link', { name: 'Read full declaration' }).click();
-    await expect(page).toHaveURL(/\/declaration\/$/);
+    await expect(page).toHaveURL(/\/declaration$/);
     await expect(page.getByRole('dialog')).toBeHidden();
     await expect(page.locator('h1')).toContainText('Professional Declaration');
 
@@ -117,7 +117,7 @@ test.describe('Entry Disclaimer Modal Compliance & Accessibility', () => {
 
     for (const width of [320, 390]) {
       await page.setViewportSize({ width, height: 740 });
-      for (const path of ['/', '/mr/']) {
+      for (const path of ['/', '/mr']) {
         await page.goto(path);
         const dialog = page.getByRole('dialog');
         await expect(dialog).toBeVisible();
@@ -166,7 +166,7 @@ test.describe('Entry Disclaimer Modal Compliance & Accessibility', () => {
     const context = await browser.newContext({ reducedMotion: 'reduce' });
     const page = await context.newPage();
 
-    await page.goto('/mr/');
+    await page.goto('/mr');
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText('माहितीपर सूचना आणि व्यावसायिक घोषणा');

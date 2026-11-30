@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import {
   LOCALE_OG,
   SITE_CONFIG,
-  getSiteUrl,
   isIndexingAllowed,
   type Locale,
 } from './constants';
-import { localizedPath } from './utils';
+import { canonical, localizedPath } from './utils';
+
+export { canonical };
 
 export interface PageMetadataInput {
   locale: Locale;
@@ -15,12 +16,6 @@ export interface PageMetadataInput {
   description: string;
   noIndex?: boolean;
   availableLocales?: Locale[];
-}
-
-export function buildAbsoluteUrl(path: string): string {
-  const base = getSiteUrl();
-  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
-  return `${base}${normalizedPath}`;
 }
 
 export function buildPageMetadata({
@@ -34,23 +29,23 @@ export function buildPageMetadata({
   const canonicalPath = localizedPath(locale, subpath);
   const enPath = localizedPath('en', subpath);
   const mrPath = localizedPath('mr', subpath);
-  const canonicalUrl = buildAbsoluteUrl(canonicalPath);
-  const ogImageUrl = buildAbsoluteUrl(SITE_CONFIG.defaultOgImage);
+  const canonicalUrl = canonical(canonicalPath);
+  const ogImageUrl = canonical(SITE_CONFIG.defaultOgImage);
   const allowIndex = !noIndex && isIndexingAllowed();
 
   const hasEn = availableLocales.includes('en');
   const hasMr = availableLocales.includes('mr');
   const languages: Record<string, string> = {};
   if (hasEn) {
-    languages['en-IN'] = buildAbsoluteUrl(enPath);
+    languages['en-IN'] = canonical(enPath);
   }
   if (hasMr) {
-    languages['mr-IN'] = buildAbsoluteUrl(mrPath);
+    languages['mr-IN'] = canonical(mrPath);
   }
   if (hasEn) {
-    languages['x-default'] = buildAbsoluteUrl(enPath);
+    languages['x-default'] = canonical(enPath);
   } else if (hasMr) {
-    languages['x-default'] = buildAbsoluteUrl(mrPath);
+    languages['x-default'] = canonical(mrPath);
   }
 
   return {

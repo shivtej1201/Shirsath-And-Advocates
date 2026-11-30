@@ -25,7 +25,7 @@ import {
   type DistrictSlug,
   type ServiceDistrict,
 } from '@/lib/location-directory';
-import { localizedPath } from '@/lib/utils';
+import { canonical, localizedPath } from '@/lib/utils';
 
 export interface CanonicalEntityIds {
   website: string;
@@ -149,9 +149,7 @@ const PRACTICE_TITLES_FOR_PERSON: Record<PracticeSlug, { en: string; mr: string 
  * Resolves an absolute production URL respecting root `/` (EN) and `/mr/` (MR).
  */
 export function buildAbsoluteCanonicalUrl(path: string, baseOrigin = getSiteUrl()): string {
-  const origin = baseOrigin.replace(/\/+$/, '');
-  const clean = path === '/' ? '/' : path.startsWith('/') ? path : `/${path}`;
-  return `${origin}${clean}`;
+  return canonical(path, baseOrigin);
 }
 
 /**

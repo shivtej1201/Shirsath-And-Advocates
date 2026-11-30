@@ -451,9 +451,9 @@ export function getMasterPageInventory(): MasterPageInventoryEntry[] {
 
   entries.push({
     id: 'RED-01',
-    page: 'Legacy Single-Advocate Redirect (`/advocate/` -> `/advocates/chandan-d-shirsath/`)',
-    enRoute: '/advocate/',
-    mrRoute: '/mr/advocate/',
+    page: 'Legacy Single-Advocate Redirect (`/advocate/` -> `/advocates/chandan-d-shirsath`)',
+    enRoute: '/advocate',
+    mrRoute: '/mr/advocate',
     type: 'Legacy Redirect',
     required: false,
     exists: true,
@@ -468,9 +468,9 @@ export function getMasterPageInventory(): MasterPageInventoryEntry[] {
   });
 
   const notRequiredUtilityPages = [
-    { id: 'UTIL-01', page: 'Privacy Policy (`/privacy/`)', route: '/privacy/' },
-    { id: 'UTIL-02', page: 'Terms of Use (`/terms/`)', route: '/terms/' },
-    { id: 'UTIL-03', page: 'Accessibility Statement (`/accessibility/`)', route: '/accessibility/' },
+    { id: 'UTIL-01', page: 'Privacy Policy (`/privacy`)', route: '/privacy' },
+    { id: 'UTIL-02', page: 'Terms of Use (`/terms`)', route: '/terms' },
+    { id: 'UTIL-03', page: 'Accessibility Statement (`/accessibility`)', route: '/accessibility' },
   ];
 
   for (const util of notRequiredUtilityPages) {

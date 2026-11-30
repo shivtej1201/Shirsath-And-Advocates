@@ -35,7 +35,7 @@ test.describe('Header Cleanliness & Floating Call + WhatsApp Accessibility, Safe
     await expect(page.locator('header img[src*="shirsath-associates-logo"]')).toBeVisible();
     await expect(page.locator('[data-language-switcher]')).toHaveCount(1);
     await expect(page.locator('header [data-language-switcher]')).toHaveCount(1);
-    await expect(page.locator('header a[href="/mr/"]')).toHaveText('मराठी');
+    await expect(page.locator('header a[href="/mr"]')).toHaveText('मराठी');
 
     // Bottom-right single floating group containing Call + contextual WhatsApp
     const floatingGroup = page.locator('[data-floating-controls="true"]');
@@ -73,8 +73,8 @@ test.describe('Header Cleanliness & Floating Call + WhatsApp Accessibility, Safe
     await expect(floatingWa).toBeFocused();
     await expect(floatingWa).toHaveCSS('outline-style', /solid/);
 
-    // Footer includes Areas link to /areas/
-    await expect(page.locator('footer a[href="/areas/"]')).toHaveText('Areas');
+    // Footer includes Areas link to /areas
+    await expect(page.locator('footer a[href="/areas"]')).toHaveText('Areas');
   });
 
   test('Floating Call + WhatsApp stay bottom-right with equal sizing, zero overflow, and Marathi localization across 320px-1440px', async ({
@@ -86,7 +86,7 @@ test.describe('Header Cleanliness & Floating Call + WhatsApp Accessibility, Safe
 
     for (const width of RESPONSIVE_WIDTHS) {
       await page.setViewportSize({ width, height: 844 });
-      for (const path of ['/', '/contact/', '/mr/']) {
+      for (const path of ['/', '/contact', '/mr']) {
         await page.goto(path);
 
         await expect(page.locator('[data-floating-controls="true"]')).toHaveCount(1);
@@ -156,7 +156,7 @@ test.describe('Header Cleanliness & Floating Call + WhatsApp Accessibility, Safe
 
     // Mobile header at 390px renders strictly Logo + Menu button without duplicate switcher row below
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/mr/');
+    await page.goto('/mr');
     await expect(page.locator('header [data-header-contact]')).toHaveCount(0);
     await expect(page.locator('header [data-language-switcher]')).toHaveCount(0);
     const mobileHeaderHeight = await page
@@ -171,7 +171,7 @@ test.describe('Header Cleanliness & Floating Call + WhatsApp Accessibility, Safe
       'aria-label',
       'शिरसाठ अँड असोसिएट्सशी व्हॉट्सअ‍ॅप संपर्क'
     );
-    await expect(page.locator('footer a[href="/mr/areas/"]')).toHaveText('सेवा क्षेत्रे');
+    await expect(page.locator('footer a[href="/mr/areas"]')).toHaveText('सेवा क्षेत्रे');
   });
 
   test('Mobile Floating Call + WhatsApp and single-row clean Header render without overflow, collision, or duplicate switcher', async ({
@@ -180,7 +180,7 @@ test.describe('Header Cleanliness & Floating Call + WhatsApp Accessibility, Safe
   }) => {
     test.skip(!isMobile, 'Mobile device floating controls verification');
 
-    await page.goto('/contact/');
+    await page.goto('/contact');
     await expect(page.locator('[data-direct-connect]')).toHaveCount(0);
     await expect(page.locator('header [data-header-contact]')).toHaveCount(0);
     await expect(page.locator('header a[href^="tel:"]')).toHaveCount(0);

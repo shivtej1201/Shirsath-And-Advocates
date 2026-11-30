@@ -17,7 +17,8 @@
     "audit:mapping": "node scripts/audit-advocate-location-mapping.mjs",
     "audit:service-location": "node scripts/audit-service-location-pages.mjs",
     "audit:seo-content": "node scripts/audit-seo-content-quality.mjs",
-    "audit:court-hierarchy": "node scripts/audit-court-hierarchy.mjs"
+    "audit:court-hierarchy": "node scripts/audit-court-hierarchy.mjs",
+    "audit:seo-production": "node scripts/audit-seo-production.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",

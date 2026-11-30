@@ -22,7 +22,7 @@ export function DesktopNav({ items, label }: DesktopNavProps) {
             (item.id === 'advocates' ||
               item.id === 'practice' ||
               item.id === 'areas') &&
-            pathname.startsWith(item.href);
+            pathname.startsWith(`${item.href}/`);
           const isActive = pathname === item.href || isNestedSection;
 
           return (

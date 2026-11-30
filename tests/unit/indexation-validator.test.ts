@@ -247,8 +247,8 @@ describe('US-02 Deterministic indexation gating and thin/doorway validation', ()
     });
     expect(meta.robots).toEqual({ index: false, follow: false });
     expect(meta.alternates?.languages).toEqual({
-      'en-IN': expect.stringContaining('/criminal-lawyers-in-pune/'),
-      'x-default': expect.stringContaining('/criminal-lawyers-in-pune/'),
+      'en-IN': expect.stringMatching(/\/criminal-lawyers-in-pune$/),
+      'x-default': expect.stringMatching(/\/criminal-lawyers-in-pune$/),
     });
   });
 

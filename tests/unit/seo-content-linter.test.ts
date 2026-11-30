@@ -35,17 +35,17 @@ import { localizedPath } from '@/lib/utils';
 
 function makeValidSnapshot(overrides: Partial<PageSeoSnapshot> = {}): PageSeoSnapshot {
   return {
-    path: '/about/',
+    path: '/about',
     title: 'About | Shirsath & Associates',
     description:
       'Overview of Shirsath & Associates, professional approach, and legal practice principles across Maharashtra districts.',
-    canonical: `${getSiteUrl()}/about/`,
+    canonical: `${getSiteUrl()}/about`,
     og: {
       title: 'About | Shirsath & Associates',
       description:
         'Overview of Shirsath & Associates, professional approach, and legal practice principles across Maharashtra districts.',
       type: 'website',
-      url: `${getSiteUrl()}/about/`,
+      url: `${getSiteUrl()}/about`,
       image: `${getSiteUrl()}${SITE_CONFIG.defaultOgImage}`,
     },
     h1Texts: ['About Shirsath & Associates'],
@@ -60,12 +60,12 @@ function makeValidSnapshot(overrides: Partial<PageSeoSnapshot> = {}): PageSeoSna
       }),
       buildBreadcrumbJsonLd([
         { name: 'Home', path: '/' },
-        { name: 'About', path: '/about/' },
+        { name: 'About', path: '/about' },
       ]),
     ],
     bodyText:
       'Shirsath & Associates addresses civil litigation, criminal defence, property disputes, and legal drafting through factual record review and statutory procedure.',
-    internalLinks: ['/', '/advocates/', '/practice/', '/contact/'],
+    internalLinks: ['/', '/advocates', '/practice', '/contact'],
     images: [
       {
         src: '/images/brand/sa-monogram.svg',
@@ -105,9 +105,14 @@ describe('seo-content-linter configurable rule engine', () => {
 
   it('flags missing or /en/-prefixed canonicals and incomplete OG metadata', () => {
     const enCanonical = lintPageSnapshot(
-      makeValidSnapshot({ canonical: `${getSiteUrl()}/en/about/` })
+      makeValidSnapshot({ canonical: `${getSiteUrl()}/en/about` })
     );
     expect(enCanonical.errors.some((i) => i.ruleId === 'en-prefix-canonical')).toBe(true);
+
+    const trailingCanonical = lintPageSnapshot(
+      makeValidSnapshot({ canonical: `${getSiteUrl()}/about/` })
+    );
+    expect(trailingCanonical.errors.some((i) => i.ruleId === 'invalid-canonical')).toBe(true);
 
     const missingOg = lintPageSnapshot(
       makeValidSnapshot({

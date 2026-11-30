@@ -3,25 +3,25 @@ import { expect, test } from '@playwright/test';
 
 const REPRESENTATIVE_A11Y_ROUTES = [
   '/',
-  '/about/',
-  '/advocates/',
-  '/advocates/chandan-d-shirsath/',
-  '/advocates/himanshu-sonawane/',
-  '/advocates/yugandhara-gadage/',
-  '/practice/',
-  '/practice/civil-law/',
-  '/areas/',
-  '/areas-served/dhule/',
-  '/areas-served/pune/pune/',
-  '/contact/',
-  '/office/',
-  '/declaration/',
-  '/criminal-lawyers-in-dhule/',
-  '/mr/',
-  '/mr/contact/',
-  '/mr/advocates/',
-  '/mr/advocates/chandan-d-shirsath/',
-  '/mr/criminal-lawyers-in-dhule/',
+  '/about',
+  '/advocates',
+  '/advocates/chandan-d-shirsath',
+  '/advocates/himanshu-sonawane',
+  '/advocates/yugandhara-gadage',
+  '/practice',
+  '/practice/civil-law',
+  '/areas',
+  '/areas-served/dhule',
+  '/areas-served/pune/pune',
+  '/contact',
+  '/office',
+  '/declaration',
+  '/criminal-lawyers-in-dhule',
+  '/mr',
+  '/mr/contact',
+  '/mr/advocates',
+  '/mr/advocates/chandan-d-shirsath',
+  '/mr/criminal-lawyers-in-dhule',
 ];
 
 test.describe('US-08 Accessibility & UX Quality Verification', () => {
@@ -71,7 +71,7 @@ test.describe('US-08 Accessibility & UX Quality Verification', () => {
   }) => {
     test.skip(isMobile, 'Desktop floating contact accessibility flow');
 
-    await page.goto('/criminal-lawyers-in-dhule/');
+    await page.goto('/criminal-lawyers-in-dhule');
     await expect(page.locator('[data-direct-connect]')).toHaveCount(0);
     await expect(page.locator('header [data-header-contact]')).toHaveCount(0);
     await expect(page.locator('header a[href^="tel:"]')).toHaveCount(0);
@@ -117,7 +117,7 @@ test.describe('US-08 Accessibility & UX Quality Verification', () => {
 
     for (const width of [320, 360, 375, 390, 414]) {
       await page.setViewportSize({ width, height: 800 });
-      await page.goto('/mr/');
+      await page.goto('/mr');
       const menuBtn = page.getByRole('button', { name: 'नेव्हिगेशन मेनू उघडा' });
       await expect(menuBtn).toHaveAttribute('aria-expanded', 'false');
       await expect(menuBtn).toHaveAttribute('aria-controls', 'mobile-navigation-drawer');
@@ -160,7 +160,7 @@ test.describe('US-08 Accessibility & UX Quality Verification', () => {
   }) => {
     test.skip(isMobile, 'Desktop form & zoom verification');
 
-    await page.route('**/api/contact/**', async (route) => {
+    await page.route('**/api/contact**', async (route) => {
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
@@ -168,7 +168,7 @@ test.describe('US-08 Accessibility & UX Quality Verification', () => {
       });
     });
 
-    await page.goto('/contact/');
+    await page.goto('/contact');
     const nameInput = page.locator('#contact-name');
     await nameInput.focus();
     const outlineStyle = await nameInput.evaluate((el) => getComputedStyle(el).outlineStyle);
@@ -189,7 +189,7 @@ test.describe('US-08 Accessibility & UX Quality Verification', () => {
 
     // Simulate 200% zoom reflow via 640px CSS viewport on 1280px logical baseline
     await page.setViewportSize({ width: 640, height: 400 });
-    await page.goto('/mr/contact/');
+    await page.goto('/mr/contact');
     const reflowOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth
     );

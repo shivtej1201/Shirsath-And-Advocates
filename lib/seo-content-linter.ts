@@ -183,10 +183,12 @@ const STOPWORDS = new Set([
 function normalizePathKey(path: string): string {
   const withoutHash = path.split('#')[0] ?? path;
   const withoutQuery = withoutHash.split('?')[0] ?? withoutHash;
-  if (!withoutQuery || withoutQuery === '/') {
+  const trimmed = withoutQuery.trim();
+  if (!trimmed || trimmed === '/') {
     return '/';
   }
-  return withoutQuery.endsWith('/') ? withoutQuery : `${withoutQuery}/`;
+  const stripped = trimmed.replace(/\/+$/, '');
+  return stripped || '/';
 }
 
 function tokenizeWords(text: string): string[] {
@@ -295,7 +297,7 @@ export function lintPageSnapshot(
   const config: SeoLintConfig = { ...DEFAULT_SEO_LINT_RULES, ...customConfig };
   const issues: SeoLintIssue[] = [];
   const path = normalizePathKey(snapshot.path);
-  const isHome = snapshot.isHome ?? (path === '/' || path === '/mr/');
+  const isHome = snapshot.isHome ?? (path === '/' || path === '/mr');
   const requiresBreadcrumb = snapshot.requiresBreadcrumb ?? !isHome;
 
   const title = snapshot.title?.trim() ?? '';
@@ -386,7 +388,13 @@ export function lintPageSnapshot(
           message: `Canonical URL "${canonical}" must not include /en/ prefix.`,
         });
       }
-      if (!canonical.includes(path)) {
+      let canonicalPath = '';
+      try {
+        canonicalPath = new URL(canonical).pathname || '/';
+      } catch {
+        canonicalPath = '';
+      }
+      if (!canonicalPath || (canonicalPath !== '/' && canonicalPath.endsWith('/')) || canonicalPath !== path) {
         issues.push({
           ruleId: 'invalid-canonical',
           severity: 'error',

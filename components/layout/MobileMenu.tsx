@@ -206,7 +206,7 @@ export function MobileMenu({
                       (item.id === 'advocates' ||
                         item.id === 'practice' ||
                         item.id === 'areas') &&
-                      pathname.startsWith(item.href);
+                      pathname.startsWith(`${item.href}/`);
                     const active = pathname === item.href || isNestedSection;
                     return (
                       <li key={item.id}>

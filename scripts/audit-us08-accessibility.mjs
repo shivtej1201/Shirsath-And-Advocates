@@ -98,7 +98,7 @@ async function main() {
           routeCursor += 1;
           if (!routePath) continue;
 
-          const expectedLang = routePath.startsWith('/mr/') ? 'mr-IN' : 'en-IN';
+          const expectedLang = routePath === '/mr' || routePath.startsWith('/mr/') ? 'mr-IN' : 'en-IN';
           const res = await workerPage.goto(`${BASE_URL}${routePath}`, { waitUntil: 'domcontentloaded' });
           const status = res?.status() ?? 0;
 
@@ -240,7 +240,7 @@ async function main() {
       criticalFailures.push('SKIP_LINK_DID_NOT_FOCUS_MAIN');
     }
 
-    await page.goto(`${BASE_URL}/contact/`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${BASE_URL}/contact`, { waitUntil: 'domcontentloaded' });
     await page.locator('#contact-name').focus();
     const inputOutline = await page.evaluate(
       () => getComputedStyle(document.activeElement).outlineStyle
@@ -297,7 +297,7 @@ async function main() {
 
     // 4. 200% Zoom reflow check (640px CSS width from 1280px)
     await page.setViewportSize({ width: 640, height: 400 });
-    for (const zoomRoute of ['/', '/mr/', '/contact/', '/mr/contact/']) {
+    for (const zoomRoute of ['/', '/mr', '/contact', '/mr/contact']) {
       await page.goto(`${BASE_URL}${zoomRoute}`, { waitUntil: 'domcontentloaded' });
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth
@@ -340,7 +340,7 @@ async function main() {
 
     for (const width of MOBILE_WIDTHS) {
       await mobilePage.setViewportSize({ width, height: 800 });
-      for (const mRoute of ['/', '/mr/', '/contact/', '/mr/criminal-lawyers-in-dhule/']) {
+      for (const mRoute of ['/', '/mr', '/contact', '/mr/criminal-lawyers-in-dhule']) {
         await mobilePage.goto(`${BASE_URL}${mRoute}`, { waitUntil: 'domcontentloaded' });
         const overflow = await mobilePage.evaluate(
           () => document.documentElement.scrollWidth > window.innerWidth

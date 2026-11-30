@@ -175,11 +175,11 @@ describe('US-07 GEO / Entity / Knowledge-Graph readiness', () => {
 
     expect(
       validatePageEntityConsistency({
-        routePath: '/mr/',
+        routePath: '/mr',
         locale: 'mr',
         isIndexable: true,
         expectedOrigin: 'https://shirsathadvocates.in',
-        canonicalUrl: 'https://shirsathadvocates.in/mr/',
+        canonicalUrl: 'https://shirsathadvocates.in/mr',
         htmlLang: 'mr-IN',
         jsonLdNodes: mrHomeNodes,
       })
@@ -191,19 +191,19 @@ describe('US-07 GEO / Entity / Knowledge-Graph readiness', () => {
       entry: crimDhule,
       breadcrumbs: [
         { name: 'Home', path: '/' },
-        { name: 'Areas', path: '/areas/' },
-        { name: 'Dhule', path: '/areas-served/dhule/' },
+        { name: 'Areas', path: '/areas' },
+        { name: 'Dhule', path: '/areas-served/dhule' },
         { name: crimDhule.copy!.h1, path: crimDhule.href },
       ],
     });
 
     expect(
       validatePageEntityConsistency({
-        routePath: '/criminal-lawyers-in-dhule/',
+        routePath: '/criminal-lawyers-in-dhule',
         locale: 'en',
         isIndexable: true,
         expectedOrigin: 'https://shirsathadvocates.in',
-        canonicalUrl: 'https://shirsathadvocates.in/criminal-lawyers-in-dhule/',
+        canonicalUrl: 'https://shirsathadvocates.in/criminal-lawyers-in-dhule',
         htmlLang: 'en-IN',
         jsonLdNodes: dhuleNodes,
       })
@@ -223,7 +223,7 @@ describe('US-07 GEO / Entity / Knowledge-Graph readiness', () => {
       { name: 'Home', path: '/' },
       { name: 'About', path: '/about/' },
     ]);
-    expect(breadcrumbs['@id']).toBe('https://shirsathadvocates.in/about/#breadcrumb');
+    expect(breadcrumbs['@id']).toBe('https://shirsathadvocates.in/about#breadcrumb');
   });
 
   it('classifies canonical vs drift entity name variants cleanly', () => {

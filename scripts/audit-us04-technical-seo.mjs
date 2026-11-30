@@ -12,51 +12,51 @@ const ACK_STORAGE_KEY = 'shirsath_disclaimer_ack_v1';
 const MOBILE_WIDTHS = [320, 360, 375, 390, 414];
 const MOBILE_SAMPLE_ROUTES = [
   '/',
-  '/mr/',
-  '/practice/criminal-law/',
-  '/areas-served/dhule/',
-  '/criminal-lawyers-in-dhule/',
-  '/mr/criminal-lawyers-in-dhule/',
-  '/office/',
-  '/contact/',
+  '/mr',
+  '/practice/criminal-law',
+  '/areas-served/dhule',
+  '/criminal-lawyers-in-dhule',
+  '/mr/criminal-lawyers-in-dhule',
+  '/office',
+  '/contact',
 ];
 
 const PENDING_NOINDEX_ROUTES = [];
 
 const EXPECTED_404_ROUTES = [
-  '/nonexistent/',
-  '/practice/nonexistent/',
-  '/areas-served/nonexistent/',
-  '/criminal-lawyers-in-invalid-location/',
-  '/criminal-lawyers-in-sakri/',
-  '/mr/nonexistent/',
-  '/mr/practice/nonexistent/',
+  '/nonexistent',
+  '/practice/nonexistent',
+  '/areas-served/nonexistent',
+  '/criminal-lawyers-in-invalid-location',
+  '/criminal-lawyers-in-sakri',
+  '/mr/nonexistent',
+  '/mr/practice/nonexistent',
 ];
 
 const REDIRECT_CASES = [
   { from: '/en/', expectedStatus: 308, expectedPath: '/' },
   { from: '/en', expectedStatus: 308, expectedPath: '/' },
-  { from: '/en/about/', expectedStatus: 308, expectedPath: '/about/' },
-  { from: '/en/advocates/', expectedStatus: 308, expectedPath: '/advocates/' },
-  { from: '/advocate/', expectedStatus: 308, expectedPath: '/advocates/chandan-d-shirsath/' },
-  { from: '/mr/advocate/', expectedStatus: 308, expectedPath: '/mr/advocates/chandan-d-shirsath/' },
-  { from: '/en/advocate/', expectedStatus: 308, expectedPath: '/advocates/chandan-d-shirsath/' },
-  { from: '/advocates/chandan-shirsath/', expectedStatus: 308, expectedPath: '/advocates/chandan-d-shirsath/' },
-  { from: '/mr/advocates/chandan-shirsath/', expectedStatus: 308, expectedPath: '/mr/advocates/chandan-d-shirsath/' },
-  { from: '/areas-served/pune/pune-city/', expectedStatus: 308, expectedPath: '/areas-served/pune/pune/' },
-  { from: '/mr/areas-served/pune/pune-city/', expectedStatus: 308, expectedPath: '/mr/areas-served/pune/pune/' },
-  { from: '/en/practice/', expectedStatus: 308, expectedPath: '/practice/' },
-  { from: '/en/practice/criminal-law/', expectedStatus: 308, expectedPath: '/practice/criminal-law/' },
-  { from: '/en/contact/', expectedStatus: 308, expectedPath: '/contact/' },
-  { from: '/en/areas/', expectedStatus: 308, expectedPath: '/areas/' },
-  { from: '/areas-served/', expectedStatus: 308, expectedPath: '/areas/' },
-  { from: '/mr/areas-served/', expectedStatus: 308, expectedPath: '/mr/areas/' },
-  { from: '/en/criminal-lawyers-in-dhule/', expectedStatus: 308, expectedPath: '/criminal-lawyers-in-dhule/' },
-  { from: '/About', expectedStatus: 308, expectedPath: '/about/' },
-  { from: '/EN/About', expectedStatus: 308, expectedPath: '/about/' },
-  { from: '/about', expectedStatus: 308, expectedPath: '/about/' },
-  { from: '/mr', expectedStatus: 308, expectedPath: '/mr/' },
-  { from: '/mr/About', expectedStatus: 308, expectedPath: '/mr/about/' },
+  { from: '/en/about/', expectedStatus: 308, expectedPath: '/about' },
+  { from: '/en/advocates/', expectedStatus: 308, expectedPath: '/advocates' },
+  { from: '/advocate/', expectedStatus: 308, expectedPath: '/advocates/chandan-d-shirsath' },
+  { from: '/mr/advocate/', expectedStatus: 308, expectedPath: '/mr/advocates/chandan-d-shirsath' },
+  { from: '/en/advocate/', expectedStatus: 308, expectedPath: '/advocates/chandan-d-shirsath' },
+  { from: '/advocates/chandan-shirsath/', expectedStatus: 308, expectedPath: '/advocates/chandan-d-shirsath' },
+  { from: '/mr/advocates/chandan-shirsath/', expectedStatus: 308, expectedPath: '/mr/advocates/chandan-d-shirsath' },
+  { from: '/areas-served/pune/pune-city/', expectedStatus: 308, expectedPath: '/areas-served/pune/pune' },
+  { from: '/mr/areas-served/pune/pune-city/', expectedStatus: 308, expectedPath: '/mr/areas-served/pune/pune' },
+  { from: '/en/practice/', expectedStatus: 308, expectedPath: '/practice' },
+  { from: '/en/practice/criminal-law/', expectedStatus: 308, expectedPath: '/practice/criminal-law' },
+  { from: '/en/contact/', expectedStatus: 308, expectedPath: '/contact' },
+  { from: '/en/areas/', expectedStatus: 308, expectedPath: '/areas' },
+  { from: '/areas-served/', expectedStatus: 308, expectedPath: '/areas' },
+  { from: '/mr/areas-served/', expectedStatus: 308, expectedPath: '/mr/areas' },
+  { from: '/en/criminal-lawyers-in-dhule/', expectedStatus: 308, expectedPath: '/criminal-lawyers-in-dhule' },
+  { from: '/About', expectedStatus: 308, expectedPath: '/about' },
+  { from: '/EN/About', expectedStatus: 308, expectedPath: '/about' },
+  { from: '/about/', expectedStatus: 308, expectedPath: '/about' },
+  { from: '/mr/', expectedStatus: 308, expectedPath: '/mr' },
+  { from: '/mr/About', expectedStatus: 308, expectedPath: '/mr/about' },
 ];
 
 const NON_PROD_HOST_PATTERNS = [
@@ -71,8 +71,8 @@ function normalizePath(rawPath) {
   let p = rawPath.split('#')[0].split('?')[0];
   if (!p.startsWith('/')) p = `/${p}`;
   p = p.replace(/\/{2,}/g, '/') || '/';
-  if (p !== '/' && !p.endsWith('/') && !/\.[a-z0-9]{1,8}$/i.test(p)) {
-    p = `${p}/`;
+  if (p !== '/' && p.endsWith('/')) {
+    p = p.replace(/\/+$/, '') || '/';
   }
   return p;
 }
@@ -357,9 +357,9 @@ async function main() {
 
     // Check raw duplicate-slash normalization via TCP socket until final destination
     for (const dupCase of [
-      { from: '/about//', expectedFinal: '/about/' },
-      { from: '/en//about', expectedFinal: '/about/' },
-      { from: '/mr//contact', expectedFinal: '/mr/contact/' },
+      { from: '/about//', expectedFinal: '/about' },
+      { from: '/en//about', expectedFinal: '/about' },
+      { from: '/mr//contact', expectedFinal: '/mr/contact' },
     ]) {
       let hopPath = dupCase.from;
       let hops = 0;
@@ -544,11 +544,12 @@ async function main() {
         };
       });
 
-      const expectedLang = routePath.startsWith('/mr/') ? 'mr-IN' : 'en-IN';
+      const isMr = routePath === '/mr' || routePath.startsWith('/mr/');
+      const expectedLang = isMr ? 'mr-IN' : 'en-IN';
       if (data.lang !== expectedLang) {
         criticalFailures.push(`LANG: ${routePath} declared lang="${data.lang}", expected "${expectedLang}"`);
       }
-      if (routePath.startsWith('/mr/') && !/[\u0900-\u097F]/.test(data.mainText)) {
+      if (isMr && !/[\u0900-\u097F]/.test(data.mainText)) {
         criticalFailures.push(`LANG_CONTENT: ${routePath} lacks Devanagari content matching mr-IN`);
       }
       if (!data.title) {
@@ -566,7 +567,10 @@ async function main() {
         canonicalErrors.push(`${routePath} has ${data.canonicals.length} canonical tags (expected 1)`);
       } else {
         const canonical = data.canonicals[0];
-        if (canonical !== sitemapEntry.loc) {
+        const canonicalMatches =
+          canonical === sitemapEntry.loc ||
+          (routePath === '/' && canonical === new URL(sitemapEntry.loc).origin);
+        if (!canonicalMatches) {
           canonicalErrors.push(`${routePath} canonical "${canonical}" != sitemap loc "${sitemapEntry.loc}"`);
         }
         if (/\/en(\/|$)/i.test(new URL(canonical).pathname)) {
@@ -605,16 +609,16 @@ async function main() {
             }
             if (t === 'Service' || t === 'LegalService') {
               const areaJson = JSON.stringify(node.areaServed || '');
-              const locMatch = routePath.match(/^\/(?:mr\/)?areas-served\/(dhule|nashik|pune|nandurbar)\/(?:([^/]+)\/)?$/);
-              const pdMatch = routePath.match(/-in-(dhule|nashik|pune|nandurbar)\/$/);
+              const locMatch = routePath.match(/^\/(?:mr\/)?areas-served\/(dhule|nashik|pune|nandurbar)(?:\/([^/]+))?$/);
+              const pdMatch = routePath.match(/-in-(dhule|nashik|pune|nandurbar)$/);
               const svcLocMatch = routePath.match(
-                /^\/(?:mr\/)?practice\/(?:civil-law|criminal-law|family-law|property-law|legal-drafting|banking-finance)\/([^/]+)\/$/
+                /^\/(?:mr\/)?practice\/(?:civil-law|criminal-law|family-law|property-law|legal-drafting|banking-finance)\/([^/]+)$/
               );
               const topicLocMatch = routePath.match(
-                /^\/(?:mr\/)?legal-resources\/([^/]+)\/([^/]+)\/$/
+                /^\/(?:mr\/)?legal-resources\/([^/]+)\/([^/]+)$/
               );
               const legalTopicMatch = routePath.match(
-                /^\/(?:mr\/)?legal-resources\/([^/]+)\/$/
+                /^\/(?:mr\/)?legal-resources\/([^/]+)$/
               );
               if (locMatch) {
                 const [, distSlug, locSlug] = locMatch;
@@ -660,7 +664,7 @@ async function main() {
       if (!schemaTypes.includes('WebPage')) {
         structuredDataErrors.push(`${routePath} missing WebPage JSON-LD`);
       }
-      const isHome = routePath === '/' || routePath === '/mr/';
+      const isHome = routePath === '/' || routePath === '/mr';
       if (!isHome) {
         if (!schemaTypes.includes('BreadcrumbList')) {
           structuredDataErrors.push(`${routePath} missing BreadcrumbList JSON-LD`);
@@ -780,7 +784,11 @@ async function main() {
         const reciprocalByLang = Object.fromEntries(
           targetRecord.alternates.map((a) => [a.hreflang, a.href])
         );
-        if (reciprocalByLang[record.expectedLang] !== record.loc) {
+        const reciprocalHref = reciprocalByLang[record.expectedLang] || '';
+        const reciprocalMatches =
+          reciprocalHref === record.loc ||
+          (routePath === '/' && reciprocalHref === new URL(record.loc).origin);
+        if (!reciprocalMatches) {
           hreflangErrors.push(
             `${routePath} -> ${targetPath} missing reciprocal ${record.expectedLang} link back to ${record.loc}`
           );
@@ -798,7 +806,10 @@ async function main() {
       const res = await page.goto(`${BASE_URL}${variant}`, { waitUntil: 'domcontentloaded' });
       recordStatus(res?.status() ?? 0);
       const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
-      if (res?.status() !== 200 || canonical !== `${configuredSiteOrigin}${cleanPath}`) {
+      const expectedCanonical = cleanPath === '/' ? `${configuredSiteOrigin}/` : `${configuredSiteOrigin}${cleanPath}`;
+      const queryCanonicalOk =
+        canonical === expectedCanonical || (cleanPath === '/' && canonical === configuredSiteOrigin);
+      if (res?.status() !== 200 || !queryCanonicalOk) {
         canonicalErrors.push(
           `Query variant ${variant} returned status ${res?.status()} with canonical "${canonical}"`
         );
@@ -851,12 +862,12 @@ async function main() {
       }
     }
 
-    // 8. Compute BFS crawl depth from homepages / and /mr/
+    // 8. Compute BFS crawl depth from homepages / and /mr
     const depths = new Map([
       ['/', 0],
-      ['/mr/', 0],
+      ['/mr', 0],
     ]);
-    const queue = ['/', '/mr/'];
+    const queue = ['/', '/mr'];
     const inboundMap = new Map();
 
     for (const [src, targets] of outboundAdjacency.entries()) {
@@ -985,7 +996,11 @@ async function main() {
         if (!mobileSnap.h1) {
           mobileErrors.push(`Missing H1 on mobile ${width}px for ${samplePath}`);
         }
-        if (desktopRef && mobileSnap.canonical !== desktopRef.loc) {
+        const mobileCanonicalOk =
+          desktopRef &&
+          (mobileSnap.canonical === desktopRef.loc ||
+            (samplePath === '/' && mobileSnap.canonical === new URL(desktopRef.loc).origin));
+        if (desktopRef && !mobileCanonicalOk) {
           mobileErrors.push(`Mobile canonical mismatch at ${width}px on ${samplePath}`);
         }
         if (!mobileSnap.menuButtonVisible) {
@@ -1017,7 +1032,7 @@ async function main() {
       }).observe({ type: 'event', durationThreshold: 16, buffered: true });
     }, ACK_STORAGE_KEY);
 
-    for (const target of ['/', '/advocates/', '/advocates/chandan-d-shirsath/', '/practice/criminal-law/', '/criminal-lawyers-in-dhule/', '/mr/']) {
+    for (const target of ['/', '/advocates', '/advocates/chandan-d-shirsath', '/practice/criminal-law', '/criminal-lawyers-in-dhule', '/mr']) {
       const cwvPage = await cwvCtx.newPage();
       await cwvPage.goto(`${BASE_URL}${target}`, { waitUntil: 'networkidle' });
       const trigger = cwvPage.locator('button[id^="practice-faq-trigger-"]').first();

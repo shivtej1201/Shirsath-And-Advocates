@@ -21,7 +21,7 @@ function makeRequest(
 ): Request {
   const payloadText =
     options?.rawBody !== undefined ? options.rawBody : JSON.stringify(body);
-  return new Request('http://localhost:3000/api/contact/', {
+  return new Request('http://localhost:3000/api/contact', {
     method: 'POST',
     headers: {
       'content-type': 'application/json',

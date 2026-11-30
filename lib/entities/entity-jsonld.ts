@@ -1,3 +1,4 @@
+import { localizedPath } from '@/lib/utils';
 import {
   LOCALE_HTML_LANG,
   SITE_CONFIG,
@@ -379,15 +380,7 @@ export function buildWebPageEntity(
     hasBreadcrumb = true,
   } = input;
 
-  const cleanSubpath = subpath ? subpath.replace(/^\/+|\/+$/g, '') : '';
-  const pagePath =
-    locale === 'mr'
-      ? cleanSubpath
-        ? `/mr/${cleanSubpath}/`
-        : '/mr/'
-      : cleanSubpath
-        ? `/${cleanSubpath}/`
-        : '/';
+  const pagePath = localizedPath(locale, subpath ?? '');
   const pageUrl = buildAbsoluteCanonicalUrl(pagePath, model.origin);
 
   const aboutValue =
@@ -423,8 +416,7 @@ export function buildServiceEntity(params: {
   const { locale, practiceTitle, serviceName, description, subpath } = params;
   const resolvedTitle = serviceName ?? practiceTitle ?? '';
   const model = buildCanonicalEntityModel(locale);
-  const cleanSubpath = subpath.replace(/^\/+|\/+$/g, '');
-  const path = locale === 'mr' ? `/mr/${cleanSubpath}/` : `/${cleanSubpath}/`;
+  const path = localizedPath(locale, subpath);
   const url = buildAbsoluteCanonicalUrl(path, model.origin);
   const serviceId = model.ids.service(url);
 
@@ -598,7 +590,7 @@ export function buildAreasServedDistrictEntityGraph(params: {
   const { locale, district, assignedAdvocateIds = [], breadcrumbs } = params;
   const model = buildCanonicalEntityModel(locale);
   const subpath = `areas-served/${district.slug}`;
-  const path = locale === 'mr' ? `/mr/${subpath}/` : `/${subpath}/`;
+  const path = localizedPath(locale, subpath);
   const url = buildAbsoluteCanonicalUrl(path, model.origin);
 
   const verifiedDistrict = model.verifiedLocations.find((l) => l.slug === district.slug);
@@ -695,7 +687,7 @@ export function buildPracticeLocationEntityGraph(params: {
   const { locale, entry, breadcrumbs } = params;
   const model = buildCanonicalEntityModel(locale);
   const subpath = entry.slug;
-  const path = locale === 'mr' ? `/mr/${subpath}/` : `/${subpath}/`;
+  const path = localizedPath(locale, subpath);
   const url = buildAbsoluteCanonicalUrl(path, model.origin);
 
   const title = entry.isIndexable
@@ -777,7 +769,7 @@ export function buildServiceLocationEntityGraph(params: {
   const { locale, location, breadcrumbs } = params;
   const model = buildCanonicalEntityModel(locale);
   const subpath = `areas-served/${location.districtId}/${location.slug}`;
-  const path = locale === 'mr' ? `/mr/${subpath}/` : `/${subpath}/`;
+  const path = localizedPath(locale, subpath);
   const pageUrl = buildAbsoluteCanonicalUrl(path, model.origin);
 
   const title = location.seoTitle[locale];
@@ -1092,10 +1084,7 @@ export function buildLegalResourcesHubEntityGraph(params: {
   const { locale, title, description, topics, topicLocations, breadcrumbs } = params;
   const model = buildCanonicalEntityModel(locale);
   const subpath = 'legal-resources';
-  const pageUrl = buildAbsoluteCanonicalUrl(
-    locale === 'mr' ? `/mr/${subpath}/` : `/${subpath}/`,
-    model.origin
-  );
+  const pageUrl = buildAbsoluteCanonicalUrl(localizedPath(locale, subpath), model.origin);
 
   const itemListId = `${pageUrl}#itemlist`;
 
@@ -1146,7 +1135,7 @@ export function buildLegalTopicEntityGraph(params: {
 }): Record<string, unknown>[] {
   const { locale, entry, breadcrumbs } = params;
   const model = buildCanonicalEntityModel(locale);
-  const path = locale === 'mr' ? `/mr/${entry.subpath}/` : `/${entry.subpath}/`;
+  const path = localizedPath(locale, entry.subpath);
   const pageUrl = buildAbsoluteCanonicalUrl(path, model.origin);
 
   if (!entry.isIndexable) {
@@ -1283,7 +1272,7 @@ export function buildTopicLocationEntityGraph(params: {
 }): Record<string, unknown>[] {
   const { locale, entry, breadcrumbs } = params;
   const model = buildCanonicalEntityModel(locale);
-  const path = locale === 'mr' ? `/mr/${entry.subpath}/` : `/${entry.subpath}/`;
+  const path = localizedPath(locale, entry.subpath);
   const pageUrl = buildAbsoluteCanonicalUrl(path, model.origin);
 
   if (!entry.isIndexable) {

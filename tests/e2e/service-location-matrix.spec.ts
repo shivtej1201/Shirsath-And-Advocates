@@ -13,22 +13,22 @@ test.describe('Service × Location Matrix End-to-End Verification', () => {
   }) => {
     test.skip(isMobile, 'Desktop matrix flow');
 
-    await page.goto('/practice/criminal-law/');
-    const targetLink = page.locator('main a[href="/practice/criminal-law/pune/"]');
+    await page.goto('/practice/criminal-law');
+    const targetLink = page.locator('main a[href="/practice/criminal-law/pune"]');
     await expect(targetLink).toBeVisible();
     await targetLink.click();
 
-    await expect(page).toHaveURL(/\/practice\/criminal-law\/pune\/$/);
+    await expect(page).toHaveURL(/\/practice\/criminal-law\/pune$/);
     await expect(page.locator('h1')).toContainText('Criminal Law in Pune');
     const mainText = await page.locator('main').innerText();
     expect(mainText).toContain('Adv. Yugandhara Gadage');
     expect(mainText).not.toMatch(/Himanshu\s+Sonawane|Chandan\s+D\.\s+Shirsath/i);
 
-    await page.locator('main a[href="/areas-served/pune/pune/"]').first().click();
-    await expect(page).toHaveURL(/\/areas-served\/pune\/pune\/$/);
-    await expect(page.locator('main a[href="/practice/civil-law/pune/"]')).toBeVisible();
-    await page.locator('main a[href="/practice/civil-law/pune/"]').click();
-    await expect(page).toHaveURL(/\/practice\/civil-law\/pune\/$/);
+    await page.locator('main a[href="/areas-served/pune/pune"]').first().click();
+    await expect(page).toHaveURL(/\/areas-served\/pune\/pune$/);
+    await expect(page.locator('main a[href="/practice/civil-law/pune"]')).toBeVisible();
+    await page.locator('main a[href="/practice/civil-law/pune"]').click();
+    await expect(page).toHaveURL(/\/practice\/civil-law\/pune$/);
   });
 
   test('Enforces strict advocate isolation, canonical, hreflang, JSON-LD, and contextual WhatsApp prefill across all districts in EN & MR', async ({
@@ -40,75 +40,75 @@ test.describe('Service × Location Matrix End-to-End Verification', () => {
 
     const cases = [
       {
-        en: '/practice/civil-law/pune/',
-        mr: '/mr/practice/civil-law/pune/',
+        en: '/practice/civil-law/pune',
+        mr: '/mr/practice/civil-law/pune',
         serviceEn: 'Civil Law',
         placeEn: 'Pune',
         serviceMr: 'दिवाणी कायदा',
         placeMr: 'पुणे',
         advEn: 'Adv. Yugandhara Gadage',
         advMr: 'अ‍ॅड. युगंधरा गाडगे',
-        advHrefEn: '/advocates/yugandhara-gadage/',
+        advHrefEn: '/advocates/yugandhara-gadage',
         forbiddenEn: /Chandan\s+D\.\s+Shirsath|Himanshu\s+Sonawane/i,
       },
       {
-        en: '/practice/criminal-law/nashik/',
-        mr: '/mr/practice/criminal-law/nashik/',
+        en: '/practice/criminal-law/nashik',
+        mr: '/mr/practice/criminal-law/nashik',
         serviceEn: 'Criminal Law',
         placeEn: 'Nashik',
         serviceMr: 'फौजदारी कायदा',
         placeMr: 'नाशिक',
         advEn: 'Adv. Himanshu Sonawane',
         advMr: 'अ‍ॅड. हिमांशू सोनवणे',
-        advHrefEn: '/advocates/himanshu-sonawane/',
+        advHrefEn: '/advocates/himanshu-sonawane',
         forbiddenEn: /Chandan\s+D\.\s+Shirsath|Yugandhara\s+Gadage/i,
       },
       {
-        en: '/practice/family-law/nashik/',
-        mr: '/mr/practice/family-law/nashik/',
+        en: '/practice/family-law/nashik',
+        mr: '/mr/practice/family-law/nashik',
         serviceEn: 'Family Law',
         placeEn: 'Nashik',
         serviceMr: 'कौटुंबिक कायदा',
         placeMr: 'नाशिक',
         advEn: 'Adv. Himanshu Sonawane',
         advMr: 'अ‍ॅड. हिमांशू सोनवणे',
-        advHrefEn: '/advocates/himanshu-sonawane/',
+        advHrefEn: '/advocates/himanshu-sonawane',
         forbiddenEn: /Chandan\s+D\.\s+Shirsath|Yugandhara\s+Gadage/i,
       },
       {
-        en: '/practice/property-law/dhule/',
-        mr: '/mr/practice/property-law/dhule/',
+        en: '/practice/property-law/dhule',
+        mr: '/mr/practice/property-law/dhule',
         serviceEn: 'Property Law',
         placeEn: 'Dhule',
         serviceMr: 'मालमत्ता कायदा',
         placeMr: 'धुळे',
         advEn: 'Adv. Chandan D. Shirsath',
         advMr: 'अ‍ॅड. चंदन डी. शिरसाठ',
-        advHrefEn: '/advocates/chandan-d-shirsath/',
+        advHrefEn: '/advocates/chandan-d-shirsath',
         forbiddenEn: /Himanshu\s+Sonawane|Yugandhara\s+Gadage/i,
       },
       {
-        en: '/practice/legal-drafting/nandurbar/',
-        mr: '/mr/practice/legal-drafting/nandurbar/',
+        en: '/practice/legal-drafting/nandurbar',
+        mr: '/mr/practice/legal-drafting/nandurbar',
         serviceEn: 'Legal Drafting',
         placeEn: 'Nandurbar',
         serviceMr: 'कायदेशीर मसुदा लेखन',
         placeMr: 'नंदुरबार',
         advEn: 'Adv. Chandan D. Shirsath',
         advMr: 'अ‍ॅड. चंदन डी. शिरसाठ',
-        advHrefEn: '/advocates/chandan-d-shirsath/',
+        advHrefEn: '/advocates/chandan-d-shirsath',
         forbiddenEn: /Himanshu\s+Sonawane|Yugandhara\s+Gadage/i,
       },
       {
-        en: '/practice/banking-finance/pune/',
-        mr: '/mr/practice/banking-finance/pune/',
+        en: '/practice/banking-finance/pune',
+        mr: '/mr/practice/banking-finance/pune',
         serviceEn: 'Banking & Finance',
         placeEn: 'Pune',
         serviceMr: 'बँकिंग व वित्त कायदा',
         placeMr: 'पुणे',
         advEn: 'Adv. Yugandhara Gadage',
         advMr: 'अ‍ॅड. युगंधरा गाडगे',
-        advHrefEn: '/advocates/yugandhara-gadage/',
+        advHrefEn: '/advocates/yugandhara-gadage',
         forbiddenEn: /Chandan\s+D\.\s+Shirsath|Himanshu\s+Sonawane/i,
       },
     ];
@@ -160,9 +160,9 @@ test.describe('Service × Location Matrix End-to-End Verification', () => {
     // 1-hop 308 redirect for pune-city alias and 404 boundary for nonexistent locations
     const redirectRes = await request.get('/practice/civil-law/pune-city/', { maxRedirects: 0 });
     expect(redirectRes.status()).toBe(308);
-    expect(redirectRes.headers().location).toMatch(/\/practice\/civil-law\/pune\/$/);
+    expect(redirectRes.headers().location).toMatch(/\/practice\/civil-law\/pune$/);
 
-    const badRes = await page.goto('/practice/criminal-law/nonexistent-city/');
+    const badRes = await page.goto('/practice/criminal-law/nonexistent-city');
     expect(badRes?.status()).toBe(404);
   });
 });

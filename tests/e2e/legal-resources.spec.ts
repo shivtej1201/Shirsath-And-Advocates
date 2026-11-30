@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const SELECTIVE_CHECKS = [
   {
-    route: '/legal-resources/property-disputes/pune/',
+    route: '/legal-resources/property-disputes/pune',
     lang: 'en-IN',
     expectedAdvocate: 'Adv. Yugandhara Gadage',
     forbiddenAdvocates: [/Adv\.\s*Himanshu\s+Sonawane/i, /Adv\.\s*Chandan\s+D\.\s*Shirsath/i],
@@ -10,7 +10,7 @@ const SELECTIVE_CHECKS = [
     expectedPlaceToken: 'Pune',
   },
   {
-    route: '/mr/legal-resources/sale-deed/haveli/',
+    route: '/mr/legal-resources/sale-deed/haveli',
     lang: 'mr-IN',
     expectedAdvocate: 'अ‍ॅड. युगंधरा गाडगे',
     forbiddenAdvocates: [/हिमांशू\s+सोनवणे/, /चंदन\s+डी\.\s*शिरसाठ/],
@@ -18,7 +18,7 @@ const SELECTIVE_CHECKS = [
     expectedPlaceToken: 'हवेली',
   },
   {
-    route: '/legal-resources/maintenance/nashik/',
+    route: '/legal-resources/maintenance/nashik',
     lang: 'en-IN',
     expectedAdvocate: 'Adv. Himanshu Sonawane',
     forbiddenAdvocates: [/Adv\.\s*Yugandhara\s+Gadage/i, /Adv\.\s*Chandan\s+D\.\s*Shirsath/i],
@@ -26,7 +26,7 @@ const SELECTIVE_CHECKS = [
     expectedPlaceToken: 'Nashik',
   },
   {
-    route: '/legal-resources/property-document-review/sakri/',
+    route: '/legal-resources/property-document-review/sakri',
     lang: 'en-IN',
     expectedAdvocate: 'Adv. Chandan D. Shirsath',
     forbiddenAdvocates: [/Adv\.\s*Yugandhara\s+Gadage/i, /Adv\.\s*Himanshu\s+Sonawane/i],
@@ -34,7 +34,7 @@ const SELECTIVE_CHECKS = [
     expectedPlaceToken: 'Sakri',
   },
   {
-    route: '/legal-resources/criminal-complaints/nandurbar/',
+    route: '/legal-resources/criminal-complaints/nandurbar',
     lang: 'en-IN',
     expectedAdvocate: 'Adv. Chandan D. Shirsath',
     forbiddenAdvocates: [/Adv\.\s*Yugandhara\s+Gadage/i, /Adv\.\s*Himanshu\s+Sonawane/i],
@@ -54,27 +54,27 @@ test.describe('Legal Resources Hub, Topics & Selective Topic x Location E2E', ()
     page,
   }) => {
     await page.goto('/');
-    await expect(page.locator('footer a[href="/legal-resources/"]')).toBeVisible();
+    await expect(page.locator('footer a[href="/legal-resources"]')).toBeVisible();
 
-    await page.goto('/legal-resources/');
+    await page.goto('/legal-resources');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en-IN');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.locator('a[href="/legal-resources/bail/"]').first()).toBeVisible();
-    await expect(page.locator('a[href="/legal-resources/property-disputes/pune/"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/legal-resources/bail"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/legal-resources/property-disputes/pune"]').first()).toBeVisible();
 
-    await page.goto('/mr/legal-resources/');
+    await page.goto('/mr/legal-resources');
     await expect(page.locator('html')).toHaveAttribute('lang', 'mr-IN');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.locator('a[href="/mr/legal-resources/property-disputes/pune/"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/mr/legal-resources/property-disputes/pune"]').first()).toBeVisible();
   });
 
   test('Sampled EN & MR Topic pages render complete sections, internal links, and contextual WhatsApp', async ({
     page,
   }) => {
     for (const route of [
-      '/legal-resources/bail/',
-      '/mr/legal-resources/bail/',
-      '/legal-resources/recovery-matters/',
+      '/legal-resources/bail',
+      '/mr/legal-resources/bail',
+      '/legal-resources/recovery-matters',
     ]) {
       const res = await page.goto(route);
       expect(res?.status()).toBe(200);
@@ -126,10 +126,10 @@ test.describe('Legal Resources Hub, Topics & Selective Topic x Location E2E', ()
   }) => {
     const sitemapXml = await (await request.get('/sitemap.xml')).text();
     for (const badRoute of [
-      '/legal-resources/contract-disputes/',
-      '/mr/legal-resources/contract-disputes/',
-      '/legal-resources/unverified-topic-xyz/',
-      '/legal-resources/property-disputes/sakri/',
+      '/legal-resources/contract-disputes',
+      '/mr/legal-resources/contract-disputes',
+      '/legal-resources/unverified-topic-xyz',
+      '/legal-resources/property-disputes/sakri',
     ]) {
       const res = await request.get(badRoute);
       expect(res.status()).toBe(404);
@@ -140,15 +140,15 @@ test.describe('Legal Resources Hub, Topics & Selective Topic x Location E2E', ()
   test('Bidirectional flow connects Home -> Practice -> Topic -> Selective Guide -> Advocate Profile', async ({
     page,
   }) => {
-    await page.goto('/practice/property-law/');
-    await page.locator('main a[href="/legal-resources/property-disputes/"]').first().click();
-    await expect(page).toHaveURL(/\/legal-resources\/property-disputes\/$/);
+    await page.goto('/practice/property-law');
+    await page.locator('main a[href="/legal-resources/property-disputes"]').first().click();
+    await expect(page).toHaveURL(/\/legal-resources\/property-disputes$/);
 
-    await page.locator('main a[href="/legal-resources/property-disputes/pune/"]').first().click();
-    await expect(page).toHaveURL(/\/legal-resources\/property-disputes\/pune\/$/);
+    await page.locator('main a[href="/legal-resources/property-disputes/pune"]').first().click();
+    await expect(page).toHaveURL(/\/legal-resources\/property-disputes\/pune$/);
 
-    await page.locator('main a[href="/advocates/yugandhara-gadage/"]').first().click();
-    await expect(page).toHaveURL(/\/advocates\/yugandhara-gadage\/$/);
-    await expect(page.locator('main a[href="/legal-resources/property-disputes/pune/"]').first()).toBeVisible();
+    await page.locator('main a[href="/advocates/yugandhara-gadage"]').first().click();
+    await expect(page).toHaveURL(/\/advocates\/yugandhara-gadage$/);
+    await expect(page.locator('main a[href="/legal-resources/property-disputes/pune"]').first()).toBeVisible();
   });
 });

@@ -10,23 +10,23 @@ const ACK_STORAGE_KEY = 'shirsath_disclaimer_ack_v1';
 
 const ROUTE_SPECS = [
   { path: '/', category: 'Homepage', locale: 'en' },
-  { path: '/mr/', category: 'Homepage', locale: 'mr' },
-  { path: '/about/', category: 'About', locale: 'en' },
-  { path: '/advocates/', category: 'Team', locale: 'en' },
-  { path: '/advocates/chandan-d-shirsath/', category: 'Advocate Profile', locale: 'en' },
-  { path: '/areas-served/pune/pune/', category: 'City Location', locale: 'en' },
-  { path: '/practice/', category: 'Practice', locale: 'en' },
-  { path: '/practice/criminal-law/', category: 'Practice Detail', locale: 'en' },
-  { path: '/criminal-lawyers-in-dhule/', category: 'Practice Location', locale: 'en' },
-  { path: '/mr/criminal-lawyers-in-dhule/', category: 'Practice Location', locale: 'mr' },
-  { path: '/areas-served/dhule/', category: 'District', locale: 'en' },
-  { path: '/office/', category: 'Office', locale: 'en' },
-  { path: '/contact/', category: 'Contact', locale: 'en' },
-  { path: '/declaration/', category: 'Declaration', locale: 'en' },
+  { path: '/mr', category: 'Homepage', locale: 'mr' },
+  { path: '/about', category: 'About', locale: 'en' },
+  { path: '/advocates', category: 'Team', locale: 'en' },
+  { path: '/advocates/chandan-d-shirsath', category: 'Advocate Profile', locale: 'en' },
+  { path: '/areas-served/pune/pune', category: 'City Location', locale: 'en' },
+  { path: '/practice', category: 'Practice', locale: 'en' },
+  { path: '/practice/criminal-law', category: 'Practice Detail', locale: 'en' },
+  { path: '/criminal-lawyers-in-dhule', category: 'Practice Location', locale: 'en' },
+  { path: '/mr/criminal-lawyers-in-dhule', category: 'Practice Location', locale: 'mr' },
+  { path: '/areas-served/dhule', category: 'District', locale: 'en' },
+  { path: '/office', category: 'Office', locale: 'en' },
+  { path: '/contact', category: 'Contact', locale: 'en' },
+  { path: '/declaration', category: 'Declaration', locale: 'en' },
 ];
 
 const VIEWPORT_CHECK_WIDTHS = [320, 360, 375, 390, 414, 768, 1024, 1280, 1440];
-const RESPONSIVE_SAMPLE_ROUTES = ['/', '/mr/', '/practice/criminal-law/', '/criminal-lawyers-in-dhule/', '/office/', '/contact/'];
+const RESPONSIVE_SAMPLE_ROUTES = ['/', '/mr', '/practice/criminal-law', '/criminal-lawyers-in-dhule', '/office', '/contact'];
 
 async function waitForServer(url, timeoutMs = 45_000) {
   const start = Date.now();
@@ -356,7 +356,7 @@ async function auditImagesAndFonts(browser, baseUrl) {
     }
   });
 
-  for (const route of ['/', '/advocates/', '/advocates/chandan-d-shirsath/', '/office/']) {
+  for (const route of ['/', '/advocates', '/advocates/chandan-d-shirsath', '/office']) {
     await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle' });
     await page.evaluate(async () => {
       window.scrollTo(0, document.body.scrollHeight);
@@ -441,13 +441,13 @@ async function main() {
     const compressionAudit = await auditCompression(BASE_URL);
 
     // Check active regional indexable route + unmapped 404 route gate
-    const activeRes = await fetch(`${BASE_URL}/areas-served/pune/`);
+    const activeRes = await fetch(`${BASE_URL}/areas-served/pune`);
     const activeHtml = await activeRes.text();
     const puneActiveIndexable =
       activeRes.status === 200 &&
       /name="robots"[^>]*index/i.test(activeHtml) &&
       !/name="robots"[^>]*noindex/i.test(activeHtml);
-    const invalidRes = await fetch(`${BASE_URL}/areas-served/pune/nonexistent-city/`);
+    const invalidRes = await fetch(`${BASE_URL}/areas-served/pune/nonexistent-city`);
     const invalidStaysNoindex =
       invalidRes.status === 404 && /name="robots"[^>]*noindex/i.test(await invalidRes.text());
     const pendingStaysNoindex = puneActiveIndexable && invalidStaysNoindex;

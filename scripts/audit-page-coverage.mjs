@@ -59,8 +59,8 @@ function normalizePath(rawPath) {
   let p = rawPath.split('#')[0].split('?')[0];
   if (!p.startsWith('/')) p = `/${p}`;
   p = p.replace(/\/{2,}/g, '/') || '/';
-  if (p !== '/' && !p.endsWith('/') && !/\.[a-z0-9]{1,8}$/i.test(p)) {
-    p = `${p}/`;
+  if (p !== '/' && p.endsWith('/')) {
+    p = p.replace(/\/+$/, '') || '/';
   }
   return p;
 }
@@ -101,25 +101,25 @@ async function main() {
   const expectedNoindexSet = new Set();
 
   for (const base of STATIC_PATHS) {
-    const enRoute = base ? `${base}/` : '/';
-    const mrRoute = base ? `/mr${base}/` : '/mr/';
+    const enRoute = base ? `${base}` : '/';
+    const mrRoute = base ? `/mr${base}` : '/mr';
     expectedIndexableSet.add(enRoute);
     expectedIndexableSet.add(mrRoute);
   }
   for (const adv of publishedAdvocates) {
-    expectedIndexableSet.add(`/advocates/${adv.slug}/`);
-    expectedIndexableSet.add(`/mr/advocates/${adv.slug}/`);
+    expectedIndexableSet.add(`/advocates/${adv.slug}`);
+    expectedIndexableSet.add(`/mr/advocates/${adv.slug}`);
   }
   for (const adv of dummyAdvocates) {
-    expectedNoindexSet.add(`/advocates/${adv.slug}/`);
-    expectedNoindexSet.add(`/mr/advocates/${adv.slug}/`);
+    expectedNoindexSet.add(`/advocates/${adv.slug}`);
+    expectedNoindexSet.add(`/mr/advocates/${adv.slug}`);
   }
   for (const pSlug of PRACTICE_SLUGS) {
-    expectedIndexableSet.add(`/practice/${pSlug}/`);
-    expectedIndexableSet.add(`/mr/practice/${pSlug}/`);
+    expectedIndexableSet.add(`/practice/${pSlug}`);
+    expectedIndexableSet.add(`/mr/practice/${pSlug}`);
   }
-  expectedIndexableSet.add('/areas/');
-  expectedIndexableSet.add('/mr/areas/');
+  expectedIndexableSet.add('/areas');
+  expectedIndexableSet.add('/mr/areas');
 
   let citywiseLocationPagesCount = 0;
   const locationApprovals = Array.isArray(matrix.locationCoverageApprovals)
@@ -133,21 +133,21 @@ async function main() {
 
   for (const dist of [...activeDistricts, ...pendingDistricts]) {
     if (dist.approved && dist.editorialStatus === 'published') {
-      expectedIndexableSet.add(`/areas-served/${dist.slug}/`);
-      expectedIndexableSet.add(`/mr/areas-served/${dist.slug}/`);
+      expectedIndexableSet.add(`/areas-served/${dist.slug}`);
+      expectedIndexableSet.add(`/mr/areas-served/${dist.slug}`);
     } else {
-      expectedNoindexSet.add(`/areas-served/${dist.slug}/`);
-      expectedNoindexSet.add(`/mr/areas-served/${dist.slug}/`);
+      expectedNoindexSet.add(`/areas-served/${dist.slug}`);
+      expectedNoindexSet.add(`/mr/areas-served/${dist.slug}`);
     }
     for (const locSlug of dist.talukas) {
-      const enLoc = `/areas-served/${dist.slug}/${locSlug}/`;
-      const mrLoc = `/mr/areas-served/${dist.slug}/${locSlug}/`;
+      const enLoc = `/areas-served/${dist.slug}/${locSlug}`;
+      const mrLoc = `/mr/areas-served/${dist.slug}/${locSlug}`;
       if (approvedLocationSet.has(`${dist.slug}:${locSlug}`)) {
         expectedIndexableSet.add(enLoc);
         expectedIndexableSet.add(mrLoc);
         for (const pSlug of PRACTICE_SLUGS) {
-          expectedIndexableSet.add(`/practice/${pSlug}/${locSlug}/`);
-          expectedIndexableSet.add(`/mr/practice/${pSlug}/${locSlug}/`);
+          expectedIndexableSet.add(`/practice/${pSlug}/${locSlug}`);
+          expectedIndexableSet.add(`/mr/practice/${pSlug}/${locSlug}`);
         }
       } else {
         expectedNoindexSet.add(enLoc);
@@ -157,17 +157,17 @@ async function main() {
     }
   }
   for (const locPage of activePracticeLocation) {
-    expectedIndexableSet.add(`/${locPage.slug}/`);
-    expectedIndexableSet.add(`/mr/${locPage.slug}/`);
+    expectedIndexableSet.add(`/${locPage.slug}`);
+    expectedIndexableSet.add(`/mr/${locPage.slug}`);
   }
   for (const locPage of pendingPracticeLocation) {
-    expectedNoindexSet.add(`/${locPage.slug}/`);
-    expectedNoindexSet.add(`/mr/${locPage.slug}/`);
+    expectedNoindexSet.add(`/${locPage.slug}`);
+    expectedNoindexSet.add(`/mr/${locPage.slug}`);
   }
 
   // Legal Resources Hub + 18 Legal Topics + 18 Selective Topic x Location Pages (74 EN/MR routes)
-  expectedIndexableSet.add('/legal-resources/');
-  expectedIndexableSet.add('/mr/legal-resources/');
+  expectedIndexableSet.add('/legal-resources');
+  expectedIndexableSet.add('/mr/legal-resources');
 
   const topicsTsText = fs.readFileSync(
     path.join(process.cwd(), 'content', 'legal-resources', 'topics-data.ts'),
@@ -178,8 +178,8 @@ async function main() {
     topicsDefsSection.matchAll(/^\s*slug:\s*'([^']+)'/gm)
   ).map((m) => m[1]);
   for (const tSlug of approvedTopicSlugs) {
-    expectedIndexableSet.add(`/legal-resources/${tSlug}/`);
-    expectedIndexableSet.add(`/mr/legal-resources/${tSlug}/`);
+    expectedIndexableSet.add(`/legal-resources/${tSlug}`);
+    expectedIndexableSet.add(`/mr/legal-resources/${tSlug}`);
   }
 
   const topicLocTsText = fs.readFileSync(
@@ -190,8 +190,8 @@ async function main() {
     topicLocTsText.matchAll(/topicSlug:\s*'([^']+)'[\s\S]*?locationSlug:\s*'([^']+)'/g)
   );
   for (const match of topicLocMatches) {
-    expectedIndexableSet.add(`/legal-resources/${match[1]}/${match[2]}/`);
-    expectedIndexableSet.add(`/mr/legal-resources/${match[1]}/${match[2]}/`);
+    expectedIndexableSet.add(`/legal-resources/${match[1]}/${match[2]}`);
+    expectedIndexableSet.add(`/mr/legal-resources/${match[1]}/${match[2]}`);
   }
 
   let server = null;
@@ -256,7 +256,7 @@ async function main() {
 
     for (const routePath of allRoutesToCrawl) {
       const isIndexableExpected = expectedIndexableSet.has(routePath);
-      const isMr = routePath === '/mr/' || routePath.startsWith('/mr/');
+      const isMr = routePath === '/mr' || routePath.startsWith('/mr/');
       const res = await page.goto(`${BASE_URL}${routePath}`, { waitUntil: 'domcontentloaded' });
       const status = res?.status() ?? 0;
 
@@ -311,8 +311,11 @@ async function main() {
       }
 
       // Self-canonical & zero /en/
-      const expectedCanonical = `${origin}${routePath}`;
-      if (snap.canonical === expectedCanonical && !/\/en(\/|$)/i.test(snap.canonical)) {
+      const expectedCanonical = routePath === '/' ? `${origin}/` : `${origin}${routePath}`;
+      const canonicalMatches =
+        snap.canonical === expectedCanonical ||
+        (routePath === '/' && snap.canonical === origin);
+      if (canonicalMatches && !/\/en(\/|$)/i.test(snap.canonical)) {
         canonicalValidCount += 1;
       } else {
         criticalFailures.push(`CANONICAL_ERROR (${routePath}): got "${snap.canonical}"`);
@@ -417,7 +420,11 @@ async function main() {
         const peerByLang = peer
           ? Object.fromEntries(peer.alternates.map((a) => [a.hreflang, a.href]))
           : {};
-        if (!peer || peerByLang[rec.expectedLang] !== rec.canonical) {
+        const peerHref = peerByLang[rec.expectedLang] || '';
+        const peerMatchesCanonical =
+          peerHref === rec.canonical ||
+          (rec.canonical === `${origin}/` && peerHref === origin);
+        if (!peer || !peerMatchesCanonical) {
           ok = false;
           criticalFailures.push(`HREFLANG_RECIPROCAL_MISMATCH: ${routePath} -> ${targetPath}`);
         }
@@ -437,15 +444,15 @@ async function main() {
 
     // 3. Verify legacy redirects -> 308 & 404 isolation
     for (const red of [
-      { from: '/advocate/', target: '/advocates/chandan-d-shirsath/' },
-      { from: '/mr/advocate/', target: '/mr/advocates/chandan-d-shirsath/' },
-      { from: '/en/advocate/', target: '/advocates/chandan-d-shirsath/' },
-      { from: '/advocates/chandan-shirsath/', target: '/advocates/chandan-d-shirsath/' },
-      { from: '/mr/advocates/chandan-shirsath/', target: '/mr/advocates/chandan-d-shirsath/' },
-      { from: '/areas-served/', target: '/areas/' },
-      { from: '/mr/areas-served/', target: '/mr/areas/' },
-      { from: '/areas-served/pune/pune-city/', target: '/areas-served/pune/pune/' },
-      { from: '/mr/areas-served/pune/pune-city/', target: '/mr/areas-served/pune/pune/' },
+      { from: '/advocate/', target: '/advocates/chandan-d-shirsath' },
+      { from: '/mr/advocate/', target: '/mr/advocates/chandan-d-shirsath' },
+      { from: '/en/advocate/', target: '/advocates/chandan-d-shirsath' },
+      { from: '/advocates/chandan-shirsath/', target: '/advocates/chandan-d-shirsath' },
+      { from: '/mr/advocates/chandan-shirsath/', target: '/mr/advocates/chandan-d-shirsath' },
+      { from: '/areas-served/', target: '/areas' },
+      { from: '/mr/areas-served/', target: '/mr/areas' },
+      { from: '/areas-served/pune/pune-city/', target: '/areas-served/pune/pune' },
+      { from: '/mr/areas-served/pune/pune-city/', target: '/mr/areas-served/pune/pune' },
     ]) {
       const res = await fetch(`${BASE_URL}${red.from}`, { redirect: 'manual' });
       const loc = res.headers.get('location') || '';
@@ -455,9 +462,9 @@ async function main() {
     }
 
     for (const invalidPath of [
-      '/advocates/associate-99/',
-      '/advocates/nonexistent/',
-      '/criminal-lawyers-in-haveli/',
+      '/advocates/associate-99',
+      '/advocates/nonexistent',
+      '/criminal-lawyers-in-haveli',
     ]) {
       const res = await fetch(`${BASE_URL}${invalidPath}`, { redirect: 'manual' });
       if (res.status !== 404) {

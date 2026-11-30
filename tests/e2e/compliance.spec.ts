@@ -15,19 +15,19 @@ test.describe('US-06 Compliance, Professional Identity & Content QA', () => {
 
     for (const check of [
       { path: '/', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Chandan D. Shirsath' },
-      { path: '/advocates/', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Himanshu Sonawane' },
-      { path: '/advocates/chandan-d-shirsath/', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Chandan D. Shirsath' },
-      { path: '/advocates/himanshu-sonawane/', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Himanshu Sonawane' },
-      { path: '/advocates/yugandhara-gadage/', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Yugandhara Gadage' },
-      { path: '/office/', lang: 'en-IN', firm: 'Shirsath & Associates' },
-      { path: '/contact/', lang: 'en-IN', firm: 'Shirsath & Associates' },
-      { path: '/declaration/', lang: 'en-IN', firm: 'Shirsath & Associates' },
-      { path: '/criminal-lawyers-in-dhule/', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Chandan D. Shirsath' },
-      { path: '/criminal-lawyers-in-pune/', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Yugandhara Gadage' },
-      { path: '/mr/', lang: 'mr-IN', firm: 'शिरसाठ अँड असोसिएट्स', adv: 'अ‍ॅड. चंदन डी. शिरसाठ' },
-      { path: '/mr/advocates/', lang: 'mr-IN', firm: 'शिरसाठ अँड असोसिएट्स', adv: 'अ‍ॅड. युगंधरा गाडगे' },
-      { path: '/mr/advocates/chandan-d-shirsath/', lang: 'mr-IN', firm: 'शिरसाठ अँड असोसिएट्स', adv: 'अ‍ॅड. चंदन डी. शिरसाठ' },
-      { path: '/mr/criminal-lawyers-in-dhule/', lang: 'mr-IN', firm: 'शिरसाठ अँड असोसिएट्स', adv: 'अ‍ॅड. चंदन डी. शिरसाठ' },
+      { path: '/advocates', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Himanshu Sonawane' },
+      { path: '/advocates/chandan-d-shirsath', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Chandan D. Shirsath' },
+      { path: '/advocates/himanshu-sonawane', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Himanshu Sonawane' },
+      { path: '/advocates/yugandhara-gadage', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Yugandhara Gadage' },
+      { path: '/office', lang: 'en-IN', firm: 'Shirsath & Associates' },
+      { path: '/contact', lang: 'en-IN', firm: 'Shirsath & Associates' },
+      { path: '/declaration', lang: 'en-IN', firm: 'Shirsath & Associates' },
+      { path: '/criminal-lawyers-in-dhule', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Chandan D. Shirsath' },
+      { path: '/criminal-lawyers-in-pune', lang: 'en-IN', firm: 'Shirsath & Associates', adv: 'Adv. Yugandhara Gadage' },
+      { path: '/mr', lang: 'mr-IN', firm: 'शिरसाठ अँड असोसिएट्स', adv: 'अ‍ॅड. चंदन डी. शिरसाठ' },
+      { path: '/mr/advocates', lang: 'mr-IN', firm: 'शिरसाठ अँड असोसिएट्स', adv: 'अ‍ॅड. युगंधरा गाडगे' },
+      { path: '/mr/advocates/chandan-d-shirsath', lang: 'mr-IN', firm: 'शिरसाठ अँड असोसिएट्स', adv: 'अ‍ॅड. चंदन डी. शिरसाठ' },
+      { path: '/mr/criminal-lawyers-in-dhule', lang: 'mr-IN', firm: 'शिरसाठ अँड असोसिएट्स', adv: 'अ‍ॅड. चंदन डी. शिरसाठ' },
     ]) {
       const res = await page.goto(check.path);
       expect(res?.status()).toBe(200);
@@ -64,7 +64,7 @@ test.describe('US-06 Compliance, Professional Identity & Content QA', () => {
   }) => {
     test.skip(isMobile, 'Desktop credential & office verification check');
 
-    await page.goto('/advocates/chandan-d-shirsath/');
+    await page.goto('/advocates/chandan-d-shirsath');
     const advocateMain = await page.locator('main').innerText();
     expect(advocateMain).toMatch(/Disclosure Note:/i);
     expect(advocateMain).toContain('Bar Council enrolment numbers and undisclosed particulars are intentionally omitted');
@@ -77,7 +77,7 @@ test.describe('US-06 Compliance, Professional Identity & Content QA', () => {
     expect(advocateMain).toContain('Pimpalner, Tal. Sakri, Dist. Dhule 424306');
     expect(advocateMain).toContain('7887512383');
 
-    await page.goto('/office/');
+    await page.goto('/office');
     const officeMain = await page.locator('main').innerText();
     expect(officeMain).toContain('Pimpalner, Tal. Sakri, Dist. Dhule 424306');
     expect(officeMain).toContain('+91 7887512383');
@@ -90,21 +90,21 @@ test.describe('US-06 Compliance, Professional Identity & Content QA', () => {
   test('Contact form disclosures, Pune regional attribution, and Header Phone/WhatsApp prefill comply on mobile & desktop', async ({
     page,
   }) => {
-    await page.goto('/contact/');
+    await page.goto('/contact');
     const contactMain = await page.locator('main').innerText();
     expect(contactMain).toContain('does not create an advocate-client relationship');
     expect(contactMain).toMatch(/do not include confidential or highly sensitive information/i);
     expect(contactMain).toContain('+91 7887512383');
     expect(contactMain).toContain('English, Hindi and Marathi');
 
-    await page.goto('/mr/contact/');
+    await page.goto('/mr/contact');
     const mrContactMain = await page.locator('main').innerText();
     expect(mrContactMain).toContain('वकील-पक्षकार संबंध प्रस्थापित होत नाही');
 
-    await page.goto('/areas/');
+    await page.goto('/areas');
     expect(await page.locator('main').innerText()).not.toContain('coordinated with the Pimpalner office');
 
-    await page.goto('/areas-served/pune/');
+    await page.goto('/areas-served/pune');
     expect(await page.locator('main').innerText()).not.toContain('coordinated with the Pimpalner office');
     const puneRobots = await page.locator('meta[name="robots"]').first().getAttribute('content');
     expect(puneRobots).toContain('index');
@@ -137,7 +137,7 @@ test.describe('US-06 Compliance, Professional Identity & Content QA', () => {
       'Our team is engaged in a range of legal matters encompassing Civil and Criminal Law'
     );
 
-    await page.goto('/about/');
+    await page.goto('/about');
     const aboutMain = await page.locator('main').innerText();
     expect(aboutMain).toContain(
       'Shirsath & Associates is a legal practice based in Maharashtra, comprising a professional legal team engaged in civil and criminal matters'

@@ -100,8 +100,8 @@ describe('Complete City/Taluka-Wise Location Architecture Governance', () => {
     for (const loc of locations) {
       expect(loc.slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
       expect(loc.availableLocales).toEqual(['en', 'mr']);
-      expect(loc.enHref).toBe(`/areas-served/${loc.districtId}/${loc.slug}/`);
-      expect(loc.mrHref).toBe(`/mr/areas-served/${loc.districtId}/${loc.slug}/`);
+      expect(loc.enHref).toBe(`/areas-served/${loc.districtId}/${loc.slug}`);
+      expect(loc.mrHref).toBe(`/mr/areas-served/${loc.districtId}/${loc.slug}`);
       expect(loc.practiceAreas).toHaveLength(6);
       expect(loc.faqs.en.length).toBeGreaterThanOrEqual(2);
       expect(loc.faqs.mr.length).toBeGreaterThanOrEqual(2);

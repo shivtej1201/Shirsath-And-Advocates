@@ -100,7 +100,8 @@ function stopServerProcess(server) {
 function normalizePath(p) {
   if (!p) return '/';
   const cleaned = p.split('#')[0].split('?')[0] || '/';
-  return cleaned.endsWith('/') ? cleaned : `${cleaned}/`;
+  if (cleaned === '/') return '/';
+  return cleaned.replace(/\/+$/, '') || '/';
 }
 
 function buildShingles(text, size = 4) {
@@ -148,16 +149,16 @@ async function main() {
           serviceSlug,
           locationSlug: locSlug,
           districtSlug: dist.slug,
-          path: `/practice/${serviceSlug}/${locSlug}/`,
-          peerPath: `/mr/practice/${serviceSlug}/${locSlug}/`,
+          path: `/practice/${serviceSlug}/${locSlug}`,
+          peerPath: `/mr/practice/${serviceSlug}/${locSlug}`,
         });
         expectedRoutes.push({
           locale: 'mr',
           serviceSlug,
           locationSlug: locSlug,
           districtSlug: dist.slug,
-          path: `/mr/practice/${serviceSlug}/${locSlug}/`,
-          peerPath: `/practice/${serviceSlug}/${locSlug}/`,
+          path: `/mr/practice/${serviceSlug}/${locSlug}`,
+          peerPath: `/practice/${serviceSlug}/${locSlug}`,
         });
       }
     }
@@ -238,7 +239,7 @@ async function main() {
         const isMr = current.locale === 'mr';
         const adv = ADVOCATE_BY_DISTRICT[current.districtSlug];
         const expectedAdvName = isMr ? adv.mr : adv.en;
-        const expectedAdvHref = `${isMr ? '/mr' : ''}/advocates/${adv.slug}/`;
+        const expectedAdvHref = `${isMr ? '/mr' : ''}/advocates/${adv.slug}`;
         const expectedServiceName = SERVICE_NAMES[current.serviceSlug][current.locale];
 
         const res = await workerPage.goto(`${BASE_URL}${current.path}`, {
@@ -354,8 +355,8 @@ async function main() {
           criticalFailures.push(`MISSING_REQUIRED_SECTIONS (${snap.articleCount}): ${current.path}`);
         }
 
-        const expectedParentPractice = `${isMr ? '/mr' : ''}/practice/${current.serviceSlug}/`;
-        const expectedParentLocation = `${isMr ? '/mr' : ''}/areas-served/${current.districtSlug}/${current.locationSlug}/`;
+        const expectedParentPractice = `${isMr ? '/mr' : ''}/practice/${current.serviceSlug}`;
+        const expectedParentLocation = `${isMr ? '/mr' : ''}/areas-served/${current.districtSlug}/${current.locationSlug}`;
         const linkSet = new Set(snap.internalLinks.map((h) => normalizePath(h)));
         if (linkSet.has(expectedParentPractice)) parentPracticeLinksVerified += 1;
         else criticalFailures.push(`MISSING_PARENT_PRACTICE_LINK: ${current.path}`);
@@ -471,7 +472,7 @@ async function main() {
     for (const locale of ['en', 'mr']) {
       const prefix = locale === 'mr' ? '/mr' : '';
       for (const serviceSlug of PRACTICE_SLUGS) {
-        await page.goto(`${BASE_URL}${prefix}/practice/${serviceSlug}/`, {
+        await page.goto(`${BASE_URL}${prefix}/practice/${serviceSlug}`, {
           waitUntil: 'domcontentloaded',
         });
         const links = await page
@@ -483,7 +484,7 @@ async function main() {
       }
 
       for (const advSlug of ['chandan-d-shirsath', 'himanshu-sonawane', 'yugandhara-gadage']) {
-        await page.goto(`${BASE_URL}${prefix}/advocates/${advSlug}/`, {
+        await page.goto(`${BASE_URL}${prefix}/advocates/${advSlug}`, {
           waitUntil: 'domcontentloaded',
         });
         const advMatrixLinks = await page
@@ -491,10 +492,10 @@ async function main() {
           .evaluateAll((els) =>
             els
               .map((el) => el.getAttribute('href') || '')
-              .filter((h) => /^\/(?:mr\/)?practice\/[^/]+\/[^/]+\/$/.test(h))
+              .filter((h) => /^\/(?:mr\/)?practice\/[^/]+\/[^/]+$/.test(h))
           );
         if (advMatrixLinks.length === 0) {
-          criticalFailures.push(`ADVOCATE_MISSING_SERVICE_LOCATION_LINKS: ${prefix}/advocates/${advSlug}/`);
+          criticalFailures.push(`ADVOCATE_MISSING_SERVICE_LOCATION_LINKS: ${prefix}/advocates/${advSlug}`);
         }
       }
     }
@@ -509,8 +510,8 @@ async function main() {
 
     // Redirects (pune-city -> pune) & 404 boundaries
     for (const red of [
-      { from: '/practice/civil-law/pune-city/', to: '/practice/civil-law/pune/' },
-      { from: '/mr/practice/criminal-law/pune-city/', to: '/mr/practice/criminal-law/pune/' },
+      { from: '/practice/civil-law/pune-city/', to: '/practice/civil-law/pune' },
+      { from: '/mr/practice/criminal-law/pune-city/', to: '/mr/practice/criminal-law/pune' },
     ]) {
       const r = await fetch(`${BASE_URL}${red.from}`, { redirect: 'manual' });
       const loc = r.headers.get('location') || '';
@@ -519,7 +520,7 @@ async function main() {
       }
     }
 
-    const badRes = await page.goto(`${BASE_URL}/practice/civil-law/nonexistent-city/`, {
+    const badRes = await page.goto(`${BASE_URL}/practice/civil-law/nonexistent-city`, {
       waitUntil: 'domcontentloaded',
     });
     if ((badRes?.status() ?? 0) !== 404) {
@@ -529,12 +530,12 @@ async function main() {
     // Contextual Floating WhatsApp link across representative district + language pairs
     let directConnectPassed = 0;
     for (const dc of [
-      { route: '/practice/criminal-law/pune/', expected: ['Criminal Law', 'Pune'] },
-      { route: '/practice/civil-law/nashik/', expected: ['Civil Law', 'Nashik'] },
-      { route: '/practice/family-law/sakri/', expected: ['Family Law', 'Sakri'] },
-      { route: '/practice/property-law/shahada/', expected: ['Property Law', 'Shahada'] },
-      { route: '/mr/practice/criminal-law/pune/', expected: ['फौजदारी कायदा', 'पुणे'] },
-      { route: '/mr/practice/legal-drafting/nashik/', expected: ['नाशिक'] },
+      { route: '/practice/criminal-law/pune', expected: ['Criminal Law', 'Pune'] },
+      { route: '/practice/civil-law/nashik', expected: ['Civil Law', 'Nashik'] },
+      { route: '/practice/family-law/sakri', expected: ['Family Law', 'Sakri'] },
+      { route: '/practice/property-law/shahada', expected: ['Property Law', 'Shahada'] },
+      { route: '/mr/practice/criminal-law/pune', expected: ['फौजदारी कायदा', 'पुणे'] },
+      { route: '/mr/practice/legal-drafting/nashik', expected: ['नाशिक'] },
     ]) {
       await page.goto(`${BASE_URL}${dc.route}`, { waitUntil: 'domcontentloaded' });
       const dcRemaining = await page
@@ -559,7 +560,7 @@ async function main() {
     let responsiveOverflowCount = 0;
     for (const width of [320, 375, 1280]) {
       await page.setViewportSize({ width, height: 844 });
-      for (const route of ['/practice/civil-law/pune/', '/mr/practice/criminal-law/sakri/']) {
+      for (const route of ['/practice/civil-law/pune', '/mr/practice/criminal-law/sakri']) {
         await page.goto(`${BASE_URL}${route}`, { waitUntil: 'domcontentloaded' });
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth > window.innerWidth

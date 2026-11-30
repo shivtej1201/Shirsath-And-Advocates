@@ -33,9 +33,9 @@ describe('Advocate Team Model, Geographic Mapping & Governance', () => {
       'yugandhara-gadage',
     ]);
     expect(publishedMr.map((m) => m.profileHref)).toEqual([
-      '/mr/advocates/chandan-d-shirsath/',
-      '/mr/advocates/himanshu-sonawane/',
-      '/mr/advocates/yugandhara-gadage/',
+      '/mr/advocates/chandan-d-shirsath',
+      '/mr/advocates/himanshu-sonawane',
+      '/mr/advocates/yugandhara-gadage',
     ]);
 
     const chandan = publishedEn[0];
@@ -92,27 +92,27 @@ describe('Advocate Team Model, Geographic Mapping & Governance', () => {
     const cases = [
       {
         input: 'https://shirsathadvocates.in/advocate/',
-        expectedLocation: 'https://shirsathadvocates.in/advocates/chandan-d-shirsath/',
+        expectedLocation: 'https://shirsathadvocates.in/advocates/chandan-d-shirsath',
       },
       {
         input: 'https://shirsathadvocates.in/mr/advocate/',
-        expectedLocation: 'https://shirsathadvocates.in/mr/advocates/chandan-d-shirsath/',
+        expectedLocation: 'https://shirsathadvocates.in/mr/advocates/chandan-d-shirsath',
       },
       {
         input: 'https://shirsathadvocates.in/en/advocate/',
-        expectedLocation: 'https://shirsathadvocates.in/advocates/chandan-d-shirsath/',
+        expectedLocation: 'https://shirsathadvocates.in/advocates/chandan-d-shirsath',
       },
       {
         input: 'https://shirsathadvocates.in/advocates/chandan-shirsath/',
-        expectedLocation: 'https://shirsathadvocates.in/advocates/chandan-d-shirsath/',
+        expectedLocation: 'https://shirsathadvocates.in/advocates/chandan-d-shirsath',
       },
       {
         input: 'https://shirsathadvocates.in/mr/advocates/chandan-shirsath/',
-        expectedLocation: 'https://shirsathadvocates.in/mr/advocates/chandan-d-shirsath/',
+        expectedLocation: 'https://shirsathadvocates.in/mr/advocates/chandan-d-shirsath',
       },
       {
         input: 'https://shirsathadvocates.in/areas-served/pune/pune-city/',
-        expectedLocation: 'https://shirsathadvocates.in/areas-served/pune/pune/',
+        expectedLocation: 'https://shirsathadvocates.in/areas-served/pune/pune',
       },
     ];
 

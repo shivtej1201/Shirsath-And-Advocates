@@ -42,7 +42,7 @@ export default function GlobalError({
               <Link href="/" lang="en" className="underline">
                 EN
               </Link>
-              <Link href="/mr/" lang="mr" className="underline">
+              <Link href="/mr" lang="mr" className="underline">
                 मराठी
               </Link>
             </div>

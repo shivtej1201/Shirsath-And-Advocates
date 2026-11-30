@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE, LOCALES, type Locale } from './constants';
+import { DEFAULT_LOCALE, LOCALES, getSiteUrl, type Locale } from './constants';
 
 export function cn(...classes: Array<string | false | null | undefined>): string {
   return classes.filter(Boolean).join(' ');
@@ -19,10 +19,10 @@ const STATIC_ASSET_EXT_REGEX = /\.[a-z0-9]{1,8}$/i;
 
 /**
  * Normalizes incoming HTTP request pathnames in a single idempotent pass:
- * - Collapses duplicate slashes (`//about//` -> `/about/`)
- * - Lowercases route paths without static file extensions (`/About/` -> `/about/`)
- * - Strips legacy `/en` prefix case-insensitively (`/EN/about` -> `/about/`)
- * - Enforces trailing slash on non-file routes (`/contact` -> `/contact/`)
+ * - Collapses duplicate slashes (`//about//` -> `/about`)
+ * - Lowercases route paths without static file extensions (`/About/` -> `/about`)
+ * - Strips legacy `/en` prefix case-insensitively (`/EN/about/` -> `/about`)
+ * - Removes trailing slashes on non-root routes (`/contact/` -> `/contact`, preserving `/`)
  */
 export function normalizeRequestPathname(pathname: string): string {
   const safePath = pathname.replace(/\\/g, '/');
@@ -38,31 +38,31 @@ export function normalizeRequestPathname(pathname: string): string {
     normalized = remainder ? (remainder.startsWith('/') ? remainder : `/${remainder}`) : '/';
   }
 
-  if (normalized !== '/' && !normalized.endsWith('/') && !STATIC_ASSET_EXT_REGEX.test(normalized)) {
-    normalized = `${normalized}/`;
+  if (normalized !== '/' && normalized.endsWith('/')) {
+    normalized = normalized.replace(/\/+$/, '') || '/';
   }
 
   return normalized || '/';
 }
 
 /**
- * Normalizes internal routes with a leading and trailing slash (matching trailingSlash: true).
- * English (default locale) uses clean root paths without `/en/`; Marathi uses `/mr/`.
+ * Normalizes internal routes without trailing slashes (matching trailingSlash: false).
+ * English (default locale) uses clean root paths without `/en`; Marathi uses `/mr`.
  */
 export function localizedPath(locale: Locale, subpath = ''): string {
   const cleaned = subpath.replace(/^\/+|\/+$/g, '');
   if (locale === 'en') {
-    return cleaned ? `/${cleaned}/` : '/';
+    return cleaned ? `/${cleaned}` : '/';
   }
   if (!cleaned) {
-    return `/${locale}/`;
+    return `/${locale}`;
   }
-  return `/${locale}/${cleaned}/`;
+  return `/${locale}/${cleaned}`;
 }
 
 /**
  * Normalizes any pathname (including internally rewritten `/en/...` segments)
- * to its public canonical route path (`/.../` for EN, `/mr/.../` for MR).
+ * to its public canonical route path (`/...` for EN, `/mr` or `/mr/...` for MR).
  */
 export function normalizePublicPathname(pathname: string | null | undefined): string {
   if (!pathname) {
@@ -74,9 +74,33 @@ export function normalizePublicPathname(pathname: string | null | undefined): st
   }
   if (segments[0] === 'en') {
     const rest = segments.slice(1).join('/');
-    return rest ? `/${rest}/` : '/';
+    return rest ? `/${rest}` : '/';
   }
-  return `/${segments.join('/')}/`;
+  return `/${segments.join('/')}`;
+}
+
+/**
+ * Builds the single authoritative absolute canonical URL for any route or URL input:
+ * - Uses the production origin (or provided baseOrigin)
+ * - Strips query parameters and fragments
+ * - Strips legacy `/en` prefix and trailing slashes on non-root paths (preserves `/`)
+ */
+export function canonical(path: string, baseOrigin = getSiteUrl()): string {
+  const withoutHash = path.split('#')[0] ?? '';
+  const withoutQuery = withoutHash.split('?')[0] ?? '';
+  let rawPath = withoutQuery.trim() || '/';
+
+  if (/^https?:\/\//i.test(rawPath)) {
+    try {
+      rawPath = new URL(rawPath).pathname || '/';
+    } catch {
+      rawPath = '/';
+    }
+  }
+
+  const normalizedPath = normalizeRequestPathname(rawPath);
+  const cleanOrigin = baseOrigin.trim().replace(/\/+$/, '');
+  return `${cleanOrigin}${normalizedPath}`;
 }
 
 /**

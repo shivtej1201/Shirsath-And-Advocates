@@ -52,17 +52,17 @@ const ADVOCATE_EXPECTATIONS = {
 const DUMMY_SLUGS = ['john', 'sunny', 'shiva', 'modi'];
 
 const REDIRECT_CASES = [
-  { from: '/advocate/', target: '/advocates/chandan-d-shirsath/' },
-  { from: '/mr/advocate/', target: '/mr/advocates/chandan-d-shirsath/' },
-  { from: '/en/advocate/', target: '/advocates/chandan-d-shirsath/' },
-  { from: '/advocates/chandan-shirsath/', target: '/advocates/chandan-d-shirsath/' },
-  { from: '/mr/advocates/chandan-shirsath/', target: '/mr/advocates/chandan-d-shirsath/' },
-  { from: '/areas-served/', target: '/areas/' },
-  { from: '/mr/areas-served/', target: '/mr/areas/' },
-  { from: '/areas-served/pune/pune-city/', target: '/areas-served/pune/pune/' },
-  { from: '/mr/areas-served/pune/pune-city/', target: '/mr/areas-served/pune/pune/' },
-  { from: '/practice/civil-law/pune-city/', target: '/practice/civil-law/pune/' },
-  { from: '/mr/practice/criminal-law/pune-city/', target: '/mr/practice/criminal-law/pune/' },
+  { from: '/advocate/', target: '/advocates/chandan-d-shirsath' },
+  { from: '/mr/advocate/', target: '/mr/advocates/chandan-d-shirsath' },
+  { from: '/en/advocate/', target: '/advocates/chandan-d-shirsath' },
+  { from: '/advocates/chandan-shirsath/', target: '/advocates/chandan-d-shirsath' },
+  { from: '/mr/advocates/chandan-shirsath/', target: '/mr/advocates/chandan-d-shirsath' },
+  { from: '/areas-served/', target: '/areas' },
+  { from: '/mr/areas-served/', target: '/mr/areas' },
+  { from: '/areas-served/pune/pune-city/', target: '/areas-served/pune/pune' },
+  { from: '/mr/areas-served/pune/pune-city/', target: '/mr/areas-served/pune/pune' },
+  { from: '/practice/civil-law/pune-city/', target: '/practice/civil-law/pune' },
+  { from: '/mr/practice/criminal-law/pune-city/', target: '/mr/practice/criminal-law/pune' },
 ];
 
 function wait(ms) {
@@ -101,8 +101,8 @@ function normalizePath(rawPath) {
   let p = rawPath.split('#')[0].split('?')[0] || '/';
   if (!p.startsWith('/')) p = `/${p}`;
   p = p.replace(/\/{2,}/g, '/') || '/';
-  if (p !== '/' && !p.endsWith('/') && !/\.[a-z0-9]{1,8}$/i.test(p)) {
-    p = `${p}/`;
+  if (p !== '/' && p.endsWith('/')) {
+    p = p.replace(/\/+$/, '') || '/';
   }
   return p;
 }
@@ -158,7 +158,7 @@ async function main() {
     }
 
     for (const dummySlug of DUMMY_SLUGS) {
-      for (const path404 of [`/advocates/${dummySlug}/`, `/mr/advocates/${dummySlug}/`]) {
+      for (const path404 of [`/advocates/${dummySlug}`, `/mr/advocates/${dummySlug}`]) {
         const res = await fetch(`${BASE_URL}${path404}`, { redirect: 'manual' });
         if (res.status !== 404 || sitemapSet.has(path404)) {
           failures.push(`DUMMY_ROUTE_LEAK: ${path404} -> ${res.status}`);
@@ -173,9 +173,9 @@ async function main() {
     }, ACK_STORAGE_KEY);
     const page = await ctx.newPage();
 
-    // 2. Verify /advocates/ and /mr/advocates/ plus all 3 advocate profile pages
+    // 2. Verify /advocates and /mr/advocates plus all 3 advocate profile pages
     for (const locale of ['en', 'mr']) {
-      const dirPath = locale === 'mr' ? '/mr/advocates/' : '/advocates/';
+      const dirPath = locale === 'mr' ? '/mr/advocates' : '/advocates';
       const res = await page.goto(`${BASE_URL}${dirPath}`, { waitUntil: 'domcontentloaded' });
       if ((res?.status() ?? 0) !== 200) {
         failures.push(`DIRECTORY_HTTP_${res?.status()}: ${dirPath}`);
@@ -203,8 +203,8 @@ async function main() {
         mrName: 'अ‍ॅड. चंदन डी. शिरसाठ',
         requiredDistricts: ['dhule', 'nandurbar'],
         requiredLocations: [
-          '/areas-served/dhule/sakri/',
-          '/areas-served/nandurbar/shahada/',
+          '/areas-served/dhule/sakri',
+          '/areas-served/nandurbar/shahada',
         ],
       },
       {
@@ -213,8 +213,8 @@ async function main() {
         mrName: 'अ‍ॅड. हिमांशू सोनवणे',
         requiredDistricts: ['nashik'],
         requiredLocations: [
-          '/areas-served/nashik/nashik/',
-          '/areas-served/nashik/malegaon/',
+          '/areas-served/nashik/nashik',
+          '/areas-served/nashik/malegaon',
         ],
       },
       {
@@ -223,15 +223,15 @@ async function main() {
         mrName: 'अ‍ॅड. युगंधरा गाडगे',
         requiredDistricts: ['pune'],
         requiredLocations: [
-          '/areas-served/pune/pune/',
-          '/areas-served/pune/baramati/',
+          '/areas-served/pune/pune',
+          '/areas-served/pune/baramati',
         ],
       },
     ];
 
     for (const adv of advocateCoverageExpectations) {
       for (const locale of ['en', 'mr']) {
-        const routePath = locale === 'mr' ? `/mr/advocates/${adv.slug}/` : `/advocates/${adv.slug}/`;
+        const routePath = locale === 'mr' ? `/mr/advocates/${adv.slug}` : `/advocates/${adv.slug}`;
         const res = await page.goto(`${BASE_URL}${routePath}`, { waitUntil: 'domcontentloaded' });
         if ((res?.status() ?? 0) !== 200) {
           failures.push(`PROFILE_HTTP_${res?.status()}: ${routePath}`);
@@ -250,7 +250,7 @@ async function main() {
           failures.push(`PROFILE_NAME_MISSING (${expectedName}): ${routePath}`);
         }
         for (const dSlug of adv.requiredDistricts) {
-          if (!linkSet.has(`${prefix}/areas-served/${dSlug}/`)) {
+          if (!linkSet.has(`${prefix}/areas-served/${dSlug}`)) {
             failures.push(`PROFILE_MISSING_DISTRICT_LINK (${dSlug}): ${routePath}`);
           }
         }
@@ -271,23 +271,23 @@ async function main() {
       }
 
       const routesForDistrict = [
-        `/areas-served/${dist.slug}/`,
-        `/mr/areas-served/${dist.slug}/`,
+        `/areas-served/${dist.slug}`,
+        `/mr/areas-served/${dist.slug}`,
         ...dist.talukas.flatMap((t) => [
-          `/areas-served/${dist.slug}/${t}/`,
-          `/mr/areas-served/${dist.slug}/${t}/`,
+          `/areas-served/${dist.slug}/${t}`,
+          `/mr/areas-served/${dist.slug}/${t}`,
         ]),
       ];
 
       const districtHubSet = new Set([
-        `/areas-served/${dist.slug}/`,
-        `/mr/areas-served/${dist.slug}/`,
+        `/areas-served/${dist.slug}`,
+        `/mr/areas-served/${dist.slug}`,
       ]);
 
       for (const routePath of routesForDistrict) {
-        const isMr = routePath.startsWith('/mr/');
+        const isMr = routePath === '/mr' || routePath.startsWith('/mr/');
         const expectedAdvName = isMr ? mapping.mrName : mapping.enName;
-        const expectedAdvHref = `${isMr ? '/mr' : ''}/advocates/${mapping.slug}/`;
+        const expectedAdvHref = `${isMr ? '/mr' : ''}/advocates/${mapping.slug}`;
         const otherAdvIdSuffixes = Object.values(ADVOCATE_EXPECTATIONS)
           .map((a) => a.profileIdSuffix)
           .filter((idSuffix) => idSuffix !== mapping.profileIdSuffix);
@@ -323,7 +323,7 @@ async function main() {
           }
         } else if (
           !uniqueAdvLinks.includes(expectedAdvHref) ||
-          uniqueAdvLinks.some((h) => !h.endsWith(`/${mapping.slug}/`))
+          uniqueAdvLinks.some((h) => !h.endsWith(`/${mapping.slug}`))
         ) {
           failures.push(`LOCATION_ADVOCATE_LINK_MISMATCH (${uniqueAdvLinks.join(', ')}): ${routePath}`);
         }
@@ -340,9 +340,9 @@ async function main() {
     for (const pl of matrix.practiceLocationPages) {
       const mapping = ADVOCATE_EXPECTATIONS[pl.districtSlug];
       for (const locale of ['en', 'mr']) {
-        const routePath = locale === 'mr' ? `/mr/${pl.slug}/` : `/${pl.slug}/`;
+        const routePath = locale === 'mr' ? `/mr/${pl.slug}` : `/${pl.slug}`;
         const expectedAdvName = locale === 'mr' ? mapping.mrName : mapping.enName;
-        const expectedAdvHref = `${locale === 'mr' ? '/mr' : ''}/advocates/${mapping.slug}/`;
+        const expectedAdvHref = `${locale === 'mr' ? '/mr' : ''}/advocates/${mapping.slug}`;
 
         const res = await page.goto(`${BASE_URL}${routePath}`, { waitUntil: 'domcontentloaded' });
         if ((res?.status() ?? 0) !== 200) {
@@ -369,7 +369,7 @@ async function main() {
           failures.push(`PRACTICE_LOC_MISSING_ADVOCATE (${expectedAdvName}): ${routePath}`);
         }
         const uniqueAdvLinks = Array.from(new Set(snap.advLinks));
-        if (!uniqueAdvLinks.includes(expectedAdvHref) || uniqueAdvLinks.some((h) => !h.endsWith(`/${mapping.slug}/`))) {
+        if (!uniqueAdvLinks.includes(expectedAdvHref) || uniqueAdvLinks.some((h) => !h.endsWith(`/${mapping.slug}`))) {
           failures.push(`PRACTICE_LOC_LINK_MISMATCH (${uniqueAdvLinks.join(', ')}): ${routePath}`);
         }
         if (!snap.ldRaw.includes(mapping.profileIdSuffix)) {
@@ -379,7 +379,7 @@ async function main() {
     }
 
     // 5. Verify Owner Office Facts & Contextual Header Contact (Phone + WhatsApp) behavior
-    await page.goto(`${BASE_URL}/office/`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${BASE_URL}/office`, { waitUntil: 'domcontentloaded' });
     const officeEnText = await page.locator('main').innerText();
     if (
       !officeEnText.includes('Pimpalner, Tal. Sakri, Dist. Dhule 424306') ||
@@ -392,7 +392,7 @@ async function main() {
       failures.push('OFFICE_EN_FACTS_OR_HOURS_FAIL');
     }
 
-    await page.goto(`${BASE_URL}/mr/office/`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${BASE_URL}/mr/office`, { waitUntil: 'domcontentloaded' });
     const officeMrText = await page.locator('main').innerText();
     if (
       !officeMrText.includes('पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६') ||
@@ -403,12 +403,12 @@ async function main() {
 
     const dcChecks = [
       { route: '/', expectedPlace: 'enquire regarding a legal matter', isMr: false },
-      { route: '/areas/', expectedPlace: 'enquire regarding a legal matter', isMr: false },
-      { route: '/areas-served/pune/pune/', expectedPlace: 'Pune', isMr: false },
-      { route: '/areas-served/nashik/malegaon/', expectedPlace: 'Malegaon', isMr: false },
-      { route: '/mr/areas-served/pune/pune/', expectedPlace: 'पुणे', isMr: true },
-      { route: '/practice/criminal-law/pune/', expectedPlace: 'Criminal Law in Pune', isMr: false },
-      { route: '/mr/practice/family-law/nashik/', expectedPlace: 'नाशिक', isMr: true },
+      { route: '/areas', expectedPlace: 'enquire regarding a legal matter', isMr: false },
+      { route: '/areas-served/pune/pune', expectedPlace: 'Pune', isMr: false },
+      { route: '/areas-served/nashik/malegaon', expectedPlace: 'Malegaon', isMr: false },
+      { route: '/mr/areas-served/pune/pune', expectedPlace: 'पुणे', isMr: true },
+      { route: '/practice/criminal-law/pune', expectedPlace: 'Criminal Law in Pune', isMr: false },
+      { route: '/mr/practice/family-law/nashik', expectedPlace: 'नाशिक', isMr: true },
     ];
     for (const check of dcChecks) {
       await page.goto(`${BASE_URL}${check.route}`, { waitUntil: 'domcontentloaded' });

@@ -56,26 +56,26 @@ const DISTRICT_ADVOCATE = {
 
 const RESPONSIVE_ROUTES = [
   '/',
-  '/mr/',
-  '/about/',
-  '/mr/about/',
-  '/advocates/',
-  '/mr/advocates/',
-  '/advocates/chandan-d-shirsath/',
-  '/advocates/himanshu-sonawane/',
-  '/advocates/yugandhara-gadage/',
-  '/office/',
-  '/mr/office/',
-  '/areas/',
-  '/mr/areas/',
-  '/areas-served/dhule/',
-  '/areas-served/dhule/sakri/',
-  '/areas-served/nashik/nashik/',
-  '/mr/areas-served/nashik/nashik/',
-  '/areas-served/pune/pune/',
-  '/areas-served/nandurbar/nandurbar/',
-  '/practice/civil-law/pune/',
-  '/mr/practice/criminal-law/sakri/',
+  '/mr',
+  '/about',
+  '/mr/about',
+  '/advocates',
+  '/mr/advocates',
+  '/advocates/chandan-d-shirsath',
+  '/advocates/himanshu-sonawane',
+  '/advocates/yugandhara-gadage',
+  '/office',
+  '/mr/office',
+  '/areas',
+  '/mr/areas',
+  '/areas-served/dhule',
+  '/areas-served/dhule/sakri',
+  '/areas-served/nashik/nashik',
+  '/mr/areas-served/nashik/nashik',
+  '/areas-served/pune/pune',
+  '/areas-served/nandurbar/nandurbar',
+  '/practice/civil-law/pune',
+  '/mr/practice/criminal-law/sakri',
 ];
 
 async function waitForServer(url, timeoutMs = 45000) {
@@ -108,7 +108,8 @@ function stopServerProcess(server) {
 function normalizePath(p) {
   if (!p) return '/';
   const cleaned = p.split('#')[0].split('?')[0] || '/';
-  return cleaned.endsWith('/') ? cleaned : `${cleaned}/`;
+  if (cleaned === '/') return '/';
+  return cleaned.replace(/\/+$/, '') || '/';
 }
 
 function walkSourceFiles(dirPath, acc = []) {
@@ -208,7 +209,7 @@ async function main() {
 
     // 2. Audit ALL 152 sitemap URLs
     for (const urlPath of sitemapPaths) {
-      const isMr = urlPath === '/mr/' || urlPath.startsWith('/mr/');
+      const isMr = urlPath === '/mr' || urlPath.startsWith('/mr/');
       const res = await page.goto(`${BASE_URL}${urlPath}`, { waitUntil: 'domcontentloaded' });
       if ((res?.status() ?? 0) !== 200) {
         criticalFailures.push(`SITEMAP_URL_HTTP_${res?.status() ?? 0}: ${urlPath}`);

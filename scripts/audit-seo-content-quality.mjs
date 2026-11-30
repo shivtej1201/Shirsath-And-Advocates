@@ -74,7 +74,8 @@ function stopServerProcess(server) {
 function normalizePath(p) {
   if (!p) return '/';
   const clean = p.split('#')[0].split('?')[0] || '/';
-  return clean.endsWith('/') ? clean : `${clean}/`;
+  if (clean === '/') return '/';
+  return clean.replace(/\/+$/, '') || '/';
 }
 
 function buildShingles(text, size = 4) {
@@ -157,7 +158,7 @@ async function main() {
     // 1. Check all withheld topic slugs return 404 and never appear in sitemap
     let withheldRoutes404Verified = 0;
     for (const wSlug of withheldSlugs) {
-      for (const path404 of [`/legal-resources/${wSlug}/`, `/mr/legal-resources/${wSlug}/`]) {
+      for (const path404 of [`/legal-resources/${wSlug}`, `/mr/legal-resources/${wSlug}`]) {
         const res = await fetch(`${BASE_URL}${path404}`, { redirect: 'manual' });
         if (res.status !== 404 || sitemapSet.has(path404)) {
           criticalFailures.push(`WITHHELD_ROUTE_EXPOSED (${res.status}): ${path404}`);
@@ -204,9 +205,9 @@ async function main() {
           const idx = cursor;
           cursor += 1;
           const routePath = sitemapPaths[idx];
-          const isMr = routePath === '/mr/' || routePath.startsWith('/mr/');
+          const isMr = routePath === '/mr' || routePath.startsWith('/mr/');
           const locale = isMr ? 'mr' : 'en';
-          const isHome = routePath === '/' || routePath === '/mr/';
+          const isHome = routePath === '/' || routePath === '/mr';
 
           const res = await workerPage.goto(`${BASE_URL}${routePath}`, {
             waitUntil: 'domcontentloaded',
@@ -302,20 +303,33 @@ async function main() {
           }
 
           // Canonical & Hreflang
-          const expectedCanonical = `${configuredOrigin}${routePath}`;
-          if (snap.canonical !== expectedCanonical || /\/en(\/|$)/i.test(snap.canonical)) {
+          const expectedCanonical =
+            routePath === '/' ? `${configuredOrigin}/` : `${configuredOrigin}${routePath}`;
+          const canonicalOk =
+            snap.canonical === expectedCanonical ||
+            (routePath === '/' && snap.canonical === configuredOrigin);
+          if (!canonicalOk || /\/en(\/|$)/i.test(snap.canonical)) {
             missingCanonical += 1;
             criticalFailures.push(`CANONICAL_ERROR (${routePath}): ${snap.canonical}`);
           }
 
-          const peerSubpath = isMr ? routePath.replace(/^\/mr\//, '/') : `/mr${routePath}`;
+          const peerSubpath = isMr
+            ? routePath === '/mr'
+              ? '/'
+              : routePath.replace(/^\/mr\//, '/')
+            : routePath === '/'
+              ? '/mr'
+              : `/mr${routePath}`;
           const enUrlExpected = isMr ? `${configuredOrigin}${peerSubpath}` : expectedCanonical;
           const mrUrlExpected = isMr ? expectedCanonical : `${configuredOrigin}${peerSubpath}`;
           const altMap = Object.fromEntries(snap.alternates.map((a) => [a.hreflang, a.href]));
+          const matchesUrl = (actual, expected) =>
+            actual === expected ||
+            (expected === `${configuredOrigin}/` && actual === configuredOrigin);
           if (
-            altMap['en-IN'] !== enUrlExpected ||
-            altMap['mr-IN'] !== mrUrlExpected ||
-            altMap['x-default'] !== enUrlExpected
+            !matchesUrl(altMap['en-IN'], enUrlExpected) ||
+            !matchesUrl(altMap['mr-IN'], mrUrlExpected) ||
+            !matchesUrl(altMap['x-default'], enUrlExpected)
           ) {
             missingHreflang += 1;
             criticalFailures.push(`HREFLANG_MISMATCH: ${routePath}`);
@@ -364,19 +378,19 @@ async function main() {
           }
 
           // Collect Topic & Topic x Location fingerprints
-          if (/^\/(?:mr\/)?legal-resources\/[^/]+\/$/.test(routePath)) {
+          if (/^\/(?:mr\/)?legal-resources\/[^/]+$/.test(routePath)) {
             topicFingerprints[locale].push({ routePath, shingles });
-          } else if (/^\/(?:mr\/)?legal-resources\/[^/]+\/[^/]+\/$/.test(routePath)) {
+          } else if (/^\/(?:mr\/)?legal-resources\/[^/]+\/[^/]+$/.test(routePath)) {
             topicLocationFingerprints[locale].push({ routePath, shingles });
           }
 
           // Advocate + Location mapping check on single-location routes
           const locMatch =
-            routePath.match(/^\/(?:mr\/)?areas-served\/(dhule|nandurbar|nashik|pune)\/([^/]+)\/$/) ||
+            routePath.match(/^\/(?:mr\/)?areas-served\/(dhule|nandurbar|nashik|pune)\/([^/]+)$/) ||
             routePath.match(
-              /^\/(?:mr\/)?practice\/(?:civil-law|criminal-law|family-law|property-law|legal-drafting|banking-finance)\/([^/]+)\/$/
+              /^\/(?:mr\/)?practice\/(?:civil-law|criminal-law|family-law|property-law|legal-drafting|banking-finance)\/([^/]+)$/
             ) ||
-            routePath.match(/^\/(?:mr\/)?legal-resources\/[^/]+\/([^/]+)\/$/);
+            routePath.match(/^\/(?:mr\/)?legal-resources\/[^/]+\/([^/]+)$/);
 
           if (locMatch) {
             const locSlug = locMatch[locMatch.length - 1];
@@ -424,20 +438,20 @@ async function main() {
     const navPage = await ctx.newPage();
     let bidirectionalPathChecks = 0;
     try {
-      await navPage.goto(`${BASE_URL}/practice/property-law/`, { waitUntil: 'domcontentloaded' });
-      await navPage.locator('main a[href="/legal-resources/property-disputes/"]').first().click();
-      await navPage.waitForURL('**/legal-resources/property-disputes/');
-      await navPage.locator('main a[href="/legal-resources/property-disputes/pune/"]').first().click();
-      await navPage.waitForURL('**/legal-resources/property-disputes/pune/');
-      await navPage.locator('main a[href="/advocates/yugandhara-gadage/"]').first().click();
-      await navPage.waitForURL('**/advocates/yugandhara-gadage/');
+      await navPage.goto(`${BASE_URL}/practice/property-law`, { waitUntil: 'domcontentloaded' });
+      await navPage.locator('main a[href="/legal-resources/property-disputes"]').first().click();
+      await navPage.waitForURL('**/legal-resources/property-disputes');
+      await navPage.locator('main a[href="/legal-resources/property-disputes/pune"]').first().click();
+      await navPage.waitForURL('**/legal-resources/property-disputes/pune');
+      await navPage.locator('main a[href="/advocates/yugandhara-gadage"]').first().click();
+      await navPage.waitForURL('**/advocates/yugandhara-gadage');
       bidirectionalPathChecks += 1;
 
-      await navPage.goto(`${BASE_URL}/areas-served/nashik/nashik/`, { waitUntil: 'domcontentloaded' });
-      await navPage.locator('main a[href="/legal-resources/maintenance/nashik/"]').first().click();
-      await navPage.waitForURL('**/legal-resources/maintenance/nashik/');
-      await navPage.locator('main a[href="/practice/family-law/nashik/"]').first().click();
-      await navPage.waitForURL('**/practice/family-law/nashik/');
+      await navPage.goto(`${BASE_URL}/areas-served/nashik/nashik`, { waitUntil: 'domcontentloaded' });
+      await navPage.locator('main a[href="/legal-resources/maintenance/nashik"]').first().click();
+      await navPage.waitForURL('**/legal-resources/maintenance/nashik');
+      await navPage.locator('main a[href="/practice/family-law/nashik"]').first().click();
+      await navPage.waitForURL('**/practice/family-law/nashik');
       bidirectionalPathChecks += 1;
     } catch (err) {
       criticalFailures.push(`BIDIRECTIONAL_PATH_ERROR: ${err instanceof Error ? err.message : String(err)}`);
@@ -450,7 +464,7 @@ async function main() {
 
     // Homepages are entry points so filter only non-homepages for orphan count
     const orphanPagesList = Array.from(incomingLinkCounts.entries())
-      .filter(([route, count]) => route !== '/' && route !== '/mr/' && count === 0)
+      .filter(([route, count]) => route !== '/' && route !== '/mr' && count === 0)
       .map(([route]) => route);
     for (const orphan of orphanPagesList) {
       criticalFailures.push(`ORPHAN_PAGE: ${orphan}`);

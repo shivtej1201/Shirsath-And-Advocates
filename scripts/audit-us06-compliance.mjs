@@ -183,7 +183,7 @@ async function main() {
 
     // Audit every indexable route
     for (const routePath of indexableUrls) {
-      const lang = routePath.startsWith('/mr/') ? 'mr-IN' : 'en-IN';
+      const lang = routePath === '/mr' || routePath.startsWith('/mr/') ? 'mr-IN' : 'en-IN';
       const res = await page.goto(`${BASE_URL}${routePath}`, { waitUntil: 'domcontentloaded' });
       const status = res?.status() ?? 0;
       if (status !== 200) {
@@ -435,13 +435,13 @@ async function main() {
     }
 
     // 4. Audit Contact disclosure & Direct Connect non-relationship disclaimer + channel safety
-    await page.goto(`${BASE_URL}/contact/`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${BASE_URL}/contact`, { waitUntil: 'domcontentloaded' });
     const contactText = await page.locator('main').innerText();
     if (!/does not by itself create an advocate-client relationship/i.test(contactText)) {
       findings.push({
-        url: '/contact/',
+        url: '/contact',
         language: 'en-IN',
-        claim: 'Missing advocate-client non-relationship notice on /contact/',
+        claim: 'Missing advocate-client non-relationship notice on /contact',
         category: 'Contact Form Disclosure',
         severity: 'HIGH',
         source: 'dom',
@@ -449,7 +449,7 @@ async function main() {
       });
     }
 
-    await page.goto(`${BASE_URL}/criminal-lawyers-in-dhule/`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${BASE_URL}/criminal-lawyers-in-dhule`, { waitUntil: 'domcontentloaded' });
     const obsoleteHeaderControls = await page
       .locator('[data-direct-connect], header [data-header-contact], header a[href^="tel:"], header a[href*="wa.me"]')
       .count();

@@ -180,8 +180,8 @@ async function main() {
     }
 
     const [contactPageRes, notFoundRes, robotsRes, sitemapRes] = await Promise.all([
-      fetch(`${BASE_URL}/contact/`),
-      fetch(`${BASE_URL}/nonexistent-us09-check/`),
+      fetch(`${BASE_URL}/contact`),
+      fetch(`${BASE_URL}/nonexistent-us09-check`),
       fetch(`${BASE_URL}/robots.txt`),
       fetch(`${BASE_URL}/sitemap.xml`),
     ]);
@@ -202,7 +202,7 @@ async function main() {
     }
 
     // 3. Contact API negative error-handling & rate-limit contract checks
-    const ctRes = await fetch(`${BASE_URL}/api/contact/`, {
+    const ctRes = await fetch(`${BASE_URL}/api/contact`, {
       method: 'POST',
       headers: { 'content-type': 'text/plain' },
       body: 'raw',
@@ -214,7 +214,7 @@ async function main() {
       criticalFailures.push('CONTACT_415_FAILED');
     }
 
-    const badJsonRes = await fetch(`${BASE_URL}/api/contact/`, {
+    const badJsonRes = await fetch(`${BASE_URL}/api/contact`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: '{invalid',
@@ -226,7 +226,7 @@ async function main() {
       criticalFailures.push('CONTACT_BAD_JSON_400_FAILED');
     }
 
-    const oversizedRes = await fetch(`${BASE_URL}/api/contact/`, {
+    const oversizedRes = await fetch(`${BASE_URL}/api/contact`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ message: 'x'.repeat(20_000) }),
@@ -236,7 +236,7 @@ async function main() {
       criticalFailures.push('CONTACT_413_FAILED');
     }
 
-    const missingFieldsRes = await fetch(`${BASE_URL}/api/contact/`, {
+    const missingFieldsRes = await fetch(`${BASE_URL}/api/contact`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ name: '', email: 'invalid', consent: false }),
@@ -265,7 +265,7 @@ async function main() {
       // Uses safe synthetic client IP; triggers 503 if unconfigured locally, then 429 on 6th attempt
       let saw429 = false;
       for (let i = 0; i < 6; i += 1) {
-        const res = await fetch(`${BASE_URL}/api/contact/`, {
+        const res = await fetch(`${BASE_URL}/api/contact`, {
           method: 'POST',
           headers: {
             'content-type': 'application/json',

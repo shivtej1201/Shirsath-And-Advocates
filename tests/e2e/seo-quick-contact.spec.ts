@@ -16,9 +16,9 @@ test.describe('Practice-Location SEO, Mapping & Header Contact Contextual Safety
 
     const legacyRes = await request.get('/en/criminal-lawyers-in-dhule/', { maxRedirects: 0 });
     expect(legacyRes.status()).toBe(308);
-    expect(legacyRes.headers().location).toMatch(/\/criminal-lawyers-in-dhule\/$/);
+    expect(legacyRes.headers().location).toMatch(/\/criminal-lawyers-in-dhule$/);
 
-    await page.goto('/criminal-lawyers-in-dhule/');
+    await page.goto('/criminal-lawyers-in-dhule');
     await expect(page.locator('h1')).toContainText('Criminal Lawyers in Dhule');
     await expect(page.getByText('Adv. Chandan D. Shirsath').first()).toBeVisible();
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
@@ -53,14 +53,14 @@ test.describe('Practice-Location SEO, Mapping & Header Contact Contextual Safety
     );
 
     for (const activeCheck of [
-      { path: '/areas-served/pune/', adv: 'Adv. Yugandhara Gadage', dcPlace: 'Pune' },
-      { path: '/areas-served/nashik/', adv: 'Adv. Himanshu Sonawane', dcPlace: 'Nashik' },
-      { path: '/areas-served/nandurbar/', adv: 'Adv. Chandan D. Shirsath', dcPlace: 'Nandurbar' },
-      { path: '/criminal-lawyers-in-pune/', adv: 'Adv. Yugandhara Gadage', dcPlace: 'Pune' },
-      { path: '/criminal-lawyers-in-nashik/', adv: 'Adv. Himanshu Sonawane', dcPlace: 'Nashik' },
-      { path: '/criminal-lawyers-in-nandurbar/', adv: 'Adv. Chandan D. Shirsath', dcPlace: 'Nandurbar' },
-      { path: '/mr/areas-served/nashik/', adv: 'अ‍ॅड. हिमांशू सोनवणे', dcPlace: 'नाशिक' },
-      { path: '/mr/criminal-lawyers-in-pune/', adv: 'अ‍ॅड. युगंधरा गाडगे', dcPlace: 'पुणे' },
+      { path: '/areas-served/pune', adv: 'Adv. Yugandhara Gadage', dcPlace: 'Pune' },
+      { path: '/areas-served/nashik', adv: 'Adv. Himanshu Sonawane', dcPlace: 'Nashik' },
+      { path: '/areas-served/nandurbar', adv: 'Adv. Chandan D. Shirsath', dcPlace: 'Nandurbar' },
+      { path: '/criminal-lawyers-in-pune', adv: 'Adv. Yugandhara Gadage', dcPlace: 'Pune' },
+      { path: '/criminal-lawyers-in-nashik', adv: 'Adv. Himanshu Sonawane', dcPlace: 'Nashik' },
+      { path: '/criminal-lawyers-in-nandurbar', adv: 'Adv. Chandan D. Shirsath', dcPlace: 'Nandurbar' },
+      { path: '/mr/areas-served/nashik', adv: 'अ‍ॅड. हिमांशू सोनवणे', dcPlace: 'नाशिक' },
+      { path: '/mr/criminal-lawyers-in-pune', adv: 'अ‍ॅड. युगंधरा गाडगे', dcPlace: 'पुणे' },
     ]) {
       const res = await page.goto(activeCheck.path);
       expect(res?.status()).toBe(200);
@@ -72,18 +72,18 @@ test.describe('Practice-Location SEO, Mapping & Header Contact Contextual Safety
     }
 
     for (const unapprovedTalukaPath of [
-      '/criminal-lawyers-in-haveli/',
-      '/criminal-lawyers-in-sakri/',
-      '/criminal-lawyers-in-malegaon/',
-      '/criminal-lawyers-in-shahada/',
-      '/mr/criminal-lawyers-in-haveli/',
+      '/criminal-lawyers-in-haveli',
+      '/criminal-lawyers-in-sakri',
+      '/criminal-lawyers-in-malegaon',
+      '/criminal-lawyers-in-shahada',
+      '/mr/criminal-lawyers-in-haveli',
     ]) {
       const res = await page.goto(unapprovedTalukaPath);
       expect(res?.status(), `Unapproved taluka returns 404: ${unapprovedTalukaPath}`).toBe(404);
       expect(sitemapXml).not.toContain(unapprovedTalukaPath);
     }
 
-    await page.goto('/criminal-lawyers-in-pune/');
+    await page.goto('/criminal-lawyers-in-pune');
     const puneWaHref = await page.locator('a[data-floating-whatsapp="true"]').getAttribute('href');
     expect(puneWaHref).toMatch(/^https:\/\/wa\.me\/917887512383\?text=/);
     expect(new URL(puneWaHref!).searchParams.get('text')).toContain('Pune');
@@ -98,7 +98,7 @@ test.describe('Practice-Location SEO, Mapping & Header Contact Contextual Safety
 
     for (const width of [320, 360, 390]) {
       await page.setViewportSize({ width, height: 740 });
-      await page.goto('/mr/criminal-lawyers-in-dhule/');
+      await page.goto('/mr/criminal-lawyers-in-dhule');
       await expect(page.locator('h1')).toContainText('धुळे येथील फौजदारी विधी कार्यक्षेत्र');
 
       await expect(page.locator('header [data-header-contact]')).toHaveCount(0);

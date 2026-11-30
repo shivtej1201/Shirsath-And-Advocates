@@ -171,7 +171,7 @@ async function main() {
     // 3. Crawl all indexable routes
     for (const loc of indexableLocs) {
       const routePath = new URL(loc).pathname;
-      const isMr = routePath.startsWith('/mr/');
+      const isMr = routePath === '/mr' || routePath.startsWith('/mr/');
       const expectedLang = isMr ? 'mr-IN' : 'en-IN';
       const localeKey = isMr ? 'mr' : 'en';
 

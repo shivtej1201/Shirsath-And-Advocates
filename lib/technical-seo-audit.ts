@@ -403,6 +403,7 @@ export function computeCrawlDepths(
   const normalizedHomes = homePaths.map(normalizeRequestPathname);
   const depths = new Map<string, number>();
   const inboundMap = new Map<string, Set<string>>();
+  const normalizedAdjacency = new Map<string, string[]>();
   const queue: string[] = [];
 
   for (const home of normalizedHomes) {
@@ -412,22 +413,24 @@ export function computeCrawlDepths(
 
   for (const [sourceRaw, targetsRaw] of outboundAdjacency.entries()) {
     const source = normalizeRequestPathname(sourceRaw);
+    const list = normalizedAdjacency.get(source) ?? [];
     for (const targetRaw of targetsRaw) {
       const target = normalizeRequestPathname(targetRaw);
+      list.push(target);
       if (target === source) continue;
       if (!inboundMap.has(target)) inboundMap.set(target, new Set());
       inboundMap.get(target)?.add(source);
     }
+    normalizedAdjacency.set(source, list);
   }
 
   let cursor = 0;
   while (cursor < queue.length) {
     const current = queue[cursor++];
     const currentDepth = depths.get(current) ?? 0;
-    const neighbors = outboundAdjacency.get(current) ?? [];
+    const neighbors = normalizedAdjacency.get(current) ?? [];
 
-    for (const neighborRaw of neighbors) {
-      const neighbor = normalizeRequestPathname(neighborRaw);
+    for (const neighbor of neighbors) {
       if (!depths.has(neighbor)) {
         depths.set(neighbor, currentDepth + 1);
         queue.push(neighbor);

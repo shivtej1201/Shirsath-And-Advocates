@@ -47,14 +47,16 @@ describe('US-04 technical SEO hardening & validation', () => {
       ['/en', '/'],
       ['/en/', '/'],
       ['/EN/', '/'],
-      ['/EN/About', '/about/'],
-      ['/en//about/', '/about/'],
-      ['//about//', '/about/'],
-      ['/About', '/about/'],
-      ['/CRIMINAL-LAWYERS-IN-DHULE', '/criminal-lawyers-in-dhule/'],
-      ['/mr', '/mr/'],
-      ['/MR/About', '/mr/about/'],
-      ['/mr//criminal-lawyers-in-dhule', '/mr/criminal-lawyers-in-dhule/'],
+      ['/EN/About', '/about'],
+      ['/en//about/', '/about'],
+      ['//about//', '/about'],
+      ['/About', '/about'],
+      ['/about/', '/about'],
+      ['/CRIMINAL-LAWYERS-IN-DHULE', '/criminal-lawyers-in-dhule'],
+      ['/mr', '/mr'],
+      ['/mr/', '/mr'],
+      ['/MR/About', '/mr/about'],
+      ['/mr//criminal-lawyers-in-dhule/', '/mr/criminal-lawyers-in-dhule'],
       ['/images/og-default.png', '/images/og-default.png'],
     ];
 
@@ -109,6 +111,14 @@ describe('US-04 technical SEO hardening & validation', () => {
       requireHttps: true,
     });
     expect(withQuery.valid).toBe(false);
+
+    const withTrailingSlash = validateCanonicalUrl({
+      requestedUrl: 'https://shirsathadvocates.in/about/',
+      canonicalUrl: 'https://shirsathadvocates.in/about/',
+      expectedOrigin: 'https://shirsathadvocates.in',
+      requireHttps: true,
+    });
+    expect(withTrailingSlash.valid).toBe(false);
   });
 
   it('validates robots.txt and sitemap XML alternates cleanly', () => {
@@ -358,13 +368,13 @@ describe('US-04 technical SEO hardening & validation', () => {
     expect(parity.valid).toBe(true);
 
     const adj = new Map<string, string[]>([
-      ['/', ['/about/', '/practice/']],
+      ['/', ['/about/', '/practice']],
       ['/about/', ['/']],
-      ['/practice/', ['/practice/civil-law/']],
-      ['/practice/civil-law/', ['/']],
+      ['/practice', ['/practice/civil-law/']],
+      ['/practice/civil-law', ['/']],
     ]);
-    const bfs = computeCrawlDepths(['/'], adj, ['/', '/about/', '/practice/', '/practice/civil-law/', '/orphan/']);
-    expect(bfs.orphans).toEqual(['/orphan/']);
-    expect(bfs.entries.find((e) => e.path === '/practice/civil-law/')?.depth).toBe(2);
+    const bfs = computeCrawlDepths(['/'], adj, ['/', '/about/', '/practice', '/practice/civil-law/', '/orphan/']);
+    expect(bfs.orphans).toEqual(['/orphan']);
+    expect(bfs.entries.find((e) => e.path === '/practice/civil-law')?.depth).toBe(2);
   });
 });

@@ -49,7 +49,7 @@ test.describe('US-09 Production Observability, API Reliability & Error Handling'
   }) => {
     test.skip(isMobile, 'Run negative API boundary tests once on desktop');
 
-    const wrongType = await request.post('/api/contact/', {
+    const wrongType = await request.post('/api/contact', {
       headers: { 'content-type': 'text/plain' },
       data: 'name=Test',
     });
@@ -58,21 +58,21 @@ test.describe('US-09 Production Observability, API Reliability & Error Handling'
     expect(wrongTypeJson.error).toBe('UNSUPPORTED_MEDIA_TYPE');
     expect(wrongTypeJson.requestId).toBeTruthy();
 
-    const badJson = await request.post('/api/contact/', {
+    const badJson = await request.post('/api/contact', {
       headers: { 'content-type': 'application/json' },
       data: '{broken',
     });
     expect(badJson.status()).toBe(400);
     expect((await badJson.json()).error).toBe('VALIDATION_ERROR');
 
-    const tooBig = await request.post('/api/contact/', {
+    const tooBig = await request.post('/api/contact', {
       headers: { 'content-type': 'application/json' },
       data: JSON.stringify({ message: 'a'.repeat(20_000) }),
     });
     expect(tooBig.status()).toBe(413);
     expect((await tooBig.json()).error).toBe('PAYLOAD_TOO_LARGE');
 
-    const validationFail = await request.post('/api/contact/', {
+    const validationFail = await request.post('/api/contact', {
       headers: { 'content-type': 'application/json' },
       data: JSON.stringify({ name: 'A', email: 'invalid', consent: false }),
     });
@@ -89,7 +89,7 @@ test.describe('US-09 Production Observability, API Reliability & Error Handling'
   }) => {
     test.skip(isMobile, 'UI delivery failure state verified on desktop project');
 
-    await page.route('**/api/contact/**', async (route) => {
+    await page.route('**/api/contact**', async (route) => {
       await route.fulfill({
         status: 503,
         contentType: 'application/json',
@@ -102,7 +102,7 @@ test.describe('US-09 Production Observability, API Reliability & Error Handling'
       });
     });
 
-    await page.goto('/contact/');
+    await page.goto('/contact');
     await page.getByLabel(/Full Name/).fill('Suhas Patil');
     await page.getByLabel(/Email Address/).fill('suhas@example.com');
     await page.getByLabel(/Phone Number/).fill('+91 98230 55443');

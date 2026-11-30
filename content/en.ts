@@ -19,11 +19,11 @@ export const en: SiteContent = {
     whatsappAriaLabel: 'WhatsApp Shirsath & Associates',
   },
   navigation: [
-    { id: 'about', label: 'About', href: '/about/' },
-    { id: 'advocates', label: 'Advocates', href: '/advocates/' },
-    { id: 'practice', label: 'Practices', href: '/practice/' },
-    { id: 'office', label: 'Office', href: '/office/' },
-    { id: 'contact', label: 'Contact', href: '/contact/' },
+    { id: 'about', label: 'About', href: '/about' },
+    { id: 'advocates', label: 'Advocates', href: '/advocates' },
+    { id: 'practice', label: 'Practices', href: '/practice' },
+    { id: 'office', label: 'Office', href: '/office' },
+    { id: 'contact', label: 'Contact', href: '/contact' },
   ],
   footer: {
     organizationName: 'Shirsath & Associates',

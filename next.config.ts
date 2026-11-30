@@ -33,7 +33,7 @@ const cspDirectives = [
 ];
 
 const nextConfig: NextConfig = {
-  trailingSlash: true,
+  trailingSlash: false,
   skipTrailingSlashRedirect: true,
   skipProxyUrlNormalize: true,
   poweredByHeader: false,

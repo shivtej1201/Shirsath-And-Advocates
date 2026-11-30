@@ -11,14 +11,14 @@ const ACK_STORAGE_KEY = 'shirsath_disclaimer_ack_v1';
 
 const DUMMY_ADVOCATE_SLUGS = ['john', 'sunny', 'shiva', 'modi'];
 const ACTIVE_DISTRICT_ROUTES = [
-  '/areas-served/dhule/',
-  '/areas-served/nashik/',
-  '/areas-served/pune/',
-  '/areas-served/nandurbar/',
-  '/mr/areas-served/dhule/',
-  '/mr/areas-served/nashik/',
-  '/mr/areas-served/pune/',
-  '/mr/areas-served/nandurbar/',
+  '/areas-served/dhule',
+  '/areas-served/nashik',
+  '/areas-served/pune',
+  '/areas-served/nandurbar',
+  '/mr/areas-served/dhule',
+  '/mr/areas-served/nashik',
+  '/mr/areas-served/pune',
+  '/mr/areas-served/nandurbar',
 ];
 const DISTRICT_ADVOCATES = {
   dhule: { en: 'Adv. Chandan D. Shirsath', mr: 'अ‍ॅड. चंदन डी. शिरसाठ' },
@@ -67,8 +67,8 @@ function normalizePath(rawPath) {
   let p = rawPath.split('#')[0].split('?')[0];
   if (!p.startsWith('/')) p = `/${p}`;
   p = p.replace(/\/{2,}/g, '/') || '/';
-  if (p !== '/' && !p.endsWith('/') && !/\.[a-z0-9]{1,8}$/i.test(p)) {
-    p = `${p}/`;
+  if (p !== '/' && p.endsWith('/')) {
+    p = p.replace(/\/+$/, '') || '/';
   }
   return p;
 }
@@ -99,8 +99,8 @@ async function main() {
         location: locSlug,
         expectedIndexable,
         approvalStatus: expectedIndexable ? 'verified' : 'pending_verification',
-        enUrl: `/areas-served/${dist.slug}/${locSlug}/`,
-        mrUrl: `/mr/areas-served/${dist.slug}/${locSlug}/`,
+        enUrl: `/areas-served/${dist.slug}/${locSlug}`,
+        mrUrl: `/mr/areas-served/${dist.slug}/${locSlug}`,
       });
     }
   }
@@ -151,8 +151,8 @@ async function main() {
     }
 
     const hubRoutesToDiscover = [
-      '/areas/',
-      '/mr/areas/',
+      '/areas',
+      '/mr/areas',
       ...ACTIVE_DISTRICT_ROUTES,
     ];
     for (const hubRoute of hubRoutesToDiscover) {
@@ -399,7 +399,7 @@ async function main() {
     }
 
     for (const dummy of DUMMY_ADVOCATE_SLUGS) {
-      for (const routePath of [`/advocates/${dummy}/`, `/mr/advocates/${dummy}/`]) {
+      for (const routePath of [`/advocates/${dummy}`, `/mr/advocates/${dummy}`]) {
         const res = await page.goto(`${BASE_URL}${routePath}`, { waitUntil: 'domcontentloaded' });
         const robots =
           (await page.locator('meta[name="robots"]').first().getAttribute('content')) || '';
@@ -409,7 +409,7 @@ async function main() {
       }
     }
 
-    const badRes = await page.goto(`${BASE_URL}/areas-served/nashik/invalid-taluka/`, {
+    const badRes = await page.goto(`${BASE_URL}/areas-served/nashik/invalid-taluka`, {
       waitUntil: 'domcontentloaded',
     });
     if ((badRes?.status() ?? 0) !== 404) {

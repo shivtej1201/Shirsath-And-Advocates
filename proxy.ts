@@ -12,33 +12,33 @@ function applyRobotsHeader(response: NextResponse): NextResponse {
 }
 
 function resolveCanonicalRedirectTarget(normalizedPathname: string): string {
-  if (normalizedPathname === '/advocate/' || normalizedPathname === '/advocates/chandan-shirsath/') {
-    return '/advocates/chandan-d-shirsath/';
+  if (normalizedPathname === '/advocate' || normalizedPathname === '/advocates/chandan-shirsath') {
+    return '/advocates/chandan-d-shirsath';
   }
   if (
-    normalizedPathname === '/mr/advocate/' ||
-    normalizedPathname === '/mr/advocates/chandan-shirsath/'
+    normalizedPathname === '/mr/advocate' ||
+    normalizedPathname === '/mr/advocates/chandan-shirsath'
   ) {
-    return '/mr/advocates/chandan-d-shirsath/';
+    return '/mr/advocates/chandan-d-shirsath';
   }
-  if (normalizedPathname === '/areas-served/') {
-    return '/areas/';
+  if (normalizedPathname === '/areas-served') {
+    return '/areas';
   }
-  if (normalizedPathname === '/mr/areas-served/') {
-    return '/mr/areas/';
+  if (normalizedPathname === '/mr/areas-served') {
+    return '/mr/areas';
   }
-  if (normalizedPathname === '/areas-served/pune/pune-city/') {
-    return '/areas-served/pune/pune/';
+  if (normalizedPathname === '/areas-served/pune/pune-city') {
+    return '/areas-served/pune/pune';
   }
-  if (normalizedPathname === '/mr/areas-served/pune/pune-city/') {
-    return '/mr/areas-served/pune/pune/';
+  if (normalizedPathname === '/mr/areas-served/pune/pune-city') {
+    return '/mr/areas-served/pune/pune';
   }
   const practicePuneCityMatch = normalizedPathname.match(
-    /^(\/mr)?\/practice\/([^/]+)\/pune-city\/$/
+    /^(\/mr)?\/practice\/([^/]+)\/pune-city$/
   );
   if (practicePuneCityMatch && VALID_PRACTICE_SLUGS.has(practicePuneCityMatch[2])) {
     const localePrefix = practicePuneCityMatch[1] ?? '';
-    return `${localePrefix}/practice/${practicePuneCityMatch[2]}/pune/`;
+    return `${localePrefix}/practice/${practicePuneCityMatch[2]}/pune`;
   }
   return normalizedPathname;
 }
@@ -48,20 +48,20 @@ export function proxy(request: NextRequest) {
   const normalizedPathname = normalizeRequestPathname(pathname);
   const canonicalPathname = resolveCanonicalRedirectTarget(normalizedPathname);
 
-  // Single-hop canonical redirect for uppercase, duplicate slashes, missing trailing slash, legacy /en/*, and /advocate/ -> /advocates/chandan-shirsath/
+  // Single-hop canonical redirect for uppercase, duplicate slashes, trailing slashes, legacy /en/*, and legacy slug redirects
   if (canonicalPathname !== pathname) {
     const redirectUrl = new URL(`${canonicalPathname}${search}`, request.url);
     return applyRobotsHeader(NextResponse.redirect(redirectUrl, 308));
   }
 
-  // Marathi routes serve natively under /mr/*
-  if (normalizedPathname === '/mr/' || normalizedPathname.startsWith('/mr/')) {
+  // Marathi routes serve natively under /mr and /mr/*
+  if (normalizedPathname === '/mr' || normalizedPathname.startsWith('/mr/')) {
     return applyRobotsHeader(NextResponse.next());
   }
 
-  // Internally rewrite root/unprefixed English requests to /[locale=en]/...
+  // Internally rewrite root/unprefixed English requests to /[locale=en]...
   const rewriteUrl = request.nextUrl.clone();
-  rewriteUrl.pathname = normalizedPathname === '/' ? '/en/' : `/en${normalizedPathname}`;
+  rewriteUrl.pathname = normalizedPathname === '/' ? '/en' : `/en${normalizedPathname}`;
   return applyRobotsHeader(NextResponse.rewrite(rewriteUrl));
 }
 

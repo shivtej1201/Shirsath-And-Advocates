@@ -23,7 +23,7 @@ test.describe('US-07 GEO / Entity / Knowledge-Graph JSON-LD Verification', () =>
     };
 
     const enNodes = await extractNodes('/');
-    const mrNodes = await extractNodes('/mr/');
+    const mrNodes = await extractNodes('/mr');
 
     const enSite = enNodes.find((n) => n['@type'] === 'WebSite');
     const mrSite = mrNodes.find((n) => n['@type'] === 'WebSite');
@@ -65,9 +65,9 @@ test.describe('US-07 GEO / Entity / Knowledge-Graph JSON-LD Verification', () =>
     test.skip(isMobile, 'Desktop per-route semantic graph verification');
 
     for (const advPath of [
-      '/advocates/chandan-d-shirsath/',
-      '/advocates/himanshu-sonawane/',
-      '/advocates/yugandhara-gadage/',
+      '/advocates/chandan-d-shirsath',
+      '/advocates/himanshu-sonawane',
+      '/advocates/yugandhara-gadage',
     ]) {
       await page.goto(advPath);
       const advNodes = (
@@ -79,16 +79,16 @@ test.describe('US-07 GEO / Entity / Knowledge-Graph JSON-LD Verification', () =>
       expect(advPerson).not.toHaveProperty('hasCredential');
     }
 
-    await page.goto('/contact/');
+    await page.goto('/contact');
     const contactNodes = (
       await page.locator('script[type="application/ld+json"]').allTextContents()
     ).flatMap((r) => JSON.parse(r));
     const contactPoint = contactNodes.find((n: Record<string, unknown>) => n['@type'] === 'ContactPoint');
-    expect(contactPoint?.url).toContain('/contact/');
+    expect(contactPoint?.url).toMatch(/\/contact$/);
     expect(contactPoint?.telephone).toBe('7887512383');
     expect(JSON.stringify(contactNodes)).not.toMatch(/"email"|"sameAs"/i);
 
-    await page.goto('/areas-served/pune/');
+    await page.goto('/areas-served/pune');
     const puneText = (
       await page.locator('script[type="application/ld+json"]').allTextContents()
     ).join(' ');
@@ -97,7 +97,7 @@ test.describe('US-07 GEO / Entity / Knowledge-Graph JSON-LD Verification', () =>
     expect(puneText).toContain('Adv. Yugandhara Gadage');
     expect(puneText).not.toContain('Adv. Himanshu Sonawane');
 
-    await page.goto('/areas-served/nashik/');
+    await page.goto('/areas-served/nashik');
     const nashikText = (
       await page.locator('script[type="application/ld+json"]').allTextContents()
     ).join(' ');

@@ -66,7 +66,7 @@ export default function GlobalNotFound() {
                 EN
               </Link>
               <Link
-                href="/mr/"
+                href="/mr"
                 hrefLang="mr-IN"
                 lang="mr"
                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 underline decoration-gold underline-offset-4"
@@ -104,7 +104,7 @@ export default function GlobalNotFound() {
                 {en.notFound.homeLabel}
               </Link>
               <Link
-                href="/mr/"
+                href="/mr"
                 className="inline-flex min-h-[44px] items-center border border-charcoal/30 px-6 py-2.5 font-sans text-sm font-medium text-charcoal transition-colors hover:border-charcoal"
               >
                 {mr.notFound.homeLabel}
