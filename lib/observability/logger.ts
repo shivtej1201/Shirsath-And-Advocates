@@ -21,9 +21,11 @@ export interface LogEntry {
 const REDACTED = '[REDACTED]';
 
 const SENSITIVE_KEY_PATTERN =
-  /^(?:name|email|phone|subject|message|password|token|secret|api[-_]?key|authorization|cookie|cookies|ip|clientip|stack|rawbody|replyto|to|from|resend[-_]?api[-_]?key|contact[-_]?email|contact[-_]?from[-_]?email)$/i;
+  /^(?:name|email|phone|subject|message|password|token|secret|api[-_]?key|authorization|cookie|cookies|ip|clientip|user[-_]?agent|stack|rawbody|replyto|to|from|resend[-_]?api[-_]?key|contact[-_]?email|contact[-_]?from[-_]?email|supabase[-_]?service[-_]?role[-_]?key|supabase[-_]?anon[-_]?key|service[-_]?role[-_]?key)$/i;
 
 const RESEND_KEY_PATTERN = /\bre_[A-Za-z0-9_]{8,}\b/g;
+const SUPABASE_SECRET_PATTERN = /\bsb_secret_[A-Za-z0-9_-]{8,}\b/g;
+const JWT_PATTERN = /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/g;
 const EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const PHONE_PATTERN = /\+?\d[\d\s()-]{6,}\d/g;
 const BEARER_PATTERN = /\bBearer\s+[A-Za-z0-9._-]+/gi;
@@ -40,6 +42,8 @@ export function getDeploymentMeta(): { environment: string; commit?: string } {
 export function redactSensitiveString(input: string): string {
   return input
     .replace(RESEND_KEY_PATTERN, REDACTED)
+    .replace(SUPABASE_SECRET_PATTERN, REDACTED)
+    .replace(JWT_PATTERN, REDACTED)
     .replace(BEARER_PATTERN, `Bearer ${REDACTED}`)
     .replace(EMAIL_PATTERN, REDACTED)
     .replace(PHONE_PATTERN, REDACTED);

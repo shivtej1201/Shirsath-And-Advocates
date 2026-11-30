@@ -10,7 +10,49 @@ interface RateLimitEntry {
 
 const DEFAULT_WINDOW_MS = 10 * 60 * 1000;
 const DEFAULT_MAX_REQUESTS = 5;
+const MIN_WINDOW_MS = 10_000;
+const MAX_WINDOW_MS = 24 * 60 * 60 * 1000;
+const MIN_MAX_REQUESTS = 1;
+const MAX_ALLOWED_REQUESTS = 1000;
 const MAX_RATE_LIMIT_KEYS = 2000;
+
+function parseBoundedIntEnv(
+  raw: string | undefined,
+  fallback: number,
+  min: number,
+  max: number
+): number {
+  const trimmed = raw?.trim();
+  if (!trimmed || !/^\d+$/.test(trimmed)) {
+    return fallback;
+  }
+  const parsed = Number.parseInt(trimmed, 10);
+  if (!Number.isSafeInteger(parsed) || parsed < min || parsed > max) {
+    return fallback;
+  }
+  return parsed;
+}
+
+/**
+ * Resolves server-side rate-limit thresholds from optional environment overrides
+ * (`CONTACT_RATE_LIMIT_WINDOW_MS`, `CONTACT_RATE_LIMIT_MAX`) within safe bounds.
+ */
+export function getRateLimitConfig(): { windowMs: number; maxRequests: number } {
+  return {
+    windowMs: parseBoundedIntEnv(
+      process.env.CONTACT_RATE_LIMIT_WINDOW_MS,
+      DEFAULT_WINDOW_MS,
+      MIN_WINDOW_MS,
+      MAX_WINDOW_MS
+    ),
+    maxRequests: parseBoundedIntEnv(
+      process.env.CONTACT_RATE_LIMIT_MAX,
+      DEFAULT_MAX_REQUESTS,
+      MIN_MAX_REQUESTS,
+      MAX_ALLOWED_REQUESTS
+    ),
+  };
+}
 
 /**
  * Best-effort per-instance in-memory rate-limit bucket store.
@@ -38,8 +80,9 @@ export function checkRateLimit(
   identifier: string,
   options?: { windowMs?: number; maxRequests?: number; now?: number }
 ): RateLimitResult {
-  const windowMs = options?.windowMs ?? DEFAULT_WINDOW_MS;
-  const maxRequests = options?.maxRequests ?? DEFAULT_MAX_REQUESTS;
+  const defaults = getRateLimitConfig();
+  const windowMs = options?.windowMs ?? defaults.windowMs;
+  const maxRequests = options?.maxRequests ?? defaults.maxRequests;
   const now = options?.now ?? Date.now();
   const windowStart = now - windowMs;
 
