@@ -327,4 +327,23 @@ describe('Phase 4 API Security, Rate Limiting, Privacy & Header Hardening', () =
     expect(sql).toContain("SET search_path = ''");
     expect(sql).toContain('SECURITY INVOKER');
   });
+
+  it('keeps SSR and browser Supabase helpers isolated from service-role credentials and public route redirects', () => {
+    const browserClientSource = fs.readFileSync(
+      path.join(process.cwd(), 'lib', 'supabase', 'client.ts'),
+      'utf8'
+    );
+    const middlewareSource = fs.readFileSync(
+      path.join(process.cwd(), 'lib', 'supabase', 'middleware.ts'),
+      'utf8'
+    );
+
+    expect(browserClientSource).toContain('createBrowserClient');
+    expect(browserClientSource).toContain('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY');
+    expect(browserClientSource).not.toContain('SUPABASE_SERVICE_ROLE_KEY');
+
+    expect(middlewareSource).toContain('createServerClient');
+    expect(middlewareSource).not.toContain('SUPABASE_SERVICE_ROLE_KEY');
+    expect(middlewareSource).not.toContain('/auth/login');
+  });
 });
