@@ -157,3 +157,115 @@ html[lang='mr-IN'] [class*='tracking-']:not(.brand-mark) {
   height: 1px;
   background-color: rgba(176, 141, 87, 0.65);
 }
+
+.hero-emblem-visual {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: #121212;
+  background-repeat: no-repeat;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(18, 18, 18, 0.85) 0%,
+      rgba(18, 18, 18, 0.14) 18%,
+      rgba(18, 18, 18, 0.14) 82%,
+      rgba(18, 18, 18, 0.86) 100%
+    ),
+    linear-gradient(
+      180deg,
+      #121212 0px,
+      rgba(18, 18, 18, 0.12) 28px,
+      rgba(18, 18, 18, 0.18) 118px,
+      rgba(18, 18, 18, 0.92) 156px,
+      #121212 184px,
+      #121212 100%
+    ),
+    url('/images/hero-emblem-bg.webp');
+  background-position: 0 0, 0 0, 52% 8px;
+  background-size: 100% 100%, 100% 100%, clamp(268px, 82vw, 356px) auto;
+}
+
+@media (min-width: 640px) {
+  .hero-emblem-visual {
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(18, 18, 18, 0.86) 0%,
+        rgba(18, 18, 18, 0.12) 24%,
+        rgba(18, 18, 18, 0.12) 76%,
+        rgba(18, 18, 18, 0.88) 100%
+      ),
+      linear-gradient(
+        180deg,
+        #121212 0px,
+        rgba(18, 18, 18, 0.1) 30px,
+        rgba(18, 18, 18, 0.16) 140px,
+        rgba(18, 18, 18, 0.92) 180px,
+        #121212 212px,
+        #121212 100%
+      ),
+      url('/images/hero-emblem-bg.webp');
+    background-position: 0 0, 0 0, 52% 10px;
+    background-size: 100% 100%, 100% 100%, 380px auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-emblem-visual {
+    left: auto;
+    width: 60%;
+    max-width: 560px;
+    background-image:
+      linear-gradient(
+        90deg,
+        #121212 0%,
+        rgba(18, 18, 18, 0.88) 22%,
+        rgba(18, 18, 18, 0.22) 48%,
+        rgba(18, 18, 18, 0.18) 84%,
+        #121212 100%
+      ),
+      linear-gradient(
+        180deg,
+        #121212 0%,
+        rgba(18, 18, 18, 0.1) 12%,
+        rgba(18, 18, 18, 0.08) 42%,
+        rgba(18, 18, 18, 0.92) 56%,
+        #121212 67%
+      ),
+      url('/images/hero-emblem-bg.webp');
+    background-position: 0 0, 0 0, 56% 12%;
+    background-size: 100% 100%, 100% 100%, 106% auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-emblem-visual {
+    width: 58%;
+    max-width: 900px;
+    right: max(0px, calc((100vw - 1680px) / 2));
+    background-image:
+      linear-gradient(
+        90deg,
+        #121212 0%,
+        rgba(18, 18, 18, 0.86) 18%,
+        rgba(18, 18, 18, 0.2) 40%,
+        rgba(18, 18, 18, 0.08) 72%,
+        rgba(18, 18, 18, 0.58) 90%,
+        #121212 100%
+      ),
+      linear-gradient(
+        180deg,
+        #121212 0%,
+        rgba(18, 18, 18, 0.08) 10%,
+        rgba(18, 18, 18, 0.06) 44%,
+        rgba(18, 18, 18, 0.92) 60%,
+        #121212 70%
+      ),
+      url('/images/hero-emblem-bg.webp');
+    background-position: 0 0, 0 0, 54% 8%;
+    background-size: 100% 100%, 100% 100%, min(100%, 760px) auto;
+  }
+}

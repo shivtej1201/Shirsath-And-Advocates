@@ -10,78 +10,53 @@ interface HeroProps {
 }
 
 export function Hero({ content }: HeroProps) {
-  const { locale, home, brand, team } = content;
+  const { locale, home } = content;
 
   return (
-    <section className="relative overflow-hidden border-b border-gold/25 bg-charcoal text-ivory">
+    <section className="relative flex min-h-[620px] items-end overflow-hidden border-b border-gold/25 bg-[#121212] text-ivory md:min-h-[600px] md:items-center lg:min-h-[680px]">
+      <div aria-hidden="true" className="hero-emblem-visual pointer-events-none" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent"
       />
-      <Container>
-        <div className="grid gap-12 py-16 sm:py-22 lg:grid-cols-12 lg:items-end lg:py-28">
-          <div className="lg:col-span-8">
-            <p className="hero-rise font-sans text-xs font-medium uppercase tracking-[0.26em] text-gold">
-              {home.eyebrow}
-            </p>
-            <h1 className="hero-rise hero-rise-delay-1 mt-5 font-serif text-3xl font-medium leading-[1.08] tracking-tight text-ivory sm:text-5xl lg:text-[4.5rem]">
-              {home.title}
-            </h1>
-            <p className="hero-rise hero-rise-delay-2 mt-4 font-serif text-2xl font-normal text-ivory/92 sm:text-3xl">
-              {home.subtitle}
-            </p>
-            <p className="hero-rise hero-rise-delay-3 mt-3 font-sans text-xs uppercase tracking-[0.2em] text-ivory/80">
-              {home.serviceScopeLabel}
-            </p>
-            <p className="hero-rise hero-rise-delay-3 mt-2 font-sans text-xs leading-relaxed text-gold">
-              {content.practice.areas.map((area) => area.title).join(' · ')}
-            </p>
-            <div aria-hidden="true" className="hero-rule-reveal mt-7 h-px w-20 bg-gold/80" />
-            <p className="mt-7 max-w-[60ch] font-sans text-base leading-[1.72] text-ivory/82 sm:text-lg">
-              {home.factualDescription}
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <LinkButton href={localizedPath(locale, 'advocates')} variant="light">
-                {home.primaryCta}
-                <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </LinkButton>
-              <Link
-                href={localizedPath(locale, 'practice')}
-                className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-ivory/90 underline decoration-gold/75 underline-offset-8 transition-colors hover:text-ivory hover:decoration-gold"
-              >
-                {home.secondaryCta}
-                <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </Link>
-            </div>
+      <Container className="relative z-10 w-full">
+        <div className="pt-[168px] pb-11 min-[380px]:pt-[182px] sm:pt-[204px] sm:pb-14 md:max-w-[24.5rem] md:py-18 lg:max-w-[36rem] lg:py-20 xl:max-w-[41rem]">
+          <p className="hero-rise font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-gold sm:text-xs sm:tracking-[0.26em]">
+            {home.eyebrow}
+          </p>
+          <h1 className="hero-rise hero-rise-delay-1 mt-3 font-serif text-[clamp(2.125rem,5.2vw,4.5rem)] font-medium leading-[1.06] tracking-tight text-ivory sm:mt-4">
+            {home.title}
+          </h1>
+          <p className="hero-rise hero-rise-delay-2 mt-2.5 font-serif text-[clamp(1.2rem,2.4vw,1.875rem)] font-normal text-ivory/95 sm:mt-3.5">
+            {home.subtitle}
+          </p>
+          <p className="hero-rise hero-rise-delay-3 mt-2.5 font-sans text-[11px] leading-relaxed uppercase tracking-[0.16em] text-ivory/85 sm:mt-3 sm:text-xs sm:tracking-[0.2em]">
+            {home.serviceScopeLabel}
+          </p>
+          <p className="hero-rise hero-rise-delay-3 mt-2 font-sans text-xs leading-relaxed text-gold">
+            {content.practice.areas.map((area) => area.title).join(' · ')}
+          </p>
+          <div aria-hidden="true" className="hero-rule-reveal mt-5 h-px w-20 bg-gold/80 sm:mt-6" />
+          <p className="mt-5 max-w-[56ch] font-sans text-[15px] leading-[1.68] text-ivory/90 sm:mt-6 sm:text-lg sm:leading-[1.72]">
+            {home.factualDescription}
+          </p>
+          <div className="mt-7 flex flex-col items-start gap-3.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7 sm:gap-y-4">
+            <LinkButton
+              href={localizedPath(locale, 'advocates')}
+              variant="light"
+              className="w-full sm:w-auto"
+            >
+              {home.primaryCta}
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </LinkButton>
+            <Link
+              href={localizedPath(locale, 'practice')}
+              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-ivory/95 underline decoration-gold/80 underline-offset-8 transition-colors hover:text-ivory hover:decoration-gold"
+            >
+              {home.secondaryCta}
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
           </div>
-
-          <aside className="border-l border-gold/40 pl-6 sm:pl-7 lg:col-span-4">
-            <dl className="space-y-5 font-sans">
-              <div>
-                <dt
-                  lang="en"
-                  className="brand-mark text-[11px] uppercase tracking-[0.22em] text-gold"
-                >
-                  {brand.shortMark}
-                </dt>
-                <dd className="mt-1 font-serif text-xl text-ivory">{brand.name}</dd>
-              </div>
-              <div className="border-t border-ivory/12 pt-5">
-                <dt className="text-[11px] uppercase tracking-[0.22em] text-ivory/75">
-                  {team.eyebrow}
-                </dt>
-                <dd className="mt-1 text-sm text-ivory/95">
-                  {home.teamHeading}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[11px] uppercase tracking-[0.22em] text-ivory/75">
-                  {content.breadcrumbs.areas}
-                </dt>
-                <dd className="mt-1 text-sm text-ivory/95">{home.serviceScopeLabel}</dd>
-              </div>
-            </dl>
-          </aside>
         </div>
       </Container>
     </section>
