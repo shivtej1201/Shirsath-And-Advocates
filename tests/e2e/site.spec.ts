@@ -286,6 +286,8 @@ test.describe('Shirsath & Associates E2E Flows', () => {
         contentType: 'application/json',
         body: JSON.stringify({
           ok: true,
+          success: true,
+          reference: 'ENQ-2026-000123',
           message: 'Your enquiry has been received.',
         }),
       });
@@ -302,6 +304,16 @@ test.describe('Shirsath & Associates E2E Flows', () => {
     await page.getByRole('button', { name: 'Submit Enquiry' }).click();
 
     await expect(page.getByRole('heading', { name: 'Enquiry Received' })).toBeVisible();
+    await expect(page.getByTestId('enquiry-reference')).toContainText('ENQ-2026-000123');
+
+    const pushedEvents = await page.evaluate(
+      () => (window as Window & { dataLayer?: Array<Record<string, unknown>> }).dataLayer ?? []
+    );
+    const serializedDataLayer = JSON.stringify(pushedEvents);
+    expect(serializedDataLayer).toContain('email_success');
+    expect(serializedDataLayer).not.toContain('Suhas Patil');
+    expect(serializedDataLayer).not.toContain('suhas.patil@example.com');
+    expect(serializedDataLayer).not.toContain('98230');
   });
 
   test('Test 7: Legacy /en/, URL normalization redirects cleanly in 1 hop, and custom 404 renders noindex without canonical', async ({

@@ -1,8 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  buildOfficeEmailSubject,
+  buildVisitorAcknowledgementSubject,
+  dispatchTrackedContactEmails,
   EmailConfigurationError,
   EmailDeliveryError,
   EmailTimeoutError,
+  isValidResendSenderAddress,
   renderContactEmailHtml,
   sendContactEmails,
 } from '@/lib/email';
@@ -38,18 +42,28 @@ describe('Contact email templates and delivery', () => {
         honeypot: '',
         locale: 'en',
       },
-      '2026-11-26T15:30:00.000Z'
+      '2026-11-26T15:30:00.000Z',
+      {
+        referenceNo: 'ENQ-2026-000123',
+        purpose: 'General office query',
+        consentEventId: 'consent_uuid_1',
+      }
     );
 
-    expect(adminHtml).toContain('New website enquiry');
+    expect(adminHtml).toContain('New Website Enquiry');
+    expect(adminHtml).toContain('ENQ-2026-000123');
+    expect(adminHtml).toContain('consent_uuid_1');
     expect(adminHtml).toContain('Asha Kulkarni');
     expect(adminHtml).toContain('2026-11-26T15:30:00.000Z');
     expect(adminHtml).not.toContain('<script>bad()</script>');
 
+    expect(acknowledgementHtml).toContain('Shirsath &amp; Associates');
     expect(acknowledgementHtml).toContain(
-      'Thank you for contacting Shirsath &amp; Associates.'
+      'Your enquiry has been successfully submitted and has been received by our office.'
     );
-    expect(acknowledgementHtml).toContain('Your message has been received.');
+    expect(acknowledgementHtml).toContain('ENQ-2026-000123');
+    expect(acknowledgementHtml).toContain('General office query');
+    expect(acknowledgementHtml).toContain('does not establish an advocate-client relationship');
   });
 
   it('renders Marathi acknowledgement when preferredLanguage is mr', async () => {
@@ -65,11 +79,18 @@ describe('Contact email templates and delivery', () => {
         honeypot: '',
         locale: 'mr',
       },
-      '2026-11-26T15:30:00.000Z'
+      '2026-11-26T15:30:00.000Z',
+      {
+        referenceNo: 'ENQ-2026-000124',
+        purpose: 'General Website Enquiry',
+      }
     );
 
     expect(acknowledgementHtml).toContain('शिरसाठ अँड असोसिएट्स');
-    expect(acknowledgementHtml).toContain('आपला संदेश प्राप्त झाला आहे.');
+    expect(acknowledgementHtml).toContain(
+      'आपली चौकशी यशस्वीरित्या सादर झाली असून ती आमच्या कार्यालयास प्राप्त झाली आहे.'
+    );
+    expect(acknowledgementHtml).toContain('ENQ-2026-000124');
   });
 
   it('dispatches admin notification with replyTo and visitor acknowledgement via Resend', async () => {
@@ -158,5 +179,61 @@ describe('Contact email templates and delivery', () => {
         { timeoutMs: 25 }
       )
     ).rejects.toBeInstanceOf(EmailTimeoutError);
+  });
+
+  it('rejects unverified freemail sender addresses and allows verified domain or Resend sandbox senders', () => {
+    expect(isValidResendSenderAddress('sonawaneshivtej12@gmail.com')).toBe(false);
+    expect(isValidResendSenderAddress('Shirsath <user@gmail.com>')).toBe(false);
+    expect(isValidResendSenderAddress('office@yahoo.com')).toBe(false);
+    expect(
+      isValidResendSenderAddress('Shirsath & Associates <no-reply@shirsathassociates.in>')
+    ).toBe(true);
+    expect(
+      isValidResendSenderAddress('Shirsath & Associates <onboarding@resend.dev>')
+    ).toBe(true);
+    expect(buildOfficeEmailSubject('ENQ-2026-000123')).toBe(
+      'New Website Enquiry — ENQ-2026-000123'
+    );
+    expect(buildVisitorAcknowledgementSubject('en')).toBe(
+      'Acknowledgement of your enquiry — Shirsath & Associates'
+    );
+  });
+
+  it('tracks office and visitor acknowledgement delivery statuses independently', async () => {
+    process.env.RESEND_API_KEY = 're_test_key';
+    process.env.CONTACT_EMAIL = 'office@example.in';
+    process.env.CONTACT_FROM_EMAIL = 'Shirsath & Associates <no-reply@example.in>';
+
+    sendMock
+      .mockResolvedValueOnce({ data: { id: 'office_msg_1' }, error: null })
+      .mockResolvedValueOnce({ data: null, error: { message: 'visitor mailbox rejected' } });
+
+    const partialResult = await dispatchTrackedContactEmails({
+      payload: {
+        name: 'Ramesh Deshmukh',
+        email: 'visitor@example.com',
+        phone: '+91 98230 12345',
+        subject: 'Civil enquiry',
+        preferredLanguage: 'en',
+        message: 'Checking general office consultation procedure.',
+        consent: true,
+        honeypot: '',
+        locale: 'en',
+      },
+      referenceNo: 'ENQ-2026-000045',
+      purpose: 'Civil enquiry',
+      submittedAt: '2026-12-01T00:00:00.000Z',
+      consentEventId: 'consent_1',
+    });
+
+    expect(partialResult.officeEmail).toMatchObject({
+      status: 'SENT',
+      messageId: 'office_msg_1',
+    });
+    expect(partialResult.clientEmail).toEqual({
+      status: 'FAILED',
+      errorCode: 'DELIVERY_UNAVAILABLE',
+    });
+    expect(sendMock.mock.calls[0][0].subject).toBe('New Website Enquiry — ENQ-2026-000045');
   });
 });

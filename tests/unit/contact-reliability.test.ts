@@ -1,20 +1,44 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import {
-  EmailConfigurationError,
-  EmailDeliveryError,
-  EmailTimeoutError,
-} from '@/lib/email';
 import { ERROR_CODES } from '@/lib/observability/errors';
 import { checkRateLimit, resetRateLimitStore } from '@/lib/rate-limit';
+import {
+  SupabaseConfigurationError,
+  SupabasePersistenceError,
+} from '@/lib/supabase/server';
 
-const sendContactEmailsMock = vi.fn();
+const isSupabaseConfiguredMock = vi.fn(() => true);
+const persistEnquiryWithConsentMock = vi.fn();
+const recordEnquiryEmailDeliveryStatusMock = vi.fn();
+const dispatchTrackedContactEmailsMock = vi.fn();
+
+vi.mock('@/lib/supabase/server', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/supabase/server')>();
+  return {
+    ...actual,
+    isSupabaseConfigured: () => isSupabaseConfiguredMock(),
+  };
+});
+
+vi.mock('@/lib/supabase/enquiries', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/supabase/enquiries')>();
+  return {
+    ...actual,
+    persistEnquiryWithConsent: (
+      ...args: Parameters<typeof actual.persistEnquiryWithConsent>
+    ) => persistEnquiryWithConsentMock(...args),
+    recordEnquiryEmailDeliveryStatus: (
+      ...args: Parameters<typeof actual.recordEnquiryEmailDeliveryStatus>
+    ) => recordEnquiryEmailDeliveryStatusMock(...args),
+  };
+});
 
 vi.mock('@/lib/email', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/lib/email')>();
   return {
     ...actual,
-    sendContactEmails: (...args: Parameters<typeof actual.sendContactEmails>) =>
-      sendContactEmailsMock(...args),
+    dispatchTrackedContactEmails: (
+      ...args: Parameters<typeof actual.dispatchTrackedContactEmails>
+    ) => dispatchTrackedContactEmailsMock(...args),
   };
 });
 
@@ -35,10 +59,23 @@ const validPayload = {
 describe('US-09 Contact API reliability, content-type, origin, timeout, and rate limits', () => {
   beforeEach(() => {
     resetRateLimitStore();
-    sendContactEmailsMock.mockReset();
-    sendContactEmailsMock.mockResolvedValue({
-      adminId: 'msg_1',
-      acknowledgementId: 'msg_2',
+    isSupabaseConfiguredMock.mockReset();
+    isSupabaseConfiguredMock.mockReturnValue(true);
+    persistEnquiryWithConsentMock.mockReset();
+    persistEnquiryWithConsentMock.mockResolvedValue({
+      clientId: 'client_1',
+      enquiryId: 'enquiry_1',
+      referenceNo: 'ENQ-2026-000001',
+      consentEventId: 'consent_1',
+      submittedAt: '2026-12-01T00:00:00.000Z',
+      deduplicated: false,
+    });
+    recordEnquiryEmailDeliveryStatusMock.mockReset();
+    recordEnquiryEmailDeliveryStatusMock.mockResolvedValue({ status: 'COMPLETED' });
+    dispatchTrackedContactEmailsMock.mockReset();
+    dispatchTrackedContactEmailsMock.mockResolvedValue({
+      officeEmail: { status: 'SENT', messageId: 'msg_1', sentAt: '2026-12-01T00:00:01.000Z' },
+      clientEmail: { status: 'SENT', messageId: 'msg_2', sentAt: '2026-12-01T00:00:02.000Z' },
     });
   });
 
@@ -61,7 +98,8 @@ describe('US-09 Contact API reliability, content-type, origin, timeout, and rate
     expect(json.error).toBe(ERROR_CODES.UNSUPPORTED_MEDIA_TYPE);
     expect(json.requestId).toBeTruthy();
     expect(res.headers.get('x-request-id')).toBe(json.requestId);
-    expect(sendContactEmailsMock).not.toHaveBeenCalled();
+    expect(persistEnquiryWithConsentMock).not.toHaveBeenCalled();
+    expect(dispatchTrackedContactEmailsMock).not.toHaveBeenCalled();
   });
 
   it('blocks forged cross-origin browser requests with 403 FORBIDDEN_ORIGIN while allowing valid same-origin', async () => {
@@ -108,8 +146,8 @@ describe('US-09 Contact API reliability, content-type, origin, timeout, and rate
     expect((await headerOversized.json()).error).toBe(ERROR_CODES.PAYLOAD_TOO_LARGE);
   });
 
-  it('distinguishes configuration, timeout, delivery failure, and unexpected 500 errors without false success', async () => {
-    sendContactEmailsMock.mockRejectedValueOnce(new EmailConfigurationError());
+  it('distinguishes configuration, persistence failure, Resend degradation without DB loss, and unexpected 500 errors', async () => {
+    isSupabaseConfiguredMock.mockReturnValueOnce(false);
     const configRes = await POST(
       new Request('http://localhost:3000/api/contact/', {
         method: 'POST',
@@ -122,31 +160,44 @@ describe('US-09 Contact API reliability, content-type, origin, timeout, and rate
     expect(configJson.ok).toBe(false);
     expect(configJson.error).toBe(ERROR_CODES.CONFIGURATION_ERROR);
 
-    sendContactEmailsMock.mockRejectedValueOnce(new EmailTimeoutError());
-    const timeoutRes = await POST(
+    persistEnquiryWithConsentMock.mockRejectedValueOnce(new SupabaseConfigurationError());
+    const missingEnvRes = await POST(
       new Request('http://localhost:3000/api/contact/', {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.22' },
         body: JSON.stringify(validPayload),
       })
     );
-    const timeoutJson = await timeoutRes.json();
-    expect(timeoutRes.status).toBe(503);
-    expect(timeoutJson.error).toBe(ERROR_CODES.DELIVERY_TIMEOUT);
+    expect(missingEnvRes.status).toBe(503);
+    expect((await missingEnvRes.json()).error).toBe(ERROR_CODES.CONFIGURATION_ERROR);
 
-    sendContactEmailsMock.mockRejectedValueOnce(new EmailDeliveryError('Resend error'));
-    const failRes = await POST(
+    dispatchTrackedContactEmailsMock.mockResolvedValueOnce({
+      officeEmail: { status: 'FAILED', errorCode: ERROR_CODES.DELIVERY_TIMEOUT },
+      clientEmail: { status: 'FAILED', errorCode: ERROR_CODES.DELIVERY_TIMEOUT },
+    });
+    const degradedEmailRes = await POST(
       new Request('http://localhost:3000/api/contact/', {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.23' },
         body: JSON.stringify(validPayload),
       })
     );
-    const failJson = await failRes.json();
-    expect(failRes.status).toBe(503);
-    expect(failJson.error).toBe(ERROR_CODES.DELIVERY_UNAVAILABLE);
+    const degradedEmailJson = await degradedEmailRes.json();
+    expect(degradedEmailRes.status).toBe(200);
+    expect(degradedEmailJson.ok).toBe(true);
+    expect(degradedEmailJson.reference).toBe('ENQ-2026-000001');
+    expect(recordEnquiryEmailDeliveryStatusMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        enquiryId: 'enquiry_1',
+        officeEmailStatus: 'FAILED',
+        clientEmailStatus: 'FAILED',
+        officeEmailErrorCode: ERROR_CODES.DELIVERY_TIMEOUT,
+      })
+    );
 
-    sendContactEmailsMock.mockRejectedValueOnce(new Error('Unexpected crash details /app/internal'));
+    persistEnquiryWithConsentMock.mockRejectedValueOnce(
+      new SupabasePersistenceError('Unexpected crash details /app/internal')
+    );
     const crashRes = await POST(
       new Request('http://localhost:3000/api/contact/', {
         method: 'POST',
@@ -179,7 +230,7 @@ describe('US-09 Contact API reliability, content-type, origin, timeout, and rate
     expect(afterWindow.allowed).toBe(true);
   });
 
-  it('never leaks submitted message, phone, or email in application logs', async () => {
+  it('never leaks submitted message, phone, name, subject, or email in application logs', async () => {
     const logSpy = vi.spyOn(console, 'info').mockImplementation(() => {});
     const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
 
@@ -194,9 +245,12 @@ describe('US-09 Contact API reliability, content-type, origin, timeout, and rate
     const allLogs = [...logSpy.mock.calls.flat(), ...errSpy.mock.calls.flat()].join(' ');
     expect(allLogs).toContain('CONTACT_REQUEST_RECEIVED');
     expect(allLogs).toContain('CONTACT_DELIVERY_SUCCEEDED');
+    expect(allLogs).toContain('CONTACT_ENQUIRY_RECEIVED');
+    expect(allLogs).toContain('ENQ-2026-000001');
     expect(allLogs).not.toContain(validPayload.email);
     expect(allLogs).not.toContain(validPayload.phone);
     expect(allLogs).not.toContain(validPayload.message);
     expect(allLogs).not.toContain(validPayload.name);
+    expect(allLogs).not.toContain(validPayload.subject);
   });
 });

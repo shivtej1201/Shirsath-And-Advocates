@@ -1,11 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getSiteUrl, type Locale } from '@/lib/constants';
-import {
-  EmailConfigurationError,
-  EmailDeliveryError,
-  EmailTimeoutError,
-  sendContactEmails,
-} from '@/lib/email';
+import { dispatchTrackedContactEmails } from '@/lib/email';
 import {
   ERROR_CODES,
   OPERATIONAL_EVENTS,
@@ -15,9 +10,19 @@ import {
 import { logger } from '@/lib/observability/logger';
 import { REQUEST_ID_HEADER, resolveRequestId } from '@/lib/observability/request-id';
 import { checkRateLimit, extractClientIp } from '@/lib/rate-limit';
+import {
+  isSupabaseConfigured,
+  SupabaseConfigurationError,
+  SupabasePersistenceError,
+} from '@/lib/supabase/server';
+import {
+  persistEnquiryWithConsent,
+  recordEnquiryEmailDeliveryStatus,
+} from '@/lib/supabase/enquiries';
 import { isValidLocale } from '@/lib/utils';
 import {
   createContactSchema,
+  resolveEnquiryPurpose,
   sanitizeContactPayload,
 } from '@/lib/validation';
 
@@ -358,33 +363,45 @@ export async function POST(request: Request) {
   }
 
   const sanitized = sanitizeContactPayload(validation.data);
+  const purpose = resolveEnquiryPurpose(sanitized);
 
-  logger.info({
-    event: OPERATIONAL_EVENTS.CONTACT_DELIVERY_STARTED,
-    requestId,
-    route: ROUTE_PATH,
-    method: 'POST',
-    dependency: 'resend',
-  });
-
-  try {
-    await sendContactEmails(sanitized);
-    logger.info({
-      event: OPERATIONAL_EVENTS.CONTACT_DELIVERY_SUCCEEDED,
+  if (!isSupabaseConfigured()) {
+    const code: ErrorCode = ERROR_CODES.CONFIGURATION_ERROR;
+    const status = errorCodeToHttpStatus(code);
+    logger.error({
+      event: OPERATIONAL_EVENTS.CONTACT_CONFIGURATION_ERROR,
       requestId,
       route: ROUTE_PATH,
       method: 'POST',
-      status: 200,
+      status,
       durationMs: Date.now() - startedAt,
-      dependency: 'resend',
+      errorCode: code,
+      dependency: 'supabase',
     });
     return buildContactJsonResponse(
-      { ok: true, message: messages.success, requestId },
+      {
+        ok: false,
+        error: code,
+        message: messages.serviceUnavailable,
+        requestId,
+      },
       requestId,
-      200
+      status
     );
+  }
+
+  let persisted;
+  try {
+    persisted = await persistEnquiryWithConsent({
+      name: sanitized.name,
+      email: sanitized.email,
+      mobile: sanitized.phone,
+      preferredLanguage: sanitized.preferredLanguage,
+      purpose,
+      message: sanitized.message,
+    });
   } catch (error) {
-    if (error instanceof EmailConfigurationError) {
+    if (error instanceof SupabaseConfigurationError) {
       const code: ErrorCode = ERROR_CODES.CONFIGURATION_ERROR;
       const status = errorCodeToHttpStatus(code);
       logger.error({
@@ -395,57 +412,7 @@ export async function POST(request: Request) {
         status,
         durationMs: Date.now() - startedAt,
         errorCode: code,
-        dependency: 'resend',
-      });
-      return buildContactJsonResponse(
-        {
-          ok: false,
-          error: code,
-          message: messages.serviceUnavailable,
-          requestId,
-        },
-        requestId,
-        status
-      );
-    }
-
-    if (error instanceof EmailTimeoutError) {
-      const code: ErrorCode = ERROR_CODES.DELIVERY_TIMEOUT;
-      const status = errorCodeToHttpStatus(code);
-      logger.error({
-        event: OPERATIONAL_EVENTS.CONTACT_DELIVERY_TIMEOUT,
-        requestId,
-        route: ROUTE_PATH,
-        method: 'POST',
-        status,
-        durationMs: Date.now() - startedAt,
-        errorCode: code,
-        dependency: 'resend',
-      });
-      return buildContactJsonResponse(
-        {
-          ok: false,
-          error: code,
-          message: messages.serviceUnavailable,
-          requestId,
-        },
-        requestId,
-        status
-      );
-    }
-
-    if (error instanceof EmailDeliveryError) {
-      const code: ErrorCode = ERROR_CODES.DELIVERY_UNAVAILABLE;
-      const status = errorCodeToHttpStatus(code);
-      logger.error({
-        event: OPERATIONAL_EVENTS.CONTACT_DELIVERY_FAILED,
-        requestId,
-        route: ROUTE_PATH,
-        method: 'POST',
-        status,
-        durationMs: Date.now() - startedAt,
-        errorCode: code,
-        dependency: 'resend',
+        dependency: 'supabase',
       });
       return buildContactJsonResponse(
         {
@@ -462,13 +429,17 @@ export async function POST(request: Request) {
     const code: ErrorCode = ERROR_CODES.REQUEST_FAILED;
     const status = errorCodeToHttpStatus(code);
     logger.error({
-      event: OPERATIONAL_EVENTS.HTTP_REQUEST_FAILED,
+      event:
+        error instanceof SupabasePersistenceError
+          ? OPERATIONAL_EVENTS.CONTACT_PERSISTENCE_FAILED
+          : OPERATIONAL_EVENTS.HTTP_REQUEST_FAILED,
       requestId,
       route: ROUTE_PATH,
       method: 'POST',
       status,
       durationMs: Date.now() - startedAt,
       errorCode: code,
+      dependency: 'supabase',
     });
     return buildContactJsonResponse(
       {
@@ -481,4 +452,157 @@ export async function POST(request: Request) {
       status
     );
   }
+
+  if (persisted.deduplicated) {
+    logger.info({
+      event: OPERATIONAL_EVENTS.CONTACT_ENQUIRY_RECEIVED,
+      requestId,
+      route: ROUTE_PATH,
+      method: 'POST',
+      status: 200,
+      durationMs: Date.now() - startedAt,
+      dependency: 'supabase',
+      meta: {
+        reference: persisted.referenceNo,
+        deduplicated: true,
+      },
+    });
+    return buildContactJsonResponse(
+      {
+        ok: true,
+        success: true,
+        reference: persisted.referenceNo,
+        deduplicated: true,
+        message: messages.success,
+        requestId,
+      },
+      requestId,
+      200
+    );
+  }
+
+  logger.info({
+    event: OPERATIONAL_EVENTS.CONTACT_DELIVERY_STARTED,
+    requestId,
+    route: ROUTE_PATH,
+    method: 'POST',
+    dependency: 'resend',
+    meta: {
+      reference: persisted.referenceNo,
+    },
+  });
+
+  let dispatchResult: Awaited<ReturnType<typeof dispatchTrackedContactEmails>>;
+  try {
+    dispatchResult = await dispatchTrackedContactEmails({
+      payload: sanitized,
+      referenceNo: persisted.referenceNo,
+      purpose,
+      submittedAt: persisted.submittedAt,
+      consentEventId: persisted.consentEventId,
+    });
+  } catch {
+    dispatchResult = {
+      officeEmail: {
+        status: 'FAILED',
+        errorCode: ERROR_CODES.DELIVERY_UNAVAILABLE,
+      },
+      clientEmail: {
+        status: 'FAILED',
+        errorCode: ERROR_CODES.DELIVERY_UNAVAILABLE,
+      },
+    };
+  }
+
+  try {
+    await recordEnquiryEmailDeliveryStatus({
+      enquiryId: persisted.enquiryId,
+      officeEmailStatus: dispatchResult.officeEmail.status,
+      clientEmailStatus: dispatchResult.clientEmail.status,
+      officeEmailSentAt: dispatchResult.officeEmail.sentAt ?? null,
+      clientEmailSentAt: dispatchResult.clientEmail.sentAt ?? null,
+      officeEmailErrorCode: dispatchResult.officeEmail.errorCode ?? null,
+      clientEmailErrorCode: dispatchResult.clientEmail.errorCode ?? null,
+    });
+  } catch {
+    logger.error({
+      event: OPERATIONAL_EVENTS.CONTACT_PERSISTENCE_FAILED,
+      requestId,
+      route: ROUTE_PATH,
+      method: 'POST',
+      status: 200,
+      durationMs: Date.now() - startedAt,
+      errorCode: ERROR_CODES.REQUEST_FAILED,
+      dependency: 'supabase',
+      meta: {
+        reference: persisted.referenceNo,
+      },
+    });
+  }
+
+  const allSent =
+    dispatchResult.officeEmail.status === 'SENT' &&
+    dispatchResult.clientEmail.status === 'SENT';
+
+  if (allSent) {
+    logger.info({
+      event: OPERATIONAL_EVENTS.CONTACT_DELIVERY_SUCCEEDED,
+      requestId,
+      route: ROUTE_PATH,
+      method: 'POST',
+      status: 200,
+      durationMs: Date.now() - startedAt,
+      dependency: 'resend',
+      meta: {
+        reference: persisted.referenceNo,
+        officeEmailStatus: dispatchResult.officeEmail.status,
+        clientEmailStatus: dispatchResult.clientEmail.status,
+      },
+    });
+  } else {
+    logger.warn({
+      event: OPERATIONAL_EVENTS.CONTACT_DELIVERY_FAILED,
+      requestId,
+      route: ROUTE_PATH,
+      method: 'POST',
+      status: 200,
+      durationMs: Date.now() - startedAt,
+      errorCode:
+        dispatchResult.officeEmail.errorCode ??
+        dispatchResult.clientEmail.errorCode ??
+        ERROR_CODES.DELIVERY_UNAVAILABLE,
+      dependency: 'resend',
+      meta: {
+        reference: persisted.referenceNo,
+        officeEmailStatus: dispatchResult.officeEmail.status,
+        clientEmailStatus: dispatchResult.clientEmail.status,
+      },
+    });
+  }
+
+  logger.info({
+    event: OPERATIONAL_EVENTS.CONTACT_ENQUIRY_RECEIVED,
+    requestId,
+    route: ROUTE_PATH,
+    method: 'POST',
+    status: 200,
+    durationMs: Date.now() - startedAt,
+    meta: {
+      reference: persisted.referenceNo,
+      officeEmailStatus: dispatchResult.officeEmail.status,
+      clientEmailStatus: dispatchResult.clientEmail.status,
+    },
+  });
+
+  return buildContactJsonResponse(
+    {
+      ok: true,
+      success: true,
+      reference: persisted.referenceNo,
+      message: messages.success,
+      requestId,
+    },
+    requestId,
+    200
+  );
 }

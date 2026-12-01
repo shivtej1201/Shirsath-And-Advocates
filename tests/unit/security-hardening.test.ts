@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import nextConfig from '@/next.config';
 import { renderContactEmailHtml } from '@/lib/email';
@@ -9,14 +11,39 @@ import {
   resetRateLimitStore,
 } from '@/lib/rate-limit';
 
-const sendContactEmailsMock = vi.fn();
+const isSupabaseConfiguredMock = vi.fn(() => true);
+const persistEnquiryWithConsentMock = vi.fn();
+const recordEnquiryEmailDeliveryStatusMock = vi.fn();
+const dispatchTrackedContactEmailsMock = vi.fn();
+
+vi.mock('@/lib/supabase/server', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/supabase/server')>();
+  return {
+    ...actual,
+    isSupabaseConfigured: () => isSupabaseConfiguredMock(),
+  };
+});
+
+vi.mock('@/lib/supabase/enquiries', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/supabase/enquiries')>();
+  return {
+    ...actual,
+    persistEnquiryWithConsent: (
+      ...args: Parameters<typeof actual.persistEnquiryWithConsent>
+    ) => persistEnquiryWithConsentMock(...args),
+    recordEnquiryEmailDeliveryStatus: (
+      ...args: Parameters<typeof actual.recordEnquiryEmailDeliveryStatus>
+    ) => recordEnquiryEmailDeliveryStatusMock(...args),
+  };
+});
 
 vi.mock('@/lib/email', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/lib/email')>();
   return {
     ...actual,
-    sendContactEmails: (...args: Parameters<typeof actual.sendContactEmails>) =>
-      sendContactEmailsMock(...args),
+    dispatchTrackedContactEmails: (
+      ...args: Parameters<typeof actual.dispatchTrackedContactEmails>
+    ) => dispatchTrackedContactEmailsMock(...args),
   };
 });
 
@@ -51,10 +78,23 @@ describe('Phase 4 API Security, Rate Limiting, Privacy & Header Hardening', () =
   beforeEach(() => {
     process.env = { ...originalEnv };
     resetRateLimitStore();
-    sendContactEmailsMock.mockReset();
-    sendContactEmailsMock.mockResolvedValue({
-      adminId: 'msg_admin_sec',
-      acknowledgementId: 'msg_ack_sec',
+    isSupabaseConfiguredMock.mockReset();
+    isSupabaseConfiguredMock.mockReturnValue(true);
+    persistEnquiryWithConsentMock.mockReset();
+    persistEnquiryWithConsentMock.mockResolvedValue({
+      clientId: 'cli_sec_1',
+      enquiryId: 'enq_sec_1',
+      referenceNo: 'ENQ-2026-000010',
+      consentEventId: 'con_sec_1',
+      submittedAt: '2026-12-01T00:00:00.000Z',
+      deduplicated: false,
+    });
+    recordEnquiryEmailDeliveryStatusMock.mockReset();
+    recordEnquiryEmailDeliveryStatusMock.mockResolvedValue({ status: 'COMPLETED' });
+    dispatchTrackedContactEmailsMock.mockReset();
+    dispatchTrackedContactEmailsMock.mockResolvedValue({
+      officeEmail: { status: 'SENT', messageId: 'msg_admin_sec', sentAt: '2026-12-01T00:00:01.000Z' },
+      clientEmail: { status: 'SENT', messageId: 'msg_ack_sec', sentAt: '2026-12-01T00:00:02.000Z' },
     });
   });
 
@@ -73,9 +113,10 @@ describe('Phase 4 API Security, Rate Limiting, Privacy & Header Hardening', () =
       })
     );
     expect(res.status).toBe(200);
-    expect(sendContactEmailsMock).toHaveBeenCalledTimes(1);
+    expect(persistEnquiryWithConsentMock).toHaveBeenCalledTimes(1);
+    expect(dispatchTrackedContactEmailsMock).toHaveBeenCalledTimes(1);
 
-    const sanitizedPayload = sendContactEmailsMock.mock.calls[0][0];
+    const sanitizedPayload = dispatchTrackedContactEmailsMock.mock.calls[0][0].payload;
     expect(sanitizedPayload.name).not.toContain('<');
     expect(sanitizedPayload.name).not.toContain('>');
     expect(sanitizedPayload.subject).not.toContain('<script>');
@@ -117,8 +158,8 @@ describe('Phase 4 API Security, Rate Limiting, Privacy & Header Hardening', () =
       })
     );
     expect(sqliTextRes.status).toBe(200);
-    expect(sendContactEmailsMock).toHaveBeenCalledTimes(1);
-    expect(sendContactEmailsMock.mock.calls[0][0].subject).toContain('DROP TABLE');
+    expect(dispatchTrackedContactEmailsMock).toHaveBeenCalledTimes(1);
+    expect(dispatchTrackedContactEmailsMock.mock.calls[0][0].payload.subject).toContain('DROP TABLE');
   });
 
   it('rejects missing or false consent and strips spoofed reference/status fields', async () => {
@@ -138,7 +179,8 @@ describe('Phase 4 API Security, Rate Limiting, Privacy & Header Hardening', () =
       })
     );
     expect(missingConsent.status).toBe(400);
-    expect(sendContactEmailsMock).not.toHaveBeenCalled();
+    expect(persistEnquiryWithConsentMock).not.toHaveBeenCalled();
+    expect(dispatchTrackedContactEmailsMock).not.toHaveBeenCalled();
 
     const spoofedRes = await POST(
       makeContactRequest({
@@ -151,10 +193,8 @@ describe('Phase 4 API Security, Rate Limiting, Privacy & Header Hardening', () =
       })
     );
     expect(spoofedRes.status).toBe(200);
-    const forwardedPayload = sendContactEmailsMock.mock.calls[0][0] as Record<
-      string,
-      unknown
-    >;
+    const forwardedPayload = dispatchTrackedContactEmailsMock.mock.calls[0][0]
+      .payload as Record<string, unknown>;
     expect(forwardedPayload).not.toHaveProperty('reference');
     expect(forwardedPayload).not.toHaveProperty('reference_no');
     expect(forwardedPayload).not.toHaveProperty('status');
@@ -175,7 +215,8 @@ describe('Phase 4 API Security, Rate Limiting, Privacy & Header Hardening', () =
     );
     expect(res.status).toBe(403);
     expect((await res.json()).error).toBe(ERROR_CODES.FORBIDDEN_ORIGIN);
-    expect(sendContactEmailsMock).not.toHaveBeenCalled();
+    expect(persistEnquiryWithConsentMock).not.toHaveBeenCalled();
+    expect(dispatchTrackedContactEmailsMock).not.toHaveBeenCalled();
   });
 
   it('supports configurable server-side rate-limit thresholds without leaking config details', async () => {
@@ -258,5 +299,32 @@ describe('Phase 4 API Security, Rate Limiting, Privacy & Header Hardening', () =
     expect(headerMap.get('x-frame-options')).toBe('DENY');
     expect(headerMap.get('referrer-policy')).toBe('strict-origin-when-cross-origin');
     expect(headerMap.get('permissions-policy')).toContain('camera=()');
+  });
+
+  it('enforces strict RLS, anon/authenticated privilege revocation, and immutable consent in Supabase SQL migration', () => {
+    const sqlPath = path.join(
+      process.cwd(),
+      'supabase',
+      'migrations',
+      '202612010001_contact_enquiry_consent.sql'
+    );
+    const sql = fs.readFileSync(sqlPath, 'utf8');
+
+    for (const table of [
+      'public.clients',
+      'public.enquiry_reference_counters',
+      'public.enquiries',
+      'public.consent_events',
+      'public.interaction_events',
+    ]) {
+      expect(sql).toContain(`ALTER TABLE ${table} ENABLE ROW LEVEL SECURITY`);
+      expect(sql).toContain(`REVOKE ALL ON TABLE ${table} FROM PUBLIC, anon, authenticated`);
+    }
+
+    expect(sql).toContain('TO service_role');
+    expect(sql).toContain('trg_consent_events_immutable');
+    expect(sql).toContain('BEFORE UPDATE OR DELETE ON public.consent_events');
+    expect(sql).toContain("SET search_path = ''");
+    expect(sql).toContain('SECURITY INVOKER');
   });
 });

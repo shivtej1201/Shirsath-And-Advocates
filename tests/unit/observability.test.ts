@@ -94,41 +94,78 @@ describe('US-09 Observability, request IDs, PII redaction, and health endpoints'
   });
 
   it('serves /api/health with 200, no-store cache, x-request-id, and zero secrets, and gates /api/ready on config', async () => {
-    delete process.env.RESEND_API_KEY;
-    delete process.env.CONTACT_EMAIL;
-    delete process.env.CONTACT_FROM_EMAIL;
+    const prevEnv = {
+      RESEND_API_KEY: process.env.RESEND_API_KEY,
+      CONTACT_EMAIL: process.env.CONTACT_EMAIL,
+      CONTACT_FROM_EMAIL: process.env.CONTACT_FROM_EMAIL,
+      NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
+      SUPABASE_URL: process.env.SUPABASE_URL,
+      SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
+    };
 
-    const healthRes = await healthGet(
-      new Request('http://localhost:3000/api/health', {
-        headers: { 'x-request-id': 'health-check-01' },
-      })
-    );
-    const healthJson = await healthRes.json();
+    try {
+      delete process.env.RESEND_API_KEY;
+      delete process.env.CONTACT_EMAIL;
+      delete process.env.CONTACT_FROM_EMAIL;
+      delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+      delete process.env.SUPABASE_URL;
+      delete process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-    expect(healthRes.status).toBe(200);
-    expect(healthRes.headers.get('cache-control')).toContain('no-store');
-    expect(healthRes.headers.get('x-robots-tag')).toContain('noindex');
-    expect(healthRes.headers.get('x-request-id')).toBe('health-check-01');
-    expect(healthJson.ok).toBe(true);
-    expect(healthJson.status).toBe('healthy');
-    expect(JSON.stringify(healthJson)).not.toMatch(/RESEND|CONTACT_EMAIL|password|secret/i);
+      const healthRes = await healthGet(
+        new Request('http://localhost:3000/api/health', {
+          headers: { 'x-request-id': 'health-check-01' },
+        })
+      );
+      const healthJson = await healthRes.json();
 
-    const notReadyRes = await readyGet(new Request('http://localhost:3000/api/ready'));
-    const notReadyJson = await notReadyRes.json();
-    expect(notReadyRes.status).toBe(503);
-    expect(notReadyJson.ok).toBe(false);
-    expect(JSON.stringify(notReadyJson)).not.toContain('RESEND_API_KEY');
+      expect(healthRes.status).toBe(200);
+      expect(healthRes.headers.get('cache-control')).toContain('no-store');
+      expect(healthRes.headers.get('x-robots-tag')).toContain('noindex');
+      expect(healthRes.headers.get('x-request-id')).toBe('health-check-01');
+      expect(healthJson.ok).toBe(true);
+      expect(healthJson.status).toBe('healthy');
+      expect(JSON.stringify(healthJson)).not.toMatch(/RESEND|CONTACT_EMAIL|SUPABASE|password|secret/i);
 
-    process.env.RESEND_API_KEY = 're_mock_ready';
-    process.env.CONTACT_EMAIL = 'office@example.in';
-    process.env.CONTACT_FROM_EMAIL = 'no-reply@example.in';
+      const notReadyRes = await readyGet(new Request('http://localhost:3000/api/ready'));
+      const notReadyJson = await notReadyRes.json();
+      expect(notReadyRes.status).toBe(503);
+      expect(notReadyJson.ok).toBe(false);
+      expect(JSON.stringify(notReadyJson)).not.toContain('RESEND_API_KEY');
+      expect(JSON.stringify(notReadyJson)).not.toContain('SUPABASE_SERVICE_ROLE_KEY');
 
-    const readyRes = await readyGet(new Request('http://localhost:3000/api/ready'));
-    const readyJson = await readyRes.json();
-    expect(readyRes.status).toBe(200);
-    expect(readyJson.ok).toBe(true);
-    expect(readyJson.status).toBe('ready');
-    expect(JSON.stringify(readyJson)).not.toContain('re_mock_ready');
-    expect(JSON.stringify(readyJson)).not.toContain('office@example.in');
+      process.env.RESEND_API_KEY = 're_mock_ready';
+      process.env.CONTACT_EMAIL = 'office@example.in';
+      process.env.CONTACT_FROM_EMAIL = 'no-reply@example.in';
+
+      const partialReadyRes = await readyGet(new Request('http://localhost:3000/api/ready'));
+      const partialReadyJson = await partialReadyRes.json();
+      expect(partialReadyRes.status).toBe(503);
+      expect(partialReadyJson.checks.emailTransport).toBe('configured');
+      expect(partialReadyJson.checks.databasePersistence).toBe('unconfigured');
+
+      process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example-project.supabase.co';
+      process.env.SUPABASE_SERVICE_ROLE_KEY = 'sb_secret_mock_ready_key';
+
+      const readyRes = await readyGet(new Request('http://localhost:3000/api/ready'));
+      const readyJson = await readyRes.json();
+      expect(readyRes.status).toBe(200);
+      expect(readyJson.ok).toBe(true);
+      expect(readyJson.status).toBe('ready');
+      expect(readyJson.checks).toEqual({
+        emailTransport: 'configured',
+        databasePersistence: 'configured',
+      });
+      expect(JSON.stringify(readyJson)).not.toContain('re_mock_ready');
+      expect(JSON.stringify(readyJson)).not.toContain('sb_secret_mock_ready_key');
+      expect(JSON.stringify(readyJson)).not.toContain('office@example.in');
+    } finally {
+      Object.entries(prevEnv).forEach(([key, value]) => {
+        if (value === undefined) {
+          delete process.env[key];
+        } else {
+          process.env[key] = value;
+        }
+      });
+    }
   });
 });

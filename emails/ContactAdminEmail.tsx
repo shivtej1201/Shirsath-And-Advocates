@@ -1,31 +1,41 @@
 import * as React from 'react';
 
 export interface ContactAdminEmailProps {
+  referenceNo?: string;
   name: string;
   email: string;
   phone: string;
+  purpose?: string;
   subject?: string;
   preferredLanguage: 'en' | 'mr';
   message: string;
   submittedAt: string;
+  consentEventId?: string;
 }
 
 export function ContactAdminEmail({
+  referenceNo,
   name,
   email,
   phone,
+  purpose,
   subject,
   preferredLanguage,
   message,
   submittedAt,
+  consentEventId,
 }: ContactAdminEmailProps) {
   const languageLabel = preferredLanguage === 'mr' ? 'Marathi (mr)' : 'English (en)';
+  const statedPurpose = (purpose || subject || '').trim() || 'General Website Enquiry';
+  const headingTitle = referenceNo
+    ? `New Website Enquiry — ${referenceNo}`
+    : 'New Website Enquiry';
 
   return (
     <html lang="en">
       <head>
         <meta charSet="utf-8" />
-        <title>New website enquiry — Shirsath &amp; Associates</title>
+        <title>{`${headingTitle} · Shirsath & Associates`}</title>
       </head>
       <body
         style={{
@@ -68,10 +78,10 @@ export function ContactAdminEmail({
                     marginBottom: '6px',
                   }}
                 >
-                  Shirsath &amp; Associates · Legal Practice &amp; Associates
+                  Shirsath &amp; Associates · Official Enquiry Record
                 </div>
-                <h1 style={{ margin: 0, fontSize: '24px', fontWeight: 500 }}>
-                  New website enquiry
+                <h1 style={{ margin: 0, fontSize: '22px', fontWeight: 500 }}>
+                  {headingTitle}
                 </h1>
               </td>
             </tr>
@@ -90,9 +100,29 @@ export function ContactAdminEmail({
                   }}
                 >
                   <tbody>
+                    {referenceNo ? (
+                      <tr>
+                        <td style={{ padding: '8px 0', color: '#6F6A62', width: '175px', verticalAlign: 'top' }}>
+                          Reference
+                        </td>
+                        <td style={{ padding: '8px 0', fontWeight: 600 }}>{referenceNo}</td>
+                      </tr>
+                    ) : null}
                     <tr>
-                      <td style={{ padding: '8px 0', color: '#6F6A62', width: '160px', verticalAlign: 'top' }}>
-                        Name
+                      <td style={{ padding: '8px 0', color: '#6F6A62', width: '175px', verticalAlign: 'top' }}>
+                        Submission Date / Time
+                      </td>
+                      <td style={{ padding: '8px 0' }}>{submittedAt}</td>
+                    </tr>
+                    <tr>
+                      <td style={{ padding: '8px 0', color: '#6F6A62', verticalAlign: 'top' }}>
+                        Purpose
+                      </td>
+                      <td style={{ padding: '8px 0', fontWeight: 600 }}>{statedPurpose}</td>
+                    </tr>
+                    <tr>
+                      <td style={{ padding: '8px 0', color: '#6F6A62', verticalAlign: 'top' }}>
+                        Visitor Name
                       </td>
                       <td style={{ padding: '8px 0', fontWeight: 600 }}>{name}</td>
                     </tr>
@@ -104,7 +134,7 @@ export function ContactAdminEmail({
                     </tr>
                     <tr>
                       <td style={{ padding: '8px 0', color: '#6F6A62', verticalAlign: 'top' }}>
-                        Phone
+                        Mobile
                       </td>
                       <td style={{ padding: '8px 0' }}>{phone}</td>
                     </tr>
@@ -114,20 +144,16 @@ export function ContactAdminEmail({
                       </td>
                       <td style={{ padding: '8px 0' }}>{languageLabel}</td>
                     </tr>
-                    {subject ? (
+                    {consentEventId ? (
                       <tr>
                         <td style={{ padding: '8px 0', color: '#6F6A62', verticalAlign: 'top' }}>
-                          Subject
+                          Consent Evidence Ref
                         </td>
-                        <td style={{ padding: '8px 0' }}>{subject}</td>
+                        <td style={{ padding: '8px 0', fontFamily: 'monospace', fontSize: '12px' }}>
+                          {consentEventId}
+                        </td>
                       </tr>
                     ) : null}
-                    <tr>
-                      <td style={{ padding: '8px 0', color: '#6F6A62', verticalAlign: 'top' }}>
-                        Timestamp
-                      </td>
-                      <td style={{ padding: '8px 0' }}>{submittedAt}</td>
-                    </tr>
                     <tr>
                       <td
                         colSpan={2}
@@ -140,7 +166,7 @@ export function ContactAdminEmail({
                           letterSpacing: '0.14em',
                         }}
                       >
-                        Message
+                        Enquiry Message
                       </td>
                     </tr>
                     <tr>

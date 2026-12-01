@@ -69,6 +69,15 @@ export function createContactSchema(locale: Locale = 'en') {
       })
       .optional()
       .default(''),
+    purpose: z
+      .string()
+      .trim()
+      .max(150, {
+        error: isMr
+          ? 'विषय १५० अक्षरांपेक्षा जास्त नसावा.'
+          : 'Purpose must not exceed 150 characters.',
+      })
+      .optional(),
     preferredLanguage: z.enum(['en', 'mr'], {
       error: isMr
         ? 'कृपया पसंतीची भाषा निवडा.'
@@ -109,7 +118,13 @@ export function sanitizeContactPayload(payload: ValidatedContactPayload): Valida
     email: sanitizeText(payload.email).toLowerCase(),
     phone: sanitizeText(payload.phone),
     subject: sanitizeText(payload.subject ?? ''),
+    ...(payload.purpose !== undefined ? { purpose: sanitizeText(payload.purpose) } : {}),
     message: sanitizeText(payload.message),
     honeypot: payload.honeypot ?? '',
   };
+}
+
+export function resolveEnquiryPurpose(payload: Pick<ValidatedContactPayload, 'purpose' | 'subject'>): string {
+  const normalized = sanitizeText(payload.purpose || payload.subject || '');
+  return normalized || 'General Website Enquiry';
 }

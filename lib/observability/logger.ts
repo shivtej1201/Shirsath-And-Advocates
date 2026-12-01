@@ -27,7 +27,7 @@ const RESEND_KEY_PATTERN = /\bre_[A-Za-z0-9_]{8,}\b/g;
 const SUPABASE_SECRET_PATTERN = /\bsb_secret_[A-Za-z0-9_-]{8,}\b/g;
 const JWT_PATTERN = /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/g;
 const EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
-const PHONE_PATTERN = /\+?\d[\d\s()-]{6,}\d/g;
+const PHONE_OR_REF_PATTERN = /\b(ENQ-\d{4}-\d{6,8})\b|\+?\d[\d\s()-]{6,}\d/g;
 const BEARER_PATTERN = /\bBearer\s+[A-Za-z0-9._-]+/gi;
 
 export function getDeploymentMeta(): { environment: string; commit?: string } {
@@ -46,7 +46,7 @@ export function redactSensitiveString(input: string): string {
     .replace(JWT_PATTERN, REDACTED)
     .replace(BEARER_PATTERN, `Bearer ${REDACTED}`)
     .replace(EMAIL_PATTERN, REDACTED)
-    .replace(PHONE_PATTERN, REDACTED);
+    .replace(PHONE_OR_REF_PATTERN, (_match, enqRef?: string) => enqRef ?? REDACTED);
 }
 
 export function redactSensitiveValue(value: unknown): unknown {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
@@ -19,8 +19,10 @@ interface ContactFormProps {
 export function ContactForm({ locale, heading, fields }: ContactFormProps) {
   const schema = useMemo(() => createContactSchema(locale), [locale]);
   const [submitState, setSubmitState] = useState<'idle' | 'success' | 'error'>('idle');
+  const [submittedReference, setSubmittedReference] = useState<string>('');
   const [serverError, setServerError] = useState<string>('');
   const [hasStarted, setHasStarted] = useState(false);
+  const activeSubmissionRef = useRef<Promise<void> | null>(null);
 
   const {
     register,
@@ -51,6 +53,7 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
 
   const onSubmit = async (values: ContactFormValues) => {
     setSubmitState('idle');
+    setSubmittedReference('');
     setServerError('');
     trackAnalyticsEvent('contact_form_submit', {
       locale,
@@ -70,15 +73,27 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
       });
 
       const data = (await response.json().catch(() => null)) as
-        | { ok?: boolean; error?: string; message?: string; requestId?: string }
+        | {
+            ok?: boolean;
+            success?: boolean;
+            reference?: string;
+            error?: string;
+            message?: string;
+            requestId?: string;
+          }
         | null;
 
-      if (!response.ok || !data?.ok) {
+      if (!response.ok || (!data?.ok && !data?.success)) {
         setSubmitState('error');
         setServerError(data?.message || fields.errorFallback);
         return;
       }
 
+      const referenceNo =
+        typeof data?.reference === 'string' && data.reference.trim()
+          ? data.reference.trim()
+          : '';
+      setSubmittedReference(referenceNo);
       setSubmitState('success');
       trackAnalyticsEvent('email_success', { locale });
       reset({
@@ -98,6 +113,8 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
       setServerError(fields.errorFallback);
     }
   };
+
+  const validatedSubmit = handleSubmit(onSubmit);
 
   const inputControlClasses =
     'mt-2 block min-h-[44px] w-full border border-charcoal/30 bg-ivory/35 px-3.5 py-2.5 font-sans text-sm text-charcoal placeholder:text-muted focus:border-charcoal focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold';
@@ -136,6 +153,14 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
             <p className="mt-1 font-sans text-sm leading-relaxed text-charcoal/85">
               {fields.successMessage}
             </p>
+            {submittedReference ? (
+              <p
+                data-testid="enquiry-reference"
+                className="mt-2 font-mono text-xs font-medium tracking-wide text-charcoal"
+              >
+                {locale === 'mr' ? 'संदर्भ क्रमांक:' : 'Reference No.:'} {submittedReference}
+              </p>
+            ) : null}
           </div>
         </div>
       ) : null}
@@ -159,7 +184,16 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
       <form
         noValidate
         aria-busy={isSubmitting}
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (activeSubmissionRef.current || isSubmitting) {
+            return;
+          }
+          const submission = Promise.resolve(validatedSubmit(event)).finally(() => {
+            activeSubmissionRef.current = null;
+          });
+          activeSubmissionRef.current = submission;
+        }}
         onFocus={handleFirstInteraction}
         className="mt-7 space-y-6"
       >
