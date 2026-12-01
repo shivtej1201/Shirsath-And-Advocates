@@ -17,6 +17,10 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { EntryDisclaimerGate } from '@/components/common/EntryDisclaimerGate';
 import { FloatingContactControls } from '@/components/contact/FloatingContact';
+import {
+  GoogleTagManager,
+  getConfiguredGtmId,
+} from '@/components/analytics/GoogleTagManager';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -88,7 +92,8 @@ export default async function LocaleLayout({
 
   const content = getContent(locale);
   const channels = getContactChannels(locale);
-  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+  const gtmId = getConfiguredGtmId();
+  const standaloneGaId = gtmId ? undefined : process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
   const fontClasses =
     locale === 'mr'
       ? `${cormorant.variable} ${inter.variable} ${notoSerifDevanagari.variable} ${notoSansDevanagari.variable}`
@@ -116,14 +121,16 @@ export default async function LocaleLayout({
           />
         </EntryDisclaimerGate>
 
-        {gaId ? (
+        <GoogleTagManager gtmId={gtmId} />
+
+        {standaloneGaId ? (
           <>
             <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              src={`https://www.googletagmanager.com/gtag/js?id=${standaloneGaId}`}
               strategy="afterInteractive"
             />
             <Script id="ga4-init" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${gaId}', { anonymize_ip: true });`}
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${standaloneGaId}', { anonymize_ip: true });`}
             </Script>
           </>
         ) : null}

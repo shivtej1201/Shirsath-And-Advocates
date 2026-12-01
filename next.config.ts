@@ -16,15 +16,18 @@ const siteUrl = rawSiteUrl
   : 'http://localhost:3000';
 const isHttpsSite = siteUrl.startsWith('https://');
 const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim();
 const hasGa = Boolean(gaId);
+const hasGtm = Boolean(gtmId);
+const hasGoogleTag = hasGtm || hasGa;
 
 const cspDirectives = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}${hasGa ? ' https://www.googletagmanager.com' : ''}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}${hasGoogleTag ? ' https://www.googletagmanager.com' : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' blob: data:${hasGa ? ' https://www.google-analytics.com' : ''}`,
+  `img-src 'self' blob: data:${hasGoogleTag ? ' https://www.googletagmanager.com https://www.google-analytics.com' : ''}`,
   "font-src 'self'",
-  `connect-src 'self'${hasGa ? ' https://www.google-analytics.com https://region1.google-analytics.com' : ''}`,
+  `connect-src 'self'${hasGoogleTag ? ' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com' : ''}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

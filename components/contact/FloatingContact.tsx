@@ -2,6 +2,7 @@
 
 import { Phone } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import { trackContactInteraction } from '@/lib/analytics';
 import type { Locale } from '@/lib/constants';
 import { localizedPath, normalizePublicPathname } from '@/lib/utils';
 import { buildContextualWhatsAppHref } from '@/lib/whatsapp';
@@ -53,6 +54,7 @@ export function FloatingContactControls({
           data-floating-call="true"
           aria-label={callAriaLabel}
           title={callAriaLabel}
+          onClick={() => trackContactInteraction('call_click')}
           className={CONTROL_CLASS_NAME}
         >
           <Phone
@@ -71,6 +73,7 @@ export function FloatingContactControls({
           data-floating-whatsapp="true"
           aria-label={whatsappAriaLabel}
           title={whatsappAriaLabel}
+          onClick={() => trackContactInteraction('whatsapp_click')}
           className={CONTROL_CLASS_NAME}
         >
           <svg

@@ -129,11 +129,13 @@ export function getContactChannels(
     approvedPhone === SITE_CONFIG.officePhoneE164 || approvedPhone === SITE_CONFIG.officePhone
       ? SITE_CONFIG.officePhone
       : approvedPhone;
+  const canonicalPhoneHrefTarget =
+    approvedPhone === SITE_CONFIG.officePhone ? SITE_CONFIG.officePhoneE164 : approvedPhone;
 
   return {
     hasVerifiedPhone: Boolean(approvedPhone),
     phoneDisplay: phoneDisplayValue ?? siteContent.office.phoneValue,
-    phoneHref: approvedPhone ? `tel:${approvedPhone}` : null,
+    phoneHref: canonicalPhoneHrefTarget ? `tel:${canonicalPhoneHrefTarget}` : null,
     hasVerifiedEmail: Boolean(approvedEmail),
     emailDisplay: approvedEmail ?? siteContent.office.emailValue,
     emailHref: approvedEmail ? `mailto:${approvedEmail}` : null,

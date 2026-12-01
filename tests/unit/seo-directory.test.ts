@@ -82,6 +82,10 @@ describe('Single-source directory, approval gating, and advocate coverage contex
     expect(overriddenNull.whatsapp.enabled).toBe(false);
     expect(overriddenNull.contactFormHref).toBe('/contact');
 
+    const bareOfficePhone = getContactChannels('en', { phone: '7887512383' });
+    expect(bareOfficePhone.phoneDisplay).toBe('7887512383');
+    expect(bareOfficePhone.phoneHref).toBe('tel:+917887512383');
+
     const verifiedChannels = getContactChannels('en', {
       phone: '+91 98230 12345',
       email: 'office@shirsathadvocates.in',
