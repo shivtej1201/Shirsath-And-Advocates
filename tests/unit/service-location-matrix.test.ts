@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { getContent } from '@/content';
 import { getAdvocateForPage, type ResponsibleAdvocateId } from '@/lib/advocate-mapping';
-import { PRACTICE_SLUGS } from '@/lib/constants';
+import { DISTRICT_MATRIX_PRACTICE_SLUGS } from '@/lib/constants';
 import { resolveContactContext } from '@/lib/contact-directory';
 import { validatePageEntityConsistency } from '@/lib/entities/entity-consistency';
 import { buildServiceLocationMatrixEntityGraph } from '@/lib/entities/entity-jsonld';
@@ -212,10 +212,14 @@ describe('Service × Location Matrix Architecture & Data Integrity', () => {
   });
 
   it('provides accurate directional slices by service, location, district, and advocate with zero orphan groups', () => {
-    for (const slug of PRACTICE_SLUGS) {
+    for (const slug of DISTRICT_MATRIX_PRACTICE_SLUGS) {
       expect(getServiceLocationEntriesForService('en', slug)).toHaveLength(39);
       expect(getServiceLocationEntriesForService('mr', slug)).toHaveLength(39);
     }
+    expect(getServiceLocationEntriesForService('en', 'high-court-matters')).toHaveLength(0);
+    expect(getServiceLocationEntriesForService('mr', 'high-court-matters')).toHaveLength(0);
+    expect(getServiceLocationEntriesForService('en', 'legal-consultation')).toHaveLength(0);
+    expect(getServiceLocationEntriesForService('mr', 'legal-consultation')).toHaveLength(0);
 
     for (const loc of getAllServiceLocations()) {
       expect(getServiceLocationEntriesForLocation('en', loc.slug)).toHaveLength(6);

@@ -7,7 +7,9 @@ import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
+import { AuthoritativeSources } from '@/components/seo/EntitySummaryAndSources';
 import { LocationBreadcrumb } from '@/components/seo/LocationBreadcrumb';
+import { getSourcesForCoreScope } from '@/lib/content-sources';
 import {
   LocationJsonLd,
   buildLegalResourcesHubJsonLd,
@@ -217,6 +219,11 @@ export function LegalResourcesHubPage({
               </article>
             ))}
           </div>
+
+          <AuthoritativeSources
+            locale={locale}
+            sources={getSourcesForCoreScope('legal-resources', locale)}
+          />
 
           <div className="flex flex-wrap items-center justify-between gap-6 border-t border-charcoal/14 pt-8">
             <p className="max-w-[60ch] font-sans text-xs leading-relaxed text-muted">

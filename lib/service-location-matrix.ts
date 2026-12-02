@@ -17,8 +17,9 @@ import {
   type ResponsibleAdvocateId,
 } from '@/lib/advocate-mapping';
 import {
-  PRACTICE_SLUGS,
+  DISTRICT_MATRIX_PRACTICE_SLUGS,
   SITE_CONFIG,
+  type DistrictMatrixPracticeSlug,
   type Locale,
   type PracticeSlug,
 } from '@/lib/constants';
@@ -174,7 +175,7 @@ interface MatrixBuildContext {
 
 function buildEntryForLocale(params: {
   locale: Locale;
-  serviceSlug: PracticeSlug;
+  serviceSlug: DistrictMatrixPracticeSlug;
   location: ServiceLocation;
   ctx: MatrixBuildContext;
 }): ServiceLocationMatrixEntry {
@@ -186,7 +187,7 @@ function buildEntryForLocale(params: {
     throw new Error(`Unknown approved practice slug "${serviceSlug}".`);
   }
 
-  const serviceTitle = serviceArea.title;
+  const serviceTitle = serviceArea.shortTitle;
   const locName = isMr ? location.nameMr : location.name;
   const locDisplay = getLocationDisplayName(location, locale);
   const districtName = location.districtName[locale];
@@ -476,7 +477,7 @@ export function getAllServiceLocationMatrixEntries(
 
   const rawEntries: ServiceLocationMatrixEntry[] = [];
 
-  for (const serviceSlug of PRACTICE_SLUGS) {
+  for (const serviceSlug of DISTRICT_MATRIX_PRACTICE_SLUGS) {
     for (const location of locations) {
       rawEntries.push(buildEntryForLocale({ locale, serviceSlug, location, ctx }));
     }
@@ -655,10 +656,10 @@ export function getMatrixExclusionSummary(): ServiceLocationMatrixSummary {
   const totalLocations = getAllServiceLocations().length;
 
   return {
-    totalServices: PRACTICE_SLUGS.length,
+    totalServices: DISTRICT_MATRIX_PRACTICE_SLUGS.length,
     totalLocations,
     totalDistricts: 4,
-    expectedCombinations: PRACTICE_SLUGS.length * totalLocations,
+    expectedCombinations: DISTRICT_MATRIX_PRACTICE_SLUGS.length * totalLocations,
     excludedCombinations: excludedCount,
     applicableCombinations: applicableCount,
     totalBilingualPages: applicableCount * 2,
@@ -670,7 +671,7 @@ export function getMatrixGovernanceReport(): ServiceLocationGovernanceReport {
   const mrEntries = getAllServiceLocationMatrixEntries('mr');
   const allLocalized = [...enEntries, ...mrEntries];
   const totalLocations = getAllServiceLocations().length;
-  const theoreticalPairs = PRACTICE_SLUGS.length * totalLocations;
+  const theoreticalPairs = DISTRICT_MATRIX_PRACTICE_SLUGS.length * totalLocations;
 
   const withheldEntries = allLocalized.filter(
     (e) => e.excluded || !e.isIndexable || e.indexationState !== 'INDEXABLE'
@@ -680,7 +681,7 @@ export function getMatrixGovernanceReport(): ServiceLocationGovernanceReport {
   );
 
   return {
-    totalServices: PRACTICE_SLUGS.length,
+    totalServices: DISTRICT_MATRIX_PRACTICE_SLUGS.length,
     totalLocations,
     totalDistricts: 4,
     theoreticalPairs,

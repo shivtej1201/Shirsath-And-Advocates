@@ -16,7 +16,12 @@ import {
   type MappedDistrictSlug,
   type ResponsibleAdvocateId,
 } from '@/lib/advocate-mapping';
-import { PRACTICE_SLUGS, type Locale, type PracticeSlug } from '@/lib/constants';
+import {
+  PRACTICE_SLUGS,
+  isDistrictMatrixPracticeSlug,
+  type Locale,
+  type PracticeSlug,
+} from '@/lib/constants';
 import {
   computeWordCount,
   evaluateLegalTopicIndexability,
@@ -328,20 +333,24 @@ function computeTopicsForLocale(locale: Locale): LegalTopicEntry[] {
       .map((locSlug) => locationsBySlug.get(locSlug))
       .filter((loc): loc is ServiceLocation => Boolean(loc && loc.isIndexable));
 
-    const serviceLocationLinks: LegalTopicServiceLocationRef[] = featuredLocations.map((loc) => {
-      const adv = getAdvocateForLocation(loc.slug, loc.districtId);
-      const displayName = getLocationDisplay(loc, locale);
-      return {
-        serviceSlug: def.practiceSlug,
-        serviceTitle: practiceArea.title,
-        locationSlug: loc.slug,
-        locationName: displayName,
-        districtSlug: loc.districtId,
-        href: localizedPath(locale, `practice/${def.practiceSlug}/${loc.slug}`),
-        advocateName: adv.name[locale],
-        advocateHref: localizedPath(locale, `advocates/${adv.slug}`),
-      };
-    });
+    const serviceLocationLinks: LegalTopicServiceLocationRef[] = isDistrictMatrixPracticeSlug(
+      def.practiceSlug
+    )
+      ? featuredLocations.map((loc) => {
+          const adv = getAdvocateForLocation(loc.slug, loc.districtId);
+          const displayName = getLocationDisplay(loc, locale);
+          return {
+            serviceSlug: def.practiceSlug,
+            serviceTitle: practiceArea.title,
+            locationSlug: loc.slug,
+            locationName: displayName,
+            districtSlug: loc.districtId,
+            href: localizedPath(locale, `practice/${def.practiceSlug}/${loc.slug}`),
+            advocateName: adv.name[locale],
+            advocateHref: localizedPath(locale, `advocates/${adv.slug}`),
+          };
+        })
+      : [];
 
     const advocateIdSet = new Set<ResponsibleAdvocateId>();
     for (const loc of featuredLocations) {

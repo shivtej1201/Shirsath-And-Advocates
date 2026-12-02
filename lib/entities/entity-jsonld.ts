@@ -5,6 +5,8 @@ import {
   type Locale,
   type PracticeSlug,
 } from '@/lib/constants';
+import { OFFICE_CONFIG } from '@/lib/office';
+import { SITE_ENTITY } from '@/lib/site-entity';
 import type { ResolvedDistrict, ServiceLocation } from '@/lib/location-directory';
 import type { PracticeLocationEntry } from '@/lib/practice-directory';
 import type { ServiceLocationMatrixEntry } from '@/lib/service-location-matrix';
@@ -31,24 +33,17 @@ export interface WebPageEntityInput {
   aboutIds?: string[];
   mainEntityId?: string;
   hasBreadcrumb?: boolean;
+  citations?: string[];
 }
 
 const SCHEMA_CONTEXT = 'https://schema.org';
 
 const VERIFIED_OFFICE_HOURS_SPEC = {
   '@type': 'OpeningHoursSpecification',
-  dayOfWeek: [
-    'Monday',
-    'Tuesday',
-    'Wednesday',
-    'Thursday',
-    'Friday',
-    'Saturday',
-    'Sunday',
-  ],
-  opens: '08:00',
-  closes: '19:00',
-} as const;
+  dayOfWeek: [...OFFICE_CONFIG.openingHoursSchema.days],
+  opens: OFFICE_CONFIG.openingHoursSchema.opens,
+  closes: OFFICE_CONFIG.openingHoursSchema.closes,
+};
 
 function buildPostalAddress(model: CanonicalEntityModel) {
   return {
@@ -378,6 +373,7 @@ export function buildWebPageEntity(
     aboutIds,
     mainEntityId,
     hasBreadcrumb = true,
+    citations,
   } = input;
 
   const pagePath = localizedPath(locale, subpath ?? '');
@@ -396,12 +392,14 @@ export function buildWebPageEntity(
     name: title,
     description,
     inLanguage: LOCALE_HTML_LANG[locale],
+    datePublished: SITE_ENTITY.editorialGovernance.lastReviewedIso,
     isPartOf: {
       '@id': model.website.id,
     },
     about: aboutValue,
     ...(mainEntityId ? { mainEntity: { '@id': mainEntityId } } : {}),
     ...(hasBreadcrumb ? { breadcrumb: { '@id': model.ids.breadcrumb(pageUrl) } } : {}),
+    ...(citations && citations.length > 0 ? { citation: citations } : {}),
   };
 }
 
@@ -413,12 +411,13 @@ export function buildServiceEntity(params: {
   description: string;
   subpath: string;
 }): Record<string, unknown> & { '@id': string } {
-  const { locale, practiceTitle, serviceName, description, subpath } = params;
+  const { locale, practiceSlug, practiceTitle, serviceName, description, subpath } = params;
   const resolvedTitle = serviceName ?? practiceTitle ?? '';
   const model = buildCanonicalEntityModel(locale);
   const path = localizedPath(locale, subpath);
   const url = buildAbsoluteCanonicalUrl(path, model.origin);
   const serviceId = model.ids.service(url);
+  const isHighCourt = practiceSlug === 'high-court-matters';
 
   const service: Record<string, unknown> & { '@id': string } = {
     '@context': SCHEMA_CONTEXT,
@@ -441,19 +440,45 @@ export function buildServiceEntity(params: {
     },
   };
 
-  if (model.verifiedLocations.length > 0) {
-    service.areaServed =
-      model.verifiedLocations.length === 1
-        ? buildAreaServedRef(model.verifiedLocations[0], locale)
-        : model.verifiedLocations.map((loc) => buildAreaServedRef(loc, locale));
-  }
+  if (isHighCourt) {
+    service.areaServed = {
+      '@type': 'AdministrativeArea',
+      '@id': `${model.origin}/#place-aurangabad-high-court`,
+      name:
+        locale === 'mr'
+          ? 'मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठ (छत्रपती संभाजीनगर), महाराष्ट्र'
+          : 'Bombay High Court, Bench at Aurangabad (Chhatrapati Sambhajinagar), Maharashtra',
+      containedInPlace: {
+        '@type': 'State',
+        name: locale === 'mr' ? SITE_CONFIG.regionMr : SITE_CONFIG.region,
+        containedInPlace: {
+          '@type': 'Country',
+          name: SITE_CONFIG.country,
+        },
+      },
+    };
+    service.employee = [
+      {
+        '@type': 'Person',
+        '@id': model.person.id,
+        name: model.person.name,
+      },
+    ];
+  } else {
+    if (model.verifiedLocations.length > 0) {
+      service.areaServed =
+        model.verifiedLocations.length === 1
+          ? buildAreaServedRef(model.verifiedLocations[0], locale)
+          : model.verifiedLocations.map((loc) => buildAreaServedRef(loc, locale));
+    }
 
-  if (model.team.length > 0) {
-    service.employee = model.team.map((member) => ({
-      '@type': 'Person',
-      '@id': member.id,
-      name: member.name,
-    }));
+    if (model.team.length > 0) {
+      service.employee = model.team.map((member) => ({
+        '@type': 'Person',
+        '@id': member.id,
+        name: member.name,
+      }));
+    }
   }
 
   return service;
@@ -1155,6 +1180,7 @@ export function buildLegalTopicEntityGraph(params: {
     ];
   }
 
+  const isHighCourt = entry.practiceSlug === 'high-court-matters';
   const serviceId = model.ids.service(pageUrl);
   const legalServiceId = model.ids.districtLegalService(pageUrl);
   const coveredDistrictSlugs = Array.from(
@@ -1166,13 +1192,31 @@ export function buildLegalTopicEntityGraph(params: {
   const activeAreas =
     verifiedLocations.length > 0 ? verifiedLocations : model.verifiedLocations;
 
-  const verifiedProviders = resolveMemberProviders(
-    model,
-    entry.assignedAdvocates.map((adv) => adv.advocateId)
-  );
+  const verifiedProviders = isHighCourt
+    ? [model.person]
+    : resolveMemberProviders(
+        model,
+        entry.assignedAdvocates.map((adv) => adv.advocateId)
+      );
 
-  const areaServedValue =
-    activeAreas.length === 1
+  const areaServedValue = isHighCourt
+    ? {
+        '@type': 'AdministrativeArea',
+        '@id': `${model.origin}/#place-aurangabad-high-court`,
+        name:
+          locale === 'mr'
+            ? 'मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठ (छत्रपती संभाजीनगर), महाराष्ट्र'
+            : 'Bombay High Court, Bench at Aurangabad (Chhatrapati Sambhajinagar), Maharashtra',
+        containedInPlace: {
+          '@type': 'State',
+          name: locale === 'mr' ? SITE_CONFIG.regionMr : SITE_CONFIG.region,
+          containedInPlace: {
+            '@type': 'Country',
+            name: SITE_CONFIG.country,
+          },
+        },
+      }
+    : activeAreas.length === 1
       ? buildAreaServedRef(activeAreas[0], locale)
       : activeAreas.map((loc) => buildAreaServedRef(loc, locale));
 

@@ -77,7 +77,7 @@ describe('US-07 GEO / Entity / Knowledge-Graph readiness', () => {
     expect(serializedBoth).not.toMatch(/localhost|127\.0\.0\.1|vercel\.app|\/en\//i);
   });
 
-  it('keeps Advocate Person factual, omits pending credentials/phone/email, and resolves 6 verified practice areas only', () => {
+  it('keeps Advocate Person factual, omits pending credentials/phone/email, and resolves 8 verified practice areas only', () => {
     const personEn = buildPersonEntity('en');
     const enContent = getContent('en');
 

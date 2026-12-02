@@ -119,12 +119,12 @@ describe('SEO metadata, structured data, sitemap, and robots', () => {
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
 
-    // 7 static*2 (14) + 3 advocates*2 (6) + 6 practice*2 (12) + 1 areas*2 (2)
+    // 7 static*2 (14) + 3 advocates*2 (6) + 8 practice*2 (16) + 1 areas*2 (2)
     // + 4 districts*2 (8) + 39 citywise*2 (78) + 16 practice-district*2 (32)
     // + 234 Service x Location*2 (468) + 1 Legal Resources Hub*2 (2)
-    // + 18 Legal Topics*2 (36) + 18 Topic x Location*2 (36) = 694 URLs
-    expect(urls).toHaveLength(694);
-    expect(new Set(urls).size).toBe(694);
+    // + 26 Legal Topics*2 (52) + 32 Topic x Location*2 (64) = 742 URLs
+    expect(urls).toHaveLength(742);
+    expect(new Set(urls).size).toBe(742);
     expect(urls.every((u) => new URL(u).pathname === '/' || !new URL(u).pathname.endsWith('/'))).toBe(true);
     expect(urls).toContain('https://shirsathadvocates.in/legal-resources');
     expect(urls).toContain('https://shirsathadvocates.in/mr/legal-resources');

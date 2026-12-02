@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "origin": "https://shirsath-and-advocates.vercel.app",
+  "indexablePagesAudited": 742,
+  "totalCsvRows": 748,
+  "duplicateTitlesCount": 0,
+  "duplicateDescriptionsCount": 0,
+  "orphanPagesCount": 0,
+  "orphanPaths": [],
+  "maxCrawlDepthFromRoots": 2,
+  "minInboundLinks": 6,
+  "benchmarkTotalQueries": 212,
+  "benchmarkPassedQueries": 212,
+  "benchmarkFailures": [],
+  "failures": []
+}

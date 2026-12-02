@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import {
   ArrowRight,
+  BookOpen,
   Building2,
   FileText,
+  Gavel,
   Landmark,
   Scale,
   ShieldCheck,
@@ -13,12 +15,14 @@ import type { PracticeSlug } from '@/lib/constants';
 import type { PracticeArea } from '@/lib/types';
 
 const PRACTICE_ICONS: Record<PracticeSlug, LucideIcon> = {
-  'civil-law': Scale,
   'criminal-law': ShieldCheck,
-  'family-law': Users,
+  'civil-law': Scale,
   'property-law': Landmark,
-  'legal-drafting': FileText,
+  'family-law': Users,
+  'high-court-matters': Gavel,
   'banking-finance': Building2,
+  'legal-drafting': FileText,
+  'legal-consultation': BookOpen,
 };
 
 interface PracticeCardProps {

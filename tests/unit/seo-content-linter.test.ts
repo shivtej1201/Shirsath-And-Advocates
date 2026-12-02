@@ -209,7 +209,7 @@ describe('seo-content-linter configurable rule engine', () => {
     expect(dupReport.errors.some((i) => i.ruleId === 'duplicate-h1')).toBe(true);
   });
 
-  it('passes all 694 indexable bilingual pages cleanly without SEO or content errors', () => {
+  it('passes all 742 indexable bilingual pages cleanly without SEO or content errors', () => {
     const snapshots: PageSeoSnapshot[] = [];
     const baseUrl = getSiteUrl();
 
@@ -577,7 +577,7 @@ describe('seo-content-linter configurable rule engine', () => {
     }
 
     const report = lintSiteSnapshots(snapshots);
-    expect(report.totalPages).toBe(694);
+    expect(report.totalPages).toBe(742);
     expect(report.errors).toEqual([]);
     expect(report.warnings).toEqual([]);
     expect(report.passed).toBe(true);

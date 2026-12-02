@@ -39,23 +39,23 @@ const DUMMY_NAMES_REGEX =
 const OBSOLETE_BRAND_REGEX = /Shirsath\s*(?:&|and)\s*Advocates?|\bchambers?\b|चेंबर/i;
 
 describe('Legal Topics, Selective Topic x Location & Expansion Governance', () => {
-  it('maintains 28 candidate topics (18 indexable + 10 withheld) and 18 selective Topic x Location pairs', () => {
+  it('maintains 36 candidate topics (26 indexable + 10 withheld) and 32 selective Topic x Location pairs', () => {
     const summary = getLegalResourcesSummary();
-    expect(summary.topicsCandidateCount).toBe(28);
+    expect(summary.topicsCandidateCount).toBe(36);
     expect(summary.topicsWithheldCount).toBe(10);
-    expect(summary.topicsApplicableCount).toBe(18);
-    expect(summary.topicsPublishedCount).toBe(18);
-    expect(summary.topicsVerifiedCount).toBe(18);
-    expect(summary.topicsIndexableCount).toBe(18);
-    expect(summary.topicLocationsApplicableCount).toBe(18);
-    expect(summary.topicLocationsPublishedCount).toBe(18);
-    expect(summary.topicLocationsVerifiedCount).toBe(18);
-    expect(summary.topicLocationsIndexableCount).toBe(18);
-    expect(summary.totalBilingualIndexableRoutes).toBe(74); // 2 hub + 36 topics + 36 pairs
+    expect(summary.topicsApplicableCount).toBe(26);
+    expect(summary.topicsPublishedCount).toBe(26);
+    expect(summary.topicsVerifiedCount).toBe(26);
+    expect(summary.topicsIndexableCount).toBe(26);
+    expect(summary.topicLocationsApplicableCount).toBe(32);
+    expect(summary.topicLocationsPublishedCount).toBe(32);
+    expect(summary.topicLocationsVerifiedCount).toBe(32);
+    expect(summary.topicLocationsIndexableCount).toBe(32);
+    expect(summary.totalBilingualIndexableRoutes).toBe(118); // 2 hub + 52 topics + 64 pairs
 
-    expect(LEGAL_TOPIC_DEFINITIONS).toHaveLength(18);
+    expect(LEGAL_TOPIC_DEFINITIONS).toHaveLength(26);
     expect(WITHHELD_TOPIC_CANDIDATES).toHaveLength(10);
-    expect(SELECTIVE_TOPIC_LOCATION_SEEDS).toHaveLength(18);
+    expect(SELECTIVE_TOPIC_LOCATION_SEEDS).toHaveLength(32);
 
     // Every withheld candidate must stay blocked/404 and outside sitemap
     const sitemapPaths = new Set(sitemap().map((item) => new URL(item.url).pathname));
@@ -69,11 +69,11 @@ describe('Legal Topics, Selective Topic x Location & Expansion Governance', () =
     }
   }, 15_000);
 
-  it('enforces uniqueness, zero prohibited claims, zero dummy names, and clean bilingual parity on all 18 topics & 18 selective pairs', () => {
+  it('enforces uniqueness, zero prohibited claims, zero dummy names, and clean bilingual parity on all 26 topics & 32 selective pairs', () => {
     const enTopics = getAllLegalTopics('en');
     const mrTopics = getAllLegalTopics('mr');
-    expect(enTopics).toHaveLength(18);
-    expect(mrTopics).toHaveLength(18);
+    expect(enTopics).toHaveLength(26);
+    expect(mrTopics).toHaveLength(26);
 
     for (const topic of [...enTopics, ...mrTopics]) {
       expect(topic.isIndexable).toBe(true);
@@ -94,8 +94,8 @@ describe('Legal Topics, Selective Topic x Location & Expansion Governance', () =
 
     const enPairs = getAllTopicLocationEntries('en');
     const mrPairs = getAllTopicLocationEntries('mr');
-    expect(enPairs).toHaveLength(18);
-    expect(mrPairs).toHaveLength(18);
+    expect(enPairs).toHaveLength(32);
+    expect(mrPairs).toHaveLength(32);
 
     for (const pair of [...enPairs, ...mrPairs]) {
       expect(pair.validationReasons, `${pair.key} (${pair.locale})`).toEqual([]);

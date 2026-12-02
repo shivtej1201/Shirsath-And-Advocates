@@ -1,4 +1,4 @@
-import type { Locale, PracticeSlug } from '@/lib/constants';
+import type { DistrictMatrixPracticeSlug, Locale } from '@/lib/constants';
 import type { DistrictSlug } from '@/lib/location-directory';
 
 export interface ServiceMatrixUiCopy {
@@ -473,7 +473,7 @@ export function getLocationLocalContext(locSlug: string, locale: Locale) {
 }
 
 const SERVICE_CLUSTER_NOTE: Record<
-  PracticeSlug,
+  DistrictMatrixPracticeSlug,
   Record<
     LocationClusterKind,
     Record<Locale, (locDisplay: string, districtName: string, subregionLabel: string) => string>
@@ -667,7 +667,7 @@ export interface ServiceDomainTemplate {
 }
 
 function getClusterNote(
-  serviceSlug: PracticeSlug,
+  serviceSlug: DistrictMatrixPracticeSlug,
   locSlug: string,
   locale: Locale,
   locDisplay: string,
@@ -731,7 +731,7 @@ export const SERVICE_MATRIX_UI: Record<Locale, ServiceMatrixUiCopy> = {
 
 export const HQ_CITY_SLUGS = new Set<DistrictSlug>(['dhule', 'nashik', 'pune', 'nandurbar']);
 
-export const SERVICE_DOMAIN_TEMPLATES: Record<PracticeSlug, ServiceDomainTemplate> = {
+export const SERVICE_DOMAIN_TEMPLATES: Record<DistrictMatrixPracticeSlug, ServiceDomainTemplate> = {
   'civil-law': {
     en: {
       statuteScopeNote:

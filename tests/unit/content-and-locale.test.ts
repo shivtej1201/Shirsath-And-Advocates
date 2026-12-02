@@ -92,10 +92,11 @@ describe('Bilingual content, structural parity, and compliance checks', () => {
     );
   });
 
-  it('resolves all 6 practice areas in both English and Marathi', () => {
+  it('resolves all 8 practice areas in both English and Marathi', () => {
     for (const locale of ['en', 'mr'] as const) {
       const content = getContent(locale);
-      expect(content.practice.areas).toHaveLength(6);
+      expect(content.practice.areas).toHaveLength(8);
+      expect(PRACTICE_SLUGS).toHaveLength(8);
 
       for (const slug of PRACTICE_SLUGS) {
         const area = getPracticeArea(locale, slug);

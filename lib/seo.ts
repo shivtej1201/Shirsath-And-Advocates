@@ -147,6 +147,7 @@ export interface WebPageJsonLdInput {
   aboutIds?: string[];
   mainEntityId?: string;
   hasBreadcrumb?: boolean;
+  citations?: string[];
 }
 
 export function buildWebPageJsonLd(input: WebPageJsonLdInput) {

@@ -139,7 +139,7 @@ export const LEGAL_RESOURCES_UI: Record<
       'Informational note: Reading this page or submitting an initial enquiry via WhatsApp/telephone (+91 7887512383) or written form does not create an advocate-client relationship.',
     statutoryReviewLabel: 'Statutory Currency & Editorial Review',
     statutoryReviewStatus:
-      'General Statutory Reference (BNS / BNSS / BSA & Maharashtra Statutes) · Pending Advocate Sign-Off Review Date',
+      'General Statutory Reference (BNS / BNSS / BSA & Maharashtra Statutes) · Editorial Review: December 2026',
     contactEnquiryLabel: 'Request Procedural Consultation',
     backToHubLabel: 'All Legal Resources',
   },
@@ -174,7 +174,7 @@ export const LEGAL_RESOURCES_UI: Record<
       'सूचना: येथील माहिती केवळ सामान्य परिचयासाठी आहे; +91 7887512383 किंवा संपर्क अर्जाद्वारे चौकशी केल्याने वकील-पक्षकार संबंध निर्माण होत नाही.',
     statutoryReviewLabel: 'वैधानिक अद्ययावत स्थिती व परीक्षण',
     statutoryReviewStatus:
-      'सामान्य वैधानिक संदर्भ (BNS / BNSS / BSA व महाराष्ट्र अधिनियम) · अंतिम अधिवक्ता स्वाक्षरी परीक्षण प्रलंबित',
+      'सामान्य वैधानिक संदर्भ (BNS / BNSS / BSA व महाराष्ट्र अधिनियम) · संपादकीय पडताळणी: डिसेंबर २०२६',
     contactEnquiryLabel: 'सल्लामसलत चौकशी करा',
     backToHubLabel: 'सर्व विधी संदर्भ पहा',
   },
@@ -1888,6 +1888,734 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
           question: 'महाराष्ट्रात सहकारी पतसंस्थांची कर्ज वसुली प्रक्रिया कशी चालते?',
           answer:
             'थकीत कर्जाबाबत सहायक निबंधकांकडे कलम १०१ वसुली दाखला प्रक्रिया किंवा वाद असल्यास सहकार न्यायालयात कलम ९१ अंतर्गत दावा चालवला जातो.',
+        },
+      ],
+    },
+  },
+  {
+    slug: 'writ-petitions',
+    practiceSlug: 'high-court-matters',
+    indexabilityStatus: 'INDEXABLE',
+    editorialStatus: 'published',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    featuredLocationSlugs: ['dhule', 'nandurbar'],
+    relatedTopicSlugs: ['high-court-appeals-and-bail', 'property-mutation-and-land-records', 'limitation-and-jurisdiction-assessment'],
+    en: {
+      title: 'Writ Petitions (Bombay High Court, Aurangabad Bench)',
+      h1: 'Writ Petitions Before Bombay High Court, Bench at Aurangabad',
+      eyebrow: 'High Court Matters · Articles 226 & 227',
+      seoTitle: 'Writ Petitions Aurangabad Bench | Shirsath & Associates',
+      seoDescription:
+        'Overview of constitutional Article 226 and supervisory Article 227 writ petitions before the Bombay High Court, Bench at Aurangabad.',
+      introduction:
+        'Writ jurisdiction under Articles 226 and 227 of the Constitution empowers the Bombay High Court, Bench at Aurangabad to examine statutory illegality, jurisdictional errors, or violation of natural justice by public authorities, tribunals, and subordinate civil or criminal courts within its territorial jurisdiction.',
+      generalMeaning: [
+        'Article 226 addresses administrative, municipal, revenue, and quasi-judicial action where an authority acts beyond statutory power or denies a legally protected hearing, while Article 227 provides supervisory correction over interlocutory or appellate orders passed by Trial, District, or Cooperative Courts.',
+        'At Shirsath & Associates, High Court writ representation is handled by Principal Advocate Adv. Chandan D. Shirsath strictly before the Bench at Aurangabad (Chhatrapati Sambhajinagar), subject to territorial jurisdiction and statutory alternate-remedy thresholds.',
+      ],
+      commonSituations: [
+        'Supervisory Article 227 challenges against interim injunction, amendment, or procedural orders from subordinate District Courts.',
+        'Constitutional Article 226 scrutiny of final revenue, municipal, service, or licensing orders lacking statutory appeal.',
+        'Public Interest Litigation (PIL) and mandamus requests seeking performance of non-discretionary public statutory duties.',
+      ],
+      relevantDocuments: [
+        'Certified copy of the impugned judgment, quasi-judicial order, or administrative notice alongside lower-court roznama.',
+        'Complete pleadings, written statements, replies, and statutory appeal records placed before the subordinate authority.',
+        'Chronological synopsis demonstrating exhaustion of statutory remedies or justification for direct constitutional intervention.',
+      ],
+      generalProcess:
+        'After record verification confirms territorial jurisdiction of the Aurangabad Bench and absence of an efficacious alternative statutory remedy, the memo of petition, list of dates, annexures, and sworn affidavit are compiled and served prior to admission hearing.',
+      whenAdviceRelevant:
+        'Delay or incomplete annexation of lower-court exhibits can invite preliminary dismissal; threshold record audit before filing helps assess maintainability.',
+      faqs: [
+        {
+          question: 'Which High Court Bench is covered by Shirsath & Associates for writ matters?',
+          answer:
+            'High Court matters are pursued strictly before the Bombay High Court, Bench at Aurangabad (Chhatrapati Sambhajinagar), depending on territorial jurisdiction and matter suitability.',
+        },
+        {
+          question: 'When is Article 227 invoked instead of a regular civil appeal?',
+          answer:
+            'Article 227 addresses jurisdictional defects or patent perversity in subordinate court or tribunal orders where the statute provides no further regular appeal remedy.',
+        },
+      ],
+    },
+    mr: {
+      title: 'रिट याचिका (मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठ)',
+      h1: 'मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठातील रिट याचिका माहिती',
+      eyebrow: 'उच्च न्यायालयीन कामकाज · कलम २२६ व २२७',
+      seoTitle: 'रिट याचिका — औरंगाबाद खंडपीठ | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठासमोर राज्यघटनेतील कलम २२६ व २२७ अंतर्गत रिट याचिका, देखरेख अधिकार व कायदेशीर प्रक्रियेची माहिती.',
+      introduction:
+        'शासकीय प्राधिकरणे, महसूल अधिकारी, न्यायाधिकरणे किंवा कनिष्ठ न्यायालयांच्या आदेशांमध्ये अधिकारक्षेत्राचा भंग, नैसर्गिक न्यायाचे उल्लंघन अथवा स्पष्ट कायदेशीर त्रुटी असल्यास राज्यघटनेच्या कलम २२६ व २२७ अंतर्गत मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठात रिट याचिका दाखल होऊ शकते.',
+      generalMeaning: [
+        'कलम २२६ अन्वये प्रशासकीय व अर्ध-न्यायिक निर्णयांची घटनात्मक तपासणी होते, तर कलम २२७ अन्वये जिल्हा व तालुका स्तरावरील कनिष्ठ न्यायालयांच्या अंतरिम किंवा अंतिम आदेशांवर देखरेख अधिकार वापरले जातात.',
+        'शिरसाठ अँड असोसिएट्सतर्फे उच्च न्यायालयीन कामकाज केवळ मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठ (छत्रपती संभाजीनगर) येथील अधिकारक्षेत्रातील प्रकरणांपुरते प्रमुख अधिवक्ता अ‍ॅड. चंदन डी. शिरसाठ यांच्याद्वारे पाहिले जाते.',
+      ],
+      commonSituations: [
+        'तालुका व जिल्हा दिवाणी न्यायालयांच्या अंतरिम आदेशांविरुद्ध कलम २२७ अन्वये देखरेख याचिका.',
+        'महसूल, स्थानिक स्वराज्य संस्था किंवा वैधानिक प्राधिकरणांच्या अंतिम आदेशांना कलम २२६ अन्वये आव्हान.',
+        'सार्वजनिक कर्तव्य पालनासाठी मँडमस किंवा जनहित याचिकेद्वारे (PIL) घटनात्मक दाद मागणे.',
+      ],
+      relevantDocuments: [
+        'आव्हान द्यावयाच्या आदेशाची प्रमाणित प्रत, कनिष्ठ न्यायालयाचा रोजानामा व पूर्वीचे सर्व अर्ज.',
+        'तहसीलदार, प्रांतअधिकारी किंवा सत्र न्यायालयापुढील मूळ जबाब व पुराव्यांच्या जोडण्या.',
+        'पर्यायी वैधानिक अपील वापरले असल्याचा किंवा थेट रिट दाखल करण्यामागील कारणमीमांसा तपशील.',
+      ],
+      generalProcess:
+        'औरंगाबाद खंडपीठाचे प्रादेशिक अधिकारक्षेत्र व पर्यायी उपायांची तपासणी पूर्ण करून तारखांच्या अनुक्रमानुसार रिट याचिका, शपथपत्र व जोडपत्रे दाखल केली जातात आणि प्राथमिक सुनावणीसाठी सादर होतात.',
+      whenAdviceRelevant:
+        'कनिष्ठ न्यायालयाचे आदेश मिळाल्यानंतर तात्काळ कागदपत्रांची पडताळणी केल्यास अवाजवी विलंब टाळता येतो.',
+      faqs: [
+        {
+          question: 'उच्च न्यायालयीन रिट याचिका कोणत्या खंडपीठासमोर चालविल्या जातात?',
+          answer:
+            'उच्च न्यायालयीन कामकाज प्रादेशिक अधिकारक्षेत्राच्या अधीन राहून केवळ मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठ (छत्रपती संभाजीनगर) येथे पाहिले जाते.',
+        },
+        {
+          question: 'पर्यायी अपील उपलब्ध असताना रिट याचिका दाखल करता येते का?',
+          answer:
+            'सामान्यतः वैधानिक पर्यायी उपाय उपलब्ध असल्यास आधी तो वापरावा लागतो; मात्र अधिकारक्षेत्राचा अभाव किंवा नैसर्गिक न्यायाचा गंभीर भंग असल्यास अपवादात्मक परिस्थितीत उच्च न्यायालय विचार करू शकते.',
+        },
+      ],
+    },
+  },
+  {
+    slug: 'high-court-appeals-and-bail',
+    practiceSlug: 'high-court-matters',
+    indexabilityStatus: 'INDEXABLE',
+    editorialStatus: 'published',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    featuredLocationSlugs: ['dhule', 'nandurbar'],
+    relatedTopicSlugs: ['writ-petitions', 'bail', 'anticipatory-bail'],
+    en: {
+      title: 'High Court Bail, Criminal Appeals & Quashing (Aurangabad Bench)',
+      h1: 'High Court Bail, Appeals & Revisions — Aurangabad Bench',
+      eyebrow: 'High Court Matters · Appellate & Bail Practice',
+      seoTitle: 'High Court Bail & Appeals Guide | Shirsath & Associates',
+      seoDescription:
+        'Legal guide on regular bail, anticipatory bail, criminal appeals, revisions, and quashing petitions before Bombay High Court, Aurangabad Bench.',
+      introduction:
+        'When Sessions or District Courts decline bail or pass final orders, further remedies—including High Court bail applications, appeals against conviction or sentence, civil first or second appeals, and inherent quashing petitions under Section 528 BNSS (former 482 CrPC)—lie before the Bombay High Court, Bench at Aurangabad.',
+      generalMeaning: [
+        'High Court bail applications follow a reasoned rejection order from the Sessions Court and focus on charge-sheet parity, custody duration, medical urgency, or absence of prima facie incriminating material.',
+        'Appellate and revision remedies address substantial questions of law in Second Appeals under Section 100 CPC, sentence suspension during criminal appeals, and quashing of abusive proceedings lacking statutory ingredients.',
+      ],
+      commonSituations: [
+        'Regular or anticipatory bail petitions instituted before the Aurangabad Bench after Sessions rejection.',
+        'Criminal appeals seeking suspension of sentence alongside challenge to Trial or Sessions convictions.',
+        'Section 528 BNSS / 482 CrPC quashing petitions grounded in settlement in non-heinous disputes or abuse of process.',
+      ],
+      relevantDocuments: [
+        'Certified copy of the Sessions Court rejection order or Trial Court conviction judgment.',
+        'Complete FIR, remand papers, post-investigation chargesheet, and witness depositions.',
+        'Medical certificates, parity orders for co-accused, or registered settlement deed where applicable.',
+      ],
+      generalProcess:
+        'Following preparation of certified appellate paper-books and statutory limitation checks, petitions are instituted at Aurangabad Bench, served upon the Public Prosecutor or Caveator, and argued on record.',
+      whenAdviceRelevant:
+        'Statutory appeal limitation runs strictly from judgment pronouncement or certified-copy receipt, making immediate paper evaluation critical.',
+      faqs: [
+        {
+          question: 'Is a Sessions Court bail order required before approaching the High Court?',
+          answer:
+            'In practice, High Courts generally expect an applicant to approach the Court of Session first unless exceptional circumstances justify direct filing.',
+        },
+        {
+          question: 'Can criminal proceedings be challenged without waiting for trial conclusion?',
+          answer:
+            'In narrow legally defined grounds—such as absence of disclosed offence ingredients or mediated matrimonial settlements—High Court inherent jurisdiction under BNSS Section 528 may be examined.',
+        },
+      ],
+    },
+    mr: {
+      title: 'उच्च न्यायालयीन जामीन, फौजदारी अपिले व रद्दबातल याचिका',
+      h1: 'उच्च न्यायालयीन जामीन, अपिले व पुनरीक्षण — औरंगाबाद खंडपीठ',
+      eyebrow: 'उच्च न्यायालयीन कामकाज · जामीन व अपील',
+      seoTitle: 'उच्च न्यायालय जामीन व अपिले — औरंगाबाद | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठासमोर जामीन अर्ज, फौजदारी व दिवाणी अपिले, पुनरीक्षण आणि कलम ५२८ BNSS रद्दबातल याचिकेची माहिती.',
+      introduction:
+        'सत्र किंवा जिल्हा न्यायालयाने जामीन नाकारल्यास अथवा अंतिम निर्णय दिल्यास त्याविरुद्ध उच्च न्यायालयीन जामीन अर्ज, शिक्षेविरुद्ध अपिले, दिवाणी द्वितीय अपिले व कलम ५२८ BNSS (पूर्वीचे ४८२ CrPC) रद्दबातल याचिका मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठात दाखल केल्या जातात.',
+      generalMeaning: [
+        'सत्र न्यायालयाचा नकार आदेश, दोषारोपपत्रातील भूमिका, सह-आरोपींना मिळालेला जामीन व कोठडीचा कालावधी या मुद्द्यांवर उच्च न्यायालयात जामीन सुनावणी होते.',
+        'दिवाणी संहिता कलम १०० अन्वये महत्त्वाच्या कायदेशीर मुद्द्यांवरील द्वितीय अपील, फौजदारी शिक्षेस स्थगिती व कायद्याचा गैरवापर थांबविण्यासाठी रद्दबातल याचिका देखील याच मंचासमोर चालतात.',
+      ],
+      commonSituations: [
+        'सत्र न्यायालयाच्या नकारानंतर नियमित किंवा अटकपूर्व जामिनासाठी औरंगाबाद खंडपीठात अर्ज.',
+        'दोषसिद्धीविरुद्ध फौजदारी अपील व प्रलंबित कालावधीसाठी शिक्षा स्थगिती अर्ज.',
+        'गुन्ह्याचे घटक सिद्ध होत नसल्यास किंवा तडजोडीअंती कलम ५२८ BNSS अंतर्गत एफआयआर रद्द करण्याची याचिका.',
+      ],
+      relevantDocuments: [
+        'सत्र किंवा कनिष्ठ न्यायालयाच्या नकार अथवा निकालाच्या प्रमाणित प्रती.',
+        'संपूर्ण एफआयआर, रिमांड अहवाल, आरोपपत्र व संबंधित साक्षीदारांचे जबाब.',
+        'सह-आरोपींचे जामीन आदेश, वैद्यकीय नोंदी किंवा पक्षकारांमधील समझोता दस्त.',
+      ],
+      generalProcess:
+        'निकाल किंवा नकार आदेशापासून मुदत मर्यादेची गणना करून प्रमाणित अपील पुस्तिका तयार होते आणि सरकारी वकील किंवा प्रतिवादीस नोटीस देऊन औरंगाबाद खंडपीठापुढे बाजू मांडली जाते.',
+      whenAdviceRelevant:
+        'अपील किंवा जामीन अर्जातील कायदेशीर मुदती मोजण्यासाठी आदेश मिळताच सर्व प्रमाणित कागदपत्रे तपासून घेणे आवश्यक असते.',
+      faqs: [
+        {
+          question: 'उच्च न्यायालयात जामिनासाठी थेट अर्ज करण्यापूर्वी सत्र न्यायालयात जाणे आवश्यक असते का?',
+          answer:
+            'साधारण प्रक्रियेनुसार अपवादात्मक परिस्थिती वगळता प्रथम संबंधित जिल्हा सत्र न्यायालयाकडून आदेश घेणे अपेक्षित असते.',
+        },
+        {
+          question: 'तडजोड झालेल्या किंवा तथ्यहीन गुन्ह्यातील एफआयआर रद्द होऊ शकते का?',
+          answer:
+            'कायदेशीर निकषांनुसार गुन्ह्याचे घटक न दिसल्यास किंवा विशिष्ट प्रकरणांत वैध तडजोड झाल्यास BNSS कलम ५२८ अंतर्गत औरंगाबाद खंडपीठासमोर दाद मागण्याची शक्यता तपासता येते.',
+        },
+      ],
+    },
+  },
+  {
+    slug: 'legal-opinion-and-case-assessment',
+    practiceSlug: 'legal-consultation',
+    indexabilityStatus: 'INDEXABLE',
+    editorialStatus: 'published',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    featuredLocationSlugs: ['dhule', 'sakri', 'nashik', 'pune'],
+    relatedTopicSlugs: ['limitation-and-jurisdiction-assessment', 'property-document-review', 'legal-notice'],
+    en: {
+      title: 'Written Legal Opinions & Documentary Case Assessment',
+      h1: 'Written Legal Opinions, Document Scrutiny & Case Assessment',
+      eyebrow: 'Legal Consultation & Opinions · Record Review',
+      seoTitle: 'Written Legal Opinions & Review | Shirsath & Associates',
+      seoDescription:
+        'How pre-litigation documentary scrutiny, written legal opinions, and remedy evaluation assist civil, property, family, and financial decisions.',
+      introduction:
+        'Legal consultation and written opinions evaluate furnished records, statutory compliance, contractual rights, and procedural exposure across civil, criminal, property, family, and financial disputes prior to executing documents or initiating court proceedings.',
+      generalMeaning: [
+        'Structured consultation separates confirmed documentary facts from disputed assertions by cross-checking deeds, revenue records, bank statements, notices, and prior court orders.',
+        'At Shirsath & Associates, consultations are scheduled by prior appointment through the Pimpalner office (Tal. Sakri, Dist. Dhule) or coordinated written review across covered Maharashtra jurisdictions.',
+      ],
+      commonSituations: [
+        'Pre-transaction written legal opinion on property conveyance chains, mortgages, and encumbrances.',
+        'Threshold evaluation before serving a legal notice, replying to court summons, or defending civil/criminal claims.',
+        'Objective reassessment of appellate grounds following an adverse trial court or revenue ruling.',
+      ],
+      relevantDocuments: [
+        'Sequential date-wise summary of events signed or prepared by the enquiring party.',
+        'Uncropped readable copies of deeds, contracts, notices, FIRs, plaints, or revenue extracts.',
+        'Specific legal questions requiring clarity before committing to transaction or litigation steps.',
+      ],
+      generalProcess:
+        'Upon reviewing submitted files and applicable enactments, the advocate identifies legally sustainable remedies, limitation risks, evidentiary gaps, and procedural options without offering outcome assurances.',
+      whenAdviceRelevant:
+        'Early documentary scrutiny before signing binding deeds or ignoring statutory notices prevents avoidable procedural defects.',
+      faqs: [
+        {
+          question: 'Does requesting a consultation establish an advocate-client relationship automatically?',
+          answer:
+            'No; submitting an enquiry or scheduling initial review does not establish an advocate-client relationship or provide any assurance regarding case outcome.',
+        },
+        {
+          question: 'How are documents shared for formal consultation and written opinion?',
+          answer:
+            'Consultations follow prior coordination via the Contact page or +91 7887512383 (Office Hours: 08:00 AM – 7:00 PM) with structured record examination.',
+        },
+      ],
+    },
+    mr: {
+      title: 'लेखी विधी अभिप्राय व कागदपत्र प्रकरण विश्लेषण',
+      h1: 'लेखी विधी अभिप्राय, दस्तऐवज तपासणी व कायदेशीर मार्गदर्शन',
+      eyebrow: 'कायदेशीर सल्ला व अभिप्राय · दस्त तपासणी',
+      seoTitle: 'लेखी विधी अभिप्राय व दस्त तपासणी | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'दिवाणी, फौजदारी, मालमत्ता, कौटुंबिक व बँकिंग प्रकरणांमध्ये कागदपत्रांची पडताळणी, लेखी विधी अभिप्राय व उपलब्ध कायदेशीर मार्गांची माहिती.',
+      introduction:
+        'कोणताही करार करण्यापूर्वी अथवा न्यायालयात दावा व अर्ज दाखल करण्यापूर्वी उपलब्ध कागदपत्रे, कायदेशीर तरतुदी, हक्क आणि संभाव्य जोखमींचे वस्तुनिष्ठ मूल्यमापन कायदेशीर सल्ला व लेखी विधी अभिप्रायात केले जाते.',
+      generalMeaning: [
+        'तपासणीमध्ये खरेदीखते, महसूल अभिलेख, बँक विवरणपत्रे, कायदेशीर नोटिसा व पूर्वीचे न्यायालयीन आदेश कालक्रमानुसार तपासून वैध पुरावे व त्रुटी स्पष्ट केल्या जातात.',
+        'शिरसाठ अँड असोसिएट्समध्ये पिंपळनेर (ता. साक्री, जि. धुळे) कार्यालयात पूर्वनियोजित भेटीने अथवा समन्वयित लेखी तपासणीद्वारे सल्ला व अभिप्राय प्रक्रिया चालते.',
+      ],
+      commonSituations: [
+        'जमीन किंवा फ्लॅट खरेदी-तारण व्यवहारापूर्वी मालकी साखळीबाबत लेखी विधी अभिप्राय.',
+        'कायदेशीर नोटीस पाठविण्यापूर्वी किंवा मिळालेल्या समन्स-नोटिसीस उत्तर देण्यापूर्वी सल्ला.',
+        'दिवाणी, महसूल किंवा सत्र न्यायालयाच्या निर्णयानंतर अपील करण्यायोग्य मुद्द्यांचे विश्लेषण.',
+      ],
+      relevantDocuments: [
+        'घटनेचा तारखेनुसार स्पष्ट व सलग सारांश.',
+        'सर्व संबंधित करार, खरेदीखत, सातबारा, नोटीस, एफआयआर किंवा निकालाच्या स्पष्ट प्रती.',
+        'सल्ला घेणाऱ्या पक्षकारास स्पष्ट करावयाचे नेमके कायदेशीर प्रश्न.',
+      ],
+      generalProcess:
+        'सादर केलेल्या कागदपत्रांच्या आधारे लागू कायदे, मुदत मर्यादा, न्यायालयीन मंच आणि आवश्यक पुराव्यांचे विश्लेषण करून उपलब्ध पर्याय समजावून सांगितले जातात.',
+      whenAdviceRelevant:
+        'बंधनकारक करारावर स्वाक्षरी करण्यापूर्वी किंवा वैधानिक नोटीसची मुदत उलटण्यापूर्वी दस्त तपासणी करणे उपयुक्त ठरते.',
+      faqs: [
+        {
+          question: 'प्राथमिक चौकशी किंवा सल्ला घेतल्याने वकील-अशील संबंध तात्काळ प्रस्थापित होतो का?',
+          answer:
+            'नाही; केवळ चौकशी नोंदविल्याने किंवा कागदपत्रे सादर केल्याने आपोआप वकील-अशील संबंध प्रस्थापित होत नाही आणि निकालाची कोणतीही खात्री दिली जात नाही.',
+        },
+        {
+          question: 'लेखी अभिप्रायासाठी सल्ल्याची वेळ कशी निश्चित करावी?',
+          answer:
+            'संपर्क पृष्ठावरील लेखी अर्ज किंवा +91 7887512383 (कार्यालय वेळ: सकाळी ०८:०० ते सायंकाळी ०७:००) द्वारे पूर्वनियोजित वेळ निश्चित करता येते.',
+        },
+      ],
+    },
+  },
+  {
+    slug: 'limitation-and-jurisdiction-assessment',
+    practiceSlug: 'legal-consultation',
+    indexabilityStatus: 'INDEXABLE',
+    editorialStatus: 'published',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    featuredLocationSlugs: ['dhule', 'sakri', 'nashik', 'pune'],
+    relatedTopicSlugs: ['legal-opinion-and-case-assessment', 'civil-disputes', 'writ-petitions'],
+    en: {
+      title: 'Limitation Periods, Territorial Jurisdiction & Forum Assessment',
+      h1: 'Limitation Periods, Territorial Jurisdiction & Court Forum Guide',
+      eyebrow: 'Legal Consultation & Opinions · Jurisdiction Check',
+      seoTitle: 'Jurisdiction & Limitation Assessment | Shirsath & Associates',
+      seoDescription:
+        'Procedural guide explaining statutory limitation bars, territorial and pecuniary jurisdiction, and choosing between Taluka, District, Special, and High Courts.',
+      introduction:
+        'Before initiating or defending any civil suit, revenue proceeding, criminal complaint, or High Court writ, statutory limitation under the Limitation Act 1963 and proper territorial, pecuniary, and subject-matter jurisdiction determine whether a court can legally entertain the dispute.',
+      generalMeaning: [
+        'Territorial jurisdiction typically follows where the immovable property lies, where the defendant resides or carries on business, or where the cause of action wholly or partly arose; pecuniary thresholds separate Civil Judge Junior Division, Senior Division, and District Commercial forums.',
+        'Filing before a wrong forum or beyond statutory deadlines (such as 3 years for money recovery, 12 years for certain possession suits, or strict 30/90-day appeal windows) risks dismissal on threshold maintainability.',
+      ],
+      commonSituations: [
+        'Distinguishing Civil Court jurisdiction from Mamlatdar, Revenue (SDO/Collector), Cooperative Court, or Family Court bars.',
+        'Calculating exact limitation expiration dates after statutory notices under Section 138 NI Act or SARFAESI.',
+        'Evaluating condonation of delay pleas (Section 5 Limitation Act) alongside appeal certification dates.',
+      ],
+      relevantDocuments: [
+        'Certified date stamps on postal tracking, bank memos, contracts, or impugned judicial orders.',
+        'Property village/taluka survey particulars fixing territorial revenue and civil court boundaries.',
+        'Suit valuation documents, registered stamp duty values, or monetary claim invoices.',
+      ],
+      generalProcess:
+        'Jurisdiction and limitation verification maps accrual of cause of action, exclusions under special statutes, and mandatory pre-litigation mediation where applicable before selecting the right court.',
+      whenAdviceRelevant:
+        'A claim dismissed solely for limitation expiry or lack of jurisdiction wastes valuable remedies; threshold forum audit safeguards procedural maintainability.',
+      faqs: [
+        {
+          question: 'What happens if a civil suit is filed after the Limitation Act period expires?',
+          answer:
+            'Under Section 3 of the Limitation Act 1963, courts are bound to dismiss time-barred original suits even if limitation is not pleaded in defence.',
+        },
+        {
+          question: 'Can private parties agree to confer jurisdiction on a court that otherwise has none?',
+          answer:
+            'Parties can select one among two or more legally competent courts by contract, but cannot confer subject-matter or territorial jurisdiction upon an incompetent court.',
+        },
+      ],
+    },
+    mr: {
+      title: 'मुदत मर्यादा (Limitation), अधिकारक्षेत्र व न्यायालयीन मंच निवड',
+      h1: 'दावा मुदत मर्यादा, प्रादेशिक अधिकारक्षेत्र व योग्य न्यायालय निवड',
+      eyebrow: 'कायदेशीर सल्ला व अभिप्राय · अधिकारक्षेत्र',
+      seoTitle: 'मुदत मर्यादा व न्यायालयीन अधिकारक्षेत्र | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'मर्यादा कायदा १९६३, प्रादेशिक व आर्थिक अधिकारक्षेत्र आणि तालुका, जिल्हा, विशेष न्यायाधिकरण किंवा उच्च न्यायालयांमधील योग्य मंच निवडीची माहिती.',
+      introduction:
+        'दिवाणी दावा, महसूल अपील, फौजदारी तक्रार किंवा उच्च न्यायालयीन रिट दाखल करण्यापूर्वी मर्यादा कायदा १९६३ मधील मुदत मर्यादा आणि संबंधित न्यायालयाचे प्रादेशिक, आर्थिक व विषयनिहाय अधिकारक्षेत्र तपासणे कायदेशीरदृष्ट्या बंधनकारक असते.',
+      generalMeaning: [
+        'स्थावर मालमत्तेचे ठिकाण, प्रतिवादीचे वास्तव्य किंवा वादाचे कारण घडलेले ठिकाण यानुसार प्रादेशिक अधिकारक्षेत्र ठरते; तर दाव्याच्या मूल्यांकनावरून कनिष्ठ स्तर, वरिष्ठ स्तर किंवा व्यावसायिक न्यायालयाचा मंच निश्चित होतो.',
+        'चुकीच्या न्यायालयात किंवा वैधानिक मुदत उलटल्यानंतर (उदा. आर्थिक वसुली ३ वर्षे, किंवा ठराविक ३०/९० दिवसांच्या अपील मुदती) दावा दाखल केल्यास गुणवत्तेवर सुनावणीपूर्वीच फेटाळला जाऊ शकतो.',
+      ],
+      commonSituations: [
+        'दिवाणी न्यायालय विरुद्ध तहसीलदार/महसूल मंच, सहकार न्यायालय किंवा कौटुंबिक न्यायालयाच्या मर्यादा ठरविणे.',
+        'धनादेश अनादर किंवा सरफैसी प्रक्रियेत वैधानिक दिवसांची अचूक मोजणी करणे.',
+        'अपील विलंबास क्षमा अर्ज (कलम ५ मर्यादा कायदा) सादर करण्यासाठी प्रमाणित तारखा तपासणे.',
+      ],
+      relevantDocuments: [
+        'टपाल पोच तारखा, बँक मेमो दिनांक, करार व आव्हान आदेशावरील प्रमाणित तारीख नोंदी.',
+        'मालमत्तेचे गाव व तालुका क्षेत्र सिद्ध करणारे सातबारा किंवा मिळकत पत्रिका उतारे.',
+        'दाव्याचे आर्थिक मूल्य निश्चित करणारी देयके व मुद्रांक शुल्क मूल्यांकन कागदपत्रे.',
+      ],
+      generalProcess:
+        'वादाचे मूळ कारण उद्भवल्याची तारीख, कायद्यातील अपवाद व विशेष अधिनियमांतील तरतुदी तपासून योग्य तालुका, जिल्हा किंवा औरंगाबाद खंडपीठ मंच निश्चित केला जातो.',
+      whenAdviceRelevant:
+        'मुदत मर्यादा संपण्यापूर्वी अचूक न्यायालय निवडल्यास दावा फेटाळला जाण्याचा धोका टाळता येतो.',
+      faqs: [
+        {
+          question: 'मर्यादा कालावधी उलटल्यानंतर मूळ दिवाणी दावा दाखल केल्यास काय होते?',
+          answer:
+            'मर्यादा कायदा कलम ३ अन्वये प्रतिपक्षाने आक्षेप घेतला नसला तरी मुदतबाह्य मूळ दावा न्यायालय फेटाळण्यास बांधील असते.',
+        },
+        {
+          question: 'पक्षकार आपसातील कराराने कोणत्याही न्यायालयाचे अधिकारक्षेत्र ठरवू शकतात का?',
+          answer:
+            'दोन किंवा अधिक सक्षम न्यायालयांपैकी एकाची निवड कराराने करता येते; परंतु मुळात अधिकारक्षेत्र नसलेल्या न्यायालयास कराराने अधिकार देता येत नाहीत.',
+        },
+      ],
+    },
+  },
+  {
+    slug: 'property-mutation-and-land-records',
+    practiceSlug: 'property-law',
+    indexabilityStatus: 'INDEXABLE',
+    editorialStatus: 'published',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    featuredLocationSlugs: ['dhule', 'sakri', 'nashik', 'pune'],
+    relatedTopicSlugs: ['property-document-review', 'property-disputes', 'sale-deed'],
+    en: {
+      title: 'Property Mutation (Ferfar), 7/12 Extract & Land Record Appeals',
+      h1: 'Property Mutation (Ferfar), 7/12 Extract & Land Record Proceedings',
+      eyebrow: 'Property & Land Disputes · Revenue Records',
+      seoTitle: 'Property Mutation (Ferfar) & 7/12 Guide | Shirsath & Associates',
+      seoDescription:
+        'Legal guide on Maharashtra Land Revenue Code Sections 149-155 mutation (Ferfar), 7/12 extract corrections, Circle Officer objections, and SDO appeals.',
+      introduction:
+        'Following property purchase, partition, gift, release, court decree, or inheritance, fiscal revenue updates under Sections 149 and 150 of the Maharashtra Land Revenue Code 1966 record mutation entries (Ferfar) into the 7/12 extract (Satbara), 8A holding account, or City Survey Property Card.',
+      generalMeaning: [
+        'While revenue mutation records possession and land-revenue liability rather than establishing standalone civil ownership, erroneous, un-notified, or contested Ferfar entries often trigger RTS objections before Circle Officers, Tahsildars, and Sub-Divisional Officers (SDO).',
+        'Disputed title questions inside mutation proceedings generally await adjudication by a competent Civil Court, whereas clerical mistakes, heirship omissions, and boundary/area discrepancies follow structured Section 155 and Section 247 MLRC appellate channels.',
+      ],
+      commonSituations: [
+        'Filing or contesting RTS objections against disputed heirship (Varas) or unregistered transaction Ferfar entries.',
+        'Applying for certified clerical or area corrections under Section 155 MLRC alongside government survey measurements.',
+        'Instituting RTS appeals under Section 247 MLRC before the Sub-Divisional Officer (Prant Adhikari) and Additional Collector.',
+      ],
+      relevantDocuments: [
+        'Complete chain of old and current Ferfar extracts, Form 7/12 (Satbara), Form 8A, and Property Card.',
+        'Registered sale deed, partition deed, heirship/succession certificate, or Civil Court decree under certification.',
+        'Circle Officer notice service records, objection receipts, and certified TILR measurement sketch maps.',
+      ],
+      generalProcess:
+        'Record audit inspects how each prior Ferfar moved across historical 7/12 extracts; procedural non-service of notice or breach of statutory waiting periods forms the basis for revenue appeals or accompanying civil title declaration suits.',
+      whenAdviceRelevant:
+        'Reviewing historical Ferfar chains alongside Civil Court jurisdiction clarifies whether an RTS revenue appeal or a substantive Civil suit is legally proper.',
+      faqs: [
+        {
+          question: 'Does a 7/12 mutation (Ferfar) entry alone confer permanent civil ownership title?',
+          answer:
+            'No; under settled law, revenue records reflect fiscal/possessory entries and cannot defeat registered title deeds or competent Civil Court title decrees.',
+        },
+        {
+          question: 'Where does an appeal lie against a Circle Officer or Tahsildar Ferfar decision in Maharashtra?',
+          answer:
+            'First revenue appeals (RTS Appeals) generally lie before the Sub-Divisional Officer (SDO / Prant Adhikari) under Section 247 of the Maharashtra Land Revenue Code within prescribed limitation.',
+        },
+      ],
+    },
+    mr: {
+      title: 'मालमत्ता फेरफार (Ferfar), सातबारा उतारा व जमीन अभिलेख अपिले',
+      h1: 'फेरफार नोंद, सातबारा उतारा व महसूल अभिलेख कार्यवाही — माहिती',
+      eyebrow: 'मालमत्ता व जमीन वाद · महसूल अभिलेख',
+      seoTitle: 'फेरफार नोंद व सातबारा उतारा मार्गदर्शन | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'महाराष्ट्र जमीन महसूल संहिता कलम १४९-१५५ व २४७ अंतर्गत फेरफार नोंद, सातबारा (७/१२) दुरुस्ती, मंडळ अधिकारी हरकत व प्रांतअधिकारी RTS अपिलांची माहिती.',
+      introduction:
+        'खरेदीखत, वाटप, बक्षीसपत्र, न्यायालयाचा हुकूमनामा किंवा वारसा हक्काने मालमत्तेत बदल झाल्यास महाराष्ट्र जमीन महसूल संहिता १९६६ च्या कलम १४९ व १५० अन्वये सातबारा (७/१२), ८अ किंवा मिळकत पत्रिकेवर फेरफार (Ferfar) नोंद करण्यात येते.',
+      generalMeaning: [
+        'महसुली फेरफार नोंदी केवळ जमीन महसूल भरणा व ताबा दर्शवितात आणि त्या स्वतःहून दिवाणी मालकी हक्क निर्माण करत नाहीत; मात्र चुकीच्या किंवा नोटीस न देता केलेल्या फेरफारामुळे वाद निर्माण होऊन मंडळ अधिकारी, तहसीलदार व प्रांतअधिकाऱ्यांकडे हरकती व RTS अपिले चालतात.',
+        'जर मालकी हक्काचा मूलभूत दिवाणी वाद असेल तर त्यावर दिवाणी न्यायालयाचा निर्णय अंतिम मानला जातो, तर कारकुनी चुका व हद्द दुरुस्तीसाठी कलम १५५ व कलम २४७ अंतर्गत महसूल अपिल प्रक्रिया उपलब्ध असते.',
+      ],
+      commonSituations: [
+        'वारसा हक्क (Varas Nond), मृत्युपत्र किंवा चुकीच्या फेरफार नोंदीवर मंडळ अधिकाऱ्यांकडे हरकत घेणे.',
+        'कलम १५५ अंतर्गत सातबारावरील क्षेत्रफळ व लेखनदुरुस्ती तसेच मोजणी नकाशा सुधारणा अर्ज.',
+        'तहसीलदार आदेशाविरुद्ध उपविभागीय अधिकारी (प्रांतअधिकारी) व अपर जिल्हाधिकाऱ्यांकडे कलम २४७ RTS अपील.',
+      ],
+      relevantDocuments: [
+        'संपूर्ण जुने-नवे फेरफार उतारे, सातबारा (७/१२), ८अ खाते व मिळकत पत्रिका नोंदी.',
+        'नोंदणीकृत खरेदीखत, वाटणीपत्र, वारसा दाखला किंवा दिवाणी न्यायालयाच्या निकालाची प्रत.',
+        'नोटीस बजावणी तपशील, हरकत अर्जाची पोच व भूमि अभिलेख मोजणी नकाशा.',
+      ],
+      generalProcess:
+        'मागील अनेक वर्षांची फेरफार साखळी तपासली जाते; कायदेशीर नोटीस प्रक्रियेचा भंग आढळल्यास महसूल अपील अथवा आवश्यकतेनुसार मालकी हक्काचा दिवाणी दावा विचारात घेतला जातो.',
+      whenAdviceRelevant:
+        'महसुली अपिलात जायचे की दिवाणी न्यायालयात मूळ दावा दाखल करायचा हे वेळेवर ठरविल्यास अनावश्यक दुहेरी कार्यवाही टाळता येते.',
+      faqs: [
+        {
+          question: 'फक्त सातबारा उताऱ्यावर नाव किंवा फेरफार नोंद असल्यास कायदेशीर मालकी सिद्ध होते का?',
+          answer:
+            'नाही; सातबारा व फेरफार हे महसुली अभिलेख आहेत, ते नोंदणीकृत खरेदीखत किंवा दिवाणी न्यायालयाच्या हुकूमनाम्यापेक्षा श्रेष्ठ मालकी हक्क देत नाहीत.',
+        },
+        {
+          question: 'फेरफार निर्णयाविरुद्ध महसूल अपील कोठे दाखल केले जाते?',
+          answer:
+            'मंडळ अधिकारी किंवा तहसीलदारांच्या फेरफार निर्णयाविरुद्ध महाराष्ट्र जमीन महसूल संहिता कलम २४७ अंतर्गत उपविभागीय अधिकारी (SDO / प्रांतअधिकारी) यांच्याकडे अपील दाखल करता येते.',
+        },
+      ],
+    },
+  },
+  {
+    slug: 'specific-performance',
+    practiceSlug: 'civil-law',
+    indexabilityStatus: 'INDEXABLE',
+    editorialStatus: 'published',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    featuredLocationSlugs: ['pune', 'nashik', 'dhule', 'sakri'],
+    relatedTopicSlugs: ['civil-disputes', 'injunction', 'sale-deed'],
+    en: {
+      title: 'Specific Performance of Contracts & Agreements to Sell',
+      h1: 'Specific Performance Suits & Agreement Enforcement Guide',
+      eyebrow: 'Civil Law & Litigation · Specific Relief',
+      seoTitle: 'Specific Performance Suits Guide | Shirsath & Associates',
+      seoDescription:
+        'Guide to Specific Relief Act suits for enforcement of Agreements to Sell (Sathe-Khat), continuous readiness, and injunction reliefs in Maharashtra Civil Courts.',
+      introduction:
+        'When a seller or contracting party refuses to execute a promised conveyance or contractual obligation despite an Agreement to Sell (Sathe-Khat / Banakhat), the aggrieved party may sue for Specific Performance alongside alternative refund or injunction relief under the Specific Relief Act 1963.',
+      generalMeaning: [
+        'Following the 2018 amendment to the Specific Relief Act, specific enforcement is treated as the principal statutory remedy subject to contract validity, clear payment evidence, and continuous proof of the plaintiff’s readiness and willingness.',
+        'Under Article 54 of the Limitation Act 1963, limitation typically runs 3 years from the fixed execution date or from notice of refusal when no fixed date was prescribed.',
+      ],
+      commonSituations: [
+        'Suits requiring execution of registered Sale Deeds after receipt of earnest money (Bayana) under Sathe-Khat.',
+        'Obtaining temporary injunctions preventing third-party transfers during specific-performance trial pendency.',
+        'Defending specific-performance claims citing sham security transactions, non-payment, or expiry of limitation.',
+      ],
+      relevantDocuments: [
+        'Executed Agreement to Sell (Sathe-Khat / Banakhat), stamp verification, and notary/registration particulars.',
+        'Bank RTGS, NEFT, cheque encashment records, or stamped receipts proving earnest and part-consideration payments.',
+        'Pre-suit notice calling upon performance, proof of Sub-Registrar attendance, and readiness to pay balance price.',
+      ],
+      generalProcess:
+        'Examination checks registration requirements (Registration Act Section 17), limitation dates, and payment readiness before issuing performance notice and instituting civil suit in the District Civil Court.',
+      whenAdviceRelevant:
+        'Allowing property alienation after seller refusal or letting the 3-year window lapse severely narrows contractual recovery remedies.',
+      faqs: [
+        {
+          question: 'Can an unregistered Agreement to Sell still support a specific performance suit?',
+          answer:
+            'Under the proviso to Section 49 of the Registration Act, an unregistered agreement affecting immovable property may be received as evidence of a contract in a suit for specific performance subject to stamp duty sufficiency.',
+        },
+        {
+          question: 'What is "readiness and willingness" in a Specific Relief suit?',
+          answer:
+            'Section 16(c) requires the claimant to prove continuous financial capacity (readiness) and genuine intention/conduct (willingness) to fulfil remaining contractual terms.',
+        },
+      ],
+    },
+    mr: {
+      title: 'करार पूर्तता (Specific Performance) व साठेखत अंमलबजावणी दावे',
+      h1: 'करार पूर्तता दावे (Specific Performance) व साठेखत अंमलबजावणी',
+      eyebrow: 'दिवाणी कायदा · विशिष्ट अनुतोष अधिनियम',
+      seoTitle: 'करार पूर्तता व साठेखत दावे माहिती | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'साठेखत (Banakhat) नंतर खरेदीखत करून न दिल्यास विशिष्ट अनुतोष अधिनियमांतर्गत करार पूर्तता दावा, तयारी व मनाई हुकुमाची माहिती.',
+      introduction:
+        'स्थावर मालमत्तेचे साठेखत किंवा लेखी करार करून व इसार (Bayana) रक्कम स्वीकारल्यानंतर विक्रेत्याने ठरल्याप्रमाणे अंतिम खरेदीखत नोंदणी करून देण्यास नकार दिल्यास विशिष्ट अनुतोष अधिनियम १९६३ अन्वये करार पूर्ततेचा (Specific Performance) दिवाणी दावा दाखल केला जातो.',
+      generalMeaning: [
+        '२०१८ च्या कायदा दुरुस्तीनंतर वैध करार, रक्कम भरल्याचे पुरावे आणि दावा करणाऱ्याची उर्वरित रक्कम देण्याची सततची तयारी व इच्छा (Readiness and Willingness) सिद्ध असल्यास करार पूर्तता हा प्रमुख उपाय मानला जातो.',
+        'मर्यादा कायद्याच्या कलम ५४ नुसार करारात ठरलेल्या तारखेपासून किंवा नकार कळाल्याच्या तारखेपासून ३ वर्षांची दावा मुदत लागू होते.',
+      ],
+      commonSituations: [
+        'साठेखत व इसार रकमेनंतर अंतिम खरेदीखतासाठी दिवाणी न्यायालयात करार पूर्तता दावा व तृतीय पक्ष विक्री रोखण्याचा मनाई हुकूम.',
+        'व्यवहार केवळ कर्ज तारण असल्याचे दाखवून अथवा मुदतबाह्य दाव्याविरुद्ध प्रतिवादीतर्फे कायदेशीर बचाव.',
+        'करार अंमलबजावणी शक्य नसल्यास पर्यायी म्हणून दिलेली रक्कम व्याजासह परत मागणे.',
+      ],
+      relevantDocuments: [
+        'मूळ साठेखत, मुद्रांक शुल्क भरल्याची नोंद व साक्षीदारांचा तपशील.',
+        'बँक आरटीजीएस, धनादेश किंवा पावतीद्वारे इसार व पुढील रक्कम भरल्याचे पुरावे.',
+        'करार पूर्ततेसाठी पाठविलेली लेखी नोटीस, दुय्यम निबंधक कार्यालयातील उपस्थितीची नोंद व शिल्लक रकमेची क्षमता.',
+      ],
+      generalProcess:
+        'कराराची वैधता, मुद्रांक व नोंदणी कायद्यातील कलम ४९ च्या अटी आणि ३ वर्षांची मुदत तपासून नोटीस पाठविली जाते आणि संबंधित दिवाणी न्यायालयात दावा व तात्पुरता मनाई हुकूम अर्ज दाखल केला जातो.',
+      whenAdviceRelevant:
+        'विक्रेत्याने नकार दिल्यानंतर मालमत्तेचे परस्पर हस्तांतरण होण्यापूर्वी किंवा मुदत उलटण्यापूर्वी कायदेशीर तपासणी करणे आवश्यक असते.',
+      faqs: [
+        {
+          question: 'नोंदणीकृत नसलेल्या साठेखतावर करार पूर्तता दावा चालतो का?',
+          answer:
+            'नोंदणी अधिनियम कलम ४९ च्या परंतुकाअन्वये अपूर्ण नोंदणी असलेले साठेखत योग्य मुद्रांक शुल्क असल्यास करार पूर्तता दाव्यात पुरावा म्हणून ग्राह्य धरले जाऊ शकते.',
+        },
+        {
+          question: 'दाव्यात "तयारी व इच्छा" (Readiness and Willingness) म्हणजे काय?',
+          answer:
+            'कलम १६(क) अन्वये दावा करणाऱ्याकडे उर्वरित रक्कम देण्याची आर्थिक क्षमता (Readiness) व करार पूर्ण करण्याची सातत्यपूर्ण तयारी (Willingness) असावी लागते.',
+        },
+      ],
+    },
+  },
+  {
+    slug: 'discharge-and-trial-process',
+    practiceSlug: 'criminal-law',
+    indexabilityStatus: 'INDEXABLE',
+    editorialStatus: 'published',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    featuredLocationSlugs: ['dhule', 'sakri', 'nashik', 'pune'],
+    relatedTopicSlugs: ['bail', 'criminal-complaints', 'high-court-appeals-and-bail'],
+    en: {
+      title: 'Criminal Discharge Applications, Chargesheet Scrutiny & Trial Stages',
+      h1: 'Criminal Discharge Applications & Trial Process Guide',
+      eyebrow: 'Criminal Law & Litigation · Trial & Discharge',
+      seoTitle: 'Criminal Discharge & Trial Stages | Shirsath & Associates',
+      seoDescription:
+        'Overview of criminal chargesheet evaluation, BNSS/CrPC discharge petitions prior to framing of charge, witness examination, and Sessions/Magisterial trial stages.',
+      introduction:
+        'Following filing of a police chargesheet or Magisterial process, an accused person can scrutinize whether collected evidence raises grave suspicion for framing formal charges through a Discharge Application, or defend the prosecution through structured cross-examination during trial.',
+      generalMeaning: [
+        'Discharge provisions (Sections 250 and 262 BNSS / former 227 and 239 CrPC) permit dismissal before evidence begins if the uncontroverted chargesheet materials do not disclose essential ingredients of any offence.',
+        'Where formal charges are framed, criminal trials move sequentially through prosecution witness testimony, defence cross-examination, Section 351 BNSS (former 313 CrPC) accused explanation, defence evidence if elected, final arguments, and reasoned judgment.',
+      ],
+      commonSituations: [
+        'Filing Sessions or JMFC discharge applications pointing to lack of admissible material or statutory sanction gaps.',
+        'Conducting technical cross-examination of investigating officers, panchas, and medical/forensic witnesses.',
+        'Preparing Section 351 BNSS explanatory statements and written arguments prior to trial verdict.',
+      ],
+      relevantDocuments: [
+        'Complete police report (chargesheet) comprising FIR, spot panchnama, seizure memos, and Section 180 BNSS statements.',
+        'Medical injury reports, FSL/chemical analysis certificates, CDR/electronic preservation certificates.',
+        'Prior bail orders, court roznama, and any valid statutory sanction or compromise records.',
+      ],
+      generalProcess:
+        'Careful comparison between FIR allegations, witness contradictions, and documentary exhibits identifies whether threshold discharge grounds apply prior to framing of charge or defence points should be preserved for cross-examination.',
+      whenAdviceRelevant:
+        'Inspecting full chargesheet papers upon receipt helps utilize narrow statutory windows—such as 60 days in Sessions cases under BNSS—before charge framing.',
+      faqs: [
+        {
+          question: 'When can an accused apply for discharge in a criminal case?',
+          answer:
+            'After police supply of the complete chargesheet and before the Court frames formal charges, an application may be moved showing absence of prima facie grounds to proceed.',
+        },
+        {
+          question: 'What happens at the stage of accused statement (Section 351 BNSS / 313 CrPC)?',
+          answer:
+            'Once prosecution witnesses conclude testimony, the Court puts every incriminating circumstance appearing in evidence directly to the accused to elicit personal explanation without oath.',
+        },
+      ],
+    },
+    mr: {
+      title: 'फौजदारी दोषमुक्ती अर्ज, आरोपपत्र पडताळणी व खटला प्रक्रिया',
+      h1: 'फौजदारी दोषमुक्ती अर्ज (Discharge) व खटला प्रक्रिया माहिती',
+      eyebrow: 'फौजदारी कायदा · खटला व दोषमुक्ती',
+      seoTitle: 'फौजदारी दोषमुक्ती व खटला प्रक्रिया | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'पोलीस आरोपपत्र (Chargesheet) तपासणी, आरोप निश्चितीपूर्वी दोषमुक्ती (Discharge) अर्ज, साक्षीदारांची उलटतपासणी व फौजदारी खटला टप्प्यांची माहिती.',
+      introduction:
+        'पोलीसांनी न्यायालयात आरोपपत्र (Chargesheet) दाखल केल्यानंतर किंवा दंडाधिकाऱ्यांनी समन्स काढल्यानंतर उपलब्ध कागदपत्रांमध्ये गुन्ह्याचे प्राथमिक घटक दिसत नसल्यास दोषमुक्ती अर्ज (Discharge) सादर केला जातो; अन्यथा साक्ष व उलटतपासणीद्वारे रीतसर खटला चालतो.',
+      generalMeaning: [
+        'BNSS कलम २५० व २६२ (पूर्वीचे CrPC कलम २२७ व २३९) अन्वये आरोप निश्चितीपूर्वी (Framing of Charge) आरोपपत्रातील संपूर्ण साहित्य पाहता खटला चालविण्याजोगे सबळ कारण नसल्यास आरोपीस दोषमुक्त करण्याची तरतूद आहे.',
+        'आरोप निश्चित झाल्यास सरकारपक्षाचे साक्षीदार तपासणे, बचाव पक्षाची उलटतपासणी, कलम ३५१ BNSS (पूर्वीचे ३१३ CrPC) अंतर्गत आरोपीचे निवेदन, अंतिम युक्तिवाद आणि निकाल अशा टप्प्यांत खटला पूर्ण होतो.',
+      ],
+      commonSituations: [
+        'सत्र न्यायालय किंवा प्रथम वर्ग न्यायदंडाधिकाऱ्यांकडे दोषमुक्ती (Discharge) अर्ज सादर करणे.',
+        'पंच, तपास अधिकारी व वैद्यकीय साक्षीदारांची तांत्रिक उलटतपासणी घेणे.',
+        'खटल्याच्या अंतिम टप्प्यात कलम ३५१ BNSS निवेदन व लेखी युक्तिवाद तयार करणे.',
+      ],
+      relevantDocuments: [
+        'संपूर्ण पोलीस आरोपपत्र, एफआयआर, घटनास्थळ व जप्ती पंचनामा आणि साक्षीदारांचे जबाब.',
+        'वैद्यकीय अहवाल, न्यायवैद्यक प्रयोगशाळा (FSL) अहवाल व इलेक्ट्रॉनिक पुराव्यांचे प्रमाणपत्र.',
+        'पूर्वीचे जामीन आदेश, न्यायालयाचा रोजानामा व वैधानिक परवानगी कागदपत्रे.',
+      ],
+      generalProcess:
+        'आरोपपत्रातील साक्षीदारांचे जबाब व कागदपत्रांमधील विसंगती तपासून आरोप निश्चितीपूर्वी दोषमुक्ती अर्ज योग्य ठरेल की उलटतपासणीसाठी मुद्दे राखीव ठेवावेत हे ठरविले जाते.',
+      whenAdviceRelevant:
+        'न्यायालयाकडून आरोपपत्राची प्रत मिळताच मुदतीत संपूर्ण कागदपत्रांची पडताळणी केल्यास दोषमुक्ती अर्जाच्या वैधानिक कालावधीचा योग्य वापर होतो.',
+      faqs: [
+        {
+          question: 'फौजदारी खटल्यात दोषमुक्ती (Discharge) अर्ज केव्हा करता येतो?',
+          answer:
+            'पोलीस आरोपपत्र दाखल झाल्यानंतर व न्यायालयाने रीतसर आरोप निश्चित (Charge Frame) करण्यापूर्वी उपलब्ध पुराव्यात प्राथमिक गुन्हा दिसत नसल्यास दोषमुक्ती अर्ज दाखल करता येतो.',
+        },
+        {
+          question: 'खटल्यातील कलम ३५१ BNSS (पूर्वीचे ३१३ CrPC) टप्पा म्हणजे काय?',
+          answer:
+            'सरकारपक्षाचे सर्व साक्षीदार तपासल्यानंतर पुराव्यात आलेल्या प्रतिकूल परिस्थितीबाबत न्यायालय आरोपीस थेट स्पष्टीकरण देण्याची संधी देते.',
+        },
+      ],
+    },
+  },
+  {
+    slug: 'domestic-violence-protection',
+    practiceSlug: 'family-law',
+    indexabilityStatus: 'INDEXABLE',
+    editorialStatus: 'published',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    featuredLocationSlugs: ['pune', 'nashik', 'dhule', 'sakri'],
+    relatedTopicSlugs: ['maintenance', 'divorce', 'child-custody'],
+    en: {
+      title: 'Domestic Violence Act Protection & Residence Proceedings',
+      h1: 'Domestic Violence Act (PWDVA) Protection & Relief Guide',
+      eyebrow: 'Family & Matrimonial Matters · Protection & Residence',
+      seoTitle: 'Domestic Violence Act Relief Guide | Shirsath & Associates',
+      seoDescription:
+        'Legal guide on Protection of Women from Domestic Violence Act 2005 applications, shared-household residence orders, interim maintenance, and respondent defences.',
+      introduction:
+        'Proceedings under the Protection of Women from Domestic Violence Act 2005 (PWDVA) enable aggrieved women in domestic relationships to seek protective civil-style remedies before the Judicial Magistrate First Class—spanning protection orders, shared-household residence protection, monetary maintenance, and temporary custody.',
+      generalMeaning: [
+        'Unlike punitive criminal prosecutions under BNS Section 85, PWDVA proceedings prioritize immediate non-harassment protection (Section 18), protection against dispossession from a shared household (Section 19), economic support (Section 20), and temporary child custody (Section 21).',
+        'Equally, named respondents are entitled to contest jurisdiction, file sworn financial income-expenditure affidavits, clarify true shared-household rights, and oppose generalized or time-barred allegations.',
+      ],
+      commonSituations: [
+        'Seeking urgent interim ex parte or bipartite protection and residence relief before JMFC Courts.',
+        'Coordinating maintenance and sworn asset disclosures alongside parallel Hindu Marriage Act or BNSS 144 proceedings.',
+        'Contesting misjoinder of distant relatives or seeking modification/setting aside in Sessions appeals under Section 29.',
+      ],
+      relevantDocuments: [
+        'Marriage or domestic relationship records, address proof confirming shared residence, and identity particulars.',
+        'Written Domestic Incident Report (DIR) if filed, medical/police NC complaints, and correspondence records.',
+        'Sworn Affidavit of Assets and Liabilities with bank statements, salary slips, and tax returns for both parties.',
+      ],
+      generalProcess:
+        'An application under Section 12 PWDVA is presented to the competent JMFC within territorial residence or cause limits; following notice and sworn financial affidavits, the Court evaluates interim orders pending evidence.',
+      whenAdviceRelevant:
+        'Filing complete financial disclosures and clarifying overlapping Family/JMFC reliefs prevents conflicting interim orders across forums.',
+      faqs: [
+        {
+          question: 'Can both husband and wife obtain relief or defend under Section 29 PWDVA appeal?',
+          answer:
+            'Section 29 of the Domestic Violence Act allows any aggrieved person or respondent to appeal a Magistrate’s final or interim order before the Court of Session within 30 days from service.',
+        },
+        {
+          question: 'Does a shared-household residence order depend solely on ownership title?',
+          answer:
+            'Under settled judicial precedent, Section 17 protects residence in a shared household irrespective of whether the aggrieved person holds ownership title, subject to lawful eviction procedures.',
+        },
+      ],
+    },
+    mr: {
+      title: 'कौटुंबिक हिंसाचार संरक्षण कायदा (PWDVA) व निवास आदेश कार्यवाही',
+      h1: 'कौटुंबिक हिंसाचार संरक्षण कायदा (PWDVA) व हक्क माहिती',
+      eyebrow: 'कौटुंबिक व वैवाहिक प्रकरणे · संरक्षण व निवास',
+      seoTitle: 'कौटुंबिक हिंसाचार कायदा संरक्षण माहिती | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'घरगुती हिंसाचारापासून महिलांचे संरक्षण अधिनियम २००५ अंतर्गत संरक्षण आदेश, राहत्या घराचा हक्क (Shared Household), पोटगी व कलम २९ अपिलांची माहिती.',
+      introduction:
+        'घरगुती हिंसाचारापासून महिलांचे संरक्षण अधिनियम २००५ (PWDVA) अन्वये पीडित महिलेस प्रथम वर्ग न्यायदंडाधिकाऱ्यांसमोर संरक्षण आदेश, एकत्र राहत्या घराचा (Shared Household) हक्क, आर्थिक मदत व तात्पुरता ताबा मिळविण्यासाठी अर्ज करता येतो.',
+      generalMeaning: [
+        'कलम १८ अन्वये हिंसाचारास प्रतिबंध, कलम १९ अन्वये राहत्या घरातून बाहेर न काढण्याचे आदेश, कलम २० अन्वये आर्थिक मदत व कलम २१ अन्वये तात्पुरता बालसंगोपन ताबा या नागरी स्वरूपाच्या संरक्षणाचा यात समावेश होतो.',
+        'त्याचप्रमाणे प्रतिवादी पक्षकारासही अधिकारक्षेत्रावर आक्षेप नोंदविण्याचा, उत्पन्न-खर्चाचे शपथपत्र सादर करण्याचा आणि चुकीच्या आरोपांविरुद्ध बचाव मांडण्याचा कायदेशीर अधिकार असतो.',
+      ],
+      commonSituations: [
+        'न्यायदंडाधिकारी न्यायालयात कलम १२ अन्वये तातडीचे अंतरिम संरक्षण व निवास आदेश अर्ज.',
+        'कौटुंबिक न्यायालय घटस्फोट किंवा BNSS कलम १४४ पोटगी अर्जासोबत समांतर उत्पन्न शपथपत्र समन्वय.',
+        'दंडाधिकाऱ्यांच्या आदेशाविरुद्ध कलम २९ अंतर्गत ३० दिवसांत सत्र न्यायालयात अपील.',
+      ],
+      relevantDocuments: [
+        'विवाह किंवा कौटुंबिक संबंध व एकत्र वास्तव्याचे पुरावे दर्शविणारी कागदपत्रे.',
+        'नोंदविलेले पोलीस एनसी अर्ज, वैद्यकीय नोंदी किंवा घरगुती घटना अहवाल (DIR).',
+        'दोन्ही पक्षकारांचे उत्पन्न, बँक खाती, पगार स्लिप व खर्चाचे प्रमाणित शपथपत्र.',
+      ],
+      generalProcess:
+        'कलम १२ अर्जानंतर प्रतिवादीस नोटीस बजावली जाते आणि दोन्ही बाजूंची उत्पन्न-संपत्ती शपथपत्रे तपासून अंतरिम आदेश व पुढील साक्ष नोंदणी केली जाते.',
+      whenAdviceRelevant:
+        'एकाच वेळी वेगवेगळ्या न्यायालयांमध्ये पोटगी व निवासाचे अर्ज प्रलंबित असल्यास सुसंगत मांडणीसाठी अचूक कायदेशीर सल्ला आवश्यक असतो.',
+      faqs: [
+        {
+          question: 'कौटुंबिक हिंसाचार कायद्यातील आदेशाविरुद्ध अपील कोठे व किती दिवसांत करता येते?',
+          answer:
+            'कलम २९ अन्वये न्यायदंडाधिकाऱ्यांचा अंतिम किंवा अंतरिम आदेश मिळाल्यापासून ३० दिवसांच्या आत सत्र न्यायालयात अपील करता येते.',
+        },
+        {
+          question: 'राहत्या घराचा हक्क (Shared Household) मागण्यासाठी मालकी हक्क आवश्यक असतो का?',
+          answer:
+            'कायदेशीर तरतुदीनुसार एकत्र राहत्या घरात मालकी हक्क नसला तरी कायद्याने ठरविलेल्या प्रक्रियेशिवाय महिलेस त्या घरातून काढता येत नाही.',
         },
       ],
     },

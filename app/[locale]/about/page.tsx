@@ -15,6 +15,12 @@ import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
+import {
+  AuthoritativeSources,
+  EntityQuickFacts,
+} from '@/components/seo/EntitySummaryAndSources';
+import { getSourcesForCoreScope } from '@/lib/content-sources';
+import { getCoreEntityQuickFacts } from '@/lib/site-entity';
 
 export async function generateMetadata({
   params,
@@ -50,6 +56,8 @@ export default async function AboutPage({
   const aboutPath = localizedPath(locale, 'about');
 
   const ids = getEntityIds();
+  const aboutSources = getSourcesForCoreScope('about', locale);
+  const aboutQuickFacts = getCoreEntityQuickFacts(locale, 'about');
 
   return (
     <>
@@ -63,6 +71,7 @@ export default async function AboutPage({
             aboutId: ids.organization,
             mainEntityId: ids.organization,
             hasBreadcrumb: true,
+            citations: aboutSources.map((s) => s.url),
           }),
           buildOrganizationEntity(locale),
           buildBreadcrumbJsonLd([
@@ -124,6 +133,10 @@ export default async function AboutPage({
                 ))}
               </dl>
             </div>
+
+            <EntityQuickFacts locale={locale} facts={aboutQuickFacts} />
+
+            <AuthoritativeSources locale={locale} sources={aboutSources} />
 
             <div className="border-l-2 border-gold bg-ivory/50 p-6">
               <h2 className="font-serif text-xl font-medium text-charcoal">

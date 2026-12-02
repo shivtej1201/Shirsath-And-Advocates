@@ -60,13 +60,11 @@ export function FaqSection({ content }: FaqSectionProps) {
                     </button>
                   </h3>
 
-                  {isOpen ? (
-                    <div id={panelId} role="region" aria-labelledby={buttonId} className="pb-6">
-                      <p className="max-w-[65ch] font-sans text-sm leading-relaxed text-muted sm:text-[0.9375rem]">
-                        {item.answer}
-                      </p>
-                    </div>
-                  ) : null}
+                  <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!isOpen} className="pb-6">
+                    <p className="max-w-[65ch] font-sans text-sm leading-relaxed text-muted sm:text-[0.9375rem]">
+                      {item.answer}
+                    </p>
+                  </div>
                 </div>
               );
             })}

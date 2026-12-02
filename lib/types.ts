@@ -62,7 +62,10 @@ export interface PracticeArea {
   slug: PracticeSlug;
   number: string;
   title: string;
+  shortTitle: string;
   shortSummary: string;
+  geoQuestion: string;
+  geoAnswer: string;
   overview: string;
   natureOfWorkHeading: string;
   natureOfWork: string[];
@@ -280,6 +283,7 @@ export interface SiteContent {
     eyebrow: string;
     title: string;
     lead: string;
+    positioningStatement: string;
     complianceNote: string;
     scopeDisclaimer: string;
     legalInfoHeading: string;

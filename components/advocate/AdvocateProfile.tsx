@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import type { AdvocateTeamMember } from '@/lib/advocate-directory';
 import { getContactChannels } from '@/lib/contact-directory';
-import { SITE_CONFIG } from '@/lib/constants';
+import { DISTRICT_MATRIX_PRACTICE_SLUGS, PRACTICE_SLUGS, SITE_CONFIG, type PracticeSlug } from '@/lib/constants';
 import type { ResolvedDistrict, ServiceLocation } from '@/lib/location-directory';
 import type { ResponsibleAdvocateId } from '@/lib/advocate-mapping';
 import {
@@ -15,6 +15,8 @@ import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
 import { LinkButton } from '@/components/common/Button';
 import { Section } from '@/components/common/Section';
+import { AuthoritativeSources } from '@/components/seo/EntitySummaryAndSources';
+import { getSourcesForCoreScope } from '@/lib/content-sources';
 
 interface AdvocateProfileProps {
   content: SiteContent;
@@ -63,6 +65,16 @@ export function AdvocateProfile({
   ];
 
   const practiceLabelMap = new Map(practice.areas.map((a) => [a.slug, a.title]));
+  const displayedPracticeSlugs: PracticeSlug[] = member.isPrincipal
+    ? [...PRACTICE_SLUGS]
+    : Array.from(
+        new Set([
+          ...(member.practiceAreas.length > 0
+            ? member.practiceAreas
+            : [...DISTRICT_MATRIX_PRACTICE_SLUGS]),
+          'legal-consultation' as PracticeSlug,
+        ])
+      );
 
   return (
     <Section surface="white">
@@ -149,7 +161,7 @@ export function AdvocateProfile({
                 </dt>
                 <dd className="sm:col-span-8">
                   <ul className="flex flex-wrap gap-x-5 gap-y-2">
-                    {member.practiceAreas.map((areaSlug) => (
+                    {displayedPracticeSlugs.map((areaSlug) => (
                       <li key={areaSlug}>
                         <Link
                           href={localizedPath(locale, `practice/${areaSlug}`)}
@@ -310,6 +322,11 @@ export function AdvocateProfile({
               {content.team.backToTeamLabel}
             </Link>
           </div>
+
+          <AuthoritativeSources
+            locale={locale}
+            sources={getSourcesForCoreScope('advocates', locale)}
+          />
         </div>
       </div>
     </Section>

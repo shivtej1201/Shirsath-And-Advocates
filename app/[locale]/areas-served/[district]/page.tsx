@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
 import { getVerifiedAdvocatesForCoverage } from '@/lib/advocate-directory';
 import { getAdvocateForPage } from '@/lib/advocate-mapping';
-import { LOCALES } from '@/lib/constants';
+import { LOCALES, isDistrictMatrixPracticeSlug } from '@/lib/constants';
 import {
   getAllDistrictSlugs,
   getAllDistricts,
@@ -20,7 +20,9 @@ import { AdvocateCoverageCard } from '@/components/advocate/AdvocateCoverageCard
 import { LinkButton } from '@/components/common/Button';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
+import { AuthoritativeSources } from '@/components/seo/EntitySummaryAndSources';
 import { LocationBreadcrumb } from '@/components/seo/LocationBreadcrumb';
+import { getSourcesForDistrict } from '@/lib/content-sources';
 import {
   LocationJsonLd,
   buildAreasServedDistrictJsonLd,
@@ -178,7 +180,15 @@ export default async function DistrictHubPage({
               </h2>
               <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
               <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-                {content.practice.areas.map((area) => (
+                {content.practice.areas
+                  .filter(
+                    (area) =>
+                      isDistrictMatrixPracticeSlug(area.slug) ||
+                      area.slug === 'legal-consultation' ||
+                      (area.slug === 'high-court-matters' &&
+                        (district.slug === 'dhule' || district.slug === 'nandurbar'))
+                  )
+                  .map((area) => (
                   <li key={area.slug}>
                     <Link
                       href={localizedPath(locale, `practice/${area.slug}`)}
@@ -260,6 +270,11 @@ export default async function DistrictHubPage({
                 })}
               </ul>
             </article>
+
+            <AuthoritativeSources
+              locale={locale}
+              sources={getSourcesForDistrict(district.slug, locale)}
+            />
           </div>
 
           <aside className="space-y-8 lg:col-span-4">

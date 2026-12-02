@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getVerifiedAdvocatesForCoverage } from '@/lib/advocate-directory';
 import { getContactChannels } from '@/lib/contact-directory';
-import { SITE_CONFIG, type Locale } from '@/lib/constants';
+import { SITE_CONFIG, isDistrictMatrixPracticeSlug, type Locale } from '@/lib/constants';
 import type { ServiceLocation, ServiceLocationUiCopy } from '@/lib/location-directory';
 import { getPracticeLocationLinksForDistrict } from '@/lib/practice-directory';
 import {
@@ -160,7 +160,9 @@ export function ServiceLocationPage({
                 {isPending ? ui.practiceAreasDescription : ui.practiceAreasDescriptionVerified}
               </p>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                {siteContent.practice.areas.map((area) => {
+                {siteContent.practice.areas
+                  .filter((area) => isDistrictMatrixPracticeSlug(area.slug))
+                  .map((area) => {
                   const matrixEntries = getServiceLocationEntriesForLocation(locale, location.slug);
                   const locServiceEntry = matrixEntries.find(
                     (entry) => entry.serviceSlug === area.slug
@@ -196,6 +198,32 @@ export function ServiceLocationPage({
                   );
                 })}
               </ul>
+              <div className="mt-4 flex flex-wrap gap-3 border-t border-charcoal/12 pt-4">
+                <Link
+                  href={localizedPath(locale, 'practice/legal-consultation')}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 font-sans text-xs font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                >
+                  <span>
+                    {isMr
+                      ? 'कायदेशीर सल्ला व विधी अभिप्राय (कागदपत्र तपासणी)'
+                      : 'Legal Consultation & Opinions (Document Examination)'}
+                  </span>
+                  <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-gold-accessible" />
+                </Link>
+                {(location.districtId === 'dhule' || location.districtId === 'nandurbar') ? (
+                  <Link
+                    href={localizedPath(locale, 'practice/high-court-matters')}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 font-sans text-xs font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                  >
+                    <span>
+                      {isMr
+                        ? 'उच्च न्यायालयीन कामकाज (मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठ)'
+                        : 'High Court Matters (Bombay High Court, Bench at Aurangabad)'}
+                    </span>
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-gold-accessible" />
+                  </Link>
+                ) : null}
+              </div>
               {districtPracticeLinks.length > 0 ? (
                 <div className="mt-6 border-t border-charcoal/12 pt-5">
                   <p className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">

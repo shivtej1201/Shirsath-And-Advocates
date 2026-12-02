@@ -14,6 +14,12 @@ import { LinkButton } from '@/components/common/Button';
 import { JsonLd } from '@/components/common/JsonLd';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
+import {
+  AuthoritativeSources,
+  EntityQuickFacts,
+} from '@/components/seo/EntitySummaryAndSources';
+import { getSourcesForCoreScope } from '@/lib/content-sources';
+import { getCoreEntityQuickFacts } from '@/lib/site-entity';
 
 export async function generateMetadata({
   params,
@@ -51,6 +57,8 @@ export default async function AdvocatesDirectoryPage({
 
   const publishedMembers = getPublishedTeamMembers(locale);
   const districtBySlug = new Map(getAllDistricts(locale).map((d) => [d.slug, d]));
+  const advocateQuickFacts = getCoreEntityQuickFacts(locale, 'advocates');
+  const advocateSources = getSourcesForCoreScope('advocates', locale);
 
   return (
     <>
@@ -175,6 +183,15 @@ export default async function AdvocatesDirectoryPage({
                 </article>
               );
             })}
+          </div>
+        </div>
+
+        <div className="mt-14 grid gap-8 border-t border-charcoal/14 pt-12 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <EntityQuickFacts locale={locale} facts={advocateQuickFacts} />
+          </div>
+          <div className="lg:col-span-6">
+            <AuthoritativeSources locale={locale} sources={advocateSources} />
           </div>
         </div>
       </Section>

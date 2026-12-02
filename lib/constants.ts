@@ -1,3 +1,5 @@
+import { OFFICE_CONFIG } from './office';
+
 export const LOCALES = ['en', 'mr'] as const;
 export type Locale = (typeof LOCALES)[number];
 
@@ -17,15 +19,38 @@ export const LOCALE_OG: Record<Locale, string> = {
 };
 
 export const PRACTICE_SLUGS = [
-  'civil-law',
   'criminal-law',
-  'family-law',
+  'civil-law',
   'property-law',
-  'legal-drafting',
+  'family-law',
+  'high-court-matters',
   'banking-finance',
+  'legal-drafting',
+  'legal-consultation',
 ] as const;
 
 export type PracticeSlug = (typeof PRACTICE_SLUGS)[number];
+
+/**
+ * Subset of practice domains with Taluka & District Court Service × Location matrix routes.
+ * Deliberately excludes `high-court-matters` (Bombay High Court, Bench at Aurangabad only)
+ * and `legal-consultation` (office/written enquiry guidance) so non-taluka practice areas
+ * are never artificially combined with every district and taluka.
+ */
+export const DISTRICT_MATRIX_PRACTICE_SLUGS = [
+  'criminal-law',
+  'civil-law',
+  'property-law',
+  'family-law',
+  'banking-finance',
+  'legal-drafting',
+] as const;
+
+export type DistrictMatrixPracticeSlug = (typeof DISTRICT_MATRIX_PRACTICE_SLUGS)[number];
+
+export function isDistrictMatrixPracticeSlug(slug: string): slug is DistrictMatrixPracticeSlug {
+  return (DISTRICT_MATRIX_PRACTICE_SLUGS as readonly string[]).includes(slug);
+}
 
 export const STATIC_PAGE_PATHS = [
   '',
@@ -75,30 +100,30 @@ export function isIndexingAllowed(): boolean {
 }
 
 export const SITE_CONFIG = {
-  siteName: 'Shirsath & Associates',
-  siteNameMr: 'शिरसाठ अँड असोसिएट्स',
-  principalAdvocate: 'Adv. Chandan D. Shirsath',
-  principalAdvocateMr: 'अ‍ॅड. चंदन डी. शिरसाठ',
-  officeAddress: 'Pimpalner, Tal. Sakri, Dist. Dhule 424306',
-  officeAddressMr: 'पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६',
-  officeLocality: 'Pimpalner',
-  officeLocalityMr: 'पिंपळनेर',
-  officeTaluka: 'Sakri',
-  officeTalukaMr: 'साक्री',
-  officeDistrict: 'Dhule',
-  officeDistrictMr: 'धुळे',
-  officePostalCode: '424306',
-  officePhone: '7887512383',
-  officePhoneDisplay: '+91 7887512383',
-  officePhoneE164: '+917887512383',
-  officeWhatsApp: '917887512383',
-  availability: '24/7',
-  availabilityMr: '२४/७',
-  officeHours: '08:00 AM – 7:00 PM, All days',
-  officeHoursMr: 'सकाळी ०८:०० ते सायंकाळी ०७:००, सर्व दिवस',
-  region: 'Maharashtra',
-  regionMr: 'महाराष्ट्र',
-  country: 'India',
+  siteName: OFFICE_CONFIG.organizationNameEn,
+  siteNameMr: OFFICE_CONFIG.organizationNameMr,
+  principalAdvocate: OFFICE_CONFIG.principalAdvocateEn,
+  principalAdvocateMr: OFFICE_CONFIG.principalAdvocateMr,
+  officeAddress: OFFICE_CONFIG.addressEn,
+  officeAddressMr: OFFICE_CONFIG.addressMr,
+  officeLocality: OFFICE_CONFIG.localityEn,
+  officeLocalityMr: OFFICE_CONFIG.localityMr,
+  officeTaluka: OFFICE_CONFIG.talukaEn,
+  officeTalukaMr: OFFICE_CONFIG.talukaMr,
+  officeDistrict: OFFICE_CONFIG.districtEn,
+  officeDistrictMr: OFFICE_CONFIG.districtMr,
+  officePostalCode: OFFICE_CONFIG.postalCode,
+  officePhone: OFFICE_CONFIG.phoneRaw,
+  officePhoneDisplay: OFFICE_CONFIG.phoneDisplay,
+  officePhoneE164: OFFICE_CONFIG.phoneE164,
+  officeWhatsApp: OFFICE_CONFIG.whatsappNumber,
+  availability: OFFICE_CONFIG.availabilityEn,
+  availabilityMr: OFFICE_CONFIG.availabilityMr,
+  officeHours: OFFICE_CONFIG.officeHoursEn,
+  officeHoursMr: OFFICE_CONFIG.officeHoursMr,
+  region: OFFICE_CONFIG.regionEn,
+  regionMr: OFFICE_CONFIG.regionMr,
+  country: OFFICE_CONFIG.country,
   defaultOgImage: '/images/og-default.png',
-  googleMapsUrl: process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL?.trim() || '',
+  googleMapsUrl: OFFICE_CONFIG.verifiedMapsUrl,
 } as const;

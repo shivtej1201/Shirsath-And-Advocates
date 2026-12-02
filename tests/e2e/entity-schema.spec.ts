@@ -44,7 +44,7 @@ test.describe('US-07 GEO / Entity / Knowledge-Graph JSON-LD Verification', () =>
       expect(enPersons[i]?.['@id']).toBe(mrPersons[i]?.['@id']);
       expect(enPersons[i]?.worksFor?.['@id']).toBe(enOrg?.['@id']);
       expect(Array.isArray(enPersons[i]?.knowsAbout)).toBe(true);
-      expect(enPersons[i]?.knowsAbout).toHaveLength(6);
+      expect(enPersons[i]?.knowsAbout).toHaveLength(i === 0 ? 8 : 7);
       expect(enPersons[i]).not.toHaveProperty('hasCredential');
     }
 

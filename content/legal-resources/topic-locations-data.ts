@@ -856,4 +856,668 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
         'शहादा व नंदुरबार जिल्ह्यातील सर्व दिवाणी दावे अ‍ॅड. चंदन डी. शिरसाठ यांच्या मार्गदर्शनाखाली पाहिले जातात.',
     },
   },
+  // Dhule District Expanded Guides (Adv. Chandan D. Shirsath — +3 pairs)
+  {
+    topicSlug: 'property-mutation-and-land-records',
+    locationSlug: 'dhule',
+    districtSlug: 'dhule',
+    indexabilityStatus: 'INDEXABLE',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    en: {
+      seoTitle: 'Property Mutation & 7/12 in Dhule | Shirsath & Associates',
+      seoDescription:
+        'Dhule agricultural 7/12 extracts, Ferfar objections, Section 247 RTS appeals, and land record scrutiny overseen by Adv. Chandan D. Shirsath.',
+      h1: 'Property Mutation (Ferfar) & 7/12 Records in Dhule',
+      subtitle:
+        'Revenue mutation entries, Talathi Ferfar objections, and Sub-Divisional Officer RTS appeals across Dhule Taluka under Adv. Chandan D. Shirsath.',
+      localFocusParagraph:
+        'Across Dhule City’s municipal wards and outlying Khandesh agricultural circles like Songir, Kusumba, and Laling, revenue controversies often centre on delayed heirship mutations, fragmented survey numbers on 7/12 extracts, and un-notified Ferfar entries challenged before revenue officers.',
+      localForumConsiderations: [
+        'Initial Ferfar notices and mutation entry objections are scrutinized by Dhule Circle Officers and the Tahsildar office.',
+        'Statutory RTS revenue appeals under Section 247 MLRC lie before the Dhule Sub-Divisional Officer (Prant Adhikari), while core title declaration suits belong in Dhule Civil Courts.',
+      ],
+      documentsLocalNote:
+        'Dhule revenue audits cross-check certified Ferfar registers from 1950 onwards, current 7/12 and 8A extracts, Dhule City Survey property cards, and succession deeds.',
+      faqQuestion: 'Who handles 7/12 Ferfar objections and SDO RTS appeals in Dhule?',
+      faqAnswer:
+        'Adv. Chandan D. Shirsath handles revenue record scrutiny, Tahsildar mutation objections, SDO RTS appeals, and connected Civil Court title suits across Dhule District.',
+    },
+    mr: {
+      seoTitle: 'धुळे सातबारा व फेरफार नोंद मार्गदर्शन | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'धुळे शहरातील व तालुक्यातील सातबारा (७/१२), फेरफार हरकती, तहसीलदार सुनावणी व प्रांतअधिकारी RTS अपिलांबाबत अ‍ॅड. चंदन डी. शिरसाठ यांची माहिती.',
+      h1: 'धुळे तालुका व शहरातील फेरफार नोंद व सातबारा अभिलेख',
+      subtitle:
+        'धुळे परिसरातील महसुली फेरफार हरकती, सातबारा दुरुस्ती व प्रांतअधिकारी RTS अपिलांसाठी अ‍ॅड. चंदन डी. शिरसाठ यांचे मार्गदर्शन.',
+      localFocusParagraph:
+        'धुळे शहरातील नगर भूमापन हद्द तसेच सोनगीर, कुसुंबा व लळिंग परिसरातील शेतजमिनींमध्ये वारसा नोंद उशीर, नोटीस न देता झालेले फेरफार आणि सातबारा क्षेत्रफळ तफावतीमुळे महसूल हरकती मोठ्या प्रमाणावर उद्भवतात.',
+      localForumConsiderations: [
+        'फेरफार नोंद हरकती व कलम १५५ दुरुस्ती अर्ज धुळे मंडळ अधिकारी व तहसीलदार कार्यालयापुढे चालतात.',
+        'महसूल संहिता कलम २४७ अन्वये अपिले धुळे उपविभागीय अधिकारी (प्रांतअधिकारी) यांच्याकडे, तर मालकी हक्क दावे धुळे दिवाणी न्यायालयात दाखल होतात.',
+      ],
+      documentsLocalNote:
+        'धुळे येथील तपासणीत जुने-नवे फेरफार उतारे, अद्ययावत सातबारा व ८अ, नगर भूमापन मिळकत पत्रिका व नोंदणीकृत दस्त तपासले जातात.',
+      faqQuestion: 'धुळे जिल्ह्यातील सातबारा फेरफार हरकती व प्रांतअधिकारी अपिले कोण पाहतात?',
+      faqAnswer:
+        'शिरसाठ अँड असोसिएट्सतर्फे धुळे जिल्ह्यातील सर्व महसूल व जमीन अभिलेख कामकाज अ‍ॅड. चंदन डी. शिरसाठ पाहतात.',
+    },
+  },
+  {
+    topicSlug: 'banking-disputes',
+    locationSlug: 'dhule',
+    districtSlug: 'dhule',
+    indexabilityStatus: 'INDEXABLE',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    en: {
+      seoTitle: 'Cheque Dishonour Sec 138 in Dhule | Shirsath & Associates',
+      seoDescription:
+        'Section 138 NI Act cheque bounce notices, collecting-bank jurisdiction, and credit society recovery matters in Dhule by Adv. Chandan D. Shirsath.',
+      h1: 'Section 138 Cheque Dishonour & Banking Matters in Dhule',
+      subtitle:
+        'Trade, agricultural mandi, and bank cheque dishonour complaints and trial defence before Dhule Magistrate Courts under Adv. Chandan D. Shirsath.',
+      localFocusParagraph:
+        'Dhule’s regional agricultural commodity trade, ginning-pressing enterprises, and cooperative credit institutions routinely encounter commercial cheque dishonour disputes requiring rigid compliance with 30-day statutory demand notices and 15-day drawer cure timelines.',
+      localForumConsiderations: [
+        'Where the complainant maintains their collecting bank account in Dhule City, Section 138 NI Act complaints lie before Judicial Magistrate First Class Courts in Dhule.',
+        'Cooperative bank recovery disputes under MCS Act Sections 91 and 101 proceed separately before Cooperative forums in Dhule.',
+      ],
+      documentsLocalNote:
+        'Dhule NI Act review inspects original dishonoured cheques, clearing bank memos, consignment invoices, and registered-post notice acknowledgment receipts.',
+      faqQuestion: 'Which Magistrate Court entertains Section 138 cheque bounce complaints in Dhule?',
+      faqAnswer:
+        'Under Section 142(2) NI Act, the JMFC Court in Dhule holds jurisdiction where the complainant’s payee collecting bank branch is situated within Dhule.',
+    },
+    mr: {
+      seoTitle: 'धुळे येथील चेक बाउन्स कलम १३८ प्रक्रिया | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'धुळे शहरातील कृषी बाजारपेठ, व्यापारी धनादेश अनादर कलम १३८ नोटिसा, न्यायदंडाधिकारी तक्रार व बँकिंग वादांबाबत अ‍ॅड. चंदन डी. शिरसाठ यांची माहिती.',
+      h1: 'धुळे येथे कलम १३८ धनादेश अनादर व बँकिंग प्रकरणे',
+      subtitle:
+        'धुळे न्यायालयांमधील धनादेश अनादर तक्रारी, बचाव व सहकारी बँक वादांबाबत अ‍ॅड. चंदन डी. शिरसाठ यांचे मार्गदर्शन.',
+      localFocusParagraph:
+        'धुळे बाजार समितीतील कृषी माल खरेदी-विक्री, कापूस व कापड व्यापार आणि स्थानिक सहकारी बँकांच्या व्यवहारांत चेक बाउन्स झाल्यास ३० दिवसांची नोटीस व १५ दिवसांची मुदत पाळून कलम १३८ प्रक्रिया राबविली जाते.',
+      localForumConsiderations: [
+        'तक्रारदाराची धनादेश जमा करण्याची बँक शाखा धुळे शहरात असल्यास धुळे प्रथम वर्ग न्यायदंडाधिकारी न्यायालयात कलम १३८ तक्रार दाखल होते.',
+        'सहकारी पतसंस्था व बँकांची कर्ज वसुली प्रकरणे धुळे येथील सहकार मंच व सहायक निबंधकांपुढे स्वतंत्रपणे चालतात.',
+      ],
+      documentsLocalNote:
+        'धुळे तपासणीसाठी मूळ चेक, बँकेचा रिटर्न मेमो, व्यवहार बिले आणि टपाल पोच पावती तपासली जाते.',
+      faqQuestion: 'धुळ्यात कलम १३८ चेक बाउन्स खटले कोणत्या न्यायालयात चालतात?',
+      faqAnswer:
+        'तक्रारदाराची बँक शाखा धुळे कार्यक्षेत्रात असल्यास धुळे प्रथम वर्ग न्यायदंडाधिकारी न्यायालयात कलम १३८ नुसार खटला दाखल होतो.',
+    },
+  },
+  {
+    topicSlug: 'divorce',
+    locationSlug: 'dhule',
+    districtSlug: 'dhule',
+    indexabilityStatus: 'INDEXABLE',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    en: {
+      seoTitle: 'Divorce & Family Proceedings in Dhule | Shirsath & Associates',
+      seoDescription:
+        'Mutual consent divorce, contested matrimonial petitions, maintenance, and mediation settlement guidance in Dhule by Adv. Chandan D. Shirsath.',
+      h1: 'Divorce & Matrimonial Proceedings in Dhule',
+      subtitle:
+        'Structured guidance on Section 13B mutual divorce, contested petitions, and mediated settlements in Dhule under Adv. Chandan D. Shirsath.',
+      localFocusParagraph:
+        'Matrimonial proceedings arising within Dhule District span Section 13B Hindu Marriage Act mutual consent petitions, contested dissolution pleas, restitution of conjugal rights, and coordinated permanent alimony or stridhan return terms.',
+      localForumConsiderations: [
+        'Matrimonial petitions in Dhule proceed before the Family Court or Civil Judge Senior Division Courts empowered with matrimonial jurisdiction in Dhule.',
+        'District Mediation Centre sessions routinely assist parties examining voluntary mutual settlement terms prior to evidence.',
+      ],
+      documentsLocalNote:
+        'Dhule matrimonial case preparation compiles marriage certificate/nikahnama, proof of Dhule marriage solemnization or last joint residence, and sworn income-asset disclosures.',
+      faqQuestion: 'Can couples residing across Sakri and Dhule settle mutually under Section 13B in Dhule?',
+      faqAnswer:
+        'Where matrimonial territorial jurisdiction falls within Dhule District, verified mutual consent petitions follow statutory cooling-off rules before the competent Dhule Family/Civil Court.',
+    },
+    mr: {
+      seoTitle: 'धुळे येथील घटस्फोट व वैवाहिक प्रकरणे | शिरसाठ अँड असोसिएट्स',
+      h1: 'धुळे जिल्हा न्यायालयातील घटस्फोट व वैवाहिक कार्यवाही',
+      seoDescription:
+        'धुळे जिल्ह्यातील परस्पर संमतीने घटस्फोट, वादग्रस्त वैवाहिक दावे, मध्यस्थी व पोटगी प्रक्रियेबाबत अ‍ॅड. चंदन डी. शिरसाठ यांचे मार्गदर्शन.',
+      subtitle:
+        'धुळे कुटुंब व दिवाणी वरिष्ठ स्तर न्यायालयातील वैवाहिक दावे व तडजोड प्रक्रियेबाबत अ‍ॅड. चंदन डी. शिरसाठ यांची माहिती.',
+      localFocusParagraph:
+        'धुळे जिल्ह्यात वैवाहिक प्रकरणांमध्ये परस्पर संमतीने घटस्फोट (कलम १३ब), विवाह हक्क प्रस्थापना, वादग्रस्त घटस्फोट अर्ज तसेच मध्यस्थीतून एकरकमी पोटगी व स्त्रीधन परतावा करार पाहिले जातात.',
+      localForumConsiderations: [
+        'धुळे जिल्ह्यातील वैवाहिक याचिका धुळे येथील कुटुंब न्यायालय किंवा सक्षम दिवाणी न्यायाधीश वरिष्ठ स्तर न्यायालयात दाखल होतात.',
+        'जिल्हा मध्यस्थी केंद्रामार्फत दोन्ही पक्षकारांना शांततेने तडजोड अटी निश्चित करण्याची संधी उपलब्ध असते.',
+      ],
+      documentsLocalNote:
+        'धुळे याचिकेपूर्वी विवाह प्रमाणपत्र, शेवटचे एकत्र वास्तव्य दर्शविणारा पत्ता पुरावा व उत्पन्न-संपत्ती शपथपत्र तपासले जाते.',
+      faqQuestion: 'धुळे व साक्री परिसरातील दांपत्य संमतीने घटस्फोट अर्ज धुळ्यात दाखल करू शकतात का?',
+      faqAnswer:
+        'विवाह किंवा वास्तव्यानुसार प्रादेशिक अधिकारक्षेत्र धुळे जिल्ह्यात येत असल्यास सक्षम धुळे न्यायालयात कलम १३ब अंतर्गत संमतीने घटस्फोट अर्ज चालतो.',
+    },
+  },
+  // Nandurbar District Expanded Guide (Adv. Chandan D. Shirsath — +1 pair)
+  {
+    topicSlug: 'bail',
+    locationSlug: 'nandurbar',
+    districtSlug: 'nandurbar',
+    indexabilityStatus: 'INDEXABLE',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    en: {
+      seoTitle: 'Regular Bail & Remand in Nandurbar | Shirsath & Associates',
+      seoDescription:
+        'Regular bail applications before JMFC and Sessions Courts in Nandurbar, remand scrutiny, and surety documentation by Adv. Chandan D. Shirsath.',
+      h1: 'Regular Bail & Sessions Petitions in Nandurbar',
+      subtitle:
+        'Post-arrest bail representation, remand objection scrutiny, and Sessions bail petitions across Nandurbar under Adv. Chandan D. Shirsath.',
+      localFocusParagraph:
+        'In Nandurbar District headquarters and adjoining police jurisdictions including Upnagar, Nandurbar City, and taluka stations, timely bail advocacy evaluates remand grounds, forensic/medical status, and parity immediately after production.',
+      localForumConsiderations: [
+        'Bailable and magistrate-triable bail applications come before Nandurbar Judicial Magistrate First Class Courts during remand or judicial custody.',
+        'Non-bailable Sessions-triable offences proceed before the District & Sessions Court at Nandurbar.',
+      ],
+      documentsLocalNote:
+        'Nandurbar bail verification assembles FIR copy, arrest memo, magistrate remand orders, and solvent local surety records.',
+      faqQuestion: 'Who handles regular bail and Sessions criminal advocacy in Nandurbar?',
+      faqAnswer:
+        'Adv. Chandan D. Shirsath oversees JMFC and Sessions criminal bail matters across Nandurbar City, Shahada, Taloda, Navapur, Akkalkuwa, and Akrani.',
+    },
+    mr: {
+      seoTitle: 'नंदुरबार येथे नियमित जामीन व रिमांड | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'नंदुरबार जिल्हा व न्यायदंडाधिकारी न्यायालयांतील नियमित जामीन अर्ज, रिमांड सुनावणी व जामीनदार कागदपत्रांबाबत अ‍ॅड. चंदन डी. शिरसाठ यांची माहिती.',
+      h1: 'नंदुरबार येथील नियमित जामीन व सत्र न्यायालय अर्ज',
+      subtitle:
+        'नंदुरबार शहर व जिल्हा न्यायालयांमधील नियमित जामीन व कोठडी सुनावणीसाठी अ‍ॅड. चंदन डी. शिरसाठ यांचे विधी कार्यक्षेत्र.',
+      localFocusParagraph:
+        'नंदुरबार शहर, उपनगर व तालुका पोलीस ठाण्यांतील अटक प्रकरणांत पहिल्या रिमांडपासून तपासाची प्रगती, वैद्यकीय नोंदी व सह-आरोपींना मिळालेला जामीन तपासून योग्य जामीन अर्ज दाखल केले जातात.',
+      localForumConsiderations: [
+        'दंडाधिकारी अधिकारक्षेत्रातील गुन्ह्यांत नंदुरबार प्रथम वर्ग न्यायदंडाधिकाऱ्यांसमोर जामीन अर्ज चालतात.',
+        'सत्र न्यायालयाच्या अधिकारक्षेत्रातील गंभीर कलमांत नंदुरबार जिल्हा व सत्र न्यायालयापुढे जामीन सुनावणी होते.',
+      ],
+      documentsLocalNote:
+        'नंदुरबार जामीन अर्जासाठी एफआयआर, अटक मेमो, रिमांड आदेश आणि सक्षम जामीनदाराची मालमत्ता कागदपत्रे लागतात.',
+      faqQuestion: 'नंदुरबार जिल्ह्यातील जामीन व फौजदारी सुनावण्या कोणते अधिवक्ता पाहतात?',
+      faqAnswer:
+        'नंदुरबार जिल्हा व जिल्ह्यातील सर्व सहा तालुक्यांचे फौजदारी कामकाज अ‍ॅड. चंदन डी. शिरसाठ पाहतात.',
+    },
+  },
+  // Nashik District Expanded Guides (Adv. Himanshu Sonawane — +5 pairs)
+  {
+    topicSlug: 'property-mutation-and-land-records',
+    locationSlug: 'nashik',
+    districtSlug: 'nashik',
+    indexabilityStatus: 'INDEXABLE',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    en: {
+      seoTitle: 'Property Mutation & 7/12 in Nashik | Shirsath & Associates',
+      seoDescription:
+        'Nashik City Property Card, 7/12 extract Ferfar objections, Fragmentation compliance, and SDO RTS appeals handled by Adv. Himanshu Sonawane.',
+      h1: 'Property Mutation (Ferfar) & 7/12 Records in Nashik',
+      subtitle:
+        'Revenue mutation proceedings, City Survey Property Card updates, and SDO RTS appeals across Nashik under Adv. Himanshu Sonawane.',
+      localFocusParagraph:
+        'Across Nashik City’s developing Gangapur, Makhmalabad, and Pathardi belts and adjoining rural talukas, rapid urbanization triggers dual scrutiny of agricultural 7/12 Ferfar transitions, Non-Agricultural (NA) orders, and Municipal City Survey cards.',
+      localForumConsiderations: [
+        'Rural village 7/12 Ferfar objections proceed before Nashik Circle Officers and Tahsildar offices, while urban plots engage Nashik City Survey.',
+        'MLRC Section 247 RTS appeals come before Nashik Sub-Divisional Officers and the Additional Collector.',
+      ],
+      documentsLocalNote:
+        'Nashik revenue review inspects historical Ferfar chains, NA conversion orders, TILR Pot-Hissa maps, and Index II registration extracts.',
+      faqQuestion: 'How are Fragmentation Act objections handled during Nashik 7/12 mutation?',
+      faqAnswer:
+        'Adv. Himanshu Sonawane examines recorded subdivision areas, Maharashtra Prevention of Fragmentation exemptions, and revenue orders before representing parties in Nashik RTS proceedings.',
+    },
+    mr: {
+      seoTitle: 'नाशिक सातबारा व फेरफार नोंद मार्गदर्शन | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'नाशिक शहरातील मिळकत पत्रिका, गंगापूर-पाथर्डी परिसरातील सातबारा फेरफार हरकती व प्रांतअधिकारी RTS अपिलांबाबत अ‍ॅड. हिमांशू सोनवणे यांची माहिती.',
+      h1: 'नाशिक शहर व तालुक्यातील फेरफार व सातबारा अभिलेख',
+      subtitle:
+        'नाशिक येथील महसुली फेरफार हरकती, एनए नोंदी व प्रांतअधिकारी RTS अपिलांसाठी अ‍ॅड. हिमांशू सोनवणे यांचे मार्गदर्शन.',
+      localFocusParagraph:
+        'नाशिक शहरातील गंगापूर, मखमलाबाद, पाथर्डी व नाशिक रोड परिघात वेगाने होणाऱ्या शहरीकरणामुळे शेतजमीन सातबारावरून मिळकत पत्रिका व अकृषिक नोंदींतील फेरफारावर हरकती मोठ्या प्रमाणात येतात.',
+      localForumConsiderations: [
+        'नाशिक मंडळ अधिकारी व तहसीलदारांकडे ७/१२ फेरफार हरकती, तर शहरी हद्दीत नगर भूमापन कार्यालयात फेरफार नोंद चालते.',
+        'कलम २४७ मधील महसूल अपिले नाशिक उपविभागीय अधिकारी (प्रांतअधिकारी) व अपर जिल्हाधिकाऱ्यांकडे सुनावली जातात.',
+      ],
+      documentsLocalNote:
+        'नाशिक तपासणीत जुने फेरफार, अकृषिक (NA) आदेश, पोट-हिस्सा मोजणी नकाशा व दुय्यम निबंधक इंडेक्स २ तपासले जातात.',
+      faqQuestion: 'नाशिकमधील सातबारा फेरफार व तुकडेबंदी आक्षेप प्रकरणे कोण पाहतात?',
+      faqAnswer:
+        'नाशिक शहर व जिल्ह्यातील मालमत्ता व महसूल अभिलेख कामकाज अ‍ॅड. हिमांशू सोनवणे पाहतात.',
+    },
+  },
+  {
+    topicSlug: 'banking-disputes',
+    locationSlug: 'nashik',
+    districtSlug: 'nashik',
+    indexabilityStatus: 'INDEXABLE',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    en: {
+      seoTitle: 'Cheque Dishonour Sec 138 in Nashik | Shirsath & Associates',
+      seoDescription:
+        'Nashik Satpur-Ambad MIDC commercial Section 138 NI Act cheque bounce complaints, notices, and JMFC defence by Adv. Himanshu Sonawane.',
+      h1: 'Section 138 Cheque Dishonour & Banking Disputes in Nashik',
+      subtitle:
+        'Industrial supplier, grape/onion trade, and cooperative bank Section 138 NI Act litigation in Nashik Courts under Adv. Himanshu Sonawane.',
+      localFocusParagraph:
+        'With Nashik’s Satpur and Ambad MIDC industrial estates alongside Lasalgaon/Pimpalgaon agricultural trade corridors connected to Nashik banks, commercial vendor payments frequently give rise to strict Section 138 statutory notices and JMFC complaints.',
+      localForumConsiderations: [
+        'Section 138 complaints tied to Nashik payee bank branches are filed before dedicated JMFC Special NI Act Courts in Nashik.',
+        'Statutory compounding and Lok Adalat referrals enable structured payment schedules during trial pendency.',
+      ],
+      documentsLocalNote:
+        'Nashik NI Act verification checks commercial purchase orders, GST tax invoices, ledger balances, cheque return memos, and 30-day postal service records.',
+      faqQuestion: 'Who represents industrial vendors and drawees in Nashik Section 138 cheque bounce cases?',
+      faqAnswer:
+        'Adv. Himanshu Sonawane manages Section 138 NI Act statutory notices, complaints, and defence trials across Nashik District.',
+    },
+    mr: {
+      seoTitle: 'नाशिक येथे चेक बाउन्स कलम १३८ प्रक्रिया | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'नाशिक सातपूर-अंबड एमआयडीसी व कृषी व्यापार क्षेत्रातील कलम १३८ चेक बाउन्स नोटीस व न्यायदंडाधिकारी खटल्यांबाबत अ‍ॅड. हिमांशू सोनवणे यांची माहिती.',
+      h1: 'नाशिक येथील कलम १३८ चेक बाउन्स व बँकिंग वाद',
+      subtitle:
+        'नाशिक औद्योगिक व व्यावसायिक व्यवहारांतील धनादेश अनादर खटल्यांबाबत अ‍ॅड. हिमांशू सोनवणे यांचे मार्गदर्शन.',
+      localFocusParagraph:
+        'नाशिकमधील सातपूर व अंबड एमआयडीसी उद्योग तसेच जिल्ह्यातील कांदा व द्राक्ष व्यापाराशी संबंधित बँक व्यवहारांत चेक अनादर झाल्यास जीएसटी बिले व ३० दिवसांच्या नोटीस मुदतीची काटेकोर तपासणी आवश्यक असते.',
+      localForumConsiderations: [
+        'नाशिकमधील बँक शाखेशी संबंधित तक्रारी नाशिक येथील विशेष कलम १३८ प्रथम वर्ग न्यायदंडाधिकारी न्यायालयात चालतात.',
+        'लोकअदालत व कलम १४७ तडजोडीद्वारे प्रलंबित खटले निकाली काढण्याचे पर्याय उपलब्ध असतात.',
+      ],
+      documentsLocalNote:
+        'नाशिक प्रकरणांत खरेदी आदेश, जीएसटी बिले, मूळ अनादरीत चेक, बँक मेमो व टपाल पोच तपासली जाते.',
+      faqQuestion: 'नाशिक एमआयडीसी किंवा व्यापार क्षेत्रातील चेक बाउन्स खटले कोण पाहतात?',
+      faqAnswer:
+        'नाशिक जिल्ह्यातील कलम १३८ धनादेश अनादर व बँकिंग वाद अ‍ॅड. हिमांशू सोनवणे पाहतात.',
+    },
+  },
+  {
+    topicSlug: 'anticipatory-bail',
+    locationSlug: 'nashik',
+    districtSlug: 'nashik',
+    indexabilityStatus: 'INDEXABLE',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    en: {
+      seoTitle: 'Anticipatory Bail in Nashik | Shirsath & Associates',
+      seoDescription:
+        'Pre-arrest anticipatory bail petitions under Section 482 BNSS before Nashik Sessions Court and police notice guidance by Adv. Himanshu Sonawane.',
+      h1: 'Anticipatory Bail Considerations in Nashik',
+      subtitle:
+        'Sessions Court pre-arrest bail applications and civil-dispute protection in Nashik District coordinated by Adv. Himanshu Sonawane.',
+      localFocusParagraph:
+        'In Nashik City and surrounding police jurisdictions such as Panchavati, Sarkarwada, Ambad, and Nashik Road, pre-arrest bail scrutiny frequently arises from property agreement disputes, partnership breakdowns, or matrimonial FIR allegations.',
+      localForumConsiderations: [
+        'Anticipatory bail applications under Section 482 BNSS are instituted before the Court of Session in Nashik.',
+        'Where custodial interrogation is unnecessary and cooperation with notice is established, interim protection pending notice may be sought.',
+      ],
+      documentsLocalNote:
+        'Nashik pre-arrest bail review compiles FIR/complaint details, business contracts or financial transfer logs refuting criminal intent, and local address records.',
+      faqQuestion: 'Which court hears anticipatory bail applications for Nashik police station FIRs?',
+      faqAnswer:
+        'The District & Sessions Court at Nashik exercises original Sessions jurisdiction over anticipatory bail petitions across Nashik District police stations.',
+    },
+    mr: {
+      seoTitle: 'नाशिक येथे अटकपूर्व जामीन अर्ज | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'नाशिक जिल्हा व सत्र न्यायालयासमोर कलम ४८२ BNSS अन्वये अटकपूर्व जामीन (ABA) अर्जाबाबत अ‍ॅड. हिमांशू सोनवणे यांची माहिती.',
+      h1: 'नाशिक जिल्हा सत्र न्यायालयातील अटकपूर्व जामीन प्रक्रिया',
+      subtitle:
+        'नाशिक पोलीस ठाणे हद्दीतील प्रकरणांमध्ये अटकपूर्व जामीन संरक्षणाबाबत अ‍ॅड. हिमांशू सोनवणे यांचे मार्गदर्शन.',
+      localFocusParagraph:
+        'नाशिकमधील पंचवटी, सरकारवाडा, अंबड व नाशिक रोड पोलीस ठाणे क्षेत्रात मालमत्ता करार वाद, व्यावसायिक भागीदारी किंवा कौटुंबिक तक्रारीतून दाखल गुन्ह्यांत अटकपूर्व जामीन अर्जाची आवश्यकता उद्भवते.',
+      localForumConsiderations: [
+        'अटकपूर्व जामीन अर्ज नाशिक जिल्हा व सत्र न्यायालयापुढे दाखल होतात.',
+        'व्यवहार दिवाणी स्वरूपाचा असून पोलीस कोठडीची गरज नसल्याचे कागदपत्रांवरून दर्शविले जाते.',
+      ],
+      documentsLocalNote:
+        'नाशिक प्रकरणासाठी एफआयआर प्रत, व्यवहाराचे बँक पुरावे, पूर्वीचे करार व ओळख कागदपत्रे तपासली जातात.',
+      faqQuestion: 'नाशिक शहर व जिल्ह्यातील अटकपूर्व जामीन अर्ज कोठे चालतात?',
+      faqAnswer:
+        'नाशिक जिल्हा व सत्र न्यायालयात अटकपूर्व जामीन अर्जावर सुनावणी होते व अ‍ॅड. हिमांशू सोनवणे हे कामकाज पाहतात.',
+    },
+  },
+  {
+    topicSlug: 'specific-performance',
+    locationSlug: 'nashik',
+    districtSlug: 'nashik',
+    indexabilityStatus: 'INDEXABLE',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    en: {
+      seoTitle: 'Specific Performance Suits in Nashik | Shirsath & Associates',
+      seoDescription:
+        'Civil suits for enforcing Agreements to Sell (Sathe-Khat), balance price readiness, and restraining third-party sales in Nashik by Adv. Himanshu Sonawane.',
+      h1: 'Specific Performance of Sale Agreements in Nashik',
+      subtitle:
+        'Enforcement of Sathe-Khat property agreements and injunctive preservation suits in Nashik Civil Courts under Adv. Himanshu Sonawane.',
+      localFocusParagraph:
+        'Across Nashik’s expanding residential corridors and agricultural land belts, price appreciation often sparks seller refusal to finalize registered Sale Deeds under an earlier Sathe-Khat, prompting specific performance suits paired with urgent injunctions.',
+      localForumConsiderations: [
+        'Suits valuing higher land considerations proceed before the Civil Judge Senior Division Courts in Nashik.',
+        'Interim Order 39 applications seek immediate restraint against double-sale or encumbrance creation during trial.',
+      ],
+      documentsLocalNote:
+        'Nashik enforcement claims audit registered or stamped Sathe-Khat agreements, earnest-money bank records, balance-funds readiness, and Sub-Registrar attendance notices.',
+      faqQuestion: 'How do courts prevent resale during a Nashik specific performance trial?',
+      faqAnswer:
+        'Courts examine Order 39 CPC temporary injunction pleas alongside lis pendens notice registration to restrict third-party transfers pending final judgment.',
+    },
+    mr: {
+      seoTitle: 'नाशिक येथे साठेखत करार पूर्तता दावे | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'नाशिक दिवाणी न्यायालयात साठेखत अंमलबजावणी, करार पूर्तता (Specific Performance) दावा व तात्पुरत्या मनाई हुकुमाबाबत अ‍ॅड. हिमांशू सोनवणे यांची माहिती.',
+      h1: 'नाशिक येथील साठेखत अंमलबजावणी व करार पूर्तता दावे',
+      subtitle:
+        'नाशिक दिवाणी न्यायाधीश वरिष्ठ स्तर न्यायालयातील साठेखत व खरेदीखत पूर्तता दाव्यांबाबत अ‍ॅड. हिमांशू सोनवणे यांचे मार्गदर्शन.',
+      localFocusParagraph:
+        'नाशिकमधील वाढत्या जमिनीच्या किमतींमुळे साठेखत व इसार रक्कम स्वीकारल्यानंतर विक्रेत्याने खरेदीखत करण्यास टाळाटाळ केल्यास करार पूर्ततेसह तृतीय पक्ष विक्री रोखण्याचे दिवाणी दावे दाखल केले जातात.',
+      localForumConsiderations: [
+        'जमिनीच्या मूल्यानुसार दावे नाशिक येथील दिवाणी न्यायाधीश (वरिष्ठ स्तर) न्यायालयात चालतात.',
+        'खटला प्रलंबित असताना मालमत्ता दुसऱ्यास विकू नये म्हणून तात्पुरत्या मनाई हुकुमाचा अर्ज व लिस पेंडन्स नोंद केली जाते.',
+      ],
+      documentsLocalNote:
+        'नाशिक दाव्यापूर्वी साठेखत दस्त, बँक पेमेंट पुरावे, शिल्लक रक्कम देण्याची क्षमता व दुय्यम निबंधक नोटीस तपासली जाते.',
+      faqQuestion: 'नाशिकमध्ये साठेखतानुसार खरेदीखत मिळविण्यासाठी कोणती कार्यवाही करतात?',
+      faqAnswer:
+        'नाशिक दिवाणी न्यायालयात विशिष्ट अनुतोष अधिनियमांतर्गत करार पूर्तता दावा दाखल करता येतो; अ‍ॅड. हिमांशू सोनवणे नाशिक कार्यक्षेत्र पाहतात.',
+    },
+  },
+  {
+    topicSlug: 'domestic-violence-protection',
+    locationSlug: 'nashik',
+    districtSlug: 'nashik',
+    indexabilityStatus: 'INDEXABLE',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    en: {
+      seoTitle: 'Domestic Violence Act Relief in Nashik | Shirsath & Associates',
+      seoDescription:
+        'PWDVA 2005 protection applications, residence orders, interim maintenance, and Sessions appeals before Nashik Courts by Adv. Himanshu Sonawane.',
+      h1: 'Domestic Violence Act Protection Proceedings in Nashik',
+      subtitle:
+        'Magisterial PWDVA protection and shared-household applications and respondent defence in Nashik Courts under Adv. Himanshu Sonawane.',
+      localFocusParagraph:
+        'In Nashik City and neighbouring suburbs such as Gangapur Road, Indira Nagar, Panchavati, and Nashik Road, PWDVA domestic violence applications routinely run concurrently alongside matrimonial petitions at the Nashik Road Family Court complex, requiring disciplined coordination of residence claims under Section 17/19, interim monetary support under Section 20, and non-harassment protection before Judicial Magistrates.',
+      localForumConsiderations: [
+        'Section 12 PWDVA protection, monetary relief, and shared-household applications are instituted before Nashik Judicial Magistrate First Class Courts exercising residence or cause jurisdiction.',
+        'Section 29 statutory appeals challenging ex parte, interim, or final PWDVA Magistrate orders lie before the Nashik Sessions Court within 30 days from service.',
+        'Coordinate parallel financial disclosures carefully where divorce or BNSS Section 144 maintenance petitions are simultaneously pending before Nashik Family Courts.',
+      ],
+      documentsLocalNote:
+        'Nashik PWDVA submissions require marriage proof, local household utility/lease or society records proving Nashik residence, Protection Officer Domestic Incident Reports (if recorded), and complete sworn Affidavits of Assets and Liabilities with Nashik bank statements.',
+      faqQuestion: 'Who handles PWDVA domestic violence relief and defence matters in Nashik?',
+      faqAnswer:
+        'Adv. Himanshu Sonawane oversees PWDVA Magistrate applications, sworn financial pleadings, and Section 29 Sessions appeals across Nashik District.',
+    },
+    mr: {
+      seoTitle: 'नाशिक कौटुंबिक हिंसाचार कायदा प्रकरणे | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'नाशिक न्यायदंडाधिकारी न्यायालयातील कौटुंबिक हिंसाचार कायदा (PWDVA) संरक्षण, निवास आदेश व कलम २९ अपिलांबाबत अ‍ॅड. हिमांशू सोनवणे यांची माहिती.',
+      h1: 'नाशिक येथील कौटुंबिक हिंसाचार संरक्षण कार्यवाही (PWDVA)',
+      subtitle:
+        'नाशिक न्यायदंडाधिकारी व सत्र न्यायालयांतील PWDVA अर्ज व कायदेशीर बचावाबाबत अ‍ॅड. हिमांशू सोनवणे यांचे मार्गदर्शन.',
+      localFocusParagraph:
+        'नाशिक शहर व नाशिक रोड येथील कौटुंबिक न्यायालयातील दाव्यांसोबतच अनेक प्रकरणांत महिलांच्या संरक्षण व राहत्या घराच्या हक्कासाठी न्यायदंडाधिकाऱ्यांसमोर PWDVA अर्ज दाखल असतात.',
+      localForumConsiderations: [
+        'कलम १२ अन्वये संरक्षण, निवास व आर्थिक मदतीचे अर्ज नाशिक प्रथम वर्ग न्यायदंडाधिकारी न्यायालयात चालतात.',
+        'दंडाधिकाऱ्यांच्या आदेशाविरुद्ध कलम २९ अंतर्गत नाशिक सत्र न्यायालयात ३० दिवसांत अपील करता येते.',
+      ],
+      documentsLocalNote:
+        'नाशिक प्रकरणांसाठी विवाह पुरावा, राहत्या घराचा दस्त, उत्पन्न-संपत्ती शपथपत्र व समांतर कौटुंबिक दाव्यांच्या प्रती तपासल्या जातात.',
+      faqQuestion: 'नाशिकमधील कौटुंबिक हिंसाचार (PWDVA) व निवास आदेश प्रकरणे कोण पाहतात?',
+      faqAnswer:
+        'नाशिक शहर व जिल्ह्यातील कौटुंबिक व PWDVA कामकाज अ‍ॅड. हिमांशू सोनवणे पाहतात.',
+    },
+  },
+  // Pune District Expanded Guides (Adv. Yugandhara Gadage — +5 pairs)
+  {
+    topicSlug: 'property-mutation-and-land-records',
+    locationSlug: 'pune',
+    districtSlug: 'pune',
+    indexabilityStatus: 'INDEXABLE',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    en: {
+      seoTitle: 'Property Mutation & 7/12 in Pune | Shirsath & Associates',
+      seoDescription:
+        'Pune Municipal Property Card (Milkat Patrika), Haveli/Mulshi 7/12 Ferfar objections, and SDO RTS appeals overseen by Adv. Yugandhara Gadage.',
+      h1: 'Property Mutation (Ferfar) & Land Records in Pune',
+      subtitle:
+        'City Survey Property Card updates, NA mutation checks, and Sub-Divisional Officer RTS appeals across Pune under Adv. Yugandhara Gadage.',
+      localFocusParagraph:
+        'Across Pune’s municipal wards (Kothrud, Baner, Hadapsar, Viman Nagar) and fringe revenue zones, updating City Survey Property Cards (Milkat Patrika) after apartment redevelopments or land subdivisions requires strict correlation between Index II deeds and revenue Ferfar logs.',
+      localForumConsiderations: [
+        'Urban property-card mutations are handled by Pune City Survey officers, while agricultural belt mutations proceed via Pune/Haveli Circle & Tahsildar offices.',
+        'Contested Section 247 RTS revenue appeals lie before Pune Sub-Divisional Officers alongside District Civil Courts for title adjudication.',
+      ],
+      documentsLocalNote:
+        'Pune checks inspect current Milkat Patrika / Property Card extracts, Form 7/12, approved layout permissions, and society share transfers.',
+      faqQuestion: 'Who oversees Pune Property Card and 7/12 Ferfar record disputes?',
+      faqAnswer:
+        'Adv. Yugandhara Gadage oversees City Survey mutation reviews, Tahsildar Ferfar objections, and SDO RTS appeals across Pune City and District.',
+    },
+    mr: {
+      seoTitle: 'पुणे मिळकत पत्रिका व सातबारा फेरफार | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'पुणे शहरातील नगर भूमापन मिळकत पत्रिका (Property Card), सातबारा फेरफार हरकती व प्रांतअधिकारी RTS अपिलांबाबत अ‍ॅड. युगंधरा गाडगे यांची माहिती.',
+      h1: 'पुणे शहरातील मिळकत पत्रिका, सातबारा व फेरफार नोंदी',
+      subtitle:
+        'पुणे महानगर क्षेत्रातील मिळकत पत्रिका, अकृषिक फेरफार व महसूल अपिलांसाठी अ‍ॅड. युगंधरा गाडगे यांचे मार्गदर्शन.',
+      localFocusParagraph:
+        'पुण्यातील कोथरूड, बाणेर, हडपसर व उपनगरांमध्ये पुनर्विकास, फ्लॅट खरेदी व जमीन विभाजनानंतर नगर भूमापन मिळकत पत्रिका (Property Card) आणि इंडेक्स २ मधील नोंदी सुसंगत ठेवणे अत्यावश्यक असते.',
+      localForumConsiderations: [
+        'शहरी हद्दीतील फेरफार पुणे नगर भूमापन कार्यालयात, तर महसूल पट्ट्यातील नोंदी मंडळ अधिकारी व तहसीलदारांमार्फत होतात.',
+        'वादग्रस्त फेरफारांवर पुणे उपविभागीय अधिकाऱ्यांकडे कलम २४७ RTS अपील किंवा दिवाणी न्यायालयात दाद मागता येते.',
+      ],
+      documentsLocalNote:
+        'पुणे पडताळणीत मिळकत पत्रिका उतारा, ७/१२ उतारा, मंजूर लेआऊट आदेश व नोंदणीकृत इंडेक्स २ प्रत तपासली जाते.',
+      faqQuestion: 'पुण्यातील मिळकत पत्रिका व सातबारा फेरफार हरकती कोण पाहतात?',
+      faqAnswer:
+        'पुणे शहर व संपूर्ण पुणे जिल्ह्यातील मालमत्ता व महसूल अभिलेख प्रकरणे अ‍ॅड. युगंधरा गाडगे पाहतात.',
+    },
+  },
+  {
+    topicSlug: 'banking-disputes',
+    locationSlug: 'pune',
+    districtSlug: 'pune',
+    indexabilityStatus: 'INDEXABLE',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    en: {
+      seoTitle: 'Cheque Dishonour Sec 138 in Pune | Shirsath & Associates',
+      seoDescription:
+        'Section 138 NI Act commercial cheque bounce filings, corporate service payment defaults, and Shivajinagar JMFC defence by Adv. Yugandhara Gadage.',
+      h1: 'Section 138 Cheque Dishonour & Banking Matters in Pune',
+      subtitle:
+        'IT/SaaS vendor defaults, real-estate cheque bounce claims, and Section 138 JMFC litigation in Pune under Adv. Yugandhara Gadage.',
+      localFocusParagraph:
+        'Pune’s technology vendors, real-estate contractors, and cooperative urban banks generate significant Section 138 NI Act filings requiring verification of electronic agreements, board authorization resolutions, and bank jurisdiction at Pune branches.',
+      localForumConsiderations: [
+        'Section 138 complaints connected to payee banks in Pune City proceed before Special NI Act JMFC Courts at Shivajinagar, Pune.',
+        'Section 143A interim deposit arguments and Section 147 compounding petitions follow statutory rules.',
+      ],
+      documentsLocalNote:
+        'Pune NI Act scrutiny audits corporate board resolutions, master service agreements, cheque dishonour memos, and tracked postal demand notices.',
+      faqQuestion: 'Can an authorized company representative institute a Section 138 complaint in Pune?',
+      faqAnswer:
+        'Yes; supported by a valid Board Resolution or Power of Attorney demonstrating personal or record knowledge of the transaction before the Pune JMFC Court.',
+    },
+    mr: {
+      seoTitle: 'पुणे येथे चेक बाउन्स कलम १३८ प्रक्रिया | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'पुणे शहरातील व्यावसायिक, आयटी पुरवठादार व बांधकाम क्षेत्रातील कलम १३८ चेक बाउन्स नोटीस व शिवाजीनगर न्यायदंडाधिकारी कामकाजाबाबत अ‍ॅड. युगंधरा गाडगे यांची माहिती.',
+      h1: 'पुणे येथील कलम १३८ चेक बाउन्स व बँकिंग प्रकरणे',
+      subtitle:
+        'पुणे शिवाजीनगर न्यायदंडाधिकारी न्यायालयांमधील कलम १३८ धनादेश अनादर खटल्यांबाबत अ‍ॅड. युगंधरा गाडगे यांचे मार्गदर्शन.',
+      localFocusParagraph:
+        'पुण्यातील आयटी सेवा पुरवठादार, बांधकाम ठेकेदार व नागरी सहकारी बँकांमधील चेक बाउन्स प्रकरणांत कंपनी अधिकारपत्र (Board Resolution), सेवा करार व ३० दिवसांच्या नोटीसची पूर्तता महत्त्वाची असते.',
+      localForumConsiderations: [
+        'पुण्यातील बँक शाखेत चेक जमा असल्यास शिवाजीनगर येथील विशेष कलम १३८ न्यायदंडाधिकारी न्यायालयात तक्रार दाखल होते.',
+        'सुनावणी दरम्यान कलम १४३अ तात्पुरती रक्कम जमा व कलम १४७ तडजोड अर्ज विचारात घेतले जातात.',
+      ],
+      documentsLocalNote:
+        'पुणे प्रकरणापूर्वी कंपनी ठराव/मुखत्यारपत्र, सेवा करार, बँक मेमो व टपाल पोच तपासली जाते.',
+      faqQuestion: 'पुण्यामध्ये कंपनीच्या वतीने कलम १३८ चेक बाउन्स तक्रार दाखल करता येते का?',
+      faqAnswer:
+        'होय; वैध कंपनी ठराव किंवा मुखत्यारपत्र व व्यवहाराच्या पुराव्यांसह शिवाजीनगर, पुणे न्यायालयात तक्रार दाखल होते; अ‍ॅड. युगंधरा गाडगे पुणे कार्यक्षेत्र पाहतात.',
+    },
+  },
+  {
+    topicSlug: 'anticipatory-bail',
+    locationSlug: 'pune',
+    districtSlug: 'pune',
+    indexabilityStatus: 'INDEXABLE',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    en: {
+      seoTitle: 'Anticipatory Bail in Pune | Shirsath & Associates',
+      seoDescription:
+        'Pre-arrest anticipatory bail petitions before Shivajinagar Sessions Court Pune, Section 35 BNSS notice guidance, and defence by Adv. Yugandhara Gadage.',
+      h1: 'Anticipatory Bail Proceedings in Pune City',
+      subtitle:
+        'Sessions Court Section 482 BNSS pre-arrest bail petitions across Pune City police jurisdictions overseen by Adv. Yugandhara Gadage.',
+      localFocusParagraph:
+        'Across Pune City police station jurisdictions including Deccan, Kothrud, Shivajinagar, Hadapsar, and Hinjewadi peripheries, commercial IT/builder controversies and matrimonial allegations frequently necessitate prompt anticipatory bail protection.',
+      localForumConsiderations: [
+        'Pre-arrest bail petitions under Section 482 BNSS proceed before the District & Sessions Court at Shivajinagar, Pune.',
+        'Applicants demonstrate fixed Pune residential/employment ties, absence of recovery requirements, and willingness to assist investigation.',
+      ],
+      documentsLocalNote:
+        'Pune ABA preparation organizes FIR extracts, email/bank logs negating cheating or breach-of-trust ingredients, and Section 35 BNSS police notices.',
+      faqQuestion: 'Where are anticipatory bail applications filed for Pune City police station FIRs?',
+      faqAnswer:
+        'Competent anticipatory bail petitions for Pune City police jurisdictions are instituted before the Court of Session at Shivajinagar, Pune under Adv. Yugandhara Gadage.',
+    },
+    mr: {
+      seoTitle: 'पुणे येथे अटकपूर्व जामीन (ABA) अर्ज | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'पुणे शिवाजीनगर सत्र न्यायालयातील कलम ४८२ BNSS अटकपूर्व जामीन व पोलीस चौकशी नोटीस मार्गदर्शनाबाबत अ‍ॅड. युगंधरा गाडगे यांची माहिती.',
+      h1: 'पुणे शिवाजीनगर सत्र न्यायालयातील अटकपूर्व जामीन',
+      subtitle:
+        'पुणे शहरातील विविध पोलीस ठाण्यांतील प्रकरणांमध्ये अटकपूर्व जामीन अर्जाबाबत अ‍ॅड. युगंधरा गाडगे यांचे मार्गदर्शन.',
+      localFocusParagraph:
+        'पुण्यातील डेक्कन, कोथरूड, शिवाजीनगर, हडपसर व आयटी पट्ट्यातील व्यावसायिक व वैवाहिक वादांतून दाखल गुन्ह्यांत तातडीच्या अटकपूर्व जामीन अर्जाद्वारे कायदेशीर संरक्षण तपासले जाते.',
+      localForumConsiderations: [
+        'पुणे शहर व परिसरातील अटकपूर्व जामीन अर्ज शिवाजीनगर येथील जिल्हा व सत्र न्यायालयात सुनावले जातात.',
+        'तपास सहकार्य, कायम पत्ता व कागदोपत्री व्यवहार सिद्ध करणारे पुरावे न्यायालयापुढे सादर केले जातात.',
+      ],
+      documentsLocalNote:
+        'पुणे अर्जासाठी एफआयआर प्रत, ईमेल-बँक नोंदी व पोलीस BNSS कलम ३५ नोटीस तपासली जाते.',
+      faqQuestion: 'पुणे शहरातील गुन्ह्यांसाठी अटकपूर्व जामीन अर्ज कोठे दाखल होतो?',
+      faqAnswer:
+        'शिवाजीनगर येथील पुणे जिल्हा व सत्र न्यायालयात अटकपूर्व जामीन अर्ज चालतो; अ‍ॅड. युगंधरा गाडगे पुणे कार्यक्षेत्र पाहतात.',
+    },
+  },
+  {
+    topicSlug: 'specific-performance',
+    locationSlug: 'pune',
+    districtSlug: 'pune',
+    indexabilityStatus: 'INDEXABLE',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    en: {
+      seoTitle: 'Specific Performance Suits in Pune | Shirsath & Associates',
+      seoDescription:
+        'Pune Civil Court suits enforcing registered/unregistered Sathe-Khat or flat booking agreements and temporary injunctions by Adv. Yugandhara Gadage.',
+      h1: 'Specific Performance & Flat Agreement Suits in Pune',
+      subtitle:
+        'Enforcing property Agreements to Sell and builder/developer obligations before Pune Civil Courts under Adv. Yugandhara Gadage.',
+      localFocusParagraph:
+        'High-value real-estate contracts across Pune City frequently generate disputes when sellers or developers delay executing final Sale Deeds after collecting earnest money under MOUs, allotment letters, or registered Sathe-Khat deeds.',
+      localForumConsiderations: [
+        'Original specific performance and declaration suits proceed before Pune Civil Judge Senior Division Courts at Shivajinagar.',
+        'Urgent injunction relief accompanies litigation to halt third-party resale or allotment cancellation.',
+      ],
+      documentsLocalNote:
+        'Pune files evaluate executed Sathe-Khat / MOU instruments, RTGS bank payment trails, RERA/sanction correspondence, and performance notices.',
+      faqQuestion: 'Who coordinates property Specific Performance litigation in Pune at the firm?',
+      faqAnswer:
+        'Adv. Yugandhara Gadage handles Agreement to Sell enforcement and Civil Court specific-performance suits across Pune City and Pune District.',
+    },
+    mr: {
+      seoTitle: 'पुणे येथे करार पूर्तता व साठेखत दावे | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'पुणे दिवाणी न्यायालयात फ्लॅट करार, साठेखत अंमलबजावणी व तात्पुरता मनाई हुकूम (Order 39) दाव्यांबाबत अ‍ॅड. युगंधरा गाडगे यांची माहिती.',
+      h1: 'पुणे दिवाणी न्यायालयातील करार पूर्तता व साठेखत दावे',
+      subtitle:
+        'पुणे शहरातील जमीन साठेखत व फ्लॅट करार अंमलबजावणी दाव्यांबाबत अ‍ॅड. युगंधरा गाडगे यांचे मार्गदर्शन.',
+      localFocusParagraph:
+        'पुणे शहरात मालमत्ता व बांधकाम क्षेत्रात साठेखत किंवा एमओयूनुसार इसार रक्कम स्वीकारूनही अंतिम नोंदणी न केल्यास शिवाजीनगर दिवाणी न्यायालयात करार पूर्ततेचा दावा व मनाई हुकूम अर्ज दाखल केला जातो.',
+      localForumConsiderations: [
+        'मूळ करार पूर्तता दावे पुणे येथील दिवाणी न्यायाधीश वरिष्ठ स्तर (शिवाजीनगर) न्यायालयात चालतात.',
+        'अंतिम निकालापर्यंत तिसऱ्या व्यक्तीस विक्री होऊ नये म्हणून मनाई हुकुमाची मागणी केली जाते.',
+      ],
+      documentsLocalNote:
+        'पुणे प्रकरणांसाठी नोंदणीकृत/मुद्रांकित साठेखत, बँक आरटीजीएस नोंदी व पूर्वीच्या नोटिसा तपासल्या जातात.',
+      faqQuestion: 'पुण्यातील जमीन किंवा फ्लॅट करार पूर्तता दावे कोण पाहतात?',
+      faqAnswer:
+        'पुणे शहर व जिल्ह्यातील सर्व दिवाणी व करार पूर्तता दावे अ‍ॅड. युगंधरा गाडगे पाहतात.',
+    },
+  },
+  {
+    topicSlug: 'domestic-violence-protection',
+    locationSlug: 'pune',
+    districtSlug: 'pune',
+    indexabilityStatus: 'INDEXABLE',
+    verified: true,
+    approvedForPublication: true,
+    approvedForIndexing: true,
+    en: {
+      seoTitle: 'Domestic Violence Act Relief in Pune | Shirsath & Associates',
+      seoDescription:
+        'PWDVA protection, apartment shared-household residence orders, and interim financial applications in Pune JMFC Courts by Adv. Yugandhara Gadage.',
+      h1: 'Domestic Violence Act Protection & Residence in Pune',
+      subtitle:
+        'JMFC PWDVA 2005 protection and shared-household residence applications and defence in Pune Courts under Adv. Yugandhara Gadage.',
+      localFocusParagraph:
+        'Across Pune’s metropolitan belts—including Kothrud, Shivajinagar, Baner, Hadapsar, Viman Nagar, and Pimpri-Chinchwad residential complexes—PWDVA controversies frequently examine whether mortgaged apartments, corporate-leased homes, or joint family properties constitute a "shared household" alongside dual-income salary parity, child schooling expenses, and overlapping Family Court litigation.',
+      localForumConsiderations: [
+        'Applications under Section 12 PWDVA proceed before Judicial Magistrate First Class Courts situated across Pune (Shivajinagar, Cantonment, Pimpri, and Khadki jurisdiction).',
+        'Sessions appeals under Section 29 challenge disputed interim monetary, custody, or shared-residence eviction directives before Shivajinagar Sessions Courts.',
+        'Where matrimonial dissolution or maintenance suits are pending before Pune Family Court at Bharati Vidyapeeth/Shivajinagar, income-expenditure disclosures are harmonized strictly.',
+      ],
+      documentsLocalNote:
+        'Pune PWDVA files assemble municipal marriage registration extracts, registered flat leave-and-license agreements or cooperative housing society share records, employer Form 16/salary slips, and verified income-expenditure affidavits.',
+      faqQuestion: 'How do Pune courts treat dual-income cases in PWDVA interim monetary applications?',
+      faqAnswer:
+        'Courts examine sworn Affidavits of Assets and Liabilities of both spouses (Rajnesh v. Neha guidelines), childcare burdens, and shared-residence expenses.',
+    },
+    mr: {
+      seoTitle: 'पुणे कौटुंबिक हिंसाचार कायदा संरक्षण | शिरसाठ अँड असोसिएट्स',
+      seoDescription:
+        'पुणे न्यायदंडाधिकारी न्यायालयांतील कौटुंबिक हिंसाचार कायदा (PWDVA) संरक्षण, फ्लॅट निवास आदेश व आर्थिक मदत अर्जांबाबत अ‍ॅड. युगंधरा गाडगे यांची माहिती.',
+      h1: 'पुणे येथील कौटुंबिक हिंसाचार संरक्षण व निवास कार्यवाही',
+      subtitle:
+        'पुणे न्यायदंडाधिकारी न्यायालयांतील PWDVA अर्ज व उत्पन्न शपथपत्र समन्वयाबाबत अ‍ॅड. युगंधरा गाडगे यांचे मार्गदर्शन.',
+      localFocusParagraph:
+        'पुण्यातील महानगरीय कुटुंबांमध्ये भाड्याच्या किंवा कर्जावरील फ्लॅटमधील राहत्या घराचा हक्क, दोन्ही जोडीदारांचे उत्पन्न व मुलांच्या खर्चाची तपासणी PWDVA अंतर्गत प्रामुख्याने केली जाते.',
+      localForumConsiderations: [
+        'कलम १२ अन्वये अर्ज पुणे महानगर क्षेत्रातील प्रथम वर्ग न्यायदंडाधिकारी न्यायालयांमध्ये चालतात.',
+        'आदेशाविरुद्ध कलम २९ अन्वये पुणे सत्र न्यायालयात ३० दिवसांत अपील दाखल करता येते.',
+      ],
+      documentsLocalNote:
+        'पुणे प्रकरणांत विवाह नोंदणी, फ्लॅट भाडेकरार किंवा सोसायटी नोंदी व दोन्ही बाजूंची उत्पन्न शपथपत्रे तपासली जातात.',
+      faqQuestion: 'पुण्यातील कौटुंबिक हिंसाचार कायदा (PWDVA) प्रकरणांत दोन्ही बाजूंचे उत्पन्न कसे तपासले जाते?',
+      faqAnswer:
+        'सर्वोच्च न्यायालयाच्या निर्देशांनुसार दोन्ही पक्षकारांच्या प्रमाणित उत्पन्न व खर्चाच्या शपथपत्रांच्या आधारे न्यायालय निर्णय घेते; अ‍ॅड. युगंधरा गाडगे पुणे कार्यक्षेत्र पाहतात.',
+    },
+  },
 ];

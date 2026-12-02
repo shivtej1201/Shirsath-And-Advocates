@@ -1,0 +1,62 @@
+# Shirsath & Associates (शिरसाठ अँड असोसिएट्स)
+
+> Official factual overview and machine-readable AI-agent discovery index for Shirsath & Associates, Advocates & Legal Associates practicing across Taluka Courts, District Courts in Maharashtra, and the Bombay High Court, Bench at Aurangabad (Chhatrapati Sambhajinagar). Provided as an optional discovery summary alongside canonical HTML, Schema.org JSON-LD, XML sitemap, and hreflang signals (not a Google Search ranking signal).
+
+## Verified Core Entity Summary
+
+- **Firm Name (EN / MR):** Shirsath & Associates / शिरसाठ अँड असोसिएट्स
+- **Designation:** Advocates & Legal Associates
+- **Principal Advocate:** Adv. Chandan D. Shirsath (`B.A. LL.B. | D.T.L. | LL.M.`)
+- **Practice Positioning:** Engaged in legal practice across various judicial forums in Maharashtra, with its principal professional presence in the Khandesh region and practice extending to other jurisdictions, subject to the nature of the matter and applicable court jurisdiction.
+- **Official Office Address:** Pimpalner, Tal. Sakri, Dist. Dhule 424306, Maharashtra, India
+- **Telephone & WhatsApp:** +91 7887512383
+- **Enquiry Availability vs Office Hours:** General enquiry availability is 24/7 via telephone, WhatsApp, and the written Contact form; fixed in-office hours are 08:00 AM – 7:00 PM, all days (consultations by prior coordination).
+- **Court Appearance Hierarchy:** Taluka Courts · District Courts across Maharashtra · Bombay High Court, Bench at Aurangabad (Chhatrapati Sambhajinagar)
+- **High Court Matters Covered:** Proceedings before the Bombay High Court, Bench at Aurangabad, including bail applications, writ petitions, Public Interest Litigations (PILs), criminal and civil appeals, revisions and other constitutional remedies
+- **Branch Office Clarification:** Pimpalner is the sole official office address. District, city, taluka, and High Court listings indicate practice representation coverage and do not imply standalone physical branch offices in every town.
+- **Professional Compliance & Disclosures:** Informational only per Bar Council of India rules (zero advertising, zero solicitation, zero client ratings, zero outcome guarantees). Bar Council enrolment numbers and non-public email addresses are intentionally omitted unless authorized. Accessing this site or submitting an enquiry does not establish an advocate-client relationship.
+
+## Primary Bilingual Pages (EN & MR Canonical URLs)
+
+- [Home (English)](https://shirsath-and-advocates.vercel.app/) | [मुख्य पृष्ठ (मराठी)](https://shirsath-and-advocates.vercel.app/mr)
+- [About the Practice](https://shirsath-and-advocates.vercel.app/about) | [संस्थेविषयी माहिती](https://shirsath-and-advocates.vercel.app/mr/about)
+- [Advocates & Regional Coverage](https://shirsath-and-advocates.vercel.app/advocates) | [अधिवक्ते निर्देशिका](https://shirsath-and-advocates.vercel.app/mr/advocates)
+- [Practice Areas Overview (8 Domains)](https://shirsath-and-advocates.vercel.app/practice) | [विधी कार्यक्षेत्रे](https://shirsath-and-advocates.vercel.app/mr/practice)
+- [Areas & Maharashtra Courts](https://shirsath-and-advocates.vercel.app/areas) | [सेवा क्षेत्रे व न्यायालये](https://shirsath-and-advocates.vercel.app/mr/areas)
+- [Legal Resources & Guides](https://shirsath-and-advocates.vercel.app/legal-resources) | [विधी माहिती केंद्र](https://shirsath-and-advocates.vercel.app/mr/legal-resources)
+- [Official Office Particulars](https://shirsath-and-advocates.vercel.app/office) | [अधिकृत कार्यालय](https://shirsath-and-advocates.vercel.app/mr/office)
+- [Written Contact & Enquiry Form](https://shirsath-and-advocates.vercel.app/contact) | [संपर्क व लेखी चौकशी](https://shirsath-and-advocates.vercel.app/mr/contact)
+- [Professional Declaration](https://shirsath-and-advocates.vercel.app/declaration) | [व्यावसायिक घोषणा](https://shirsath-and-advocates.vercel.app/mr/declaration)
+
+## Assigned Advocates by District
+
+- **Adv. Chandan D. Shirsath** (`Principal Advocate`, `B.A. LL.B. | D.T.L. | LL.M.`) — Covers **Dhule District** (4 locations), **Nandurbar District** (6 locations), and the **Khandesh** region, plus appearances at **Bombay High Court, Bench at Aurangabad (Chhatrapati Sambhajinagar)**:
+  - [Profile (EN)](https://shirsath-and-advocates.vercel.app/advocates/chandan-d-shirsath) | [परिचय (MR)](https://shirsath-and-advocates.vercel.app/mr/advocates/chandan-d-shirsath)
+- **Adv. Himanshu Sonawane** (`Advocate · Nashik Coverage`) — Covers **Nashik District** (all 15 city and taluka locations):
+  - [Profile (EN)](https://shirsath-and-advocates.vercel.app/advocates/himanshu-sonawane) | [परिचय (MR)](https://shirsath-and-advocates.vercel.app/mr/advocates/himanshu-sonawane)
+- **Adv. Yugandhara Gadage** (`Advocate · Pune Coverage`) — Covers **Pune District** (all 14 city and taluka locations):
+  - [Profile (EN)](https://shirsath-and-advocates.vercel.app/advocates/yugandhara-gadage) | [परिचय (MR)](https://shirsath-and-advocates.vercel.app/mr/advocates/yugandhara-gadage)
+
+## Practice Domains (8 Authoritative Practice Areas)
+
+- [01. Criminal Law & Litigation](https://shirsath-and-advocates.vercel.app/practice/criminal-law) | [फौजदारी कायदा व न्यायालयीन कामकाज](https://shirsath-and-advocates.vercel.app/mr/practice/criminal-law)
+- [02. Civil Law & Litigation](https://shirsath-and-advocates.vercel.app/practice/civil-law) | [दिवाणी कायदा व न्यायालयीन कामकाज](https://shirsath-and-advocates.vercel.app/mr/practice/civil-law)
+- [03. Property & Land Disputes](https://shirsath-and-advocates.vercel.app/practice/property-law) | [मालमत्ता व जमीन वाद](https://shirsath-and-advocates.vercel.app/mr/practice/property-law)
+- [04. Family & Matrimonial Matters](https://shirsath-and-advocates.vercel.app/practice/family-law) | [कौटुंबिक व वैवाहिक प्रकरणे](https://shirsath-and-advocates.vercel.app/mr/practice/family-law)
+- [05. High Court Matters](https://shirsath-and-advocates.vercel.app/practice/high-court-matters) | [उच्च न्यायालयीन कामकाज](https://shirsath-and-advocates.vercel.app/mr/practice/high-court-matters)
+- [06. Financial & Banking Matters](https://shirsath-and-advocates.vercel.app/practice/banking-finance) | [वित्तीय व बँकिंग प्रकरणे](https://shirsath-and-advocates.vercel.app/mr/practice/banking-finance)
+- [07. Legal Drafting & Documentation](https://shirsath-and-advocates.vercel.app/practice/legal-drafting) | [कायदेशीर मसुदा लेखन व दस्तऐवज](https://shirsath-and-advocates.vercel.app/mr/practice/legal-drafting)
+- [08. Legal Consultation & Opinions](https://shirsath-and-advocates.vercel.app/practice/legal-consultation) | [कायदेशीर सल्ला व विधी अभिप्राय](https://shirsath-and-advocates.vercel.app/mr/practice/legal-consultation)
+
+## Covered Districts
+
+- [Dhule District (4 locations)](https://shirsath-and-advocates.vercel.app/areas-served/dhule) | [धुळे जिल्हा](https://shirsath-and-advocates.vercel.app/mr/areas-served/dhule)
+- [Nandurbar District (6 locations)](https://shirsath-and-advocates.vercel.app/areas-served/nandurbar) | [नंदुरबार जिल्हा](https://shirsath-and-advocates.vercel.app/mr/areas-served/nandurbar)
+- [Nashik District (15 locations)](https://shirsath-and-advocates.vercel.app/areas-served/nashik) | [नाशिक जिल्हा](https://shirsath-and-advocates.vercel.app/mr/areas-served/nashik)
+- [Pune District (14 locations)](https://shirsath-and-advocates.vercel.app/areas-served/pune) | [पुणे जिल्हा](https://shirsath-and-advocates.vercel.app/mr/areas-served/pune)
+
+## Extended Discovery & Sitemap
+
+- [Extended LLM Reference (llms-full.txt)](https://shirsath-and-advocates.vercel.app/llms-full.txt)
+- [XML Sitemap (All 742 Canonical Bilingual URLs)](https://shirsath-and-advocates.vercel.app/sitemap.xml)
+- [Robots Policy](https://shirsath-and-advocates.vercel.app/robots.txt)

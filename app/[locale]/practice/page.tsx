@@ -16,7 +16,9 @@ import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
+import { AuthoritativeSources } from '@/components/seo/EntitySummaryAndSources';
 import { PracticeCard } from '@/components/practice/PracticeCard';
+import { getSourcesForCoreScope } from '@/lib/content-sources';
 
 export async function generateMetadata({
   params,
@@ -90,7 +92,10 @@ export default async function PracticeIndexPage({
           description={practice.lead}
         />
 
-        <div className="mt-8 max-w-[65ch] border-l-2 border-gold py-1 pl-5">
+        <div className="mt-8 max-w-[68ch] space-y-3 border-l-2 border-gold py-1 pl-5">
+          <p className="font-sans text-xs font-medium leading-relaxed text-charcoal/85">
+            {practice.positioningStatement}
+          </p>
           <p className="font-sans text-xs leading-relaxed text-muted">
             {practice.complianceNote}
           </p>
@@ -152,6 +157,13 @@ export default async function PracticeIndexPage({
               {practice.contactLinkLabel}
             </Link>
           </div>
+        </div>
+
+        <div className="mt-12">
+          <AuthoritativeSources
+            locale={locale}
+            sources={getSourcesForCoreScope('legal-resources', locale)}
+          />
         </div>
       </Section>
     </>

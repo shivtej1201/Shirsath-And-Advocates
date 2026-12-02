@@ -7,20 +7,20 @@ import {
 } from '@/lib/page-inventory';
 
 describe('Complete Website Page Coverage & Inventory Parity', () => {
-  it('achieves complete EN/MR bilingual parity across all 694 live indexable pages without dummy slots', () => {
+  it('achieves complete EN/MR bilingual parity across all 742 live indexable pages without dummy slots', () => {
     const inventory = getMasterPageInventory();
     const summary = getPageInventorySummary();
 
     expect(summary.requiredLocalizedRoutes).toBe(summary.implementedLocalizedRoutes);
     expect(summary.missingLocalizedRoutes).toBe(0);
     expect(summary.requiredBilingualSpecs).toBe(summary.implementedBilingualSpecs);
-    // 7 static*2 (14) + 3 advocates*2 (6) + 6 practice*2 (12) + 1 areas*2 (2)
+    // 7 static*2 (14) + 3 advocates*2 (6) + 8 practice*2 (16) + 1 areas*2 (2)
     // + 4 districts*2 (8) + 39 citywise locations*2 (78) + 16 practice-district*2 (32)
     // + 234 Service × Location*2 (468) + 1 Legal Resources Hub*2 (2)
-    // + 18 Legal Topics*2 (36) + 18 Selective Topic × Location*2 (36) = 694
-    expect(summary.indexableLocalizedRoutes).toBe(694);
+    // + 26 Legal Topics*2 (52) + 32 Selective Topic × Location*2 (64) = 742
+    expect(summary.indexableLocalizedRoutes).toBe(742);
     expect(summary.noindexLocalizedRoutes).toBe(0);
-    expect(summary.allLivePublicUrls).toHaveLength(694);
+    expect(summary.allLivePublicUrls).toHaveLength(742);
     expect(summary.publishedTeamMembersCount).toBe(3);
     expect(summary.totalTeamSlotsCount).toBe(3);
     expect(summary.dummyTeamSlotsCount).toBe(0);
@@ -35,7 +35,7 @@ describe('Complete Website Page Coverage & Inventory Parity', () => {
     const requiredBilingualRows = inventory.filter(
       (item) => item.required && item.type !== 'System / API'
     );
-    expect(requiredBilingualRows).toHaveLength(347);
+    expect(requiredBilingualRows).toHaveLength(371);
     for (const row of requiredBilingualRows) {
       expect(row.exists).toBe(true);
       expect(row.enRoute.startsWith('/')).toBe(true);

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getVerifiedAdvocatesForCoverage } from '@/lib/advocate-directory';
 import { getContactChannels } from '@/lib/contact-directory';
+import { getOfficeSnapshot } from '@/lib/office';
 import {
   getLegalResourcesUi,
   type TopicLocationEntry,
@@ -12,6 +13,8 @@ import { AdvocateCoverageCard } from '@/components/advocate/AdvocateCoverageCard
 import { LinkButton } from '@/components/common/Button';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
+import { getSourcesForTopicLocation } from '@/lib/content-sources';
+import { AuthoritativeSources } from '@/components/seo/EntitySummaryAndSources';
 import { LocationBreadcrumb } from '@/components/seo/LocationBreadcrumb';
 import {
   LocationJsonLd,
@@ -35,6 +38,7 @@ export function TopicLocationPage({
   const homePath = localizedPath(locale);
   const hubPath = localizedPath(locale, 'legal-resources');
   const channels = getContactChannels(locale);
+  const officeSnapshot = getOfficeSnapshot(locale);
 
   const responsibleAdvocates = getVerifiedAdvocatesForCoverage({
     locale,
@@ -87,8 +91,8 @@ export function TopicLocationPage({
               </p>
               <p className="mt-2 font-sans text-xs leading-relaxed text-charcoal/85">
                 {isMr
-                  ? `संपर्क व व्हॉट्सअ‍ॅप: +91 7887512383 · उपलब्धता: २४/७ · कार्यालय वेळ: सकाळी ०८:०० ते सायंकाळी ०७:०० (सर्व दिवस) · अधिकृत कार्यालय तपशील कार्यालय पृष्ठावर पहा.`
-                  : `Mobile & WhatsApp: +91 7887512383 · Availability: 24/7 · Office Hours: 08:00 AM – 7:00 PM, All days · Central office particulars on the Office page.`}
+                  ? `संपर्क व व्हॉट्सअ‍ॅप: ${officeSnapshot.phoneDisplay} · उपलब्धता: ${officeSnapshot.availability} · कार्यालय वेळ: ${officeSnapshot.officeHours} · अधिकृत कार्यालय तपशील कार्यालय पृष्ठावर पहा.`
+                  : `Mobile & WhatsApp: ${officeSnapshot.phoneDisplay} · Availability: ${officeSnapshot.availability} · Office Hours: ${officeSnapshot.officeHours} · Central office particulars on the Office page.`}
               </p>
             </div>
 
@@ -198,6 +202,11 @@ export function TopicLocationPage({
                 </div>
               </div>
             ) : null}
+
+            <AuthoritativeSources
+              locale={locale}
+              sources={getSourcesForTopicLocation(entry.districtSlug, entry.practiceSlug, locale)}
+            />
           </div>
 
           <aside className="space-y-8 lg:col-span-4">

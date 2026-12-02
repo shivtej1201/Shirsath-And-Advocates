@@ -8,7 +8,9 @@ import { localizedPath } from '@/lib/utils';
 import { LinkButton } from '@/components/common/Button';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
+import { AuthoritativeSources } from '@/components/seo/EntitySummaryAndSources';
 import { LocationBreadcrumb } from '@/components/seo/LocationBreadcrumb';
+import { getSourcesForPractice } from '@/lib/content-sources';
 import {
   LocationJsonLd,
   buildLegalTopicJsonLd,
@@ -68,6 +70,21 @@ export function LegalTopicPage({
       <Section surface="white">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="space-y-10 lg:col-span-8">
+            <aside
+              aria-label={isMr ? 'संक्षिप्त कायदेशीर सारांश' : 'Direct Legal Reference Summary'}
+              className="border-l-2 border-gold bg-ivory/50 p-6"
+            >
+              <h2 className="font-serif text-xl font-medium text-charcoal sm:text-2xl">
+                {isMr ? `${entry.title} — संक्षिप्त माहिती` : `What does ${entry.title} involve?`}
+              </h2>
+              <p className="mt-2 font-sans text-sm leading-relaxed text-charcoal/90">
+                {entry.introduction}
+              </p>
+              <p className="mt-2 font-sans text-xs leading-relaxed text-muted">
+                {entry.whenAdviceRelevant}
+              </p>
+            </aside>
+
             <article className="space-y-4">
               <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
                 {ui.meaningHeading}
@@ -193,6 +210,11 @@ export function LegalTopicPage({
                 </div>
               </div>
             ) : null}
+
+            <AuthoritativeSources
+              locale={locale}
+              sources={getSourcesForPractice(entry.practiceSlug, locale)}
+            />
           </div>
 
           <aside className="space-y-8 lg:col-span-4">

@@ -5,8 +5,10 @@ import {
   type AdvocateTeamMember,
 } from '@/lib/advocate-directory';
 import {
+  DISTRICT_MATRIX_PRACTICE_SLUGS,
   PRACTICE_SLUGS,
   STATIC_PAGE_PATHS,
+  isDistrictMatrixPracticeSlug,
   type PracticeSlug,
 } from '@/lib/constants';
 import {
@@ -525,7 +527,7 @@ export function getMasterPageInventory(): MasterPageInventoryEntry[] {
 }
 
 /**
- * Computes the Practice × Location matrix across all 6 practices and all 39 locations.
+ * Computes the Practice × Location matrix across all 6 regional court-location practices and all 39 locations.
  */
 export function getFullPracticeLocationMatrix(): PracticeLocationMatrixRow[] {
   const enContent = getContent('en');
@@ -534,16 +536,17 @@ export function getFullPracticeLocationMatrix(): PracticeLocationMatrixRow[] {
   const entryByKey = new Map(matrixEntries.map((item) => [item.key, item]));
   const rows: PracticeLocationMatrixRow[] = [];
 
-  for (const area of enContent.practice.areas) {
-    const mrArea = mrContent.practice.areas.find((a) => a.slug === area.slug);
-    const areaEntries = matrixEntries.filter((e) => e.serviceSlug === area.slug);
+  for (const slug of DISTRICT_MATRIX_PRACTICE_SLUGS) {
+    const area = enContent.practice.areas.find((a) => a.slug === slug);
+    const mrArea = mrContent.practice.areas.find((a) => a.slug === slug);
+    const areaEntries = matrixEntries.filter((e) => e.serviceSlug === slug);
 
     for (const item of areaEntries) {
-      const matched = entryByKey.get(`${area.slug}:${item.locationSlug}`) ?? item;
+      const matched = entryByKey.get(`${slug}:${item.locationSlug}`) ?? item;
       rows.push({
-        practiceSlug: area.slug,
-        practiceTitleEn: area.title,
-        practiceTitleMr: mrArea?.title ?? area.title,
+        practiceSlug: slug,
+        practiceTitleEn: area?.title ?? matched.serviceTitle,
+        practiceTitleMr: mrArea?.title ?? matched.serviceTitle,
         districtSlug: matched.districtSlug,
         districtNameEn: matched.districtName,
         locationSlug: matched.locationSlug,
@@ -591,7 +594,7 @@ export function getPracticeDistrictMatrix(): PracticeDistrictSummaryRow[] {
   const allSlugs = getAllPracticeLocationSlugs();
   const rows: PracticeDistrictSummaryRow[] = [];
 
-  for (const area of enContent.practice.areas) {
+  for (const area of enContent.practice.areas.filter((a) => isDistrictMatrixPracticeSlug(a.slug))) {
     for (const district of districts) {
       const sd = serviceDistricts.find((item) => item.slug === district.slug);
       const matched = allSlugs

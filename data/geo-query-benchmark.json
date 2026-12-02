@@ -1,0 +1,3207 @@
+{
+  "version": "2026-12-01",
+  "purpose": "200-query bilingual (100 EN + 100 MR) GEO, AI answer-engine, and local discovery verification benchmark for Shirsath & Associates.",
+  "note": "Expected routes map strictly to canonical non-trailing-slash URLs in sitemap.xml without promotional claims or #1 guarantees.",
+  "queries": [
+    {
+      "id": "EN-001",
+      "locale": "en",
+      "category": "brand_identity",
+      "query": "Who is Shirsath & Associates in Maharashtra?",
+      "expectedPath": "/",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Advocates & Legal Associates",
+        "Taluka and District Courts",
+        "High Court"
+      ]
+    },
+    {
+      "id": "EN-002",
+      "locale": "en",
+      "category": "office_contact",
+      "query": "What is the official office address and phone number of Shirsath & Associates?",
+      "expectedPath": "/office",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Pimpalner",
+        "424306",
+        "7887512383"
+      ]
+    },
+    {
+      "id": "EN-003",
+      "locale": "en",
+      "category": "office_contact",
+      "query": "What are Shirsath & Associates office hours versus 24/7 enquiry availability?",
+      "expectedPath": "/office",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "08:00 AM",
+        "7:00 PM",
+        "24/7"
+      ]
+    },
+    {
+      "id": "EN-004",
+      "locale": "en",
+      "category": "office_contact",
+      "query": "How can a prospective client send a written legal enquiry to Shirsath & Associates?",
+      "expectedPath": "/contact",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "7887512383",
+        "Pimpalner"
+      ]
+    },
+    {
+      "id": "EN-005",
+      "locale": "en",
+      "category": "boundary_disclosure",
+      "query": "Does Shirsath & Associates have standalone physical branch offices in Pune or Nashik?",
+      "expectedPath": "/office",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Pimpalner",
+        "Dhule"
+      ]
+    },
+    {
+      "id": "EN-006",
+      "locale": "en",
+      "category": "boundary_disclosure",
+      "query": "Does Shirsath & Associates follow Bar Council non-solicitation rules and disclose enrolment numbers?",
+      "expectedPath": "/declaration",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "solicitation",
+        "advocate-client"
+      ]
+    },
+    {
+      "id": "EN-007",
+      "locale": "en",
+      "category": "brand_identity",
+      "query": "Which courts and districts does Shirsath & Associates cover across Maharashtra?",
+      "expectedPath": "/about",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Dhule",
+        "Nandurbar",
+        "Nashik",
+        "Pune"
+      ]
+    },
+    {
+      "id": "EN-008",
+      "locale": "en",
+      "category": "court_hierarchy",
+      "query": "Does Shirsath & Associates handle matters at Bombay High Court Aurangabad Bench?",
+      "expectedPath": "/areas",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Aurangabad",
+        "Chhatrapati Sambhajinagar",
+        "Writ",
+        "Bail"
+      ]
+    },
+    {
+      "id": "EN-009",
+      "locale": "en",
+      "category": "court_hierarchy",
+      "query": "Are writ petitions, PILs, and bail matters before Aurangabad High Court covered by Shirsath & Associates?",
+      "expectedPath": "/about",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "bail applications",
+        "writ petitions",
+        "PILs"
+      ]
+    },
+    {
+      "id": "EN-010",
+      "locale": "en",
+      "category": "advocate",
+      "query": "Who is Adv. Chandan D. Shirsath and what are his qualifications and districts?",
+      "expectedPath": "/advocates/chandan-d-shirsath",
+      "expectedEntityNames": [
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "B.A. LL.B.",
+        "D.T.L.",
+        "LL.M.",
+        "Dhule",
+        "Nandurbar"
+      ]
+    },
+    {
+      "id": "EN-011",
+      "locale": "en",
+      "category": "advocate",
+      "query": "Which advocate handles Nashik District matters at Shirsath & Associates?",
+      "expectedPath": "/advocates/himanshu-sonawane",
+      "expectedEntityNames": [
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Nashik"
+      ]
+    },
+    {
+      "id": "EN-012",
+      "locale": "en",
+      "category": "advocate",
+      "query": "Which advocate is responsible for Pune District at Shirsath & Associates?",
+      "expectedPath": "/advocates/yugandhara-gadage",
+      "expectedEntityNames": [
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Pune"
+      ]
+    },
+    {
+      "id": "EN-013",
+      "locale": "en",
+      "category": "advocate",
+      "query": "How many advocates work at Shirsath & Associates and what regions do they cover?",
+      "expectedPath": "/advocates",
+      "expectedEntityNames": [
+        "Adv. Chandan D. Shirsath",
+        "Adv. Himanshu Sonawane",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Dhule",
+        "Nandurbar",
+        "Nashik",
+        "Pune"
+      ]
+    },
+    {
+      "id": "EN-014",
+      "locale": "en",
+      "category": "practice_area",
+      "query": "What are all eight practice areas handled at Shirsath & Associates?",
+      "expectedPath": "/practice",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Criminal Law & Litigation",
+        "Civil Law & Litigation",
+        "Property & Land Disputes",
+        "Family & Matrimonial Matters",
+        "High Court Matters",
+        "Financial & Banking Matters",
+        "Legal Drafting & Documentation",
+        "Legal Consultation & Opinions"
+      ]
+    },
+    {
+      "id": "EN-015",
+      "locale": "en",
+      "category": "practice_area",
+      "query": "Civil litigation, injunctions, recovery of money, and specific performance at Shirsath & Associates",
+      "expectedPath": "/practice/civil-law",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Civil Law & Litigation",
+        "injunctions",
+        "specific performance"
+      ]
+    },
+    {
+      "id": "EN-016",
+      "locale": "en",
+      "category": "practice_area",
+      "query": "Criminal defence, anticipatory bail, regular bail, and discharge applications at Shirsath & Associates",
+      "expectedPath": "/practice/criminal-law",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Criminal Law & Litigation",
+        "anticipatory bail",
+        "discharge applications"
+      ]
+    },
+    {
+      "id": "EN-017",
+      "locale": "en",
+      "category": "practice_area",
+      "query": "Divorce, judicial separation, maintenance, and child custody representation in Maharashtra",
+      "expectedPath": "/practice/family-law",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Family & Matrimonial Matters",
+        "judicial separation",
+        "child custody"
+      ]
+    },
+    {
+      "id": "EN-018",
+      "locale": "en",
+      "category": "practice_area",
+      "query": "Ownership, title disputes, partition, inheritance, and mutation entry matters at Shirsath & Associates",
+      "expectedPath": "/practice/property-law",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Property & Land Disputes",
+        "partition",
+        "mutation entries"
+      ]
+    },
+    {
+      "id": "EN-019",
+      "locale": "en",
+      "category": "practice_area",
+      "query": "Legal drafting and vetting of agreements, contracts, notices, pleadings, and deeds at Shirsath & Associates",
+      "expectedPath": "/practice/legal-drafting",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Legal Drafting & Documentation",
+        "pleadings",
+        "agreements"
+      ]
+    },
+    {
+      "id": "EN-020",
+      "locale": "en",
+      "category": "practice_area",
+      "query": "Cheque dishonour, recovery proceedings, and loan disputes at Shirsath & Associates",
+      "expectedPath": "/practice/banking-finance",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Financial & Banking Matters",
+        "cheque dishonour",
+        "recovery proceedings"
+      ]
+    },
+    {
+      "id": "EN-021",
+      "locale": "en",
+      "category": "district",
+      "query": "Legal representation across Dhule District Courts, Sakri, Shirpur, and Shindkheda",
+      "expectedPath": "/areas-served/dhule",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Dhule"
+      ]
+    },
+    {
+      "id": "EN-022",
+      "locale": "en",
+      "category": "district",
+      "query": "Legal services across Nandurbar District Courts including Shahada, Taloda, and Navapur",
+      "expectedPath": "/areas-served/nandurbar",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Nandurbar"
+      ]
+    },
+    {
+      "id": "EN-023",
+      "locale": "en",
+      "category": "district",
+      "query": "Legal representation in Nashik District Courts, Malegaon, Sinnar, and Niphad",
+      "expectedPath": "/areas-served/nashik",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Nashik"
+      ]
+    },
+    {
+      "id": "EN-024",
+      "locale": "en",
+      "category": "district",
+      "query": "Legal representation across Pune District Courts, Shivajinagar, Baramati, and Haveli",
+      "expectedPath": "/areas-served/pune",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Pune"
+      ]
+    },
+    {
+      "id": "EN-025",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Dhule, Maharashtra",
+      "expectedPath": "/areas-served/dhule/dhule",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-026",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Sakri & Pimpalner, Maharashtra",
+      "expectedPath": "/areas-served/dhule/sakri",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-027",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Shirpur, Maharashtra",
+      "expectedPath": "/areas-served/dhule/shirpur",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-028",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Shindkheda, Maharashtra",
+      "expectedPath": "/areas-served/dhule/shindkheda",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-029",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Nandurbar, Maharashtra",
+      "expectedPath": "/areas-served/nandurbar/nandurbar",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-030",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Shahada, Maharashtra",
+      "expectedPath": "/areas-served/nandurbar/shahada",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-031",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Taloda, Maharashtra",
+      "expectedPath": "/areas-served/nandurbar/taloda",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-032",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Navapur, Maharashtra",
+      "expectedPath": "/areas-served/nandurbar/navapur",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-033",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Akkalkuwa, Maharashtra",
+      "expectedPath": "/areas-served/nandurbar/akkalkuwa",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-034",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Akrani (Dhadgaon), Maharashtra",
+      "expectedPath": "/areas-served/nandurbar/akrani",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-035",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Nashik City, Maharashtra",
+      "expectedPath": "/areas-served/nashik/nashik",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-036",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Malegaon, Maharashtra",
+      "expectedPath": "/areas-served/nashik/malegaon",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-037",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Sinnar, Maharashtra",
+      "expectedPath": "/areas-served/nashik/sinnar",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-038",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Niphad, Maharashtra",
+      "expectedPath": "/areas-served/nashik/niphad",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-039",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Yeola, Maharashtra",
+      "expectedPath": "/areas-served/nashik/yeola",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-040",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Nandgaon, Maharashtra",
+      "expectedPath": "/areas-served/nashik/nandgaon",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-041",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Chandwad, Maharashtra",
+      "expectedPath": "/areas-served/nashik/chandwad",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-042",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Deola, Maharashtra",
+      "expectedPath": "/areas-served/nashik/deola",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-043",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Satana (Baglan), Maharashtra",
+      "expectedPath": "/areas-served/nashik/baglan",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-044",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Kalwan, Maharashtra",
+      "expectedPath": "/areas-served/nashik/kalwan",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-045",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Dindori, Maharashtra",
+      "expectedPath": "/areas-served/nashik/dindori",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-046",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Peth, Maharashtra",
+      "expectedPath": "/areas-served/nashik/peth",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-047",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Surgana, Maharashtra",
+      "expectedPath": "/areas-served/nashik/surgana",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-048",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Igatpuri, Maharashtra",
+      "expectedPath": "/areas-served/nashik/igatpuri",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-049",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Trimbakeshwar, Maharashtra",
+      "expectedPath": "/areas-served/nashik/trimbakeshwar",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-050",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Pune City, Maharashtra",
+      "expectedPath": "/areas-served/pune/pune",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-051",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Haveli, Maharashtra",
+      "expectedPath": "/areas-served/pune/haveli",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-052",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Maval (Vadgaon), Maharashtra",
+      "expectedPath": "/areas-served/pune/maval",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-053",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Mulshi (Paud), Maharashtra",
+      "expectedPath": "/areas-served/pune/mulshi",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-054",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Shirur, Maharashtra",
+      "expectedPath": "/areas-served/pune/shirur",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-055",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Baramati, Maharashtra",
+      "expectedPath": "/areas-served/pune/baramati",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-056",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Daund, Maharashtra",
+      "expectedPath": "/areas-served/pune/daund",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-057",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Indapur, Maharashtra",
+      "expectedPath": "/areas-served/pune/indapur",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-058",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Bhor, Maharashtra",
+      "expectedPath": "/areas-served/pune/bhor",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-059",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Velhe, Maharashtra",
+      "expectedPath": "/areas-served/pune/velhe",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-060",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Purandar (Saswad), Maharashtra",
+      "expectedPath": "/areas-served/pune/purandar",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-061",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Khed (Rajgurunagar), Maharashtra",
+      "expectedPath": "/areas-served/pune/khed",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-062",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Junnar, Maharashtra",
+      "expectedPath": "/areas-served/pune/junnar",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-063",
+      "locale": "en",
+      "category": "location_taluka",
+      "query": "Legal services and court representation by Shirsath & Associates in Ambegaon (Ghodegaon), Maharashtra",
+      "expectedPath": "/areas-served/pune/ambegaon",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-064",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Criminal law and bail representation in Dhule District by Adv. Chandan D. Shirsath",
+      "expectedPath": "/criminal-lawyers-in-dhule",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-065",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Civil suits and injunction matters in Dhule District",
+      "expectedPath": "/civil-lawyers-in-dhule",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-066",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Family law, maintenance, and matrimonial matters in Dhule District",
+      "expectedPath": "/family-lawyers-in-dhule",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-067",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Property title scrutiny and 7/12 dispute representation in Dhule",
+      "expectedPath": "/property-lawyers-in-dhule",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-068",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Criminal defence and bail applications in Nandurbar District",
+      "expectedPath": "/criminal-lawyers-in-nandurbar",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-069",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Civil litigation representation in Nandurbar District",
+      "expectedPath": "/civil-lawyers-in-nandurbar",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-070",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Family disputes, custody, and maintenance proceedings in Nandurbar",
+      "expectedPath": "/family-lawyers-in-nandurbar",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-071",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Property dispute and revenue record scrutiny in Nandurbar",
+      "expectedPath": "/property-lawyers-in-nandurbar",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-072",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Criminal law and Sessions bail proceedings in Nashik District",
+      "expectedPath": "/criminal-lawyers-in-nashik",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-073",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Civil litigation and contract enforcement in Nashik District",
+      "expectedPath": "/civil-lawyers-in-nashik",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-074",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Family Court matrimonial and maintenance matters in Nashik District",
+      "expectedPath": "/family-lawyers-in-nashik",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-075",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Property title review and conveyance scrutiny in Nashik",
+      "expectedPath": "/property-lawyers-in-nashik",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-076",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Criminal defence and bail representation in Pune District",
+      "expectedPath": "/criminal-lawyers-in-pune",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-077",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Civil suits and injunction representation in Pune District",
+      "expectedPath": "/civil-lawyers-in-pune",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-078",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Family law, divorce, and child custody representation in Pune District",
+      "expectedPath": "/family-lawyers-in-pune",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-079",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Property document scrutiny and flat/land dispute law in Pune",
+      "expectedPath": "/property-lawyers-in-pune",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-080",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Criminal law procedure and bail applications in Sakri Taluka Courts",
+      "expectedPath": "/practice/criminal-law/sakri",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-081",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Property partition and 7/12 title scrutiny in Dhule Courts",
+      "expectedPath": "/practice/property-law/dhule",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-082",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Section 138 cheque bounce proceedings in Shahada Courts",
+      "expectedPath": "/practice/banking-finance/shahada",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Adv. Chandan D. Shirsath"
+      ]
+    },
+    {
+      "id": "EN-083",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Family Court matrimonial and maintenance matters in Nashik",
+      "expectedPath": "/practice/family-law/nashik",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-084",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Property dispute and agricultural land document review in Malegaon",
+      "expectedPath": "/practice/property-law/malegaon",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-085",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "JMFC criminal defence and bail representation in Sinnar",
+      "expectedPath": "/practice/criminal-law/sinnar",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Adv. Himanshu Sonawane"
+      ]
+    },
+    {
+      "id": "EN-086",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Property conveyance review and society disputes in Pune",
+      "expectedPath": "/practice/property-law/pune",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-087",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Civil suits and contract recovery proceedings in Baramati",
+      "expectedPath": "/practice/civil-law/baramati",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-088",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Cheque dishonour Section 138 and financial recovery in Pune",
+      "expectedPath": "/practice/banking-finance/pune",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-089",
+      "locale": "en",
+      "category": "practice_location",
+      "query": "Agreement and property document drafting in Haveli, Pune",
+      "expectedPath": "/practice/legal-drafting/haveli",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Yugandhara Gadage"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Adv. Yugandhara Gadage"
+      ]
+    },
+    {
+      "id": "EN-090",
+      "locale": "en",
+      "category": "legal_resource",
+      "query": "Legal resources and procedural guides published by Shirsath & Associates",
+      "expectedPath": "/legal-resources",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "BNS",
+        "BNSS"
+      ]
+    },
+    {
+      "id": "EN-091",
+      "locale": "en",
+      "category": "legal_resource",
+      "query": "How does regular bail procedure work in Maharashtra criminal courts?",
+      "expectedPath": "/legal-resources/bail",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "bail"
+      ]
+    },
+    {
+      "id": "EN-092",
+      "locale": "en",
+      "category": "legal_resource",
+      "query": "What is anticipatory bail and pre-arrest protection under BNSS?",
+      "expectedPath": "/legal-resources/anticipatory-bail",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "anticipatory"
+      ]
+    },
+    {
+      "id": "EN-093",
+      "locale": "en",
+      "category": "legal_resource",
+      "query": "How do civil temporary and permanent injunctions work under CPC?",
+      "expectedPath": "/legal-resources/injunction",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "injunction"
+      ]
+    },
+    {
+      "id": "EN-094",
+      "locale": "en",
+      "category": "legal_resource",
+      "query": "What documents are reviewed in mutual consent or contested divorce filings?",
+      "expectedPath": "/legal-resources/divorce",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "divorce"
+      ]
+    },
+    {
+      "id": "EN-095",
+      "locale": "en",
+      "category": "legal_resource",
+      "query": "What income disclosure affidavits are required in maintenance proceedings?",
+      "expectedPath": "/legal-resources/maintenance",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "maintenance"
+      ]
+    },
+    {
+      "id": "EN-096",
+      "locale": "en",
+      "category": "legal_resource",
+      "query": "How are 7/12 extracts and mutation entries checked during property title scrutiny?",
+      "expectedPath": "/legal-resources/property-document-review",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "7/12"
+      ]
+    },
+    {
+      "id": "EN-097",
+      "locale": "en",
+      "category": "legal_resource",
+      "query": "What due diligence documents and registration records are verified before a sale deed?",
+      "expectedPath": "/legal-resources/sale-deed",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "sale deed"
+      ]
+    },
+    {
+      "id": "EN-098",
+      "locale": "en",
+      "category": "legal_resource",
+      "query": "What legal points matter when drafting commercial or property agreements?",
+      "expectedPath": "/legal-resources/agreements",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "agreement"
+      ]
+    },
+    {
+      "id": "EN-099",
+      "locale": "en",
+      "category": "legal_resource",
+      "query": "How do banking disputes and Section 138 Negotiable Instruments proceedings progress?",
+      "expectedPath": "/legal-resources/banking-disputes",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "138"
+      ]
+    },
+    {
+      "id": "EN-100",
+      "locale": "en",
+      "category": "legal_resource",
+      "query": "How are property disputes and partition claims addressed in Pune Courts?",
+      "expectedPath": "/legal-resources/property-disputes/pune",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requiredFacts": [
+        "Pune"
+      ]
+    },
+    {
+      "id": "MR-001",
+      "locale": "mr",
+      "category": "brand_identity",
+      "query": "शिरसाठ अँड असोसिएट्स कोणती विधी संस्था आहे?",
+      "expectedPath": "/mr",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अधिवक्ता व विधी सहयोगी",
+        "तालुका व जिल्हा न्यायालये",
+        "उच्च न्यायालय"
+      ]
+    },
+    {
+      "id": "MR-002",
+      "locale": "mr",
+      "category": "office_contact",
+      "query": "शिरसाठ अँड असोसिएट्सचे अधिकृत कार्यालय कोठे आहे व संपर्क क्रमांक काय आहे?",
+      "expectedPath": "/mr/office",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "पिंपळनेर",
+        "४२४३०६",
+        "7887512383"
+      ]
+    },
+    {
+      "id": "MR-003",
+      "locale": "mr",
+      "category": "office_contact",
+      "query": "शिरसाठ अँड असोसिएट्सची कार्यालयीन वेळ आणि २४/७ चौकशी उपलब्धता काय आहे?",
+      "expectedPath": "/mr/office",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "०८:००",
+        "०७:००",
+        "२४/७"
+      ]
+    },
+    {
+      "id": "MR-004",
+      "locale": "mr",
+      "category": "office_contact",
+      "query": "शिरसाठ अँड असोसिएट्सकडे लेखी कायदेशीर चौकशी कशी पाठवायची?",
+      "expectedPath": "/mr/contact",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "7887512383",
+        "पिंपळनेर"
+      ]
+    },
+    {
+      "id": "MR-005",
+      "locale": "mr",
+      "category": "boundary_disclosure",
+      "query": "पुणे किंवा नाशिक येथे शिरसाठ अँड असोसिएट्सचे स्वतंत्र शाखा कार्यालय आहे का?",
+      "expectedPath": "/mr/office",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "पिंपळनेर",
+        "धुळे"
+      ]
+    },
+    {
+      "id": "MR-006",
+      "locale": "mr",
+      "category": "boundary_disclosure",
+      "query": "शिरसाठ अँड असोसिएट्स भारतीय विधीज्ञ परिषदेचे जाहिरात-प्रतिबंध नियम पाळते का?",
+      "expectedPath": "/mr/declaration",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "जाहिरात",
+        "वकील-पक्षकार"
+      ]
+    },
+    {
+      "id": "MR-007",
+      "locale": "mr",
+      "category": "brand_identity",
+      "query": "महाराष्ट्रात शिरसाठ अँड असोसिएट्स कोणते जिल्हे व न्यायालये पाहते?",
+      "expectedPath": "/mr/about",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "धुळे",
+        "नंदुरबार",
+        "नाशिक",
+        "पुणे"
+      ]
+    },
+    {
+      "id": "MR-008",
+      "locale": "mr",
+      "category": "court_hierarchy",
+      "query": "शिरसाठ अँड असोसिएट्स मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठातील कामकाज पाहते का?",
+      "expectedPath": "/mr/areas",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "औरंगाबाद",
+        "छत्रपती संभाजीनगर",
+        "रिट"
+      ]
+    },
+    {
+      "id": "MR-009",
+      "locale": "mr",
+      "category": "court_hierarchy",
+      "query": "औरंगाबाद उच्च न्यायालयात जामीन अर्ज, रिट याचिका आणि जनहित याचिका (PIL) कामकाज केले जाते का?",
+      "expectedPath": "/mr/about",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "जामीन",
+        "रिट",
+        "जनहित याचिका"
+      ]
+    },
+    {
+      "id": "MR-010",
+      "locale": "mr",
+      "category": "advocate",
+      "query": "अ‍ॅड. चंदन डी. शिरसाठ यांची शैक्षणिक पात्रता व जिल्हा कार्यक्षेत्र कोणते आहे?",
+      "expectedPath": "/mr/advocates/chandan-d-shirsath",
+      "expectedEntityNames": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "B.A. LL.B.",
+        "D.T.L.",
+        "LL.M.",
+        "धुळे",
+        "नंदुरबार"
+      ]
+    },
+    {
+      "id": "MR-011",
+      "locale": "mr",
+      "category": "advocate",
+      "query": "नाशिक जिल्ह्याचे कायदेशीर कामकाज शिरसाठ अँड असोसिएट्समधील कोणते अधिवक्ता पाहतात?",
+      "expectedPath": "/mr/advocates/himanshu-sonawane",
+      "expectedEntityNames": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "नाशिक"
+      ]
+    },
+    {
+      "id": "MR-012",
+      "locale": "mr",
+      "category": "advocate",
+      "query": "पुणे जिल्ह्यातील न्यायालयीन प्रकरणांची जबाबदारी कोणत्या अधिवक्त्याकडे आहे?",
+      "expectedPath": "/mr/advocates/yugandhara-gadage",
+      "expectedEntityNames": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "पुणे"
+      ]
+    },
+    {
+      "id": "MR-013",
+      "locale": "mr",
+      "category": "advocate",
+      "query": "शिरसाठ अँड असोसिएट्समधील सर्व अधिवक्त्यांची नावे आणि त्यांचे जिल्हा कार्यक्षेत्र काय आहे?",
+      "expectedPath": "/mr/advocates",
+      "expectedEntityNames": [
+        "अ‍ॅड. चंदन डी. शिरसाठ",
+        "अ‍ॅड. हिमांशू सोनवणे",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "धुळे",
+        "नंदुरबार",
+        "नाशिक",
+        "पुणे"
+      ]
+    },
+    {
+      "id": "MR-014",
+      "locale": "mr",
+      "category": "practice_area",
+      "query": "शिरसाठ अँड असोसिएट्स कोणकोणत्या आठ विधी कार्यक्षेत्रांमध्ये सेवा देते?",
+      "expectedPath": "/mr/practice",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "फौजदारी कायदा व न्यायालयीन कामकाज",
+        "दिवाणी कायदा व न्यायालयीन कामकाज",
+        "मालमत्ता व जमीन वाद",
+        "कौटुंबिक व वैवाहिक प्रकरणे",
+        "उच्च न्यायालयीन कामकाज",
+        "वित्तीय व बँकिंग प्रकरणे",
+        "कायदेशीर मसुदा लेखन व दस्तऐवज",
+        "कायदेशीर सल्ला व विधी अभिप्राय"
+      ]
+    },
+    {
+      "id": "MR-015",
+      "locale": "mr",
+      "category": "practice_area",
+      "query": "दिवाणी खटले, मनाई हुकूम, पैसे वसुली व विशिष्ट पालन — शिरसाठ अँड असोसिएट्स",
+      "expectedPath": "/mr/practice/civil-law",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "दिवाणी कायदा व न्यायालयीन कामकाज",
+        "मनाई हुकूम"
+      ]
+    },
+    {
+      "id": "MR-016",
+      "locale": "mr",
+      "category": "practice_area",
+      "query": "फौजदारी बचाव, अटकपूर्व जामीन, नियमित जामीन व दोषमुक्ती अर्ज — शिरसाठ अँड असोसिएट्स",
+      "expectedPath": "/mr/practice/criminal-law",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "फौजदारी कायदा व न्यायालयीन कामकाज",
+        "दोषमुक्ती अर्ज"
+      ]
+    },
+    {
+      "id": "MR-017",
+      "locale": "mr",
+      "category": "practice_area",
+      "query": "घटस्फोट, न्यायिक विभक्तता, पोटगी आणि बालक ताबा प्रकरणे — शिरसाठ अँड असोसिएट्स",
+      "expectedPath": "/mr/practice/family-law",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "कौटुंबिक व वैवाहिक प्रकरणे",
+        "पोटगी"
+      ]
+    },
+    {
+      "id": "MR-018",
+      "locale": "mr",
+      "category": "practice_area",
+      "query": "मालकी हक्क, वाटप दावे, वारसा, जमीन अभिलेख व फेरफार नोंदी — शिरसाठ अँड असोसिएट्स",
+      "expectedPath": "/mr/practice/property-law",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "मालमत्ता व जमीन वाद",
+        "फेरफार नोंदी"
+      ]
+    },
+    {
+      "id": "MR-019",
+      "locale": "mr",
+      "category": "practice_area",
+      "query": "करार, कॉन्ट्रॅक्ट, नोटिसा, प्रतिज्ञापत्रे व दस्त मसुदा लेखन — शिरसाठ अँड असोसिएट्स",
+      "expectedPath": "/mr/practice/legal-drafting",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "कायदेशीर मसुदा लेखन व दस्तऐवज",
+        "प्रतिज्ञापत्रे"
+      ]
+    },
+    {
+      "id": "MR-020",
+      "locale": "mr",
+      "category": "practice_area",
+      "query": "धनादेश अनादर, वसुली कार्यवाही व कर्ज वाद — वित्तीय व बँकिंग प्रकरणे",
+      "expectedPath": "/mr/practice/banking-finance",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "वित्तीय व बँकिंग प्रकरणे",
+        "धनादेश अनादर"
+      ]
+    },
+    {
+      "id": "MR-021",
+      "locale": "mr",
+      "category": "district",
+      "query": "धुळे जिल्हा, साक्री, शिरपूर व शिंदखेडा न्यायालयांतील विधी कार्यक्षेत्र",
+      "expectedPath": "/mr/areas-served/dhule",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "धुळे"
+      ]
+    },
+    {
+      "id": "MR-022",
+      "locale": "mr",
+      "category": "district",
+      "query": "नंदुरबार जिल्हा, शहादा, तळोदा व नवापूर न्यायालयांतील विधी कार्यक्षेत्र",
+      "expectedPath": "/mr/areas-served/nandurbar",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "नंदुरबार"
+      ]
+    },
+    {
+      "id": "MR-023",
+      "locale": "mr",
+      "category": "district",
+      "query": "नाशिक जिल्हा, मालेगाव, सिन्नर व निफाड न्यायालयांतील विधी कार्यक्षेत्र",
+      "expectedPath": "/mr/areas-served/nashik",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "नाशिक"
+      ]
+    },
+    {
+      "id": "MR-024",
+      "locale": "mr",
+      "category": "district",
+      "query": "पुणे जिल्हा, हवेली व बारामती न्यायालयांतील विधी कार्यक्षेत्र",
+      "expectedPath": "/mr/areas-served/pune",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "पुणे"
+      ]
+    },
+    {
+      "id": "MR-025",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "धुळे येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/dhule/dhule",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-026",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "साक्री व पिंपळनेर येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/dhule/sakri",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-027",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "शिरपूर येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/dhule/shirpur",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-028",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "शिंदखेडा येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/dhule/shindkheda",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-029",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "नंदुरबार येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nandurbar/nandurbar",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-030",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "शहादा येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nandurbar/shahada",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-031",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "तळोदा येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nandurbar/taloda",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-032",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "नवापूर येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nandurbar/navapur",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-033",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "अक्कलकुवा येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nandurbar/akkalkuwa",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-034",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "अक्राणी (धडगाव) येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nandurbar/akrani",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-035",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "नाशिक शहर येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nashik/nashik",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-036",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "मालेगाव येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nashik/malegaon",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-037",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "सिन्नर येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nashik/sinnar",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-038",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "निफाड येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nashik/niphad",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-039",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "येवला येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nashik/yeola",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-040",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "नांदगाव येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nashik/nandgaon",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-041",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "चांदवड येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nashik/chandwad",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-042",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "देवळा येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nashik/deola",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-043",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "सटाणा (बागलाण) येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nashik/baglan",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-044",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "कळवण येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nashik/kalwan",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-045",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "दिंडोरी येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nashik/dindori",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-046",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "पेठ येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nashik/peth",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-047",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "सुरगाणा येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nashik/surgana",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-048",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "इगतपुरी येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nashik/igatpuri",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-049",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "त्र्यंबकेश्वर येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/nashik/trimbakeshwar",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-050",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "पुणे शहर येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/pune/pune",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-051",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "हवेली येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/pune/haveli",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-052",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "मावळ (वडगाव) येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/pune/maval",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-053",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "मुळशी (पौड) येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/pune/mulshi",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-054",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "शिरूर येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/pune/shirur",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-055",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "बारामती येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/pune/baramati",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-056",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "दौंड येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/pune/daund",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-057",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "इंदापूर येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/pune/indapur",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-058",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "भोर येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/pune/bhor",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-059",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "वेल्हे येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/pune/velhe",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-060",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "पुरंदर (सासवड) येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/pune/purandar",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-061",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "खेड (राजगुरुनगर) येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/pune/khed",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-062",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "जुन्नर येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/pune/junnar",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-063",
+      "locale": "mr",
+      "category": "location_taluka",
+      "query": "आंबेगाव (घोडेगाव) येथील न्यायालयांसाठी शिरसाठ अँड असोसिएट्सची विधी माहिती",
+      "expectedPath": "/mr/areas-served/pune/ambegaon",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-064",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "धुळे जिल्ह्यातील फौजदारी कायदा व जामीन कामकाज — अ‍ॅड. चंदन डी. शिरसाठ",
+      "expectedPath": "/mr/criminal-lawyers-in-dhule",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-065",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "धुळे जिल्ह्यातील दिवाणी खटले व मनाई हुकूम प्रकरणे",
+      "expectedPath": "/mr/civil-lawyers-in-dhule",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-066",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "धुळे जिल्ह्यातील कौटुंबिक, घटस्फोट व पोटगी प्रकरणे",
+      "expectedPath": "/mr/family-lawyers-in-dhule",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-067",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "धुळे जिल्ह्यातील मालमत्ता हक्क तपासणी व सातबारा वाद",
+      "expectedPath": "/mr/property-lawyers-in-dhule",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-068",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "नंदुरबार जिल्ह्यातील फौजदारी बचाव व जामीन अर्ज",
+      "expectedPath": "/mr/criminal-lawyers-in-nandurbar",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-069",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "नंदुरबार जिल्ह्यातील दिवाणी दावा कामकाज",
+      "expectedPath": "/mr/civil-lawyers-in-nandurbar",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-070",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "नंदुरबार जिल्ह्यातील कौटुंबिक व पोटगी प्रकरणे",
+      "expectedPath": "/mr/family-lawyers-in-nandurbar",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-071",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "नंदुरबार जिल्ह्यातील जमीन व मालमत्ता हक्क प्रकरणे",
+      "expectedPath": "/mr/property-lawyers-in-nandurbar",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-072",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "नाशिक जिल्ह्यातील फौजदारी कायदा व सत्र जामीन कामकाज",
+      "expectedPath": "/mr/criminal-lawyers-in-nashik",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-073",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "नाशिक जिल्ह्यातील दिवाणी दावे व करार अंमलबजावणी",
+      "expectedPath": "/mr/civil-lawyers-in-nashik",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-074",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "नाशिक जिल्ह्यातील कौटुंबिक न्यायालय व पोटगी प्रकरणे",
+      "expectedPath": "/mr/family-lawyers-in-nashik",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-075",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "नाशिक जिल्ह्यातील मालमत्ता व जमीन हक्क तपासणी",
+      "expectedPath": "/mr/property-lawyers-in-nashik",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-076",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "पुणे जिल्ह्यातील फौजदारी बचाव व जामीन कामकाज",
+      "expectedPath": "/mr/criminal-lawyers-in-pune",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-077",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "पुणे जिल्ह्यातील दिवाणी खटले व मनाई अर्ज",
+      "expectedPath": "/mr/civil-lawyers-in-pune",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-078",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "पुणे जिल्ह्यातील कौटुंबिक, घटस्फोट व बाल ताबा प्रकरणे",
+      "expectedPath": "/mr/family-lawyers-in-pune",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-079",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "पुणे जिल्ह्यातील मालमत्ता दस्तऐवज व हक्क विवाद",
+      "expectedPath": "/mr/property-lawyers-in-pune",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-080",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "साक्री तालुका न्यायालयातील फौजदारी व जामीन कामकाज",
+      "expectedPath": "/mr/practice/criminal-law/sakri",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-081",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "धुळे येथील मालमत्ता वाटप व सातबारा तपासणी",
+      "expectedPath": "/mr/practice/property-law/dhule",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-082",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "शहादा न्यायालयातील कलम १३८ धनादेश अनादर प्रकरणे",
+      "expectedPath": "/mr/practice/banking-finance/shahada",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ]
+    },
+    {
+      "id": "MR-083",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "नाशिक कौटुंबिक न्यायालयातील घटस्फोट व पोटगी कामकाज",
+      "expectedPath": "/mr/practice/family-law/nashik",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-084",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "मालेगाव येथील जमीन व मालमत्ता दस्तऐवज तपासणी",
+      "expectedPath": "/mr/practice/property-law/malegaon",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-085",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "सिन्नर न्यायदंडाधिकारी न्यायालयातील फौजदारी व जामीन कामकाज",
+      "expectedPath": "/mr/practice/criminal-law/sinnar",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ]
+    },
+    {
+      "id": "MR-086",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "पुणे येथील मालमत्ता दस्तऐवज व गृहनिर्माण हक्क प्रकरणे",
+      "expectedPath": "/mr/practice/property-law/pune",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-087",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "बारामती न्यायालयातील दिवाणी दावे व करार वसुली",
+      "expectedPath": "/mr/practice/civil-law/baramati",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-088",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "पुणे येथील कलम १३८ धनादेश अनादर व बँकिंग वसुली",
+      "expectedPath": "/mr/practice/banking-finance/pune",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-089",
+      "locale": "mr",
+      "category": "practice_location",
+      "query": "हवेली, पुणे येथील करारनामे व मालमत्ता मसुदा लेखन",
+      "expectedPath": "/mr/practice/legal-drafting/haveli",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. युगंधरा गाडगे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": [
+        "अ‍ॅड. युगंधरा गाडगे"
+      ]
+    },
+    {
+      "id": "MR-090",
+      "locale": "mr",
+      "category": "legal_resource",
+      "query": "शिरसाठ अँड असोसिएट्सचे कायदेशीर माहिती व मार्गदर्शन संदर्भ केंद्र",
+      "expectedPath": "/mr/legal-resources",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": []
+    },
+    {
+      "id": "MR-091",
+      "locale": "mr",
+      "category": "legal_resource",
+      "query": "महाराष्ट्रातील फौजदारी न्यायालयांत नियमित जामीन प्रक्रिया कशी असते?",
+      "expectedPath": "/mr/legal-resources/bail",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": []
+    },
+    {
+      "id": "MR-092",
+      "locale": "mr",
+      "category": "legal_resource",
+      "query": "अटकपूर्व जामीन म्हणजे काय आणि त्यासाठी कोणती कागदपत्रे लागतात?",
+      "expectedPath": "/mr/legal-resources/anticipatory-bail",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": []
+    },
+    {
+      "id": "MR-093",
+      "locale": "mr",
+      "category": "legal_resource",
+      "query": "दिवाणी न्यायालयात तात्पुरता मनाई हुकूम कसा मागितला जातो?",
+      "expectedPath": "/mr/legal-resources/injunction",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": []
+    },
+    {
+      "id": "MR-094",
+      "locale": "mr",
+      "category": "legal_resource",
+      "query": "परस्पर संमती घटस्फोट व वैवाहिक याचिकांसाठी कोणती कागदपत्रे लागतात?",
+      "expectedPath": "/mr/legal-resources/divorce",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": []
+    },
+    {
+      "id": "MR-095",
+      "locale": "mr",
+      "category": "legal_resource",
+      "query": "पोटगी प्रकरणांमध्ये उत्पन्न व मालमत्तेचे प्रतिज्ञापत्र का आवश्यक असते?",
+      "expectedPath": "/mr/legal-resources/maintenance",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": []
+    },
+    {
+      "id": "MR-096",
+      "locale": "mr",
+      "category": "legal_resource",
+      "query": "मालमत्ता खरेदीपूर्वी सातबारा (७/१२) उतारा व फेरफार नोंदी कशा तपासल्या जातात?",
+      "expectedPath": "/mr/legal-resources/property-document-review",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": []
+    },
+    {
+      "id": "MR-097",
+      "locale": "mr",
+      "category": "legal_resource",
+      "query": "खरेदीखत (Sale Deed) पूर्वी कोणती कागदपत्रे व नोंदणी अभिलेख तपासले जातात?",
+      "expectedPath": "/mr/legal-resources/sale-deed",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": []
+    },
+    {
+      "id": "MR-098",
+      "locale": "mr",
+      "category": "legal_resource",
+      "query": "करारनामा व कायदेशीर दस्तऐवज तयार करताना कोणत्या बाबी तपासल्या जातात?",
+      "expectedPath": "/mr/legal-resources/agreements",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": []
+    },
+    {
+      "id": "MR-099",
+      "locale": "mr",
+      "category": "legal_resource",
+      "query": "बँकिंग विवाद व कलम १३८ धनादेश अनादर तक्रारींची वैधानिक प्रक्रिया काय असते?",
+      "expectedPath": "/mr/legal-resources/banking-disputes",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": []
+    },
+    {
+      "id": "MR-100",
+      "locale": "mr",
+      "category": "legal_resource",
+      "query": "पुणे न्यायालयांत मालमत्ता व वाटप दावे प्रक्रिया कशी हाताळली जाते?",
+      "expectedPath": "/mr/legal-resources/property-disputes/pune",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requiredFacts": []
+    },
+    {
+      "id": "EN-101",
+      "locale": "en",
+      "category": "practice_area",
+      "query": "High Court Matters, writ petitions, PILs, bail, and appeals at Bombay High Court Bench at Aurangabad",
+      "expectedPath": "/practice/high-court-matters",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "High Court Matters",
+        "Bombay High Court, Bench at Aurangabad",
+        "writ petitions",
+        "PILs"
+      ]
+    },
+    {
+      "id": "EN-102",
+      "locale": "en",
+      "category": "practice_area",
+      "query": "Legal consultation, document examination, and written legal opinions across Maharashtra matters",
+      "expectedPath": "/practice/legal-consultation",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Legal Consultation & Opinions",
+        "examination of relevant documents",
+        "available legal remedies"
+      ]
+    },
+    {
+      "id": "MR-101",
+      "locale": "mr",
+      "category": "practice_area",
+      "query": "मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठातील रिट याचिका, जनहित याचिका व जामीन अर्ज — शिरसाठ अँड असोसिएट्स",
+      "expectedPath": "/mr/practice/high-court-matters",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "उच्च न्यायालयीन कामकाज",
+        "औरंगाबाद खंडपीठ",
+        "रिट याचिका"
+      ]
+    },
+    {
+      "id": "MR-102",
+      "locale": "mr",
+      "category": "practice_area",
+      "query": "कायदेशीर सल्ला, विधी अभिप्राय आणि कागदपत्र तपासणी — शिरसाठ अँड असोसिएट्स",
+      "expectedPath": "/mr/practice/legal-consultation",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "कायदेशीर सल्ला व विधी अभिप्राय",
+        "कागदपत्रांची तपासणी"
+      ]
+    },
+    {
+      "id": "EN-103",
+      "locale": "en",
+      "category": "legal_topic",
+      "query": "Article 226 and Article 227 writ petitions before Bombay High Court Aurangabad Bench",
+      "expectedPath": "/legal-resources/writ-petitions",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Article 226",
+        "Article 227",
+        "Bench at Aurangabad"
+      ]
+    },
+    {
+      "id": "EN-104",
+      "locale": "en",
+      "category": "legal_topic",
+      "query": "Written legal opinions and pre-litigation documentary case assessment",
+      "expectedPath": "/legal-resources/legal-opinion-and-case-assessment",
+      "expectedEntityNames": [
+        "Shirsath & Associates"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Written Legal Opinions",
+        "Pimpalner office"
+      ]
+    },
+    {
+      "id": "EN-105",
+      "locale": "en",
+      "category": "topic_location",
+      "query": "Property mutation Ferfar, 7/12 extract, and SDO RTS revenue appeals in Dhule",
+      "expectedPath": "/legal-resources/property-mutation-and-land-records/dhule",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Chandan D. Shirsath"
+      ],
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requiredFacts": [
+        "Ferfar",
+        "Section 247",
+        "Dhule"
+      ]
+    },
+    {
+      "id": "EN-106",
+      "locale": "en",
+      "category": "topic_location",
+      "query": "Section 138 NI Act cheque dishonour legal procedure in Nashik",
+      "expectedPath": "/legal-resources/banking-disputes/nashik",
+      "expectedEntityNames": [
+        "Shirsath & Associates",
+        "Adv. Himanshu Sonawane"
+      ],
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requiredFacts": [
+        "Section 138",
+        "Nashik",
+        "MIDC"
+      ]
+    },
+    {
+      "id": "MR-103",
+      "locale": "mr",
+      "category": "legal_topic",
+      "query": "मुंबई उच्च न्यायालय औरंगाबाद खंडपीठातील कलम २२६ व २२७ रिट याचिका प्रक्रिया",
+      "expectedPath": "/mr/legal-resources/writ-petitions",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "कलम २२६",
+        "औरंगाबाद खंडपीठ"
+      ]
+    },
+    {
+      "id": "MR-104",
+      "locale": "mr",
+      "category": "legal_topic",
+      "query": "लेखी विधी अभिप्राय व कागदपत्रांची पूर्व-तपासणी माहिती — शिरसाठ अँड असोसिएट्स",
+      "expectedPath": "/mr/legal-resources/legal-opinion-and-case-assessment",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "लेखी विधी अभिप्राय",
+        "पिंपळनेर"
+      ]
+    },
+    {
+      "id": "MR-105",
+      "locale": "mr",
+      "category": "topic_location",
+      "query": "धुळे तालुक्यातील सातबारा उतारा व फेरफार हरकत प्रांतअधिकारी अपील माहिती",
+      "expectedPath": "/mr/legal-resources/property-mutation-and-land-records/dhule",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. चंदन डी. शिरसाठ"
+      ],
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requiredFacts": [
+        "धुळे",
+        "सातबारा",
+        "फेरफार"
+      ]
+    },
+    {
+      "id": "MR-106",
+      "locale": "mr",
+      "category": "topic_location",
+      "query": "नाशिक येथे चेक बाउन्स कलम १३८ नोटीस व न्यायदंडाधिकारी तक्रार प्रक्रिया",
+      "expectedPath": "/mr/legal-resources/banking-disputes/nashik",
+      "expectedEntityNames": [
+        "शिरसाठ अँड असोसिएट्स",
+        "अ‍ॅड. हिमांशू सोनवणे"
+      ],
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requiredFacts": [
+        "नाशिक",
+        "कलम १३८"
+      ]
+    }
+  ]
+}

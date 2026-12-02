@@ -50,7 +50,7 @@ test.describe('Legal Resources Hub, Topics & Selective Topic x Location E2E', ()
     });
   });
 
-  test('Legal Resources Hub renders cleanly in EN & MR, linked from footer, with 18 topics and 18 selective pairs', async ({
+  test('Legal Resources Hub renders cleanly in EN & MR, linked from footer, with 26 topics and 32 selective pairs', async ({
     page,
   }) => {
     await page.goto('/');
@@ -60,12 +60,16 @@ test.describe('Legal Resources Hub, Topics & Selective Topic x Location E2E', ()
     await expect(page.locator('html')).toHaveAttribute('lang', 'en-IN');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('a[href="/legal-resources/bail"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/legal-resources/writ-petitions"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/legal-resources/legal-opinion-and-case-assessment"]').first()).toBeVisible();
     await expect(page.locator('a[href="/legal-resources/property-disputes/pune"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/legal-resources/property-mutation-and-land-records/dhule"]').first()).toBeVisible();
 
     await page.goto('/mr/legal-resources');
     await expect(page.locator('html')).toHaveAttribute('lang', 'mr-IN');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('a[href="/mr/legal-resources/property-disputes/pune"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/mr/legal-resources/writ-petitions"]').first()).toBeVisible();
   });
 
   test('Sampled EN & MR Topic pages render complete sections, internal links, and contextual WhatsApp', async ({
@@ -75,6 +79,9 @@ test.describe('Legal Resources Hub, Topics & Selective Topic x Location E2E', ()
       '/legal-resources/bail',
       '/mr/legal-resources/bail',
       '/legal-resources/recovery-matters',
+      '/legal-resources/writ-petitions',
+      '/mr/legal-resources/writ-petitions',
+      '/legal-resources/property-mutation-and-land-records',
     ]) {
       const res = await page.goto(route);
       expect(res?.status()).toBe(200);

@@ -229,7 +229,7 @@ describe('US-12 Citywise Indexation Activation Lifecycle & Governance', () => {
     expect(claimCheck.reasons).toContain('prohibited_claims');
   });
 
-  it('activates all 39 locations (78 EN/MR URLs) and 468 Service x Location + 74 Legal Resources pages cleanly with 694 sitemap URLs and strict metadata/length bounds', () => {
+  it('activates all 39 locations (78 EN/MR URLs) and 468 Service x Location + 118 Legal Resources pages cleanly with 742 sitemap URLs and strict metadata/length bounds', () => {
     process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsathadvocates.in';
     const locations = getAllServiceLocations();
     const publishedLocations = getPublishedServiceLocations();
@@ -239,7 +239,7 @@ describe('US-12 Citywise Indexation Activation Lifecycle & Governance', () => {
 
     const sitemapEntries = sitemap();
     const sitemapPaths = sitemapEntries.map((entry) => new URL(entry.url).pathname);
-    expect(sitemapPaths).toHaveLength(694);
+    expect(sitemapPaths).toHaveLength(742);
 
     const enTitles = new Set<string>();
     const mrTitles = new Set<string>();
@@ -389,8 +389,8 @@ describe('US-12 Citywise Indexation Activation Lifecycle & Governance', () => {
     expect(ctx.districtName).toContain('Nashik');
 
     const summary = getPageInventorySummary();
-    expect(summary.indexableLocalizedRoutes).toBe(694);
+    expect(summary.indexableLocalizedRoutes).toBe(742);
     expect(summary.noindexLocalizedRoutes).toBe(0);
-    expect(summary.allLivePublicUrls).toHaveLength(694);
+    expect(summary.allLivePublicUrls).toHaveLength(742);
   });
 });

@@ -91,7 +91,7 @@ export const en: SiteContent = {
     practiceEyebrow: 'Practice Areas',
     practiceHeading: 'Areas of Legal Work',
     practiceDescription:
-      'Factual overview of the principal legal domains addressed by the practice, explaining the scope of matters, typical records involved, and procedural context.',
+      'Shirsath & Associates is engaged in legal practice across various judicial forums in Maharashtra, with its principal professional presence in the Khandesh region and practice extending to other jurisdictions, subject to the nature of the matter and applicable court jurisdiction.',
     practiceViewAllLabel: 'Explore all practice areas',
     practiceItemLinkLabel: 'View scope',
     coverageEyebrow: 'Court Coverage & Office',
@@ -166,7 +166,7 @@ export const en: SiteContent = {
       {
         heading: '4. Practice Areas',
         paragraphs: [
-          'Professional work covers Civil Law, Criminal Law, Family Law, Property Law, Legal Drafting, and Banking & Finance, with clear scope boundaries documented on each dedicated practice page.',
+          'Professional work spans eight defined areas: Criminal Law & Litigation, Civil Law & Litigation, Property & Land Disputes, Family & Matrimonial Matters, High Court Matters (Bombay High Court, Bench at Aurangabad), Financial & Banking Matters, Legal Drafting & Documentation, and Legal Consultation & Opinions, subject to the nature of the matter and applicable court jurisdiction.',
         ],
       },
       {
@@ -262,9 +262,11 @@ export const en: SiteContent = {
   practice: {
     eyebrow: 'Practice Information',
     title: 'Areas of Practice',
-    lead: 'Factual overview of the legal domains and procedural services undertaken by Shirsath & Associates across mapped Maharashtra court regions.',
+    lead: 'Shirsath & Associates is engaged in legal practice across various judicial forums in Maharashtra, with its principal professional presence in the Khandesh region and practice extending to other jurisdictions, subject to the nature of the matter and applicable court jurisdiction.',
+    positioningStatement:
+      'Engaged across Taluka Courts, District Courts in Maharashtra, and the Bombay High Court, Bench at Aurangabad, subject to the nature of the matter and applicable court jurisdiction.',
     complianceNote:
-      'The categories below set out factual descriptions of legal domains and procedural services without promotional claims or outcome assurances.',
+      'The eight practice categories below provide factual descriptions of legal proceedings, document examination, and drafting scope without promotional claims or outcome assurances.',
     scopeDisclaimer:
       'Legal procedures, limitation periods, and statutory rules are subject to legislative amendment and judicial interpretation; practice summaries provide general informational context and do not constitute legal advice.',
     legalInfoHeading: 'Legal Information Scope',
@@ -278,232 +280,340 @@ export const en: SiteContent = {
     contactLinkLabel: 'Contact Shirsath & Associates',
     areas: [
       {
-        slug: 'civil-law',
+        slug: 'criminal-law',
         number: '01',
-        title: 'Civil Law',
+        title: 'Criminal Law & Litigation',
+        shortTitle: 'Criminal Law',
         shortSummary:
-          'Civil suits, contractual disputes, injunctions, recovery proceedings, and appellate civil representation.',
+          'Matters relating to criminal proceedings, including bail applications, anticipatory bail, regular bail, criminal trials, discharge applications, appeals, revisions and proceedings under special criminal laws.',
+        geoQuestion: 'What does Criminal Law & Litigation cover at Shirsath & Associates?',
+        geoAnswer:
+          'Criminal Law & Litigation covers matters relating to criminal proceedings, including bail applications, anticipatory bail, regular bail, criminal trials, discharge applications, appeals, revisions and proceedings under special criminal laws.',
         overview:
-          'Civil Law encompasses non-criminal legal disputes between individuals, businesses, and institutions concerning contractual obligations, civil rights, declaratory reliefs, and monetary or proprietary remedies adjudicated before civil courts.',
+          'Matters relating to criminal proceedings, including bail applications, anticipatory bail, regular bail, criminal trials, discharge applications, appeals, revisions and proceedings under special criminal laws, handled with strict attention to statutory safeguards and procedural standards.',
         natureOfWorkHeading: 'Common Legal Matters',
         natureOfWork: [
-          'Institution and defence of original civil suits, summary suits, and execution proceedings.',
-          'Applications for temporary and permanent injunctions, specific performance, and declaratory reliefs.',
-          'Property and contractual recovery disputes, partition suits, and boundary or easement claims.',
-          'Civil appeals, revision petitions, and miscellaneous civil applications before competent courts.',
+          'Anticipatory bail, regular bail, and bail modification or cancellation proceedings.',
+          'Criminal trials before Magisterial and Sessions Courts across defended and complainant matters.',
+          'Discharge applications, quashing preparation referrals, and proceedings under special criminal laws.',
+          'Criminal appeals and criminal revision petitions arising out of subordinate court orders.',
+        ],
+        servicesHeading: 'Scope of Professional Representation',
+        servicesProvided: [
+          'Scrutiny of First Information Reports (FIRs), remand applications, and charge sheets.',
+          'Preparation and argument of regular bail, anticipatory bail, and discharge applications.',
+          'Trial representation including cross-examination of witnesses and final submissions.',
+          'Drafting and prosecution of criminal appeals, revisions, and miscellaneous petitions.',
+        ],
+        documentationHeading: 'Typical Records Reviewed',
+        typicalDocuments: [
+          'First Information Report (FIR), remand papers, and station diary or case status extracts.',
+          'Charge sheet, witness statements, panchnamas, and seizure memoranda.',
+          'Prior bail or court orders, summons, and statutory correspondence.',
+        ],
+        proceduralContextHeading: 'General Procedural Context',
+        proceduralContext:
+          'Criminal proceedings follow structured statutory stages from investigation, arrest or remand scrutiny, and bail hearings through cognizance, framing of charge, trial evidence, and appeal under criminal procedure enactments in force.',
+        proceduralDisclaimer:
+          'Note: Procedural rules and penal provisions depend on offence classification and statutory amendments, and remain subject to verification in individual matters.',
+        relatedSlugs: ['high-court-matters', 'civil-law', 'banking-finance', 'legal-consultation'],
+        seoTitle: 'Criminal Law & Litigation | Shirsath & Associates',
+        seoDescription:
+          'Criminal Law & Litigation at Shirsath & Associates: bail, anticipatory bail, regular bail, criminal trials, discharge applications, appeals, and revisions.',
+      },
+      {
+        slug: 'civil-law',
+        number: '02',
+        title: 'Civil Law & Litigation',
+        shortTitle: 'Civil Law',
+        shortSummary:
+          'Civil disputes and proceedings relating to injunctions, recovery of money, specific performance, declaration, possession, contractual disputes, damages and civil appeals.',
+        geoQuestion: 'What does Civil Law & Litigation cover at Shirsath & Associates?',
+        geoAnswer:
+          'Civil Law & Litigation addresses civil disputes and proceedings relating to injunctions, recovery of money, specific performance, declaration, possession, contractual disputes, damages and civil appeals.',
+        overview:
+          'Civil disputes and proceedings relating to injunctions, recovery of money, specific performance, declaration, possession, contractual disputes, damages and civil appeals, assessed against applicable limitation rules and evidentiary records.',
+        natureOfWorkHeading: 'Common Legal Matters',
+        natureOfWork: [
+          'Injunctions (temporary and permanent), specific performance of contracts, and suits for declaration.',
+          'Suits for recovery of money, summary suits, contractual disputes, and claims for civil damages.',
+          'Disputes concerning civil possession, execution of decrees, and related interim reliefs.',
+          'Civil appeals, revision petitions, and miscellaneous civil applications before competent forums.',
         ],
         servicesHeading: 'Scope of Professional Representation',
         servicesProvided: [
           'Drafting and filing of plaints, written statements, affidavits, and interlocutory applications.',
-          'Issuance and reply to statutory and contractual legal notices.',
-          'Court representation during framing of issues, evidence recording, and final arguments.',
-          'Execution and enforcement proceedings following civil decrees.',
+          'Issuance and reply to contractual and statutory civil legal notices.',
+          'Representation at framing of issues, recording of evidence, and final civil arguments.',
+          'Appellate and execution proceedings arising out of civil decrees and orders.',
         ],
         documentationHeading: 'Typical Records Reviewed',
         typicalDocuments: [
-          'Executed contracts, invoices, correspondence, and chronological factual timelines.',
-          'Prior statutory or legal notices exchanged and postal/delivery acknowledgements.',
-          'Certified copies of pleadings, interim orders, decrees, or revenue records where relevant.',
+          'Executed contracts, invoices, correspondence, and chronological factual records.',
+          'Prior legal notices exchanged along with postal or delivery acknowledgements.',
+          'Certified copies of pleadings, interim orders, decrees, or supporting extracts.',
         ],
         proceduralContextHeading: 'General Procedural Context',
         proceduralContext:
-          'Civil disputes are generally instituted in the court having pecuniary and territorial jurisdiction in accordance with the Code of Civil Procedure and applicable limitation statutes, progressing through pleadings, issues, evidence, and final hearing.',
+          'Civil suits are instituted before the Civil Court possessing pecuniary and territorial jurisdiction under the Code of Civil Procedure and limitation legislation, progressing through pleadings, issues, evidence, and final adjudication.',
         proceduralDisclaimer:
-          'Note: Procedural steps and limitation periods vary by claim type and are subject to statutory amendment and verification.',
-        relatedSlugs: ['property-law', 'legal-drafting', 'banking-finance'],
-        seoTitle: 'Civil Law Practice | Shirsath & Associates',
+          'Note: Procedural steps and limitation periods vary by claim type and remain subject to statutory amendment and verification.',
+        relatedSlugs: ['property-law', 'high-court-matters', 'legal-drafting', 'legal-consultation'],
+        seoTitle: 'Civil Law & Litigation | Shirsath & Associates',
         seoDescription:
-          'Factual overview of civil litigation, suits, injunctions, and civil representation undertaken by Shirsath & Associates.',
-      },
-      {
-        slug: 'criminal-law',
-        number: '02',
-        title: 'Criminal Law',
-        shortSummary:
-          'Bail proceedings, criminal trial defence, complaint cases, and statutory representation under criminal procedure.',
-        overview:
-          'Criminal Law involves proceedings initiated by the State or private complainants concerning alleged offences under penal statutes and criminal procedure, requiring strict adherence to procedural safeguards, evidentiary standards, and constitutional protections.',
-        natureOfWorkHeading: 'Common Legal Matters',
-        natureOfWork: [
-          'Regular bail, anticipatory bail, and bail modification or cancellation proceedings.',
-          'Criminal trial defence and prosecution assistance in magisterial and sessions matters.',
-          'Proceedings under special penal enactments and dishonour of negotiable instruments.',
-          'Criminal revisions, appeals, and miscellaneous applications before appellate forums.',
-        ],
-        servicesHeading: 'Scope of Professional Representation',
-        servicesProvided: [
-          'Scrutiny of First Information Reports, charge sheets, and remand papers.',
-          'Drafting of bail applications, discharge applications, and criminal petitions.',
-          'Cross-examination of witnesses and presentation of final legal arguments.',
-          'Advisory review of criminal complaints and statutory notices.',
-        ],
-        documentationHeading: 'Typical Records Reviewed',
-        typicalDocuments: [
-          'First Information Report (FIR), remand applications, and station diary/case extracts.',
-          'Charge sheet, witness statements, panchnamas, and seizure memoranda.',
-          'Prior bail or court orders, summons, and relevant statutory correspondence.',
-        ],
-        proceduralContextHeading: 'General Procedural Context',
-        proceduralContext:
-          'Criminal proceedings follow structured statutory stages across investigation, bail scrutiny, cognizance, framing of charge, trial evidence, and appeal governed by applicable criminal procedure codes in force.',
-        proceduralDisclaimer:
-          'Note: Procedural rules and penal provisions depend on offence classification and statutory amendments, and remain subject to formal legal verification.',
-        relatedSlugs: ['civil-law', 'family-law', 'banking-finance'],
-        seoTitle: 'Criminal Law Practice | Shirsath & Associates',
-        seoDescription:
-          'Factual overview of criminal defence, bail applications, trials, and procedural representation at Shirsath & Associates.',
-      },
-      {
-        slug: 'family-law',
-        number: '03',
-        title: 'Family Law',
-        shortSummary:
-          'Matrimonial proceedings, maintenance, custody, restitution, and family settlement documentation.',
-        overview:
-          'Family Law addresses statutory and personal-law matters arising within domestic and familial relationships, requiring discreet procedural handling across family courts and mediation forums.',
-        natureOfWorkHeading: 'Common Legal Matters',
-        natureOfWork: [
-          'Petitions for divorce by mutual consent or contested matrimonial proceedings.',
-          'Applications concerning maintenance, alimony, and interim support.',
-          'Child custody, guardianship, and visitation proceedings.',
-          'Proceedings under domestic protection and family welfare enactments.',
-        ],
-        servicesHeading: 'Scope of Professional Representation',
-        servicesProvided: [
-          'Drafting of matrimonial petitions, written replies, and consent terms.',
-          'Representation during court-annexed mediation and settlement conferences.',
-          'Preparation of family settlement memoranda and custody arrangements.',
-          'Appellate and execution proceedings arising out of family court orders.',
-        ],
-        documentationHeading: 'Typical Records Reviewed',
-        typicalDocuments: [
-          'Marriage registration particulars, residential proof, and prior correspondence or notices.',
-          'Income, expenditure, and asset disclosures required under judicial procedure.',
-          'Relevant earlier court petitions, consent terms, or protection orders.',
-        ],
-        proceduralContextHeading: 'General Procedural Context',
-        proceduralContext:
-          'Matrimonial and custody matters typically proceed through petition filing, reconciliation or court-annexed mediation stages, interim applications, and evidentiary hearing before competent Family or Civil Courts.',
-        proceduralDisclaimer:
-          'Note: Governing rules differ across personal laws and special family statutes and are subject to verification in individual matters.',
-        relatedSlugs: ['civil-law', 'property-law', 'legal-drafting'],
-        seoTitle: 'Family Law Practice | Shirsath & Associates',
-        seoDescription:
-          'Factual overview of matrimonial, custody, maintenance, and family law representation at Shirsath & Associates.',
+          'Civil Law & Litigation at Shirsath & Associates: injunctions, recovery of money, specific performance, declaration, possession, contractual disputes, and appeals.',
       },
       {
         slug: 'property-law',
-        number: '04',
-        title: 'Property Law',
+        number: '03',
+        title: 'Property & Land Disputes',
+        shortTitle: 'Property Law',
         shortSummary:
-          'Title and document review, partition suits, land disputes, tenancy matters, and immovable property documentation.',
+          'Legal matters concerning ownership, possession, title disputes, partition, inheritance, land records, mutation entries, property transactions and related revenue proceedings.',
+        geoQuestion: 'What does Property & Land Disputes practice cover at Shirsath & Associates?',
+        geoAnswer:
+          'Property & Land Disputes encompasses legal matters concerning ownership, possession, title disputes, partition, inheritance, land records, mutation entries, property transactions and related revenue proceedings.',
         overview:
-          'Property Law governs ownership, transfer, possession, inheritance, and encumbrances over immovable property, combining structured document due diligence and title scrutiny with civil and revenue litigation where disputes arise.',
+          'Legal matters concerning ownership, possession, title disputes, partition, inheritance, land records, mutation entries, property transactions and related revenue proceedings across Civil Courts and revenue authorities.',
         natureOfWorkHeading: 'Common Legal Matters',
         natureOfWork: [
-          'Due diligence and title or document review across revenue records, 7/12 extracts, and mutation entries.',
-          'Property disputes involving declaration of title, boundary claims, and recovery of possession.',
-          'Partition suits among co-owners and succession-related property claims.',
-          'Agreement-related drafting, registration-related legal documentation, and landlord-tenant disputes.',
+          'Disputes relating to ownership, adverse or lawful possession, and civil declaration of title.',
+          'Partition suits among co-owners, ancestral inheritance claims, and succession rights.',
+          'Rectification and contest of land records, 7/12 extracts, property cards, and mutation entries (Ferfar).',
+          'Property transactions documentation scrutiny and related proceedings before revenue authorities.',
         ],
         servicesHeading: 'Scope of Professional Representation',
         servicesProvided: [
-          'Title and document review reports based strictly on furnished and public revenue records.',
-          'Agreement-related drafting including sale agreements, gift deeds, partition deeds, release deeds, and lease instruments.',
-          'Litigation representation in civil courts and revenue authorities in immovable property disputes.',
-          'Preparation of registration-related legal documentation, public notices, and objections subject to statutory formalities.',
+          'Examination of chain of title and public revenue records based strictly on furnished documents.',
+          'Preparation of partition deeds, sale agreements, release deeds, and transaction instruments.',
+          'Litigation before Civil Courts for title, possession, and partition as well as revenue proceedings.',
+          'Filing of objections, public notices, and statutory appeals before revenue officers.',
         ],
         documentationHeading: 'Typical Records Reviewed',
         typicalDocuments: [
-          'Prior registered conveyances, sale deeds, partition deeds, and wills or probate orders (where probate is statutorily required).',
-          'Revenue records including 7/12 extracts, property cards, mutation entries (Ferfar), and city survey extracts.',
-          'Encumbrance records, development permissions, tax receipts, and existing tenancy or licence agreements.',
+          'Registered sale deeds, gift or partition deeds, wills, or succession documents.',
+          'Revenue records including 7/12 extracts, mutation entries (Ferfar), property cards, and survey maps.',
+          'Encumbrance records, tax receipts, and existing tenancy or transaction agreements.',
         ],
         proceduralContextHeading: 'General Procedural Context',
         proceduralContext:
-          'Immovable property transactions and disputes involve verification under transfer, registration, stamp, and state land-revenue laws, with contested rights adjudicated before Civil Courts or competent Revenue Authorities.',
+          'Immovable property disputes involve verification under property transfer, registration, stamp, and Maharashtra land revenue laws, with contested rights adjudicated before competent Civil Courts or Revenue Authorities.',
         proceduralDisclaimer:
-          'Note: Scope of document scrutiny and registration-related work depends upon verified instructions and available public records; no specific historical search window is implied.',
-        relatedSlugs: ['civil-law', 'legal-drafting', 'banking-finance'],
-        seoTitle: 'Property Law Practice | Shirsath & Associates',
+          'Note: Scope of document scrutiny and revenue or civil proceedings depends strictly on verified records; no uniform historical search window is implied.',
+        relatedSlugs: ['civil-law', 'legal-drafting', 'legal-consultation'],
+        seoTitle: 'Property & Land Disputes | Shirsath & Associates',
         seoDescription:
-          'Factual overview of property due diligence, title review, partition disputes, and property documentation at Shirsath & Associates.',
+          'Property & Land Disputes at Shirsath & Associates: ownership, title disputes, partition, inheritance, land records, mutation entries, and revenue work.',
       },
       {
-        slug: 'legal-drafting',
-        number: '05',
-        title: 'Legal Drafting',
+        slug: 'family-law',
+        number: '04',
+        title: 'Family & Matrimonial Matters',
+        shortTitle: 'Family Law',
         shortSummary:
-          'Preparation and review of agreements, legal notices, affidavits, declarations, and property-related documents.',
+          'Legal proceedings concerning divorce, judicial separation, maintenance, domestic violence, child custody, matrimonial disputes and related family court proceedings.',
+        geoQuestion: 'What does Family & Matrimonial Matters cover at Shirsath & Associates?',
+        geoAnswer:
+          'Family & Matrimonial Matters includes legal proceedings concerning divorce, judicial separation, maintenance, domestic violence, child custody, matrimonial disputes and related family court proceedings.',
         overview:
-          'Legal Drafting translates approved commercial, personal, and procedural instructions into clear, structured written instruments aligned with statutory formalities and factual record review, without implying automatic template issuance.',
+          'Legal proceedings concerning divorce, judicial separation, maintenance, domestic violence, child custody, matrimonial disputes and related family court proceedings conducted with confidentiality and procedural sensitivity.',
         natureOfWorkHeading: 'Common Legal Matters',
         natureOfWork: [
-          'Agreements including partnership deeds, commercial contracts, service agreements, and memoranda of understanding.',
-          'Legal notices, statutory demand notices, replies, rejoinders, and formal legal correspondence.',
-          'Affidavits, solemn declarations, indemnity bonds, powers of attorney, and settlement instruments.',
-          'Property-related documents including sale agreements, leave-and-licence instruments, partition deeds, and release deeds.',
+          'Mutual consent and contested petitions for divorce or judicial separation.',
+          'Applications for interim and permanent maintenance, alimony, and domestic violence protections.',
+          'Child custody, guardianship, and visitation petitions in matrimonial disputes.',
+          'Related family court proceedings, reconciliation conferences, and decree enforcement.',
         ],
         servicesHeading: 'Scope of Professional Representation',
         servicesProvided: [
-          'Bespoke drafting of agreements, affidavits, declarations, and legal correspondence strictly per client instructions.',
-          'Clause-by-clause review of existing drafts and notices to identify ambiguities prior to execution.',
-          'Preparation of property-related legal instruments, pleadings, written submissions, and statutory applications.',
-          'Coordination regarding stamp duty considerations and execution formalities where approved.',
+          'Drafting of matrimonial petitions, written statements, replies, and consent terms.',
+          'Representation before Family Courts, Civil Courts, and Magisterial forums in maintenance or protection matters.',
+          'Participation in court-annexed mediation and structured settlement documentation.',
+          'Handling of appeals and execution arising out of family court orders.',
         ],
-        documentationHeading: 'Typical Information & Records Needed',
+        documentationHeading: 'Typical Records Reviewed',
         typicalDocuments: [
-          'Clear written summary of agreed terms, obligations, timelines, and party particulars.',
-          'Supporting underlying title deeds, corporate authorizations, or previous agreements being amended or terminated.',
-          'Copies of any prior notices or formal legal correspondence requiring reply or statutory reference.',
+          'Marriage certificate or registration records, address proofs, and prior correspondence.',
+          'Mandatory income, expenditure, and asset disclosures required by court directions.',
+          'Earlier court orders, consent terms, or protection petitions if previously instituted.',
         ],
         proceduralContextHeading: 'General Procedural Context',
         proceduralContext:
-          'Written instruments must satisfy contract, registration, and stamp legislation in order to be legally enforceable or admissible in evidence; scope of drafting and execution depends on prior engagement.',
+          'Matrimonial and custody disputes proceed under personal or special family enactments through filing, court-annexed counselling or mediation, interim maintenance scrutiny, and evidence before competent courts.',
         proceduralDisclaimer:
-          'Note: Inclusion of document categories describes general areas of drafting competence and does not imply automatic acceptance or preparation of every document type.',
-        relatedSlugs: ['property-law', 'civil-law', 'banking-finance'],
-        seoTitle: 'Legal Drafting Practice | Shirsath & Associates',
+          'Note: Governing procedural rules vary across personal laws and special family statutes and remain subject to case-by-case legal verification.',
+        relatedSlugs: ['civil-law', 'legal-drafting', 'legal-consultation'],
+        seoTitle: 'Family & Matrimonial Matters | Shirsath & Associates',
         seoDescription:
-          'Factual overview of agreements, legal notices, affidavits, declarations, correspondence, and property-related legal drafting at Shirsath & Associates.',
+          'Family & Matrimonial Matters at Shirsath & Associates: divorce, judicial separation, maintenance, domestic violence, child custody, and family court cases.',
+      },
+      {
+        slug: 'high-court-matters',
+        number: '05',
+        title: 'High Court Matters',
+        shortTitle: 'High Court Matters',
+        shortSummary:
+          'Proceedings before the Bombay High Court, Bench at Aurangabad, including bail applications, writ petitions, Public Interest Litigations (PILs), criminal and civil appeals, revisions and other constitutional remedies.',
+        geoQuestion: 'Which High Court matters does Shirsath & Associates handle?',
+        geoAnswer:
+          'Proceedings before the Bombay High Court, Bench at Aurangabad, including bail applications, writ petitions, Public Interest Litigations (PILs), criminal and civil appeals, revisions and other constitutional remedies.',
+        overview:
+          'Proceedings before the Bombay High Court, Bench at Aurangabad, including bail applications, writ petitions, Public Interest Litigations (PILs), criminal and civil appeals, revisions and other constitutional remedies, subject to territorial and subject-matter jurisdiction.',
+        natureOfWorkHeading: 'Common High Court Proceedings',
+        natureOfWork: [
+          'Regular and anticipatory bail applications before the Bombay High Court, Bench at Aurangabad.',
+          'Writ petitions seeking constitutional or statutory reliefs against public authorities or orders.',
+          'Public Interest Litigations (PILs) addressing public statutory compliance issues.',
+          'Criminal appeals, civil appeals, second appeals, and statutory revisions from Taluka and District Courts.',
+        ],
+        servicesHeading: 'Scope of Professional Representation',
+        servicesProvided: [
+          'Preparation, filing, and pagination of writ petitions, bail petitions, appeals, and PILs per High Court Rules.',
+          'Compilation of impugned Taluka and District Court orders, depositions, and statutory annexures.',
+          'Representation at admission hearings, interim stay applications, and final disposal before the Bench at Aurangabad.',
+          'Drafting of civil and criminal revision petitions and applications for constitutional remedies.',
+        ],
+        documentationHeading: 'Typical Records Reviewed',
+        typicalDocuments: [
+          'Certified copies of impugned judgments or orders passed by Taluka Courts, District Courts, or statutory authorities.',
+          'FIR, charge sheet, prior Sessions bail rejection order (for High Court bail applications), or full trial pleadings.',
+          'Statutory representations, government notifications, or public records supporting writ and PIL petitions.',
+        ],
+        proceduralContextHeading: 'Appellate & Constitutional Context',
+        proceduralContext:
+          'Matters progressing from Taluka Courts and District Courts within the jurisdiction of the Bombay High Court, Bench at Aurangabad (Chhatrapati Sambhajinagar), require strict compliance with Appellate Side Rules, limitation schedules, and complete record compilation.',
+        proceduralDisclaimer:
+          'Note: High Court appearances pertain specifically to proceedings within the jurisdiction of the Bombay High Court, Bench at Aurangabad, and do not imply a separate physical street office at court premises.',
+        relatedSlugs: ['criminal-law', 'civil-law', 'property-law', 'legal-consultation'],
+        seoTitle: 'High Court Matters | Shirsath & Associates',
+        seoDescription:
+          'High Court Matters before the Bombay High Court, Bench at Aurangabad: bail applications, writ petitions, PILs, appeals, revisions, and constitutional remedies.',
       },
       {
         slug: 'banking-finance',
         number: '06',
-        title: 'Banking & Finance',
+        title: 'Financial & Banking Matters',
+        shortTitle: 'Banking & Finance',
         shortSummary:
-          'Negotiable instruments proceedings, recovery matters, securitisation compliance, and financial documentation.',
+          'Legal matters concerning recovery proceedings, cheque dishonour, loan disputes, financial transactions, banking-related disputes and proceedings before competent forums and authorities.',
+        geoQuestion: 'What does Financial & Banking Matters cover at Shirsath & Associates?',
+        geoAnswer:
+          'Financial & Banking Matters covers legal matters concerning recovery proceedings, cheque dishonour, loan disputes, financial transactions, banking-related disputes and proceedings before competent forums and authorities.',
         overview:
-          'Banking & Finance covers legal issues arising out of credit facilities, security creation, recovery proceedings, and statutory compliance involving financial institutions, borrowers, and commercial entities.',
+          'Legal matters concerning recovery proceedings, cheque dishonour, loan disputes, financial transactions, banking-related disputes and proceedings before competent forums and authorities, guided by statutory timelines and documentary records.',
         natureOfWorkHeading: 'Common Legal Matters',
         natureOfWork: [
-          'Proceedings under Section 138 of the Negotiable Instruments Act concerning cheque dishonour.',
-          'Debt recovery claims, summary suits, and security enforcement defences.',
-          'Review of loan agreements, mortgage deeds, hypothecation instruments, and guarantees.',
-          'Advisory review of statutory demand notices and repayment settlement terms.',
+          'Cheque dishonour complaints and defence under Section 138 of the Negotiable Instruments Act.',
+          'Recovery proceedings, summary suits, and security enforcement defences before competent courts.',
+          'Loan disputes, guarantee enforcement issues, and commercial financial transaction disputes.',
+          'Banking-related disputes and statutory representations before competent forums and authorities.',
         ],
         servicesHeading: 'Scope of Professional Representation',
         servicesProvided: [
-          'Drafting and reply to statutory demand notices under negotiable instrument laws.',
-          'Representation in recovery and dishonour proceedings before competent courts.',
-          'Scrutiny of financial security documentation and title record review.',
-          'Preparation of structured settlement agreements and discharge confirmations.',
+          'Drafting and reply to statutory demand notices within mandatory timelines.',
+          'Representation in cheque dishonour complaints, recovery claims, and loan disputes before competent forums.',
+          'Review of sanction letters, loan agreements, mortgage deeds, and security documentation.',
+          'Structuring and vetting of repayment settlement terms and discharge records.',
         ],
         documentationHeading: 'Typical Records Reviewed',
         typicalDocuments: [
-          'Dishonoured cheques, bank return memos, statutory demand notices, and postal proofs.',
-          'Loan sanction letters, executed facility agreements, guarantee deeds, and security creation records.',
-          'Certified statements of account, default notices, and repayment correspondence.',
+          'Dishonoured cheques, bank return memoranda, demand notices, and postal dispatch proofs.',
+          'Loan sanction letters, credit facility agreements, guarantees, and mortgage records.',
+          'Certified statements of account, default notices, and financial correspondence.',
         ],
         proceduralContextHeading: 'General Procedural Context',
         proceduralContext:
-          'Financial recovery and negotiable instrument matters follow strict statutory notice windows, limitation rules, and documentary proof requirements before Magisterial, Civil, or statutory recovery forums.',
+          'Negotiable instrument complaints and financial recovery claims operate under strict statutory notice periods, territorial banking jurisdiction, and verified documentary accounts before Magisterial, Civil, or specialized recovery forums.',
         proceduralDisclaimer:
-          'Note: Statutory timelines for negotiable instruments and financial recovery proceedings are strict and vary based on forum and enactment.',
-        relatedSlugs: ['civil-law', 'criminal-law', 'legal-drafting'],
-        seoTitle: 'Banking & Finance Practice | Shirsath & Associates',
+          'Note: Statutory limitation and notice windows for cheque dishonour and banking disputes are strict and depend on forum and enactment.',
+        relatedSlugs: ['civil-law', 'criminal-law', 'legal-drafting', 'legal-consultation'],
+        seoTitle: 'Financial & Banking Matters | Shirsath & Associates',
         seoDescription:
-          'Factual overview of negotiable instruments, recovery proceedings, and financial documentation at Shirsath & Associates.',
+          'Financial & Banking Matters at Shirsath & Associates: recovery proceedings, cheque dishonour, loan disputes, financial transactions, and competent forum work.',
+      },
+      {
+        slug: 'legal-drafting',
+        number: '07',
+        title: 'Legal Drafting & Documentation',
+        shortTitle: 'Legal Drafting',
+        shortSummary:
+          'Preparation and vetting of legal documents, including agreements, contracts, notices, replies, pleadings, affidavits, applications, petitions, deeds and other legal instruments.',
+        geoQuestion: 'What does Legal Drafting & Documentation cover at Shirsath & Associates?',
+        geoAnswer:
+          'Legal Drafting & Documentation covers preparation and vetting of legal documents, including agreements, contracts, notices, replies, pleadings, affidavits, applications, petitions, deeds and other legal instruments.',
+        overview:
+          'Preparation and vetting of legal documents, including agreements, contracts, notices, replies, pleadings, affidavits, applications, petitions, deeds and other legal instruments drafted clearly per factual instructions and statutory formalities.',
+        natureOfWorkHeading: 'Common Instruments Prepared & Vetted',
+        natureOfWork: [
+          'Commercial and personal agreements, service contracts, partnership instruments, and MoUs.',
+          'Statutory legal notices, formal demand letters, replies, and rejoinder correspondence.',
+          'Court pleadings including plaints, written statements, affidavits, applications, and petitions.',
+          'Conveyance, sale, partition, release, gift, leave-and-licence deeds, powers of attorney, and other legal instruments.',
+        ],
+        servicesHeading: 'Scope of Professional Representation',
+        servicesProvided: [
+          'Bespoke preparation of contracts, agreements, deeds, and notices aligned with party instructions.',
+          'Clause-by-clause legal vetting of draft agreements, pleadings, and instruments prior to execution.',
+          'Drafting of court applications, affidavits, petitions, and formal replies for pending proceedings.',
+          'Verification of property schedules, stamp legislation points, and execution requirements.',
+        ],
+        documentationHeading: 'Typical Information & Records Needed',
+        typicalDocuments: [
+          'Written outline of agreed commercial or settlement terms, obligations, and party identities.',
+          'Prior title deeds, contracts, corporate authorizations, or existing drafts submitted for vetting.',
+          'Earlier legal notices, court orders, or correspondence requiring formal reply or pleading reference.',
+        ],
+        proceduralContextHeading: 'General Procedural Context',
+        proceduralContext:
+          'Executed contracts, deeds, pleadings, and affidavits must conform to contract, evidence, registration, and stamp duty statutes in order to remain clear, enforceable, and properly executed.',
+        proceduralDisclaimer:
+          'Note: Listing document categories sets out general drafting scope and does not imply automatic acceptance or preparation of every document type.',
+        relatedSlugs: ['property-law', 'civil-law', 'banking-finance', 'legal-consultation'],
+        seoTitle: 'Legal Drafting & Documentation | Shirsath & Associates',
+        seoDescription:
+          'Legal Drafting & Documentation at Shirsath & Associates: agreements, contracts, notices, replies, pleadings, affidavits, petitions, and deeds.',
+      },
+      {
+        slug: 'legal-consultation',
+        number: '08',
+        title: 'Legal Consultation & Opinions',
+        shortTitle: 'Legal Consultation',
+        shortSummary:
+          'Legal consultation and opinions concerning civil, criminal, property, family and financial matters, including examination of relevant documents, assessment of legal issues and guidance regarding available legal remedies.',
+        geoQuestion: 'What does Legal Consultation & Opinions involve at Shirsath & Associates?',
+        geoAnswer:
+          'Legal Consultation & Opinions involves legal consultation and opinions concerning civil, criminal, property, family and financial matters, including examination of relevant documents, assessment of legal issues and guidance regarding available legal remedies.',
+        overview:
+          'Legal consultation and opinions concerning civil, criminal, property, family and financial matters, including examination of relevant documents, assessment of legal issues and guidance regarding available legal remedies prior to initiating or responding to proceedings.',
+        natureOfWorkHeading: 'Scope of Consultation & Review',
+        natureOfWork: [
+          'Structured legal consultation across civil, criminal, property, family, and financial disputes.',
+          'Examination of contracts, FIRs, pleadings, revenue extracts, notices, and prior court orders.',
+          'Assessment of threshold legal issues including limitation, forum jurisdiction, and procedural posture.',
+          'Objective legal opinions and guidance regarding available statutory and judicial remedies.',
+        ],
+        servicesHeading: 'Scope of Professional Engagement',
+        servicesProvided: [
+          'Scheduled office consultation and written matter review by prior coordination.',
+          'Documentary scrutiny of primary records before advising on litigation or settlement pathways.',
+          'Evaluation of appellate remedies, limitation periods, and interim procedural options.',
+          'Written legal opinions grounded strictly in furnished facts and applicable enactments.',
+        ],
+        documentationHeading: 'Typical Records Examined',
+        typicalDocuments: [
+          'Complete chronological summary of events alongside relevant notices or correspondence.',
+          'Contracts, property extracts (such as 7/12 extracts and registered deeds), or loan agreements.',
+          'Copies of any existing FIR, summons, plaint, written statement, or judicial order.',
+        ],
+        proceduralContextHeading: 'Consultation & Engagement Boundaries',
+        proceduralContext:
+          'Legal opinions are rendered strictly upon examination of furnished records and applicable Maharashtra or central statutes, conducted by prior appointment at the Pimpalner office (08:00 AM – 7:00 PM) or coordinated written review.',
+        proceduralDisclaimer:
+          'Note: Seeking consultation or submitting a preliminary enquiry does not establish an advocate-client relationship or provide any assurance regarding case outcome; formal engagement follows verification of records.',
+        relatedSlugs: ['civil-law', 'criminal-law', 'property-law', 'family-law'],
+        seoTitle: 'Legal Consultation & Opinions | Shirsath & Associates',
+        seoDescription:
+          'Legal Consultation & Opinions at Shirsath & Associates on civil, criminal, property, family, and financial document review and legal remedies.',
       },
     ],
   },
@@ -695,7 +805,7 @@ export const en: SiteContent = {
       practice: {
         title: 'Practices | Shirsath & Associates',
         description:
-          'Factual overview of Civil Law, Criminal Law, Family Law, Property Law, Legal Drafting, and Banking & Finance at Shirsath & Associates.',
+          '8 legal practice areas at Shirsath & Associates across Maharashtra and Khandesh, subject to the nature of the matter and applicable court jurisdiction.',
       },
       office: {
         title: 'Office Particulars | Shirsath & Associates',

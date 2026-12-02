@@ -128,8 +128,13 @@ export function validatePageEntityConsistency(
   const approvedServiceTitles = new Set<string>([
     ...getContent('en').practice.areas.map((a) => a.title.toLowerCase()),
     ...getContent('mr').practice.areas.map((a) => a.title.toLowerCase()),
+    ...getContent('en').practice.areas.map((a) => a.shortTitle.toLowerCase()),
+    ...getContent('mr').practice.areas.map((a) => a.shortTitle.toLowerCase()),
     ...content.practice.areas.flatMap((a) =>
-      model.verifiedLocations.map((loc) => `${a.title} — ${loc.name}`.toLowerCase())
+      model.verifiedLocations.flatMap((loc) => [
+        `${a.title} — ${loc.name}`.toLowerCase(),
+        `${a.shortTitle} — ${loc.name}`.toLowerCase(),
+      ])
     ),
   ]);
 

@@ -20,6 +20,8 @@ import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
+import { AuthoritativeSources } from '@/components/seo/EntitySummaryAndSources';
+import { getSourcesForPractice } from '@/lib/content-sources';
 
 export function generateStaticParams() {
   return LOCALES.flatMap((locale) =>
@@ -82,6 +84,7 @@ export default async function PracticeDetailPage({
     serviceName: area.title,
     description: area.seoDescription,
   });
+  const practiceSources = getSourcesForPractice(area.slug, locale);
 
   return (
     <>
@@ -95,6 +98,7 @@ export default async function PracticeDetailPage({
             aboutId: serviceJsonLd['@id'],
             mainEntityId: serviceJsonLd['@id'],
             hasBreadcrumb: true,
+            citations: practiceSources.map((s) => s.url),
           }),
           serviceJsonLd,
           buildBreadcrumbJsonLd([
@@ -125,6 +129,18 @@ export default async function PracticeDetailPage({
       <Section surface="white">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="space-y-10 lg:col-span-8">
+            <aside className="border-l-2 border-gold bg-ivory/60 p-5 sm:p-6">
+              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-gold-accessible">
+                {locale === 'mr' ? 'संक्षिप्त विधी सारांश' : 'Practice Summary'}
+              </p>
+              <h2 className="mt-1.5 font-serif text-xl font-medium text-charcoal sm:text-2xl">
+                {area.geoQuestion}
+              </h2>
+              <p className="mt-2.5 max-w-[65ch] font-sans text-sm leading-relaxed text-charcoal/90 sm:text-base">
+                {area.geoAnswer}
+              </p>
+            </aside>
+
             <article>
               <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
                 {practice.overviewHeading}
@@ -247,7 +263,95 @@ export default async function PracticeDetailPage({
                   })}
                 </div>
               </article>
-            ) : null}
+            ) : area.slug === 'high-court-matters' ? (
+              <article className="border border-charcoal/14 bg-ivory/40 p-6">
+                <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
+                  {locale === 'mr'
+                    ? 'संबंधित खंडपीठ व प्रादेशिक संदर्भ'
+                    : 'Appellate Forum & Jurisdictional Scope'}
+                </h2>
+                <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
+                <p className="mt-4 max-w-[65ch] font-sans text-sm leading-relaxed text-charcoal/85">
+                  {locale === 'mr'
+                    ? 'तालुका व जिल्हा न्यायालयांमधील प्रकरणांवरील अपिले, पुनरीक्षण व घटनात्मक रिट याचिका या मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठ (छत्रपती संभाजीनगर) येथे प्रकरणाचे स्वरूप व लागू अधिकारक्षेत्राच्या अधीन राहून दाखल केल्या जातात.'
+                    : 'Appellate, revision, bail, PIL, and writ proceedings arising from subordinate Taluka and District Courts are conducted before the Bombay High Court, Bench at Aurangabad (Chhatrapati Sambhajinagar), subject to the nature of the matter and applicable court jurisdiction.'}
+                </p>
+                <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                  <Link
+                    href={localizedPath(locale, 'advocates/chandan-d-shirsath')}
+                    className="flex min-h-[44px] items-center justify-between border border-charcoal/14 bg-white px-4 py-2.5 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                  >
+                    <span>
+                      {locale === 'mr'
+                        ? 'प्रमुख अधिवक्ता: अ‍ॅड. चंदन डी. शिरसाठ'
+                        : 'Principal Advocate: Adv. Chandan D. Shirsath'}
+                    </span>
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-gold-accessible" />
+                  </Link>
+                  <Link
+                    href={localizedPath(locale, 'areas')}
+                    className="flex min-h-[44px] items-center justify-between border border-charcoal/14 bg-white px-4 py-2.5 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                  >
+                    <span>
+                      {locale === 'mr'
+                        ? 'न्यायालयीन स्तर व खंडपीठ कार्यक्षेत्र'
+                        : 'Court Coverage & Aurangabad Bench Scope'}
+                    </span>
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-gold-accessible" />
+                  </Link>
+                  <Link
+                    href={localizedPath(locale, 'areas-served/dhule')}
+                    className="flex min-h-[44px] items-center justify-between border border-charcoal/14 bg-white px-4 py-2.5 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                  >
+                    <span>{locale === 'mr' ? 'धुळे जिल्हा कार्यक्षेत्र' : 'Dhule District Coverage'}</span>
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-gold-accessible" />
+                  </Link>
+                  <Link
+                    href={localizedPath(locale, 'areas-served/nandurbar')}
+                    className="flex min-h-[44px] items-center justify-between border border-charcoal/14 bg-white px-4 py-2.5 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                  >
+                    <span>{locale === 'mr' ? 'नंदुरबार जिल्हा कार्यक्षेत्र' : 'Nandurbar District Coverage'}</span>
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-gold-accessible" />
+                  </Link>
+                </div>
+              </article>
+            ) : (
+              <article className="border border-charcoal/14 bg-ivory/40 p-6">
+                <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
+                  {locale === 'mr'
+                    ? 'प्रादेशिक समन्वय व दस्तऐवज परीक्षण'
+                    : 'Geographic Scope & Document Consultation'}
+                </h2>
+                <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
+                <p className="mt-4 max-w-[65ch] font-sans text-sm leading-relaxed text-charcoal/85">
+                  {practice.lead}
+                </p>
+                <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                  <Link
+                    href={localizedPath(locale, 'office')}
+                    className="flex min-h-[44px] items-center justify-between border border-charcoal/14 bg-white px-4 py-2.5 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                  >
+                    <span>
+                      {locale === 'mr'
+                        ? 'पिंपळनेर कार्यालय व भेटीची वेळ'
+                        : 'Pimpalner Office & Consultation Hours'}
+                    </span>
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-gold-accessible" />
+                  </Link>
+                  <Link
+                    href={localizedPath(locale, 'contact')}
+                    className="flex min-h-[44px] items-center justify-between border border-charcoal/14 bg-white px-4 py-2.5 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                  >
+                    <span>
+                      {locale === 'mr'
+                        ? 'प्रकरण तपासणीसाठी लेखी चौकशी'
+                        : 'Written Enquiry for Matter Review'}
+                    </span>
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-gold-accessible" />
+                  </Link>
+                </div>
+              </article>
+            )}
 
             {(() => {
               const relatedTopics = getLegalTopicsForPractice(locale, area.slug);
@@ -292,6 +396,8 @@ export default async function PracticeDetailPage({
               );
             })()}
 
+            <AuthoritativeSources locale={locale} sources={practiceSources} />
+
             <div className="border-t border-charcoal/12 pt-6">
               <Link
                 href={practicePath}
@@ -328,23 +434,35 @@ export default async function PracticeDetailPage({
 
             <div className="border-t border-charcoal/14 pt-6">
               <h2 className="font-serif text-xl font-medium text-charcoal">
-                {locale === 'mr' ? 'जिल्हा कार्यक्षेत्र व अधिवक्ता समन्वय' : 'District Coverage & Counsel'}
+                {area.slug === 'high-court-matters'
+                  ? locale === 'mr'
+                    ? 'उच्च न्यायालय खंडपीठ संदर्भ'
+                    : 'High Court Bench Coverage'
+                  : locale === 'mr'
+                    ? 'जिल्हा कार्यक्षेत्र व अधिवक्ता समन्वय'
+                    : 'District Coverage & Counsel'}
               </h2>
               <p className="mt-2 font-sans text-xs leading-relaxed text-muted">
-                {locale === 'mr'
-                  ? 'धुळे व नंदुरबार (अ‍ॅड. चंदन डी. शिरसाठ), नाशिक (अ‍ॅड. हिमांशू सोनवणे) आणि पुणे (अ‍ॅड. युगंधरा गाडगे) जिल्ह्यांमध्ये कार्यक्षेत्र.'
-                  : 'Covered across Dhule & Nandurbar (Adv. Chandan D. Shirsath), Nashik (Adv. Himanshu Sonawane), and Pune (Adv. Yugandhara Gadage).'}
+                {area.slug === 'high-court-matters'
+                  ? locale === 'mr'
+                    ? 'मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठ (छत्रपती संभाजीनगर) येथील कार्यवाही अ‍ॅड. चंदन डी. शिरसाठ यांच्या मार्गदर्शनाखाली, प्रकरणाचे स्वरूप व न्यायालयीन अधिकारक्षेत्रानुसार पाहिली जाते.'
+                    : 'Proceedings before the Bombay High Court, Bench at Aurangabad (Chhatrapati Sambhajinagar) under Adv. Chandan D. Shirsath, subject to the nature of the matter and applicable court jurisdiction.'
+                  : locale === 'mr'
+                    ? 'धुळे व नंदुरबार (अ‍ॅड. चंदन डी. शिरसाठ), नाशिक (अ‍ॅड. हिमांशू सोनवणे) आणि पुणे (अ‍ॅड. युगंधरा गाडगे) जिल्ह्यांमध्ये कार्यक्षेत्र.'
+                    : 'Covered across Dhule & Nandurbar (Adv. Chandan D. Shirsath), Nashik (Adv. Himanshu Sonawane), and Pune (Adv. Yugandhara Gadage).'}
               </p>
               <div className="mt-3 flex flex-col gap-1">
-                {regionalEntries.map((entry) => (
-                  <Link
-                    key={entry.slug}
-                    href={entry.href}
-                    className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
-                  >
-                    {entry.copy?.h1 ?? entry.district.name}
-                  </Link>
-                ))}
+                {area.slug !== 'high-court-matters'
+                  ? regionalEntries.map((entry) => (
+                      <Link
+                        key={entry.slug}
+                        href={entry.href}
+                        className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                      >
+                        {entry.copy?.h1 ?? entry.district.name}
+                      </Link>
+                    ))
+                  : null}
                 <Link
                   href={localizedPath(locale, 'areas-served/dhule')}
                   className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"

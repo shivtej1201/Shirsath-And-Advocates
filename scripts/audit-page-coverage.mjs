@@ -15,12 +15,22 @@ const CHAMBER_TERM_REGEX = /\bchambers?\b|चेंबर/gi;
 
 const STATIC_PATHS = ['', '/about', '/advocates', '/practice', '/office', '/contact', '/declaration'];
 const PRACTICE_SLUGS = [
-  'civil-law',
   'criminal-law',
-  'family-law',
+  'civil-law',
   'property-law',
-  'legal-drafting',
+  'family-law',
+  'high-court-matters',
   'banking-finance',
+  'legal-drafting',
+  'legal-consultation',
+];
+const DISTRICT_MATRIX_PRACTICE_SLUGS = [
+  'criminal-law',
+  'civil-law',
+  'property-law',
+  'family-law',
+  'banking-finance',
+  'legal-drafting',
 ];
 
 function wait(ms) {
@@ -145,7 +155,7 @@ async function main() {
       if (approvedLocationSet.has(`${dist.slug}:${locSlug}`)) {
         expectedIndexableSet.add(enLoc);
         expectedIndexableSet.add(mrLoc);
-        for (const pSlug of PRACTICE_SLUGS) {
+        for (const pSlug of DISTRICT_MATRIX_PRACTICE_SLUGS) {
           expectedIndexableSet.add(`/practice/${pSlug}/${locSlug}`);
           expectedIndexableSet.add(`/mr/practice/${pSlug}/${locSlug}`);
         }
@@ -501,7 +511,7 @@ async function main() {
     const practicePagesCount = 2 + PRACTICE_SLUGS.length * 2;
     const practiceDistrictPagesCount =
       (activePracticeLocation.length + pendingPracticeLocation.length) * 2;
-    const serviceLocationPagesCount = PRACTICE_SLUGS.length * approvedLocationSet.size * 2;
+    const serviceLocationPagesCount = DISTRICT_MATRIX_PRACTICE_SLUGS.length * approvedLocationSet.size * 2;
 
     const report = {
       status: criticalFailures.length === 0 ? 'PASS' : 'FAIL',

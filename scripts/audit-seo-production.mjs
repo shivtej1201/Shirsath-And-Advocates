@@ -292,9 +292,9 @@ async function main() {
       if (loc) sitemapEntries.push({ loc, alternates });
     }
 
-    if (sitemapEntries.length !== 694) {
+    if (sitemapEntries.length !== 742) {
       metrics.sitemapMismatches += 1;
-      criticalFailures.push(`SITEMAP_COUNT_${sitemapEntries.length}_EXPECTED_694`);
+      criticalFailures.push(`SITEMAP_COUNT_${sitemapEntries.length}_EXPECTED_742`);
     }
 
     const configuredOrigin = sitemapEntries[0] ? new URL(sitemapEntries[0].loc).origin : 'https://shirsathadvocates.in';
@@ -328,7 +328,7 @@ async function main() {
 
     const enSitemapCount = [...sitemapMap.keys()].filter((p) => !/^\/mr(\/|$)/.test(p)).length;
     const mrSitemapCount = [...sitemapMap.keys()].filter((p) => /^\/mr(\/|$)/.test(p)).length;
-    if (enSitemapCount !== 347 || mrSitemapCount !== 347) {
+    if (enSitemapCount !== 371 || mrSitemapCount !== 371) {
       metrics.sitemapMismatches += 1;
       criticalFailures.push(`SITEMAP_LOCALE_PARITY_ERROR: EN=${enSitemapCount}, MR=${mrSitemapCount}`);
     }

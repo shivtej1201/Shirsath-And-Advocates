@@ -24,6 +24,12 @@ import { LinkButton } from '@/components/common/Button';
 import { JsonLd } from '@/components/common/JsonLd';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
+import {
+  AuthoritativeSources,
+  EntityQuickFacts,
+} from '@/components/seo/EntitySummaryAndSources';
+import { getSourcesForDistrict } from '@/lib/content-sources';
+import { getCoreEntityQuickFacts } from '@/lib/site-entity';
 
 export async function generateMetadata({
   params,
@@ -62,6 +68,8 @@ export default async function OfficePage({
   const allDistricts = getAllDistricts(locale);
   const ids = getEntityIds();
   const dhulePlace = buildVerifiedPlaceEntity(locale, 'dhule');
+  const officeSources = getSourcesForDistrict('dhule', locale);
+  const officeQuickFacts = getCoreEntityQuickFacts(locale, 'office');
 
   const whatsappHref =
     channels.whatsapp.enabled && channels.whatsapp.href
@@ -262,6 +270,10 @@ export default async function OfficePage({
                 {office.multiDistrictOfficeNote}
               </p>
             </div>
+
+            <EntityQuickFacts locale={locale} facts={officeQuickFacts} />
+
+            <AuthoritativeSources locale={locale} sources={officeSources} />
 
             <div className="border-t border-charcoal/14 pt-6">
               <h2 className="font-serif text-lg font-medium text-charcoal">

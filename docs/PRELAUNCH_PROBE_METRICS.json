@@ -1,0 +1,585 @@
+{
+  "secretScanTrackedFilesCount": 252,
+  "secretScanHits": [
+    "tests/integration/contact-api.test.ts",
+    "tests/unit/observability.test.ts"
+  ],
+  "heroAsset": {
+    "exists": true,
+    "bytes": 69962
+  },
+  "localRoutes": [
+    {
+      "method": "GET",
+      "path": "/",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "pass": true
+    },
+    {
+      "method": "HEAD",
+      "path": "/",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "pass": true
+    },
+    {
+      "method": "GET",
+      "path": "/mr",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "pass": true
+    },
+    {
+      "method": "HEAD",
+      "path": "/mr",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "pass": true
+    },
+    {
+      "method": "GET",
+      "path": "/about",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "pass": true
+    },
+    {
+      "method": "GET",
+      "path": "/office",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "pass": true
+    },
+    {
+      "method": "GET",
+      "path": "/contact",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "pass": true
+    },
+    {
+      "method": "GET",
+      "path": "/robots.txt",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "pass": true
+    },
+    {
+      "method": "GET",
+      "path": "/sitemap.xml",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "pass": true
+    },
+    {
+      "method": "GET",
+      "path": "/llms.txt",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "pass": true
+    },
+    {
+      "method": "HEAD",
+      "path": "/llms.txt",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "pass": true
+    },
+    {
+      "method": "GET",
+      "path": "/llms-full.txt",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "pass": true
+    },
+    {
+      "method": "GET",
+      "path": "/areas-served/",
+      "expectedStatus": 308,
+      "actualStatus": 308,
+      "pass": true,
+      "location": "/areas"
+    },
+    {
+      "method": "HEAD",
+      "path": "/areas-served/",
+      "expectedStatus": 308,
+      "actualStatus": 308,
+      "pass": true,
+      "location": "/areas"
+    },
+    {
+      "method": "GET",
+      "path": "/en",
+      "expectedStatus": 308,
+      "actualStatus": 308,
+      "pass": true,
+      "location": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/nonexistent-probe",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "pass": true
+    }
+  ],
+  "localApiErrorTests": [
+    {
+      "name": "405 Method Not Allowed on GET /api/contact",
+      "expected": 405,
+      "actual": 405,
+      "pass": true,
+      "leaksInternals": false,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "name": "415 Unsupported Media Type on text/plain POST",
+      "expected": 415,
+      "actual": 415,
+      "pass": true,
+      "leaksInternals": false,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "name": "403 Forbidden Origin on cross-origin POST",
+      "expected": 403,
+      "actual": 403,
+      "pass": true,
+      "leaksInternals": false,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "name": "413 Payload Too Large on >16KB POST",
+      "expected": 413,
+      "actual": 413,
+      "pass": true,
+      "leaksInternals": false,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "name": "400 Validation Error on malformed JSON",
+      "expected": 400,
+      "actual": 400,
+      "pass": true,
+      "leaksInternals": false,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "name": "400 Validation Error when consent is false",
+      "expected": 400,
+      "actual": 400,
+      "pass": true,
+      "leaksInternals": false,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "name": "503 Configuration Error without SUPABASE_SERVICE_ROLE_KEY",
+      "expected": 503,
+      "actual": 503,
+      "pass": true,
+      "leaksInternals": false,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "name": "429 Rate Limit Triggered after 5 requests from same IP",
+      "expected": 429,
+      "actual": 429,
+      "pass": true,
+      "leaksInternals": false,
+      "cacheControl": "no-store"
+    }
+  ],
+  "viewportQa": [
+    {
+      "viewport": 320,
+      "path": "/",
+      "overflow": false,
+      "scrollWidth": 320,
+      "clientWidth": 320
+    },
+    {
+      "viewport": 320,
+      "path": "/mr",
+      "overflow": false,
+      "scrollWidth": 320,
+      "clientWidth": 320
+    },
+    {
+      "viewport": 320,
+      "path": "/office",
+      "overflow": false,
+      "scrollWidth": 320,
+      "clientWidth": 320
+    },
+    {
+      "viewport": 320,
+      "path": "/contact",
+      "overflow": false,
+      "scrollWidth": 320,
+      "clientWidth": 320
+    },
+    {
+      "viewport": 320,
+      "path": "/advocates/chandan-d-shirsath",
+      "overflow": false,
+      "scrollWidth": 320,
+      "clientWidth": 320
+    },
+    {
+      "viewport": 360,
+      "path": "/",
+      "overflow": false,
+      "scrollWidth": 360,
+      "clientWidth": 360
+    },
+    {
+      "viewport": 360,
+      "path": "/mr",
+      "overflow": false,
+      "scrollWidth": 360,
+      "clientWidth": 360
+    },
+    {
+      "viewport": 360,
+      "path": "/office",
+      "overflow": false,
+      "scrollWidth": 360,
+      "clientWidth": 360
+    },
+    {
+      "viewport": 360,
+      "path": "/contact",
+      "overflow": false,
+      "scrollWidth": 360,
+      "clientWidth": 360
+    },
+    {
+      "viewport": 360,
+      "path": "/advocates/chandan-d-shirsath",
+      "overflow": false,
+      "scrollWidth": 360,
+      "clientWidth": 360
+    },
+    {
+      "viewport": 390,
+      "path": "/",
+      "overflow": false,
+      "scrollWidth": 390,
+      "clientWidth": 390
+    },
+    {
+      "viewport": 390,
+      "path": "/mr",
+      "overflow": false,
+      "scrollWidth": 390,
+      "clientWidth": 390
+    },
+    {
+      "viewport": 390,
+      "path": "/office",
+      "overflow": false,
+      "scrollWidth": 390,
+      "clientWidth": 390
+    },
+    {
+      "viewport": 390,
+      "path": "/contact",
+      "overflow": false,
+      "scrollWidth": 390,
+      "clientWidth": 390
+    },
+    {
+      "viewport": 390,
+      "path": "/advocates/chandan-d-shirsath",
+      "overflow": false,
+      "scrollWidth": 390,
+      "clientWidth": 390
+    },
+    {
+      "viewport": 430,
+      "path": "/",
+      "overflow": false,
+      "scrollWidth": 430,
+      "clientWidth": 430
+    },
+    {
+      "viewport": 430,
+      "path": "/mr",
+      "overflow": false,
+      "scrollWidth": 430,
+      "clientWidth": 430
+    },
+    {
+      "viewport": 430,
+      "path": "/office",
+      "overflow": false,
+      "scrollWidth": 430,
+      "clientWidth": 430
+    },
+    {
+      "viewport": 430,
+      "path": "/contact",
+      "overflow": false,
+      "scrollWidth": 430,
+      "clientWidth": 430
+    },
+    {
+      "viewport": 430,
+      "path": "/advocates/chandan-d-shirsath",
+      "overflow": false,
+      "scrollWidth": 430,
+      "clientWidth": 430
+    },
+    {
+      "viewport": 768,
+      "path": "/",
+      "overflow": false,
+      "scrollWidth": 768,
+      "clientWidth": 768
+    },
+    {
+      "viewport": 768,
+      "path": "/mr",
+      "overflow": false,
+      "scrollWidth": 768,
+      "clientWidth": 768
+    },
+    {
+      "viewport": 768,
+      "path": "/office",
+      "overflow": false,
+      "scrollWidth": 768,
+      "clientWidth": 768
+    },
+    {
+      "viewport": 768,
+      "path": "/contact",
+      "overflow": false,
+      "scrollWidth": 768,
+      "clientWidth": 768
+    },
+    {
+      "viewport": 768,
+      "path": "/advocates/chandan-d-shirsath",
+      "overflow": false,
+      "scrollWidth": 768,
+      "clientWidth": 768
+    },
+    {
+      "viewport": 1024,
+      "path": "/",
+      "overflow": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024
+    },
+    {
+      "viewport": 1024,
+      "path": "/mr",
+      "overflow": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024
+    },
+    {
+      "viewport": 1024,
+      "path": "/office",
+      "overflow": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024
+    },
+    {
+      "viewport": 1024,
+      "path": "/contact",
+      "overflow": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024
+    },
+    {
+      "viewport": 1024,
+      "path": "/advocates/chandan-d-shirsath",
+      "overflow": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024
+    },
+    {
+      "viewport": 1280,
+      "path": "/",
+      "overflow": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280
+    },
+    {
+      "viewport": 1280,
+      "path": "/mr",
+      "overflow": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280
+    },
+    {
+      "viewport": 1280,
+      "path": "/office",
+      "overflow": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280
+    },
+    {
+      "viewport": 1280,
+      "path": "/contact",
+      "overflow": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280
+    },
+    {
+      "viewport": 1280,
+      "path": "/advocates/chandan-d-shirsath",
+      "overflow": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280
+    },
+    {
+      "viewport": 1440,
+      "path": "/",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440
+    },
+    {
+      "viewport": 1440,
+      "path": "/mr",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440
+    },
+    {
+      "viewport": 1440,
+      "path": "/office",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440
+    },
+    {
+      "viewport": 1440,
+      "path": "/contact",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440
+    },
+    {
+      "viewport": 1440,
+      "path": "/advocates/chandan-d-shirsath",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440
+    },
+    {
+      "viewport": 1536,
+      "path": "/",
+      "overflow": false,
+      "scrollWidth": 1536,
+      "clientWidth": 1536
+    },
+    {
+      "viewport": 1536,
+      "path": "/mr",
+      "overflow": false,
+      "scrollWidth": 1536,
+      "clientWidth": 1536
+    },
+    {
+      "viewport": 1536,
+      "path": "/office",
+      "overflow": false,
+      "scrollWidth": 1536,
+      "clientWidth": 1536
+    },
+    {
+      "viewport": 1536,
+      "path": "/contact",
+      "overflow": false,
+      "scrollWidth": 1536,
+      "clientWidth": 1536
+    },
+    {
+      "viewport": 1536,
+      "path": "/advocates/chandan-d-shirsath",
+      "overflow": false,
+      "scrollWidth": 1536,
+      "clientWidth": 1536
+    },
+    {
+      "viewport": 1920,
+      "path": "/",
+      "overflow": false,
+      "scrollWidth": 1920,
+      "clientWidth": 1920
+    },
+    {
+      "viewport": 1920,
+      "path": "/mr",
+      "overflow": false,
+      "scrollWidth": 1920,
+      "clientWidth": 1920
+    },
+    {
+      "viewport": 1920,
+      "path": "/office",
+      "overflow": false,
+      "scrollWidth": 1920,
+      "clientWidth": 1920
+    },
+    {
+      "viewport": 1920,
+      "path": "/contact",
+      "overflow": false,
+      "scrollWidth": 1920,
+      "clientWidth": 1920
+    },
+    {
+      "viewport": 1920,
+      "path": "/advocates/chandan-d-shirsath",
+      "overflow": false,
+      "scrollWidth": 1920,
+      "clientWidth": 1920
+    }
+  ],
+  "gtmChecks": {
+    "gtmScriptCount": 1,
+    "gtagStandaloneCount": 0,
+    "singleContainerEnforced": true,
+    "initialDataLayerEventsCount": 1,
+    "containsPii": false
+  },
+  "liveProductionChecks": {
+    "origin": "https://shirsath-and-advocates.vercel.app",
+    "healthStatus": 200,
+    "healthBody": {
+      "ok": true,
+      "status": "healthy",
+      "requestId": "c8c5cbda-4635-43f2-aaa1-7bc2018d2bd9",
+      "environment": "production",
+      "commit": "f8f4e54"
+    },
+    "readyStatus": 503,
+    "readyBody": {
+      "ok": false,
+      "status": "degraded",
+      "requestId": "f928b1a1-8cd5-4b3f-806c-b617beafd7e4",
+      "checks": {
+        "emailTransport": "configured",
+        "databasePersistence": "unconfigured"
+      }
+    },
+    "contactPostStatus": 503,
+    "contactPostBody": {
+      "ok": false,
+      "error": "CONFIGURATION_ERROR",
+      "message": "We could not submit your enquiry at this time. Please try again later.",
+      "requestId": "951872ca-3887-49d5-b8b8-bfc4f10d4de7"
+    },
+    "areasServedRedirectStatus": 308,
+    "areasServedRedirectLocation": "https://shirsath-and-advocates.vercel.app/areas",
+    "robotsStatus": 200,
+    "llmsTxtStatusOnDeployedCommitF8f4e54": 404
+  }
+}

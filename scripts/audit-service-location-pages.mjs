@@ -190,8 +190,8 @@ async function main() {
     const configuredOrigin = sitemapLocs[0] ? new URL(sitemapLocs[0]).origin : 'https://shirsathadvocates.in';
     const sitemapPathSet = new Set(sitemapLocs.map((u) => normalizePath(new URL(u).pathname)));
 
-    if (sitemapLocs.length !== 694) {
-      criticalFailures.push(`SITEMAP_TOTAL_EXPECTED_694_GOT_${sitemapLocs.length}`);
+    if (sitemapLocs.length !== 742) {
+      criticalFailures.push(`SITEMAP_TOTAL_EXPECTED_742_GOT_${sitemapLocs.length}`);
     }
 
     for (const item of expectedRoutes) {

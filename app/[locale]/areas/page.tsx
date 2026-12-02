@@ -24,7 +24,13 @@ import { isValidLocale, localizedPath } from '@/lib/utils';
 import { JsonLd } from '@/components/common/JsonLd';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
+import {
+  AuthoritativeSources,
+  EntityQuickFacts,
+} from '@/components/seo/EntitySummaryAndSources';
 import { LocationBreadcrumb } from '@/components/seo/LocationBreadcrumb';
+import { getSourcesForCoreScope } from '@/lib/content-sources';
+import { getCoreEntityQuickFacts } from '@/lib/site-entity';
 
 export async function generateMetadata({
   params,
@@ -66,6 +72,8 @@ export default async function AreasPage({
   const verifiedPlaces = allDistricts
     .map((d) => buildVerifiedPlaceEntity(locale, d.slug))
     .filter((node): node is NonNullable<typeof node> => Boolean(node));
+  const areasQuickFacts = getCoreEntityQuickFacts(locale, 'areas');
+  const areasSources = getSourcesForCoreScope('areas', locale);
 
   return (
     <>
@@ -251,6 +259,15 @@ export default async function AreasPage({
               </ul>
             </div>
           ) : null}
+
+          <div className="grid gap-8 border-t border-charcoal/14 pt-12 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <EntityQuickFacts locale={locale} facts={areasQuickFacts} />
+            </div>
+            <div className="lg:col-span-7">
+              <AuthoritativeSources locale={locale} sources={areasSources} />
+            </div>
+          </div>
 
           <div className="flex flex-wrap items-center gap-6 border-t border-charcoal/14 pt-8">
             <Link

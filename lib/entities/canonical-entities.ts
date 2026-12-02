@@ -10,6 +10,7 @@ import {
   getTeamMembers,
 } from '@/lib/advocate-directory';
 import {
+  DISTRICT_MATRIX_PRACTICE_SLUGS,
   LOCALE_HTML_LANG,
   PRACTICE_SLUGS,
   SITE_CONFIG,
@@ -137,12 +138,14 @@ const CANONICAL_DISTRICT_NAMES: Record<DistrictSlug, string> = {
 };
 
 const PRACTICE_TITLES_FOR_PERSON: Record<PracticeSlug, { en: string; mr: string }> = {
-  'civil-law': { en: 'Civil Law', mr: 'दिवाणी कायदा' },
-  'criminal-law': { en: 'Criminal Law', mr: 'फौजदारी कायदा' },
-  'family-law': { en: 'Family Law', mr: 'कौटुंबिक कायदा' },
-  'property-law': { en: 'Property Law', mr: 'मालमत्ता कायदा' },
-  'legal-drafting': { en: 'Legal Drafting', mr: 'कायदेशीर मसुदा लेखन' },
-  'banking-finance': { en: 'Banking & Finance', mr: 'बँकिंग व वित्त कायदा' },
+  'criminal-law': { en: 'Criminal Law & Litigation', mr: 'फौजदारी कायदा व न्यायालयीन कामकाज' },
+  'civil-law': { en: 'Civil Law & Litigation', mr: 'दिवाणी कायदा व न्यायालयीन कामकाज' },
+  'property-law': { en: 'Property & Land Disputes', mr: 'मालमत्ता व जमीन वाद' },
+  'family-law': { en: 'Family & Matrimonial Matters', mr: 'कौटुंबिक व वैवाहिक प्रकरणे' },
+  'high-court-matters': { en: 'High Court Matters', mr: 'उच्च न्यायालयीन कामकाज' },
+  'banking-finance': { en: 'Financial & Banking Matters', mr: 'वित्तीय व बँकिंग प्रकरणे' },
+  'legal-drafting': { en: 'Legal Drafting & Documentation', mr: 'कायदेशीर मसुदा लेखन व दस्तऐवज' },
+  'legal-consultation': { en: 'Legal Consultation & Opinions', mr: 'कायदेशीर सल्ला व विधी अभिप्राय' },
 };
 
 /**
@@ -263,7 +266,17 @@ export function buildCanonicalEntityModel(locale: Locale): CanonicalEntityModel 
       Boolean(member.photo) && !String(member.photo).toLowerCase().includes('placeholder');
     const canonicalNameEn = def.name.en;
     const canonicalNameMr = def.name.mr;
-    const mappedTitles = (member.practiceAreas.length > 0 ? member.practiceAreas : [...PRACTICE_SLUGS])
+    const personPracticeSlugs: PracticeSlug[] = member.isPrincipal
+      ? [...PRACTICE_SLUGS]
+      : Array.from(
+          new Set([
+            ...(member.practiceAreas.length > 0
+              ? member.practiceAreas
+              : [...DISTRICT_MATRIX_PRACTICE_SLUGS]),
+            'legal-consultation' as PracticeSlug,
+          ])
+        );
+    const mappedTitles = personPracticeSlugs
       .map((pSlug) => PRACTICE_TITLES_FOR_PERSON[pSlug]?.[locale])
       .filter((t): t is string => Boolean(t));
 

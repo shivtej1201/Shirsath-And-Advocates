@@ -598,7 +598,7 @@ test.describe('Technical SEO, Security Headers & Internal Link Verification', ()
     const locUrls = Array.from(sitemapText.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)).map((m) =>
       m[1].trim()
     );
-    expect(locUrls.length).toBe(694);
+    expect(locUrls.length).toBe(742);
     for (const loc of locUrls) {
       const p = new URL(loc).pathname;
       expect(p === '/' || !p.endsWith('/'), `Sitemap URL has no trailing slash: ${loc}`).toBe(true);
