@@ -157,6 +157,45 @@ export const AUTHORITATIVE_SOURCES: Record<string, AuthoritativeSource> = {
       'महाराष्ट्र व गोव्यातील अधिवक्ता नोंदणी व व्यावसायिक शिस्तपालनाचे राज्यस्तरीय प्राधिकरण.',
     category: 'regulatory',
   },
+  supremeCourt: {
+    id: 'supreme-court-of-india',
+    url: 'https://www.sci.gov.in',
+    publisherEn: 'Supreme Court of India',
+    publisherMr: 'सर्वोच्च न्यायालय, भारत',
+    titleEn: 'Supreme Court of India Official Portal & Precedents',
+    titleMr: 'सर्वोच्च न्यायालय अधिकृत संकेतस्थळ व न्यायनिर्णय',
+    descriptionEn:
+      'Apex constitutional court of India publishing statutory interpretations, bail guidelines, and binding constitutional precedent.',
+    descriptionMr:
+      'भारतीय राज्यघटना व कायद्यांवरील सर्वोच्च न्यायालयाचे अधिकृत निकाल, जामीन मार्गदर्शक तत्त्वे व परिपत्रके.',
+    category: 'high-court',
+  },
+  nalsa: {
+    id: 'nalsa',
+    url: 'https://nalsa.gov.in',
+    publisherEn: 'National Legal Services Authority (NALSA)',
+    publisherMr: 'राष्ट्रीय विधी सेवा प्राधिकरण (NALSA)',
+    titleEn: 'National Legal Services Authority Portal',
+    titleMr: 'राष्ट्रीय विधी सेवा प्राधिकरण अधिकृत पोर्टल',
+    descriptionEn:
+      'Statutory national authority overseeing Legal Services Authorities Act mechanisms, Lok Adalat conciliation, and District Legal Services Authorities (DLSA).',
+    descriptionMr:
+      'विधी सेवा प्राधिकरण अधिनियम, लोकअदालत आणि जिल्हा विधी सेवा प्राधिकरण (DLSA) मार्गदर्शक तत्त्वे.',
+    category: 'legal-aid',
+  },
+  maharashtraGovt: {
+    id: 'maharashtra-govt',
+    url: 'https://www.maharashtra.gov.in',
+    publisherEn: 'Government of Maharashtra',
+    publisherMr: 'महाराष्ट्र शासन',
+    titleEn: 'Government of Maharashtra Official Portal & Gazettes',
+    titleMr: 'महाराष्ट्र शासन अधिकृत संकेतस्थळ व राजपत्र',
+    descriptionEn:
+      'Official state administration portal for Maharashtra revenue rules, stamp and registration notifications, and statutory circulars.',
+    descriptionMr:
+      'महाराष्ट्र राज्यातील महसूल नियम, मुद्रांक व नोंदणी सूचना आणि शासकीय परिपत्रकांचे अधिकृत पोर्टल.',
+    category: 'statutes',
+  },
 };
 
 const DISTRICT_COURT_SOURCE_MAP: Record<DistrictSlug, AuthoritativeSource> = {
@@ -215,7 +254,10 @@ export function getSourcesForPractice(
     practiceSlug === 'civil-law' ||
     practiceSlug === 'legal-consultation'
   ) {
-    base.push(AUTHORITATIVE_SOURCES.maharashtraLegalServices);
+    base.push(AUTHORITATIVE_SOURCES.maharashtraLegalServices, AUTHORITATIVE_SOURCES.nalsa);
+  }
+  if (practiceSlug === 'property-law' || practiceSlug === 'legal-drafting') {
+    base.push(AUTHORITATIVE_SOURCES.maharashtraGovt);
   }
   if (practiceSlug === 'high-court-matters') {
     return localizeSources(

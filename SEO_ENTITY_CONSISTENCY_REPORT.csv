@@ -1,0 +1,743 @@
+route_path,locale,page_type,expected_advocate,address_ok,phone_ok,advocate_ok,court_hierarchy_ok,schema_ok,hreflang_ok,critical_issues_count,status,notes
+/,en,Core_Home,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr,mr,Core_Home,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/about,en,Core_About,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/about,mr,Core_About,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/advocates,en,Team_Directory,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/advocates,mr,Team_Directory,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice,en,Practice_Hub,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice,mr,Practice_Hub,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/office,en,Core_Office,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/office,mr,Core_Office,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/contact,en,Core_Contact,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/contact,mr,Core_Contact,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/declaration,en,Core_Declaration,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/declaration,mr,Core_Declaration,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/advocates/chandan-d-shirsath,en,Advocate_Profile,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/advocates/chandan-d-shirsath,mr,Advocate_Profile,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/advocates/himanshu-sonawane,en,Advocate_Profile,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/advocates/himanshu-sonawane,mr,Advocate_Profile,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/advocates/yugandhara-gadage,en,Advocate_Profile,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/advocates/yugandhara-gadage,mr,Advocate_Profile,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law,en,Practice_Detail,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law,mr,Practice_Detail,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law,en,Practice_Detail,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law,mr,Practice_Detail,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law,en,Practice_Detail,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law,mr,Practice_Detail,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law,en,Practice_Detail,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law,mr,Practice_Detail,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/high-court-matters,en,Practice_Detail,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/high-court-matters,mr,Practice_Detail,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance,en,Practice_Detail,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance,mr,Practice_Detail,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting,en,Practice_Detail,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting,mr,Practice_Detail,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-consultation,en,Practice_Detail,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-consultation,mr,Practice_Detail,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/areas,en,Geographic_Hub,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/areas,mr,Geographic_Hub,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/areas-served/dhule,en,District_Hub,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/dhule,mr,District_Hub,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nashik,en,District_Hub,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nashik,mr,District_Hub,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/pune,en,District_Hub,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/pune,mr,District_Hub,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nandurbar,en,District_Hub,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nandurbar,mr,District_Hub,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/areas-served/dhule/dhule,en,Location_Taluka_Page,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/dhule/dhule,mr,Location_Taluka_Page,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/areas-served/dhule/sakri,en,Location_Taluka_Page,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/dhule/sakri,mr,Location_Taluka_Page,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/areas-served/dhule/shirpur,en,Location_Taluka_Page,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/dhule/shirpur,mr,Location_Taluka_Page,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/areas-served/dhule/shindkheda,en,Location_Taluka_Page,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/dhule/shindkheda,mr,Location_Taluka_Page,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nashik/nashik,en,Location_Taluka_Page,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nashik/nashik,mr,Location_Taluka_Page,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nashik/malegaon,en,Location_Taluka_Page,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nashik/malegaon,mr,Location_Taluka_Page,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nashik/sinnar,en,Location_Taluka_Page,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nashik/sinnar,mr,Location_Taluka_Page,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nashik/niphad,en,Location_Taluka_Page,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nashik/niphad,mr,Location_Taluka_Page,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nashik/yeola,en,Location_Taluka_Page,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nashik/yeola,mr,Location_Taluka_Page,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nashik/nandgaon,en,Location_Taluka_Page,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nashik/nandgaon,mr,Location_Taluka_Page,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nashik/chandwad,en,Location_Taluka_Page,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nashik/chandwad,mr,Location_Taluka_Page,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nashik/deola,en,Location_Taluka_Page,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nashik/deola,mr,Location_Taluka_Page,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nashik/baglan,en,Location_Taluka_Page,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nashik/baglan,mr,Location_Taluka_Page,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nashik/kalwan,en,Location_Taluka_Page,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nashik/kalwan,mr,Location_Taluka_Page,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nashik/dindori,en,Location_Taluka_Page,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nashik/dindori,mr,Location_Taluka_Page,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nashik/peth,en,Location_Taluka_Page,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nashik/peth,mr,Location_Taluka_Page,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nashik/surgana,en,Location_Taluka_Page,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nashik/surgana,mr,Location_Taluka_Page,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nashik/igatpuri,en,Location_Taluka_Page,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nashik/igatpuri,mr,Location_Taluka_Page,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nashik/trimbakeshwar,en,Location_Taluka_Page,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nashik/trimbakeshwar,mr,Location_Taluka_Page,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/pune/pune,en,Location_Taluka_Page,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/pune/pune,mr,Location_Taluka_Page,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/pune/haveli,en,Location_Taluka_Page,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/pune/haveli,mr,Location_Taluka_Page,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/pune/maval,en,Location_Taluka_Page,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/pune/maval,mr,Location_Taluka_Page,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/pune/mulshi,en,Location_Taluka_Page,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/pune/mulshi,mr,Location_Taluka_Page,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/pune/shirur,en,Location_Taluka_Page,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/pune/shirur,mr,Location_Taluka_Page,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/pune/baramati,en,Location_Taluka_Page,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/pune/baramati,mr,Location_Taluka_Page,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/pune/daund,en,Location_Taluka_Page,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/pune/daund,mr,Location_Taluka_Page,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/pune/indapur,en,Location_Taluka_Page,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/pune/indapur,mr,Location_Taluka_Page,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/pune/bhor,en,Location_Taluka_Page,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/pune/bhor,mr,Location_Taluka_Page,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/pune/velhe,en,Location_Taluka_Page,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/pune/velhe,mr,Location_Taluka_Page,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/pune/purandar,en,Location_Taluka_Page,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/pune/purandar,mr,Location_Taluka_Page,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/pune/khed,en,Location_Taluka_Page,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/pune/khed,mr,Location_Taluka_Page,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/pune/junnar,en,Location_Taluka_Page,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/pune/junnar,mr,Location_Taluka_Page,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/pune/ambegaon,en,Location_Taluka_Page,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/pune/ambegaon,mr,Location_Taluka_Page,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nandurbar/nandurbar,en,Location_Taluka_Page,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nandurbar/nandurbar,mr,Location_Taluka_Page,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nandurbar/shahada,en,Location_Taluka_Page,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nandurbar/shahada,mr,Location_Taluka_Page,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nandurbar/taloda,en,Location_Taluka_Page,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nandurbar/taloda,mr,Location_Taluka_Page,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nandurbar/navapur,en,Location_Taluka_Page,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nandurbar/navapur,mr,Location_Taluka_Page,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nandurbar/akkalkuwa,en,Location_Taluka_Page,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nandurbar/akkalkuwa,mr,Location_Taluka_Page,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/areas-served/nandurbar/akrani,en,Location_Taluka_Page,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/areas-served/nandurbar/akrani,mr,Location_Taluka_Page,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/criminal-lawyers-in-dhule,en,Practice_x_District,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/criminal-lawyers-in-dhule,mr,Practice_x_District,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/civil-lawyers-in-dhule,en,Practice_x_District,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/civil-lawyers-in-dhule,mr,Practice_x_District,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/family-lawyers-in-dhule,en,Practice_x_District,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/family-lawyers-in-dhule,mr,Practice_x_District,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/property-lawyers-in-dhule,en,Practice_x_District,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/property-lawyers-in-dhule,mr,Practice_x_District,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/criminal-lawyers-in-pune,en,Practice_x_District,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/criminal-lawyers-in-pune,mr,Practice_x_District,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/civil-lawyers-in-pune,en,Practice_x_District,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/civil-lawyers-in-pune,mr,Practice_x_District,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/family-lawyers-in-pune,en,Practice_x_District,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/family-lawyers-in-pune,mr,Practice_x_District,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/property-lawyers-in-pune,en,Practice_x_District,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/property-lawyers-in-pune,mr,Practice_x_District,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/criminal-lawyers-in-nashik,en,Practice_x_District,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/criminal-lawyers-in-nashik,mr,Practice_x_District,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/civil-lawyers-in-nashik,en,Practice_x_District,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/civil-lawyers-in-nashik,mr,Practice_x_District,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/family-lawyers-in-nashik,en,Practice_x_District,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/family-lawyers-in-nashik,mr,Practice_x_District,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/property-lawyers-in-nashik,en,Practice_x_District,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/property-lawyers-in-nashik,mr,Practice_x_District,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/criminal-lawyers-in-nandurbar,en,Practice_x_District,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/criminal-lawyers-in-nandurbar,mr,Practice_x_District,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/civil-lawyers-in-nandurbar,en,Practice_x_District,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/civil-lawyers-in-nandurbar,mr,Practice_x_District,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/family-lawyers-in-nandurbar,en,Practice_x_District,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/family-lawyers-in-nandurbar,mr,Practice_x_District,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/property-lawyers-in-nandurbar,en,Practice_x_District,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/property-lawyers-in-nandurbar,mr,Practice_x_District,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/dhule,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/dhule,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/sakri,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/sakri,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/shirpur,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/shirpur,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/shindkheda,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/shindkheda,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/nashik,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/nashik,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/malegaon,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/malegaon,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/sinnar,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/sinnar,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/niphad,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/niphad,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/yeola,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/yeola,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/nandgaon,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/nandgaon,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/chandwad,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/chandwad,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/deola,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/deola,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/baglan,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/baglan,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/kalwan,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/kalwan,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/dindori,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/dindori,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/peth,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/peth,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/surgana,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/surgana,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/igatpuri,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/igatpuri,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/trimbakeshwar,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/trimbakeshwar,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/pune,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/pune,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/haveli,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/haveli,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/maval,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/maval,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/mulshi,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/mulshi,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/shirur,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/shirur,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/baramati,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/baramati,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/daund,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/daund,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/indapur,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/indapur,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/bhor,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/bhor,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/velhe,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/velhe,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/purandar,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/purandar,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/khed,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/khed,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/junnar,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/junnar,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/ambegaon,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/ambegaon,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/nandurbar,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/nandurbar,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/shahada,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/shahada,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/taloda,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/taloda,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/navapur,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/navapur,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/akkalkuwa,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/akkalkuwa,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/criminal-law/akrani,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/criminal-law/akrani,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/dhule,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/dhule,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/sakri,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/sakri,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/shirpur,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/shirpur,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/shindkheda,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/shindkheda,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/nashik,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/nashik,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/malegaon,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/malegaon,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/sinnar,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/sinnar,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/niphad,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/niphad,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/yeola,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/yeola,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/nandgaon,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/nandgaon,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/chandwad,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/chandwad,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/deola,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/deola,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/baglan,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/baglan,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/kalwan,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/kalwan,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/dindori,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/dindori,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/peth,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/peth,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/surgana,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/surgana,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/igatpuri,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/igatpuri,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/trimbakeshwar,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/trimbakeshwar,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/pune,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/pune,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/haveli,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/haveli,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/maval,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/maval,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/mulshi,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/mulshi,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/shirur,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/shirur,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/baramati,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/baramati,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/daund,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/daund,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/indapur,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/indapur,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/bhor,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/bhor,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/velhe,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/velhe,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/purandar,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/purandar,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/khed,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/khed,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/junnar,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/junnar,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/ambegaon,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/ambegaon,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/nandurbar,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/nandurbar,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/shahada,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/shahada,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/taloda,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/taloda,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/navapur,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/navapur,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/akkalkuwa,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/akkalkuwa,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/civil-law/akrani,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/civil-law/akrani,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/dhule,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/dhule,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/sakri,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/sakri,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/shirpur,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/shirpur,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/shindkheda,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/shindkheda,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/nashik,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/nashik,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/malegaon,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/malegaon,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/sinnar,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/sinnar,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/niphad,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/niphad,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/yeola,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/yeola,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/nandgaon,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/nandgaon,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/chandwad,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/chandwad,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/deola,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/deola,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/baglan,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/baglan,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/kalwan,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/kalwan,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/dindori,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/dindori,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/peth,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/peth,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/surgana,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/surgana,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/igatpuri,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/igatpuri,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/trimbakeshwar,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/trimbakeshwar,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/pune,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/pune,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/haveli,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/haveli,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/maval,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/maval,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/mulshi,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/mulshi,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/shirur,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/shirur,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/baramati,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/baramati,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/daund,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/daund,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/indapur,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/indapur,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/bhor,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/bhor,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/velhe,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/velhe,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/purandar,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/purandar,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/khed,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/khed,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/junnar,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/junnar,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/ambegaon,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/ambegaon,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/nandurbar,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/nandurbar,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/shahada,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/shahada,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/taloda,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/taloda,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/navapur,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/navapur,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/akkalkuwa,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/akkalkuwa,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/property-law/akrani,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/property-law/akrani,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/dhule,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/dhule,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/sakri,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/sakri,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/shirpur,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/shirpur,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/shindkheda,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/shindkheda,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/nashik,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/nashik,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/malegaon,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/malegaon,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/sinnar,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/sinnar,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/niphad,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/niphad,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/yeola,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/yeola,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/nandgaon,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/nandgaon,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/chandwad,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/chandwad,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/deola,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/deola,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/baglan,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/baglan,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/kalwan,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/kalwan,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/dindori,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/dindori,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/peth,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/peth,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/surgana,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/surgana,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/igatpuri,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/igatpuri,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/trimbakeshwar,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/trimbakeshwar,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/pune,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/pune,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/haveli,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/haveli,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/maval,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/maval,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/mulshi,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/mulshi,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/shirur,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/shirur,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/baramati,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/baramati,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/daund,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/daund,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/indapur,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/indapur,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/bhor,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/bhor,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/velhe,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/velhe,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/purandar,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/purandar,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/khed,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/khed,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/junnar,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/junnar,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/ambegaon,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/ambegaon,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/nandurbar,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/nandurbar,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/shahada,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/shahada,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/taloda,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/taloda,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/navapur,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/navapur,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/akkalkuwa,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/akkalkuwa,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/family-law/akrani,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/family-law/akrani,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/dhule,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/dhule,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/sakri,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/sakri,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/shirpur,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/shirpur,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/shindkheda,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/shindkheda,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/nashik,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/nashik,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/malegaon,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/malegaon,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/sinnar,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/sinnar,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/niphad,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/niphad,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/yeola,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/yeola,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/nandgaon,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/nandgaon,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/chandwad,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/chandwad,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/deola,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/deola,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/baglan,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/baglan,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/kalwan,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/kalwan,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/dindori,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/dindori,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/peth,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/peth,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/surgana,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/surgana,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/igatpuri,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/igatpuri,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/trimbakeshwar,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/trimbakeshwar,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/pune,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/pune,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/haveli,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/haveli,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/maval,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/maval,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/mulshi,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/mulshi,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/shirur,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/shirur,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/baramati,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/baramati,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/daund,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/daund,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/indapur,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/indapur,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/bhor,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/bhor,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/velhe,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/velhe,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/purandar,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/purandar,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/khed,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/khed,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/junnar,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/junnar,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/ambegaon,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/ambegaon,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/nandurbar,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/nandurbar,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/shahada,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/shahada,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/taloda,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/taloda,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/navapur,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/navapur,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/akkalkuwa,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/akkalkuwa,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/banking-finance/akrani,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/banking-finance/akrani,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/dhule,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/dhule,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/sakri,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/sakri,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/shirpur,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/shirpur,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/shindkheda,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/shindkheda,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/nashik,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/nashik,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/malegaon,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/malegaon,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/sinnar,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/sinnar,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/niphad,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/niphad,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/yeola,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/yeola,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/nandgaon,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/nandgaon,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/chandwad,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/chandwad,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/deola,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/deola,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/baglan,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/baglan,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/kalwan,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/kalwan,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/dindori,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/dindori,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/peth,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/peth,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/surgana,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/surgana,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/igatpuri,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/igatpuri,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/trimbakeshwar,en,Service_x_Location,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/trimbakeshwar,mr,Service_x_Location,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/pune,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/pune,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/haveli,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/haveli,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/maval,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/maval,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/mulshi,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/mulshi,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/shirur,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/shirur,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/baramati,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/baramati,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/daund,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/daund,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/indapur,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/indapur,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/bhor,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/bhor,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/velhe,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/velhe,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/purandar,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/purandar,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/khed,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/khed,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/junnar,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/junnar,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/ambegaon,en,Service_x_Location,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/ambegaon,mr,Service_x_Location,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/nandurbar,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/nandurbar,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/shahada,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/shahada,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/taloda,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/taloda,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/navapur,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/navapur,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/akkalkuwa,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/akkalkuwa,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/practice/legal-drafting/akrani,en,Service_x_Location,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/practice/legal-drafting/akrani,mr,Service_x_Location,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources,en,Legal_Resources_Hub,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources,mr,Legal_Resources_Hub,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/civil-disputes,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/civil-disputes,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/injunction,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/injunction,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/recovery-of-money,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/recovery-of-money,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/bail,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/bail,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/anticipatory-bail,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/anticipatory-bail,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/criminal-complaints,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/criminal-complaints,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/divorce,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/divorce,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/maintenance,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/maintenance,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/child-custody,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/child-custody,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/property-disputes,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/property-disputes,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/property-document-review,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/property-document-review,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/sale-deed,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/sale-deed,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/legal-notice,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/legal-notice,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/agreements,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/agreements,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/affidavits,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/affidavits,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/loan-documentation,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/loan-documentation,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/banking-disputes,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/banking-disputes,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/recovery-matters,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/recovery-matters,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/writ-petitions,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/writ-petitions,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/high-court-appeals-and-bail,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/high-court-appeals-and-bail,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/legal-opinion-and-case-assessment,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/legal-opinion-and-case-assessment,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/limitation-and-jurisdiction-assessment,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/limitation-and-jurisdiction-assessment,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/property-mutation-and-land-records,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/property-mutation-and-land-records,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/specific-performance,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/specific-performance,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/discharge-and-trial-process,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/discharge-and-trial-process,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/domestic-violence-protection,en,Legal_Topic_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/domestic-violence-protection,mr,Legal_Topic_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/property-disputes/pune,en,Topic_x_Location_Guide,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/property-disputes/pune,mr,Topic_x_Location_Guide,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/sale-deed/haveli,en,Topic_x_Location_Guide,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/sale-deed/haveli,mr,Topic_x_Location_Guide,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/civil-disputes/pune,en,Topic_x_Location_Guide,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/civil-disputes/pune,mr,Topic_x_Location_Guide,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/agreements/pune,en,Topic_x_Location_Guide,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/agreements/pune,mr,Topic_x_Location_Guide,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/divorce/pune,en,Topic_x_Location_Guide,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/divorce/pune,mr,Topic_x_Location_Guide,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/recovery-matters/baramati,en,Topic_x_Location_Guide,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/recovery-matters/baramati,mr,Topic_x_Location_Guide,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/property-disputes/nashik,en,Topic_x_Location_Guide,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/property-disputes/nashik,mr,Topic_x_Location_Guide,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/maintenance/nashik,en,Topic_x_Location_Guide,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/maintenance/nashik,mr,Topic_x_Location_Guide,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/bail/nashik,en,Topic_x_Location_Guide,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/bail/nashik,mr,Topic_x_Location_Guide,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/property-document-review/sinnar,en,Topic_x_Location_Guide,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/property-document-review/sinnar,mr,Topic_x_Location_Guide,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/legal-notice/malegaon,en,Topic_x_Location_Guide,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/legal-notice/malegaon,mr,Topic_x_Location_Guide,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/loan-documentation/niphad,en,Topic_x_Location_Guide,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/loan-documentation/niphad,mr,Topic_x_Location_Guide,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/property-disputes/dhule,en,Topic_x_Location_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/property-disputes/dhule,mr,Topic_x_Location_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/property-document-review/sakri,en,Topic_x_Location_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/property-document-review/sakri,mr,Topic_x_Location_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/anticipatory-bail/dhule,en,Topic_x_Location_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/anticipatory-bail/dhule,mr,Topic_x_Location_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/child-custody/shirpur,en,Topic_x_Location_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/child-custody/shirpur,mr,Topic_x_Location_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/criminal-complaints/nandurbar,en,Topic_x_Location_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/criminal-complaints/nandurbar,mr,Topic_x_Location_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/injunction/shahada,en,Topic_x_Location_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/injunction/shahada,mr,Topic_x_Location_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/property-mutation-and-land-records/dhule,en,Topic_x_Location_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/property-mutation-and-land-records/dhule,mr,Topic_x_Location_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/banking-disputes/dhule,en,Topic_x_Location_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/banking-disputes/dhule,mr,Topic_x_Location_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/divorce/dhule,en,Topic_x_Location_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/divorce/dhule,mr,Topic_x_Location_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/bail/nandurbar,en,Topic_x_Location_Guide,Adv. Chandan D. Shirsath,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/bail/nandurbar,mr,Topic_x_Location_Guide,अ‍ॅड. चंदन डी. शिरसाठ,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/property-mutation-and-land-records/nashik,en,Topic_x_Location_Guide,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/property-mutation-and-land-records/nashik,mr,Topic_x_Location_Guide,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/banking-disputes/nashik,en,Topic_x_Location_Guide,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/banking-disputes/nashik,mr,Topic_x_Location_Guide,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/anticipatory-bail/nashik,en,Topic_x_Location_Guide,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/anticipatory-bail/nashik,mr,Topic_x_Location_Guide,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/specific-performance/nashik,en,Topic_x_Location_Guide,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/specific-performance/nashik,mr,Topic_x_Location_Guide,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/domestic-violence-protection/nashik,en,Topic_x_Location_Guide,Adv. Himanshu Sonawane,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/domestic-violence-protection/nashik,mr,Topic_x_Location_Guide,अ‍ॅड. हिमांशू सोनवणे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/property-mutation-and-land-records/pune,en,Topic_x_Location_Guide,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/property-mutation-and-land-records/pune,mr,Topic_x_Location_Guide,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/banking-disputes/pune,en,Topic_x_Location_Guide,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/banking-disputes/pune,mr,Topic_x_Location_Guide,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/anticipatory-bail/pune,en,Topic_x_Location_Guide,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/anticipatory-bail/pune,mr,Topic_x_Location_Guide,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/specific-performance/pune,en,Topic_x_Location_Guide,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/specific-performance/pune,mr,Topic_x_Location_Guide,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified
+/legal-resources/domestic-violence-protection/pune,en,Topic_x_Location_Guide,Adv. Yugandhara Gadage,true,true,true,true,true,true,0,PASS,verified
+/mr/legal-resources/domestic-violence-protection/pune,mr,Topic_x_Location_Guide,अ‍ॅड. युगंधरा गाडगे,true,true,true,true,true,true,0,PASS,verified

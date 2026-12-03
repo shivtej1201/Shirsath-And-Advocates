@@ -3,6 +3,8 @@ import { ArrowRight } from 'lucide-react';
 import { SERVICE_MATRIX_UI } from '@/content/service-location/matrix-copy';
 import { getVerifiedAdvocatesForCoverage } from '@/lib/advocate-directory';
 import { getContactChannels } from '@/lib/contact-directory';
+import { getSourcesForTopicLocation } from '@/lib/content-sources';
+import { SITE_ENTITY } from '@/lib/site-entity';
 import {
   getLegalTopicsForPractice,
   getTopicLocationEntriesForLocation,
@@ -94,6 +96,11 @@ export function ServiceLocationMatrixPage({
               </h2>
               <p className="mt-2 font-sans text-xs leading-relaxed text-charcoal/85">
                 {entry.officeRelationNote}
+              </p>
+              <p className="mt-2 font-sans text-[11px] font-medium text-muted">
+                {isMr
+                  ? SITE_ENTITY.editorialGovernance.reviewLabelMr
+                  : SITE_ENTITY.editorialGovernance.reviewLabelEn}
               </p>
             </div>
 
@@ -408,6 +415,28 @@ export function ServiceLocationMatrixPage({
                 </div>
               );
             })()}
+
+            <div className="border-t border-charcoal/14 pt-6">
+              <h2 className="font-serif text-lg font-medium text-charcoal">
+                {isMr ? 'अधिकृत न्यायालय व कायदा पोर्टल' : 'Official Court & Statutory Portals'}
+              </h2>
+              <ul className="mt-3 space-y-1.5">
+                {getSourcesForTopicLocation(entry.districtSlug, entry.serviceSlug, locale)
+                  .slice(0, 4)
+                  .map((src) => (
+                    <li key={src.id}>
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[44px] items-center font-sans text-xs font-medium text-charcoal underline decoration-gold/70 underline-offset-4 hover:text-gold-accessible"
+                      >
+                        {src.publisher}
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </div>
 
             <div className="border-l-2 border-gold py-1 pl-4">
               <p className="font-sans text-xs leading-relaxed text-muted">

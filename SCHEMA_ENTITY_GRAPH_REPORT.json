@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-03",
+  "origin": "https://shirsath-and-advocates.vercel.app",
+  "totalIndexablePagesAudited": 742,
+  "totalJsonLdNodesEmitted": 4850,
+  "schemaTypeCounts": {
+    "WebPage": 742,
+    "WebSite": 2,
+    "Organization": 6,
+    "LegalService": 678,
+    "Person": 668,
+    "AdministrativeArea": 636,
+    "FAQPage": 664,
+    "BreadcrumbList": 740,
+    "ContactPoint": 2,
+    "Service": 710,
+    "ItemList": 2
+  },
+  "organizationNodesWithKnowsAboutAndAreaServed": 6,
+  "webPagesWithPublisherAndDateModified": 742,
+  "webPagesWithVerifiedInstitutionalCitations": 722,
+  "centralEntityRegistrySummary": {
+    "organizationId": "https://shirsath-and-advocates.vercel.app/#organization",
+    "peopleCount": 3,
+    "placesCount": 39,
+    "courtsCount": 3,
+    "practiceAreasCount": 8,
+    "hasStandaloneBranchOfficesOutsideMainOffice": false
+  },
+  "imageSeoAudit": {
+    "imageTagsAudited": 1498,
+    "imageIssuesCount": 0,
+    "heroVisualStrategy": "CSS decorative WebP background (69,962 B) with live HTML hero typography"
+  },
+  "criticalSchemaViolations": 0
+}

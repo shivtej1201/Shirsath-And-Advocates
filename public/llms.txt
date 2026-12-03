@@ -48,12 +48,31 @@
 - [07. Legal Drafting & Documentation](https://shirsath-and-advocates.vercel.app/practice/legal-drafting) | [कायदेशीर मसुदा लेखन व दस्तऐवज](https://shirsath-and-advocates.vercel.app/mr/practice/legal-drafting)
 - [08. Legal Consultation & Opinions](https://shirsath-and-advocates.vercel.app/practice/legal-consultation) | [कायदेशीर सल्ला व विधी अभिप्राय](https://shirsath-and-advocates.vercel.app/mr/practice/legal-consultation)
 
-## Covered Districts
+## Covered Districts (4 Districts · 39 Locations · Tiered Regional Practice Scope)
 
-- [Dhule District (4 locations)](https://shirsath-and-advocates.vercel.app/areas-served/dhule) | [धुळे जिल्हा](https://shirsath-and-advocates.vercel.app/mr/areas-served/dhule)
-- [Nandurbar District (6 locations)](https://shirsath-and-advocates.vercel.app/areas-served/nandurbar) | [नंदुरबार जिल्हा](https://shirsath-and-advocates.vercel.app/mr/areas-served/nandurbar)
-- [Nashik District (15 locations)](https://shirsath-and-advocates.vercel.app/areas-served/nashik) | [नाशिक जिल्हा](https://shirsath-and-advocates.vercel.app/mr/areas-served/nashik)
-- [Pune District (14 locations)](https://shirsath-and-advocates.vercel.app/areas-served/pune) | [पुणे जिल्हा](https://shirsath-and-advocates.vercel.app/mr/areas-served/pune)
+- **Tier 1 (Core Khandesh Presence):**
+  - [Dhule District (4 locations: Dhule, Sakri, Shirpur, Shindkheda)](https://shirsath-and-advocates.vercel.app/areas-served/dhule) | [धुळे जिल्हा](https://shirsath-and-advocates.vercel.app/mr/areas-served/dhule)
+  - [Nandurbar District (6 locations: Nandurbar, Shahada, Taloda, Navapur, Akkalkuwa, Akrani)](https://shirsath-and-advocates.vercel.app/areas-served/nandurbar) | [नंदुरबार जिल्हा](https://shirsath-and-advocates.vercel.app/mr/areas-served/nandurbar)
+- **Tier 2 (Nashik Coverage):**
+  - [Nashik District (15 locations)](https://shirsath-and-advocates.vercel.app/areas-served/nashik) | [नाशिक जिल्हा](https://shirsath-and-advocates.vercel.app/mr/areas-served/nashik)
+- **Tier 3 (Pune Coverage):**
+  - [Pune District (14 locations)](https://shirsath-and-advocates.vercel.app/areas-served/pune) | [पुणे जिल्हा](https://shirsath-and-advocates.vercel.app/mr/areas-served/pune)
+
+## Representative Legal Knowledge Resources (26 Bilingual Guides + 32 Selective City Guides)
+
+- [Bail & Custody Considerations](https://shirsath-and-advocates.vercel.app/legal-resources/bail) | [अटकपूर्व जामीन (Anticipatory Bail)](https://shirsath-and-advocates.vercel.app/legal-resources/anticipatory-bail)
+- [Civil Injunctions](https://shirsath-and-advocates.vercel.app/legal-resources/injunction) | [Specific Performance](https://shirsath-and-advocates.vercel.app/legal-resources/specific-performance)
+- [Property Disputes](https://shirsath-and-advocates.vercel.app/legal-resources/property-disputes) | [Property Mutation & 7/12 Land Records](https://shirsath-and-advocates.vercel.app/legal-resources/property-mutation-and-land-records)
+- [Divorce & Matrimonial Proceedings](https://shirsath-and-advocates.vercel.app/legal-resources/divorce) | [Domestic Violence Protection](https://shirsath-and-advocates.vercel.app/legal-resources/domestic-violence-protection)
+- [Writ Petitions (Bombay High Court, Bench at Aurangabad)](https://shirsath-and-advocates.vercel.app/legal-resources/writ-petitions) | [High Court Appeals & Bail](https://shirsath-and-advocates.vercel.app/legal-resources/high-court-appeals-and-bail)
+- [Banking & Section 138 NI Act Disputes](https://shirsath-and-advocates.vercel.app/legal-resources/banking-disputes) | [Legal Notice Drafting](https://shirsath-and-advocates.vercel.app/legal-resources/legal-notice)
+
+## Authoritative External Sources & Accuracy Metadata
+
+- **Judicial Portals:** [Bombay High Court](https://bombayhighcourt.nic.in) · [eCourts Services](https://services.ecourts.gov.in) · [Dhule](https://dhule.dcourts.gov.in) · [Nandurbar](https://nandurbar.dcourts.gov.in) · [Nashik](https://nashik.dcourts.gov.in) · [Pune](https://pune.dcourts.gov.in)
+- **Statutory & Revenue Sources:** [India Code](https://www.indiacode.nic.in) · [MahaBhulekh 7/12](https://bhulekh.mahabhumi.gov.in) · [Government of Maharashtra](https://www.maharashtra.gov.in) · [MSLSA](https://legalservices.maharashtra.gov.in) · [NALSA](https://nalsa.gov.in) · [Bar Council of India](https://www.barcouncilofindia.org) · [Bar Council of Maharashtra & Goa](https://barcouncilmahgoa.org)
+- **Last Verified / Editorial Review Date:** `2026-12-03` (`Editorial & Factual Review: December 2026`)
+- **Contact & Office Correspondence:** [Contact Page](https://shirsath-and-advocates.vercel.app/contact) · `+91 7887512383` · Pimpalner, Tal. Sakri, Dist. Dhule 424306, Maharashtra, India
 
 ## Extended Discovery & Sitemap
 

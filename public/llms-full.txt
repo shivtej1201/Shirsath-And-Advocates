@@ -16,7 +16,7 @@
   - Scheduled office hours: `08:00 AM – 7:00 PM, All days` (`सकाळी ०८:०० ते सायंकाळी ०७:००, सर्व दिवस`)
   - Consultation model: Prior appointment and formal document review; enquiries do not imply immediate personal response or urgency guarantees.
 - **Working Languages:** English, Hindi, and Marathi (website published in English and Marathi with `en-IN` and `mr-IN` reciprocal hreflang).
-- **Editorial Review Date:** December 2026 (`2026-12-01`)
+- **Editorial Review Date:** December 2026 (Last verified `2026-12-03`)
 - **Regulatory & Compliance Posture (Bar Council of India Rule 36):**
   - Strictly factual and informational; no solicitation, advertisement, client testimonials, ratings, awards, fee-discount promotions, or outcome guarantees.
   - Viewing site pages or submitting an enquiry does not create an advocate-client relationship.
@@ -122,7 +122,9 @@ In addition, each of the 39 mapped locations has dedicated Service × Location p
 - District & Sessions Court, Pune: https://pune.dcourts.gov.in
 - India Code (Central & State Statutory Acts): https://www.indiacode.nic.in
 - MahaBhulekh (Maharashtra 7/12 & Property Records): https://bhulekh.mahabhumi.gov.in
+- Government of Maharashtra Portal: https://www.maharashtra.gov.in
 - Maharashtra State Legal Services Authority: https://legalservices.maharashtra.gov.in
+- National Legal Services Authority (NALSA): https://nalsa.gov.in
 - Bar Council of India: https://www.barcouncilofindia.org
 - Bar Council of Maharashtra and Goa: https://barcouncilmahgoa.org
 

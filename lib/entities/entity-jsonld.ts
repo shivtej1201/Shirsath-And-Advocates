@@ -6,6 +6,12 @@ import {
   type PracticeSlug,
 } from '@/lib/constants';
 import { OFFICE_CONFIG } from '@/lib/office';
+import {
+  getSourcesForCoreScope,
+  getSourcesForDistrict,
+  getSourcesForTopicLocation,
+} from '@/lib/content-sources';
+import { getSourcesForLegalTopic } from '@/lib/seo/legal-source-registry';
 import { SITE_ENTITY } from '@/lib/site-entity';
 import type { ResolvedDistrict, ServiceLocation } from '@/lib/location-directory';
 import type { PracticeLocationEntry } from '@/lib/practice-directory';
@@ -198,6 +204,28 @@ export function buildTeamEntities(locale: Locale, model = buildCanonicalEntityMo
   return model.team.map((member) => buildPersonNode(member, model));
 }
 
+export function buildHighCourtAreaRef(
+  model: CanonicalEntityModel,
+  locale: Locale
+): Record<string, unknown> {
+  return {
+    '@type': 'AdministrativeArea',
+    '@id': `${model.origin}/#place-aurangabad-high-court`,
+    name:
+      locale === 'mr'
+        ? 'मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठ (छत्रपती संभाजीनगर), महाराष्ट्र'
+        : 'Bombay High Court, Bench at Aurangabad (Chhatrapati Sambhajinagar), Maharashtra',
+    containedInPlace: {
+      '@type': 'State',
+      name: locale === 'mr' ? SITE_CONFIG.regionMr : SITE_CONFIG.region,
+      containedInPlace: {
+        '@type': 'Country',
+        name: SITE_CONFIG.country,
+      },
+    },
+  };
+}
+
 export function buildOrganizationEntity(
   locale: Locale,
   model = buildCanonicalEntityModel(locale)
@@ -209,6 +237,8 @@ export function buildOrganizationEntity(
     url: member.url,
   }));
 
+  const highCourtArea = buildHighCourtAreaRef(model, locale);
+
   const organization: Record<string, unknown> = {
     '@context': SCHEMA_CONTEXT,
     '@type': 'Organization',
@@ -218,6 +248,11 @@ export function buildOrganizationEntity(
     description: model.organization.description,
     url: model.organization.url,
     logo: model.organization.logo,
+    knowsAbout: model.practiceAreas.map((area) => area.title),
+    areaServed: [
+      ...model.verifiedLocations.map((loc) => buildAreaServedRef(loc, locale)),
+      highCourtArea,
+    ],
     address: buildPostalAddress(model),
     openingHoursSpecification: [VERIFIED_OFFICE_HOURS_SPEC],
     ...(model.team.find((m) => m.isPrincipal)
@@ -294,22 +329,7 @@ export function buildLegalServiceEntity(
     legalService.telephone = model.contact.telephone;
   }
 
-  const highCourtArea = {
-    '@type': 'AdministrativeArea',
-    '@id': `${model.origin}/#place-aurangabad-high-court`,
-    name:
-      locale === 'mr'
-        ? 'उच्च न्यायालय, औरंगाबाद (छत्रपती संभाजीनगर), महाराष्ट्र'
-        : 'High Court at Aurangabad (Chhatrapati Sambhajinagar), Maharashtra',
-    containedInPlace: {
-      '@type': 'State',
-      name: locale === 'mr' ? SITE_CONFIG.regionMr : SITE_CONFIG.region,
-      containedInPlace: {
-        '@type': 'Country',
-        name: SITE_CONFIG.country,
-      },
-    },
-  };
+  const highCourtArea = buildHighCourtAreaRef(model, locale);
 
   if (model.verifiedLocations.length > 0) {
     legalService.areaServed = [
@@ -393,6 +413,12 @@ export function buildWebPageEntity(
     description,
     inLanguage: LOCALE_HTML_LANG[locale],
     datePublished: SITE_ENTITY.editorialGovernance.lastReviewedIso,
+    dateModified: '2026-12-03',
+    publisher: {
+      '@type': 'Organization',
+      '@id': model.organization.id,
+      name: model.organization.name,
+    },
     isPartOf: {
       '@id': model.website.id,
     },
@@ -441,22 +467,7 @@ export function buildServiceEntity(params: {
   };
 
   if (isHighCourt) {
-    service.areaServed = {
-      '@type': 'AdministrativeArea',
-      '@id': `${model.origin}/#place-aurangabad-high-court`,
-      name:
-        locale === 'mr'
-          ? 'मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठ (छत्रपती संभाजीनगर), महाराष्ट्र'
-          : 'Bombay High Court, Bench at Aurangabad (Chhatrapati Sambhajinagar), Maharashtra',
-      containedInPlace: {
-        '@type': 'State',
-        name: locale === 'mr' ? SITE_CONFIG.regionMr : SITE_CONFIG.region,
-        containedInPlace: {
-          '@type': 'Country',
-          name: SITE_CONFIG.country,
-        },
-      },
-    };
+    service.areaServed = buildHighCourtAreaRef(model, locale);
     service.employee = [
       {
         '@type': 'Person',
@@ -691,6 +702,7 @@ export function buildAreasServedDistrictEntityGraph(params: {
         aboutId: verifiedDistrict.id,
         mainEntityId: districtLegalServiceId,
         hasBreadcrumb: true,
+        citations: getSourcesForDistrict(district.slug, locale).map((s) => s.url),
       },
       model
     ),
@@ -756,6 +768,11 @@ export function buildPracticeLocationEntityGraph(params: {
         aboutIds: [verifiedPlace.id, model.organization.id],
         mainEntityId: serviceId,
         hasBreadcrumb: true,
+        citations: getSourcesForTopicLocation(
+          entry.district.slug,
+          entry.practiceAreaSlug,
+          locale
+        ).map((s) => s.url),
       },
       model
     ),
@@ -903,6 +920,7 @@ export function buildServiceLocationEntityGraph(params: {
         aboutId: placeNodeId,
         mainEntityId: legalServiceId,
         hasBreadcrumb: true,
+        citations: getSourcesForDistrict(location.districtId, locale).map((s) => s.url),
       },
       model
     ),
@@ -1067,6 +1085,11 @@ export function buildServiceLocationMatrixEntityGraph(params: {
         aboutIds: [serviceId, placeNodeId],
         mainEntityId: serviceId,
         hasBreadcrumb: true,
+        citations: getSourcesForTopicLocation(
+          entry.districtSlug,
+          entry.serviceSlug,
+          locale
+        ).map((s) => s.url),
       },
       model
     ),
@@ -1123,6 +1146,7 @@ export function buildLegalResourcesHubEntityGraph(params: {
         aboutId: model.organization.id,
         mainEntityId: itemListId,
         hasBreadcrumb: true,
+        citations: getSourcesForCoreScope('legal-resources', locale).map((s) => s.url),
       },
       model
     ),
@@ -1252,6 +1276,11 @@ export function buildLegalTopicEntityGraph(params: {
         aboutIds: [serviceId, model.organization.id],
         mainEntityId: serviceId,
         hasBreadcrumb: true,
+        citations: getSourcesForLegalTopic({
+          topicSlug: entry.slug,
+          practiceSlug: entry.practiceSlug,
+          locale,
+        }).map((s) => s.url),
       },
       model
     ),
@@ -1408,6 +1437,11 @@ export function buildTopicLocationEntityGraph(params: {
         aboutIds: [serviceId, placeNodeId],
         mainEntityId: serviceId,
         hasBreadcrumb: true,
+        citations: getSourcesForTopicLocation(
+          entry.districtSlug,
+          entry.practiceSlug,
+          locale
+        ).map((s) => s.url),
       },
       model
     ),

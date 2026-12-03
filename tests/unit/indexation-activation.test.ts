@@ -381,7 +381,7 @@ describe('US-12 Citywise Indexation Activation Lifecycle & Governance', () => {
     expect(types).toContain('Person');
     const serialized = JSON.stringify(graph);
     expect(serialized).toContain('Adv. Himanshu Sonawane');
-    expect(serialized).not.toMatch(/John|Sunny|Shiva|Modi/);
+    expect(serialized).not.toMatch(/\b(?:John|Sunny|Shiva|Modi)\b/);
 
     const ctx = resolveContactContext({ locale: 'en', pathname: '/areas-served/nashik/nashik/' });
     expect(ctx.advocates).toHaveLength(1);

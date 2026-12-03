@@ -10,7 +10,7 @@ import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { AuthoritativeSources } from '@/components/seo/EntitySummaryAndSources';
 import { LocationBreadcrumb } from '@/components/seo/LocationBreadcrumb';
-import { getSourcesForPractice } from '@/lib/content-sources';
+import { getSourcesForLegalTopic } from '@/lib/seo/legal-source-registry';
 import {
   LocationJsonLd,
   buildLegalTopicJsonLd,
@@ -213,7 +213,11 @@ export function LegalTopicPage({
 
             <AuthoritativeSources
               locale={locale}
-              sources={getSourcesForPractice(entry.practiceSlug, locale)}
+              sources={getSourcesForLegalTopic({
+                topicSlug: entry.slug,
+                practiceSlug: entry.practiceSlug,
+                locale,
+              })}
             />
           </div>
 

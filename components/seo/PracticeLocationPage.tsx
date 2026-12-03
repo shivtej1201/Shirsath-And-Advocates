@@ -3,11 +3,14 @@ import { ArrowRight } from 'lucide-react';
 import type { SiteContent } from '@/lib/types';
 import type { PracticeLocationEntry, PracticeLocationPendingUi } from '@/lib/practice-directory';
 import { getContactChannels } from '@/lib/contact-directory';
+import { getSourcesForTopicLocation } from '@/lib/content-sources';
+import { getLegalTopicsForPractice } from '@/lib/legal-topics';
 import { localizedPath } from '@/lib/utils';
 import { LinkButton } from '@/components/common/Button';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { AdvocateCoverageCard } from '@/components/advocate/AdvocateCoverageCard';
+import { AuthoritativeSources } from '@/components/seo/EntitySummaryAndSources';
 import { LocationBreadcrumb } from '@/components/seo/LocationBreadcrumb';
 import { LocationJsonLd, buildPracticeLocationJsonLd } from '@/components/seo/LocationJsonLd';
 
@@ -101,6 +104,12 @@ export function PracticeLocationPage({
   }
 
   const { copy } = entry;
+  const relatedLegalTopics = getLegalTopicsForPractice(locale, entry.practiceAreaSlug).slice(0, 4);
+  const districtPracticeSources = getSourcesForTopicLocation(
+    entry.district.slug,
+    entry.practiceAreaSlug,
+    locale
+  );
 
   return (
     <>
@@ -203,6 +212,35 @@ export function PracticeLocationPage({
                 </Link>
               </div>
             </article>
+
+            {relatedLegalTopics.length > 0 ? (
+              <article className="border-t border-charcoal/14 pt-8">
+                <h2 className="font-serif text-2xl font-medium text-charcoal">
+                  {locale === 'mr'
+                    ? `${entry.practiceAreaTitle} — संबंधित विधी माहिती विषय`
+                    : `Related Legal Resources for ${entry.practiceAreaTitle}`}
+                </h2>
+                <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
+                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {relatedLegalTopics.map((topic) => (
+                    <li key={topic.slug}>
+                      <Link
+                        href={topic.href}
+                        className="group flex min-h-[44px] items-center justify-between gap-2 border border-charcoal/14 bg-ivory/40 px-4 py-3 font-sans text-sm font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                      >
+                        <span>{topic.title}</span>
+                        <ArrowRight
+                          aria-hidden="true"
+                          className="h-4 w-4 shrink-0 text-gold-accessible transition-transform group-hover:translate-x-0.5"
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ) : null}
+
+            <AuthoritativeSources locale={locale} sources={districtPracticeSources} />
 
             <article className="border-t border-charcoal/14 pt-8">
               <h2 className="font-serif text-2xl font-medium text-charcoal">

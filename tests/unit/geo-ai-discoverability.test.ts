@@ -116,7 +116,21 @@ describe('SEO + GEO + AI-Agent Discoverability Quality Gates', () => {
     expect(Array.isArray(config.rules)).toBe(true);
     const rules = Array.isArray(config.rules) ? config.rules : [config.rules];
     const agents = rules.map((r) => r.userAgent);
-    for (const bot of ['*', 'Googlebot', 'Bingbot', 'OAI-SearchBot', 'GPTBot', 'PerplexityBot', 'ClaudeBot']) {
+    for (const bot of [
+      '*',
+      'Googlebot',
+      'Bingbot',
+      'OAI-SearchBot',
+      'ChatGPT-User',
+      'PerplexityBot',
+      'Perplexity-User',
+      'Applebot',
+      'GPTBot',
+      'Google-Extended',
+      'ClaudeBot',
+      'Claude-Web',
+      'Applebot-Extended',
+    ]) {
       expect(agents).toContain(bot);
     }
     for (const rule of rules) {
@@ -206,16 +220,16 @@ describe('SEO + GEO + AI-Agent Discoverability Quality Gates', () => {
       expect(cov?.advocateId).toBe(expectedAdv.advocateId);
     }
 
-    // Verify all 106 EN + 106 MR benchmark queries resolve cleanly against canonical sitemap & advocate mapping
-    expect(benchmarkData.queries).toHaveLength(212);
+    // Verify all 130 EN + 130 MR benchmark queries resolve cleanly against canonical sitemap & advocate mapping
+    expect(benchmarkData.queries).toHaveLength(260);
     const enQueries = benchmarkData.queries.filter((q) => q.locale === 'en');
     const mrQueries = benchmarkData.queries.filter((q) => q.locale === 'mr');
-    expect(enQueries).toHaveLength(106);
-    expect(mrQueries).toHaveLength(106);
+    expect(enQueries).toHaveLength(130);
+    expect(mrQueries).toHaveLength(130);
 
     const sitemapPaths = new Set(sitemap().map((e) => new URL(e.url).pathname));
     const uniqueQueries = new Set(benchmarkData.queries.map((q) => `${q.locale}:${q.query}`));
-    expect(uniqueQueries.size).toBe(212);
+    expect(uniqueQueries.size).toBe(260);
 
     for (const q of benchmarkData.queries) {
       expect(sitemapPaths.has(q.expectedPath), `${q.id} expectedPath "${q.expectedPath}" missing from sitemap`).toBe(true);

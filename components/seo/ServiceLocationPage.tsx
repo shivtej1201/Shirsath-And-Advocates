@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getVerifiedAdvocatesForCoverage } from '@/lib/advocate-directory';
 import { getContactChannels } from '@/lib/contact-directory';
+import { getSourcesForDistrict } from '@/lib/content-sources';
 import { SITE_CONFIG, isDistrictMatrixPracticeSlug, type Locale } from '@/lib/constants';
 import type { ServiceLocation, ServiceLocationUiCopy } from '@/lib/location-directory';
 import { getPracticeLocationLinksForDistrict } from '@/lib/practice-directory';
@@ -16,6 +17,7 @@ import { AdvocateCoverageCard } from '@/components/advocate/AdvocateCoverageCard
 import { LinkButton } from '@/components/common/Button';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
+import { AuthoritativeSources } from '@/components/seo/EntitySummaryAndSources';
 import { LocationBreadcrumb } from '@/components/seo/LocationBreadcrumb';
 import {
   LocationJsonLd,
@@ -326,6 +328,11 @@ export function ServiceLocationPage({
                 </div>
               </article>
             ) : null}
+
+            <AuthoritativeSources
+              locale={locale}
+              sources={getSourcesForDistrict(location.districtId, locale)}
+            />
 
             <article className="border-t border-charcoal/14 pt-8">
               <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
