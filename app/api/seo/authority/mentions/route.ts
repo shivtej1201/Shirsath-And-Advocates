@@ -24,6 +24,7 @@ const MentionOrBacklinkSchema = z.discriminatedUnion('kind', [
     sourceUrl: z.string().trim().min(8).max(500),
     targetPath: z.string().trim().min(1).max(300),
     anchorTextRaw: z.string().trim().max(300),
+    linkStatus: z.enum(['active', 'lost', 'broken']).optional(),
   }),
 ]);
 
@@ -117,6 +118,7 @@ export async function POST(request: Request) {
         snippet_sanitized: res.mention.snippetSanitized,
         mention_type: res.mention.mentionType,
         sentiment_or_accuracy: res.mention.sentimentOrAccuracy,
+        verification_status: res.mention.verificationStatus,
         observed_at: res.mention.observedAt,
       },
       { onConflict: 'source_url' }
@@ -148,9 +150,12 @@ export async function POST(request: Request) {
       target_path: linkRes.assessment.targetPath,
       source_domain: linkRes.assessment.sourceDomain,
       anchor_text_sanitized: linkRes.assessment.anchorTextSanitized,
+      backlink_category: linkRes.assessment.category,
+      link_status: linkRes.assessment.linkStatus,
       quality_tier: linkRes.assessment.qualityTier,
       risk_flags: linkRes.assessment.riskFlags,
       first_seen_at: new Date().toISOString().slice(0, 10),
+      last_verified_at: linkRes.assessment.lastVerifiedAt,
     },
     { onConflict: 'source_url,target_path' }
   );
@@ -160,7 +165,10 @@ export async function POST(request: Request) {
     action: 'BACKLINK_QUALITY_ASSESSED',
     resourceType: 'seo_backlinks',
     resourceId: linkRes.assessment.sourceDomain,
-    metadata: { qualityTier: linkRes.assessment.qualityTier },
+    metadata: {
+      qualityTier: linkRes.assessment.qualityTier,
+      category: linkRes.assessment.category,
+    },
     requestId: auth.requestId,
   });
 

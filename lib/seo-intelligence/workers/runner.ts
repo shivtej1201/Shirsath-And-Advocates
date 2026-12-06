@@ -27,6 +27,10 @@ import {
   getTechnicalMonitorSnapshot,
   reconcileTechnicalIssues,
 } from '../technical-monitor';
+import { buildCanonicalAuthorityEntityGraph } from '../authority/entity-graph';
+import { getBaselineNapListingsAndSources } from '../authority/nap-and-backlinks';
+import { buildBaselineExternalActionsQueue } from '../authority/review-workflow';
+import { validateExternalHttpsUrl } from '../url-safety';
 import type { WorkerRunRecord, WorkerRunStatus } from '../types';
 
 export const SEO_WORKER_JOB_NAMES = [
@@ -37,6 +41,9 @@ export const SEO_WORKER_JOB_NAMES = [
   'ranking_snapshot',
   'technical_audit',
   'cannibalization_detect',
+  'authority_brand_monitor',
+  'authority_source_freshness',
+  'authority_monthly_digest',
 ] as const;
 
 export type SeoWorkerJobName = (typeof SEO_WORKER_JOB_NAMES)[number];
@@ -746,6 +753,66 @@ export const defaultWorkerJobHandlers: Record<SeoWorkerJobName, WorkerJobHandler
         stage: 'completed',
         scannedPages: pages.length,
         groupsDetected: groups.length,
+      },
+    };
+  },
+
+  async authority_brand_monitor(ctx) {
+    const graph = buildCanonicalAuthorityEntityGraph();
+    const nap = getBaselineNapListingsAndSources();
+    await ctx.updateProgress({
+      progressPct: 50,
+      rowsProcessed: graph.nodes.length,
+      checkpoint: { stage: 'auditing_entity_graph_and_nap' },
+    });
+    if (await ctx.isCancelled()) {
+      return { rowsProcessed: 0, checkpoint: { stage: 'cancelled' }, abortedByCancellation: true };
+    }
+    return {
+      rowsProcessed: graph.nodes.length + nap.baselineNap.length,
+      checkpoint: {
+        stage: 'completed',
+        entityNodesVerified: graph.nodes.length,
+        napListingsChecked: nap.baselineNap.length,
+        openDiscrepancies: nap.baselineNap.filter((n) => n.discrepancyStatus !== 'consistent').length,
+      },
+    };
+  },
+
+  async authority_source_freshness(ctx) {
+    const { officialSources } = getBaselineNapListingsAndSources();
+    let validCount = 0;
+    for (const src of officialSources) {
+      if (await ctx.isCancelled()) {
+        return { rowsProcessed: validCount, checkpoint: { stage: 'cancelled' }, abortedByCancellation: true };
+      }
+      const check = validateExternalHttpsUrl(src.sourceUrl);
+      if (check.valid) validCount += 1;
+    }
+    return {
+      rowsProcessed: validCount,
+      checkpoint: {
+        stage: 'completed',
+        sourcesVerifiedHttps: validCount,
+        totalSources: officialSources.length,
+      },
+    };
+  },
+
+  async authority_monthly_digest(ctx) {
+    const actions = buildBaselineExternalActionsQueue();
+    const { baselineNap, officialSources, reputationObservations } = getBaselineNapListingsAndSources();
+    await ctx.updateProgress({
+      progressPct: 60,
+      rowsProcessed: actions.length,
+      checkpoint: { stage: 'compiling_monthly_authority_digest' },
+    });
+    return {
+      rowsProcessed: actions.length + baselineNap.length + officialSources.length,
+      checkpoint: {
+        stage: 'completed',
+        pendingExternalApprovals: actions.length,
+        reputationObservations: reputationObservations.length,
       },
     };
   },

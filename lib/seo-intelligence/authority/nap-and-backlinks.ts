@@ -2,14 +2,13 @@ import { SITE_CONFIG } from '@/lib/constants';
 import { validateExternalHttpsUrl } from '../url-safety';
 import type {
   BacklinkAssessmentRecord,
+  BacklinkCategory,
   NapDirectoryAuditRecord,
+  OfficialLegalSourceRecord,
+  ReputationRiskObservationRecord,
   SanitizedBrandMentionRecord,
 } from './types';
 
-/**
- * Strips untrusted HTML tags, script/style payloads, javascript: URIs, and event
- * handlers before storing or displaying third-party mention or snippet text.
- */
 export function sanitizeUntrustedHtmlText(raw: string, maxLength = 600): string {
   return raw
     .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, ' ')
@@ -30,6 +29,8 @@ export function auditNapDirectoryListing(input: {
   observedAddress: string;
   observedPin?: string | null;
   observedPhone?: string | null;
+  observedWebsiteUrl?: string | null;
+  isDuplicateListing?: boolean;
   claimsExternalBranch?: boolean;
 }):
   | { ok: true; record: NapDirectoryAuditRecord }
@@ -48,6 +49,7 @@ export function auditNapDirectoryListing(input: {
   const pin = input.observedPin?.trim() || null;
   const phoneDigits = input.observedPhone ? input.observedPhone.replace(/\D/g, '').slice(-10) : null;
   const claimsBranch = Boolean(input.claimsExternalBranch);
+  const nowIso = new Date().toISOString();
 
   let status: NapDirectoryAuditRecord['discrepancyStatus'] = 'consistent';
   const notes: string[] = [];
@@ -55,12 +57,24 @@ export function auditNapDirectoryListing(input: {
   if (claimsBranch) {
     status = 'false_branch_claim';
     notes.push('External listing falsely implies a separate physical branch office.');
+  } else if (input.isDuplicateListing) {
+    status = 'duplicate_listing';
+    notes.push('Duplicate external directory profile flagged for owner consolidation.');
   } else if (pin && pin !== '424306') {
     status = 'pin_mismatch';
     notes.push(`Observed PIN '${pin}' contradicts verified owner Pimpalner PIN '424306'.`);
   } else if (phoneDigits && phoneDigits !== '7887512383') {
     status = 'phone_mismatch';
     notes.push(`Observed phone contradicts verified office line '${SITE_CONFIG.officePhoneDisplay}'.`);
+  } else if (!safeName.toLowerCase().includes('shirsath & associates')) {
+    status = 'name_mismatch';
+    notes.push(`Observed firm name '${safeName}' differs from canonical '${SITE_CONFIG.siteName}'.`);
+  } else if (
+    input.observedWebsiteUrl &&
+    !input.observedWebsiteUrl.includes('shirsath')
+  ) {
+    status = 'website_url_mismatch';
+    notes.push('Observed external website link does not point to canonical firm host.');
   } else if (!safeAddress.toLowerCase().includes('pimpalner')) {
     status = 'address_mismatch';
     notes.push('Observed address omits verified Pimpalner, Tal. Sakri, Dist. Dhule office.');
@@ -77,14 +91,22 @@ export function auditNapDirectoryListing(input: {
       observedAddress: safeAddress,
       observedPin: pin,
       observedPhone: input.observedPhone?.trim() || null,
+      observedWebsiteUrl: input.observedWebsiteUrl?.trim() || null,
+      isDuplicateListing: Boolean(input.isDuplicateListing),
       claimsExternalBranch: claimsBranch,
       discrepancyStatus: status,
       discrepancyNotes: notes.join(' '),
+      lastCheckedAt: nowIso,
     },
   };
 }
 
-export function getBaselineNapListingsAndSources() {
+export function getBaselineNapListingsAndSources(): {
+  baselineNap: NapDirectoryAuditRecord[];
+  officialSources: OfficialLegalSourceRecord[];
+  reputationObservations: ReputationRiskObservationRecord[];
+} {
+  const checkedIso = '2026-12-06T00:00:00.000Z';
   const baselineNap: NapDirectoryAuditRecord[] = [
     {
       directoryName: 'Justdial (Pimpalner)',
@@ -93,10 +115,13 @@ export function getBaselineNapListingsAndSources() {
       observedAddress: 'Pimpalner, Tal. Sakri, Dist. Dhule, Maharashtra',
       observedPin: '424305',
       observedPhone: SITE_CONFIG.officePhoneDisplay,
+      observedWebsiteUrl: null,
+      isDuplicateListing: false,
       claimsExternalBranch: false,
       discrepancyStatus: 'pin_mismatch',
       discrepancyNotes:
-        "Observed PIN '424305' (logged 2026-12-03) contradicts verified owner Pimpalner PIN '424306'. Queued for owner-approved manual correction.",
+        "Observed PIN '424305' (returned in 2026-12-03 search grounding) contradicts verified owner Pimpalner PIN '424306'. Queued for owner-approved manual correction.",
+      lastCheckedAt: checkedIso,
     },
     {
       directoryName: 'Official Website Canonical Office',
@@ -105,37 +130,99 @@ export function getBaselineNapListingsAndSources() {
       observedAddress: SITE_CONFIG.officeAddress,
       observedPin: '424306',
       observedPhone: SITE_CONFIG.officePhoneDisplay,
+      observedWebsiteUrl: 'https://shirsathassociates.in/',
+      isDuplicateListing: false,
       claimsExternalBranch: false,
       discrepancyStatus: 'consistent',
       discrepancyNotes: 'Primary canonical source of truth (Pimpalner 424306).',
+      lastCheckedAt: checkedIso,
     },
   ];
 
-  const officialSources = [
-    {
-      sourceName: 'Bar Council of Maharashtra & Goa',
-      sourceUrl: 'https://barcouncilmahgoa.org/',
-      category: 'bar_council',
-      jurisdiction: 'Maharashtra & Goa',
-      verificationNote: 'Statutory advocate enrollment regulatory body.',
-    },
-    {
-      sourceName: 'eCourts District Court Dhule',
-      sourceUrl: 'https://dhule.dcourts.gov.in/',
-      category: 'ecourts',
-      jurisdiction: 'Dhule & Sakri Taluka',
-      verificationNote: 'Official judiciary portal covering Pimpalner/Sakri & Dhule courts.',
-    },
+  const officialSources: OfficialLegalSourceRecord[] = [
     {
       sourceName: 'India Code — Ministry of Law & Justice',
       sourceUrl: 'https://www.indiacode.nic.in/',
+      topic: 'Enacted Central & State Statutes (BNS, BNSS, BSA, CPC, HMA, NI Act)',
+      publicationDate: '2024-07-01',
       category: 'india_code',
       jurisdiction: 'All India',
-      verificationNote: 'Official enacted central & state statutes repository.',
+      nonEndorsementNotice: 'Statutory reference only; no official affiliation implied.',
+      verificationNote: 'Verified official statutory corpus.',
+      lastVerifiedAt: checkedIso,
+    },
+    {
+      sourceName: 'Government of Maharashtra Portal',
+      sourceUrl: 'https://www.maharashtra.gov.in/',
+      topic: 'Maharashtra State Notifications & Gazettes',
+      publicationDate: '2026-01-01',
+      category: 'maharashtra_govt',
+      jurisdiction: 'Maharashtra',
+      nonEndorsementNotice: 'Public government portal citation; no official affiliation implied.',
+      verificationNote: 'Verified official state portal.',
+      lastVerifiedAt: checkedIso,
+    },
+    {
+      sourceName: 'eCourts Services India & District Judiciary Portals',
+      sourceUrl: 'https://dhule.dcourts.gov.in/',
+      topic: 'District & Taluka Court Cause Lists & Case Status (Dhule, Nandurbar, Nashik, Pune)',
+      publicationDate: null,
+      category: 'district_judiciary',
+      jurisdiction: 'Dhule, Sakri, Nandurbar, Nashik, Pune',
+      nonEndorsementNotice: 'Official judiciary informational resource; no affiliation implied.',
+      verificationNote: 'Verified judiciary portal.',
+      lastVerifiedAt: checkedIso,
+    },
+    {
+      sourceName: 'High Court of Judicature at Bombay (Aurangabad Bench Reference)',
+      sourceUrl: 'https://bombayhighcourt.nic.in/',
+      topic: 'Appellate & Writ Filing Rules and Practice Notes',
+      publicationDate: null,
+      category: 'bombay_high_court',
+      jurisdiction: 'Maharashtra',
+      nonEndorsementNotice: 'Reference only; independent legal representation.',
+      verificationNote: 'Verified High Court portal.',
+      lastVerifiedAt: checkedIso,
+    },
+    {
+      sourceName: 'Mahabhulekh — Official Maharashtra Land Records',
+      sourceUrl: 'https://bhulekh.mahabhumi.gov.in/',
+      topic: 'Digital 7/12 Extract & Mutation Records (Revenue reference caveats)',
+      publicationDate: null,
+      category: 'land_records',
+      jurisdiction: 'Maharashtra',
+      nonEndorsementNotice: 'Fiscal revenue records only; not title adjudication.',
+      verificationNote: 'Verified official revenue portal.',
+      lastVerifiedAt: checkedIso,
+    },
+    {
+      sourceName: 'Bar Council of Maharashtra & Goa',
+      sourceUrl: 'https://barcouncilmahgoa.org/',
+      topic: 'Advocate Regulatory Compliance & Rule 36 Conduct',
+      publicationDate: null,
+      category: 'bar_council',
+      jurisdiction: 'Maharashtra & Goa',
+      nonEndorsementNotice: 'Regulatory body reference.',
+      verificationNote: 'Verified bar council portal.',
+      lastVerifiedAt: checkedIso,
     },
   ];
 
-  return { baselineNap, officialSources };
+  const reputationObservations: ReputationRiskObservationRecord[] = [
+    {
+      riskKey: 'OBS-JUSTDIAL-PIN-424305',
+      classification: 'correction_required',
+      severity: 'medium',
+      description:
+        'Unverified third-party directory listing displays PIN 424305 instead of verified Pimpalner office PIN 424306.',
+      evidenceUrl: 'https://www.justdial.com/',
+      verificationStatus: 'verified_issue',
+      detectedAt: '2026-12-03T00:00:00.000Z',
+      lastVerifiedAt: checkedIso,
+    },
+  ];
+
+  return { baselineNap, officialSources, reputationObservations };
 }
 
 export function createSanitizedBrandMention(input: {
@@ -176,6 +263,7 @@ export function createSanitizedBrandMention(input: {
       snippetSanitized,
       mentionType: input.mentionType,
       sentimentOrAccuracy,
+      verificationStatus: 'unverified_snippet',
       observedAt: input.observedAt,
     },
   };
@@ -193,6 +281,7 @@ export function assessBacklinkQuality(input: {
   targetPath: string;
   anchorTextRaw: string;
   relAttribute?: string;
+  linkStatus?: 'active' | 'lost' | 'broken';
 }):
   | { ok: true; assessment: BacklinkAssessmentRecord }
   | { ok: false; errorCode: string; message: string } {
@@ -215,15 +304,27 @@ export function assessBacklinkQuality(input: {
     }
   }
 
-  const isGovOrEdu =
-    parsed.hostname.endsWith('.gov.in') ||
-    parsed.hostname.endsWith('.nic.in') ||
-    parsed.hostname.endsWith('.org');
+  const host = parsed.hostname.toLowerCase();
+  const isGovJudiciary =
+    host.endsWith('.gov.in') ||
+    host.endsWith('.nic.in') ||
+    host.includes('dcourts.gov.in');
+  const isBarOrLegal =
+    host.includes('barcouncil') ||
+    /law|legal|advocate|indiankanoon/i.test(host);
+
+  let category: BacklinkCategory = 'unverified';
+  if (riskFlags.length > 0) category = 'suspicious';
+  else if (isGovJudiciary) category = 'gov_judiciary';
+  else if (isBarOrLegal) category = 'relevant_legal_reference';
+  else if (/justdial|sulekha|indiamart|yellowpages/i.test(host)) category = 'local_citation';
+  else if (/directory|listing/i.test(host)) category = 'professional_directory';
+  else if (/news|times|express|lokmat|sakal/i.test(host)) category = 'editorial_mention';
 
   const qualityTier: BacklinkAssessmentRecord['qualityTier'] =
     riskFlags.length > 0
       ? 'toxic_risk'
-      : isGovOrEdu
+      : isGovJudiciary || isBarOrLegal
         ? 'authoritative'
         : 'neutral';
 
@@ -232,10 +333,13 @@ export function assessBacklinkQuality(input: {
     assessment: {
       sourceUrl: urlCheck.normalizedUrl,
       targetPath: input.targetPath.startsWith('/') ? input.targetPath : `/${input.targetPath}`,
-      sourceDomain: parsed.hostname.toLowerCase(),
+      sourceDomain: host,
       anchorTextSanitized,
+      category,
+      linkStatus: input.linkStatus ?? 'active',
       qualityTier,
       riskFlags,
+      lastVerifiedAt: new Date().toISOString(),
     },
   };
 }

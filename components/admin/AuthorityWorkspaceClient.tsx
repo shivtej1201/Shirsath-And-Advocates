@@ -47,7 +47,8 @@ export function AuthorityWorkspaceClient({
           </h2>
           <p className="mt-1 text-xs text-[#6F6A62]">
             Strict ethical policy: zero automated directory editing, zero paid link buying, and
-            zero solicited/fake reviews. Every external correction requires explicit owner/reviewer approval.
+            zero solicited/fake reviews. Every external correction tracks before/after values,
+            evidence, compliance gate status, reviewer, and full action history.
           </p>
         </div>
         {!persisted ? (
@@ -76,21 +77,43 @@ export function AuthorityWorkspaceClient({
                   <span className="rounded bg-[#F2EADF] px-2 py-0.5 font-medium text-[#7D5F32]">
                     {action.workflowState}
                   </span>
+                  <span
+                    className={`rounded px-2 py-0.5 font-semibold ${
+                      action.complianceStatus === 'blocked'
+                        ? 'bg-red-100 text-red-900'
+                        : 'bg-emerald-50 text-emerald-900'
+                    }`}
+                  >
+                    Compliance: {action.complianceStatus}
+                  </span>
                   <span className="font-mono text-[#6F6A62]">{action.actionType}</span>
                 </div>
                 <p className="mt-1 font-mono text-xs text-[#6F6A62]">{action.platformOrUrl}</p>
                 <p className="mt-2 text-xs text-[#171717]">{action.proposedInstruction}</p>
-                <p className="mt-1 text-[11px] text-[#6F6A62]">{action.complianceNotes}</p>
+                <div className="mt-2 grid gap-2 text-[11px] sm:grid-cols-2">
+                  <div className="rounded border border-[#171717]/10 bg-white p-2">
+                    <span className="font-semibold text-[#6F6A62]">Before: </span>
+                    {action.beforeValue}
+                  </div>
+                  <div className="rounded border border-[#B08D57]/30 bg-white p-2">
+                    <span className="font-semibold text-[#7D5F32]">After: </span>
+                    {action.afterValue}
+                  </div>
+                </div>
+                <p className="mt-1.5 text-[11px] text-[#6F6A62]">
+                  {action.complianceNotes} · History entries: {action.actionHistory.length}
+                </p>
               </div>
 
               {canApprove && persisted ? (
                 <div className="flex gap-2 text-xs">
-                  {action.workflowState === 'pending_owner_approval' ? (
+                  {action.workflowState === 'awaiting_approval' ? (
                     <>
                       <button
                         type="button"
+                        disabled={action.complianceStatus === 'blocked'}
                         onClick={() => transitionAction(action.actionCode, 'approved')}
-                        className="rounded bg-[#171717] px-3 py-1.5 text-[#FAF9F6]"
+                        className="rounded bg-[#171717] px-3 py-1.5 text-[#FAF9F6] disabled:opacity-40"
                       >
                         Approve
                       </button>

@@ -9,16 +9,16 @@ export const ALLOWED_EXTERNAL_ACTION_TRANSITIONS: Record<
   ExternalReviewActionState,
   readonly ExternalReviewActionState[]
 > = {
-  identified: ['compliance_screening', 'compliance_blocked', 'rejected'],
-  compliance_screening: ['pending_owner_approval', 'compliance_blocked', 'rejected'],
-  compliance_blocked: ['identified', 'closed'],
-  pending_owner_approval: ['approved', 'rejected', 'compliance_blocked'],
-  approved: ['manual_action_in_progress', 'rejected'],
-  rejected: ['closed'],
-  manual_action_in_progress: ['submitted_awaiting_external', 'verified_resolved', 'closed'],
-  submitted_awaiting_external: ['verified_resolved', 'closed'],
-  verified_resolved: ['closed'],
-  closed: [],
+  detected: ['unverified', 'verified', 'rejected'],
+  unverified: ['verified', 'review_required', 'rejected'],
+  verified: ['review_required', 'correction_recommended', 'monitoring', 'rejected'],
+  review_required: ['correction_recommended', 'awaiting_approval', 'rejected'],
+  correction_recommended: ['awaiting_approval', 'rejected'],
+  awaiting_approval: ['approved', 'rejected', 'review_required'],
+  approved: ['action_completed', 'monitoring', 'rejected'],
+  rejected: ['detected'],
+  action_completed: ['monitoring'],
+  monitoring: ['correction_recommended', 'detected'],
 };
 
 const FORBIDDEN_EXTERNAL_TACTICS = [
@@ -27,6 +27,7 @@ const FORBIDDEN_EXTERNAL_TACTICS = [
   /paid\s+(?:links|backlinks|reviews)/i,
   /automated\s+(?:directory\s+edit|submission\s+bot|review)/i,
   /pbn|link\s+exchange|link\s+farm/i,
+  /unsolicited\s+bulk\s+outreach/i,
   /claim\s+branch\s+office\s+(?:in\s+)?(?:pune|nashik|nandurbar)/i,
 ];
 
@@ -55,18 +56,40 @@ export function buildScreenedExternalReviewAction(input: {
   actionType: ExternalReviewActionRecord['actionType'];
   platformOrUrl: string;
   proposedInstruction: string;
+  beforeValue?: string;
+  afterValue?: string;
+  evidence?: Record<string, unknown>;
 }): ExternalReviewActionRecord {
   const ethics = screenExternalActionEthics(input.proposedInstruction);
+  const nowIso = new Date().toISOString();
+  const complianceStatus = ethics.allowed ? 'compliant' : 'blocked';
+  const workflowState: ExternalReviewActionState = ethics.allowed
+    ? 'awaiting_approval'
+    : 'review_required';
+
   return {
     actionCode: input.actionCode,
     actionType: input.actionType,
     platformOrUrl: input.platformOrUrl.trim(),
     proposedInstruction: input.proposedInstruction.trim(),
-    workflowState: ethics.allowed ? 'pending_owner_approval' : 'compliance_blocked',
+    beforeValue: input.beforeValue ?? 'Unverified external listing state',
+    afterValue: input.afterValue ?? input.proposedInstruction.trim(),
+    evidence: input.evidence ?? { platformOrUrl: input.platformOrUrl.trim() },
+    complianceStatus,
+    workflowState,
     complianceNotes: ethics.allowed
       ? 'Passed ethical & Bar Council compliance gate; requires human owner approval prior to manual off-site execution.'
       : `Blocked by ethical/compliance policy: ${ethics.reasons.join('; ')}`,
+    reviewerId: null,
     approvedAt: null,
+    actionHistory: [
+      {
+        workflowState,
+        changedBy: 'system-authority-engine',
+        changedAt: nowIso,
+        note: `Screened (${complianceStatus}).`,
+      },
+    ],
   };
 }
 
@@ -74,11 +97,20 @@ export function transitionExternalReviewAction(params: {
   action: ExternalReviewActionRecord;
   targetState: ExternalReviewActionState;
   permissions: SeoRolePermissions;
+  reviewerId?: string;
+  note?: string;
   nowIso?: string;
 }):
   | { ok: true; action: ExternalReviewActionRecord }
   | { ok: false; errorCode: string; message: string } {
-  const { action, targetState, permissions, nowIso = new Date().toISOString() } = params;
+  const {
+    action,
+    targetState,
+    permissions,
+    reviewerId = 'authorized-reviewer',
+    note,
+    nowIso = new Date().toISOString(),
+  } = params;
 
   const allowedNext = ALLOWED_EXTERNAL_ACTION_TRANSITIONS[action.workflowState];
   if (!allowedNext.includes(targetState)) {
@@ -90,16 +122,17 @@ export function transitionExternalReviewAction(params: {
   }
 
   if (
-    targetState === 'pending_owner_approval' ||
+    targetState === 'awaiting_approval' ||
     targetState === 'approved' ||
-    targetState === 'manual_action_in_progress'
+    targetState === 'action_completed' ||
+    targetState === 'monitoring'
   ) {
     const ethics = screenExternalActionEthics(action.proposedInstruction);
-    if (!ethics.allowed) {
+    if (!ethics.allowed || action.complianceStatus === 'blocked') {
       return {
         ok: false,
         errorCode: 'COMPLIANCE_BLOCKED',
-        message: `Compliance gate blocked action: ${ethics.reasons.join('; ')}`,
+        message: `Compliance gate blocked action: ${ethics.reasons.join('; ') || action.complianceNotes}`,
       };
     }
   }
@@ -107,8 +140,8 @@ export function transitionExternalReviewAction(params: {
   if (
     targetState === 'approved' ||
     targetState === 'rejected' ||
-    targetState === 'manual_action_in_progress' ||
-    targetState === 'verified_resolved'
+    targetState === 'action_completed' ||
+    targetState === 'monitoring'
   ) {
     if (!permissions.canApproveChanges) {
       return {
@@ -124,7 +157,17 @@ export function transitionExternalReviewAction(params: {
     action: {
       ...action,
       workflowState: targetState,
+      reviewerId: targetState === 'approved' || targetState === 'rejected' ? reviewerId : action.reviewerId,
       approvedAt: targetState === 'approved' ? nowIso : action.approvedAt,
+      actionHistory: [
+        ...action.actionHistory,
+        {
+          workflowState: targetState,
+          changedBy: reviewerId,
+          changedAt: nowIso,
+          note: note ?? `Transitioned ${action.workflowState} -> ${targetState}`,
+        },
+      ],
     },
   };
 }
@@ -137,6 +180,9 @@ export function buildBaselineExternalActionsQueue(): ExternalReviewActionRecord[
       platformOrUrl: 'https://www.justdial.com/',
       proposedInstruction:
         'Manually submit owner verification ticket on Justdial to update postal PIN display to verified Pimpalner PIN 424306 (single office in Pimpalner, Tal. Sakri, Dist. Dhule).',
+      beforeValue: 'Justdial listing observed 2026-12-03 showing wrong local PIN discrepancy.',
+      afterValue: 'Pimpalner, Tal. Sakri, Dist. Dhule, Maharashtra 424306 | +91 7887512383',
+      evidence: { verifiedPin: '424306', observationDate: '2026-12-03' },
     }),
     buildScreenedExternalReviewAction({
       actionCode: 'EXT-BAR-LISTING-VERIFY',
@@ -144,6 +190,9 @@ export function buildBaselineExternalActionsQueue(): ExternalReviewActionRecord[
       platformOrUrl: 'https://barcouncilmahgoa.org/',
       proposedInstruction:
         'Manually verify Principal Advocate Adv. Chandan D. Shirsath enrollment details match verified qualifications B.A. LL.B. | D.T.L. | LL.M. without promotional wording.',
+      beforeValue: 'Unverified external directory sync status',
+      afterValue: 'Adv. Chandan D. Shirsath — B.A. LL.B. | D.T.L. | LL.M.',
+      evidence: { qualifications: 'B.A. LL.B. | D.T.L. | LL.M.' },
     }),
   ];
 }

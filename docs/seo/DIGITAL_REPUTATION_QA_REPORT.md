@@ -1,18 +1,13 @@
-# Phase 5 — Digital Authority, Reputation & Trust Intelligence QA Report
+# Phase 5 — Digital Authority, Reputation & Trust QA Report
 
-## 1. Automated QA & Security Results
-- **TypeScript (`npm run typecheck`):** PASS (`tsc --noEmit`, `0` errors).
-- **ESLint (`npm run lint`):** PASS (`eslint .`, `0` errors, `0` warnings).
-- **Phase 5 Vitest Suite (`tests/unit/seo-authority-intelligence.test.ts`):** PASS (`4/4` tests):
-  1. Verified canonical entity graph anchored on the central Pimpalner (`424306`) office, `4` jurisdictional districts without standalone branch claims, and `100%` parity score vs mismatched PIN (`424305`) and branch-claim detection.
-  2. Verified third-party NAP auditing catching Pimpalner `424305` vs `424306` mismatch (baseline Justdial `2026-12-03` discrepancy + false Pune branch detection), SSRF URL blocking (`http://127.0.0.1:8080/admin`), and `sanitizeUntrustedHtmlText` removal of `<script>`, tags, and `onerror=` attributes while preserving Marathi Devanagari text.
-  3. Verified backlink risk classification (`authoritative` `.gov.in`/`.dcourts.gov.in` vs `toxic_risk` paid-link/guarantee signatures) and 10-state external review ethical guardrails (`compliance_blocked` on fake/paid review proposals, `FORBIDDEN_ROLE` for `analyst` approval attempts, `approved` flow for `owner`).
-  4. Verified `/api/seo/authority/*` endpoints fail closed (`401`/`503`) with `X-Robots-Tag: noindex, nofollow`.
-- **Full Repository Regression Gate (`npx vitest run --testTimeout=30000`):** PASS (`41` test files, `193/193` tests passed, including `tests/unit/organization-model.test.ts` confirming zero obsolete `"chambers"` terminology and `tests/unit/seo-intelligence-stage11.test.ts` confirming zero references to `clients`, `enquiries`, or `consent_events`).
-- **Spreadsheet Export Check (`scope=authority` via `EXCEL.EXE` COM):** PASS (`Entity_Graph`, `NAP_Listings_424306`, and `External_Review_Actions` opened cleanly in Microsoft Excel).
-- **Playwright E2E (`/admin/seo/authority` unauthenticated fail-closed & `/api/seo/authority/entity`):** PASS (`73 passed, 43 project skips, 0 failed` across full suite with `--workers=2`).
+## Final Verdict: **`PASS WITH EXTERNAL ACTIVATION PENDING`**
 
-## 2. Safeguards Confirmed
-- Zero automated external directory form submission or login automation implemented.
-- Zero fake review generation, review gating, or paid backlink acquisition workflows exist anywhere in codebase.
-- All external URLs validated strictly via HTTPS-only SSRF guards; all third-party text sanitized via `sanitizeUntrustedHtmlText`.
+All Phase 5 application modules, SSRF-hardened external fetcher, 10-state external action approval workflow, entity consistency graph, worker jobs, `/admin/seo/authority` UI, multi-sheet `.xlsx` export, security isolation, and 742-page SEO regression checks passed after the final code edit. Live external monitoring awaits deployment environment secrets and custom-domain activation.
+
+## Observed Verification Results (Post-Final Code Edit)
+- **`npm run typecheck` (`tsc --noEmit`):** **PASS** (exit `0`).
+- **`npm run lint` (`eslint .`):** **PASS** (exit `0`, `0` errors, `0` warnings).
+- **Full Vitest Suite (`npx vitest run --testTimeout=30000`):** **PASS** — `41` test files passed, `195/195` tests passed (`0` failures; [seo-authority-intelligence.test.ts](file:///f:/Chandansite/tests/unit/seo-authority-intelligence.test.ts) verified entity graph across firm/3 advocates/8 practices/4 districts/39 locations/26 topics, single Pimpalner `424306` office, `424305` mismatch & false branch detection, 8-category backlink classification, DNS rebinding + redirect-to-metadata + maxBytes SSRF protection, XSS/HTML sanitization, 10-state ethical approval guardrails, worker retry/idempotency across `authority_brand_monitor` / `authority_source_freshness` / `authority_monthly_digest`, and fail-closed `/api/seo/authority/*` endpoints).
+- **Production Build (`npx next build --webpack`):** **PASS** — `777/777` static routes built alongside `/admin/*` and `/api/seo/*` (`--webpack` used locally due to upstream TLS CA interception in Turbopack's Rust HTTP client).
+- **Microsoft Excel `.xlsx` Verification (`scope=authority` via `EXCEL.EXE` COM):** **PASS** — `Entity_Graph, NAP_Listings_424306, Official_Sources, Reputation_Risks, External_Review_Actions` opened cleanly.
+- **Full Playwright E2E Suite (`npx playwright test --workers=2`):** **PASS** — `73` passed, `43` skipped (project-conditional specs across desktop/mobile Chromium), `0` failed (`3.5m`).

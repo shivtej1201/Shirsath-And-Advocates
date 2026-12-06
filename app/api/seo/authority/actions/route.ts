@@ -10,6 +10,7 @@ import {
 } from '@/lib/seo-intelligence/authority/review-workflow';
 import {
   EXTERNAL_REVIEW_ACTION_STATES,
+  type ActionHistoryEntry,
   type ExternalReviewActionRecord,
   type ExternalReviewActionState,
 } from '@/lib/seo-intelligence/authority/types';
@@ -27,22 +28,42 @@ const CreateActionSchema = z.object({
   ]),
   platformOrUrl: z.string().trim().min(3).max(350),
   proposedInstruction: z.string().trim().min(10).max(1500),
+  beforeValue: z.string().trim().max(500).optional(),
+  afterValue: z.string().trim().max(500).optional(),
 });
 
 const PatchActionSchema = z.object({
   actionCode: z.string().trim().min(3).max(64),
   targetState: z.enum(EXTERNAL_REVIEW_ACTION_STATES),
+  note: z.string().trim().max(400).optional(),
 });
 
 function mapRowToAction(row: Record<string, unknown>): ExternalReviewActionRecord {
+  const complianceRaw = row.compliance_status;
+  const complianceStatus: ExternalReviewActionRecord['complianceStatus'] =
+    complianceRaw === 'blocked' || complianceRaw === 'compliant'
+      ? complianceRaw
+      : 'pending_review';
+
   return {
     actionCode: String(row.action_code),
     actionType: row.action_type as ExternalReviewActionRecord['actionType'],
     platformOrUrl: String(row.platform_or_url),
     proposedInstruction: String(row.proposed_instruction),
+    beforeValue: String(row.before_value ?? ''),
+    afterValue: String(row.after_value ?? ''),
+    evidence:
+      row.evidence && typeof row.evidence === 'object'
+        ? (row.evidence as Record<string, unknown>)
+        : {},
+    complianceStatus,
     workflowState: row.workflow_state as ExternalReviewActionState,
     complianceNotes: String(row.compliance_notes ?? ''),
+    reviewerId: typeof row.approved_by_user_id === 'string' ? row.approved_by_user_id : null,
     approvedAt: typeof row.approved_at === 'string' ? row.approved_at : null,
+    actionHistory: Array.isArray(row.action_history)
+      ? (row.action_history as ActionHistoryEntry[])
+      : [],
   };
 }
 
@@ -70,9 +91,9 @@ export async function GET(request: Request) {
     {
       ok: true,
       persisted: true,
-      actions: (data?.length
+      actions: data?.length
         ? data.map((r) => mapRowToAction(r as Record<string, unknown>))
-        : buildBaselineExternalActionsQueue()),
+        : buildBaselineExternalActionsQueue(),
     },
     auth.requestId
   );
@@ -117,6 +138,8 @@ export async function POST(request: Request) {
     actionType: parsed.data.actionType,
     platformOrUrl: parsed.data.platformOrUrl,
     proposedInstruction: parsed.data.proposedInstruction,
+    beforeValue: parsed.data.beforeValue,
+    afterValue: parsed.data.afterValue,
   });
 
   const service = createSupabaseServiceClient();
@@ -126,8 +149,13 @@ export async function POST(request: Request) {
       action_type: record.actionType,
       platform_or_url: record.platformOrUrl,
       proposed_instruction: record.proposedInstruction,
+      before_value: record.beforeValue,
+      after_value: record.afterValue,
+      evidence: record.evidence,
+      compliance_status: record.complianceStatus,
       workflow_state: record.workflowState,
       compliance_notes: record.complianceNotes,
+      action_history: record.actionHistory,
       updated_at: new Date().toISOString(),
     },
     { onConflict: 'action_code' }
@@ -138,7 +166,10 @@ export async function POST(request: Request) {
     action: 'EXTERNAL_ACTION_PROPOSED',
     resourceType: 'seo_external_review_actions',
     resourceId: record.actionCode,
-    metadata: { workflowState: record.workflowState },
+    metadata: {
+      workflowState: record.workflowState,
+      complianceStatus: record.complianceStatus,
+    },
     requestId: auth.requestId,
   });
 
@@ -199,6 +230,8 @@ export async function PATCH(request: Request) {
     action: existing,
     targetState: parsed.data.targetState,
     permissions: auth.permissions,
+    reviewerId: auth.user.id,
+    note: parsed.data.note,
   });
 
   if (!result.ok) {
@@ -214,6 +247,7 @@ export async function PATCH(request: Request) {
     .from('seo_external_review_actions')
     .update({
       workflow_state: result.action.workflowState,
+      action_history: result.action.actionHistory,
       approved_by_user_id:
         result.action.workflowState === 'approved' ? auth.user.id : existingRow.approved_by_user_id,
       approved_at: result.action.approvedAt,

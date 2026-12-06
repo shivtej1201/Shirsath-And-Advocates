@@ -1,27 +1,20 @@
 # Phase 5 — Digital Authority, Reputation & Trust Intelligence Implementation Report
 
-## 1. Architecture & Integration
-Phase 5 integrates additively on top of the Command Center and Phase 4 Growth Engine via `supabase/migrations/202612060003_seo_digital_authority.sql`, reusing RBAC authentication, Rule 36 compliance gates, SSRF URL safety, native CSV/XLSX exporting, and audit logging.
+## 1. Prerequisite Gate Confirmed
+Reuses the shared PostgreSQL architecture (`202612060001`, `202612060002`), shared idempotent worker runner & Vercel Cron scheduler (`runner.ts` + `vercel.json`), RBAC (`auth.ts`), entity/keyword registries, and immutable `seo_audit_logs`. Zero separate analytics platforms were built.
 
-### Database Schema (`public.seo_*` with `service_role` RLS)
-10 additive tables:
-- `seo_entity_canonical_nodes` & `seo_entity_canonical_edges`
-- `seo_brand_mentions` (sanitized external snippets only)
-- `seo_nap_listings` (third-party directory consistency audit)
-- `seo_backlinks` (observed referring domains & risk flags)
-- `seo_authority_sources` (statutory & judiciary trust directories)
-- `seo_reputation_risks` & `seo_external_change_events`
-- `seo_authority_opportunities`
-- `seo_external_review_actions` (10-state human-approval remediation queue)
+## 2. Additive Schema (`supabase/migrations/202612060003_seo_digital_authority.sql`)
+10 strictly isolated `public.seo_*` tables (`service_role` RLS only; zero access to `clients`, `enquiries`, `consent_events`):
+- `seo_entity_canonical_nodes` & `seo_entity_canonical_edges` (`firm`, `advocate`, `office`, `district`, `location`, `practice`, `legal_topic`, `verified_source`)
+- `seo_brand_mentions` (`unverified_snippet` vs `verified_mention`, HTML-sanitized snippets)
+- `seo_nap_listings` (tracks inconsistent PIN, address, phone, firm name, duplicate listings, website URL mismatch, and false branch claims)
+- `seo_backlinks` (8-category classification + `active`/`lost`/`broken` tracking)
+- `seo_authority_sources` (`india_code`, `maharashtra_govt`, `ecourts`, `bombay_high_court`, `district_judiciary`, `land_records`, `bar_council`, with topic, publication date, verification timestamp, and non-endorsement notice)
+- `seo_reputation_risks` (non-defamatory classifications: `informational | correction_required | verification_required | potential_impersonation | potentially_harmful | false_positive`)
+- `seo_external_change_events`, `seo_authority_opportunities`
+- `seo_external_review_actions` (architecture-aligned 10-state human approval workflow: `detected | unverified | verified | review_required | correction_recommended | awaiting_approval | approved | rejected | action_completed | monitoring`, capturing `before_value`, `after_value`, `evidence`, `compliance_status`, reviewer ID, approval timestamp, and `action_history`)
 
-Zero foreign keys, joins, or queries reference client intake tables (`clients`, `enquiries`, `consent_events`).
-
-### Implemented Code & UI
-- Modules: `lib/seo-intelligence/authority/{types.ts, entity-graph.ts, nap-and-backlinks.ts, review-workflow.ts}`
-- API Routes: `/api/seo/authority/{entity, nap, mentions, actions}`
-- Admin View & Exports: `/admin/seo/authority` (`AuthorityWorkspaceClient`) and `/api/seo/reports/export?scope=authority`
-
-### Ethical & Security Guardrails
-- **Untrusted HTML Stripping:** `sanitizeUntrustedHtmlText` removes `<script>`, `<style>`, HTML tags, `javascript:` URIs, and DOM event handlers (`on*=`) before persistence or display.
-- **SSRF Protection:** All external directory, mention, and backlink URLs pass `validateExternalHttpsUrl` (HTTPS-only; blocks localhost, `.local`, `.internal`, link-local metadata IPs, and private CIDR ranges).
-- **Zero Prohibited SEO/Reputation Tactics:** `screenExternalActionEthics` rejects fake/bought reviews, paid link schemes/PBNs, automated directory editing bots, and false branch office claims (`compliance_blocked`).
+## 3. Hardened Security, SSRF Crawler & Workers
+- **DNS Rebinding & SSRF Defense (`lib/seo-intelligence/url-safety.ts`):** `resolveAndValidateExternalUrl` and `fetchSafeExternalResource` enforce HTTPS-only URLs, block embedded credentials and private IPv4/IPv6 CIDR blocks, revalidate DNS resolutions before fetch, cap manual redirects (`maxRedirects <= 2`) through full SSRF/DNS rechecks, apply response byte caps (`maxBytes`), and enforce `AbortController` timeouts.
+- **Shared Authority Workers (`runner.ts` & `vercel.json`):** Scheduled `authority_brand_monitor`, `authority_source_freshness`, and `authority_monthly_digest` run on the shared idempotent worker queue without Redis/Celery.
+- **Dashboard & Exports:** `/admin/seo/authority` and `/api/seo/reports/export?scope=authority` (5-sheet `.xlsx`).

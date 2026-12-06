@@ -1,6 +1,8 @@
 import { ADVOCATE_COVERAGE_DEFINITIONS } from '@/lib/advocate-mapping';
 import { SITE_CONFIG, getSiteUrl } from '@/lib/constants';
-import { getAllDistricts } from '@/lib/location-directory';
+import { getIndexableLegalTopics } from '@/lib/legal-topics';
+import { getAllDistricts, getAllServiceLocations } from '@/lib/location-directory';
+import { getContent } from '@/content';
 import type { CanonicalEntityEdge, CanonicalEntityNode } from './types';
 
 export function buildCanonicalAuthorityEntityGraph(): {
@@ -15,9 +17,12 @@ export function buildCanonicalAuthorityEntityGraph(): {
     verifiedPhone: string;
     officeHours: string;
     enquiryAvailability: string;
+    verifiedAt: string;
   };
 } {
   const baseUrl = getSiteUrl();
+  const verifiedAt = '2026-12-06T00:00:00.000Z';
+
   const nodes: CanonicalEntityNode[] = [
     {
       nodeKey: 'firm:shirsath-associates',
@@ -30,6 +35,7 @@ export function buildCanonicalAuthorityEntityGraph(): {
         phone: SITE_CONFIG.officePhoneDisplay,
         singleOfficeOnly: true,
       },
+      verifiedAt,
     },
     {
       nodeKey: 'office:pimpalner-424306',
@@ -45,6 +51,7 @@ export function buildCanonicalAuthorityEntityGraph(): {
         hours: SITE_CONFIG.officeHours,
         enquiryAvailability: SITE_CONFIG.availability,
       },
+      verifiedAt,
     },
   ];
 
@@ -56,6 +63,7 @@ export function buildCanonicalAuthorityEntityGraph(): {
     },
   ];
 
+  // Advocates (3 verified profiles)
   for (const adv of ADVOCATE_COVERAGE_DEFINITIONS) {
     const key = `advocate:${adv.advocateId}`;
     nodes.push({
@@ -69,6 +77,7 @@ export function buildCanonicalAuthorityEntityGraph(): {
         designation: adv.designation.en,
         qualifications: adv.qualifications ?? '',
       },
+      verifiedAt,
     });
     edges.push({
       fromNodeKey: key,
@@ -77,6 +86,28 @@ export function buildCanonicalAuthorityEntityGraph(): {
     });
   }
 
+  // Practice areas (8 approved practices)
+  const enPracticeMap = new Map(getContent('en').practice.areas.map((a) => [a.slug, a]));
+  for (const area of getContent('mr').practice.areas) {
+    const key = `practice:${area.slug}`;
+    const enArea = enPracticeMap.get(area.slug);
+    nodes.push({
+      nodeKey: key,
+      nodeType: 'practice',
+      labelEn: enArea?.title ?? area.title,
+      labelMr: area.title,
+      canonicalUrl: `${baseUrl}/practice/${area.slug}`,
+      attributes: { practiceSlug: area.slug },
+      verifiedAt,
+    });
+    edges.push({
+      fromNodeKey: 'firm:shirsath-associates',
+      toNodeKey: key,
+      relationType: 'OFFERS_PRACTICE_AREA',
+    });
+  }
+
+  // Districts (4) & Approved Locations (39)
   const mrDistricts = new Map(getAllDistricts('mr').map((d) => [d.slug, d.name]));
   for (const d of getAllDistricts('en')) {
     const key = `district:${d.slug}`;
@@ -86,14 +117,51 @@ export function buildCanonicalAuthorityEntityGraph(): {
       labelEn: d.name,
       labelMr: mrDistricts.get(d.slug) ?? d.name,
       canonicalUrl: `${baseUrl}/areas-served/${d.slug}`,
-      attributes: {
-        standaloneBranch: false,
-      },
+      attributes: { standaloneBranch: false },
+      verifiedAt,
     });
     edges.push({
       fromNodeKey: 'office:pimpalner-424306',
       toNodeKey: key,
       relationType: 'COORDINATES_LITIGATION_IN',
+    });
+  }
+
+  for (const loc of getAllServiceLocations()) {
+    const key = `location:${loc.districtId}:${loc.slug}`;
+    nodes.push({
+      nodeKey: key,
+      nodeType: 'location',
+      labelEn: loc.name,
+      labelMr: loc.nameMr,
+      canonicalUrl: `${baseUrl}${loc.enHref}`,
+      attributes: { districtSlug: loc.districtId, indexable: loc.isIndexable },
+      verifiedAt,
+    });
+    edges.push({
+      fromNodeKey: `district:${loc.districtId}`,
+      toNodeKey: key,
+      relationType: 'INCLUDES_SERVICE_LOCATION',
+    });
+  }
+
+  // Legal topics (26 indexable guides)
+  const mrTopics = new Map(getIndexableLegalTopics('mr').map((t) => [t.slug, t.title]));
+  for (const topic of getIndexableLegalTopics('en')) {
+    const key = `topic:${topic.slug}`;
+    nodes.push({
+      nodeKey: key,
+      nodeType: 'legal_topic',
+      labelEn: topic.title,
+      labelMr: mrTopics.get(topic.slug) ?? topic.title,
+      canonicalUrl: `${baseUrl}${topic.href}`,
+      attributes: { practiceSlug: topic.practiceSlug },
+      verifiedAt,
+    });
+    edges.push({
+      fromNodeKey: `practice:${topic.practiceSlug}`,
+      toNodeKey: key,
+      relationType: 'COVERS_STATUTORY_TOPIC',
     });
   }
 
@@ -109,6 +177,7 @@ export function buildCanonicalAuthorityEntityGraph(): {
       verifiedPhone: SITE_CONFIG.officePhoneDisplay,
       officeHours: SITE_CONFIG.officeHours,
       enquiryAvailability: SITE_CONFIG.availability,
+      verifiedAt,
     },
   };
 }
@@ -131,7 +200,7 @@ export function auditEntityParityAgainstObserved(observed: {
 
   if (observed.firmName !== undefined) {
     checks += 1;
-    if (observed.firmName.toLowerCase().includes('shirsath')) passed += 1;
+    if (observed.firmName.toLowerCase().includes('shirsath & associates')) passed += 1;
     else mismatches.push(`Firm name mismatch: observed '${observed.firmName}'`);
   }
 
@@ -150,7 +219,10 @@ export function auditEntityParityAgainstObserved(observed: {
   if (observed.postalPin !== undefined) {
     checks += 1;
     if (observed.postalPin.trim() === verifiedFacts.verifiedPin) passed += 1;
-    else mismatches.push(`Postal PIN mismatch: observed '${observed.postalPin}', verified is '${verifiedFacts.verifiedPin}'`);
+    else
+      mismatches.push(
+        `Postal PIN mismatch: observed '${observed.postalPin}', verified is '${verifiedFacts.verifiedPin}'`
+      );
   }
 
   if (observed.phone !== undefined) {
