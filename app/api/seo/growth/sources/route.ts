@@ -15,6 +15,9 @@ const CreateSourceSchema = z.object({
   sourceTitle: z.string().trim().min(4).max(300),
   sourceUrl: z.string().trim().min(8).max(500),
   authorityTier: z.enum(['statutory', 'supreme_court', 'high_court', 'govt_portal', 'gazette']),
+  jurisdiction: z.string().trim().max(200).optional(),
+  statuteOrCaseDate: z.string().trim().max(32).nullable().optional(),
+  marathiAccuracyChecked: z.boolean().optional(),
   verificationNote: z.string().trim().min(4).max(500),
 });
 
@@ -92,6 +95,9 @@ export async function POST(request: Request) {
       source_title: validated.record.sourceTitle,
       source_url: validated.record.sourceUrl,
       authority_tier: validated.record.authorityTier,
+      jurisdiction: validated.record.jurisdiction,
+      statute_or_case_date: validated.record.statuteOrCaseDate,
+      marathi_accuracy_checked: validated.record.marathiAccuracyChecked,
       verification_note: validated.record.verificationNote,
       verified_by_user_id: auth.user.id,
       verified_at: validated.record.verifiedAt,
@@ -105,7 +111,10 @@ export async function POST(request: Request) {
     action: 'SOURCE_VERIFICATION_RECORDED',
     resourceType: 'seo_source_verifications',
     resourceId: validated.record.canonicalPath,
-    metadata: { authorityTier: validated.record.authorityTier },
+    metadata: {
+      authorityTier: validated.record.authorityTier,
+      marathiAccuracyChecked: validated.record.marathiAccuracyChecked,
+    },
     requestId: auth.requestId,
   });
 

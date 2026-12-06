@@ -8,6 +8,9 @@ CREATE TABLE IF NOT EXISTS public.seo_source_verifications (
   source_title text NOT NULL,
   source_url text NOT NULL,
   authority_tier text NOT NULL CHECK (authority_tier IN ('statutory', 'supreme_court', 'high_court', 'govt_portal', 'gazette')),
+  jurisdiction text NOT NULL DEFAULT 'Maharashtra',
+  statute_or_case_date date,
+  marathi_accuracy_checked boolean NOT NULL DEFAULT false,
   verification_note text NOT NULL DEFAULT '',
   verified_by_user_id uuid REFERENCES public.seo_admin_users(id) ON DELETE SET NULL,
   verified_at timestamptz NOT NULL DEFAULT timezone('utc', now()),
@@ -27,6 +30,8 @@ CREATE TABLE IF NOT EXISTS public.seo_link_recommendations (
   locale text NOT NULL CHECK (locale IN ('en', 'mr')),
   anchor_text text NOT NULL,
   rationale text NOT NULL,
+  link_issue_type text NOT NULL DEFAULT 'contextual_enhancement'
+    CHECK (link_issue_type IN ('orphan_recovery', 'weak_inbound', 'contextual_enhancement', 'excessive_repetition', 'broken_reference')),
   priority_score integer NOT NULL DEFAULT 0 CHECK (priority_score >= 0 AND priority_score <= 100),
   status text NOT NULL DEFAULT 'proposed' CHECK (status IN ('proposed', 'approved', 'applied', 'dismissed')),
   reviewed_by_user_id uuid REFERENCES public.seo_admin_users(id) ON DELETE SET NULL,
@@ -68,28 +73,46 @@ CREATE TABLE IF NOT EXISTS public.seo_recommendation_diffs (
   diff_code text NOT NULL UNIQUE,
   rec_code text REFERENCES public.seo_optimization_recommendations(rec_code) ON DELETE SET NULL,
   canonical_path text NOT NULL,
+  paired_locale_path text,
   locale text NOT NULL CHECK (locale IN ('en', 'mr')),
-  target_field text NOT NULL CHECK (target_field IN ('meta_title', 'meta_description', 'h1_subheading', 'faq_answer', 'internal_links', 'schema_facts')),
+  target_field text NOT NULL CHECK (
+    target_field IN (
+      'meta_title',
+      'meta_description',
+      'h1_subheading',
+      'page_intro',
+      'legal_section',
+      'faq_answer',
+      'internal_links',
+      'schema_facts'
+    )
+  ),
   before_content text NOT NULL,
   after_content text NOT NULL,
+  diff_summary text NOT NULL DEFAULT '',
+  evidence jsonb NOT NULL DEFAULT '{}'::jsonb,
   opportunity_score integer NOT NULL DEFAULT 0 CHECK (opportunity_score >= 0 AND opportunity_score <= 100),
   score_breakdown jsonb NOT NULL DEFAULT '{}'::jsonb,
-  workflow_state text NOT NULL DEFAULT 'draft' CHECK (
+  compliance_status text NOT NULL DEFAULT 'pending_review'
+    CHECK (compliance_status IN ('pending_review', 'compliant', 'blocked')),
+  compliance_notes text NOT NULL DEFAULT '',
+  workflow_state text NOT NULL DEFAULT 'detected' CHECK (
     workflow_state IN (
-      'draft',
-      'compliance_screening',
-      'compliance_blocked',
-      'pending_review',
+      'detected',
+      'analyzed',
+      'draft_generated',
+      'compliance_review',
+      'awaiting_approval',
       'approved',
       'rejected',
       'scheduled',
       'published',
-      'measuring',
-      'completed',
+      'verified',
       'rolled_back'
     )
   ),
-  compliance_notes text NOT NULL DEFAULT '',
+  version integer NOT NULL DEFAULT 1 CHECK (version >= 1),
+  version_history jsonb NOT NULL DEFAULT '[]'::jsonb,
   proposed_by_user_id uuid REFERENCES public.seo_admin_users(id) ON DELETE SET NULL,
   approved_by_user_id uuid REFERENCES public.seo_admin_users(id) ON DELETE SET NULL,
   approved_at timestamptz,
@@ -127,19 +150,30 @@ CREATE TABLE IF NOT EXISTS public.seo_impact_measurements (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   diff_id uuid NOT NULL REFERENCES public.seo_recommendation_diffs(id) ON DELETE CASCADE,
   window_days integer NOT NULL CHECK (window_days IN (7, 14, 28)),
+  provider_code text NOT NULL DEFAULT 'google_search_console'
+    CHECK (provider_code IN ('google_search_console', 'bing_webmaster')),
   baseline_clicks integer,
   baseline_impressions integer,
+  baseline_ctr numeric(8,6),
   baseline_position numeric(8,3),
   post_clicks integer,
   post_impressions integer,
+  post_ctr numeric(8,6),
   post_position numeric(8,3),
+  page_health_before integer,
+  page_health_after integer,
+  indexation_status text,
+  ai_citation_status text,
   measurement_status text NOT NULL DEFAULT 'unmeasured_pending_provider'
     CHECK (measurement_status IN ('unmeasured_pending_provider', 'measured', 'inconclusive')),
   learning_outcome text NOT NULL DEFAULT 'pending'
     CHECK (learning_outcome IN ('pending', 'positive', 'neutral', 'negative')),
+  causal_confidence text NOT NULL DEFAULT 'insufficient_evidence'
+    CHECK (causal_confidence IN ('insufficient_evidence', 'inconclusive', 'moderate_correlation')),
+  confounding_factors jsonb NOT NULL DEFAULT '[]'::jsonb,
   notes text NOT NULL DEFAULT '',
   measured_at timestamptz NOT NULL DEFAULT timezone('utc', now()),
-  UNIQUE (diff_id, window_days)
+  UNIQUE (diff_id, window_days, provider_code)
 );
 
 -- Strict RLS on all Phase 4 Growth Engine tables (server service_role only)

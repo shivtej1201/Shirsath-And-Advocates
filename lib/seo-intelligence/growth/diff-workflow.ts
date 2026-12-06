@@ -10,18 +10,26 @@ import type {
 } from './types';
 
 export const ALLOWED_DIFF_TRANSITIONS: Record<GrowthDiffState, readonly GrowthDiffState[]> = {
-  draft: ['compliance_screening', 'compliance_blocked', 'rejected'],
-  compliance_screening: ['pending_review', 'compliance_blocked', 'rejected'],
-  compliance_blocked: ['draft', 'rejected'],
-  pending_review: ['approved', 'rejected', 'compliance_blocked'],
+  detected: ['analyzed', 'rejected'],
+  analyzed: ['draft_generated', 'rejected'],
+  draft_generated: ['compliance_review', 'rejected'],
+  compliance_review: ['awaiting_approval', 'rejected'],
+  awaiting_approval: ['approved', 'rejected', 'compliance_review'],
   approved: ['scheduled', 'published', 'rejected'],
-  rejected: ['draft'],
+  rejected: ['detected'],
   scheduled: ['published', 'approved', 'rejected'],
-  published: ['measuring', 'rolled_back'],
-  measuring: ['completed', 'rolled_back'],
-  completed: ['rolled_back'],
-  rolled_back: ['draft'],
+  published: ['verified', 'rolled_back'],
+  verified: ['rolled_back'],
+  rolled_back: ['detected'],
 };
+
+function resolvePairedLocalePath(canonicalPath: string, locale: 'en' | 'mr'): string {
+  if (locale === 'mr') {
+    if (canonicalPath === '/mr') return '/';
+    return canonicalPath.replace(/^\/mr(?=\/|$)/, '') || '/';
+  }
+  return canonicalPath === '/' ? '/mr' : `/mr${canonicalPath}`;
+}
 
 export function buildComplianceScreenedDiff(params: {
   diffCode: string;
@@ -30,9 +38,14 @@ export function buildComplianceScreenedDiff(params: {
   targetField: GrowthTargetField;
   afterContent: string;
   beforeContentOverride?: string;
+  evidence?: Record<string, unknown>;
+  proposedBy?: string;
 }): GrowthRecommendationDiffRecord {
   const pages = buildCanonicalSeoPageRecords();
-  const page = pages.find((p) => p.canonicalPath === params.canonicalPath) ?? pages[0];
+  const pageByPath = new Map(pages.map((p) => [p.canonicalPath, p]));
+  const page = pageByPath.get(params.canonicalPath) ?? pages[0];
+  const pairedPath = resolvePairedLocalePath(page.canonicalPath, page.locale);
+  const bilingualParityChecked = pageByPath.has(pairedPath);
 
   const beforeContent =
     params.beforeContentOverride ??
@@ -42,26 +55,50 @@ export function buildComplianceScreenedDiff(params: {
         ? page.metaDescription
         : page.h1);
 
-  const combinedText = `${beforeContent}\n${params.afterContent}`;
-  const compliance = screenRecommendationCompliance(combinedText);
+  const trimmedAfter = params.afterContent.trim();
+  const compliance = screenRecommendationCompliance(`${beforeContent}\n${trimmedAfter}`);
   const breakdown = computeGrowthOpportunityScore({ page });
+
+  const complianceStatus = compliance.status === 'blocked' ? 'blocked' : 'compliant';
+  const nowIso = new Date().toISOString();
+  const initialState: GrowthDiffState =
+    complianceStatus === 'blocked' ? 'compliance_review' : 'awaiting_approval';
 
   return {
     diffCode: params.diffCode,
     recCode: params.recCode ?? null,
     canonicalPath: page.canonicalPath,
+    pairedLocalePath: bilingualParityChecked ? pairedPath : null,
+    bilingualParityChecked,
     locale: page.locale,
     targetField: params.targetField,
     beforeContent,
-    afterContent: params.afterContent.trim(),
+    afterContent: trimmedAfter,
+    diffSummary: `Update ${params.targetField} on ${page.canonicalPath} (${beforeContent.length} -> ${trimmedAfter.length} chars)`,
+    evidence: params.evidence ?? {
+      telemetryMeasured: breakdown.telemetryMeasured,
+      bilingualParityChecked,
+      pairedLocalePath: pairedPath,
+    },
     opportunityScore: breakdown.totalScore,
     scoreBreakdown: breakdown,
-    workflowState:
-      compliance.status === 'blocked' ? 'compliance_blocked' : 'pending_review',
+    complianceStatus,
     complianceNotes:
-      compliance.status === 'blocked'
-        ? `Blocked by Bar Council Rule 36 filter: ${compliance.reasons.join('; ')}`
-        : 'Passed automated Bar Council Rule 36 compliance check; awaiting reviewer approval.',
+      complianceStatus === 'blocked'
+        ? `Blocked by Bar Council Rule 36 compliance gate: ${compliance.reasons.join('; ')}`
+        : 'Passed automated Bar Council Rule 36 compliance screening; ready for reviewer decision.',
+    workflowState: initialState,
+    version: 1,
+    versionHistory: [
+      {
+        version: 1,
+        workflowState: initialState,
+        changedBy: params.proposedBy ?? 'system-growth-engine',
+        changedAt: nowIso,
+        note: `Initial ${params.targetField} diff created & screened (${complianceStatus}).`,
+      },
+    ],
+    approverId: null,
     approvedAt: null,
     publishedAt: null,
     rolledBackAt: null,
@@ -72,6 +109,10 @@ export function transitionGrowthDiffState(params: {
   diff: GrowthRecommendationDiffRecord;
   targetState: GrowthDiffState;
   permissions: SeoRolePermissions;
+  actorId?: string;
+  expectedVersion?: number;
+  expectedCurrentState?: GrowthDiffState;
+  allowDestructiveNoindex?: boolean;
   nowIso?: string;
   restoreReason?: string;
 }):
@@ -81,7 +122,29 @@ export function transitionGrowthDiffState(params: {
       rollbackSnapshot?: RollbackSnapshotRecord;
     }
   | { ok: false; errorCode: string; message: string } {
-  const { diff, targetState, permissions, nowIso = new Date().toISOString(), restoreReason } = params;
+  const {
+    diff,
+    targetState,
+    permissions,
+    actorId = 'authorized-operator',
+    expectedVersion,
+    expectedCurrentState,
+    allowDestructiveNoindex = false,
+    nowIso = new Date().toISOString(),
+    restoreReason,
+  } = params;
+
+  // Optimistic locking against concurrent approvals/mutations
+  if (
+    (expectedVersion !== undefined && diff.version !== expectedVersion) ||
+    (expectedCurrentState !== undefined && diff.workflowState !== expectedCurrentState)
+  ) {
+    return {
+      ok: false,
+      errorCode: 'CONCURRENT_STATE_CONFLICT',
+      message: `Diff ${diff.diffCode} was modified concurrently (current state '${diff.workflowState}', version ${diff.version}).`,
+    };
+  }
 
   const allowedNext = ALLOWED_DIFF_TRANSITIONS[diff.workflowState];
   if (!allowedNext.includes(targetState)) {
@@ -92,19 +155,41 @@ export function transitionGrowthDiffState(params: {
     };
   }
 
-  // Re-verify Bar Council Rule 36 compliance before approving/scheduling/publishing
-  if (targetState === 'pending_review' || targetState === 'approved' || targetState === 'scheduled' || targetState === 'published') {
+  // Never automatically emit noindex directives unless explicitly approved
+  if (/\bnoindex\b/i.test(diff.afterContent) && !allowDestructiveNoindex) {
+    return {
+      ok: false,
+      errorCode: 'INDEXABILITY_PROTECTION_BLOCKED',
+      message: 'Automatic noindex directives or indexable page removals are prohibited without explicit approval.',
+    };
+  }
+
+  // Separate numerical opportunity score from mandatory Bar Council compliance gate
+  if (
+    targetState === 'awaiting_approval' ||
+    targetState === 'approved' ||
+    targetState === 'scheduled' ||
+    targetState === 'published' ||
+    targetState === 'verified'
+  ) {
     const check = screenRecommendationCompliance(diff.afterContent);
-    if (check.status === 'blocked') {
+    if (check.status === 'blocked' || diff.complianceStatus === 'blocked') {
       return {
         ok: false,
         errorCode: 'COMPLIANCE_BLOCKED',
-        message: `Compliance gate blocked transition: ${check.reasons.join('; ')}`,
+        message: `Compliance gate blocked transition: ${check.reasons.join('; ') || diff.complianceNotes}`,
       };
     }
   }
 
-  if (targetState === 'approved' || targetState === 'rejected') {
+  if (
+    targetState === 'approved' ||
+    targetState === 'rejected' ||
+    targetState === 'scheduled' ||
+    targetState === 'published' ||
+    targetState === 'verified' ||
+    targetState === 'rolled_back'
+  ) {
     if (!permissions.canApproveChanges) {
       return {
         ok: false,
@@ -114,15 +199,17 @@ export function transitionGrowthDiffState(params: {
     }
   }
 
-  if (targetState === 'published' || targetState === 'rolled_back' || targetState === 'scheduled') {
-    if (!permissions.canApproveChanges) {
-      return {
-        ok: false,
-        errorCode: 'FORBIDDEN_ROLE',
-        message: 'Controlled publication & rollback require approval authority.',
-      };
-    }
-  }
+  const nextVersion = diff.version + 1;
+  const nextHistory = [
+    ...diff.versionHistory,
+    {
+      version: nextVersion,
+      workflowState: targetState,
+      changedBy: actorId,
+      changedAt: nowIso,
+      note: restoreReason ?? `Transitioned ${diff.workflowState} -> ${targetState}`,
+    },
+  ];
 
   if (targetState === 'published') {
     const snapshot: RollbackSnapshotRecord = {
@@ -141,6 +228,8 @@ export function transitionGrowthDiffState(params: {
       diff: {
         ...diff,
         workflowState: 'published',
+        version: nextVersion,
+        versionHistory: nextHistory,
         publishedAt: nowIso,
       },
       rollbackSnapshot: snapshot,
@@ -153,6 +242,8 @@ export function transitionGrowthDiffState(params: {
       diff: {
         ...diff,
         workflowState: 'rolled_back',
+        version: nextVersion,
+        versionHistory: nextHistory,
         rolledBackAt: nowIso,
       },
       rollbackSnapshot: {
@@ -173,8 +264,44 @@ export function transitionGrowthDiffState(params: {
     diff: {
       ...diff,
       workflowState: targetState,
+      version: nextVersion,
+      versionHistory: nextHistory,
+      approverId: targetState === 'approved' ? actorId : diff.approverId,
       approvedAt: targetState === 'approved' ? nowIso : diff.approvedAt,
     },
+  };
+}
+
+export function buildPublicationPreview(diff: GrowthRecommendationDiffRecord): {
+  diffCode: string;
+  canonicalPath: string;
+  targetField: GrowthTargetField;
+  readyToPublish: boolean;
+  blockingReasons: string[];
+  beforeContent: string;
+  afterContent: string;
+  rollbackTarget: string;
+} {
+  const blockingReasons: string[] = [];
+  if (diff.complianceStatus !== 'compliant') {
+    blockingReasons.push('Compliance status must be compliant before publication.');
+  }
+  if (diff.workflowState !== 'approved' && diff.workflowState !== 'scheduled') {
+    blockingReasons.push(`Workflow state '${diff.workflowState}' must be approved or scheduled.`);
+  }
+  if (!diff.approvedAt) {
+    blockingReasons.push('Approver timestamp is required.');
+  }
+
+  return {
+    diffCode: diff.diffCode,
+    canonicalPath: diff.canonicalPath,
+    targetField: diff.targetField,
+    readyToPublish: blockingReasons.length === 0,
+    blockingReasons,
+    beforeContent: diff.beforeContent,
+    afterContent: diff.afterContent,
+    rollbackTarget: diff.beforeContent,
   };
 }
 
@@ -201,7 +328,8 @@ export function buildBaselineGrowthDiffCatalog(): GrowthRecommendationDiffRecord
   const sampleTargets = [...sampleEn, ...sampleMr];
 
   return sampleTargets.map((page, index) => {
-    const field: GrowthTargetField = index % 2 === 0 ? 'meta_description' : 'faq_answer';
+    const field: GrowthTargetField =
+      index % 3 === 0 ? 'meta_description' : index % 3 === 1 ? 'page_intro' : 'faq_answer';
     const proposalText =
       page.locale === 'mr'
         ? `${page.h1} साठी लागू असलेल्या भारतीय नागरिक सुरक्षा संहिता व दिवाणी प्रक्रिया संहिता प्रक्रियेची स्पष्ट कायदेशीर माहिती.`

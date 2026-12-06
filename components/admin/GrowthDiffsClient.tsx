@@ -19,14 +19,22 @@ export function GrowthDiffsClient({
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [busyCode, setBusyCode] = useState<string | null>(null);
 
-  async function transitionDiff(diffCode: string, targetState: GrowthDiffState) {
-    setBusyCode(diffCode);
+  async function transitionDiff(
+    diff: GrowthRecommendationDiffRecord,
+    targetState: GrowthDiffState
+  ) {
+    setBusyCode(diff.diffCode);
     setStatusMsg(null);
     try {
       const res = await fetch('/api/seo/growth/diffs', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ diffCode, targetState }),
+        body: JSON.stringify({
+          diffCode: diff.diffCode,
+          targetState,
+          expectedVersion: diff.version,
+          expectedCurrentState: diff.workflowState,
+        }),
       });
       const json = (await res.json()) as {
         ok: boolean;
@@ -36,8 +44,10 @@ export function GrowthDiffsClient({
       if (!res.ok || !json.ok) {
         setStatusMsg(json.message ?? 'Diff state transition blocked.');
       } else if (json.diff) {
-        setDiffs((prev) => prev.map((d) => (d.diffCode === diffCode ? json.diff! : d)));
-        setStatusMsg(`Diff ${diffCode} moved to '${json.diff.workflowState}'.`);
+        setDiffs((prev) => prev.map((d) => (d.diffCode === diff.diffCode ? json.diff! : d)));
+        setStatusMsg(
+          `Diff ${diff.diffCode} moved to '${json.diff.workflowState}' (v${json.diff.version}).`
+        );
       }
     } finally {
       setBusyCode(null);
@@ -50,11 +60,11 @@ export function GrowthDiffsClient({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-serif text-2xl font-medium text-[#171717]">
-              Phase 4 · 11-State Before/After Optimization Diffs
+              Phase 4 · 11-State Before/After Optimization Diffs &amp; Version Ledger
             </h2>
             <p className="mt-1 text-xs text-[#6F6A62]">
-              Scored using the weighted `25/20/15/15/10/10/5` opportunity rubric. Controlled
-              publication captures a rollback snapshot automatically before activation.
+              Scored using `25/20/15/15/10/10/5` priority model separately from the mandatory Bar
+              Council compliance gate. Optimistic version checks prevent concurrent overwrite races.
             </p>
           </div>
           {!persisted ? (
@@ -81,57 +91,67 @@ export function GrowthDiffsClient({
                 <div className="flex flex-wrap items-center gap-2 text-[11px]">
                   <span className="font-mono font-semibold text-[#171717]">{diff.diffCode}</span>
                   <span className="rounded bg-[#F2EADF] px-2 py-0.5 font-medium text-[#7D5F32]">
-                    State: {diff.workflowState}
+                    State: {diff.workflowState} (v{diff.version})
+                  </span>
+                  <span
+                    className={`rounded px-2 py-0.5 font-semibold ${
+                      diff.complianceStatus === 'blocked'
+                        ? 'bg-red-100 text-red-900'
+                        : 'bg-emerald-50 text-emerald-900'
+                    }`}
+                  >
+                    Compliance: {diff.complianceStatus}
                   </span>
                   <span className="rounded bg-[#FAF9F6] px-2 py-0.5 font-mono text-[#6F6A62]">
                     Field: {diff.targetField}
                   </span>
-                  <span className="rounded bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-900">
-                    Score: {diff.opportunityScore}/100
+                  <span className="rounded bg-[#F2EADF] px-2 py-0.5 font-semibold text-[#171717]">
+                    Priority Score: {diff.opportunityScore}/100
                   </span>
                 </div>
-                <p className="font-mono text-xs text-[#6F6A62]">{diff.canonicalPath}</p>
+                <p className="font-mono text-xs text-[#6F6A62]">
+                  {diff.canonicalPath}
+                  {diff.pairedLocalePath ? ` · Paired: ${diff.pairedLocalePath}` : ''}
+                </p>
               </div>
 
               {canApprove && persisted ? (
                 <div className="flex flex-wrap gap-2 text-xs">
-                  {diff.workflowState === 'pending_review' ? (
+                  {diff.workflowState === 'awaiting_approval' ? (
                     <>
                       <button
                         type="button"
-                        disabled={busyCode === diff.diffCode}
-                        onClick={() => transitionDiff(diff.diffCode, 'approved')}
-                        className="rounded bg-[#171717] px-3 py-1.5 text-[#FAF9F6]"
+                        disabled={busyCode === diff.diffCode || diff.complianceStatus === 'blocked'}
+                        onClick={() => transitionDiff(diff, 'approved')}
+                        className="rounded bg-[#171717] px-3 py-1.5 text-[#FAF9F6] disabled:opacity-40"
                       >
                         Approve Diff
                       </button>
                       <button
                         type="button"
                         disabled={busyCode === diff.diffCode}
-                        onClick={() => transitionDiff(diff.diffCode, 'rejected')}
+                        onClick={() => transitionDiff(diff, 'rejected')}
                         className="rounded border border-[#171717]/20 px-3 py-1.5"
                       >
                         Reject
                       </button>
                     </>
                   ) : null}
-                  {diff.workflowState === 'approved' ? (
+                  {(diff.workflowState === 'approved' || diff.workflowState === 'scheduled') ? (
                     <button
                       type="button"
                       disabled={busyCode === diff.diffCode}
-                      onClick={() => transitionDiff(diff.diffCode, 'published')}
+                      onClick={() => transitionDiff(diff, 'published')}
                       className="rounded bg-[#2E6F4E] px-3 py-1.5 text-white"
                     >
                       Publish Controlled Diff
                     </button>
                   ) : null}
-                  {(diff.workflowState === 'published' ||
-                    diff.workflowState === 'measuring' ||
-                    diff.workflowState === 'completed') ? (
+                  {(diff.workflowState === 'published' || diff.workflowState === 'verified') ? (
                     <button
                       type="button"
                       disabled={busyCode === diff.diffCode}
-                      onClick={() => transitionDiff(diff.diffCode, 'rolled_back')}
+                      onClick={() => transitionDiff(diff, 'rolled_back')}
                       className="rounded border border-red-700/35 px-3 py-1.5 text-red-900"
                     >
                       Rollback
@@ -141,7 +161,7 @@ export function GrowthDiffsClient({
               ) : null}
             </div>
 
-            <div className="mt-3 grid gap-3 md:grid-cols-2 text-xs">
+            <div className="mt-3 grid gap-3 text-xs md:grid-cols-2">
               <div className="rounded border border-[#171717]/10 bg-[#FAF9F6] p-3">
                 <p className="font-semibold text-[#6F6A62]">Current Content (Before)</p>
                 <p className="mt-1 text-[#171717]">{diff.beforeContent}</p>
