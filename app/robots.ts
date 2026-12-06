@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getSiteUrl, isIndexingAllowed } from '@/lib/constants';
 
-const DISALLOWED_SYSTEM_PATHS = ['/api/'];
+const DISALLOWED_SYSTEM_PATHS = ['/api/', '/admin/'];
 
 /**
  * Crawler Policy (Phase 16):

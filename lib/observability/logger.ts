@@ -21,10 +21,11 @@ export interface LogEntry {
 const REDACTED = '[REDACTED]';
 
 const SENSITIVE_KEY_PATTERN =
-  /^(?:name|email|phone|subject|message|password|token|secret|api[-_]?key|authorization|cookie|cookies|ip|clientip|user[-_]?agent|stack|rawbody|replyto|to|from|resend[-_]?api[-_]?key|contact[-_]?email|contact[-_]?from[-_]?email|supabase[-_]?service[-_]?role[-_]?key|supabase[-_]?anon[-_]?key|service[-_]?role[-_]?key)$/i;
+  /^(?:name|email|phone|subject|message|password|token|secret|api[-_]?key|authorization|cookie|cookies|ip|clientip|user[-_]?agent|stack|rawbody|replyto|to|from|resend[-_]?api[-_]?key|contact[-_]?email|contact[-_]?from[-_]?email|supabase[-_]?service[-_]?role[-_]?key|supabase[-_]?anon[-_]?key|service[-_]?role[-_]?key|encrypted[-_]?credentials|seo[-_]?token[-_]?encryption[-_]?key|cron[-_]?secret|bing[-_]?webmaster[-_]?api[-_]?key|google[-_]?client[-_]?secret|refresh[-_]?token|access[-_]?token|code[-_]?verifier|client[-_]?secret)$/i;
 
 const RESEND_KEY_PATTERN = /\bre_[A-Za-z0-9_]{8,}\b/g;
 const SUPABASE_SECRET_PATTERN = /\bsb_secret_[A-Za-z0-9_-]{8,}\b/g;
+const GOOGLE_OAUTH_TOKEN_PATTERN = /\b(?:ya29\.[A-Za-z0-9._-]+|1\/\/[A-Za-z0-9._-]+|GOCSPX-[A-Za-z0-9_-]+)\b/g;
 const JWT_PATTERN = /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/g;
 const EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const PHONE_OR_REF_PATTERN = /\b(ENQ-\d{4}-\d{6,8})\b|\+?\d[\d\s()-]{6,}\d/g;
@@ -43,6 +44,7 @@ export function redactSensitiveString(input: string): string {
   return input
     .replace(RESEND_KEY_PATTERN, REDACTED)
     .replace(SUPABASE_SECRET_PATTERN, REDACTED)
+    .replace(GOOGLE_OAUTH_TOKEN_PATTERN, REDACTED)
     .replace(JWT_PATTERN, REDACTED)
     .replace(BEARER_PATTERN, `Bearer ${REDACTED}`)
     .replace(EMAIL_PATTERN, REDACTED)

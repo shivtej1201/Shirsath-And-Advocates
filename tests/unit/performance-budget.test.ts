@@ -24,7 +24,8 @@ function collectSourceFiles(dirs: string[]): string[] {
 describe('US-05 deterministic performance & bundle regression guards', () => {
   it('keeps "use client" boundaries strictly scoped and excludes heavy animation runtimes', () => {
     const files = collectSourceFiles(['app', 'components', 'lib']);
-    const uiClientFiles: string[] = [];
+    const publicUiClientFiles: string[] = [];
+    const adminUiClientFiles: string[] = [];
     const errorBoundaryClientFiles: string[] = [];
 
     for (const file of files) {
@@ -37,8 +38,10 @@ describe('US-05 deterministic performance & bundle regression guards', () => {
         );
         if (/^app\/(?:[^/]+\/)?(?:global-)?error\.tsx$/.test(rel)) {
           errorBoundaryClientFiles.push(rel);
+        } else if (rel.startsWith('components/admin/')) {
+          adminUiClientFiles.push(rel);
         } else {
-          uiClientFiles.push(rel);
+          publicUiClientFiles.push(rel);
         }
       }
 
@@ -48,7 +51,8 @@ describe('US-05 deterministic performance & bundle regression guards', () => {
       ).not.toMatch(/from\s+['"](?:framer-motion|gsap|lottie-web|three)['"]/);
     }
 
-    expect(uiClientFiles.length).toBeLessThanOrEqual(9);
+    expect(publicUiClientFiles.length).toBeLessThanOrEqual(9);
+    expect(adminUiClientFiles.length).toBeLessThanOrEqual(10);
     expect(errorBoundaryClientFiles.length).toBeLessThanOrEqual(2);
   });
 

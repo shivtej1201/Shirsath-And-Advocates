@@ -135,7 +135,7 @@ describe('SEO + GEO + AI-Agent Discoverability Quality Gates', () => {
     }
     for (const rule of rules) {
       expect(rule.allow).toBe('/');
-      expect(rule.disallow).toEqual(['/api/']);
+      expect(rule.disallow).toEqual(['/api/', '/admin/']);
     }
 
     const bodyLines = [

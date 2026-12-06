@@ -45,6 +45,15 @@ function resolveCanonicalRedirectTarget(normalizedPathname: string): string {
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+
+  // Admin & SEO command center routes stay strictly excluded from /en locale rewriting
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    const response = NextResponse.next();
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    response.headers.set('Cache-Control', 'no-store, max-age=0');
+    return response;
+  }
+
   const normalizedPathname = normalizeRequestPathname(pathname);
   const canonicalPathname = resolveCanonicalRedirectTarget(normalizedPathname);
 

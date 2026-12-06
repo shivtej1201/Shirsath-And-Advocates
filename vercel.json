@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    {
+      "path": "/api/seo/cron/sync_inventory",
+      "schedule": "0 1 * * *"
+    },
+    {
+      "path": "/api/seo/cron/gsc_sync",
+      "schedule": "0 2 * * *"
+    },
+    {
+      "path": "/api/seo/cron/bing_sync",
+      "schedule": "30 2 * * *"
+    },
+    {
+      "path": "/api/seo/cron/url_inspection_batch",
+      "schedule": "0 3 * * 1"
+    },
+    {
+      "path": "/api/seo/cron/ranking_snapshot",
+      "schedule": "0 4 * * *"
+    },
+    {
+      "path": "/api/seo/cron/technical_audit",
+      "schedule": "30 4 * * *"
+    },
+    {
+      "path": "/api/seo/cron/cannibalization_detect",
+      "schedule": "0 5 * * 1"
+    }
+  ]
+}

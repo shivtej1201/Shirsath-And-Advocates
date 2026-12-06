@@ -26,7 +26,7 @@ import {
   sanitizeContactPayload,
 } from '@/lib/validation';
 
-export const MAX_BODY_BYTES = 16 * 1024;
+const MAX_BODY_BYTES = 16 * 1024;
 const ROUTE_PATH = '/api/contact';
 
 function getLocalizedApiMessages(locale: Locale) {

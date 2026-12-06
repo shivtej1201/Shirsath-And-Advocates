@@ -936,7 +936,7 @@ async function main(): Promise<void> {
       if (!p) continue;
       summaryStats.total += 1;
 
-      const expectedCanonical = toProdUrl(PRODUCTION_ORIGIN, pathname);
+      const expectedCanonical = toProdUrl(`${PRODUCTION_ORIGIN}${pathname}`, pathname);
       const actualCanonical = toProdUrl(p.canonicalHref, pathname);
       const canonicalOk = p.canonicalHref.startsWith(PRODUCTION_ORIGIN) && actualCanonical === expectedCanonical;
       const hreflangOk =
