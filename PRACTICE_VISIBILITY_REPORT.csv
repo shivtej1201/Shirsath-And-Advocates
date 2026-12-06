@@ -1,0 +1,17 @@
+practice_slug,locale,practice_title,practice_path,practice_page_word_count,legal_topic_guides_count,topics_with_article_schema,practice_district_pages_count,service_location_pages_count,topic_location_pages_count,property_compliance_depth,technical_indexability,live_ranking_visibility
+criminal-law,en,Criminal Law & Litigation,/practice/criminal-law,658,4,4,4,39,6,N/A,INDEXABLE_OK,UNMEASURED_PENDING_GSC
+civil-law,en,Civil Law & Litigation,/practice/civil-law,707,4,4,4,39,4,N/A,INDEXABLE_OK,UNMEASURED_PENDING_GSC
+property-law,en,Property & Land Disputes,/practice/property-law,784,4,4,4,39,9,VERIFIED_WITH_7_12_NON_OWNERSHIP_CAVEAT,INDEXABLE_OK,UNMEASURED_PENDING_GSC
+family-law,en,Family & Matrimonial Matters,/practice/family-law,682,4,4,4,39,6,N/A,INDEXABLE_OK,UNMEASURED_PENDING_GSC
+high-court-matters,en,High Court Matters,/practice/high-court-matters,642,2,2,0,0,0,N/A,INDEXABLE_OK,UNMEASURED_PENDING_GSC
+banking-finance,en,Financial & Banking Matters,/practice/banking-finance,623,3,3,0,39,5,N/A,INDEXABLE_OK,UNMEASURED_PENDING_GSC
+legal-drafting,en,Legal Drafting & Documentation,/practice/legal-drafting,683,3,3,0,39,2,N/A,INDEXABLE_OK,UNMEASURED_PENDING_GSC
+legal-consultation,en,Legal Consultation & Opinions,/practice/legal-consultation,668,2,2,0,0,0,N/A,INDEXABLE_OK,UNMEASURED_PENDING_GSC
+criminal-law,mr,फौजदारी कायदा व न्यायालयीन कामकाज,/mr/practice/criminal-law,612,4,4,4,39,6,N/A,INDEXABLE_OK,UNMEASURED_PENDING_GSC
+civil-law,mr,दिवाणी कायदा व न्यायालयीन कामकाज,/mr/practice/civil-law,667,4,4,4,39,4,N/A,INDEXABLE_OK,UNMEASURED_PENDING_GSC
+property-law,mr,मालमत्ता व जमीन वाद,/mr/practice/property-law,699,4,4,4,39,9,VERIFIED_WITH_7_12_NON_OWNERSHIP_CAVEAT,INDEXABLE_OK,UNMEASURED_PENDING_GSC
+family-law,mr,कौटुंबिक व वैवाहिक प्रकरणे,/mr/practice/family-law,643,4,4,4,39,6,N/A,INDEXABLE_OK,UNMEASURED_PENDING_GSC
+high-court-matters,mr,उच्च न्यायालयीन कामकाज,/mr/practice/high-court-matters,570,2,2,0,0,0,N/A,INDEXABLE_OK,UNMEASURED_PENDING_GSC
+banking-finance,mr,वित्तीय व बँकिंग प्रकरणे,/mr/practice/banking-finance,596,3,3,0,39,5,N/A,INDEXABLE_OK,UNMEASURED_PENDING_GSC
+legal-drafting,mr,कायदेशीर मसुदा लेखन व दस्तऐवज,/mr/practice/legal-drafting,641,3,3,0,39,2,N/A,INDEXABLE_OK,UNMEASURED_PENDING_GSC
+legal-consultation,mr,कायदेशीर सल्ला व विधी अभिप्राय,/mr/practice/legal-consultation,587,2,2,0,0,0,N/A,INDEXABLE_OK,UNMEASURED_PENDING_GSC

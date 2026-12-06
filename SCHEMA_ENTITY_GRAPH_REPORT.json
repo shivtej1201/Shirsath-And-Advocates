@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-03",
   "origin": "https://shirsath-and-advocates.vercel.app",
   "totalIndexablePagesAudited": 742,
-  "totalJsonLdNodesEmitted": 4850,
+  "totalJsonLdNodesEmitted": 4966,
   "schemaTypeCounts": {
     "WebPage": 742,
     "WebSite": 2,
@@ -14,7 +14,8 @@
     "BreadcrumbList": 740,
     "ContactPoint": 2,
     "Service": 710,
-    "ItemList": 2
+    "ItemList": 2,
+    "Article": 116
   },
   "organizationNodesWithKnowsAboutAndAreaServed": 6,
   "webPagesWithPublisherAndDateModified": 742,

@@ -49,12 +49,12 @@ export function FaqSection({ content }: FaqSectionProps) {
                       {isOpen ? (
                         <Minus
                           aria-hidden="true"
-                          className="h-4 w-4 shrink-0 text-gold-accessible"
+                          className="h-4 w-4 shrink-0 stroke-[1.75] text-gold-accessible"
                         />
                       ) : (
                         <Plus
                           aria-hidden="true"
-                          className="h-4 w-4 shrink-0 text-gold-accessible"
+                          className="h-4 w-4 shrink-0 stroke-[1.75] text-gold-accessible"
                         />
                       )}
                     </button>

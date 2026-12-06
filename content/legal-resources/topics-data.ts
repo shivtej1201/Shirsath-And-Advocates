@@ -536,7 +536,7 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
     approvedForPublication: true,
     approvedForIndexing: true,
     featuredLocationSlugs: ['nashik', 'dhule', 'pune', 'nandurbar'],
-    relatedTopicSlugs: ['anticipatory-bail', 'criminal-complaints'],
+    relatedTopicSlugs: ['anticipatory-bail', 'criminal-complaints', 'high-court-appeals-and-bail'],
     en: {
       title: 'Regular Bail Proceedings',
       h1: 'Regular Bail Proceedings Overview',
@@ -627,7 +627,7 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
     approvedForPublication: true,
     approvedForIndexing: true,
     featuredLocationSlugs: ['dhule', 'nashik', 'pune', 'sakri'],
-    relatedTopicSlugs: ['bail', 'criminal-complaints'],
+    relatedTopicSlugs: ['bail', 'criminal-complaints', 'high-court-appeals-and-bail'],
     en: {
       title: 'Anticipatory Bail Considerations',
       h1: 'Anticipatory Bail Considerations Guide',
@@ -1093,12 +1093,12 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
       introduction:
         'Property disputes encompass civil and revenue controversies over land ownership, ancestral partition shares, boundary encroachments, possession recovery, and competing claims entered on Maharashtra 7/12 or Property Card records.',
       generalMeaning: [
-        'Substantive ownership questions—declaration of title, setting aside void instruments, co-heir partition, and recovery of immovable possession—are adjudicated by Civil Courts, while mutation accuracy under the Maharashtra Land Revenue Code proceeds before Tahsildar and Sub-Divisional revenue authorities.',
-        'Civil title decrees supersede revenue entries, as mutation extracts are fiscal rather than standalone ownership documents.',
+        'Substantive ownership questions—declaration of title, setting aside void instruments, co-heir ancestral partition and inheritance/succession shares, and recovery of immovable possession—are adjudicated by Civil Courts (often alongside temporary civil injunctions), while mutation accuracy under the Maharashtra Land Revenue Code proceeds before Tahsildar and Sub-Divisional revenue authorities.',
+        'Civil title decrees supersede revenue entries, as 7/12 extracts and mutation entries are fiscal records and do not alone establish conclusive ownership.',
       ],
       commonSituations: [
-        'Ancestral land or joint-family house partition claims among coparceners and legal heirs.',
-        'Disputes over boundary demarcation, illegal occupation, or competing unregistered sale claims.',
+        'Ancestral land or joint-family house partition claims, family settlements, and inheritance or succession rights among coparceners and legal heirs.',
+        'Disputes over boundary demarcation, illegal occupation, possession recovery, civil injunctions against alienation, or competing unregistered sale claims.',
         'Appeals against contested RTS Ferfar (mutation) entries alongside parallel civil title suits.',
       ],
       relevantDocuments: [
@@ -1133,12 +1133,12 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
       introduction:
         'मालमत्ता वादांमध्ये जमिनीच्या मालकी हक्कावरील दावे, वडिलोपार्जित वाटप, हद्द अतिक्रमण, प्रत्यक्ष ताबा परत मिळविणे आणि सातबारा किंवा मिळकत पत्रिकेवरील नोंदींवरील आक्षेप यांचा समावेश होतो.',
       generalMeaning: [
-        'मालकी हक्काची घोषणा, बेकायदेशीर करार रद्द करणे, वाटप आणि ताबा यासंबंधी मूळ दिवाणी दावे दिवाणी न्यायालयापुढे चालतात; तर महसुली फेरफार व हक्क नोंदीबाबतचे RTS अपील तहसीलदार आणि उपविभागीय अधिकाऱ्यांपुढे चालतात.',
-        'फेरफार नोंद ही केवळ महसूल कर आकारणीसाठी असते; अंतिम मालकी हक्काचा निर्णय केवळ दिवाणी न्यायालय देते.',
+        'मालकी हक्काची घोषणा, बेकायदेशीर करार रद्द करणे, वडिलोपार्जित वाटप, वारसा हक्क व उत्तराधिकार तसेच प्रत्यक्ष ताबा व दिवाणी मनाई हुकूम यांसंबंधी मूळ दिवाणी दावे दिवाणी न्यायालयापुढे चालतात; तर महसुली फेरफार व हक्क नोंदीबाबतचे RTS अपील तहसीलदार आणि उपविभागीय अधिकाऱ्यांपुढे चालतात.',
+        'फेरफार व सातबारा (७/१२) नोंद ही केवळ महसूल कर आकारणीसाठी असते; अंतिम मालकी हक्काचा निर्णय केवळ दिवाणी न्यायालय देते.',
       ],
       commonSituations: [
-        'एकत्र कुटुंब किंवा सह-मालकांमधील शेतजमीन व घराचे कायदेशीर वाटप दावे.',
-        'मोजणी हद्द अतिक्रमण, ताब्यातील अडथळा किंवा बनावट करारांना आव्हान.',
+        'एकत्र कुटुंब किंवा सह-मालकांमधील वडिलोपार्जित शेतजमीन व घराचे कायदेशीर वाटप, कौटुंबिक तडजोड व वारसा हक्क दावे.',
+        'मोजणी हद्द अतिक्रमण, ताब्यातील अडथळा, परस्पर विक्री रोखण्यासाठी दिवाणी मनाई हुकूम (Injunction) किंवा बनावट करारांना आव्हान.',
         'तहसीलदार व प्रांताधिकाऱ्यांपुढील वादग्रस्त फेरफार (RTS) अपिले.',
       ],
       relevantDocuments: [
@@ -1184,7 +1184,7 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
       introduction:
         'Property document review (title due diligence) examines public revenue entries, Sub-Registrar encumbrance records, and prior conveyance chains before entering a sale agreement, mortgage, or development commitment.',
       generalMeaning: [
-        'Effective scrutiny verifies whether the proposed seller holds clear, marketable, and unencumbered authority to convey, free from undisclosed co-heirs, pending lis pendens civil suits, or statutory restrictions on agricultural or scheduled land.',
+        'Effective scrutiny verifies whether the proposed seller holds clear, marketable, and unencumbered authority to convey—tracing ancestral devolution, family settlement or partition terms, inheritance/succession shares, verified possession, and absence of lis pendens suits or Civil Court injunctions—noting that 7/12 extracts alone do not establish legal ownership.',
         'Scope of examination depends strictly upon records produced and public indices accessible rather than assuming undisclosed historical defects.',
       ],
       commonSituations: [
@@ -1224,7 +1224,7 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
       introduction:
         'मालमत्ता खरेदी व्यवहार, गहाणखत किंवा विकास करार करण्यापूर्वी संबंधित मालमत्तेची मालकी हक्क साखळी, महसुली फेरफार आणि निबंधक कार्यालयातील बोजा यांची सखोल तपासणी करणे म्हणजे दस्तऐवज पडताळणी होय.',
       generalMeaning: [
-        'या तपासणीतून विक्रेत्याचा कायदेशीर मालकी अधिकार निर्विवाद आहे का, त्यात लपलेले सह-वारसदार, प्रलंबित दिवाणी दावे किंवा कायदेशीर विक्री निर्बंध (उदा. तुकडेबंदी किंवा परवानगी अटी) आहेत का हे स्पष्ट होते.',
+        'या तपासणीतून विक्रेत्याचा कायदेशीर मालकी अधिकार निर्विवाद आहे का—यामध्ये वडिलोपार्जित हक्क साखळी, वाटणी व वारसा हक्क नोंदी, प्रत्यक्ष ताबा स्थिती, प्रलंबित दिवाणी दावे किंवा मनाई हुकूम (Injunction) तसेच तुकडेबंदी किंवा परवानगी अटी आहेत का—हे स्पष्ट होते; केवळ सातबारा उताऱ्यावरून अंतिम मालकी ठरत नाही.',
         'तपासणीची व्याप्ती ही प्रत्यक्ष सादर केलेली कागदपत्रे व उपलब्ध शासकीय अभिलेखांवर अवलंबून असते.',
       ],
       commonSituations: [
@@ -2277,7 +2277,7 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
         'Following property purchase, partition, gift, release, court decree, or inheritance, fiscal revenue updates under Sections 149 and 150 of the Maharashtra Land Revenue Code 1966 record mutation entries (Ferfar) into the 7/12 extract (Satbara), 8A holding account, or City Survey Property Card.',
       generalMeaning: [
         'While revenue mutation records possession and land-revenue liability rather than establishing standalone civil ownership, erroneous, un-notified, or contested Ferfar entries often trigger RTS objections before Circle Officers, Tahsildars, and Sub-Divisional Officers (SDO).',
-        'Disputed title questions inside mutation proceedings generally await adjudication by a competent Civil Court, whereas clerical mistakes, heirship omissions, and boundary/area discrepancies follow structured Section 155 and Section 247 MLRC appellate channels.',
+        'Disputed ancestral property claims, contested possession, or substantive title questions inside mutation proceedings generally await adjudication by a competent Civil Court (including suits for declaration, partition, or civil injunctions), whereas clerical mistakes, heirship omissions, and boundary/area discrepancies follow structured Section 155 and Section 247 MLRC appellate channels.',
       ],
       commonSituations: [
         'Filing or contesting RTS objections against disputed heirship (Varas) or unregistered transaction Ferfar entries.',
@@ -2316,8 +2316,8 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
       introduction:
         'खरेदीखत, वाटप, बक्षीसपत्र, न्यायालयाचा हुकूमनामा किंवा वारसा हक्काने मालमत्तेत बदल झाल्यास महाराष्ट्र जमीन महसूल संहिता १९६६ च्या कलम १४९ व १५० अन्वये सातबारा (७/१२), ८अ किंवा मिळकत पत्रिकेवर फेरफार (Ferfar) नोंद करण्यात येते.',
       generalMeaning: [
-        'महसुली फेरफार नोंदी केवळ जमीन महसूल भरणा व ताबा दर्शवितात आणि त्या स्वतःहून दिवाणी मालकी हक्क निर्माण करत नाहीत; मात्र चुकीच्या किंवा नोटीस न देता केलेल्या फेरफारामुळे वाद निर्माण होऊन मंडळ अधिकारी, तहसीलदार व प्रांतअधिकाऱ्यांकडे हरकती व RTS अपिले चालतात.',
-        'जर मालकी हक्काचा मूलभूत दिवाणी वाद असेल तर त्यावर दिवाणी न्यायालयाचा निर्णय अंतिम मानला जातो, तर कारकुनी चुका व हद्द दुरुस्तीसाठी कलम १५५ व कलम २४७ अंतर्गत महसूल अपिल प्रक्रिया उपलब्ध असते.',
+        'महसुली फेरफार व सातबारा (७/१२) नोंदी केवळ जमीन महसूल भरणा व ताबा दर्शवितात आणि त्या स्वतःहून दिवाणी मालकी हक्क निर्माण करत नाहीत; मात्र चुकीच्या किंवा नोटीस न देता केलेल्या फेरफारामुळे वाद निर्माण होऊन मंडळ अधिकारी, तहसीलदार व प्रांतअधिकाऱ्यांकडे हरकती व RTS अपिले चालतात.',
+        'जर वडिलोपार्जित मालमत्तेचे वाटप, प्रत्यक्ष ताबा किंवा मूलभूत मालकी हक्काचा दिवाणी वाद असेल तर त्यावर दिवाणी न्यायालयात दावा व मनाई हुकूम (Injunction) कार्यवाही चालते, तर कारकुनी चुका व हद्द दुरुस्तीसाठी कलम १५५ व कलम २४७ अंतर्गत महसूल अपिल प्रक्रिया उपलब्ध असते.',
       ],
       commonSituations: [
         'वारसा हक्क (Varas Nond), मृत्युपत्र किंवा चुकीच्या फेरफार नोंदीवर मंडळ अधिकाऱ्यांकडे हरकत घेणे.',
@@ -2454,7 +2454,7 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
       eyebrow: 'Criminal Law & Litigation · Trial & Discharge',
       seoTitle: 'Criminal Discharge & Trial Stages | Shirsath & Associates',
       seoDescription:
-        'Overview of criminal chargesheet evaluation, BNSS/CrPC discharge petitions prior to framing of charge, witness examination, and Sessions/Magisterial trial stages.',
+        'Overview of chargesheet scrutiny, BNSS/CrPC discharge petitions prior to framing of charge, witness examination, and trial stages.',
       introduction:
         'Following filing of a police chargesheet or Magisterial process, an accused person can scrutinize whether collected evidence raises grave suspicion for framing formal charges through a Discharge Application, or defend the prosecution through structured cross-examination during trial.',
       generalMeaning: [
@@ -2545,7 +2545,7 @@ export const LEGAL_TOPIC_DEFINITIONS: readonly LegalTopicDefinition[] = [
       eyebrow: 'Family & Matrimonial Matters · Protection & Residence',
       seoTitle: 'Domestic Violence Act Relief Guide | Shirsath & Associates',
       seoDescription:
-        'Legal guide on Protection of Women from Domestic Violence Act 2005 applications, shared-household residence orders, interim maintenance, and respondent defences.',
+        'Guide on Domestic Violence Act 2005 (PWDVA) protection orders, shared-household residence rights, interim maintenance, and appeals.',
       introduction:
         'Proceedings under the Protection of Women from Domestic Violence Act 2005 (PWDVA) enable aggrieved women in domestic relationships to seek protective civil-style remedies before the Judicial Magistrate First Class—spanning protection orders, shared-household residence protection, monetary maintenance, and temporary custody.',
       generalMeaning: [

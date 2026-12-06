@@ -5,4 +5,4 @@ LLM-03,Official Single Office Address & Phone,"Pimpalner, Tal. Sakri, Dist. Dhul
 LLM-04,High Court Scope (Strictly Aurangabad Bench),"Bombay High Court, Bench at Aurangabad (Chhatrapati Sambhajinagar)",true,true,true,true
 LLM-05,Practice Domains (8) & Covered Districts (4 / 39 Locations),"8 Domains · Dhule, Nandurbar, Nashik, Pune (39 locations)",true,true,true,true
 LLM-06,Authoritative External Sources,"India Code, eCourts, Bombay High Court NIC, MahaBhulekh, MSLSA, NALSA, Bar Council",true,true,N/A,true
-LLM-07,Editorial Verification Date & Robots Crawler Policy,"2026-12-03 | Googlebot, Bingbot, OAI-SearchBot, GPTBot, Google-Extended, PerplexityBot, ClaudeBot",true,true,true,true
+LLM-07,Editorial Verification Date & Robots Crawler Policy,"2026-12-03 | Googlebot, Bingbot, OAI-SearchBot, GPTBot, Google-Extended, PerplexityBot, ClaudeBot",false,false,true,true

@@ -54,7 +54,16 @@
   }
 }
 
-/* Preserve Devanagari shirorekha connection on Marathi typography */
+/* Preserve Devanagari shirorekha connection and matra clearance on Marathi typography */
+html[lang='mr-IN'] body {
+  line-height: 1.75;
+}
+
+html[lang='mr-IN'] :is(h1, h2, h3, h4) {
+  line-height: 1.28;
+  letter-spacing: 0em;
+}
+
 html[lang='mr-IN'] [class*='tracking-']:not(.brand-mark) {
   letter-spacing: 0.01em;
 }

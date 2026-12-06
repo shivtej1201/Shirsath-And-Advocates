@@ -8,7 +8,7 @@
   "orphanPagesCount": 0,
   "orphanPaths": [],
   "maxCrawlDepthFromRoots": 2,
-  "minInboundLinks": 6,
+  "minInboundLinks": 8,
   "benchmarkTotalQueries": 260,
   "benchmarkPassedQueries": 260,
   "benchmarkFailures": [],

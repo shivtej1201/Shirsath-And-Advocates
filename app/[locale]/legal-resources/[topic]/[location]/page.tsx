@@ -8,8 +8,9 @@ import {
   getTopicLocationEntriesForTopic,
   getTopicLocationEntry,
 } from '@/lib/legal-topics';
-import { buildNotFoundMetadata, buildPageMetadata } from '@/lib/seo';
+import { buildLegalGuideArticleJsonLd, buildNotFoundMetadata, buildPageMetadata } from '@/lib/seo';
 import { isValidLocale } from '@/lib/utils';
+import { JsonLd } from '@/components/common/JsonLd';
 import { TopicLocationPage } from '@/components/seo/TopicLocationPage';
 
 export const dynamicParams = false;
@@ -74,10 +75,24 @@ export default async function TopicLocationRoute({
   const siblingGuides = [...sameTopic, ...sameDistrict];
 
   return (
-    <TopicLocationPage
-      siteContent={siteContent}
-      entry={entry}
-      siblingGuides={siblingGuides}
-    />
+    <>
+      <JsonLd
+        data={buildLegalGuideArticleJsonLd({
+          locale,
+          subpath: entry.subpath,
+          topicSlug: entry.topicSlug,
+          practiceSlug: entry.practiceSlug,
+          practiceTitle: entry.practiceTitle,
+          headline: entry.h1,
+          description: entry.seoDescription,
+          advocateSlug: entry.advocateSlug,
+        })}
+      />
+      <TopicLocationPage
+        siteContent={siteContent}
+        entry={entry}
+        siblingGuides={siblingGuides}
+      />
+    </>
   );
 }

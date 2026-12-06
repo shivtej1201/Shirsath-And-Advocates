@@ -130,31 +130,46 @@ export default async function PracticeIndexPage({
           <div className="flex flex-wrap items-center gap-6 lg:col-span-5 lg:justify-end">
             <Link
               href={localizedPath(locale, 'legal-resources')}
-              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+              className="group inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
             >
-              {content.footer.legalResourcesLinkLabel ??
-                (locale === 'mr' ? 'विधी माहिती केंद्र' : 'Legal Resources')}
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              <span>
+                {content.footer.legalResourcesLinkLabel ??
+                  (locale === 'mr' ? 'विधी माहिती केंद्र' : 'Legal Resources')}
+              </span>
+              <ArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5"
+              />
             </Link>
             <Link
               href={localizedPath(locale, 'areas')}
-              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+              className="group inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
             >
-              {areasCopy.breadcrumbLabel}
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              <span>{areasCopy.breadcrumbLabel}</span>
+              <ArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5"
+              />
             </Link>
             <Link
               href={localizedPath(locale, 'advocates')}
-              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+              className="group inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
             >
-              {practice.advocatesLinkLabel}
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              <span>{practice.advocatesLinkLabel}</span>
+              <ArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5"
+              />
             </Link>
             <Link
               href={localizedPath(locale, 'contact')}
-              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-8 hover:decoration-charcoal"
+              className="group inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
             >
-              {practice.contactLinkLabel}
+              <span>{practice.contactLinkLabel}</span>
+              <ArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5"
+              />
             </Link>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
@@ -76,8 +77,32 @@ export default async function ContactPage({
 
       <Section surface="ivory" spacing="compact" className="pt-0 pb-20 sm:pb-24">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
+          <div className="space-y-8 lg:col-span-4">
             <ContactDetails content={content} />
+            <div className="border-t border-charcoal/14 pt-6">
+              <p className="font-sans text-xs font-medium uppercase tracking-[0.16em] text-muted">
+                {content.footer.navigationHeading}
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                {[
+                  { label: breadcrumbs.about, href: localizedPath(locale, 'about') },
+                  { label: breadcrumbs.advocates, href: localizedPath(locale, 'advocates') },
+                  { label: breadcrumbs.practice, href: localizedPath(locale, 'practice') },
+                  { label: breadcrumbs.areas, href: localizedPath(locale, 'areas') },
+                  { label: breadcrumbs.legalResources, href: localizedPath(locale, 'legal-resources') },
+                  { label: breadcrumbs.office, href: localizedPath(locale, 'office') },
+                ].map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="inline-flex min-h-[44px] items-center font-sans text-xs font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
           <div className="lg:col-span-8">
             <ContactForm

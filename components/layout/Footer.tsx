@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { MapPin } from 'lucide-react';
 import { getContactChannels } from '@/lib/contact-directory';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
@@ -38,12 +39,19 @@ export function Footer({ content }: FooterProps) {
                 <p className="font-sans text-xs uppercase tracking-[0.2em] text-gold">
                   {content.home.eyebrow}
                 </p>
-                <p className="mt-1 font-sans text-[11px] tracking-[0.14em] text-ivory/75">
-                  {footer.organizationDesignation} · {footer.location}
+                <p className="mt-1 font-sans text-xs tracking-[0.06em] text-ivory/80">
+                  {footer.organizationDesignation}
                 </p>
               </div>
             </div>
-            <p className="mt-5 font-sans text-sm text-ivory/85">
+            <p className="mt-4 flex items-start gap-2 font-sans text-xs font-medium leading-relaxed text-ivory">
+              <MapPin
+                aria-hidden="true"
+                className="mt-0.5 h-3.5 w-3.5 shrink-0 stroke-[1.75] text-gold"
+              />
+              <span>{footer.location}</span>
+            </p>
+            <p className="mt-3 font-sans text-sm text-ivory/85">
               {footer.practiceSummary}
             </p>
             <div className="mt-4 space-y-1 font-sans text-xs text-ivory/80">
@@ -160,7 +168,7 @@ export function Footer({ content }: FooterProps) {
 
         <Divider tone="dark" />
 
-        <div className="flex flex-col gap-3 py-6 font-sans text-xs text-ivory/75 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 pt-6 pb-20 font-sans text-xs text-ivory/75 sm:flex-row sm:items-center sm:justify-between sm:py-6">
           <p>
             © {currentYear} {footer.copyrightOwner}
           </p>

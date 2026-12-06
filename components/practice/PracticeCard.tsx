@@ -43,18 +43,17 @@ export function PracticeCard({
 
   return (
     <article className="group relative border-l-2 border-l-transparent transition-colors duration-200 hover:border-l-gold hover:bg-charcoal/[0.02] focus-within:border-l-gold focus-within:bg-charcoal/[0.02]">
-      <div className="grid gap-3 py-6 pl-4 pr-3 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:px-6 sm:py-7">
-        <div className="flex items-center gap-3 sm:col-span-2">
+      <div className="grid gap-3 py-6 pl-4 pr-3 sm:grid-cols-12 sm:items-start sm:gap-6 sm:px-6 sm:py-7">
+        <div className="flex items-center gap-3 sm:col-span-2 sm:pt-1">
           <span className="font-serif text-lg font-medium tracking-wider text-gold-accessible sm:text-xl">
             {area.number}
           </span>
-          <Icon
-            aria-hidden="true"
-            className="h-4 w-4 shrink-0 stroke-[1.5] text-gold-accessible/80 transition-colors duration-200 group-hover:text-charcoal"
-          />
+          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-charcoal/14 bg-white/80 text-gold-accessible transition-colors duration-200 group-hover:border-gold/55 group-hover:text-charcoal">
+            <Icon aria-hidden="true" className="h-4 w-4 shrink-0 stroke-[1.75]" />
+          </span>
         </div>
 
-        <div className="sm:col-span-7">
+        <div className="sm:col-span-6">
           <Heading className="font-serif text-[1.45rem] font-medium leading-snug text-charcoal sm:text-[1.65rem]">
             <Link
               href={href}
@@ -68,12 +67,12 @@ export function PracticeCard({
           </p>
         </div>
 
-        <div className="sm:col-span-3 sm:flex sm:items-center sm:justify-end">
-          <span className="inline-flex min-h-[44px] items-center gap-2 font-sans text-xs font-medium uppercase tracking-[0.16em] text-charcoal transition-colors group-hover:text-gold-accessible">
-            {linkLabel}
+        <div className="sm:col-span-4 sm:flex sm:items-start sm:justify-end sm:pt-0.5">
+          <span className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap font-sans text-xs font-medium uppercase tracking-[0.14em] text-charcoal transition-colors group-hover:text-gold-accessible">
+            <span>{linkLabel}</span>
             <ArrowRight
               aria-hidden="true"
-              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+              className="h-3.5 w-3.5 shrink-0 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-1"
             />
           </span>
         </div>

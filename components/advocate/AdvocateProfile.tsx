@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react';
 import type { AdvocateTeamMember } from '@/lib/advocate-directory';
 import { getContactChannels } from '@/lib/contact-directory';
 import { DISTRICT_MATRIX_PRACTICE_SLUGS, PRACTICE_SLUGS, SITE_CONFIG, type PracticeSlug } from '@/lib/constants';
@@ -80,7 +80,13 @@ export function AdvocateProfile({
     <Section surface="white">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
-          <div className="mx-auto max-w-sm border border-charcoal/15 bg-ivory p-3 lg:mx-0">
+          <div
+            className={
+              member.isPrincipal
+                ? 'mx-auto max-w-sm border border-gold/65 border-t-2 border-t-gold bg-ivory p-3 shadow-sm ring-1 ring-gold/15 lg:mx-0'
+                : 'mx-auto max-w-sm border border-charcoal/15 bg-ivory p-3 lg:mx-0'
+            }
+          >
             <div className="relative aspect-[4/5] w-full overflow-hidden bg-sand">
               <Image
                 src={member.photo ?? advocate.portraitSrc}
@@ -93,14 +99,8 @@ export function AdvocateProfile({
               />
             </div>
             <p className="mt-3 px-1 pb-1 font-sans text-xs leading-relaxed text-muted">
-              {member.name} · {member.designation} ·{' '}
-              {isMr ? 'अधिकृत छायाचित्र उपलब्ध नाही' : 'Official Portrait Omitted'}
+              {member.designation} · {isMr ? 'अधिकृत छायाचित्र उपलब्ध नाही' : 'Official Portrait Omitted'}
             </p>
-            {member.qualifications ? (
-              <p className="px-1 pb-1 font-sans text-xs font-medium tracking-[0.08em] text-charcoal/80">
-                {member.qualifications}
-              </p>
-            ) : null}
           </div>
           <p className="mt-4 max-w-sm border-l-2 border-gold py-1 pl-4 font-sans text-xs leading-relaxed text-muted">
             {advocate.verificationNote}
@@ -109,19 +109,11 @@ export function AdvocateProfile({
 
         <div className="space-y-12 lg:col-span-7">
           <div>
-            <p className="font-sans text-xs font-medium uppercase tracking-[0.22em] text-gold-accessible">
-              {member.designation} · {advocate.organization}
-            </p>
-            <h2 className="mt-2 font-serif text-3xl font-medium text-charcoal sm:text-4xl">
-              {member.name}
+            <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
+              {advocate.biographyHeading}
             </h2>
-            {member.qualifications ? (
-              <p className="mt-2 font-sans text-sm font-medium tracking-[0.12em] text-charcoal/80">
-                {member.qualifications}
-              </p>
-            ) : null}
-            <div aria-hidden="true" className="mt-4 h-px w-12 bg-gold/75" />
-            <div className="mt-6 max-w-[65ch] space-y-4 font-sans text-base leading-[1.72] text-charcoal/85">
+            <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
+            <div className="mt-5 max-w-[65ch] space-y-4 font-sans text-base leading-[1.72] text-charcoal/85">
               {member.biographyParagraphs.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
@@ -133,28 +125,47 @@ export function AdvocateProfile({
               {advocate.credentialsHeading}
             </h2>
             <dl className="mt-5 divide-y divide-charcoal/12 border-y border-charcoal/12">
-              {particulars.map((row) => (
-                <div
-                  key={row.label}
-                  className="grid gap-1 py-4 sm:grid-cols-12 sm:gap-6"
-                >
-                  <dt className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted sm:col-span-4">
-                    {row.label}
-                  </dt>
-                  <dd className="font-sans text-sm leading-relaxed text-charcoal sm:col-span-8">
-                    {row.href ? (
-                      <a
-                        href={row.href}
-                        className="underline decoration-gold underline-offset-4 hover:text-gold-accessible"
-                      >
-                        {row.value}
-                      </a>
-                    ) : (
-                      row.value
-                    )}
-                  </dd>
-                </div>
-              ))}
+              {particulars.map((row) => {
+                const isAddressRow = row.label === advocate.addressLabel;
+                return (
+                  <div
+                    key={row.label}
+                    className={
+                      isAddressRow
+                        ? 'grid gap-1 border-l-2 border-l-gold bg-ivory/60 py-4 pl-3 pr-2 sm:grid-cols-12 sm:gap-6'
+                        : 'grid gap-1 py-4 sm:grid-cols-12 sm:gap-6'
+                    }
+                  >
+                    <dt className="flex items-center gap-2 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted sm:col-span-4">
+                      {isAddressRow ? (
+                        <MapPin
+                          aria-hidden="true"
+                          className="h-4 w-4 shrink-0 stroke-[1.75] text-gold-accessible"
+                        />
+                      ) : null}
+                      <span>{row.label}</span>
+                    </dt>
+                    <dd
+                      className={
+                        isAddressRow
+                          ? 'font-sans text-sm font-medium leading-relaxed text-charcoal sm:col-span-8'
+                          : 'font-sans text-sm leading-relaxed text-charcoal sm:col-span-8'
+                      }
+                    >
+                      {row.href ? (
+                        <a
+                          href={row.href}
+                          className="underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                        >
+                          {row.value}
+                        </a>
+                      ) : (
+                        row.value
+                      )}
+                    </dd>
+                  </div>
+                );
+              })}
               <div className="grid gap-1 py-4 sm:grid-cols-12 sm:gap-6">
                 <dt className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted sm:col-span-4">
                   {advocate.practiceAreasLabel}
@@ -198,7 +209,10 @@ export function AdvocateProfile({
                           <span>
                             {district.name}, {district.stateName}
                           </span>
-                          <ArrowRight aria-hidden="true" className="h-4 w-4 text-gold-accessible" />
+                          <ArrowRight
+                            aria-hidden="true"
+                            className="h-4 w-4 shrink-0 stroke-[1.75] text-gold-accessible"
+                          />
                         </Link>
                       </h3>
                       <span className="font-sans text-xs text-muted">{district.regionLabel}</span>
@@ -218,7 +232,7 @@ export function AdvocateProfile({
                               <span>{isMr ? loc.nameMr : loc.name}</span>
                               <ArrowRight
                                 aria-hidden="true"
-                                className="h-3.5 w-3.5 shrink-0 text-gold-accessible"
+                                className="h-3.5 w-3.5 shrink-0 stroke-[1.75] text-gold-accessible"
                               />
                             </Link>
                             {locServices.length > 0 ? (
@@ -265,7 +279,7 @@ export function AdvocateProfile({
                     className="inline-flex min-h-[44px] items-center gap-1.5 font-sans text-xs font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
                   >
                     <span>{isMr ? 'सर्व विधी संदर्भ' : 'All Legal Resources'}</span>
-                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 stroke-[1.75]" />
                   </Link>
                 </div>
                 {selectiveGuides.length > 0 ? (
@@ -279,7 +293,7 @@ export function AdvocateProfile({
                           <span>{guide.h1}</span>
                           <ArrowRight
                             aria-hidden="true"
-                            className="h-3.5 w-3.5 shrink-0 text-gold-accessible"
+                            className="h-3.5 w-3.5 shrink-0 stroke-[1.75] text-gold-accessible"
                           />
                         </Link>
                       </li>
@@ -305,21 +319,36 @@ export function AdvocateProfile({
           })()}
 
           <div className="flex flex-wrap items-center gap-6">
-            <LinkButton href={localizedPath(locale, 'practice')} variant="primary">
-              {advocate.practiceLinkLabel}
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            <LinkButton
+              href={localizedPath(locale, 'practice')}
+              variant="primary"
+              className="group"
+            >
+              <span>{advocate.practiceLinkLabel}</span>
+              <ArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5"
+              />
             </LinkButton>
             <Link
               href={localizedPath(locale, 'contact')}
-              className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 transition-colors hover:text-gold-accessible"
+              className="group inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 transition-colors hover:text-gold-accessible"
             >
-              {advocate.contactLinkLabel}
+              <span>{advocate.contactLinkLabel}</span>
+              <ArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5"
+              />
             </Link>
             <Link
               href={localizedPath(locale, 'advocates')}
-              className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-8 hover:decoration-charcoal"
+              className="group inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-8 transition-colors hover:decoration-charcoal"
             >
-              {content.team.backToTeamLabel}
+              <ArrowLeft
+                aria-hidden="true"
+                className="h-3.5 w-3.5 shrink-0 stroke-[1.75] transition-transform duration-200 group-hover:-translate-x-0.5"
+              />
+              <span>{content.team.backToTeamLabel}</span>
             </Link>
           </div>
 

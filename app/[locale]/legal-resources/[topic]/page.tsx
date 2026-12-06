@@ -7,8 +7,9 @@ import {
   getLegalTopicBySlug,
   getTopicLocationEntriesForTopic,
 } from '@/lib/legal-topics';
-import { buildNotFoundMetadata, buildPageMetadata } from '@/lib/seo';
+import { buildLegalGuideArticleJsonLd, buildNotFoundMetadata, buildPageMetadata } from '@/lib/seo';
 import { isValidLocale } from '@/lib/utils';
+import { JsonLd } from '@/components/common/JsonLd';
 import { LegalTopicPage } from '@/components/seo/LegalTopicPage';
 
 export const dynamicParams = false;
@@ -66,10 +67,23 @@ export default async function LegalTopicRoute({
   const selectiveGuides = getTopicLocationEntriesForTopic(locale, entry.slug);
 
   return (
-    <LegalTopicPage
-      siteContent={siteContent}
-      entry={entry}
-      selectiveGuides={selectiveGuides}
-    />
+    <>
+      <JsonLd
+        data={buildLegalGuideArticleJsonLd({
+          locale,
+          subpath: entry.subpath,
+          topicSlug: entry.slug,
+          practiceSlug: entry.practiceSlug,
+          practiceTitle: entry.practiceTitle,
+          headline: entry.h1,
+          description: entry.seoDescription,
+        })}
+      />
+      <LegalTopicPage
+        siteContent={siteContent}
+        entry={entry}
+        selectiveGuides={selectiveGuides}
+      />
+    </>
   );
 }

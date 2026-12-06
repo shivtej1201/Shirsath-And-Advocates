@@ -32,7 +32,10 @@ export function Breadcrumb({
               {index > 0 ? (
                 <ChevronRight
                   aria-hidden="true"
-                  className={cn('h-3.5 w-3.5', isDark ? 'text-ivory/45' : 'text-muted/70')}
+                  className={cn(
+                    'h-3.5 w-3.5 shrink-0 stroke-[1.75]',
+                    isDark ? 'text-ivory/45' : 'text-muted/70'
+                  )}
                 />
               ) : null}
               {item.href && !isLast ? (

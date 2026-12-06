@@ -1,6 +1,17 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import {
+  ArrowRight,
+  Clock,
+  Compass,
+  Globe,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+  type LucideIcon,
+} from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
@@ -24,12 +35,8 @@ import { LinkButton } from '@/components/common/Button';
 import { JsonLd } from '@/components/common/JsonLd';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
-import {
-  AuthoritativeSources,
-  EntityQuickFacts,
-} from '@/components/seo/EntitySummaryAndSources';
+import { AuthoritativeSources } from '@/components/seo/EntitySummaryAndSources';
 import { getSourcesForDistrict } from '@/lib/content-sources';
-import { getCoreEntityQuickFacts } from '@/lib/site-entity';
 
 export async function generateMetadata({
   params,
@@ -69,7 +76,6 @@ export default async function OfficePage({
   const ids = getEntityIds();
   const dhulePlace = buildVerifiedPlaceEntity(locale, 'dhule');
   const officeSources = getSourcesForDistrict('dhule', locale);
-  const officeQuickFacts = getCoreEntityQuickFacts(locale, 'office');
 
   const whatsappHref =
     channels.whatsapp.enabled && channels.whatsapp.href
@@ -80,9 +86,19 @@ export default async function OfficePage({
         })
       : null;
 
-  const officeRows: Array<{ label: string; value: string; href?: string | null; isExternal?: boolean }> = [
-    { label: office.addressLabel, value: office.addressValue },
-    { label: office.phoneLabel, value: office.phoneValue, href: channels.phoneHref },
+  const officeRows: Array<{
+    label: string;
+    value: string;
+    Icon: LucideIcon;
+    href?: string | null;
+    isExternal?: boolean;
+  }> = [
+    {
+      label: office.phoneLabel,
+      value: office.phoneValue,
+      Icon: Phone,
+      href: channels.phoneHref,
+    },
   ];
 
   if (whatsappHref) {
@@ -91,6 +107,7 @@ export default async function OfficePage({
       value: isMr
         ? `व्हॉट्सअ‍ॅप (${office.phoneValue})`
         : `WhatsApp (${office.phoneValue})`,
+      Icon: MessageCircle,
       href: whatsappHref,
       isExternal: true,
     });
@@ -100,6 +117,7 @@ export default async function OfficePage({
     officeRows.push({
       label: office.emailLabel,
       value: channels.emailDisplay,
+      Icon: Mail,
       href: channels.emailHref,
     });
   }
@@ -108,13 +126,14 @@ export default async function OfficePage({
     officeRows.push({
       label: office.availabilityLabel,
       value: office.availabilityValue,
+      Icon: ShieldCheck,
     });
   }
 
   officeRows.push(
-    { label: office.timingsLabel, value: office.timingsValue },
-    { label: office.languagesLabel, value: office.languagesValue },
-    { label: office.directionsLabel, value: office.directionsValue }
+    { label: office.timingsLabel, value: office.timingsValue, Icon: Clock },
+    { label: office.languagesLabel, value: office.languagesValue, Icon: Globe },
+    { label: office.directionsLabel, value: office.directionsValue, Icon: Compass }
   );
 
   return (
@@ -210,12 +229,15 @@ export default async function OfficePage({
                     >
                       <Link
                         href={dist.hubHref}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 font-medium text-charcoal underline decoration-gold/70 underline-offset-4 hover:text-gold-accessible"
+                        className="group inline-flex min-h-[44px] items-center gap-1.5 font-medium text-charcoal underline decoration-gold/70 underline-offset-4 hover:text-gold-accessible"
                       >
                         <span>
                           {dist.name}, {dist.stateName}
                         </span>
-                        <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-gold-accessible" />
+                        <ArrowRight
+                          aria-hidden="true"
+                          className="h-3.5 w-3.5 shrink-0 stroke-[1.75] text-gold-accessible transition-transform duration-200 group-hover:translate-x-0.5"
+                        />
                       </Link>
                       <Link
                         href={adv.profileHref}
@@ -237,41 +259,57 @@ export default async function OfficePage({
               </h2>
               <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
 
-              <dl className="mt-6 divide-y divide-charcoal/12 border-y border-charcoal/12">
-                {officeRows.map((row) => (
-                  <div key={row.label} className="grid gap-1 py-4 sm:grid-cols-12 sm:gap-6">
-                    <dt className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted sm:col-span-4">
-                      {row.label}
-                    </dt>
-                    <dd className="font-sans text-sm leading-relaxed text-charcoal sm:col-span-8">
-                      {row.href ? (
-                        <a
-                          href={row.href}
-                          target={row.isExternal ? '_blank' : undefined}
-                          rel={row.isExternal ? 'noopener noreferrer' : undefined}
-                          className="underline decoration-gold underline-offset-4 hover:text-gold-accessible"
-                        >
-                          {row.value}
-                        </a>
-                      ) : (
-                        row.value
-                      )}
-                    </dd>
+              <div className="mt-6 border border-gold/60 border-l-2 border-l-gold bg-ivory/75 p-5">
+                <div className="flex items-start gap-3.5">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-gold/45 bg-white text-gold-accessible">
+                    <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 stroke-[1.75]" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-gold-accessible">
+                      {office.addressLabel}
+                    </p>
+                    <p className="mt-1 font-serif text-xl font-medium leading-snug text-charcoal">
+                      {office.addressValue}
+                    </p>
                   </div>
-                ))}
+                </div>
+              </div>
+
+              <dl className="mt-5 divide-y divide-charcoal/12 border-y border-charcoal/12">
+                {officeRows.map((row) => {
+                  const RowIcon = row.Icon;
+                  return (
+                    <div key={row.label} className="grid gap-1.5 py-4 sm:grid-cols-12 sm:gap-6">
+                      <dt className="flex items-center gap-2.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted sm:col-span-5">
+                        <RowIcon
+                          aria-hidden="true"
+                          className="h-4 w-4 shrink-0 stroke-[1.75] text-gold-accessible"
+                        />
+                        <span>{row.label}</span>
+                      </dt>
+                      <dd className="pl-6 font-sans text-sm leading-relaxed text-charcoal sm:col-span-7 sm:pl-0">
+                        {row.href ? (
+                          <a
+                            href={row.href}
+                            target={row.isExternal ? '_blank' : undefined}
+                            rel={row.isExternal ? 'noopener noreferrer' : undefined}
+                            className="font-medium underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                          >
+                            {row.value}
+                          </a>
+                        ) : (
+                          row.value
+                        )}
+                      </dd>
+                    </div>
+                  );
+                })}
               </dl>
             </div>
 
-            <div className="space-y-4">
-              <p className="border-l-2 border-gold bg-ivory/60 px-4 py-3 font-sans text-xs leading-relaxed text-charcoal/85">
-                {office.verificationNotice}
-              </p>
-              <p className="border-l-2 border-charcoal/30 pl-4 font-sans text-xs leading-relaxed text-muted">
-                {office.multiDistrictOfficeNote}
-              </p>
-            </div>
-
-            <EntityQuickFacts locale={locale} facts={officeQuickFacts} />
+            <p className="border-l-2 border-gold bg-ivory/60 px-4 py-3 font-sans text-xs leading-relaxed text-charcoal/85">
+              {office.verificationNotice}
+            </p>
 
             <AuthoritativeSources locale={locale} sources={officeSources} />
 
@@ -282,11 +320,36 @@ export default async function OfficePage({
               <p className="mt-1.5 font-sans text-xs leading-relaxed text-muted">
                 {office.declarationSummary}
               </p>
-              <div className="mt-4 flex flex-wrap items-center gap-6">
-                <LinkButton href={localizedPath(locale, 'contact')} variant="primary">
-                  {office.contactLinkLabel}
-                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+                <LinkButton
+                  href={localizedPath(locale, 'contact')}
+                  variant="primary"
+                  className="group"
+                >
+                  <span>{office.contactLinkLabel}</span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5"
+                  />
                 </LinkButton>
+                <Link
+                  href={localizedPath(locale, 'about')}
+                  className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+                >
+                  {breadcrumbs.about}
+                </Link>
+                <Link
+                  href={localizedPath(locale, 'practice')}
+                  className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+                >
+                  {breadcrumbs.practice}
+                </Link>
+                <Link
+                  href={localizedPath(locale, 'legal-resources')}
+                  className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+                >
+                  {breadcrumbs.legalResources}
+                </Link>
                 <Link
                   href={localizedPath(locale, 'declaration')}
                   className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"

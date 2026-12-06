@@ -560,27 +560,27 @@ const SERVICE_CLUSTER_NOTE: Record<
   'property-law': {
     hq: {
       en: (locDisplay, districtName, subregionLabel) =>
-        `As a district-seat urban registry belt (${subregionLabel}), property scrutiny in ${locDisplay} covers City Survey property cards, housing society conveyance, and ${districtName} civil or revenue appeals.`,
+        `As a district-seat urban registry belt (${subregionLabel}), property scrutiny in ${locDisplay} covers City Survey property cards, housing society conveyance, ancestral or inherited flat partition, civil injunctions, and ${districtName} civil or revenue appeals (noting 7/12 extracts are fiscal records and do not alone establish ownership).`,
       mr: (locDisplay, districtName, subregionLabel) =>
-        `${locDisplay} (${subregionLabel}) परिसरातील मालमत्ता कामकाजात मिळकत पत्रिका, सोसायटी कन्व्हेयन्स व ${districtName} दिवाणी-महसूल अपिलांचा विचार होतो.`,
+        `${locDisplay} (${subregionLabel}) परिसरातील शहरी मिळकत पत्रिका, सोसायटी हस्तांतरण, कौटुंबिक मालमत्ता वाटप व मनाई हुकूम दावे ${districtName} दिवाणी-महसूल मंचांत चालतात; सातबारा अंतिम मालकी देत नाही.`,
     },
     corridor: {
       en: (locDisplay, districtName, subregionLabel) =>
-        `Across industrial and urbanising transit belts (${subregionLabel}), property diligence in ${locDisplay} prioritises NA permissions, layout sanctions, and registered conveyance records filed in ${districtName}.`,
+        `Across industrial and urbanising transit belts (${subregionLabel}), property diligence in ${locDisplay} prioritises NA permissions, layout sanctions, family settlement or inheritance devolution, civil injunction protection against third-party alienation, and registered conveyance records in ${districtName}, recognizing that revenue entries alone never confer title.`,
       mr: (locDisplay, districtName, subregionLabel) =>
-        `${locDisplay} (${subregionLabel}) औद्योगिक व शहरी पट्ट्यात अकृषिक परवानग्या, लेआऊट मंजुरी व ${districtName} अंतर्गत नोंदणीकृत दस्त तपासले जातात.`,
+        `${locDisplay} (${subregionLabel}) पट्ट्यातील अकृषिक लेआऊट, वारसा हक्क, परस्पर विक्रीवरील मनाई हुकूम व नोंदणीकृत दस्त ${districtName} हद्दीत तपासले जातात.`,
     },
     agrarian: {
       en: (locDisplay, districtName, subregionLabel) =>
-        `Within agrarian circles (${subregionLabel}), immovable title review in ${locDisplay} correlates historical 7/12 extracts, Ferfar mutations, and Sub-Registrar records alongside ${districtName} revenue forums.`,
+        `Within agrarian circles (${subregionLabel}), immovable title review in ${locDisplay} correlates historical 7/12 extracts, 8A holdings, Ferfar mutations, and Sub-Registrar deeds alongside ancestral partition, inheritance rights, possession recovery, civil injunctions, and ${districtName} revenue forums—bearing in mind that 7/12 extracts do not by themselves confer legal ownership.`,
       mr: (locDisplay, districtName, subregionLabel) =>
-        `${locDisplay} (${subregionLabel}) कृषी भागात सातबारा उतारे, फेरफार नोंदी व ${districtName} महसूल प्राधिकरणातील अपिले यांची पडताळणी केली जाते.`,
+        `${locDisplay} (${subregionLabel}) भागातील शेतजमीन वाटप, ८अ व ७/१२ फेरफार नोंदी, ताबा रक्षण व महसूल अपिले ${districtName} अंतर्गत पाहिली जातात.`,
     },
     highland: {
       en: (locDisplay, districtName, subregionLabel) =>
-        `In foothill and revenue subdivisions (${subregionLabel}), property matters in ${locDisplay} carefully check statutory land-tenure conditions, survey boundaries, and revenue records at ${districtName}.`,
+        `In foothill and revenue subdivisions (${subregionLabel}), property matters in ${locDisplay} examine statutory land-tenure covenants, ancestral heirship and inheritance devolution, possession stability, civil injunctions, survey boundaries, and revenue records at ${districtName}, distinguishing fiscal 7/12 entries from civil title.`,
       mr: (locDisplay, districtName, subregionLabel) =>
-        `${locDisplay} (${subregionLabel}) भागातील मालमत्ता प्रकरणांत वैधानिक जमीन हक्क अटी, मोजणी नोंदी व ${districtName} महसूल अभिलेख तपासले जातात.`,
+        `${locDisplay} (${subregionLabel}) परिसरातील मोजणी नकाशे, वैधानिक जमीन हक्क, वारसा व ताबा संरक्षण दावे ${districtName} न्यायिक क्षेत्रात चालतात.`,
     },
   },
   'legal-drafting': {

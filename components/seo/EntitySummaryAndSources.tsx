@@ -92,7 +92,7 @@ export function AuthoritativeSources({
               <span>{src.title}</span>
               <ExternalLink
                 aria-hidden="true"
-                className="h-3.5 w-3.5 shrink-0 text-gold-accessible"
+                className="h-3.5 w-3.5 shrink-0 stroke-[1.75] text-gold-accessible"
               />
             </a>
             <p className="mt-0.5 font-sans text-xs leading-relaxed text-muted">

@@ -63,23 +63,24 @@ export const en: SiteContent = {
     primaryCta: 'Advocates & Coverage',
     secondaryCta: 'Areas of Practice',
     introEyebrow: 'About Shirsath & Associates',
-    introHeading: 'Serving Legal Needs Across Maharashtra.',
+    introHeading: 'Civil, Criminal & Appellate Legal Practice',
     introBody: [
       'Our team is engaged in a range of legal matters encompassing Civil and Criminal Law, with professional practice extending across various Taluka and District Courts in Maharashtra. The practice includes legal research, drafting, court proceedings and assistance in matters relating to property disputes, family and matrimonial disputes, criminal proceedings, financial disputes and other civil matters. Each matter is approached with diligence, legal understanding and professional responsibility.',
       'Representation spans coordinated Taluka and District Court appearances overseen by dedicated counsel alongside matters before the High Court at Aurangabad (Chhatrapati Sambhajinagar).',
     ],
     introLinkLabel: 'About Shirsath & Associates',
-    particularsHeading: 'Practice & Correspondence Overview',
+    particularsHeading: 'Practice Overview',
     particulars: [
       { label: 'Organisation', value: 'Shirsath & Associates' },
-      { label: 'Positioning', value: 'Serving Legal Needs Across Maharashtra.' },
+      {
+        label: 'Principal Advocate',
+        value: 'Adv. Chandan D. Shirsath (B.A. LL.B. | D.T.L. | LL.M.)',
+      },
       {
         label: 'Court Coverage',
         value:
           'Taluka & District Courts across Maharashtra · High Court, Aurangabad (Chhatrapati Sambhajinagar)',
       },
-      { label: 'Availability', value: SITE_CONFIG.availability },
-      { label: 'Office Hours', value: SITE_CONFIG.officeHours },
       { label: 'Languages', value: 'English, Hindi and Marathi' },
     ],
     teamEyebrow: 'Advocates & Representation',
@@ -93,7 +94,7 @@ export const en: SiteContent = {
     practiceDescription:
       'Shirsath & Associates is engaged in legal practice across various judicial forums in Maharashtra, with its principal professional presence in the Khandesh region and practice extending to other jurisdictions, subject to the nature of the matter and applicable court jurisdiction.',
     practiceViewAllLabel: 'Explore all practice areas',
-    practiceItemLinkLabel: 'View scope',
+    practiceItemLinkLabel: 'Practice details',
     coverageEyebrow: 'Court Coverage & Office',
     coverageHeading: 'Taluka, District & High Court Coverage',
     coverageSummary:
@@ -143,41 +144,34 @@ export const en: SiteContent = {
     lead: 'Shirsath & Associates is a legal practice based in Maharashtra, comprising a professional legal team engaged in civil and criminal matters, with professional practice extending across various Taluka and District Courts of Maharashtra. The practice is guided by the principles of legal integrity, diligence and professional responsibility.',
     sections: [
       {
-        heading: '1. Practice Scope & Court Coverage',
-        paragraphs: [
-          'Practice engagement encompasses Taluka Courts and District Courts across Maharashtra — including Dhule, Nandurbar (and the broader Khandesh region), Nashik, and Pune — as well as matters before the High Court at Aurangabad (Chhatrapati Sambhajinagar).',
-          'The office is situated at Pimpalner, Tal. Sakri, Dist. Dhule 424306 under Principal Advocate Adv. Chandan D. Shirsath, undertaking courtroom representation, statutory document scrutiny, and legal drafting without asserting separate physical branches at court complexes.',
-        ],
-      },
-      {
-        heading: '2. Professional Approach',
+        heading: '1. Professional Approach',
         paragraphs: [
           'Every matter begins with examination of available records, applicable statutory limitation periods, and procedural posture before advising on litigation or drafting options.',
           'Written submissions, notices, and transactional documents are prepared with clarity and procedural restraint, without speculative assurances regarding outcomes.',
         ],
       },
       {
-        heading: '3. Advocates & Regional Responsibilities',
+        heading: '2. Advocates & Regional Responsibilities',
         paragraphs: [
           'Matters within Shirsath & Associates are allocated by district: Adv. Chandan D. Shirsath oversees Dhule District, Nandurbar District, and the Khandesh region; Adv. Himanshu Sonawane handles Nashik District; and Adv. Yugandhara Gadage handles Pune District.',
           'Each advocate profile publishes verified name, assigned regional court coverage, covered locations, and practice domains while omitting unverified Bar Council or academic fields not furnished for online disclosure.',
         ],
       },
       {
-        heading: '4. Practice Areas',
+        heading: '3. Practice Areas',
         paragraphs: [
           'Professional work spans eight defined areas: Criminal Law & Litigation, Civil Law & Litigation, Property & Land Disputes, Family & Matrimonial Matters, High Court Matters (Bombay High Court, Bench at Aurangabad), Financial & Banking Matters, Legal Drafting & Documentation, and Legal Consultation & Opinions, subject to the nature of the matter and applicable court jurisdiction.',
         ],
       },
       {
-        heading: '5. Taluka, District & High Court Coverage',
+        heading: '4. Taluka, District & High Court Coverage',
         paragraphs: [
           'Dedicated geographic pages cover courts, cities, and talukas across Maharashtra districts including Dhule, Nandurbar (Khandesh), Nashik, and Pune alongside appellate and writ representation. Legal practice extends to matters before the Bombay High Court, Bench at Aurangabad (Chhatrapati Sambhajinagar), including bail applications, writ petitions, Public Interest Litigations (PILs), criminal and civil appeals, and other constitutional and legal proceedings.',
           'Listing any taluka, district, or court bench identifies the geographic practice coverage overseen by our advocates through our office at Pimpalner, Tal. Sakri, Dist. Dhule 424306, and does not assert a standalone street office in every covered town.',
         ],
       },
       {
-        heading: '6. Professional Standards & Confidentiality',
+        heading: '5. Professional Standards & Confidentiality',
         paragraphs: [
           'Shirsath & Associates adheres strictly to non-solicitation rules, factual accuracy, separation between general 24/7 enquiry availability and fixed office hours (08:00 AM – 7:00 PM, all days), and confidentiality caution prior to formal engagement.',
         ],
@@ -214,7 +208,7 @@ export const en: SiteContent = {
     pendingCredentialsLabel: 'Enrolment & Qualification Records',
     pendingPositionDescription:
       'Additional statutory enrolment records are maintained at the office and are omitted from online publication unless furnished.',
-    viewProfileLabel: 'View advocate profile & covered locations',
+    viewProfileLabel: 'View advocate profile',
     coverageHeading: 'District & Practice Coverage',
     coverageDescription:
       'District assignments link directly to covered city and taluka pages across Maharashtra.',
@@ -361,7 +355,7 @@ export const en: SiteContent = {
         relatedSlugs: ['property-law', 'high-court-matters', 'legal-drafting', 'legal-consultation'],
         seoTitle: 'Civil Law & Litigation | Shirsath & Associates',
         seoDescription:
-          'Civil Law & Litigation at Shirsath & Associates: injunctions, recovery of money, specific performance, declaration, possession, contractual disputes, and appeals.',
+          'Civil Law & Litigation at Shirsath & Associates: injunctions, money recovery, specific performance, declaration, possession, contract disputes, and appeals.',
       },
       {
         slug: 'property-law',
@@ -369,41 +363,41 @@ export const en: SiteContent = {
         title: 'Property & Land Disputes',
         shortTitle: 'Property Law',
         shortSummary:
-          'Legal matters concerning ownership, possession, title disputes, partition, inheritance, land records, mutation entries, property transactions and related revenue proceedings.',
+          'Legal matters concerning ownership, ancestral property, partition, inheritance, possession, 7/12 & 8A land records, mutation entries, civil injunctions, and revenue proceedings.',
         geoQuestion: 'What does Property & Land Disputes practice cover at Shirsath & Associates?',
         geoAnswer:
-          'Property & Land Disputes encompasses legal matters concerning ownership, possession, title disputes, partition, inheritance, land records, mutation entries, property transactions and related revenue proceedings.',
+          'Property & Land Disputes covers ownership, ancestral property, partition and family settlements, inheritance rights, possession, 7/12 extracts (which serve fiscal purposes and do not alone establish ownership), mutation entries, civil injunctions, and revenue proceedings.',
         overview:
-          'Legal matters concerning ownership, possession, title disputes, partition, inheritance, land records, mutation entries, property transactions and related revenue proceedings across Civil Courts and revenue authorities.',
+          'Legal matters concerning immovable ownership, ancestral property, co-parcener partition and family settlements, inheritance and succession rights, possession recovery, 7/12 extracts, 8A khatas, mutation entries (Ferfar), civil injunctions, and revenue proceedings before Civil Courts and revenue authorities.',
         natureOfWorkHeading: 'Common Legal Matters',
         natureOfWork: [
-          'Disputes relating to ownership, adverse or lawful possession, and civil declaration of title.',
-          'Partition suits among co-owners, ancestral inheritance claims, and succession rights.',
-          'Rectification and contest of land records, 7/12 extracts, property cards, and mutation entries (Ferfar).',
-          'Property transactions documentation scrutiny and related proceedings before revenue authorities.',
+          'Title declaration, unlawful dispossession or adverse possession disputes, and Civil Court injunction restraints against alienation.',
+          'Ancestral property partition suits among co-owners, registered family settlements, and inheritance or succession claims.',
+          'Rectification and contest of land records (7/12 extracts, 8A khatas, property cards) and Ferfar mutation entries in revenue proceedings.',
+          'Property transaction document scrutiny and related appeals before Tahsildar, SDO, and Civil Courts.',
         ],
         servicesHeading: 'Scope of Professional Representation',
         servicesProvided: [
-          'Examination of chain of title and public revenue records based strictly on furnished documents.',
-          'Preparation of partition deeds, sale agreements, release deeds, and transaction instruments.',
-          'Litigation before Civil Courts for title, possession, and partition as well as revenue proceedings.',
-          'Filing of objections, public notices, and statutory appeals before revenue officers.',
+          'Examination of chain of title, registered deeds, and public revenue records (noting 7/12 extracts alone are fiscal and do not establish ownership).',
+          'Preparation of partition deeds, family settlement instruments, sale agreements, release deeds, and conveyances.',
+          'Civil litigation for title declaration, ancestral partition, possession recovery, and temporary or permanent civil injunctions.',
+          'Filing of RTS objections, public notices, and statutory mutation appeals before revenue authorities.',
         ],
         documentationHeading: 'Typical Records Reviewed',
         typicalDocuments: [
-          'Registered sale deeds, gift or partition deeds, wills, or succession documents.',
-          'Revenue records including 7/12 extracts, mutation entries (Ferfar), property cards, and survey maps.',
-          'Encumbrance records, tax receipts, and existing tenancy or transaction agreements.',
+          'Registered sale deeds, partition or family settlement deeds, gift/release deeds, wills, and inheritance/succession documents.',
+          'Historical and current 7/12 extracts, Form 8A holdings, Ferfar mutation entries, property cards, and government survey maps.',
+          'Sub-Registrar Index II encumbrance searches, tax receipts, and existing tenancy or transaction agreements.',
         ],
         proceduralContextHeading: 'General Procedural Context',
         proceduralContext:
-          'Immovable property disputes involve verification under property transfer, registration, stamp, and Maharashtra land revenue laws, with contested rights adjudicated before competent Civil Courts or Revenue Authorities.',
+          'Immovable property rights turn on verified conveyance and succession instruments rather than fiscal 7/12 or mutation entries alone; Civil Courts adjudicate title, partition, possession, and civil injunctions while revenue officers examine Ferfar records under the Maharashtra Land Revenue Code.',
         proceduralDisclaimer:
-          'Note: Scope of document scrutiny and revenue or civil proceedings depends strictly on verified records; no uniform historical search window is implied.',
+          'Note: 7/12 extracts and mutation entries are fiscal records and do not by themselves establish conclusive title; document scrutiny depends strictly on verified supporting records.',
         relatedSlugs: ['civil-law', 'legal-drafting', 'legal-consultation'],
         seoTitle: 'Property & Land Disputes | Shirsath & Associates',
         seoDescription:
-          'Property & Land Disputes at Shirsath & Associates: ownership, title disputes, partition, inheritance, land records, mutation entries, and revenue work.',
+          'Property & Land Disputes at Shirsath & Associates: title, ancestral partition, inheritance, possession, 7/12 & Ferfar revenue records, and civil injunctions.',
       },
       {
         slug: 'family-law',
@@ -485,7 +479,7 @@ export const en: SiteContent = {
         proceduralDisclaimer:
           'Note: High Court appearances pertain specifically to proceedings within the jurisdiction of the Bombay High Court, Bench at Aurangabad, and do not imply a separate physical street office at court premises.',
         relatedSlugs: ['criminal-law', 'civil-law', 'property-law', 'legal-consultation'],
-        seoTitle: 'High Court Matters | Shirsath & Associates',
+        seoTitle: 'High Court Matters (Aurangabad Bench) | Shirsath & Associates',
         seoDescription:
           'High Court Matters before the Bombay High Court, Bench at Aurangabad: bail applications, writ petitions, PILs, appeals, revisions, and constitutional remedies.',
       },
@@ -664,7 +658,7 @@ export const en: SiteContent = {
     lead: 'Submit a factual written enquiry to Shirsath & Associates. Please refrain from transmitting confidential or privileged case details prior to formal engagement.',
     formHeading: 'Written Enquiry Form',
     detailsHeading: 'Office Particulars',
-    officeMapLinkLabel: 'Office particulars & verification status',
+    officeMapLinkLabel: 'Office particulars',
     declarationReminder:
       'Submitting this form or communicating through WhatsApp or telephone does not by itself create an advocate-client relationship. Please avoid sending confidential or highly sensitive information before appropriate engagement is established.',
     declarationLinkLabel: 'Review professional declaration',
@@ -788,14 +782,14 @@ export const en: SiteContent = {
           'Legal practice in Maharashtra covering Civil & Criminal Law across Taluka Courts, District Courts, and the High Court at Aurangabad (Chhatrapati Sambhajinagar).',
       },
       about: {
-        title: 'About | Shirsath & Associates',
+        title: 'About Shirsath & Associates | Maharashtra Advocates & Courts',
         description:
           'About Shirsath & Associates: professional legal team across Taluka Courts, District Courts, and the High Court at Aurangabad (Chhatrapati Sambhajinagar).',
       },
       advocates: {
         title: 'Advocates & Regional Coverage | Shirsath & Associates',
         description:
-          'Directory of advocates at Shirsath & Associates serving across Taluka and District Courts in Dhule, Nandurbar, Nashik, and Pune, and the High Court at Aurangabad.',
+          'Directory of advocates at Shirsath & Associates serving Taluka and District Courts in Dhule, Nandurbar, Nashik, and Pune, and the High Court at Aurangabad.',
       },
       advocateProfile: {
         title: 'Adv. Chandan D. Shirsath | Shirsath & Associates',
@@ -803,17 +797,17 @@ export const en: SiteContent = {
           'Factual profile of Principal Advocate Adv. Chandan D. Shirsath covering Dhule, Nandurbar, and Khandesh at Shirsath & Associates.',
       },
       practice: {
-        title: 'Practices | Shirsath & Associates',
+        title: '8 Legal Practice Areas | Shirsath & Associates Maharashtra',
         description:
           '8 legal practice areas at Shirsath & Associates across Maharashtra and Khandesh, subject to the nature of the matter and applicable court jurisdiction.',
       },
       office: {
-        title: 'Office Particulars | Shirsath & Associates',
+        title: 'Office Address: Pimpalner, Sakri, Dhule | Shirsath & Associates',
         description:
-          'Official office address (Pimpalner, Tal. Sakri, Dist. Dhule 424306), mobile/WhatsApp (+91 7887512383), availability (24/7), and office hours (08:00 AM – 7:00 PM).',
+          'Official Pimpalner, Tal. Sakri, Dist. Dhule 424306 office address, mobile/WhatsApp (+91 7887512383), 24/7 availability, and 08:00 AM – 7:00 PM hours.',
       },
       contact: {
-        title: 'Contact | Shirsath & Associates',
+        title: 'Contact Shirsath & Associates | Pimpalner, Dhule Enquiries',
         description:
           'Submit a written enquiry or reach Shirsath & Associates at Pimpalner, Tal. Sakri, Dist. Dhule 424306 (Mobile/WhatsApp: +91 7887512383).',
       },

@@ -6,6 +6,9 @@ import {
   type Locale,
 } from './constants';
 import { canonical, localizedPath } from './utils';
+import { getEntityIds } from './entities/canonical-entities';
+import { getSourcesForLegalTopic } from './seo/legal-source-registry';
+import { SITE_ENTITY } from './site-entity';
 
 export { canonical };
 
@@ -171,4 +174,47 @@ export function buildPracticeAreaServiceJsonLd(params: {
   description: string;
 }) {
   return buildServiceEntity(params);
+}
+
+/**
+ * Emits Schema.org Article structured data strictly for genuine legal-information guides
+ * (`Legal_Topic_Guide` and `Topic_x_Location_Guide`), linking author, publisher, and citations.
+ */
+export function buildLegalGuideArticleJsonLd(params: {
+  locale: Locale;
+  subpath: string;
+  topicSlug: string;
+  practiceSlug: import('./constants').PracticeSlug;
+  practiceTitle: string;
+  headline: string;
+  description: string;
+  advocateSlug?: string;
+}) {
+  const ids = getEntityIds();
+  const pageUrl = canonical(localizedPath(params.locale, params.subpath));
+  const authorId = params.advocateSlug ? ids.teamMember(params.advocateSlug) : ids.organization;
+  const citations = getSourcesForLegalTopic({
+    topicSlug: params.topicSlug,
+    practiceSlug: params.practiceSlug,
+    locale: params.locale,
+  }).map((src) => src.url);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${pageUrl}#article`,
+    headline: params.headline,
+    description: params.description,
+    url: pageUrl,
+    inLanguage: params.locale === 'mr' ? 'mr-IN' : 'en-IN',
+    isAccessibleForFree: true,
+    articleSection: params.practiceTitle,
+    datePublished: SITE_ENTITY.editorialGovernance.lastReviewedIso,
+    dateModified: '2026-12-03',
+    mainEntityOfPage: { '@id': ids.webPage(pageUrl) },
+    author: { '@id': authorId },
+    publisher: { '@id': ids.organization },
+    about: [{ '@id': ids.legalService }],
+    ...(citations.length > 0 ? { citation: citations } : {}),
+  };
 }

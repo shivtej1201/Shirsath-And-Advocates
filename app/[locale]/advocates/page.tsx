@@ -111,7 +111,7 @@ export default async function AdvocatesDirectoryPage({
             title={team.activeMembersHeading}
             description={team.coverageDescription}
           />
-          <div className="mt-8 grid gap-8 lg:grid-cols-3">
+          <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {publishedMembers.map((member) => {
               const memberDistricts = member.districtIds
                 .map((id) => districtBySlug.get(id))
@@ -119,10 +119,20 @@ export default async function AdvocatesDirectoryPage({
               return (
                 <article
                   key={member.id}
-                  className="flex flex-col justify-between border-t-2 border-charcoal bg-ivory/60 p-6 sm:p-7"
+                  className={
+                    member.isPrincipal
+                      ? 'flex flex-col justify-between border border-gold/65 border-t-2 border-t-gold bg-white p-6 shadow-sm ring-1 ring-gold/15 sm:p-7 md:col-span-2 lg:col-span-1'
+                      : 'flex flex-col justify-between border border-charcoal/14 border-t-2 border-t-charcoal bg-ivory/60 p-6 sm:p-7'
+                  }
                 >
                   <div>
-                    <div className="mb-5 aspect-[4/5] w-full max-w-[14rem] overflow-hidden border border-charcoal/15 bg-sand">
+                    <div
+                      className={
+                        member.isPrincipal
+                          ? 'mb-5 aspect-[4/5] w-full max-w-[14rem] overflow-hidden border border-gold/55 bg-sand'
+                          : 'mb-5 aspect-[4/5] w-full max-w-[14rem] overflow-hidden border border-charcoal/15 bg-sand'
+                      }
+                    >
                       <Image
                         src={member.photo ?? advocate.portraitSrc}
                         alt={`${member.name} — ${content.brand.name}`}
@@ -131,14 +141,20 @@ export default async function AdvocatesDirectoryPage({
                         className="h-full w-full object-cover"
                       />
                     </div>
-                    <p className="font-sans text-xs font-medium uppercase tracking-[0.18em] text-gold-accessible">
-                      {member.designation}
-                    </p>
-                    <h3 className="mt-1 font-serif text-2xl font-medium text-charcoal">
+                    {member.isPrincipal ? (
+                      <span className="inline-flex items-center border border-gold/55 bg-ivory px-2.5 py-0.5 font-sans text-xs font-medium uppercase tracking-[0.16em] text-gold-accessible">
+                        {member.designation}
+                      </span>
+                    ) : (
+                      <p className="font-sans text-xs font-medium uppercase tracking-[0.18em] text-gold-accessible">
+                        {member.designation}
+                      </p>
+                    )}
+                    <h3 className="mt-2 font-serif text-2xl font-medium text-charcoal">
                       {member.name}
                     </h3>
                     {member.qualifications ? (
-                      <p className="mt-1.5 font-sans text-xs font-medium tracking-[0.12em] text-charcoal/80">
+                      <p className="mt-1.5 font-sans text-xs font-medium tracking-[0.08em] text-charcoal/85">
                         {member.qualifications}
                       </p>
                     ) : null}
@@ -174,9 +190,16 @@ export default async function AdvocatesDirectoryPage({
                   </div>
                   {member.profileHref ? (
                     <div className="mt-6">
-                      <LinkButton href={member.profileHref} variant="primary">
-                        {team.viewProfileLabel}
-                        <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                      <LinkButton
+                        href={member.profileHref}
+                        variant="primary"
+                        className="group w-full justify-center whitespace-nowrap px-4"
+                      >
+                        <span>{team.viewProfileLabel}</span>
+                        <ArrowRight
+                          aria-hidden="true"
+                          className="h-4 w-4 shrink-0 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5"
+                        />
                       </LinkButton>
                     </div>
                   ) : null}
@@ -186,7 +209,40 @@ export default async function AdvocatesDirectoryPage({
           </div>
         </div>
 
-        <div className="mt-14 grid gap-8 border-t border-charcoal/14 pt-12 lg:grid-cols-12">
+        <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-charcoal/14 pt-6">
+          <Link
+            href={localizedPath(locale, 'about')}
+            className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+          >
+            {breadcrumbs.about}
+          </Link>
+          <Link
+            href={localizedPath(locale, 'practice')}
+            className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+          >
+            {breadcrumbs.practice}
+          </Link>
+          <Link
+            href={localizedPath(locale, 'areas')}
+            className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+          >
+            {breadcrumbs.areas}
+          </Link>
+          <Link
+            href={localizedPath(locale, 'legal-resources')}
+            className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+          >
+            {breadcrumbs.legalResources}
+          </Link>
+          <Link
+            href={localizedPath(locale, 'office')}
+            className="inline-flex min-h-[44px] items-center font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+          >
+            {breadcrumbs.office}
+          </Link>
+        </div>
+
+        <div className="mt-8 grid gap-8 border-t border-charcoal/14 pt-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <EntityQuickFacts locale={locale} facts={advocateQuickFacts} />
           </div>

@@ -22,13 +22,29 @@ export function PracticeOverview({ content }: PracticeOverviewProps) {
             title={home.practiceHeading}
             description={home.practiceDescription}
           />
-          <div className="mt-7">
+          <div className="mt-7 flex flex-col items-start gap-3">
             <Link
               href={localizedPath(locale, 'practice')}
-              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 transition-colors hover:text-gold-accessible"
+              className="group inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 transition-colors hover:text-gold-accessible"
             >
-              {home.practiceViewAllLabel}
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              <span>{home.practiceViewAllLabel}</span>
+              <ArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5"
+              />
+            </Link>
+            <Link
+              href={localizedPath(locale, 'legal-resources')}
+              className="group inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-charcoal/35 underline-offset-8 transition-colors hover:text-gold-accessible hover:decoration-gold"
+            >
+              <span>
+                {content.footer.legalResourcesLinkLabel ??
+                  (locale === 'mr' ? 'विधी माहिती केंद्र' : 'Legal Resources')}
+              </span>
+              <ArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5"
+              />
             </Link>
           </div>
         </div>

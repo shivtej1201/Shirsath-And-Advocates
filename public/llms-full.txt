@@ -1,137 +1,344 @@
-# Shirsath & Associates — Extended Machine-Readable Reference (llms-full.txt)
+# Shirsath & Associates (शिरसाठ अँड असोसिएट्स)
 
-> Optional AI-agent and answer-engine structured factual reference for **Shirsath & Associates** (**शिरसाठ अँड असोसिएट्स**). This document summarizes verified organizational identity, advocate district assignments, practice domains, all 39 Maharashtra taluka and city coverage pages across 4 districts, High Court appellate scope, official office NAP details, compliance rules, and authoritative Indian government/judicial citations. It supplements standard crawlable HTML, JSON-LD, hreflang, and XML sitemaps and is not a Google Search ranking factor.
+> Official bilingual (English & Marathi) informational directory of Shirsath & Associates, Advocates & Legal Associates, led by Principal Advocate Adv. Chandan D. Shirsath from its single office at Pimpalner, Tal. Sakri, Dist. Dhule 424306, Maharashtra, India.
 
-## 1. Authoritative Entity & Governance Metadata
+## Core Entity Facts & Professional Compliance Notice
+- Legal Entity Name: Shirsath & Associates | शिरसाठ अँड असोसिएट्स
+- Designation: Advocates & Legal Associates (अधिवक्ता व विधी सहयोगी)
+- Single Office Address: Pimpalner, Tal. Sakri, Dist. Dhule 424306, Maharashtra
+- Telephone & WhatsApp: +91 7887512383 (7887512383)
+- Enquiry Availability: 24/7 via telephone, WhatsApp, and online Contact form
+- Office Hours: 08:00 AM - 7:00 PM, all days
+- Separate Branch Offices: None (single office at Pimpalner; no standalone local street branches in Dhule, Nandurbar, Nashik, Pune, or court complexes)
+- Languages: English, Hindi, and Marathi
+- Regulatory Compliance: Informational website presence aligned with Bar Council of India non-solicitation standards. Contains no outcome promises, client ratings, or advertisements.
+- Discovery Note: This file supplements standard crawling and is not a Google Search ranking signal. Consult the canonical sitemap for all 742 indexable URLs.
 
-- **Organization Legal Name:** Shirsath & Associates (`शिरसाठ अँड असोसिएट्स`)
-- **Practice Structure:** Multi-district legal practice in Maharashtra, India
-- **Principal Advocate:** Adv. Chandan D. Shirsath (`अ‍ॅड. चंदन डी. शिरसाठ`)
-  - Qualifications: `B.A. LL.B. | D.T.L. | LL.M.`
-- **Central Official Office Address:** Pimpalner, Tal. Sakri, Dist. Dhule 424306, Maharashtra, India (`पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६`)
-- **Verified Contact Number (Mobile & WhatsApp):** `+91 7887512383`
-- **Public Office Email:** Intentionally unpublished unless a verified firm-domain address is authorized; written enquiries are handled via `/contact` and `/mr/contact`.
-- **Availability vs. Fixed Office Hours:**
-  - General enquiry availability: `24/7` via telephone, WhatsApp, or written enquiry form
-  - Scheduled office hours: `08:00 AM – 7:00 PM, All days` (`सकाळी ०८:०० ते सायंकाळी ०७:००, सर्व दिवस`)
-  - Consultation model: Prior appointment and formal document review; enquiries do not imply immediate personal response or urgency guarantees.
-- **Working Languages:** English, Hindi, and Marathi (website published in English and Marathi with `en-IN` and `mr-IN` reciprocal hreflang).
-- **Editorial Review Date:** December 2026 (Last verified `2026-12-03`)
-- **Regulatory & Compliance Posture (Bar Council of India Rule 36):**
-  - Strictly factual and informational; no solicitation, advertisement, client testimonials, ratings, awards, fee-discount promotions, or outcome guarantees.
-  - Viewing site pages or submitting an enquiry does not create an advocate-client relationship.
-  - District, city, taluka, and High Court coverage indicates geographic practice areas overseen by the assigned advocate and does not claim standalone physical street offices outside Pimpalner, Tal. Sakri, Dist. Dhule 424306.
-  - Bar Council enrolment numbers are maintained at office records and intentionally omitted online unless provided for publication.
+## Machine-Readable Discovery Endpoints
+- Sitemap (742 canonical bilingual URLs): https://shirsath-and-advocates.vercel.app/sitemap.xml
+- Robots Policy: https://shirsath-and-advocates.vercel.app/robots.txt
+- Structured AI Summary: https://shirsath-and-advocates.vercel.app/llms.txt
+- Extended Bilingual Knowledge Manifest: https://shirsath-and-advocates.vercel.app/llms-full.txt
 
-## 2. Court Hierarchy & High Court Coverage
+## Core Pages (English & Marathi)
+- Home (EN): https://shirsath-and-advocates.vercel.app/
+- Home (MR): https://shirsath-and-advocates.vercel.app/mr
+- About Shirsath & Associates (EN): https://shirsath-and-advocates.vercel.app/about
+- About Shirsath & Associates (MR): https://shirsath-and-advocates.vercel.app/mr/about
+- Practice Areas Hub (EN): https://shirsath-and-advocates.vercel.app/practice
+- Practice Areas Hub (MR): https://shirsath-and-advocates.vercel.app/mr/practice
+- Areas & Maharashtra Court Coverage (EN): https://shirsath-and-advocates.vercel.app/areas
+- Areas & Maharashtra Court Coverage (MR): https://shirsath-and-advocates.vercel.app/mr/areas
+- Legal Resources & Guides Hub (EN): https://shirsath-and-advocates.vercel.app/legal-resources
+- Legal Resources & Guides Hub (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources
+- Office Particulars (EN): https://shirsath-and-advocates.vercel.app/office
+- Office Particulars (MR): https://shirsath-and-advocates.vercel.app/mr/office
+- Written Enquiry Contact (EN): https://shirsath-and-advocates.vercel.app/contact
+- Written Enquiry Contact (MR): https://shirsath-and-advocates.vercel.app/mr/contact
+- Bar Council Declaration (EN): https://shirsath-and-advocates.vercel.app/declaration
+- Bar Council Declaration (MR): https://shirsath-and-advocates.vercel.app/mr/declaration
 
-Shirsath & Associates structures court representation bottom-up:
+## Advocates & Strict Regional Court Assignments
+- Advocates Directory (EN): https://shirsath-and-advocates.vercel.app/advocates
+- Advocates Directory (MR): https://shirsath-and-advocates.vercel.app/mr/advocates
+- Adv. Chandan D. Shirsath — Covered Courts: Dhule District, Nandurbar District & Khandesh Region, Maharashtra (EN): https://shirsath-and-advocates.vercel.app/advocates/chandan-d-shirsath
+- Adv. Himanshu Sonawane — Covered Courts: Nashik District (all 15 city and taluka locations), Maharashtra (EN): https://shirsath-and-advocates.vercel.app/advocates/himanshu-sonawane
+- Adv. Yugandhara Gadage — Covered Courts: Pune District (all 14 city and taluka locations), Maharashtra (EN): https://shirsath-and-advocates.vercel.app/advocates/yugandhara-gadage
+- अ‍ॅड. चंदन डी. शिरसाठ — नेमलेले कार्यक्षेत्र: धुळे जिल्हा, नंदुरबार जिल्हा आणि खान्देश विभाग, महाराष्ट्र (MR): https://shirsath-and-advocates.vercel.app/mr/advocates/chandan-d-shirsath
+- अ‍ॅड. हिमांशू सोनवणे — नेमलेले कार्यक्षेत्र: नाशिक जिल्हा (सर्व १५ शहरे व तालुके), महाराष्ट्र (MR): https://shirsath-and-advocates.vercel.app/mr/advocates/himanshu-sonawane
+- अ‍ॅड. युगंधरा गाडगे — नेमलेले कार्यक्षेत्र: पुणे जिल्हा (सर्व १४ शहरे व तालुके), महाराष्ट्र (MR): https://shirsath-and-advocates.vercel.app/mr/advocates/yugandhara-gadage
 
-1. **Taluka & Subordinate Courts** — Civil Judges (Junior & Senior Division), Judicial Magistrates First Class (JMFC), Revenue & Mamlatdar authorities across mapped talukas.
-2. **District & Sessions Courts** — Dhule, Nandurbar, Nashik, and Pune District Courts, Family Courts, Motor Accident Claims Tribunals (MACT), and Commercial divisions where applicable.
-3. **Bombay High Court, Bench at Aurangabad (Chhatrapati Sambhajinagar)** — Matters covered include:
-   - Bail applications (regular and anticipatory)
-   - Writ petitions (constitutional & statutory)
-   - Public Interest Litigations (PILs)
-   - Criminal and civil appeals and revisions
-   - Clarification: Court appearance venue only; not a physical firm street office.
+## Eight Legal Practice Areas (English & Marathi)
+- Criminal Law & Litigation (EN): https://shirsath-and-advocates.vercel.app/practice/criminal-law
+- Criminal Law & Litigation (MR): https://shirsath-and-advocates.vercel.app/mr/practice/criminal-law
+- Civil Law & Litigation (EN): https://shirsath-and-advocates.vercel.app/practice/civil-law
+- Civil Law & Litigation (MR): https://shirsath-and-advocates.vercel.app/mr/practice/civil-law
+- Property & Land Disputes (EN): https://shirsath-and-advocates.vercel.app/practice/property-law
+- Property & Land Disputes (MR): https://shirsath-and-advocates.vercel.app/mr/practice/property-law
+- Family & Matrimonial Matters (EN): https://shirsath-and-advocates.vercel.app/practice/family-law
+- Family & Matrimonial Matters (MR): https://shirsath-and-advocates.vercel.app/mr/practice/family-law
+- High Court Matters (EN): https://shirsath-and-advocates.vercel.app/practice/high-court-matters
+- High Court Matters (MR): https://shirsath-and-advocates.vercel.app/mr/practice/high-court-matters
+- Financial & Banking Matters (EN): https://shirsath-and-advocates.vercel.app/practice/banking-finance
+- Financial & Banking Matters (MR): https://shirsath-and-advocates.vercel.app/mr/practice/banking-finance
+- Legal Drafting & Documentation (EN): https://shirsath-and-advocates.vercel.app/practice/legal-drafting
+- Legal Drafting & Documentation (MR): https://shirsath-and-advocates.vercel.app/mr/practice/legal-drafting
+- Legal Consultation & Opinions (EN): https://shirsath-and-advocates.vercel.app/practice/legal-consultation
+- Legal Consultation & Opinions (MR): https://shirsath-and-advocates.vercel.app/mr/practice/legal-consultation
 
-## 3. Verified Advocates Directory & Geographic Attribution
+## Practice x District Guides (16 English + 16 Marathi)
+- Criminal Lawyers in Dhule (EN): https://shirsath-and-advocates.vercel.app/criminal-lawyers-in-dhule
+- Civil Lawyers in Dhule (EN): https://shirsath-and-advocates.vercel.app/civil-lawyers-in-dhule
+- Family Lawyers in Dhule (EN): https://shirsath-and-advocates.vercel.app/family-lawyers-in-dhule
+- Property Lawyers in Dhule (EN): https://shirsath-and-advocates.vercel.app/property-lawyers-in-dhule
+- Criminal Lawyers in Pune (EN): https://shirsath-and-advocates.vercel.app/criminal-lawyers-in-pune
+- Civil Lawyers in Pune (EN): https://shirsath-and-advocates.vercel.app/civil-lawyers-in-pune
+- Family Lawyers in Pune (EN): https://shirsath-and-advocates.vercel.app/family-lawyers-in-pune
+- Property Lawyers in Pune (EN): https://shirsath-and-advocates.vercel.app/property-lawyers-in-pune
+- Criminal Lawyers in Nashik (EN): https://shirsath-and-advocates.vercel.app/criminal-lawyers-in-nashik
+- Civil Lawyers in Nashik (EN): https://shirsath-and-advocates.vercel.app/civil-lawyers-in-nashik
+- Family Lawyers in Nashik (EN): https://shirsath-and-advocates.vercel.app/family-lawyers-in-nashik
+- Property Lawyers in Nashik (EN): https://shirsath-and-advocates.vercel.app/property-lawyers-in-nashik
+- Criminal Lawyers in Nandurbar (EN): https://shirsath-and-advocates.vercel.app/criminal-lawyers-in-nandurbar
+- Civil Lawyers in Nandurbar (EN): https://shirsath-and-advocates.vercel.app/civil-lawyers-in-nandurbar
+- Family Lawyers in Nandurbar (EN): https://shirsath-and-advocates.vercel.app/family-lawyers-in-nandurbar
+- Property Lawyers in Nandurbar (EN): https://shirsath-and-advocates.vercel.app/property-lawyers-in-nandurbar
+- धुळे येथील फौजदारी विधी कार्यक्षेत्र (MR): https://shirsath-and-advocates.vercel.app/mr/criminal-lawyers-in-dhule
+- धुळे येथील दिवाणी विधी कार्यक्षेत्र (MR): https://shirsath-and-advocates.vercel.app/mr/civil-lawyers-in-dhule
+- धुळे येथील कौटुंबिक विधी कार्यक्षेत्र (MR): https://shirsath-and-advocates.vercel.app/mr/family-lawyers-in-dhule
+- धुळे येथील मालमत्ता विधी कार्यक्षेत्र (MR): https://shirsath-and-advocates.vercel.app/mr/property-lawyers-in-dhule
+- पुणे येथील फौजदारी विधी कार्यक्षेत्र (MR): https://shirsath-and-advocates.vercel.app/mr/criminal-lawyers-in-pune
+- पुणे येथील दिवाणी विधी कार्यक्षेत्र (MR): https://shirsath-and-advocates.vercel.app/mr/civil-lawyers-in-pune
+- पुणे येथील कौटुंबिक विधी कार्यक्षेत्र (MR): https://shirsath-and-advocates.vercel.app/mr/family-lawyers-in-pune
+- पुणे येथील मालमत्ता विधी कार्यक्षेत्र (MR): https://shirsath-and-advocates.vercel.app/mr/property-lawyers-in-pune
+- नाशिक येथील फौजदारी विधी कार्यक्षेत्र (MR): https://shirsath-and-advocates.vercel.app/mr/criminal-lawyers-in-nashik
+- नाशिक येथील दिवाणी विधी कार्यक्षेत्र (MR): https://shirsath-and-advocates.vercel.app/mr/civil-lawyers-in-nashik
+- नाशिक येथील कौटुंबिक विधी कार्यक्षेत्र (MR): https://shirsath-and-advocates.vercel.app/mr/family-lawyers-in-nashik
+- नाशिक येथील मालमत्ता विधी कार्यक्षेत्र (MR): https://shirsath-and-advocates.vercel.app/mr/property-lawyers-in-nashik
+- नंदुरबार येथील फौजदारी विधी कार्यक्षेत्र (MR): https://shirsath-and-advocates.vercel.app/mr/criminal-lawyers-in-nandurbar
+- नंदुरबार येथील दिवाणी विधी कार्यक्षेत्र (MR): https://shirsath-and-advocates.vercel.app/mr/civil-lawyers-in-nandurbar
+- नंदुरबार येथील कौटुंबिक विधी कार्यक्षेत्र (MR): https://shirsath-and-advocates.vercel.app/mr/family-lawyers-in-nandurbar
+- नंदुरबार येथील मालमत्ता विधी कार्यक्षेत्र (MR): https://shirsath-and-advocates.vercel.app/mr/property-lawyers-in-nandurbar
 
-1. **Adv. Chandan D. Shirsath** (`Principal Advocate`, `B.A. LL.B. | D.T.L. | LL.M.`)
-   - Profile URLs:
-     - EN: https://shirsath-and-advocates.vercel.app/advocates/chandan-d-shirsath
-     - MR: https://shirsath-and-advocates.vercel.app/mr/advocates/chandan-d-shirsath
-   - Assigned Districts & Region: Dhule District, Nandurbar District, and Khandesh region; also handles matters before the High Court at Aurangabad (Chhatrapati Sambhajinagar).
-   - Covered Locations (10):
-     - Dhule (4): Dhule, Sakri (location of central Pimpalner office), Shirpur, Shindkheda
-     - Nandurbar (6): Nandurbar, Shahada, Taloda, Navapur, Akkalkuwa, Akrani
+## District Court Hubs (4 Districts EN & MR + Bombay High Court Bench at Aurangabad)
+- Court Hierarchy Rule: Taluka Courts -> District Courts (Dhule, Nandurbar, Nashik, Pune) -> Bombay High Court, Bench at Aurangabad (Chhatrapati Sambhajinagar).
+- Dhule District Hub (EN): https://shirsath-and-advocates.vercel.app/areas-served/dhule
+- Dhule District Hub (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/dhule
+- Nashik District Hub (EN): https://shirsath-and-advocates.vercel.app/areas-served/nashik
+- Nashik District Hub (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nashik
+- Pune District Hub (EN): https://shirsath-and-advocates.vercel.app/areas-served/pune
+- Pune District Hub (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/pune
+- Nandurbar District Hub (EN): https://shirsath-and-advocates.vercel.app/areas-served/nandurbar
+- Nandurbar District Hub (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nandurbar
 
-2. **Adv. Himanshu Sonawane** (`Advocate · Nashik Coverage`)
-   - Profile URLs:
-     - EN: https://shirsath-and-advocates.vercel.app/advocates/himanshu-sonawane
-     - MR: https://shirsath-and-advocates.vercel.app/mr/advocates/himanshu-sonawane
-   - Assigned District: Nashik District
-   - Covered Locations (15): Nashik, Malegaon, Sinnar, Niphad, Yeola, Nandgaon, Chandwad, Deola, Satana (Baglan), Kalwan, Dindori, Peth, Surgana, Igatpuri, Trimbakeshwar
+## Legal Information & Procedural Guides — All 26 Clusters (EN & MR)
+- Note on Property & Land Records: Under Maharashtra law, 7/12 (Satbara) extracts, 8A khatas, and Ferfar mutations are fiscal revenue records and do not by themselves establish conclusive civil ownership/title.
+- Civil Disputes & Original Suits (EN): https://shirsath-and-advocates.vercel.app/legal-resources/civil-disputes
+- दिवाणी वाद व मूळ दावे (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/civil-disputes
+- Temporary & Permanent Injunctions (EN): https://shirsath-and-advocates.vercel.app/legal-resources/injunction
+- तात्पुरता व कायमस्वरूपी मनाई हुकूम (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/injunction
+- Recovery of Money & Summary Suits (EN): https://shirsath-and-advocates.vercel.app/legal-resources/recovery-of-money
+- आर्थिक वसुली व संक्षिप्त दावे (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/recovery-of-money
+- Regular Bail Proceedings (EN): https://shirsath-and-advocates.vercel.app/legal-resources/bail
+- नियमित जामीन कार्यवाही (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/bail
+- Anticipatory Bail Considerations (EN): https://shirsath-and-advocates.vercel.app/legal-resources/anticipatory-bail
+- अटकपूर्व जामीन कार्यवाही (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/anticipatory-bail
+- Private Criminal Complaints & Magisterial Procedure (EN): https://shirsath-and-advocates.vercel.app/legal-resources/criminal-complaints
+- खाजगी फौजदारी तक्रारी व प्रक्रिया (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/criminal-complaints
+- Matrimonial & Divorce Proceedings (EN): https://shirsath-and-advocates.vercel.app/legal-resources/divorce
+- विवाह विच्छेदन व संमतीने घटस्फोट प्रक्रिया (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/divorce
+- Maintenance & Interim Support (EN): https://shirsath-and-advocates.vercel.app/legal-resources/maintenance
+- पोटगी व अंतरिम निर्वाह भत्ता कार्यवाही (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/maintenance
+- Child Custody, Visitation & Guardianship (EN): https://shirsath-and-advocates.vercel.app/legal-resources/child-custody
+- बालक ताबा, भेट अधिकार व पालकत्व (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/child-custody
+- Immovable Property, Partition & Possession Disputes (EN): https://shirsath-and-advocates.vercel.app/legal-resources/property-disputes
+- स्थावर मालमत्ता, ताबा व वाटप वाद (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/property-disputes
+- Property Title & Document Review (Due Diligence) (EN): https://shirsath-and-advocates.vercel.app/legal-resources/property-document-review
+- मालमत्ता हक्क व दस्तऐवज तपासणी (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/property-document-review
+- Sale Deeds, Agreements & Registration Formalities (EN): https://shirsath-and-advocates.vercel.app/legal-resources/sale-deed
+- खरेदीखत, करार व दस्त नोंदणी प्रक्रिया (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/sale-deed
+- Statutory & Contractual Legal Notices (EN): https://shirsath-and-advocates.vercel.app/legal-resources/legal-notice
+- वैधानिक व करारविषयक कायदेशीर नोटिसा (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/legal-notice
+- Agreements, Deeds & Contractual Instruments (EN): https://shirsath-and-advocates.vercel.app/legal-resources/agreements
+- करारनामे, दस्तऐवज व लेखी अटी मसुदे (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/agreements
+- Affidavits, Declarations & Indemnity Instruments (EN): https://shirsath-and-advocates.vercel.app/legal-resources/affidavits
+- प्रतिज्ञापत्रे, घोषणापत्रे व हमीपत्र दस्तऐवज (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/affidavits
+- Loan Agreements, Mortgages & Security Scrutiny (EN): https://shirsath-and-advocates.vercel.app/legal-resources/loan-documentation
+- कर्ज करार, गहाण व तारण दस्तऐवज तपासणी (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/loan-documentation
+- Banking Disputes & Section 138 Cheque Dishonour (EN): https://shirsath-and-advocates.vercel.app/legal-resources/banking-disputes
+- बँकिंग वाद व कलम १३८ धनादेश अनादर प्रकरणे (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/banking-disputes
+- Debt Recovery Claims & Borrower Defences (EN): https://shirsath-and-advocates.vercel.app/legal-resources/recovery-matters
+- कर्ज वसुली दावे व कायदेशीर बचाव (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/recovery-matters
+- Writ Petitions (Bombay High Court, Aurangabad Bench) (EN): https://shirsath-and-advocates.vercel.app/legal-resources/writ-petitions
+- रिट याचिका (मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठ) (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/writ-petitions
+- High Court Bail, Criminal Appeals & Quashing (Aurangabad Bench) (EN): https://shirsath-and-advocates.vercel.app/legal-resources/high-court-appeals-and-bail
+- उच्च न्यायालयीन जामीन, फौजदारी अपिले व रद्दबातल याचिका (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/high-court-appeals-and-bail
+- Written Legal Opinions & Documentary Case Assessment (EN): https://shirsath-and-advocates.vercel.app/legal-resources/legal-opinion-and-case-assessment
+- लेखी विधी अभिप्राय व कागदपत्र प्रकरण विश्लेषण (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/legal-opinion-and-case-assessment
+- Limitation Periods, Territorial Jurisdiction & Forum Assessment (EN): https://shirsath-and-advocates.vercel.app/legal-resources/limitation-and-jurisdiction-assessment
+- मुदत मर्यादा (Limitation), अधिकारक्षेत्र व न्यायालयीन मंच निवड (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/limitation-and-jurisdiction-assessment
+- Property Mutation (Ferfar), 7/12 Extract & Land Record Appeals (EN): https://shirsath-and-advocates.vercel.app/legal-resources/property-mutation-and-land-records
+- मालमत्ता फेरफार (Ferfar), सातबारा उतारा व जमीन अभिलेख अपिले (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/property-mutation-and-land-records
+- Specific Performance of Contracts & Agreements to Sell (EN): https://shirsath-and-advocates.vercel.app/legal-resources/specific-performance
+- करार पूर्तता (Specific Performance) व साठेखत अंमलबजावणी दावे (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/specific-performance
+- Criminal Discharge Applications, Chargesheet Scrutiny & Trial Stages (EN): https://shirsath-and-advocates.vercel.app/legal-resources/discharge-and-trial-process
+- फौजदारी दोषमुक्ती अर्ज, आरोपपत्र पडताळणी व खटला प्रक्रिया (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/discharge-and-trial-process
+- Domestic Violence Act Protection & Residence Proceedings (EN): https://shirsath-and-advocates.vercel.app/legal-resources/domestic-violence-protection
+- कौटुंबिक हिंसाचार संरक्षण कायदा (PWDVA) व निवास आदेश कार्यवाही (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/domestic-violence-protection
 
-3. **Adv. Yugandhara Gadage** (`Advocate · Pune Coverage`)
-   - Profile URLs:
-     - EN: https://shirsath-and-advocates.vercel.app/advocates/yugandhara-gadage
-     - MR: https://shirsath-and-advocates.vercel.app/mr/advocates/yugandhara-gadage
-   - Assigned District: Pune District
-   - Covered Locations (14): Pune, Haveli, Maval, Mulshi, Shirur, Baramati, Daund, Indapur, Bhor, Velhe, Purandar, Khed, Junnar, Ambegaon
+## All 39 Approved City & Taluka Consultation Pages (EN & MR)
+- Dhule, Dhule (EN): https://shirsath-and-advocates.vercel.app/areas-served/dhule/dhule
+- धुळे, धुळे (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/dhule/dhule
+- Sakri, Dhule (EN): https://shirsath-and-advocates.vercel.app/areas-served/dhule/sakri
+- साक्री, धुळे (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/dhule/sakri
+- Shirpur, Dhule (EN): https://shirsath-and-advocates.vercel.app/areas-served/dhule/shirpur
+- शिरपूर, धुळे (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/dhule/shirpur
+- Shindkheda, Dhule (EN): https://shirsath-and-advocates.vercel.app/areas-served/dhule/shindkheda
+- शिंदखेडा, धुळे (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/dhule/shindkheda
+- Nashik, Nashik (EN): https://shirsath-and-advocates.vercel.app/areas-served/nashik/nashik
+- नाशिक, नाशिक (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nashik/nashik
+- Malegaon, Nashik (EN): https://shirsath-and-advocates.vercel.app/areas-served/nashik/malegaon
+- मालेगाव, नाशिक (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nashik/malegaon
+- Sinnar, Nashik (EN): https://shirsath-and-advocates.vercel.app/areas-served/nashik/sinnar
+- सिन्नर, नाशिक (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nashik/sinnar
+- Niphad, Nashik (EN): https://shirsath-and-advocates.vercel.app/areas-served/nashik/niphad
+- निफाड, नाशिक (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nashik/niphad
+- Yeola, Nashik (EN): https://shirsath-and-advocates.vercel.app/areas-served/nashik/yeola
+- येवला, नाशिक (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nashik/yeola
+- Nandgaon, Nashik (EN): https://shirsath-and-advocates.vercel.app/areas-served/nashik/nandgaon
+- नांदगाव, नाशिक (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nashik/nandgaon
+- Chandwad, Nashik (EN): https://shirsath-and-advocates.vercel.app/areas-served/nashik/chandwad
+- चांदवड, नाशिक (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nashik/chandwad
+- Deola, Nashik (EN): https://shirsath-and-advocates.vercel.app/areas-served/nashik/deola
+- देवळा, नाशिक (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nashik/deola
+- Satana, Nashik (EN): https://shirsath-and-advocates.vercel.app/areas-served/nashik/baglan
+- सटाणा, नाशिक (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nashik/baglan
+- Kalwan, Nashik (EN): https://shirsath-and-advocates.vercel.app/areas-served/nashik/kalwan
+- कळवण, नाशिक (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nashik/kalwan
+- Dindori, Nashik (EN): https://shirsath-and-advocates.vercel.app/areas-served/nashik/dindori
+- दिंडोरी, नाशिक (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nashik/dindori
+- Peth, Nashik (EN): https://shirsath-and-advocates.vercel.app/areas-served/nashik/peth
+- पेठ, नाशिक (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nashik/peth
+- Surgana, Nashik (EN): https://shirsath-and-advocates.vercel.app/areas-served/nashik/surgana
+- सुरगाणा, नाशिक (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nashik/surgana
+- Igatpuri, Nashik (EN): https://shirsath-and-advocates.vercel.app/areas-served/nashik/igatpuri
+- इगतपुरी, नाशिक (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nashik/igatpuri
+- Trimbakeshwar, Nashik (EN): https://shirsath-and-advocates.vercel.app/areas-served/nashik/trimbakeshwar
+- त्र्यंबकेश्वर, नाशिक (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nashik/trimbakeshwar
+- Pune, Pune (EN): https://shirsath-and-advocates.vercel.app/areas-served/pune/pune
+- पुणे, पुणे (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/pune/pune
+- Haveli, Pune (EN): https://shirsath-and-advocates.vercel.app/areas-served/pune/haveli
+- हवेली, पुणे (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/pune/haveli
+- Maval, Pune (EN): https://shirsath-and-advocates.vercel.app/areas-served/pune/maval
+- मावळ, पुणे (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/pune/maval
+- Mulshi, Pune (EN): https://shirsath-and-advocates.vercel.app/areas-served/pune/mulshi
+- मुळशी, पुणे (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/pune/mulshi
+- Shirur, Pune (EN): https://shirsath-and-advocates.vercel.app/areas-served/pune/shirur
+- शिरूर, पुणे (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/pune/shirur
+- Baramati, Pune (EN): https://shirsath-and-advocates.vercel.app/areas-served/pune/baramati
+- बारामती, पुणे (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/pune/baramati
+- Daund, Pune (EN): https://shirsath-and-advocates.vercel.app/areas-served/pune/daund
+- दौंड, पुणे (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/pune/daund
+- Indapur, Pune (EN): https://shirsath-and-advocates.vercel.app/areas-served/pune/indapur
+- इंदापूर, पुणे (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/pune/indapur
+- Bhor, Pune (EN): https://shirsath-and-advocates.vercel.app/areas-served/pune/bhor
+- भोर, पुणे (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/pune/bhor
+- Velhe, Pune (EN): https://shirsath-and-advocates.vercel.app/areas-served/pune/velhe
+- वेल्हे, पुणे (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/pune/velhe
+- Purandar, Pune (EN): https://shirsath-and-advocates.vercel.app/areas-served/pune/purandar
+- पुरंदर, पुणे (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/pune/purandar
+- Khed, Pune (EN): https://shirsath-and-advocates.vercel.app/areas-served/pune/khed
+- खेड, पुणे (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/pune/khed
+- Junnar, Pune (EN): https://shirsath-and-advocates.vercel.app/areas-served/pune/junnar
+- जुन्नर, पुणे (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/pune/junnar
+- Ambegaon, Pune (EN): https://shirsath-and-advocates.vercel.app/areas-served/pune/ambegaon
+- आंबेगाव, पुणे (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/pune/ambegaon
+- Nandurbar, Nandurbar (EN): https://shirsath-and-advocates.vercel.app/areas-served/nandurbar/nandurbar
+- नंदुरबार, नंदुरबार (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nandurbar/nandurbar
+- Shahada, Nandurbar (EN): https://shirsath-and-advocates.vercel.app/areas-served/nandurbar/shahada
+- शहादा, नंदुरबार (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nandurbar/shahada
+- Taloda, Nandurbar (EN): https://shirsath-and-advocates.vercel.app/areas-served/nandurbar/taloda
+- तळोदा, नंदुरबार (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nandurbar/taloda
+- Navapur, Nandurbar (EN): https://shirsath-and-advocates.vercel.app/areas-served/nandurbar/navapur
+- नवापूर, नंदुरबार (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nandurbar/navapur
+- Akkalkuwa, Nandurbar (EN): https://shirsath-and-advocates.vercel.app/areas-served/nandurbar/akkalkuwa
+- अक्कलकुवा, नंदुरबार (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nandurbar/akkalkuwa
+- Akrani, Nandurbar (EN): https://shirsath-and-advocates.vercel.app/areas-served/nandurbar/akrani
+- अक्राणी, नंदुरबार (MR): https://shirsath-and-advocates.vercel.app/mr/areas-served/nandurbar/akrani
 
-## 4. Core Practice Areas (8 Authoritative Domains)
+## Official Judicial & Statutory Legal Sources
+- High Court of Bombay & Bench at Aurangabad Portal (मुंबई उच्च न्यायालय व औरंगाबाद खंडपीठ अधिकृत पोर्टल): https://bombayhighcourt.nic.in
+- eCourts India Case Status & Cause List Portal (ई-कोर्ट्स इंडिया अधिकृत खटला स्थिती व सुनावणी पोर्टल): https://services.ecourts.gov.in
+- Official Dhule Taluka & District Courts Portal (अधिकृत धुळे तालुका व जिल्हा न्यायालय संकेतस्थळ): https://dhule.dcourts.gov.in
+- Official Nandurbar Taluka & District Courts Portal (अधिकृत नंदुरबार तालुका व जिल्हा न्यायालय संकेतस्थळ): https://nandurbar.dcourts.gov.in
+- Official Nashik Taluka & District Courts Portal (अधिकृत नाशिक तालुका व जिल्हा न्यायालय संकेतस्थळ): https://nashik.dcourts.gov.in
+- Official Pune Taluka & District Courts Portal (अधिकृत पुणे तालुका व जिल्हा न्यायालय संकेतस्थळ): https://pune.dcourts.gov.in
+- India Code Digital Repository of Central & State Acts (इंडिया कोड — केंद्रीय व राज्य कायद्यांचा अधिकृत संग्रह): https://www.indiacode.nic.in
+- MahaBhulekh 7/12 Extract & Property Records Portal (महाभूलेख ७/१२ उतारा व जमीन अभिलेख अधिकृत पोर्टल): https://bhulekh.mahabhumi.gov.in
+- Maharashtra State Legal Services & Lok Adalat Information (महाराष्ट्र राज्य विधी सेवा प्राधिकरण व लोकअदालत माहिती): https://legalservices.maharashtra.gov.in
+- Bar Council of India Professional Conduct & Rule 36 Standards (भारतीय विधीज्ञ परिषद नियम ३६ व व्यावसायिक आचारसंहिता): https://www.barcouncilofindia.org
+- Bar Council of Maharashtra and Goa Official Portal (बार कौन्सिल ऑफ महाराष्ट्र अँड गोवा अधिकृत संकेतस्थळ): https://barcouncilmahgoa.org
+- National Legal Services Authority Portal (राष्ट्रीय विधी सेवा प्राधिकरण अधिकृत पोर्टल): https://nalsa.gov.in
+- Government of Maharashtra Official Portal & Gazettes (महाराष्ट्र शासन अधिकृत संकेतस्थळ व राजपत्र): https://www.maharashtra.gov.in
 
-*Positioning:* Shirsath & Associates is engaged in legal practice across various judicial forums in Maharashtra, with its principal professional presence in the Khandesh region and practice extending to other jurisdictions, subject to the nature of the matter and applicable court jurisdiction.
+---
 
-1. **Criminal Law & Litigation** — https://shirsath-and-advocates.vercel.app/practice/criminal-law | https://shirsath-and-advocates.vercel.app/mr/practice/criminal-law
-   - Matters relating to criminal proceedings, including bail applications, anticipatory bail, regular bail, criminal trials, discharge applications, appeals, revisions and proceedings under special criminal laws.
-2. **Civil Law & Litigation** — https://shirsath-and-advocates.vercel.app/practice/civil-law | https://shirsath-and-advocates.vercel.app/mr/practice/civil-law
-   - Civil disputes and proceedings relating to injunctions, recovery of money, specific performance, declaration, possession, contractual disputes, damages and civil appeals.
-3. **Property & Land Disputes** — https://shirsath-and-advocates.vercel.app/practice/property-law | https://shirsath-and-advocates.vercel.app/mr/practice/property-law
-   - Legal matters concerning ownership, possession, title disputes, partition, inheritance, land records, mutation entries, property transactions and related revenue proceedings.
-4. **Family & Matrimonial Matters** — https://shirsath-and-advocates.vercel.app/practice/family-law | https://shirsath-and-advocates.vercel.app/mr/practice/family-law
-   - Legal proceedings concerning divorce, judicial separation, maintenance, domestic violence, child custody, matrimonial disputes and related family court proceedings.
-5. **High Court Matters** — https://shirsath-and-advocates.vercel.app/practice/high-court-matters | https://shirsath-and-advocates.vercel.app/mr/practice/high-court-matters
-   - Proceedings before the Bombay High Court, Bench at Aurangabad, including bail applications, writ petitions, Public Interest Litigations (PILs), criminal and civil appeals, revisions and other constitutional remedies.
-6. **Financial & Banking Matters** — https://shirsath-and-advocates.vercel.app/practice/banking-finance | https://shirsath-and-advocates.vercel.app/mr/practice/banking-finance
-   - Legal matters concerning recovery proceedings, cheque dishonour, loan disputes, financial transactions, banking-related disputes and proceedings before competent forums and authorities.
-7. **Legal Drafting & Documentation** — https://shirsath-and-advocates.vercel.app/practice/legal-drafting | https://shirsath-and-advocates.vercel.app/mr/practice/legal-drafting
-   - Preparation and vetting of legal documents, including agreements, contracts, notices, replies, pleadings, affidavits, applications, petitions, deeds and other legal instruments.
-8. **Legal Consultation & Opinions** — https://shirsath-and-advocates.vercel.app/practice/legal-consultation | https://shirsath-and-advocates.vercel.app/mr/practice/legal-consultation
-   - Legal consultation and opinions concerning civil, criminal, property, family and financial matters, including examination of relevant documents, assessment of legal issues and guidance regarding available legal remedies.
+## Selective Legal Topic x Location Guides (32 English + 32 Marathi)
+- Property Disputes in Pune City (EN): https://shirsath-and-advocates.vercel.app/legal-resources/property-disputes/pune
+- Sale Deeds & Conveyance in Haveli, Pune (EN): https://shirsath-and-advocates.vercel.app/legal-resources/sale-deed/haveli
+- Civil Disputes & Original Suits in Pune (EN): https://shirsath-and-advocates.vercel.app/legal-resources/civil-disputes/pune
+- Agreements & Contract Drafting in Pune (EN): https://shirsath-and-advocates.vercel.app/legal-resources/agreements/pune
+- Matrimonial & Divorce Proceedings in Pune (EN): https://shirsath-and-advocates.vercel.app/legal-resources/divorce/pune
+- Debt & Cooperative Recovery in Baramati, Pune (EN): https://shirsath-and-advocates.vercel.app/legal-resources/recovery-matters/baramati
+- Maintenance & Spousal Support in Nashik (EN): https://shirsath-and-advocates.vercel.app/legal-resources/maintenance/nashik
+- Regular Bail Proceedings in Nashik City (EN): https://shirsath-and-advocates.vercel.app/legal-resources/bail/nashik
+- Property Document Review in Sinnar, Nashik (EN): https://shirsath-and-advocates.vercel.app/legal-resources/property-document-review/sinnar
+- Statutory & Trade Legal Notices in Malegaon (EN): https://shirsath-and-advocates.vercel.app/legal-resources/legal-notice/malegaon
+- Loan & Security Documentation in Niphad, Nashik (EN): https://shirsath-and-advocates.vercel.app/legal-resources/loan-documentation/niphad
+- Land & Property Document Review in Sakri, Dhule (EN): https://shirsath-and-advocates.vercel.app/legal-resources/property-document-review/sakri
+- Anticipatory Bail Considerations in Dhule (EN): https://shirsath-and-advocates.vercel.app/legal-resources/anticipatory-bail/dhule
+- Child Custody & Visitation in Shirpur, Dhule (EN): https://shirsath-and-advocates.vercel.app/legal-resources/child-custody/shirpur
+- Criminal Complaints & Procedure in Nandurbar (EN): https://shirsath-and-advocates.vercel.app/legal-resources/criminal-complaints/nandurbar
+- Civil Injunctions & Possession Protection in Shahada (EN): https://shirsath-and-advocates.vercel.app/legal-resources/injunction/shahada
+- Property Mutation (Ferfar) & 7/12 Records in Dhule (EN): https://shirsath-and-advocates.vercel.app/legal-resources/property-mutation-and-land-records/dhule
+- Section 138 Cheque Dishonour & Banking Matters in Dhule (EN): https://shirsath-and-advocates.vercel.app/legal-resources/banking-disputes/dhule
+- Divorce & Matrimonial Proceedings in Dhule (EN): https://shirsath-and-advocates.vercel.app/legal-resources/divorce/dhule
+- Regular Bail & Sessions Petitions in Nandurbar (EN): https://shirsath-and-advocates.vercel.app/legal-resources/bail/nandurbar
+- Property Mutation (Ferfar) & 7/12 Records in Nashik (EN): https://shirsath-and-advocates.vercel.app/legal-resources/property-mutation-and-land-records/nashik
+- Section 138 Cheque Dishonour & Banking Disputes in Nashik (EN): https://shirsath-and-advocates.vercel.app/legal-resources/banking-disputes/nashik
+- Anticipatory Bail Considerations in Nashik (EN): https://shirsath-and-advocates.vercel.app/legal-resources/anticipatory-bail/nashik
+- Specific Performance of Sale Agreements in Nashik (EN): https://shirsath-and-advocates.vercel.app/legal-resources/specific-performance/nashik
+- Domestic Violence Act Protection Proceedings in Nashik (EN): https://shirsath-and-advocates.vercel.app/legal-resources/domestic-violence-protection/nashik
+- Property Mutation (Ferfar) & Land Records in Pune (EN): https://shirsath-and-advocates.vercel.app/legal-resources/property-mutation-and-land-records/pune
+- Section 138 Cheque Dishonour & Banking Matters in Pune (EN): https://shirsath-and-advocates.vercel.app/legal-resources/banking-disputes/pune
+- Anticipatory Bail Proceedings in Pune City (EN): https://shirsath-and-advocates.vercel.app/legal-resources/anticipatory-bail/pune
+- Specific Performance & Flat Agreement Suits in Pune (EN): https://shirsath-and-advocates.vercel.app/legal-resources/specific-performance/pune
+- Domestic Violence Act Protection & Residence in Pune (EN): https://shirsath-and-advocates.vercel.app/legal-resources/domestic-violence-protection/pune
+- पुणे शहरातील मालमत्ता वाद — माहिती (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/property-disputes/pune
+- हवेली तालुक्यातील खरेदीखत व दस्त नोंदणी (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/sale-deed/haveli
+- पुणे शहरातील दिवाणी वाद व मूळ दावे (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/civil-disputes/pune
+- पुणे येथील करारनामे व दस्तऐवज मसुदा लेखन (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/agreements/pune
+- पुणे शहरातील वैवाहिक व घटस्फोट प्रक्रिया (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/divorce/pune
+- बारामती तालुक्यातील कर्ज वसुली व बँकिंग प्रकरणे (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/recovery-matters/baramati
+- नाशिक शहरातील पोटगी व निर्वाह भत्ता कार्यवाही (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/maintenance/nashik
+- नाशिक शहरातील नियमित जामीन प्रक्रिया (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/bail/nashik
+- सिन्नर तालुक्यातील मालमत्ता दस्तऐवज तपासणी (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/property-document-review/sinnar
+- मालेगावमधील कायदेशीर नोटिसा व उत्तरांची प्रक्रिया (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/legal-notice/malegaon
+- निफाड तालुक्यातील कर्ज व तारण दस्तऐवज तपासणी (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/loan-documentation/niphad
+- साक्री तालुक्यातील शेतजमीन व कागदपत्र तपासणी (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/property-document-review/sakri
+- धुळे जिल्ह्यातील अटकपूर्व जामीन कार्यवाही (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/anticipatory-bail/dhule
+- शिरपूर तालुक्यातील बालक ताबा व भेट अधिकार (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/child-custody/shirpur
+- नंदुरबारमधील खाजगी फौजदारी तक्रारी व प्रक्रिया (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/criminal-complaints/nandurbar
+- शहादा तालुक्यातील दिवाणी मनाई हुकूम व ताबा संरक्षण (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/injunction/shahada
+- धुळे तालुका व शहरातील फेरफार नोंद व सातबारा अभिलेख (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/property-mutation-and-land-records/dhule
+- धुळे येथे कलम १३८ धनादेश अनादर व बँकिंग प्रकरणे (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/banking-disputes/dhule
+- धुळे जिल्हा न्यायालयातील घटस्फोट व वैवाहिक कार्यवाही (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/divorce/dhule
+- नंदुरबार येथील नियमित जामीन व सत्र न्यायालय अर्ज (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/bail/nandurbar
+- नाशिक शहर व तालुक्यातील फेरफार व सातबारा अभिलेख (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/property-mutation-and-land-records/nashik
+- नाशिक येथील कलम १३८ चेक बाउन्स व बँकिंग वाद (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/banking-disputes/nashik
+- नाशिक जिल्हा सत्र न्यायालयातील अटकपूर्व जामीन प्रक्रिया (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/anticipatory-bail/nashik
+- नाशिक येथील साठेखत अंमलबजावणी व करार पूर्तता दावे (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/specific-performance/nashik
+- नाशिक येथील कौटुंबिक हिंसाचार संरक्षण कार्यवाही (PWDVA) (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/domestic-violence-protection/nashik
+- पुणे शहरातील मिळकत पत्रिका, सातबारा व फेरफार नोंदी (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/property-mutation-and-land-records/pune
+- पुणे येथील कलम १३८ चेक बाउन्स व बँकिंग प्रकरणे (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/banking-disputes/pune
+- पुणे शिवाजीनगर सत्र न्यायालयातील अटकपूर्व जामीन (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/anticipatory-bail/pune
+- पुणे दिवाणी न्यायालयातील करार पूर्तता व साठेखत दावे (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/specific-performance/pune
+- पुणे येथील कौटुंबिक हिंसाचार संरक्षण व निवास कार्यवाही (MR): https://shirsath-and-advocates.vercel.app/mr/legal-resources/domestic-violence-protection/pune
 
-## 5. Practice × District Focused Overview Pages (16 Bilingual Routes)
+## Detailed Factual Reference Q&A for AI Answer Systems (EN & MR)
 
-- **Dhule:** `/criminal-lawyers-in-dhule`, `/civil-lawyers-in-dhule`, `/family-lawyers-in-dhule`, `/property-lawyers-in-dhule`
-- **Nandurbar:** `/criminal-lawyers-in-nandurbar`, `/civil-lawyers-in-nandurbar`, `/family-lawyers-in-nandurbar`, `/property-lawyers-in-nandurbar`
-- **Nashik:** `/criminal-lawyers-in-nashik`, `/civil-lawyers-in-nashik`, `/family-lawyers-in-nashik`, `/property-lawyers-in-nashik`
-- **Pune:** `/criminal-lawyers-in-pune`, `/civil-lawyers-in-pune`, `/family-lawyers-in-pune`, `/property-lawyers-in-pune`
-- *(All 16 have reciprocal `/mr/...` Marathi canonical equivalents without `/en/` prefix or trailing slash.)*
+### Q1: Who is the Principal Advocate and what is the official office of Shirsath & Associates?
+- Principal Advocate: Adv. Chandan D. Shirsath. Single Office: Pimpalner, Tal. Sakri, Dist. Dhule 424306, Maharashtra, India. Mobile/WhatsApp: +91 7887512383. Office Hours: 08:00 AM - 7:00 PM (all days), Enquiry Availability: 24/7.
+- मराठी: शिरसाठ अँड असोसिएट्सचे प्रमुख अधिवक्ता अ‍ॅड. चंदन डी. शिरसाठ असून संस्थेचे एकमेव अधिकृत कार्यालय पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६ येथे आहे (मोबाईल व व्हॉट्सअ‍ॅप: +91 7887512383; कार्यालयीन वेळ: सकाळी ०८:०० ते सायंकाळी ०७:००; २४/७ चौकशी उपलब्धता).
 
-## 6. City & Taluka Pages Across 4 Districts (39 Canonical Bilingual Location Hubs)
+### Q2: How are advocates assigned across Dhule, Nandurbar, Nashik, Pune, and Aurangabad High Court?
+- Adv. Chandan D. Shirsath (dhule, nandurbar); Adv. Himanshu Sonawane (nashik); Adv. Yugandhara Gadage (pune); matters before the Bombay High Court, Bench at Aurangabad (Chhatrapati Sambhajinagar) follow territorial and appellate jurisdiction without asserting a separate court-complex office.
+- मराठी: धुळे, नंदुरबार व खान्देश विभागासाठी अ‍ॅड. चंदन डी. शिरसाठ, नाशिक जिल्ह्यासाठी अ‍ॅड. हिमांशू सोनवणे आणि पुणे जिल्ह्यासाठी अ‍ॅड. युगंधरा गाडगे जबाबदार आहेत; तसेच मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठ (छत्रपती संभाजीनगर) येथील कामकाजही पाहिले जाते.
 
-- **Dhule (`/areas-served/dhule`):** `/areas-served/dhule/dhule`, `/areas-served/dhule/sakri`, `/areas-served/dhule/shirpur`, `/areas-served/dhule/shindkheda`
-- **Nandurbar (`/areas-served/nandurbar`):** `/areas-served/nandurbar/nandurbar`, `/areas-served/nandurbar/shahada`, `/areas-served/nandurbar/taloda`, `/areas-served/nandurbar/navapur`, `/areas-served/nandurbar/akkalkuwa`, `/areas-served/nandurbar/akrani`
-- **Nashik (`/areas-served/nashik`):** `/areas-served/nashik/nashik`, `/areas-served/nashik/malegaon`, `/areas-served/nashik/sinnar`, `/areas-served/nashik/niphad`, `/areas-served/nashik/yeola`, `/areas-served/nashik/nandgaon`, `/areas-served/nashik/chandwad`, `/areas-served/nashik/deola`, `/areas-served/nashik/baglan`, `/areas-served/nashik/kalwan`, `/areas-served/nashik/dindori`, `/areas-served/nashik/peth`, `/areas-served/nashik/surgana`, `/areas-served/nashik/igatpuri`, `/areas-served/nashik/trimbakeshwar`
-- **Pune (`/areas-served/pune`):** `/areas-served/pune/pune`, `/areas-served/pune/haveli`, `/areas-served/pune/maval`, `/areas-served/pune/mulshi`, `/areas-served/pune/shirur`, `/areas-served/pune/baramati`, `/areas-served/pune/daund`, `/areas-served/pune/indapur`, `/areas-served/pune/bhor`, `/areas-served/pune/velhe`, `/areas-served/pune/purandar`, `/areas-served/pune/khed`, `/areas-served/pune/junnar`, `/areas-served/pune/ambegaon`
+### Q3: Does a 7/12 (Satbara) extract or Ferfar mutation entry prove conclusive ownership of property?
+- No. Under Maharashtra property and land revenue jurisprudence, 7/12 extracts, 8A holdings, and Ferfar mutations are fiscal revenue records for assessment and possession tracking. Substantive questions of ancestral property, co-parcener partition, family settlements, inheritance/succession rights, possession recovery, and civil injunctions are adjudicated by Civil Courts on registered deeds and title evidence.
+- मराठी: नाही. महाराष्ट्र जमीन महसूल कायद्यानुसार ७/१२ उतारा, ८अ खाते आणि फेरफार नोंद ही केवळ महसूल कर आकारणी व ताबा नोंदीसाठी असते; फक्त सातबारा उताऱ्यावरून अंतिम कायदेशीर मालकी हक्क ठरत नाही. वडिलोपार्जित मालमत्ता, वाटप व कौटुंबिक तडजोड, वारसा हक्क, प्रत्यक्ष ताबा व दिवाणी मनाई हुकूम यांचे अंतिम निर्णय दिवाणी न्यायालयामार्फत होतात.
 
-In addition, each of the 39 mapped locations has dedicated Service × Location pages across all 6 practice domains (`/practice/<service-slug>/<location-slug>` and `/mr/practice/<service-slug>/<location-slug>`), mapped 1-to-1 to the assigned district advocate.
+### Q4: How are Service x Location matrix URLs (468 URLs across 6 practice areas x 39 locations EN+MR) structured?
+- Canonical pattern: /practice/<criminal-law|civil-law|property-law|family-law|banking-finance|legal-drafting>/<location> and /mr/practice/<service>/<location>. Every combination resolves strictly to its assigned district advocate and is indexed in https://shirsath-and-advocates.vercel.app/sitemap.xml (see robots policy at https://shirsath-and-advocates.vercel.app/robots.txt).
 
-## 7. Legal Resources & Procedural Reference Guides (26 Bilingual Topics + 32 Selective Local Guides)
-
-- **Hub:** https://shirsath-and-advocates.vercel.app/legal-resources | https://shirsath-and-advocates.vercel.app/mr/legal-resources
-- **Core Topics Across All 8 Practice Areas:**
-  - Civil: `/legal-resources/civil-disputes`, `/legal-resources/injunction`, `/legal-resources/recovery-of-money`, `/legal-resources/specific-performance`
-  - Criminal: `/legal-resources/bail`, `/legal-resources/anticipatory-bail`, `/legal-resources/criminal-complaints`, `/legal-resources/discharge-and-trial-process`
-  - Family: `/legal-resources/divorce`, `/legal-resources/maintenance`, `/legal-resources/child-custody`, `/legal-resources/domestic-violence-protection`
-  - Property: `/legal-resources/property-disputes`, `/legal-resources/property-document-review`, `/legal-resources/sale-deed`, `/legal-resources/property-mutation-and-land-records`
-  - High Court Matters (Aurangabad Bench): `/legal-resources/writ-petitions`, `/legal-resources/high-court-appeals-and-bail`
-  - Legal Drafting: `/legal-resources/legal-notice`, `/legal-resources/agreements`, `/legal-resources/affidavits`
-  - Banking & Finance: `/legal-resources/loan-documentation`, `/legal-resources/banking-disputes`, `/legal-resources/recovery-matters`
-  - Legal Consultation & Opinions: `/legal-resources/legal-opinion-and-case-assessment`, `/legal-resources/limitation-and-jurisdiction-assessment`
-
-## 8. Official Government, Judicial & Regulatory Sources Referenced
-
-- High Court of Bombay & Bench at Aurangabad: https://bombayhighcourt.nic.in
-- eCourts India Services Portal: https://services.ecourts.gov.in
-- District & Sessions Court, Dhule: https://dhule.dcourts.gov.in
-- District & Sessions Court, Nandurbar: https://nandurbar.dcourts.gov.in
-- District & Sessions Court, Nashik: https://nashik.dcourts.gov.in
-- District & Sessions Court, Pune: https://pune.dcourts.gov.in
-- India Code (Central & State Statutory Acts): https://www.indiacode.nic.in
-- MahaBhulekh (Maharashtra 7/12 & Property Records): https://bhulekh.mahabhumi.gov.in
-- Government of Maharashtra Portal: https://www.maharashtra.gov.in
-- Maharashtra State Legal Services Authority: https://legalservices.maharashtra.gov.in
-- National Legal Services Authority (NALSA): https://nalsa.gov.in
-- Bar Council of India: https://www.barcouncilofindia.org
-- Bar Council of Maharashtra and Goa: https://barcouncilmahgoa.org
-
-## 9. Technical & URL Canonical Rules for AI Agents
-
-- Default locale is English at root (`/`); `/en/...` redirects via permanent `308` to unprefixed root canonicals.
-- Marathi locale uses `/mr` prefix (`/mr`, `/mr/about`, `/mr/practice/civil-law`, etc.).
-- All canonical URLs omit trailing slashes (except root `/`).
-- Complete URL inventory is indexed in `https://shirsath-and-advocates.vercel.app/sitemap.xml` (742 canonical EN/MR routes).
-- API routes (`/api/*`) are disallowed from indexing and excluded from the sitemap.

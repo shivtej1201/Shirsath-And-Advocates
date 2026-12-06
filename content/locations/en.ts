@@ -81,7 +81,7 @@ export const areasServedEn: AreasServedContent = {
   relatedDistrictsHeading: 'Maharashtra Coverage Directory',
   seoTitle: 'Areas & Court Coverage Across Maharashtra | Shirsath & Associates',
   seoDescription:
-    'Jurisdiction directory for Shirsath & Associates covering Taluka and District Courts across Maharashtra and the High Court at Aurangabad (Chhatrapati Sambhajinagar).',
+    'Jurisdiction directory for Shirsath & Associates covering Taluka and District Courts across Maharashtra and the High Court at Aurangabad.',
   districts: {
     dhule: {
       slug: 'dhule',

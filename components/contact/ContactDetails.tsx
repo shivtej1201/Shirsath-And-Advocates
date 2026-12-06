@@ -1,5 +1,14 @@
 import Link from 'next/link';
-import { Clock, Globe, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import {
+  ArrowRight,
+  Clock,
+  Globe,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+} from 'lucide-react';
 import { getContactChannels } from '@/lib/contact-directory';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
@@ -34,23 +43,32 @@ export function ContactDetails({ content }: ContactDetailsProps) {
         </h2>
         <div aria-hidden="true" className="mt-4 h-px w-12 bg-gold/75" />
 
-        <dl className="mt-7 divide-y divide-charcoal/12 border-y border-charcoal/12">
-          <div className="py-4">
-            <dt className="flex items-center gap-3.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
-              <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-accessible" />
-              <span>{office.addressLabel}</span>
-            </dt>
-            <dd className="mt-1 pl-[1.875rem] font-sans text-sm leading-relaxed text-charcoal">
-              {office.addressValue}
-            </dd>
+        <div className="mt-7 border border-gold/60 border-l-2 border-l-gold bg-ivory/75 p-4 sm:p-5">
+          <div className="flex items-start gap-3">
+            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border border-gold/45 bg-white text-gold-accessible">
+              <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 stroke-[1.75]" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-gold-accessible">
+                {office.addressLabel}
+              </p>
+              <p className="mt-1 font-sans text-sm font-medium leading-relaxed text-charcoal">
+                {office.addressValue}
+              </p>
+            </div>
           </div>
+        </div>
 
+        <dl className="mt-5 divide-y divide-charcoal/12 border-y border-charcoal/12">
           <div className="py-4">
-            <dt className="flex items-center gap-3.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
-              <Phone aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-accessible" />
+            <dt className="flex items-center gap-3 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
+              <Phone
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 stroke-[1.75] text-gold-accessible"
+              />
               <span>{office.phoneLabel}</span>
             </dt>
-            <dd className="mt-1 pl-[1.875rem] font-sans text-sm leading-relaxed text-charcoal">
+            <dd className="mt-1 pl-7 font-sans text-sm leading-relaxed text-charcoal">
               {channels.phoneHref ? (
                 <a
                   href={channels.phoneHref}
@@ -66,14 +84,14 @@ export function ContactDetails({ content }: ContactDetailsProps) {
 
           {whatsappHref ? (
             <div className="py-4">
-              <dt className="flex items-center gap-3.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
+              <dt className="flex items-center gap-3 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
                 <MessageCircle
                   aria-hidden="true"
-                  className="h-4 w-4 shrink-0 text-gold-accessible"
+                  className="h-4 w-4 shrink-0 stroke-[1.75] text-gold-accessible"
                 />
                 <span>{office.whatsappLabel ?? (isMr ? 'व्हॉट्सअ‍ॅप' : 'WhatsApp')}</span>
               </dt>
-              <dd className="mt-1 pl-[1.875rem] font-sans text-sm leading-relaxed text-charcoal">
+              <dd className="mt-1 pl-7 font-sans text-sm leading-relaxed text-charcoal">
                 <a
                   href={whatsappHref}
                   target="_blank"
@@ -90,11 +108,14 @@ export function ContactDetails({ content }: ContactDetailsProps) {
 
           {channels.hasVerifiedEmail && channels.emailHref ? (
             <div className="py-4">
-              <dt className="flex items-center gap-3.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
-                <Mail aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-accessible" />
+              <dt className="flex items-center gap-3 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                <Mail
+                  aria-hidden="true"
+                  className="h-4 w-4 shrink-0 stroke-[1.75] text-gold-accessible"
+                />
                 <span>{office.emailLabel}</span>
               </dt>
-              <dd className="mt-1 pl-[1.875rem] font-sans text-sm leading-relaxed text-charcoal">
+              <dd className="mt-1 pl-7 font-sans text-sm leading-relaxed text-charcoal">
                 <a
                   href={channels.emailHref}
                   className="inline-flex min-h-[44px] items-center font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
@@ -107,32 +128,41 @@ export function ContactDetails({ content }: ContactDetailsProps) {
 
           {office.availabilityLabel && office.availabilityValue ? (
             <div className="py-4">
-              <dt className="flex items-center gap-3.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
-                <Clock aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-accessible" />
+              <dt className="flex items-center gap-3 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                <ShieldCheck
+                  aria-hidden="true"
+                  className="h-4 w-4 shrink-0 stroke-[1.75] text-gold-accessible"
+                />
                 <span>{office.availabilityLabel}</span>
               </dt>
-              <dd className="mt-1 pl-[1.875rem] font-sans text-sm leading-relaxed text-charcoal">
+              <dd className="mt-1 pl-7 font-sans text-sm leading-relaxed text-charcoal">
                 {office.availabilityValue}
               </dd>
             </div>
           ) : null}
 
           <div className="py-4">
-            <dt className="flex items-center gap-3.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
-              <Clock aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-accessible" />
+            <dt className="flex items-center gap-3 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
+              <Clock
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 stroke-[1.75] text-gold-accessible"
+              />
               <span>{office.timingsLabel}</span>
             </dt>
-            <dd className="mt-1 pl-[1.875rem] font-sans text-sm leading-relaxed text-charcoal">
+            <dd className="mt-1 pl-7 font-sans text-sm leading-relaxed text-charcoal">
               {office.timingsValue}
             </dd>
           </div>
 
           <div className="py-4">
-            <dt className="flex items-center gap-3.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
-              <Globe aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-accessible" />
+            <dt className="flex items-center gap-3 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
+              <Globe
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 stroke-[1.75] text-gold-accessible"
+              />
               <span>{office.languagesLabel}</span>
             </dt>
-            <dd className="mt-1 pl-[1.875rem] font-sans text-sm leading-relaxed text-charcoal">
+            <dd className="mt-1 pl-7 font-sans text-sm leading-relaxed text-charcoal">
               {office.languagesValue}
             </dd>
           </div>
@@ -142,18 +172,26 @@ export function ContactDetails({ content }: ContactDetailsProps) {
       <div className="mt-7 flex flex-col gap-1">
         <Link
           href={localizedPath(locale, 'office')}
-          className="inline-flex min-h-[44px] items-center font-sans text-xs font-medium uppercase tracking-[0.14em] text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+          className="group inline-flex min-h-[44px] items-center gap-1.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
         >
-          {contact.officeMapLinkLabel}
+          <span>{contact.officeMapLinkLabel}</span>
+          <ArrowRight
+            aria-hidden="true"
+            className="h-3.5 w-3.5 shrink-0 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5"
+          />
         </Link>
         <p className="mt-3 font-sans text-xs leading-relaxed text-muted">
           {contact.declarationReminder}
         </p>
         <Link
           href={localizedPath(locale, 'declaration')}
-          className="mt-2 inline-flex min-h-[44px] items-center font-sans text-xs font-medium uppercase tracking-[0.14em] text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+          className="group mt-2 inline-flex min-h-[44px] items-center gap-1.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
         >
-          {contact.declarationLinkLabel}
+          <span>{contact.declarationLinkLabel}</span>
+          <ArrowRight
+            aria-hidden="true"
+            className="h-3.5 w-3.5 shrink-0 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5"
+          />
         </Link>
       </div>
     </aside>

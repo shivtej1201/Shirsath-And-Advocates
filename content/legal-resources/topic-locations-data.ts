@@ -307,13 +307,13 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
       subtitle:
         'Urban conveyance, ancestral land partition, and revenue mutation dispute guidance in Nashik by Adv. Himanshu Sonawane.',
       localFocusParagraph:
-        'Across rapidly expanding Nashik municipal wards and Panchavati-Satpur-Gangapur zones, property disputes involve urban plot demarcations, ancestral family partitions, building society transfers, and challenged Sub-Registrar sale deeds.',
+        'Across rapidly expanding Nashik municipal wards and Panchavati-Satpur-Gangapur, Indira Nagar, and Pathardi residential corridors, property controversies involve urban plot demarcations, MIDC industrial plot lease transfers, ancestral family partitions, inheritance claims among coparceners, housing society conveyance lapses, and challenged Sub-Registrar sale deeds requiring interim Civil Court injunctions against third-party alienation.',
       localForumConsiderations: [
-        'Declaratory, partition, and specific performance suits are filed before Civil Courts at Nashik District Court.',
-        'Contested RTS Ferfar revenue appeals proceed before Nashik Tahsildar, SDO, and District Collectorate appellate forums.',
+        'Declaratory, partition, possession recovery, and Order 39 civil injunction suits are instituted before Civil Courts at Nashik District Court.',
+        'Contested RTS Ferfar revenue appeals and 7/12 or Form 8A entry corrections proceed before Nashik Tahsildar, SDO, and District Collectorate appellate forums.',
       ],
       documentsLocalNote:
-        'Nashik City property evaluations verify municipal tax/City Survey extracts, historic 7/12 extracts across converted lands, and prior Sub-Registrar Index II entries.',
+        'Nashik City property evaluations verify municipal tax/City Survey Milkat Patrika extracts, NA layouts, historic 7/12 extracts and Form 8A khatas across converted lands, and prior Sub-Registrar Nashik Index II encumbrance entries.',
       faqQuestion: 'Who handles property litigation matters in Nashik City at Shirsath & Associates?',
       faqAnswer:
         'Adv. Himanshu Sonawane oversees all property disputes and civil title matters across Nashik City and all 15 Nashik District locations.',
@@ -326,13 +326,13 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
       subtitle:
         'नाशिक शहरातील जमीन-प्लॉट हक्क, वाटप दावे व महसुली अपिलांसाठी अ‍ॅड. हिमांशू सोनवणे यांचे मार्गदर्शन.',
       localFocusParagraph:
-        'नाशिक महानगर परिसरातील वाढत्या नागरीकरणामुळे प्लॉट मोजणी हद्द वाद, वडिलोपार्जित मालमत्तेचे वाटप, गृहनिर्माण सोसायटी हस्तांतरण व संशयास्पद खरेदीखतांना आव्हान देणारे दावे प्रामुख्याने उद्भवतात.',
+        'नाशिक महानगर परिसरातील पंचवटी, सातपूर, गंगापूर रोड व इंदिरा नगर भागातील वाढत्या नागरीकरणामुळे प्लॉट मोजणी हद्द वाद, एमआयडीसी भूखंड हस्तांतरण, वडिलोपार्जित मालमत्तेचे वाटप व वारसा हक्क, गृहनिर्माण सोसायटी हस्तांतरण आणि संशयास्पद खरेदीखतांवर परस्पर विक्री रोखण्यासाठी दिवाणी मनाई हुकूम (Injunction) दावे उद्भवतात.',
       localForumConsiderations: [
-        'हक्क घोषणा, वाटप व करार अंमलबजावणी दावे नाशिक येथील दिवाणी न्यायालयात दाखल होतात.',
-        'वादग्रस्त फेरफार नोंदींवरील अपिले नाशिक तहसीलदार, उपविभागीय अधिकारी व जिल्हाधिकारी कार्यालयापुढे चालतात.',
+        'हक्क घोषणा, वाटप, प्रत्यक्ष ताबा व मनाई हुकूम दावे नाशिक येथील दिवाणी न्यायालयात दाखल होतात.',
+        'वादग्रस्त फेरफार नोंदी व ७/१२ किंवा ८अ उतारा दुरुस्तीवरील अपिले नाशिक तहसीलदार, उपविभागीय अधिकारी व जिल्हाधिकारी कार्यालयापुढे चालतात.',
       ],
       documentsLocalNote:
-        'नाशिक शहरातील प्रकरणांसाठी नगर भूमापन उतारे, जुने सातबारा नोंदी व इंडेक्स २ शोध अहवाल तपासणे आवश्यक असते.',
+        'नाशिक शहरातील प्रकरणांसाठी नगर भूमापन मिळकत पत्रिका उतारे, अकृषिक परवाने, जुने सातबारा व ८अ नोंदी आणि नाशिक निबंधक इंडेक्स २ शोध अहवाल तपासणे आवश्यक असते.',
       faqQuestion: 'नाशिक शहरातील मालमत्ता वादांची जबाबदारी कोणत्या अधिवक्त्यांकडे आहे?',
       faqAnswer:
         'शिरसाठ अँड असोसिएट्सतर्फे नाशिक शहर व नाशिक जिल्ह्यातील सर्व १५ ठिकाणांचे कामकाज अ‍ॅड. हिमांशू सोनवणे पाहतात.',
@@ -448,7 +448,7 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
       subtitle:
         'MIDC industrial conveyance checks, agricultural 7/12 searches, and mutation review in Sinnar under Adv. Himanshu Sonawane.',
       localFocusParagraph:
-        'Sinnar combines MIDC industrial estates along the Pune–Nashik corridor with fertile agrarian pockets, requiring careful distinction between MIDC leasehold transfer clearances and agricultural Form 7/12 title histories.',
+        'Sinnar combines MIDC industrial estates along the Pune–Nashik corridor with fertile agrarian pockets, requiring careful verification of ancestral coparcener inheritance consents, physical possession boundaries, pending Civil Court injunctions, MIDC leasehold transfer clearances, and agricultural Form 7/12 & 8A title histories (noting 7/12 extracts alone do not establish legal ownership).',
       localForumConsiderations: [
         'Sub-Registrar Sinnar index records confirm private conveyances and bank charges across taluka villages.',
         'MIDC lease assignments or NA layout permissions must align with municipal/gram-panchayat approvals before transaction execution.',
@@ -467,7 +467,7 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
       subtitle:
         'सिन्नर एमआयडीसी व कृषी-निवासी मालमत्तांच्या टायटल पडताळणीबाबत अ‍ॅड. हिमांशू सोनवणे यांचे मार्गदर्शन.',
       localFocusParagraph:
-        'पुणे-नाशिक महामार्गावरील सिन्नर तालुक्यात एमआयडीसी औद्योगिक क्षेत्र आणि शेती पट्टा दोन्ही असल्याने औद्योगिक भाडेकरार परवानग्या व शेतजमिनीचे सातबारा-फेरफार दोन्ही वेगळ्या निकषांवर तपासणे गरजेचे असते.',
+        'पुणे-नाशिक महामार्गावरील सिन्नर तालुक्यात एमआयडीसी औद्योगिक क्षेत्र आणि शेती पट्टा दोन्ही असल्याने वडिलोपार्जित मालमत्तेतील वारसा हक्क संमती, प्रत्यक्ष ताबा स्थिती, प्रलंबित दिवाणी मनाई हुकूम, औद्योगिक भाडेकरार परवानग्या व शेतजमिनीचे सातबारा-फेरफार (जे स्वतःहून मालकी ठरवत नाहीत) तपासणे गरजेचे असते.',
       localForumConsiderations: [
         'सिन्नर दुय्यम निबंधक कार्यालयातील इंडेक्स २ नोंदींतून मागील व्यवहार व बोजा तपासला जातो.',
         'एमआयडीसी प्लॉट असल्यास महामंडळाच्या हस्तांतरण परवानग्या व शर्ती तपासणे अनिवार्य असते.',
@@ -590,13 +590,13 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
       subtitle:
         'Civil title suits, ancestral partition, and revenue mutation dispute guidance across Dhule by Adv. Chandan D. Shirsath.',
       localFocusParagraph:
-        'Property disputes across Dhule City and Taluka span municipal housing parcels, Avdhan MIDC industrial leases, agricultural heritage partitions, and contested revenue Ferfar entries overseen by Adv. Chandan D. Shirsath.',
+        'Property disputes across Dhule City Wards (Deopur, Sakri Road, Agra Road corridor) and Dhule Taluka span municipal housing parcels, Avdhan MIDC industrial plot assignments, agricultural Khandesh heritage partitions, inheritance devolution among legal heirs, possession encroachment claims needing temporary civil injunctions, and contested revenue Ferfar entries overseen by Adv. Chandan D. Shirsath.',
       localForumConsiderations: [
-        'Declaratory and partition suits fall before Civil Judges (Junior/Senior Division) at Dhule District Court, with civil appeals before the District Court in Dhule.',
-        'Revenue mutation appeals under the Maharashtra Land Revenue Code proceed before Dhule Tahsildar, SDO, and District Collectorate.',
+        'Declaratory, ancestral partition, possession, and injunction suits fall before Civil Judges (Junior/Senior Division) at Dhule District Court, with civil appeals before the District Court in Dhule.',
+        'Revenue mutation appeals and Form 8A / 7/12 entry objections under the Maharashtra Land Revenue Code proceed before Dhule Tahsildar, SDO, and District Collectorate.',
       ],
       documentsLocalNote:
-        'Dhule reviews inspect City Survey / Municipal Property Cards alongside historical rural 7/12 extracts and Sub-Registrar Dhule Index II records.',
+        'Dhule reviews inspect City Survey / Municipal Property Cards in Deopur and Agra Road wards alongside historical Khandesh rural 7/12 extracts, Form 8A holdings, and Sub-Registrar Dhule Index II records.',
       faqQuestion: 'Who oversees property disputes in Dhule City and Taluka?',
       faqAnswer:
         'Adv. Chandan D. Shirsath oversees all property, civil, and revenue disputes across Dhule, Nandurbar, and the Khandesh region.',
@@ -609,13 +609,13 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
       subtitle:
         'धुळे शहर व तालुक्यातील मालमत्ता हक्क, वाटप व महसूल वादांबाबत अ‍ॅड. चंदन डी. शिरसाठ यांचे मार्गदर्शन.',
       localFocusParagraph:
-        'धुळे महानगर व परिसरातील मालमत्ता वाद प्रामुख्याने नागरी प्लॉट हद्द, अवधान एमआयडीसी भाडेपट्टा हक्क, वडिलोपार्जित कुटुंब वाटप आणि वादग्रस्त सातबारा फेरफार नोंदींशी निगडित असतात.',
+        'धुळे महानगर परिसरातील देवपूर, साक्री रोड व आग्रा रोड विभाग तसेच धुळे तालुक्यातील मालमत्ता वादांमध्ये नागरी प्लॉट हद्द, अवधान एमआयडीसी भूखंड भाडेपट्टा हक्क, वडिलोपार्जित कुटुंब वाटप व वारसा हक्क, प्रत्यक्ष ताबा संरक्षण व दिवाणी मनाई हुकूम (Injunction) आणि वादग्रस्त सातबारा फेरफार नोंदींचा समावेश होतो; हे कामकाज अ‍ॅड. चंदन डी. शिरसाठ पाहतात.',
       localForumConsiderations: [
-        'हक्क घोषणा, वाटप व ताबा दावे धुळे येथील दिवाणी न्यायालयात व अपिले धुळे जिल्हा न्यायालयात चालतात.',
-        'महसुली फेरफार अपिले धुळे तहसीलदार, प्रांताधिकारी व जिल्हाधिकारी कार्यालयासमोर सुनावली जातात.',
+        'हक्क घोषणा, वाटप, ताबा व दिवाणी मनाई हुकूम दावे धुळे येथील दिवाणी न्यायालयात व अपिले धुळे जिल्हा न्यायालयात चालतात.',
+        'महसुली फेरफार व ७/१२ किंवा ८अ नोंदीवरील अपिले धुळे तहसीलदार, प्रांताधिकारी व जिल्हाधिकारी कार्यालयासमोर सुनावली जातात.',
       ],
       documentsLocalNote:
-        'धुळे प्रकरणांत नगर भूमापन उतारे, सातबारा व जुने फेरफार तसेच धुळे निबंधक कार्यालयातील इंडेक्स २ प्रती तपासल्या जातात.',
+        'धुळे प्रकरणांत देवपूर व नागरी विभागातील नगर भूमापन उतारे, सातबारा, ८अ खाते व जुने फेरफार तसेच धुळे निबंधक कार्यालयातील इंडेक्स २ प्रती तपासल्या जातात.',
       faqQuestion: 'धुळे शहरातील मालमत्ता वादांसाठी कोणते अधिवक्ता जबाबदार आहेत?',
       faqAnswer:
         'शिरसाठ अँड असोसिएट्सतर्फे धुळे, नंदुरबार व खान्देश विभागातील सर्व मालमत्ता वाद अ‍ॅड. चंदन डी. शिरसाठ पाहतात.',
@@ -637,7 +637,7 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
       subtitle:
         'Home-taluka 7/12 extract, mutation chain, and title verification across Sakri & Pimpalner by Adv. Chandan D. Shirsath.',
       localFocusParagraph:
-        'Because Shirsath & Associates’ main office is situated at Pimpalner in Sakri Taluka (Dist. Dhule 424306), agricultural title scrutiny across Sakri circles places close attention on uninterrupted 7/12 tenure, Class-II conditions, and Fragmentation limits.',
+        'Because Shirsath & Associates’ main office is situated at Pimpalner in Sakri Taluka (Dist. Dhule 424306), agricultural title scrutiny across Sakri circles checks ancestral inheritance shares, continuous possession, absence of civil injunctions, uninterrupted 7/12 & 8A tenure (bearing in mind 7/12 extracts alone do not confer ownership), Class-II conditions, and Fragmentation limits.',
       localForumConsiderations: [
         'Sub-Registrar Sakri / Pimpalner search indices and village Circle/Talathi mutation registers provide direct verification sources.',
         'Revenue corrections or missing heir mutations proceed locally before Sakri Tahsildar offices and Pimpalner/Sakri revenue circles.',
@@ -656,7 +656,7 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
       subtitle:
         'पिंपळनेर मुख्य कार्यालय कार्यक्षेत्रातील साक्री तालुक्याच्या जमीन हक्क तपासणीबाबत अ‍ॅड. चंदन डी. शिरसाठ यांचे मार्गदर्शन.',
       localFocusParagraph:
-        'शिरसाठ अँड असोसिएट्सचे मुख्य कार्यालय पिंपळनेर, ता. साक्री (जि. धुळे ४२४३०६) येथे स्थित असल्याने साक्री व पिंपळनेर परिसरातील शेतजमिनींची सलग सातबारा साखळी, वर्ग-२ अटी व तुकडेबंदी तपासणीस विशेष प्राधान्य दिले जाते.',
+        'शिरसाठ अँड असोसिएट्सचे मुख्य कार्यालय पिंपळनेर, ता. साक्री (जि. धुळे ४२४३०६) येथे स्थित असल्याने साक्री व पिंपळनेर परिसरातील शेतजमिनींची वडिलोपार्जित वारसा साखळी, प्रत्यक्ष ताबा व प्रलंबित मनाई हुकूम नसल्याची खात्री तसेच सलग सातबारा साखळी व तुकडेबंदी तपासणीस प्राधान्य दिले जाते.',
       localForumConsiderations: [
         'साक्री-पिंपळनेर निबंधक कार्यालयातील इंडेक्स २ व ग्रामस्तरीय फेरफार नोंदी तपासल्या जातात.',
         'वारसा किंवा चुकीच्या नोंदी दुरुस्तीसाठी साक्री तहसीलदार कार्यालयापुढे महसुली कार्यवाही होते.',
@@ -873,7 +873,7 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
       subtitle:
         'Revenue mutation entries, Talathi Ferfar objections, and Sub-Divisional Officer RTS appeals across Dhule Taluka under Adv. Chandan D. Shirsath.',
       localFocusParagraph:
-        'Across Dhule City’s municipal wards and outlying Khandesh agricultural circles like Songir, Kusumba, and Laling, revenue controversies often centre on delayed heirship mutations, fragmented survey numbers on 7/12 extracts, and un-notified Ferfar entries challenged before revenue officers.',
+        'Across Dhule City’s municipal wards and outlying Khandesh agricultural circles like Songir, Kusumba, and Laling, revenue controversies often centre on delayed ancestral inheritance mutations, physical possession disputes needing Civil Court injunctions, fragmented survey numbers on 7/12 extracts, and un-notified Ferfar entries challenged before revenue officers.',
       localForumConsiderations: [
         'Initial Ferfar notices and mutation entry objections are scrutinized by Dhule Circle Officers and the Tahsildar office.',
         'Statutory RTS revenue appeals under Section 247 MLRC lie before the Dhule Sub-Divisional Officer (Prant Adhikari), while core title declaration suits belong in Dhule Civil Courts.',
@@ -892,7 +892,7 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
       subtitle:
         'धुळे परिसरातील महसुली फेरफार हरकती, सातबारा दुरुस्ती व प्रांतअधिकारी RTS अपिलांसाठी अ‍ॅड. चंदन डी. शिरसाठ यांचे मार्गदर्शन.',
       localFocusParagraph:
-        'धुळे शहरातील नगर भूमापन हद्द तसेच सोनगीर, कुसुंबा व लळिंग परिसरातील शेतजमिनींमध्ये वारसा नोंद उशीर, नोटीस न देता झालेले फेरफार आणि सातबारा क्षेत्रफळ तफावतीमुळे महसूल हरकती मोठ्या प्रमाणावर उद्भवतात.',
+        'धुळे शहरातील नगर भूमापन हद्द तसेच सोनगीर, कुसुंबा व लळिंग परिसरातील शेतजमिनींमध्ये वडिलोपार्जित वारसा नोंद उशीर, प्रत्यक्ष ताबा वादावरील दिवाणी मनाई हुकूम, नोटीस न देता झालेले फेरफार आणि सातबारा क्षेत्रफळ तफावतीमुळे महसूल हरकती मोठ्या प्रमाणावर उद्भवतात.',
       localForumConsiderations: [
         'फेरफार नोंद हरकती व कलम १५५ दुरुस्ती अर्ज धुळे मंडळ अधिकारी व तहसीलदार कार्यालयापुढे चालतात.',
         'महसूल संहिता कलम २४७ अन्वये अपिले धुळे उपविभागीय अधिकारी (प्रांतअधिकारी) यांच्याकडे, तर मालकी हक्क दावे धुळे दिवाणी न्यायालयात दाखल होतात.',
@@ -1063,7 +1063,7 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
       subtitle:
         'Revenue mutation proceedings, City Survey Property Card updates, and SDO RTS appeals across Nashik under Adv. Himanshu Sonawane.',
       localFocusParagraph:
-        'Across Nashik City’s developing Gangapur, Makhmalabad, and Pathardi belts and adjoining rural talukas, rapid urbanization triggers dual scrutiny of agricultural 7/12 Ferfar transitions, Non-Agricultural (NA) orders, and Municipal City Survey cards.',
+        'Across Nashik City’s developing Gangapur, Makhmalabad, and Pathardi belts and adjoining rural talukas, rapid urbanization triggers dual scrutiny of ancestral partition claims, physical possession stability, Civil Court injunctions, agricultural 7/12 Ferfar transitions, Non-Agricultural (NA) orders, and Municipal City Survey cards.',
       localForumConsiderations: [
         'Rural village 7/12 Ferfar objections proceed before Nashik Circle Officers and Tahsildar offices, while urban plots engage Nashik City Survey.',
         'MLRC Section 247 RTS appeals come before Nashik Sub-Divisional Officers and the Additional Collector.',
@@ -1082,7 +1082,7 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
       subtitle:
         'नाशिक येथील महसुली फेरफार हरकती, एनए नोंदी व प्रांतअधिकारी RTS अपिलांसाठी अ‍ॅड. हिमांशू सोनवणे यांचे मार्गदर्शन.',
       localFocusParagraph:
-        'नाशिक शहरातील गंगापूर, मखमलाबाद, पाथर्डी व नाशिक रोड परिघात वेगाने होणाऱ्या शहरीकरणामुळे शेतजमीन सातबारावरून मिळकत पत्रिका व अकृषिक नोंदींतील फेरफारावर हरकती मोठ्या प्रमाणात येतात.',
+        'नाशिक शहरातील गंगापूर, मखमलाबाद, पाथर्डी व नाशिक रोड परिघात वेगाने होणाऱ्या शहरीकरणामुळे वडिलोपार्जित वाटप, प्रत्यक्ष ताबा विवाद व दिवाणी मनाई हुकूम तसेच शेतजमीन सातबारावरून मिळकत पत्रिका व अकृषिक नोंदींतील फेरफारावर हरकती मोठ्या प्रमाणात येतात.',
       localForumConsiderations: [
         'नाशिक मंडळ अधिकारी व तहसीलदारांकडे ७/१२ फेरफार हरकती, तर शहरी हद्दीत नगर भूमापन कार्यालयात फेरफार नोंद चालते.',
         'कलम २४७ मधील महसूल अपिले नाशिक उपविभागीय अधिकारी (प्रांतअधिकारी) व अपर जिल्हाधिकाऱ्यांकडे सुनावली जातात.',
@@ -1300,7 +1300,7 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
       subtitle:
         'City Survey Property Card updates, NA mutation checks, and Sub-Divisional Officer RTS appeals across Pune under Adv. Yugandhara Gadage.',
       localFocusParagraph:
-        'Across Pune’s municipal wards (Kothrud, Baner, Hadapsar, Viman Nagar) and fringe revenue zones, updating City Survey Property Cards (Milkat Patrika) after apartment redevelopments or land subdivisions requires strict correlation between Index II deeds and revenue Ferfar logs.',
+        'Across Pune’s municipal wards (Kothrud, Baner, Hadapsar, Viman Nagar) and fringe revenue zones, ancestral estate devolution, peaceful possession verification, Civil Court injunction bars, and updating City Survey Property Cards (Milkat Patrika) after apartment redevelopments require strict correlation between Index II deeds and revenue Ferfar logs.',
       localForumConsiderations: [
         'Urban property-card mutations are handled by Pune City Survey officers, while agricultural belt mutations proceed via Pune/Haveli Circle & Tahsildar offices.',
         'Contested Section 247 RTS revenue appeals lie before Pune Sub-Divisional Officers alongside District Civil Courts for title adjudication.',
@@ -1319,7 +1319,7 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
       subtitle:
         'पुणे महानगर क्षेत्रातील मिळकत पत्रिका, अकृषिक फेरफार व महसूल अपिलांसाठी अ‍ॅड. युगंधरा गाडगे यांचे मार्गदर्शन.',
       localFocusParagraph:
-        'पुण्यातील कोथरूड, बाणेर, हडपसर व उपनगरांमध्ये पुनर्विकास, फ्लॅट खरेदी व जमीन विभाजनानंतर नगर भूमापन मिळकत पत्रिका (Property Card) आणि इंडेक्स २ मधील नोंदी सुसंगत ठेवणे अत्यावश्यक असते.',
+        'पुण्यातील कोथरूड, बाणेर, हडपसर व उपनगरांमध्ये पुनर्विकास, वडिलोपार्जित वाटप, प्रत्यक्ष ताबा संरक्षण व दिवाणी मनाई हुकूम प्रकरणे तसेच फ्लॅट खरेदीनंतर नगर भूमापन मिळकत पत्रिका (Property Card) आणि इंडेक्स २ नोंदी सुसंगत ठेवणे अत्यावश्यक असते.',
       localForumConsiderations: [
         'शहरी हद्दीतील फेरफार पुणे नगर भूमापन कार्यालयात, तर महसूल पट्ट्यातील नोंदी मंडळ अधिकारी व तहसीलदारांमार्फत होतात.',
         'वादग्रस्त फेरफारांवर पुणे उपविभागीय अधिकाऱ्यांकडे कलम २४७ RTS अपील किंवा दिवाणी न्यायालयात दाद मागता येते.',
@@ -1361,7 +1361,7 @@ export const SELECTIVE_TOPIC_LOCATION_SEEDS: readonly TopicLocationSeed[] = [
     mr: {
       seoTitle: 'पुणे येथे चेक बाउन्स कलम १३८ प्रक्रिया | शिरसाठ अँड असोसिएट्स',
       seoDescription:
-        'पुणे शहरातील व्यावसायिक, आयटी पुरवठादार व बांधकाम क्षेत्रातील कलम १३८ चेक बाउन्स नोटीस व शिवाजीनगर न्यायदंडाधिकारी कामकाजाबाबत अ‍ॅड. युगंधरा गाडगे यांची माहिती.',
+        'पुण्यातील व्यावसायिक व बांधकाम क्षेत्रातील कलम १३८ चेक बाउन्स नोटीस व शिवाजीनगर न्यायालयातील कामकाजाबाबत अ‍ॅड. युगंधरा गाडगे यांची माहिती.',
       h1: 'पुणे येथील कलम १३८ चेक बाउन्स व बँकिंग प्रकरणे',
       subtitle:
         'पुणे शिवाजीनगर न्यायदंडाधिकारी न्यायालयांमधील कलम १३८ धनादेश अनादर खटल्यांबाबत अ‍ॅड. युगंधरा गाडगे यांचे मार्गदर्शन.',

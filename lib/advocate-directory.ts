@@ -63,6 +63,8 @@ export interface VerifiedAdvocateCoverageProfile {
   slug: string;
   name: string;
   designation: string;
+  isPrincipal: boolean;
+  qualifications?: string;
   enrolmentNumber: string;
   languages: string;
   profileHref: string;
@@ -265,6 +267,8 @@ export function getVerifiedAdvocatesForCoverage(params: {
       slug: member.slug,
       name: member.name,
       designation: member.designation,
+      isPrincipal: member.isPrincipal,
+      qualifications: member.qualifications,
       enrolmentNumber: siteContent.advocate.enrolmentNumberValue,
       languages: member.languages ?? siteContent.advocate.languagesValue,
       profileHref: member.profileHref,

@@ -70,26 +70,44 @@ export default async function HomePage({
             />
             <Link
               href={allAdvocatesHref}
-              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 transition-colors hover:text-gold-accessible"
+              className="group inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 transition-colors hover:text-gold-accessible"
             >
               <span>{content.home.teamLinkLabel}</span>
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              <ArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5"
+              />
             </Link>
           </div>
 
-          <div className="grid gap-6 border-t border-charcoal/14 pt-8 md:grid-cols-3">
+          <div className="grid gap-6 border-t border-charcoal/14 pt-8 md:grid-cols-2 lg:grid-cols-3">
             {publishedMembers.map((member) => (
               <article
                 key={member.id}
-                className="flex flex-col justify-between border-t-2 border-charcoal bg-ivory/50 p-6"
+                className={
+                  member.isPrincipal
+                    ? 'flex flex-col justify-between border border-gold/65 border-t-2 border-t-gold bg-white p-6 shadow-sm ring-1 ring-gold/15 sm:p-7 md:col-span-2 lg:col-span-1'
+                    : 'flex flex-col justify-between border border-charcoal/14 border-t-2 border-t-charcoal bg-ivory/50 p-6 sm:p-7'
+                }
               >
                 <div>
-                  <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-gold-accessible">
-                    {member.designation}
-                  </p>
-                  <h3 className="mt-1.5 font-serif text-2xl font-medium text-charcoal">
+                  {member.isPrincipal ? (
+                    <span className="inline-flex items-center border border-gold/55 bg-ivory px-2.5 py-0.5 font-sans text-xs font-medium uppercase tracking-[0.16em] text-gold-accessible">
+                      {member.designation}
+                    </span>
+                  ) : (
+                    <p className="font-sans text-xs font-medium uppercase tracking-[0.18em] text-gold-accessible">
+                      {member.designation}
+                    </p>
+                  )}
+                  <h3 className="mt-2 font-serif text-2xl font-medium text-charcoal">
                     {member.name}
                   </h3>
+                  {member.qualifications ? (
+                    <p className="mt-1 font-sans text-xs font-medium tracking-[0.08em] text-charcoal/85">
+                      {member.qualifications}
+                    </p>
+                  ) : null}
                   <p className="mt-2 font-sans text-xs font-medium text-muted">
                     {member.jurisdictionSummary}
                   </p>
@@ -101,10 +119,13 @@ export default async function HomePage({
                   <div className="mt-5 border-t border-charcoal/12 pt-4">
                     <Link
                       href={member.profileHref}
-                      className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
+                      className="group inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 transition-colors hover:text-gold-accessible"
                     >
                       <span>{content.home.advocateLinkLabel}</span>
-                      <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="h-4 w-4 shrink-0 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5"
+                      />
                     </Link>
                   </div>
                 ) : null}
@@ -133,10 +154,13 @@ export default async function HomePage({
           </div>
           <Link
             href={localizedPath(locale, 'declaration')}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 font-sans text-sm font-medium text-ivory underline decoration-gold underline-offset-8 transition-colors hover:text-gold"
+            className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 font-sans text-sm font-medium text-ivory underline decoration-gold underline-offset-8 transition-colors hover:text-gold"
           >
             <span>{content.home.declarationLinkLabel}</span>
-            <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            <ArrowRight
+              aria-hidden="true"
+              className="h-4 w-4 shrink-0 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5"
+            />
           </Link>
         </div>
       </Section>
