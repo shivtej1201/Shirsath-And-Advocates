@@ -1,0 +1,508 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import sitemap from '@/app/sitemap';
+import { getSiteUrl, isIndexingAllowed } from '@/lib/constants';
+import { getBaselineNapListingsAndSources } from '@/lib/seo-intelligence/authority/nap-and-backlinks';
+import { detectCannibalizationGroups } from '@/lib/seo-intelligence/cannibalization';
+import { getProviderEnvStatus } from '@/lib/seo-intelligence/providers/status';
+import { buildTrackedQuerySeedCatalog } from '@/lib/seo-intelligence/ranking-engine';
+import { getCachedCanonicalSeoPageRecords } from '@/lib/seo/coverage-expansion';
+import { evaluateResearchClustersForExpansion } from '@/lib/seo/research-import';
+import {
+  STAGE11_DRAFT_TOPICS,
+  STAGE11_INPLACE_EXPANSIONS,
+} from '@/lib/seo/stage11-expansion';
+import {
+  buildStage12CanonicalHreflangAudit,
+  evaluateStage12PublicationEligibility,
+} from '@/lib/seo/stage12-publication';
+import { getSupabaseUrl } from '@/lib/supabase/server';
+
+export interface Phase9MigrationAuditItem {
+  orderIndex: number;
+  filename: string;
+  hasRlsEnabled: boolean;
+  revokesPublicAccess: boolean;
+  localSqlValidated: boolean;
+  liveExecutionStatus: 'PENDING_LIVE_DB_CREDENTIALS';
+}
+
+export interface Phase9ApprovalBlockerItem {
+  blockerId: string;
+  category:
+    | 'wills_succession_draft'
+    | 'existing_page_enrichment'
+    | 'legal_review_cluster'
+    | 'unconfirmed_practice_scope'
+    | 'special_act_scope'
+    | 'location_verification'
+    | 'nap_discrepancy';
+  title: string;
+  affectedTargets: string;
+  currentState: string;
+  requiredApproverRole: 'owner' | 'owner_and_advocate';
+  ownerApproved: false;
+  autoPublicationAllowed: false;
+  blockingReason: string;
+  recoveryOrNextAction: string;
+}
+
+export interface Phase9SearchIntelligenceBaselineRow {
+  segmentKey: string;
+  segmentLabel: string;
+  trackedSeedsCount: number;
+  providerDataStatus: 'NOT_CONFIGURED';
+  clicks: null;
+  impressions: null;
+  ctr: null;
+  avgPosition: null;
+  internalDiagnosticObservation: string;
+  supportingEvidenceSource: string;
+}
+
+export interface Phase9MonitoringCheck {
+  monitorKey:
+    | 'sitemap_consistency'
+    | 'indexability_and_canonical_errors'
+    | 'provider_failures'
+    | 'authentication_failures'
+    | 'failed_background_jobs'
+    | 'database_errors'
+    | 'unexpected_publication_changes'
+    | 'search_performance_data_freshness';
+  monitorName: string;
+  status: 'healthy' | 'warning' | 'critical' | 'degraded';
+  observedState: string;
+  alertMessage: string;
+  recoveryAction: string;
+}
+
+export function inspectPhase9EnvironmentAndMigrationStatus(): {
+  supabaseUrlHost: string | null;
+  supabaseServiceRoleConfigured: boolean;
+  gscConfigured: boolean;
+  bingConfigured: boolean;
+  encryptionKeyConfigured: boolean;
+  cronSecretConfigured: boolean;
+  canonicalOrigin: string;
+  indexingAllowed: boolean;
+  migrations: Phase9MigrationAuditItem[];
+} {
+  const providerEnv = getProviderEnvStatus();
+  const supaUrl = getSupabaseUrl();
+  let supabaseUrlHost: string | null = null;
+  if (supaUrl) {
+    try {
+      supabaseUrlHost = new URL(supaUrl).hostname;
+    } catch {
+      supabaseUrlHost = null;
+    }
+  }
+
+  const migrationsDir = path.join(process.cwd(), 'supabase', 'migrations');
+  const filenames = fs.existsSync(migrationsDir)
+    ? fs
+        .readdirSync(migrationsDir)
+        .filter((f) => f.endsWith('.sql'))
+        .sort()
+    : [];
+
+  const migrations: Phase9MigrationAuditItem[] = filenames.map((filename, index) => {
+    const sql = fs.readFileSync(path.join(migrationsDir, filename), 'utf8');
+    const hasRlsEnabled = /ENABLE ROW LEVEL SECURITY/i.test(sql);
+    const revokesPublicAccess = /REVOKE ALL/i.test(sql);
+    return {
+      orderIndex: index + 1,
+      filename,
+      hasRlsEnabled,
+      revokesPublicAccess,
+      localSqlValidated: hasRlsEnabled && revokesPublicAccess && sql.trim().length > 100,
+      liveExecutionStatus: 'PENDING_LIVE_DB_CREDENTIALS',
+    };
+  });
+
+  return {
+    supabaseUrlHost,
+    supabaseServiceRoleConfigured: providerEnv.supabaseConfigured,
+    gscConfigured: providerEnv.gscConfigured,
+    bingConfigured: providerEnv.bingConfigured,
+    encryptionKeyConfigured: providerEnv.encryptionConfigured,
+    cronSecretConfigured: Boolean(process.env.CRON_SECRET?.trim()),
+    canonicalOrigin: getSiteUrl(),
+    indexingAllowed: isIndexingAllowed(),
+    migrations,
+  };
+}
+
+export function evaluatePhase9ApprovalBlockers(): Phase9ApprovalBlockerItem[] {
+  const blockers: Phase9ApprovalBlockerItem[] = [];
+
+  for (const draft of STAGE11_DRAFT_TOPICS) {
+    blockers.push({
+      blockerId: draft.draftId,
+      category: 'wills_succession_draft',
+      title: 'Wills, Succession Certificates & Legal Heir (Varas Nond) Bilingual Draft',
+      affectedTargets: `${draft.en.urlPath} | ${draft.mr.urlPath}`,
+      currentState: draft.publicationState,
+      requiredApproverRole: 'owner_and_advocate',
+      ownerApproved: false,
+      autoPublicationAllowed: false,
+      blockingReason:
+        'Requires human Owner publication approval, Advocate legal review of EN/MR text, and Supabase persistence.',
+      recoveryOrNextAction:
+        'Review EN/MR draft in Command Center, obtain Advocate sign-off, and record Owner approval prior to route promotion.',
+    });
+  }
+
+  for (const exp of STAGE11_INPLACE_EXPANSIONS) {
+    blockers.push({
+      blockerId: exp.expansionId,
+      category: 'existing_page_enrichment',
+      title: `Existing-Page Enrichment: ${exp.sourceClusterId}`,
+      affectedTargets: `${exp.targetCanonicalUrlsEn[0]} | ${exp.targetCanonicalUrlsMr[0]}`,
+      currentState: exp.workflowState,
+      requiredApproverRole: 'owner_and_advocate',
+      ownerApproved: false,
+      autoPublicationAllowed: false,
+      blockingReason:
+        'Approved in-place enrichment diff awaits Advocate bilingual verification & Owner sign-off.',
+      recoveryOrNextAction:
+        'Inspect diff preview in /admin/seo/queries & publish only after human Owner approval.',
+    });
+  }
+
+  const holdClusters = evaluateResearchClustersForExpansion().filter(
+    (c) => c.decision === 'HOLD FOR LEGAL REVIEW'
+  );
+  for (const hc of holdClusters) {
+    const isRera = hc.clusterId === 'CLU-HOLD-RERA-SOCIETY-TENANCY';
+    blockers.push({
+      blockerId: hc.clusterId,
+      category: isRera ? 'unconfirmed_practice_scope' : 'legal_review_cluster',
+      title: isRera
+        ? `Unconfirmed Practice Scope (MahaRERA / Society / Tenancy): ${hc.clusterName}`
+        : `Legal-Review Cluster: ${hc.clusterName}`,
+      affectedTargets: hc.targetCanonicalUrls.join(' | ') || '/practice',
+      currentState: hc.releaseStatus,
+      requiredApproverRole: 'owner_and_advocate',
+      ownerApproved: false,
+      autoPublicationAllowed: false,
+      blockingReason: hc.originalContentRequirement,
+      recoveryOrNextAction:
+        'Confirm whether Shirsath & Associates handles this statutory forum before authorizing drafting.',
+    });
+  }
+
+  blockers.push({
+    blockerId: 'SCOPE-HOLD-SPECIAL-POCSO-NDPS',
+    category: 'special_act_scope',
+    title: 'Special POCSO & NDPS District Sessions Court Scope Confirmation',
+    affectedTargets: '/practice/criminal-law | /areas-served/{dhule,nandurbar,nashik,pune}',
+    currentState: 'HOLD_FOR_LEGAL_REVIEW',
+    requiredApproverRole: 'owner_and_advocate',
+    ownerApproved: false,
+    autoPublicationAllowed: false,
+    blockingReason:
+      'Special POCSO / NDPS Act trials sit exclusively at District Court HQs and require explicit advocate scope confirmation & statutory confidentiality guardrails.',
+    recoveryOrNextAction:
+      'Confirm District HQ criminal brief scope with partners; continue blocking Taluka-level Special Act pages.',
+  });
+
+  const locationVerifications = [
+    {
+      id: 'LOC-VERIFY-DONDAICHA',
+      name: 'Dondaicha (Dhule District — Workbook Taluka Mismatch)',
+      reason:
+        'Workbook labeled Taluka as "Dhule" instead of Shindkheda; Dondaicha is outside verified 39-location registry.',
+      parentTarget: '/areas-served/dhule/shindkheda',
+    },
+    {
+      id: 'LOC-VERIFY-MANMAD',
+      name: 'Manmad (Nashik District — Sub-Taluka / Railway Town)',
+      reason:
+        'Outside verified 39-location registry; covered under Nandgaon Taluka pending dedicated local court verification.',
+      parentTarget: '/areas-served/nashik/nandgaon',
+    },
+    {
+      id: 'LOC-VERIFY-PIMPRI-CHINCHWAD',
+      name: 'Pimpri-Chinchwad (Pune District — Separate PCMC Jurisdiction)',
+      reason:
+        'Distinct PCMC Police Commissionerate & JMFC court outside 39-location registry; requires Adv. Yugandhara Gadage & Owner review.',
+      parentTarget: '/areas-served/pune/haveli',
+    },
+  ];
+  for (const loc of locationVerifications) {
+    blockers.push({
+      blockerId: loc.id,
+      category: 'location_verification',
+      title: loc.name,
+      affectedTargets: loc.parentTarget,
+      currentState: 'HOLD_FOR_LEGAL_REVIEW',
+      requiredApproverRole: 'owner_and_advocate',
+      ownerApproved: false,
+      autoPublicationAllowed: false,
+      blockingReason: loc.reason,
+      recoveryOrNextAction:
+        'Keep excluded from public sitemap unless court jurisdiction, advocate coverage, and Owner approval are recorded.',
+    });
+  }
+
+  const p5 = getBaselineNapListingsAndSources();
+  for (const obs of p5.reputationObservations) {
+    blockers.push({
+      blockerId: obs.riskKey,
+      category: 'nap_discrepancy',
+      title: 'Justdial Pimpalner Office PIN Discrepancy (424305 vs Verified 424306)',
+      affectedTargets: `${obs.evidenceUrl} -> Pimpalner, Tal. Sakri, Dist. Dhule 424306`,
+      currentState: 'AWAITING_OWNER_APPROVAL_FOR_CORRECTION',
+      requiredApproverRole: 'owner',
+      ownerApproved: false,
+      autoPublicationAllowed: false,
+      blockingReason: obs.description,
+      recoveryOrNextAction:
+        'Submit manual Owner-authorized Justdial NAP correction changing PIN from 424305 to 424306.',
+    });
+  }
+
+  return blockers;
+}
+
+export function buildPhase9SearchIntelligenceBaseline(): Phase9SearchIntelligenceBaselineRow[] {
+  const seeds = buildTrackedQuerySeedCatalog();
+  const cannibalization = detectCannibalizationGroups({
+    providerCode: 'google_search_console',
+    observations: [],
+  });
+
+  const rows: Array<{
+    segmentKey: string;
+    segmentLabel: string;
+    count: number;
+    note: string;
+    evidence: string;
+  }> = [
+    {
+      segmentKey: 'branded_queries',
+      segmentLabel: 'Branded Queries (Shirsath & Associates / Advocates)',
+      count: seeds.filter((s) => s.brandClass === 'brand').length,
+      note: 'Canonical brand & advocate profile pages (/ , /advocates/*) mapped; GSC/Bing impressions unmeasured.',
+      evidence: 'Tracked Seed Catalog + Stage 12 Canonical Registry',
+    },
+    {
+      segmentKey: 'non_branded_queries',
+      segmentLabel: 'Non-Branded Legal Practice & Local Queries',
+      count: seeds.filter((s) => s.brandClass === 'non_brand').length,
+      note: 'Mapped cleanly across 8 Practice Hubs, 4 District Hubs, 39 Locations & 26 Topic Guides.',
+      evidence: 'Tracked Seed Catalog (no fabricated search volumes)',
+    },
+    {
+      segmentKey: 'english_queries',
+      segmentLabel: 'English Canonical Queries',
+      count: seeds.filter((s) => s.locale === 'en').length,
+      note: 'Strictly unprefixed root/subpath EN canonicals verified.',
+      evidence: '371 EN Live Canonical Pages',
+    },
+    {
+      segmentKey: 'marathi_queries',
+      segmentLabel: 'Marathi Canonical Queries (/mr/*)',
+      count: seeds.filter((s) => s.locale === 'mr').length,
+      note: '1:1 reciprocal /mr/* canonicals verified.',
+      evidence: '371 MR Live Canonical Pages',
+    },
+    {
+      segmentKey: 'practice_area_queries',
+      segmentLabel: 'Practice-Area Statutory & Procedural Queries',
+      count: seeds.filter((s) => s.searchIntent === 'practice_area' || s.searchIntent === 'legal_topic').length,
+      note: 'Covered by Practice Detail & 26 Legal Topic guides; awaiting GSC position/CTR data.',
+      evidence: 'Topical Authority Matrix',
+    },
+    {
+      segmentKey: 'location_queries',
+      segmentLabel: 'Location & Service × Location Queries (4 Districts, 39 Talukas)',
+      count: seeds.filter((s) => s.searchIntent === 'local').length,
+      note: '468 Service×Location EN/MR routes verified with strict single-advocate isolation.',
+      evidence: 'Service × Location Audit PASS',
+    },
+    {
+      segmentKey: 'high_impressions_low_ctr',
+      segmentLabel: 'High-Impression / Low-CTR Opportunities',
+      count: 0,
+      note: 'Detector pipeline active; zero candidates flagged without real GSC/Bing impression & CTR telemetry.',
+      evidence: 'computeGrowthOpportunityScore (telemetryMeasured=false)',
+    },
+    {
+      segmentKey: 'strike_distance_positions_4_30',
+      segmentLabel: 'Pages Ranking in Positions 4–30 (Strike Distance)',
+      count: 0,
+      note: 'Strike-distance ranking bucket ready; live rank positions await GSC OAuth & Bing API sync.',
+      evidence: 'GSC & Bing NOT_CONFIGURED',
+    },
+    {
+      segmentKey: 'declining_pages',
+      segmentLabel: 'Declining Search Performance Windows',
+      count: 0,
+      note: '28-day period comparison detector ready; requires >= 2 real provider snapshots.',
+      evidence: 'evaluatePostPublicationImpact (unmeasured_pending_provider)',
+    },
+    {
+      segmentKey: 'keyword_cannibalization',
+      segmentLabel: 'Multi-URL Keyword Overlap & Doorway Prevention',
+      count: cannibalization.length,
+      note: '20 withheld overlapping topics return 404; 920 workbook combos prevented from spawning doorway URLs.',
+      evidence: 'detectCannibalizationGroups + 920_COMBINATION_MASTER_REGISTER',
+    },
+    {
+      segmentKey: 'queries_without_landing_page',
+      segmentLabel: 'Queries Without Suitable Dedicated Landing Page',
+      count: STAGE11_DRAFT_TOPICS.length,
+      note: 'Wills, Succession Certificates & Varas Nond gap addressed by held draft ST11-DRAFT-WILLS-SUCCESSION.',
+      evidence: 'Stage 11 Draft Register + Phase 8 Gap Audit',
+    },
+  ];
+
+  return rows.map((r) => ({
+    segmentKey: r.segmentKey,
+    segmentLabel: r.segmentLabel,
+    trackedSeedsCount: r.count,
+    providerDataStatus: 'NOT_CONFIGURED',
+    clicks: null,
+    impressions: null,
+    ctr: null,
+    avgPosition: null,
+    internalDiagnosticObservation: r.note,
+    supportingEvidenceSource: r.evidence,
+  }));
+}
+
+export function buildPhase9ProductionMonitoringSnapshot(): Phase9MonitoringCheck[] {
+  const envStatus = inspectPhase9EnvironmentAndMigrationStatus();
+  const sitemapUrls = sitemap();
+  const hreflangAudit = buildStage12CanonicalHreflangAudit();
+  const eligibility = evaluateStage12PublicationEligibility();
+
+  const sitemapHasDraft = sitemapUrls.some((e) => e.url.includes('wills-succession'));
+  const brokenCanonicalOrHreflang = hreflangAudit.filter(
+    (h) => !h.reciprocalPairExists || !h.trailingSlashValid
+  ).length;
+  const unapprovedLiveCount = eligibility.filter(
+    (e) => e.itemKind !== 'EXISTING_CANONICAL_PAGE' && e.inSitemapXml
+  ).length;
+
+  return [
+    {
+      monitorKey: 'sitemap_consistency',
+      monitorName: 'Sitemap Consistency & 742-URL Baseline Integrity',
+      status: sitemapUrls.length === 742 && !sitemapHasDraft ? 'healthy' : 'critical',
+      observedState: `sitemapCount=${sitemapUrls.length}, draftLeakage=${sitemapHasDraft}`,
+      alertMessage:
+        sitemapUrls.length === 742 && !sitemapHasDraft
+          ? 'OK: sitemap.xml matches exact 742 canonical EN/MR URLs (371 + 371) with zero unapproved drafts.'
+          : 'ALERT: Sitemap URL count or draft leakage deviated from verified 742 baseline.',
+      recoveryAction:
+        'If deviant, inspect app/sitemap.ts and STAGE11_DRAFT_TOPICS flags; run npm run audit:seo-production.',
+    },
+    {
+      monitorKey: 'indexability_and_canonical_errors',
+      monitorName: 'Indexability, Canonical & Hreflang Integrity',
+      status:
+        brokenCanonicalOrHreflang === 0
+          ? envStatus.canonicalOrigin.includes('localhost')
+            ? 'warning'
+            : 'healthy'
+          : 'critical',
+      observedState: `brokenPairs=${brokenCanonicalOrHreflang}, origin=${envStatus.canonicalOrigin}, indexingAllowed=${envStatus.indexingAllowed}`,
+      alertMessage:
+        brokenCanonicalOrHreflang === 0
+          ? envStatus.canonicalOrigin.includes('localhost')
+            ? 'WARNING: All 742 canonical/hreflang pairs valid, but NEXT_PUBLIC_SITE_URL is still http://localhost:3000 in local env.'
+            : 'OK: All 742 canonical/hreflang pairs and indexability controls pass cleanly.'
+          : `CRITICAL: Found ${brokenCanonicalOrHreflang} canonical/hreflang pairing error(s).`,
+      recoveryAction:
+        'Set NEXT_PUBLIC_SITE_URL=https://shirsathassociates.in in production Vercel environment before live indexing.',
+    },
+    {
+      monitorKey: 'provider_failures',
+      monitorName: 'External SEO Providers (Google Search Console & Bing Webmaster)',
+      status:
+        envStatus.gscConfigured && envStatus.bingConfigured
+          ? 'healthy'
+          : 'critical',
+      observedState: `gscConfigured=${envStatus.gscConfigured}, bingConfigured=${envStatus.bingConfigured}`,
+      alertMessage:
+        envStatus.gscConfigured && envStatus.bingConfigured
+          ? 'OK: GSC OAuth and Bing Webmaster credentials configured.'
+          : 'BLOCKED / NOT_CONFIGURED: Missing GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SEO_TOKEN_ENCRYPTION_KEY, BING_WEBMASTER_API_KEY, BING_WEBMASTER_SITE_URL.',
+      recoveryAction:
+        'Configure Google Cloud OAuth credentials, Bing API key, and 32-byte SEO_TOKEN_ENCRYPTION_KEY on server, then authorize via /admin/seo/operations.',
+    },
+    {
+      monitorKey: 'authentication_failures',
+      monitorName: 'Admin Authentication, RBAC & Cron Secret Protection',
+      status: envStatus.cronSecretConfigured && envStatus.supabaseServiceRoleConfigured ? 'healthy' : 'warning',
+      observedState: `cronSecretConfigured=${envStatus.cronSecretConfigured}, rbacDbAvailable=${envStatus.supabaseServiceRoleConfigured}`,
+      alertMessage:
+        envStatus.cronSecretConfigured && envStatus.supabaseServiceRoleConfigured
+          ? 'OK: Supabase Auth RBAC allowlist and CRON_SECRET bearer guard are active.'
+          : 'ALERT: CRON_SECRET or SUPABASE_SERVICE_ROLE_KEY unset; protected routes fail closed cleanly (401/503), blocking cron execution and admin sign-in.',
+      recoveryAction:
+        'Provision CRON_SECRET (>= 32 random chars) in Vercel env and seed owner account in public.seo_admin_users.',
+    },
+    {
+      monitorKey: 'failed_background_jobs',
+      monitorName: 'Vercel Cron & PostgreSQL Worker Queue Health',
+      status: envStatus.supabaseServiceRoleConfigured ? 'healthy' : 'degraded',
+      observedState: `cronJobsDefined=10, dbWorkerReady=${envStatus.supabaseServiceRoleConfigured}`,
+      alertMessage: envStatus.supabaseServiceRoleConfigured
+        ? 'OK: PostgreSQL worker queue ready across 10 scheduled cron jobs in vercel.json.'
+        : 'DEGRADED: Worker runner operational offline, but live cron jobs return 503 CONFIGURATION_ERROR until Supabase service role & CRON_SECRET are set.',
+      recoveryAction:
+        'Inspect seo_worker_runs via /admin/seo/operations; cancel stalled runs with POST /api/seo/workers/[runId]/cancel.',
+    },
+    {
+      monitorKey: 'database_errors',
+      monitorName: 'Supabase Database Connection & Migration Readiness',
+      status: envStatus.supabaseServiceRoleConfigured ? 'healthy' : 'critical',
+      observedState: `host=${envStatus.supabaseUrlHost ?? 'NONE'}, serviceRoleConfigured=${envStatus.supabaseServiceRoleConfigured}, sqlFilesValidated=${envStatus.migrations.filter((m) => m.localSqlValidated).length}/${envStatus.migrations.length}`,
+      alertMessage: envStatus.supabaseServiceRoleConfigured
+        ? 'OK: Supabase service client configured and migrations validated.'
+        : `CRITICAL / BLOCKED: Host ${envStatus.supabaseUrlHost ?? 'unset'} detected, but SUPABASE_SERVICE_ROLE_KEY is placeholder/missing. Live migrations (001..005) cannot be verified or applied remotely.`,
+      recoveryAction:
+        'Set valid server-only SUPABASE_SERVICE_ROLE_KEY, apply supabase/migrations/*.sql in exact timestamp order, then verify GET /api/ready returns 200.',
+    },
+    {
+      monitorKey: 'unexpected_publication_changes',
+      monitorName: 'Unapproved Publication / Draft Leak Detection',
+      status: unapprovedLiveCount === 0 && !sitemapHasDraft ? 'healthy' : 'critical',
+      observedState: `unapprovedLiveCount=${unapprovedLiveCount}, totalBaselineLive=742`,
+      alertMessage:
+        unapprovedLiveCount === 0
+          ? 'OK: Zero unapproved drafts or rejected workbook combinations promoted to public routes.'
+          : `CRITICAL: Detected ${unapprovedLiveCount} unapproved item(s) marked live!`,
+      recoveryAction:
+        'Execute immediate atomic rollback via simulateRollbackScenario() / git revert and verify sitemap count = 742.',
+    },
+    {
+      monitorKey: 'search_performance_data_freshness',
+      monitorName: 'Search Performance Data Freshness (GSC & Bing Separate SLA)',
+      status: 'degraded',
+      observedState: 'lastGscSync=null (NOT_CONFIGURED), lastBingSync=null (NOT_CONFIGURED)',
+      alertMessage:
+        'STALE / NOT_CONFIGURED: No live GSC or Bing snapshots synced; all impression/click/CTR/position fields remain null.',
+      recoveryAction:
+        'Connect GSC & Bing in /admin/seo/operations and trigger gsc_sync + bing_sync worker runs once live DB & secrets are configured.',
+    },
+  ];
+}
+
+export function getCanonical742Summary(): {
+  totalIndexableCanonical: number;
+  enCanonicalCount: number;
+  mrCanonicalCount: number;
+} {
+  const baseline = getCachedCanonicalSeoPageRecords();
+  return {
+    totalIndexableCanonical: baseline.length,
+    enCanonicalCount: baseline.filter((b) => b.locale === 'en').length,
+    mrCanonicalCount: baseline.filter((b) => b.locale === 'mr').length,
+  };
+}

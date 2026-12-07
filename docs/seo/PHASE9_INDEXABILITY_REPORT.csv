@@ -1,0 +1,743 @@
+canonicalPath,locale,pageType,inPublicSitemapXml,reciprocalHreflangExists,trailingSlashValid,noindexGuardActive,gscInspectionVerdict,bingCrawlStatus
+/,en,Core,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/about,en,Core,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/advocates,en,Team Hub,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice,en,Practice Hub,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/office,en,Core,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/contact,en,Core,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/declaration,en,Legal / Utility,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/advocates/chandan-d-shirsath,en,Advocate Profile,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/advocates/himanshu-sonawane,en,Advocate Profile,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/advocates/yugandhara-gadage,en,Advocate Profile,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law,en,Practice Detail,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law,en,Practice Detail,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law,en,Practice Detail,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law,en,Practice Detail,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/high-court-matters,en,Practice Detail,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance,en,Practice Detail,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting,en,Practice Detail,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-consultation,en,Practice Detail,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas,en,Geographic Hub,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/dhule,en,District Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nashik,en,District Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/pune,en,District Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nandurbar,en,District Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/dhule/dhule,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/dhule/sakri,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/dhule/shirpur,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/dhule/shindkheda,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nashik/nashik,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nashik/malegaon,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nashik/sinnar,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nashik/niphad,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nashik/yeola,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nashik/nandgaon,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nashik/chandwad,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nashik/deola,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nashik/baglan,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nashik/kalwan,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nashik/dindori,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nashik/peth,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nashik/surgana,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nashik/igatpuri,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nashik/trimbakeshwar,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/pune/pune,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/pune/haveli,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/pune/maval,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/pune/mulshi,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/pune/shirur,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/pune/baramati,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/pune/daund,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/pune/indapur,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/pune/bhor,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/pune/velhe,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/pune/purandar,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/pune/khed,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/pune/junnar,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/pune/ambegaon,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nandurbar/nandurbar,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nandurbar/shahada,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nandurbar/taloda,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nandurbar/navapur,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nandurbar/akkalkuwa,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/areas-served/nandurbar/akrani,en,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/criminal-lawyers-in-dhule,en,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/civil-lawyers-in-dhule,en,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/family-lawyers-in-dhule,en,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/property-lawyers-in-dhule,en,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/criminal-lawyers-in-pune,en,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/civil-lawyers-in-pune,en,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/family-lawyers-in-pune,en,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/property-lawyers-in-pune,en,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/criminal-lawyers-in-nashik,en,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/civil-lawyers-in-nashik,en,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/family-lawyers-in-nashik,en,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/property-lawyers-in-nashik,en,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/criminal-lawyers-in-nandurbar,en,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/civil-lawyers-in-nandurbar,en,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/family-lawyers-in-nandurbar,en,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/property-lawyers-in-nandurbar,en,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/dhule,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/sakri,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/shirpur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/shindkheda,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/nashik,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/malegaon,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/sinnar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/niphad,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/yeola,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/nandgaon,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/chandwad,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/deola,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/baglan,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/kalwan,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/dindori,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/peth,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/surgana,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/igatpuri,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/trimbakeshwar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/pune,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/haveli,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/maval,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/mulshi,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/shirur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/baramati,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/daund,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/indapur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/bhor,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/velhe,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/purandar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/khed,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/junnar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/ambegaon,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/nandurbar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/shahada,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/taloda,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/navapur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/akkalkuwa,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/criminal-law/akrani,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/dhule,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/sakri,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/shirpur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/shindkheda,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/nashik,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/malegaon,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/sinnar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/niphad,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/yeola,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/nandgaon,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/chandwad,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/deola,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/baglan,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/kalwan,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/dindori,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/peth,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/surgana,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/igatpuri,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/trimbakeshwar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/pune,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/haveli,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/maval,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/mulshi,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/shirur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/baramati,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/daund,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/indapur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/bhor,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/velhe,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/purandar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/khed,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/junnar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/ambegaon,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/nandurbar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/shahada,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/taloda,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/navapur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/akkalkuwa,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/civil-law/akrani,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/dhule,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/sakri,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/shirpur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/shindkheda,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/nashik,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/malegaon,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/sinnar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/niphad,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/yeola,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/nandgaon,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/chandwad,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/deola,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/baglan,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/kalwan,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/dindori,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/peth,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/surgana,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/igatpuri,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/trimbakeshwar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/pune,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/haveli,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/maval,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/mulshi,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/shirur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/baramati,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/daund,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/indapur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/bhor,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/velhe,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/purandar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/khed,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/junnar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/ambegaon,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/nandurbar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/shahada,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/taloda,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/navapur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/akkalkuwa,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/property-law/akrani,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/dhule,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/sakri,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/shirpur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/shindkheda,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/nashik,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/malegaon,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/sinnar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/niphad,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/yeola,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/nandgaon,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/chandwad,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/deola,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/baglan,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/kalwan,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/dindori,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/peth,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/surgana,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/igatpuri,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/trimbakeshwar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/pune,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/haveli,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/maval,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/mulshi,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/shirur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/baramati,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/daund,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/indapur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/bhor,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/velhe,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/purandar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/khed,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/junnar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/ambegaon,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/nandurbar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/shahada,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/taloda,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/navapur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/akkalkuwa,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/family-law/akrani,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/dhule,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/sakri,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/shirpur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/shindkheda,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/nashik,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/malegaon,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/sinnar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/niphad,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/yeola,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/nandgaon,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/chandwad,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/deola,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/baglan,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/kalwan,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/dindori,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/peth,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/surgana,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/igatpuri,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/trimbakeshwar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/pune,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/haveli,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/maval,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/mulshi,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/shirur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/baramati,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/daund,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/indapur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/bhor,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/velhe,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/purandar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/khed,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/junnar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/ambegaon,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/nandurbar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/shahada,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/taloda,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/navapur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/akkalkuwa,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/banking-finance/akrani,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/dhule,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/sakri,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/shirpur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/shindkheda,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/nashik,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/malegaon,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/sinnar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/niphad,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/yeola,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/nandgaon,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/chandwad,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/deola,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/baglan,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/kalwan,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/dindori,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/peth,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/surgana,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/igatpuri,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/trimbakeshwar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/pune,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/haveli,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/maval,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/mulshi,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/shirur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/baramati,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/daund,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/indapur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/bhor,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/velhe,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/purandar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/khed,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/junnar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/ambegaon,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/nandurbar,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/shahada,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/taloda,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/navapur,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/akkalkuwa,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/practice/legal-drafting/akrani,en,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources,en,Legal Resource Hub,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/civil-disputes,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/injunction,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/recovery-of-money,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/bail,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/anticipatory-bail,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/criminal-complaints,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/divorce,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/maintenance,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/child-custody,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/property-disputes,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/property-document-review,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/sale-deed,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/legal-notice,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/agreements,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/affidavits,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/loan-documentation,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/banking-disputes,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/recovery-matters,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/writ-petitions,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/high-court-appeals-and-bail,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/legal-opinion-and-case-assessment,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/limitation-and-jurisdiction-assessment,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/property-mutation-and-land-records,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/specific-performance,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/discharge-and-trial-process,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/domestic-violence-protection,en,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/property-disputes/pune,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/sale-deed/haveli,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/civil-disputes/pune,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/agreements/pune,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/divorce/pune,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/recovery-matters/baramati,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/property-disputes/nashik,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/maintenance/nashik,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/bail/nashik,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/property-document-review/sinnar,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/legal-notice/malegaon,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/loan-documentation/niphad,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/property-disputes/dhule,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/property-document-review/sakri,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/anticipatory-bail/dhule,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/child-custody/shirpur,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/criminal-complaints/nandurbar,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/injunction/shahada,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/property-mutation-and-land-records/dhule,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/banking-disputes/dhule,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/divorce/dhule,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/bail/nandurbar,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/property-mutation-and-land-records/nashik,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/banking-disputes/nashik,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/anticipatory-bail/nashik,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/specific-performance/nashik,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/domestic-violence-protection/nashik,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/property-mutation-and-land-records/pune,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/banking-disputes/pune,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/anticipatory-bail/pune,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/specific-performance/pune,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/legal-resources/domestic-violence-protection/pune,en,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr,mr,Core,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/about,mr,Core,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/advocates,mr,Team Hub,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice,mr,Practice Hub,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/office,mr,Core,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/contact,mr,Core,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/declaration,mr,Legal / Utility,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/advocates/chandan-d-shirsath,mr,Advocate Profile,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/advocates/himanshu-sonawane,mr,Advocate Profile,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/advocates/yugandhara-gadage,mr,Advocate Profile,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law,mr,Practice Detail,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law,mr,Practice Detail,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law,mr,Practice Detail,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law,mr,Practice Detail,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/high-court-matters,mr,Practice Detail,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance,mr,Practice Detail,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting,mr,Practice Detail,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-consultation,mr,Practice Detail,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas,mr,Geographic Hub,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/dhule,mr,District Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nashik,mr,District Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/pune,mr,District Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nandurbar,mr,District Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/dhule/dhule,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/dhule/sakri,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/dhule/shirpur,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/dhule/shindkheda,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nashik/nashik,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nashik/malegaon,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nashik/sinnar,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nashik/niphad,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nashik/yeola,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nashik/nandgaon,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nashik/chandwad,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nashik/deola,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nashik/baglan,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nashik/kalwan,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nashik/dindori,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nashik/peth,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nashik/surgana,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nashik/igatpuri,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nashik/trimbakeshwar,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/pune/pune,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/pune/haveli,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/pune/maval,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/pune/mulshi,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/pune/shirur,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/pune/baramati,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/pune/daund,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/pune/indapur,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/pune/bhor,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/pune/velhe,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/pune/purandar,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/pune/khed,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/pune/junnar,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/pune/ambegaon,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nandurbar/nandurbar,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nandurbar/shahada,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nandurbar/taloda,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nandurbar/navapur,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nandurbar/akkalkuwa,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/areas-served/nandurbar/akrani,mr,Location Page,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/criminal-lawyers-in-dhule,mr,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/civil-lawyers-in-dhule,mr,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/family-lawyers-in-dhule,mr,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/property-lawyers-in-dhule,mr,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/criminal-lawyers-in-pune,mr,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/civil-lawyers-in-pune,mr,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/family-lawyers-in-pune,mr,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/property-lawyers-in-pune,mr,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/criminal-lawyers-in-nashik,mr,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/civil-lawyers-in-nashik,mr,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/family-lawyers-in-nashik,mr,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/property-lawyers-in-nashik,mr,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/criminal-lawyers-in-nandurbar,mr,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/civil-lawyers-in-nandurbar,mr,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/family-lawyers-in-nandurbar,mr,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/property-lawyers-in-nandurbar,mr,Practice × District,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/dhule,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/sakri,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/shirpur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/shindkheda,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/nashik,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/malegaon,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/sinnar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/niphad,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/yeola,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/nandgaon,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/chandwad,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/deola,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/baglan,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/kalwan,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/dindori,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/peth,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/surgana,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/igatpuri,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/trimbakeshwar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/pune,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/haveli,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/maval,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/mulshi,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/shirur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/baramati,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/daund,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/indapur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/bhor,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/velhe,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/purandar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/khed,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/junnar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/ambegaon,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/nandurbar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/shahada,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/taloda,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/navapur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/akkalkuwa,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/criminal-law/akrani,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/dhule,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/sakri,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/shirpur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/shindkheda,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/nashik,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/malegaon,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/sinnar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/niphad,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/yeola,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/nandgaon,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/chandwad,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/deola,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/baglan,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/kalwan,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/dindori,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/peth,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/surgana,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/igatpuri,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/trimbakeshwar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/pune,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/haveli,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/maval,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/mulshi,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/shirur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/baramati,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/daund,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/indapur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/bhor,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/velhe,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/purandar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/khed,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/junnar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/ambegaon,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/nandurbar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/shahada,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/taloda,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/navapur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/akkalkuwa,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/civil-law/akrani,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/dhule,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/sakri,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/shirpur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/shindkheda,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/nashik,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/malegaon,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/sinnar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/niphad,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/yeola,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/nandgaon,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/chandwad,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/deola,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/baglan,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/kalwan,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/dindori,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/peth,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/surgana,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/igatpuri,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/trimbakeshwar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/pune,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/haveli,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/maval,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/mulshi,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/shirur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/baramati,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/daund,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/indapur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/bhor,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/velhe,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/purandar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/khed,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/junnar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/ambegaon,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/nandurbar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/shahada,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/taloda,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/navapur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/akkalkuwa,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/property-law/akrani,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/dhule,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/sakri,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/shirpur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/shindkheda,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/nashik,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/malegaon,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/sinnar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/niphad,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/yeola,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/nandgaon,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/chandwad,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/deola,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/baglan,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/kalwan,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/dindori,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/peth,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/surgana,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/igatpuri,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/trimbakeshwar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/pune,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/haveli,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/maval,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/mulshi,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/shirur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/baramati,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/daund,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/indapur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/bhor,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/velhe,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/purandar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/khed,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/junnar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/ambegaon,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/nandurbar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/shahada,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/taloda,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/navapur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/akkalkuwa,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/family-law/akrani,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/dhule,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/sakri,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/shirpur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/shindkheda,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/nashik,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/malegaon,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/sinnar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/niphad,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/yeola,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/nandgaon,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/chandwad,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/deola,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/baglan,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/kalwan,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/dindori,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/peth,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/surgana,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/igatpuri,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/trimbakeshwar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/pune,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/haveli,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/maval,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/mulshi,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/shirur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/baramati,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/daund,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/indapur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/bhor,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/velhe,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/purandar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/khed,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/junnar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/ambegaon,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/nandurbar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/shahada,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/taloda,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/navapur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/akkalkuwa,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/banking-finance/akrani,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/dhule,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/sakri,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/shirpur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/shindkheda,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/nashik,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/malegaon,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/sinnar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/niphad,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/yeola,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/nandgaon,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/chandwad,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/deola,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/baglan,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/kalwan,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/dindori,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/peth,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/surgana,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/igatpuri,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/trimbakeshwar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/pune,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/haveli,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/maval,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/mulshi,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/shirur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/baramati,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/daund,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/indapur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/bhor,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/velhe,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/purandar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/khed,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/junnar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/ambegaon,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/nandurbar,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/shahada,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/taloda,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/navapur,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/akkalkuwa,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/practice/legal-drafting/akrani,mr,Service × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources,mr,Legal Resource Hub,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/civil-disputes,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/injunction,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/recovery-of-money,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/bail,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/anticipatory-bail,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/criminal-complaints,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/divorce,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/maintenance,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/child-custody,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/property-disputes,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/property-document-review,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/sale-deed,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/legal-notice,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/agreements,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/affidavits,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/loan-documentation,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/banking-disputes,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/recovery-matters,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/writ-petitions,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/high-court-appeals-and-bail,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/legal-opinion-and-case-assessment,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/limitation-and-jurisdiction-assessment,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/property-mutation-and-land-records,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/specific-performance,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/discharge-and-trial-process,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/domestic-violence-protection,mr,Legal Topic,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/property-disputes/pune,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/sale-deed/haveli,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/civil-disputes/pune,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/agreements/pune,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/divorce/pune,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/recovery-matters/baramati,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/property-disputes/nashik,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/maintenance/nashik,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/bail/nashik,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/property-document-review/sinnar,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/legal-notice/malegaon,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/loan-documentation/niphad,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/property-disputes/dhule,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/property-document-review/sakri,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/anticipatory-bail/dhule,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/child-custody/shirpur,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/criminal-complaints/nandurbar,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/injunction/shahada,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/property-mutation-and-land-records/dhule,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/banking-disputes/dhule,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/divorce/dhule,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/bail/nandurbar,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/property-mutation-and-land-records/nashik,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/banking-disputes/nashik,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/anticipatory-bail/nashik,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/specific-performance/nashik,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/domestic-violence-protection/nashik,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/property-mutation-and-land-records/pune,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/banking-disputes/pune,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/anticipatory-bail/pune,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/specific-performance/pune,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED
+/mr/legal-resources/domestic-violence-protection/pune,mr,Topic × Location,true,true,true,false,NOT_CONFIGURED,NOT_CONFIGURED

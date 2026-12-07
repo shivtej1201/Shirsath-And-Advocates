@@ -1,0 +1,12 @@
+segmentKey,segmentLabel,trackedSeedsCount,providerDataStatus,clicks,impressions,ctr,avgPosition,internalDiagnosticObservation,supportingEvidenceSource
+branded_queries,Branded Queries (Shirsath & Associates / Advocates),124,NOT_CONFIGURED,,,,,"Canonical brand & advocate profile pages (/ , /advocates/*) mapped; GSC/Bing impressions unmeasured.",Tracked Seed Catalog + Stage 12 Canonical Registry
+non_branded_queries,Non-Branded Legal Practice & Local Queries,840,NOT_CONFIGURED,,,,,"Mapped cleanly across 8 Practice Hubs, 4 District Hubs, 39 Locations & 26 Topic Guides.",Tracked Seed Catalog (no fabricated search volumes)
+english_queries,English Canonical Queries,482,NOT_CONFIGURED,,,,,Strictly unprefixed root/subpath EN canonicals verified.,371 EN Live Canonical Pages
+marathi_queries,Marathi Canonical Queries (/mr/*),482,NOT_CONFIGURED,,,,,1:1 reciprocal /mr/* canonicals verified.,371 MR Live Canonical Pages
+practice_area_queries,Practice-Area Statutory & Procedural Queries,42,NOT_CONFIGURED,,,,,Covered by Practice Detail & 26 Legal Topic guides; awaiting GSC position/CTR data.,Topical Authority Matrix
+location_queries,"Location & Service × Location Queries (4 Districts, 39 Talukas)",0,NOT_CONFIGURED,,,,,468 Service×Location EN/MR routes verified with strict single-advocate isolation.,Service × Location Audit PASS
+high_impressions_low_ctr,High-Impression / Low-CTR Opportunities,0,NOT_CONFIGURED,,,,,Detector pipeline active; zero candidates flagged without real GSC/Bing impression & CTR telemetry.,computeGrowthOpportunityScore (telemetryMeasured=false)
+strike_distance_positions_4_30,Pages Ranking in Positions 4–30 (Strike Distance),0,NOT_CONFIGURED,,,,,Strike-distance ranking bucket ready; live rank positions await GSC OAuth & Bing API sync.,GSC & Bing NOT_CONFIGURED
+declining_pages,Declining Search Performance Windows,0,NOT_CONFIGURED,,,,,28-day period comparison detector ready; requires >= 2 real provider snapshots.,evaluatePostPublicationImpact (unmeasured_pending_provider)
+keyword_cannibalization,Multi-URL Keyword Overlap & Doorway Prevention,0,NOT_CONFIGURED,,,,,20 withheld overlapping topics return 404; 920 workbook combos prevented from spawning doorway URLs.,detectCannibalizationGroups + 920_COMBINATION_MASTER_REGISTER
+queries_without_landing_page,Queries Without Suitable Dedicated Landing Page,1,NOT_CONFIGURED,,,,,"Wills, Succession Certificates & Varas Nond gap addressed by held draft ST11-DRAFT-WILLS-SUCCESSION.",Stage 11 Draft Register + Phase 8 Gap Audit

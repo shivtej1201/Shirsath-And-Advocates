@@ -7,6 +7,11 @@ import {
   SEO_WORKER_JOB_NAMES,
   listRecentWorkerRuns,
 } from '@/lib/seo-intelligence/workers/runner';
+import {
+  buildPhase9ProductionMonitoringSnapshot,
+  evaluatePhase9ApprovalBlockers,
+  inspectPhase9EnvironmentAndMigrationStatus,
+} from '@/lib/seo/phase9-production-readiness';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,6 +20,9 @@ export default async function AdminSeoOperationsPage() {
   const providers = await getAllProviderStatuses();
   const workerData = await listRecentWorkerRuns({ limit: 30 });
   const auditLogs = await listAuditLogsFromDb(25);
+  const envMigrations = inspectPhase9EnvironmentAndMigrationStatus();
+  const monitors = buildPhase9ProductionMonitoringSnapshot();
+  const approvalBlockers = evaluatePhase9ApprovalBlockers();
 
   return (
     <div className="space-y-6">
@@ -37,6 +45,33 @@ export default async function AdminSeoOperationsPage() {
         canExportReports={session.permissions?.canExportReports ?? false}
         persisted={session.configured}
       />
+
+      <section className="rounded-lg border border-[#171717]/12 bg-white p-5">
+        <h2 className="font-serif text-xl font-medium text-[#171717]">
+          Phase 9 Production Readiness, Migrations &amp; Monitoring ({monitors.length} Checks)
+        </h2>
+        <p className="mt-1 text-xs text-[#6F6A62]">
+          Supabase Host: {envMigrations.supabaseUrlHost ?? 'NOT_CONFIGURED'} · Service Key:{' '}
+          {envMigrations.supabaseServiceRoleConfigured ? 'CONFIGURED' : 'NOT_CONFIGURED'} · CRON_SECRET:{' '}
+          {envMigrations.cronSecretConfigured ? 'CONFIGURED' : 'NOT_CONFIGURED'} · Validated SQL
+          Migrations: {envMigrations.migrations.length} · Outstanding Human Approval Blockers:{' '}
+          {approvalBlockers.length} (0 auto-published).
+        </p>
+        <div className="mt-3 grid gap-2 md:grid-cols-2 text-xs">
+          {monitors.map((m) => (
+            <div key={m.monitorKey} className="rounded border border-[#171717]/10 bg-[#FBF9F5] p-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold text-[#171717]">{m.monitorName}</span>
+                <span className="rounded bg-[#F2EADF] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#7D5F32]">
+                  {m.status}
+                </span>
+              </div>
+              <p className="mt-1 text-[#6F6A62]">{m.alertMessage}</p>
+              <p className="mt-1 font-mono text-[10px] text-[#7D5F32]">Recovery: {m.recoveryAction}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="rounded-lg border border-[#171717]/12 bg-white p-5">
         <h2 className="font-serif text-xl font-medium text-[#171717]">

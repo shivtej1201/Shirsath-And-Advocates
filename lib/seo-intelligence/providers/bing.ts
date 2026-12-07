@@ -76,7 +76,7 @@ export interface BingCrawlStatsSummary {
 }
 
 async function callBingEndpoint<T>(params: {
-  methodName: 'GetQueryStats' | 'GetPageStats' | 'GetCrawlStats' | 'GetUrlInfo';
+  methodName: 'GetQueryStats' | 'GetPageStats' | 'GetCrawlStats' | 'GetUrlInfo' | 'GetFeeds';
   apiKey: string;
   siteUrl: string;
   extraParams?: Record<string, string>;
@@ -298,4 +298,47 @@ export async function loadEncryptedBingCredentials(): Promise<{
     data.encrypted_credentials,
     { aad: 'bing_webmaster' }
   ).data;
+}
+
+export interface BingSitemapSummary {
+  sitemapUrl: string;
+  status: string;
+  urlCount: number | null;
+  lastCrawledAt: string | null;
+  submittedAt: string | null;
+}
+
+export async function fetchBingSitemapInfo(params: {
+  apiKey: string;
+  siteUrl: string;
+  fetchImpl?: typeof fetch;
+}): Promise<BingSitemapSummary[]> {
+  const rawList = await callBingEndpoint<
+    Array<{
+      Url?: string;
+      Status?: string;
+      UrlCount?: number;
+      LastCrawled?: string;
+      Submitted?: string;
+    }>
+  >({
+    methodName: 'GetFeeds',
+    apiKey: params.apiKey,
+    siteUrl: params.siteUrl,
+    fetchImpl: params.fetchImpl,
+  });
+
+  if (!Array.isArray(rawList)) {
+    return [];
+  }
+
+  return rawList
+    .filter((item) => Boolean(item.Url))
+    .map((item) => ({
+      sitemapUrl: String(item.Url),
+      status: item.Status?.trim() || 'unknown',
+      urlCount: typeof item.UrlCount === 'number' ? item.UrlCount : null,
+      lastCrawledAt: item.LastCrawled ? parseBingDateString(item.LastCrawled) : null,
+      submittedAt: item.Submitted ? parseBingDateString(item.Submitted) : null,
+    }));
 }

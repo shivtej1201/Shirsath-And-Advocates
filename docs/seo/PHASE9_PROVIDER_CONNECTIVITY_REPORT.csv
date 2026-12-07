@@ -1,0 +1,5 @@
+providerKey,providerLabel,status,telemetryAvailable,missingEnvKeys,impactOnPhase9
+supabase,Supabase PostgreSQL & Auth,NOT_CONFIGURED,false,NEXT_PUBLIC_SUPABASE_URL | NEXT_PUBLIC_SUPABASE_ANON_KEY | SUPABASE_SERVICE_ROLE_KEY,"BLOCKED: Persistent DB workflow state, RBAC login, and cron snapshots require live Supabase credentials."
+google_search_console,Google Search Console API,NOT_CONFIGURED,false,GOOGLE_CLIENT_ID | GOOGLE_CLIENT_SECRET | SEO_TOKEN_ENCRYPTION_KEY,"Live Google indexation inspection, URL Inspection API, impressions, clicks, CTR, and position telemetry remain NOT_CONFIGURED (null)."
+bing_webmaster,Bing Webmaster Tools API,NOT_CONFIGURED,false,BING_WEBMASTER_API_KEY | BING_WEBMASTER_SITE_URL | SEO_TOKEN_ENCRYPTION_KEY,"Live Bing indexation, crawl stats, impressions, clicks, and average position remain NOT_CONFIGURED (null)."
+geo_ai_citations,GEO / AI Search Citation Monitoring,MANUAL_LEDGER_ONLY,false,,Structural SSR/JSON-LD readiness verified locally; live third-party AI engine citation checks are NOT_CONFIGURED / manual-only.

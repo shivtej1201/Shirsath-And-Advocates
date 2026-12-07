@@ -499,3 +499,90 @@ export async function loadEncryptedGscCredentials(): Promise<GscStoredCredential
   });
   return decrypted.data;
 }
+
+export interface GscVerifiedSiteEntry {
+  siteUrl: string;
+  permissionLevel: string;
+  verified: boolean;
+}
+
+export async function fetchGscVerifiedSites(params: {
+  accessToken: string;
+  fetchImpl?: typeof fetch;
+}): Promise<GscVerifiedSiteEntry[]> {
+  const fetchFn = params.fetchImpl ?? fetch;
+  const res = await fetchFn('https://www.googleapis.com/webmasters/v3/sites', {
+    method: 'GET',
+    headers: {
+      Authorization: `Bearer ${params.accessToken}`,
+    },
+  });
+
+  if (res.status === 429) {
+    throw new GscApiError('Google Search Console API rate limit reached.', 429, 'RATE_LIMITED', true);
+  }
+  if (!res.ok) {
+    throw new GscApiError(
+      `Failed to list GSC verified properties (${res.status}).`,
+      res.status,
+      'GSC_SITES_LIST_FAILED',
+      res.status >= 500
+    );
+  }
+
+  const json = (await res.json()) as {
+    siteEntry?: Array<{ siteUrl?: string; permissionLevel?: string }>;
+  };
+
+  return (json.siteEntry ?? [])
+    .filter((entry) => Boolean(entry.siteUrl))
+    .map((entry) => {
+      const level = entry.permissionLevel ?? 'siteUnverifiedUser';
+      return {
+        siteUrl: String(entry.siteUrl),
+        permissionLevel: level,
+        verified: level !== 'siteUnverifiedUser',
+      };
+    });
+}
+
+export async function selectPrimaryGscProperty(params: {
+  siteUrl: string;
+}): Promise<void> {
+  if (!isSupabaseConfigured()) {
+    throw new GscConfigurationError('Database service is not configured.');
+  }
+  const normalizedSite = params.siteUrl.trim();
+  if (!normalizedSite) {
+    throw new GscApiError('Verified property URI is required.', 400, 'VALIDATION_ERROR');
+  }
+
+  const service = createSupabaseServiceClient();
+  const { data: conn } = await service
+    .from('seo_provider_connections')
+    .select('id, status')
+    .eq('provider_code', 'google_search_console')
+    .maybeSingle();
+
+  if (!conn?.id || conn.status !== 'connected') {
+    throw new GscApiError('Google Search Console is not connected yet.', 400, 'PROVIDER_NOT_CONNECTED');
+  }
+
+  const nowIso = new Date().toISOString();
+  await service
+    .from('seo_search_properties')
+    .update({ is_primary: false, updated_at: nowIso })
+    .eq('provider_code', 'google_search_console');
+
+  await service.from('seo_search_properties').upsert(
+    {
+      connection_id: conn.id,
+      provider_code: 'google_search_console',
+      property_uri: normalizedSite,
+      verification_state: 'verified',
+      is_primary: true,
+      updated_at: nowIso,
+    },
+    { onConflict: 'provider_code,property_uri' }
+  );
+}
