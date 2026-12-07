@@ -30,6 +30,7 @@ export function Footer({ content }: FooterProps) {
                 alt=""
                 width={52}
                 height={52}
+                loading="eager"
                 className="h-12 w-12 shrink-0 border border-gold/50 bg-charcoal object-contain sm:h-[52px] sm:w-[52px]"
               />
               <div>

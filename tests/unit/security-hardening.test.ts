@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import nextConfig from '@/next.config';
 import { renderContactEmailHtml } from '@/lib/email';
@@ -7,9 +8,11 @@ import { ERROR_CODES } from '@/lib/observability/errors';
 import { createLogger, redactSensitiveValue } from '@/lib/observability/logger';
 import {
   checkRateLimit,
+  extractClientIp,
   getRateLimitConfig,
   resetRateLimitStore,
 } from '@/lib/rate-limit';
+import { proxy } from '@/proxy';
 
 const isSupabaseConfiguredMock = vi.fn(() => true);
 const persistEnquiryWithConsentMock = vi.fn();
@@ -345,5 +348,52 @@ describe('Phase 4 API Security, Rate Limiting, Privacy & Header Hardening', () =
     expect(middlewareSource).toContain('createServerClient');
     expect(middlewareSource).not.toContain('SUPABASE_SERVICE_ROLE_KEY');
     expect(middlewareSource).not.toContain('/auth/login');
+  });
+
+  it('prevents unauthenticated /admin/login env key exposure and anchors proxy rewrites to request.url', () => {
+    const loginPage = fs.readFileSync(
+      path.join(process.cwd(), 'app', 'admin', 'login', 'page.tsx'),
+      'utf8'
+    );
+    const loginClient = fs.readFileSync(
+      path.join(process.cwd(), 'components', 'admin', 'AdminLoginClient.tsx'),
+      'utf8'
+    );
+    expect(loginPage).not.toContain('missingEnvKeys');
+    expect(loginPage).not.toContain('SUPABASE_SERVICE_ROLE_KEY');
+    expect(loginClient).not.toContain('missingEnvKeys');
+    expect(loginClient).not.toContain('`owner`');
+
+    const rootReq = new NextRequest(new URL('http://127.0.0.1:3000/'), {
+      headers: { host: '127.0.0.1:3000' },
+    });
+    const rootRes = proxy(rootReq);
+    expect(rootRes.status).toBe(200);
+    expect(rootRes.headers.get('x-middleware-rewrite')).toBe(
+      new URL('/en', rootReq.url).toString()
+    );
+
+    // Simulate skipProxyUrlNormalize=true where request.nextUrl normalizes 127.0.0.1->localhost while request.url preserves initURL (127.0.0.1)
+    process.env.__NEXT_NO_MIDDLEWARE_URL_NORMALIZE = '1';
+    try {
+      const splitOriginReq = new NextRequest('http://127.0.0.1:3000/about', {
+        headers: { host: '127.0.0.1:3000' },
+      });
+      const splitOriginRes = proxy(splitOriginReq);
+      expect(splitOriginReq.nextUrl.hostname).toBe('localhost');
+      expect(splitOriginRes.status).toBe(200);
+      expect(splitOriginRes.headers.get('x-middleware-rewrite')).toBe(
+        'http://127.0.0.1:3000/en/about'
+      );
+    } finally {
+      delete process.env.__NEXT_NO_MIDDLEWARE_URL_NORMALIZE;
+    }
+
+    const malformedHeaders = new Headers({
+      'x-forwarded-for': '  <script>alert(1)</script> , 203.0.113.10 ',
+      'x-real-ip': '198.51.100.77',
+    });
+    expect(extractClientIp(malformedHeaders)).toBe('198.51.100.77');
+    expect(extractClientIp(new Headers({ 'x-forwarded-for': 'not an ip' }))).toBe('127.0.0.1');
   });
 });

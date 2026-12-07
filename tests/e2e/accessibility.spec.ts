@@ -196,4 +196,42 @@ test.describe('US-08 Accessibility & UX Quality Verification', () => {
     expect(reflowOverflow).toBe(false);
     await expect(page.locator('#contact-name')).toBeVisible();
   });
+
+  test('Phase 11 regression: Marathi district touch targets >=44px, mobile hero clears floating CTAs, and /admin/login hides internal keys', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, 'Mobile touch target & hero clearance regression runs in mobile project');
+
+    await page.goto('/mr');
+    const districtLinks = page.locator('a[href^="/mr/areas-served/"]');
+    const count = await districtLinks.count();
+    expect(count).toBeGreaterThanOrEqual(4);
+    for (let i = 0; i < count; i += 1) {
+      const box = await districtLinks.nth(i).boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(44);
+      expect(box!.height).toBeGreaterThanOrEqual(44);
+    }
+
+    const ctaBox = await page
+      .locator('#main-content section')
+      .first()
+      .locator('a[href="/mr/practice"]')
+      .boundingBox();
+    const callBox = await page.locator('a[data-floating-call="true"]').boundingBox();
+    expect(ctaBox).not.toBeNull();
+    expect(callBox).not.toBeNull();
+    // Hero CTA row must sit above or outside floating Call button bounds without vertical overlap at top fold
+    const overlapsHorizontally =
+      ctaBox!.x < callBox!.x + callBox!.width && ctaBox!.x + ctaBox!.width > callBox!.x;
+    const overlapsVertically =
+      ctaBox!.y < callBox!.y + callBox!.height && ctaBox!.y + ctaBox!.height > callBox!.y;
+    expect(overlapsHorizontally && overlapsVertically).toBe(false);
+
+    await page.goto('/admin/login');
+    const bodyText = await page.locator('main').innerText();
+    expect(bodyText).not.toContain('SUPABASE_SERVICE_ROLE_KEY');
+    expect(bodyText).not.toContain('`owner`');
+  });
 });

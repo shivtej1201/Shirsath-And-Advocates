@@ -69,8 +69,8 @@ export function proxy(request: NextRequest) {
   }
 
   // Internally rewrite root/unprefixed English requests to /[locale=en]...
-  const rewriteUrl = request.nextUrl.clone();
-  rewriteUrl.pathname = normalizedPathname === '/' ? '/en' : `/en${normalizedPathname}`;
+  const rewritePathname = normalizedPathname === '/' ? '/en' : `/en${normalizedPathname}`;
+  const rewriteUrl = new URL(`${rewritePathname}${search}`, request.url);
   return applyRobotsHeader(NextResponse.rewrite(rewriteUrl));
 }
 

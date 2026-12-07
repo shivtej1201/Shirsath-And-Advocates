@@ -123,21 +123,32 @@ export function resetRateLimitStore(): void {
   store.clear();
 }
 
+function normalizeIpToken(raw?: string | null): string | null {
+  const cleaned = raw
+    ?.replace(/[\u0000-\u001F\u007F\s]/g, '')
+    .slice(0, 64)
+    .trim();
+  if (!cleaned || !/^[0-9a-fA-F:.]+$/.test(cleaned)) {
+    return null;
+  }
+  return cleaned;
+}
+
 export function extractClientIp(headers: Headers): string {
   const forwarded = headers.get('x-forwarded-for');
   if (forwarded) {
-    const first = forwarded.split(',')[0]?.trim();
+    const first = normalizeIpToken(forwarded.split(',')[0]);
     if (first) {
       return first;
     }
   }
 
-  const realIp = headers.get('x-real-ip')?.trim();
+  const realIp = normalizeIpToken(headers.get('x-real-ip'));
   if (realIp) {
     return realIp;
   }
 
-  const cfConnectingIp = headers.get('cf-connecting-ip')?.trim();
+  const cfConnectingIp = normalizeIpToken(headers.get('cf-connecting-ip'));
   if (cfConnectingIp) {
     return cfConnectingIp;
   }

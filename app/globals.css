@@ -225,15 +225,16 @@ html[lang='mr-IN'] [class*='tracking-']:not(.brand-mark) {
 @media (min-width: 768px) {
   .hero-emblem-visual {
     left: auto;
-    width: 60%;
+    width: 56%;
     max-width: 560px;
     background-image:
       linear-gradient(
         90deg,
         #121212 0%,
-        rgba(18, 18, 18, 0.88) 22%,
-        rgba(18, 18, 18, 0.22) 48%,
-        rgba(18, 18, 18, 0.18) 84%,
+        rgba(18, 18, 18, 0.96) 26%,
+        rgba(18, 18, 18, 0.54) 44%,
+        rgba(18, 18, 18, 0.2) 64%,
+        rgba(18, 18, 18, 0.18) 86%,
         #121212 100%
       ),
       linear-gradient(

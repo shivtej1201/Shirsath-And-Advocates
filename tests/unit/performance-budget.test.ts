@@ -128,4 +128,34 @@ describe('US-05 deterministic performance & bundle regression guards', () => {
     expect(nextConfigSource).toContain('/api/:path*');
     expect(nextConfigSource).toContain('no-store');
   });
+
+  it('prevents 404 bundle bloat, preserves admin Suspense fallback, and keeps framer-motion removed', () => {
+    const notFoundSource = fs.readFileSync(
+      path.join(ROOT, 'components', 'common', 'NotFoundView.tsx'),
+      'utf8'
+    );
+    expect(notFoundSource).not.toContain("from '@/content'");
+    expect(notFoundSource).toContain('NOT_FOUND_COPY');
+
+    const adminLoadingSource = fs.readFileSync(
+      path.join(ROOT, 'app', 'admin', 'seo', 'loading.tsx'),
+      'utf8'
+    );
+    expect(adminLoadingSource).not.toContain("'use client'");
+    expect(adminLoadingSource).toContain('role="status"');
+    expect(adminLoadingSource).toContain('aria-busy="true"');
+
+    const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')) as {
+      dependencies?: Record<string, string>;
+      devDependencies?: Record<string, string>;
+    };
+    expect(pkg.dependencies?.['framer-motion']).toBeUndefined();
+    expect(pkg.devDependencies?.['framer-motion']).toBeUndefined();
+
+    const footerSource = fs.readFileSync(
+      path.join(ROOT, 'components', 'layout', 'Footer.tsx'),
+      'utf8'
+    );
+    expect(footerSource).toContain('loading="eager"');
+  });
 });
