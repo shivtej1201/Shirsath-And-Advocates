@@ -1,4 +1,9 @@
 import React from 'react';
+import {
+  ExpansionReviewClient,
+  type EnrichedExpansionCluster,
+} from '@/components/admin/ExpansionReviewClient';
+import { getOptionalSeoSession } from '@/lib/seo-intelligence/auth';
 import { querySeedCatalogWithFilters } from '@/lib/seo-intelligence/inventory-service';
 import { detectCannibalizationGroups } from '@/lib/seo-intelligence/cannibalization';
 import {
@@ -6,15 +11,22 @@ import {
   evaluateAllExpansionCandidates,
 } from '@/lib/seo/coverage-expansion';
 import {
+  computeWorkbookSourceChecksum,
+  createDefaultApprovalPreconditions,
+  type ExpansionApprovalRecord,
+} from '@/lib/seo/expansion-governance';
+import {
   evaluatePdfTemplateCompliance,
   evaluateResearchClustersForExpansion,
   inspectImportedWorkbook,
   reconcileWorkbookLocations,
 } from '@/lib/seo/research-import';
+import { createSupabaseServiceClient, isSupabaseConfigured } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminSeoQueriesPage() {
+  const session = await getOptionalSeoSession();
   const catalog = querySeedCatalogWithFilters({ limit: 150 });
   const clusters = buildTopicalAuthorityClusters();
   const candidateEvaluations = evaluateAllExpansionCandidates();
@@ -23,6 +35,73 @@ export default async function AdminSeoQueriesPage() {
   const researchClusters = evaluateResearchClustersForExpansion();
   const pdfAudit = evaluatePdfTemplateCompliance();
   const talukaMismatches = reconciledLocations.filter((l) => l.talukaMismatch);
+  const workbookChecksum = computeWorkbookSourceChecksum();
+
+  const dbApprovalMap = new Map<string, ExpansionApprovalRecord>();
+  let persistedBatches = 0;
+
+  if (isSupabaseConfigured()) {
+    try {
+      const service = createSupabaseServiceClient();
+      const [{ data: batches }, { data: rows }] = await Promise.all([
+        service.from('seo_research_import_batches').select('id').limit(1),
+        service.from('seo_expansion_opportunities').select('*'),
+      ]);
+      persistedBatches = batches?.length ?? 0;
+      for (const row of rows ?? []) {
+        const id = String(row.cluster_id);
+        dbApprovalMap.set(id, {
+          clusterId: id,
+          decision: row.decision,
+          releaseStatus: row.release_status,
+          preconditions: {
+            contentPrepared: Boolean(row.content_prepared),
+            legalSourcesVerified: Boolean(row.legal_sources_verified),
+            advocateScopeConfirmed: Boolean(row.advocate_scope_confirmed),
+            bilingualReviewPassed: Boolean(row.bilingual_review_passed),
+            cannibalizationCheckPassed: Boolean(row.cannibalization_check_passed),
+            complianceApproved: Boolean(row.compliance_approved),
+          },
+          reviewNotes: String(row.review_notes ?? ''),
+          reviewedByUserId:
+            typeof row.reviewed_by_user_id === 'string' ? row.reviewed_by_user_id : null,
+          reviewedByEmail:
+            typeof row.reviewed_by_email === 'string' ? row.reviewed_by_email : null,
+          reviewedAt: typeof row.reviewed_at === 'string' ? row.reviewed_at : null,
+          approvalHistory: Array.isArray(row.approval_history) ? row.approval_history : [],
+        });
+      }
+    } catch {
+      // Fall back cleanly to static snapshot baseline
+    }
+  }
+
+  const enrichedResearchClusters: EnrichedExpansionCluster[] = researchClusters.map((c) => {
+    const saved = dbApprovalMap.get(c.clusterId);
+    return {
+      ...c,
+      decision: saved?.decision ?? c.decision,
+      releaseStatus: saved?.releaseStatus ?? c.releaseStatus,
+      approvalState: saved ?? {
+        clusterId: c.clusterId,
+        decision: c.decision,
+        releaseStatus: c.releaseStatus,
+        preconditions: createDefaultApprovalPreconditions(c),
+        reviewNotes: '',
+        reviewedByUserId: null,
+        reviewedByEmail: null,
+        reviewedAt: null,
+        approvalHistory: [],
+      },
+    };
+  });
+
+  const persistenceMode = isSupabaseConfigured()
+    ? persistedBatches > 0
+      ? 'postgresql_synced'
+      : 'postgresql_ready_pending_sync'
+    : 'static_snapshot_read_only';
+
   const cannibalizationGsc = detectCannibalizationGroups({
     providerCode: 'google_search_console',
     observations: [],
@@ -164,44 +243,16 @@ export default async function AdminSeoQueriesPage() {
             ? ` Taluka mismatch flagged: ${talukaMismatches.map((t) => t.cityOrArea).join(', ')}.`
             : ''}
         </p>
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full border-collapse text-left text-xs">
-            <thead className="border-b border-[#171717]/12 bg-[#F2EADF]/60 text-[11px] uppercase tracking-wider text-[#6F6A62]">
-              <tr>
-                <th className="px-3 py-2 font-semibold">Priority / Cluster</th>
-                <th className="px-3 py-2 font-semibold">Queries</th>
-                <th className="px-3 py-2 font-semibold">Decision</th>
-                <th className="px-3 py-2 font-semibold">Release Gate</th>
-                <th className="px-3 py-2 font-semibold">Target / Draft Path</th>
-                <th className="px-3 py-2 font-semibold">Compliance</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#171717]/8">
-              {researchClusters.map((c) => (
-                <tr key={c.clusterId}>
-                  <td className="px-3 py-2 text-[#171717]">
-                    <div className="font-medium">
-                      #{c.priorityOrder}{' '}
-                      {c.isStage7InitialPriority ? '(Stage 7 Priority) ' : ''}
-                      {c.clusterName}
-                    </div>
-                    <div className="font-mono text-[10px] text-[#6F6A62]">{c.clusterId}</div>
-                  </td>
-                  <td className="px-3 py-2 text-[#6F6A62]">{c.keywordCount}</td>
-                  <td className="px-3 py-2 font-semibold text-[#171717]">{c.decision}</td>
-                  <td className="px-3 py-2 font-mono text-[10px] text-[#6F6A62]">
-                    {c.releaseStatus}
-                  </td>
-                  <td className="px-3 py-2 font-mono text-[10px] text-[#171717]">
-                    {c.proposedDraftPathEn ?? c.targetCanonicalUrls[0] ?? 'BLOCKED'}
-                  </td>
-                  <td className="px-3 py-2 text-[#6F6A62]">{c.complianceApprovalStatus}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
       </section>
+
+      <ExpansionReviewClient
+        initialClusters={enrichedResearchClusters}
+        persisted={persistedBatches > 0}
+        persistenceMode={persistenceMode}
+        workbookChecksum={workbookChecksum}
+        canApprove={session.permissions?.canApproveChanges ?? false}
+        canGenerate={session.permissions?.canGenerateProposals ?? false}
+      />
 
       <div className="overflow-x-auto rounded-lg border border-[#171717]/12 bg-white shadow-xs">
         <table className="w-full border-collapse text-left text-xs">

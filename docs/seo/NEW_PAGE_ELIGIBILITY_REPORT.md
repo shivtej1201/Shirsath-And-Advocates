@@ -7,10 +7,11 @@ Each candidate is scored across the 10 mandatory criteria (0–10 each, total 10
 
 | Candidate Key | D | U | O | I | L | G | V | C | M | K | Total | Compliance | Decision | Release Gate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
-| `EXP-PROC-MAHARASHTRA-7-12-CORRECTIONS` | 9 | 8 | 7 | 9 | 9 | 9 | 9 | 10 | 8 | 9 | **87** | `compliant` | **CREATE** | `DRAFT_AWAITING_APPROVAL` |
-| `EXP-DOC-ANCESTRAL-PROPERTY-CHECKLIST` | 9 | 8 | 8 | 9 | 8 | 9 | 9 | 10 | 8 | 8 | **86** | `compliant` | **CREATE** | `DRAFT_AWAITING_APPROVAL` |
-| `EXP-PROC-CIVIL-JURISDICTION-FORUM-GUIDE` | 8 | 9 | 8 | 9 | 9 | 8 | 9 | 10 | 8 | 8 | **86** | `compliant` | **CREATE** | `DRAFT_AWAITING_APPROVAL` |
-| `EXP-DOC-MATRIMONIAL-AND-BANKING-EVIDENCE` | 8 | 8 | 7 | 8 | 9 | 8 | 8 | 10 | 8 | 8 | **82** | `compliant` | **CREATE** | `DRAFT_AWAITING_APPROVAL` |
+| `EXP-CREATE-WILLS-SUCCESSION-LEGAL-HEIR` | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 10 | 8 | 9 | **90** | `compliant` | **CREATE** | `DRAFT_AWAITING_APPROVAL` |
+| `EXP-PROC-MAHARASHTRA-7-12-CORRECTIONS` | 9 | 4 | 3 | 7 | 9 | 9 | 9 | 10 | 7 | 8 | **75** | `compliant` | **EXPAND** | `EXPAND_EXISTING_TARGET` |
+| `EXP-DOC-ANCESTRAL-PROPERTY-CHECKLIST` | 9 | 4 | 4 | 7 | 8 | 9 | 8 | 10 | 7 | 7 | **73** | `compliant` | **EXPAND** | `EXPAND_EXISTING_TARGET` |
+| `EXP-PROC-CIVIL-JURISDICTION-FORUM-GUIDE` | 8 | 4 | 4 | 7 | 9 | 8 | 8 | 10 | 7 | 7 | **72** | `compliant` | **EXPAND** | `EXPAND_EXISTING_TARGET` |
+| `EXP-DOC-MATRIMONIAL-AND-BANKING-EVIDENCE` | 6 | 3 | 2 | 5 | 9 | 8 | 6 | 10 | 6 | 6 | **61** | `compliant` | **MERGE** | `MERGED_INTO_CANONICAL` |
 | `EXP-EXPAND-PROPERTY-DISPUTES` | 8 | 4 | 4 | 7 | 9 | 8 | 8 | 10 | 7 | 7 | **72** | `compliant` | **EXPAND** | `EXPAND_EXISTING_TARGET` |
 | `EXP-EXPAND-BAIL-PROCEDURE` | 9 | 4 | 4 | 7 | 9 | 8 | 8 | 10 | 7 | 7 | **73** | `compliant` | **EXPAND** | `EXPAND_EXISTING_TARGET` |
 | `EXP-REJECT-HINDI-LOCAL-CLONES` | 4 | 1 | 2 | 1 | 3 | 2 | 2 | 5 | 2 | 2 | **24** | `blocked` | **DO NOT CREATE** | `WITHHELD_DO_NOT_CREATE` |

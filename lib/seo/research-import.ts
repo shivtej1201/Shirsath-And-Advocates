@@ -2,9 +2,8 @@ import rawWorkbook from '@/data/search-research-import.json';
 import { type Locale, type PracticeSlug } from '@/lib/constants';
 import { getAdvocateForDistrict } from '@/lib/advocate-mapping';
 import { getAllDistrictSlugs, getAllServiceLocations } from '@/lib/location-directory';
-import { buildCanonicalSeoPageRecords } from '@/lib/seo-intelligence/page-sync';
 import { screenRecommendationCompliance } from '@/lib/seo-intelligence/recommendations';
-import { compareCandidateAgainst742Pages } from '@/lib/seo/coverage-expansion';
+import { compareCandidateAgainst742Pages, getCachedCanonicalSeoPageRecords } from '@/lib/seo/coverage-expansion';
 
 export type ResearchClusterDecision =
   | 'CREATE'
@@ -236,26 +235,26 @@ const CLUSTER_DEFINITIONS: Omit<
     isStage7InitialPriority: true,
     clusterName: 'Ancestral Property, Partition & Coparcenary Rights',
     practiceSlug: 'property-law',
-    decision: 'CREATE',
-    releaseStatus: 'DRAFT_AWAITING_APPROVAL',
+    decision: 'EXPAND',
+    releaseStatus: 'EXPAND_EXISTING_TARGET',
     targetCanonicalUrls: ['/legal-resources/property-disputes', '/mr/legal-resources/property-disputes'],
-    proposedDraftSlugEn: 'ancestral-property-partition-documents-checklist-maharashtra',
-    proposedDraftPathEn: '/legal-resources/ancestral-property-partition-documents-checklist-maharashtra',
-    proposedDraftPathMr: '/mr/legal-resources/ancestral-property-partition-documents-checklist-maharashtra',
+    proposedDraftSlugEn: null,
+    proposedDraftPathEn: null,
+    proposedDraftPathMr: null,
     distinctSearchIntent: 'Educational documentation & partition law process (batwara / pita ki property)',
     originalContentRequirement:
-      'Distinct EN/MR breakdown of ancestral vs self-acquired property, Hindu Succession (Amendment) 2005 daughter rights, and genealogy record preparation.',
+      'Stage 7 Review: /legal-resources/property-disputes already covers ancestral partition shares & 7/12/genealogy documents. Expand in place with Hindu Succession (Amendment) 2005 daughter rights rather than creating a competing URL.',
     verifiedLegalSources: ['https://www.indiacode.nic.in/', 'https://bhulekh.mahabhumi.gov.in/'],
     accurateJurisdiction: 'Taluka Civil Courts (Junior/Senior Division), District Courts across Maharashtra',
     confirmedPracticeRelevance: true,
     geographicJustification: 'High applicability across Dhule, Nandurbar, Nashik & Pune revenue divisions.',
-    bilingualReviewStatus: 'requires_en_mr_review',
+    bilingualReviewStatus: 'en_mr_verified_pair',
     complianceApprovalStatus: 'compliant_educational',
-    opportunityScore: 86,
+    opportunityScore: 76,
     searchVolume: null,
     keywordDifficulty: null,
     currentRanking: null,
-    rationale: 'Distinct educational checklist intent complementing (not duplicating) /legal-resources/property-disputes.',
+    rationale: 'Downgraded from CREATE -> EXPAND in Stage 7 quality audit: existing /legal-resources/property-disputes already addresses ancestral partition and co-owner succession.',
   },
   {
     clusterId: 'CLU-P2-7-12-MUTATION-RECORDS',
@@ -263,29 +262,29 @@ const CLUSTER_DEFINITIONS: Omit<
     isStage7InitialPriority: true,
     clusterName: 'Maharashtra 7/12 Extract, 8A & Mutation (Ferfar) Disputes',
     practiceSlug: 'property-law',
-    decision: 'CREATE',
-    releaseStatus: 'DRAFT_AWAITING_APPROVAL',
+    decision: 'EXPAND',
+    releaseStatus: 'EXPAND_EXISTING_TARGET',
     targetCanonicalUrls: [
       '/legal-resources/property-mutation-and-land-records',
       '/mr/legal-resources/property-mutation-and-land-records',
     ],
-    proposedDraftSlugEn: 'maharashtra-7-12-extract-and-mutation-correction-procedure',
-    proposedDraftPathEn: '/legal-resources/maharashtra-7-12-extract-and-mutation-correction-procedure',
-    proposedDraftPathMr: '/mr/legal-resources/maharashtra-7-12-extract-and-mutation-correction-procedure',
+    proposedDraftSlugEn: null,
+    proposedDraftPathEn: null,
+    proposedDraftPathMr: null,
     distinctSearchIntent: 'Step-by-step MLRC 7/12, Form 8A & Ferfar entry correction procedure',
     originalContentRequirement:
-      'Distinguish Talathi/Tahsildar/SDO revenue appeals (MLRC Sec. 149-155, 247) from civil title suits across EN & Marathi.',
+      'Stage 7 Review: /legal-resources/property-mutation-and-land-records ALREADY covers MLRC Sec. 149-155 Ferfar & 7/12 corrections. Enrich in place with 8A, dakhil kharij & Talathi/Tahsildar/SDO steps.',
     verifiedLegalSources: ['https://bhulekh.mahabhumi.gov.in/', 'https://www.indiacode.nic.in/'],
     accurateJurisdiction: 'Tahsildar / SDO Revenue Forums & Civil Courts in Maharashtra',
     confirmedPracticeRelevance: true,
     geographicJustification: 'Core agricultural and town revenue demand across Sakri, Dhule, Nandurbar, Baglan, Niphad, Pune.',
-    bilingualReviewStatus: 'requires_en_mr_review',
+    bilingualReviewStatus: 'en_mr_verified_pair',
     complianceApprovalStatus: 'compliant_educational',
-    opportunityScore: 87,
+    opportunityScore: 79,
     searchVolume: null,
     keywordDifficulty: null,
     currentRanking: null,
-    rationale: 'Deep procedural guide under DRAFT_AWAITING_APPROVAL; consolidates satbara, ferfar, 8A, and dakhil kharij variants.',
+    rationale: 'Downgraded from CREATE -> EXPAND in Stage 7 quality audit: standalone 7/12 URL would directly cannibalize existing /legal-resources/property-mutation-and-land-records.',
   },
   {
     clusterId: 'CLU-P3-AGRICULTURAL-BOUNDARY-POSSESSION',
@@ -336,14 +335,14 @@ const CLUSTER_DEFINITIONS: Omit<
     verifiedLegalSources: ['https://www.indiacode.nic.in/', 'https://igrmaharashtra.gov.in/'],
     accurateJurisdiction: 'Civil Judge Senior Division / District Court (Probate/Succession) & Revenue Mutation Office',
     confirmedPracticeRelevance: true,
-    geographicJustification: 'High Marathi & Hinglish demand (`वरस नोंद`, `मृत्युपत्र`, `succession certificate`, `legal heir`) without an existing dedicated guide.',
+    geographicJustification: 'High Marathi & Hinglish demand (`वारस नोंद`, `मृत्युपत्र`, `succession certificate`, `legal heir`) with zero dedicated existing topic across 742 pages.',
     bilingualReviewStatus: 'requires_en_mr_review',
     complianceApprovalStatus: 'compliant_educational',
     opportunityScore: 84,
     searchVolume: null,
     keywordDifficulty: null,
     currentRanking: null,
-    rationale: 'Fills missing testamentary & heirship procedural cluster strictly behind DRAFT_AWAITING_APPROVAL.',
+    rationale: 'Stage 7 Verified CREATE Draft (remains DRAFT_AWAITING_APPROVAL): fills true Wills, Succession Certificate & Heirship content gap across all 26 existing legal topics.',
   },
   {
     clusterId: 'CLU-P5-CRIMINAL-FIR-BAIL',
@@ -416,31 +415,32 @@ const CLUSTER_DEFINITIONS: Omit<
     isStage7InitialPriority: true,
     clusterName: 'Civil Litigation Jurisdiction, Money Recovery, NI 138 & Notices',
     practiceSlug: 'civil-law',
-    decision: 'CREATE',
-    releaseStatus: 'DRAFT_AWAITING_APPROVAL',
+    decision: 'EXPAND',
+    releaseStatus: 'EXPAND_EXISTING_TARGET',
     targetCanonicalUrls: [
+      '/legal-resources/limitation-and-jurisdiction-assessment',
       '/legal-resources/recovery-of-money',
+      '/legal-resources/civil-disputes',
       '/legal-resources/injunction',
       '/legal-resources/legal-notice',
-      '/legal-resources/banking-disputes',
     ],
-    proposedDraftSlugEn: 'civil-litigation-stages-and-court-jurisdiction-maharashtra',
-    proposedDraftPathEn: '/legal-resources/civil-litigation-stages-and-court-jurisdiction-maharashtra',
-    proposedDraftPathMr: '/mr/legal-resources/civil-litigation-stages-and-court-jurisdiction-maharashtra',
-    distinctSearchIntent: 'Court jurisdiction tiers (Taluka CJJD/CJSD -> District -> High Court), money suits & NI Sec. 138 documentation',
+    proposedDraftSlugEn: null,
+    proposedDraftPathEn: null,
+    proposedDraftPathMr: null,
+    distinctSearchIntent: 'Court jurisdiction tiers (Taluka CJJD/CJSD -> District -> High Court), money suits & notices',
     originalContentRequirement:
-      'Procedural roadmap separating Civil Court pecuniary/territorial jurisdiction from commercial bank/cheque dishonour compliance.',
+      'Stage 7 Review: /legal-resources/limitation-and-jurisdiction-assessment already owns Taluka/District/High Court pecuniary & territorial jurisdiction. Expand existing pages in place.',
     verifiedLegalSources: ['https://dhule.dcourts.gov.in/', 'https://ecourts.gov.in/', 'https://www.indiacode.nic.in/'],
     accurateJurisdiction: 'Taluka Courts -> District Courts -> Bombay High Court (Aurangabad Bench)',
     confirmedPracticeRelevance: true,
     geographicJustification: 'Resolves cross-practice civil & court-tier confusion across all 4 districts.',
-    bilingualReviewStatus: 'requires_en_mr_review',
+    bilingualReviewStatus: 'en_mr_verified_pair',
     complianceApprovalStatus: 'compliant_educational',
-    opportunityScore: 86,
+    opportunityScore: 74,
     searchVolume: null,
     keywordDifficulty: null,
     currentRanking: null,
-    rationale: 'Pairs with DRAFT banking documentation guide while merging recovery/injunction/notice variants into canonical pages.',
+    rationale: 'Downgraded from CREATE -> EXPAND in Stage 7 quality audit: overlaps existing /legal-resources/limitation-and-jurisdiction-assessment and /recovery-of-money.',
   },
   {
     clusterId: 'CLU-P8-MARATHI-NATURAL-TERMINOLOGY',
@@ -511,29 +511,30 @@ const CLUSTER_DEFINITIONS: Omit<
     isStage7InitialPriority: false,
     clusterName: 'Banking Recovery & NI Act Sec. 138 Cheque Dishonour Documentation',
     practiceSlug: 'banking-finance',
-    decision: 'CREATE',
-    releaseStatus: 'DRAFT_AWAITING_APPROVAL',
+    decision: 'MERGE',
+    releaseStatus: 'MERGED_INTO_CANONICAL',
     targetCanonicalUrls: [
       '/legal-resources/banking-disputes',
       '/legal-resources/recovery-matters',
       '/legal-resources/loan-documentation',
     ],
-    proposedDraftSlugEn: 'banking-dispute-and-recovery-documentation-guide',
-    proposedDraftPathEn: '/legal-resources/banking-dispute-and-recovery-documentation-guide',
-    proposedDraftPathMr: '/mr/legal-resources/banking-dispute-and-recovery-documentation-guide',
+    proposedDraftSlugEn: null,
+    proposedDraftPathEn: null,
+    proposedDraftPathMr: null,
     distinctSearchIntent: 'Checklists for Sec. 138 cheque bounce memo, statutory demand notice, and loan recovery',
-    originalContentRequirement: 'Bilingual documentation checklist clearly noting statutory limitation & notice prerequisites.',
+    originalContentRequirement:
+      'Stage 7 Review: Only 4 keywords and directly duplicates /legal-resources/banking-disputes (NI Act Sec. 138 Cheque Dishonour) + /recovery-matters. Consolidate into existing canonical routes.',
     verifiedLegalSources: ['https://www.indiacode.nic.in/', 'https://ecourts.gov.in/'],
     accurateJurisdiction: 'JMFC Courts (NI Act 138), Civil Courts & DRT Coordination',
     confirmedPracticeRelevance: true,
     geographicJustification: 'Covers Dhule, Nandurbar, Nashik & Pune banking queries cleanly.',
-    bilingualReviewStatus: 'requires_en_mr_review',
+    bilingualReviewStatus: 'en_mr_verified_pair',
     complianceApprovalStatus: 'compliant_educational',
-    opportunityScore: 82,
+    opportunityScore: 64,
     searchVolume: null,
     keywordDifficulty: null,
     currentRanking: null,
-    rationale: 'Preserves existing DRAFT candidate aligned with Stage 6 eligibility gate.',
+    rationale: 'Downgraded from CREATE -> MERGE in Stage 7 quality audit: small 4-query volume already owned by /legal-resources/banking-disputes.',
   },
   {
     clusterId: 'CLU-SEC-COURT-FORUM-NAVIGATION',
@@ -1071,7 +1072,7 @@ function assignClusterAndCompliance(row: ImportedKeywordRow): {
     return {
       clusterId: 'CLU-P2-7-12-MUTATION-RECORDS',
       complianceFlag: 'compliant',
-      normalizationAction: 'map_to_draft_7_12_mutation_guide',
+      normalizationAction: 'expand_existing_7_12_mutation_page',
     };
   }
 
@@ -1081,7 +1082,7 @@ function assignClusterAndCompliance(row: ImportedKeywordRow): {
     return {
       clusterId: 'CLU-P1-ANCESTRAL-PARTITION',
       complianceFlag: 'compliant',
-      normalizationAction: 'map_to_draft_ancestral_partition_checklist',
+      normalizationAction: 'expand_existing_property_partition_page',
     };
   }
 
@@ -1115,7 +1116,7 @@ function assignClusterAndCompliance(row: ImportedKeywordRow): {
     return {
       clusterId: 'CLU-SEC-BANKING-CHEQUE-BOUNCE',
       complianceFlag: 'compliant',
-      normalizationAction: 'map_to_draft_banking_cheque_guide',
+      normalizationAction: 'merge_into_existing_banking_disputes',
     };
   }
 
@@ -1152,7 +1153,7 @@ function assignClusterAndCompliance(row: ImportedKeywordRow): {
     return {
       clusterId: 'CLU-P7-CIVIL-RECOVERY-JURISDICTION',
       complianceFlag: 'compliant',
-      normalizationAction: 'map_to_civil_jurisdiction_and_recovery_cluster',
+      normalizationAction: 'expand_existing_civil_jurisdiction_pages',
     };
   }
 
@@ -1317,7 +1318,7 @@ export function mapImportedKeywordsToExisting742Pages(): KeywordToExistingUrlMap
   const clusterMap = new Map(
     evaluateResearchClustersForExpansion().map((c) => [c.clusterId, c])
   );
-  const canonicalSet = new Set(buildCanonicalSeoPageRecords().map((p) => p.canonicalPath));
+  const canonicalSet = new Set(getCachedCanonicalSeoPageRecords().map((p) => p.canonicalPath));
 
   return normalizedRows.map((row) => {
     const cluster = clusterMap.get(row.clusterId)!;

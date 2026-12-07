@@ -23,7 +23,13 @@ test.describe('Admin SEO Command Center Security & Access Control', () => {
   test('/admin/seo/* sub-routes do not get rewritten to /en/* and fail closed when unauthenticated', async ({
     request,
   }) => {
-    for (const protectedRoute of ['/admin/seo/pages', '/admin/seo/impact', '/admin/seo/authority']) {
+    for (const protectedRoute of [
+      '/admin/seo/pages',
+      '/admin/seo/queries',
+      '/admin/seo/opportunities',
+      '/admin/seo/impact',
+      '/admin/seo/authority',
+    ]) {
       const res = await request.get(protectedRoute, { maxRedirects: 0 });
       expect([307, 303, 302]).toContain(res.status());
       const location = res.headers()['location'] ?? '';
@@ -33,6 +39,7 @@ test.describe('Admin SEO Command Center Security & Access Control', () => {
 
     for (const apiPath of [
       '/api/seo/overview',
+      '/api/seo/expansion',
       '/api/seo/reports/export?format=xlsx&scope=all',
       '/api/seo/growth/diffs',
       '/api/seo/authority/entity',
@@ -41,6 +48,11 @@ test.describe('Admin SEO Command Center Security & Access Control', () => {
       expect([401, 503]).toContain(apiRes.status());
       expect(apiRes.headers()['x-robots-tag']).toBe('noindex, nofollow');
     }
+
+    const methodCheck = await request.put('/api/seo/expansion');
+    expect(methodCheck.status()).toBe(405);
+    expect(methodCheck.headers()['allow']).toBe('GET, POST, PATCH');
+    expect(methodCheck.headers()['x-robots-tag']).toBe('noindex, nofollow');
   });
 
   test('/robots.txt blocks search indexing of /admin/ and /api/', async ({ request }) => {

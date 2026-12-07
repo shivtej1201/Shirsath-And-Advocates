@@ -18,8 +18,8 @@ describe('Search Coverage Expansion & Topical Authority Engine', () => {
 
     const draftRows = rows.filter((r) => r.coverageStatus === 'draft_candidate');
     const expandRows = rows.filter((r) => r.coverageStatus === 'expand_existing');
-    expect(draftRows.length).toBe(4);
-    expect(expandRows.length).toBe(2);
+    expect(draftRows.length).toBe(1);
+    expect(expandRows.length).toBe(5);
 
     for (const row of rows) {
       expect(row.currentRanking).toBeNull();
@@ -31,19 +31,19 @@ describe('Search Coverage Expansion & Topical Authority Engine', () => {
     }
   });
 
-  it('evaluates 18 candidates via 10-criteria Eligibility Engine with strict DRAFT_AWAITING_APPROVAL and Bar Council compliance gates', () => {
+  it('evaluates 19 candidates via 10-criteria Eligibility Engine with strict DRAFT_AWAITING_APPROVAL and Bar Council compliance gates', () => {
     const candidates = evaluateAllExpansionCandidates();
-    expect(candidates.length).toBe(18);
+    expect(candidates.length).toBe(19);
 
     const createList = candidates.filter((c) => c.decision === 'CREATE');
     const expandList = candidates.filter((c) => c.decision === 'EXPAND');
     const mergeList = candidates.filter((c) => c.decision === 'MERGE');
     const rejectList = candidates.filter((c) => c.decision === 'DO NOT CREATE');
 
-    expect(createList.length).toBe(4);
-    expect(expandList.length).toBe(2);
-    expect(mergeList.length).toBe(getWithheldTopicCandidates().length);
-    expect(mergeList.length).toBe(10);
+    expect(createList.length).toBe(1);
+    expect(expandList.length).toBe(5);
+    expect(mergeList.length).toBe(getWithheldTopicCandidates().length + 1);
+    expect(mergeList.length).toBe(11);
     expect(rejectList.length).toBe(2);
 
     for (const item of createList) {
@@ -135,7 +135,7 @@ describe('Search Coverage Expansion & Topical Authority Engine', () => {
 
     expect(publishedTotal).toBe(26);
     expect(mergedTotal).toBe(10);
-    expect(draftTotal).toBe(4);
+    expect(draftTotal).toBe(1);
   });
 
   it('keeps /api/seo/expansion fail-closed with noindex headers and preserves 742 URLs in sitemap.xml', async () => {
@@ -148,7 +148,7 @@ describe('Search Coverage Expansion & Topical Authority Engine', () => {
     const entries = sitemap();
     expect(entries.length).toBe(742);
     expect(
-      entries.some((e) => e.url.includes('maharashtra-7-12-extract-and-mutation-correction-procedure'))
+      entries.some((e) => e.url.includes('wills-succession-and-legal-heir-procedure-maharashtra'))
     ).toBe(false);
   });
 });

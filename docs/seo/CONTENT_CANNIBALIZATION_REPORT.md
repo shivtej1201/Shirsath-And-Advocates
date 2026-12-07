@@ -3,15 +3,16 @@
 ## 1. Live Multi-URL Search Impression Split Status
 - **GSC / Bing Live Cannibalization Groups:** `0` (live query impression splits remain unmeasured while Google Search Console and Bing Webmaster credentials are disconnected in [queries/page.tsx](file:///f:/Chandansite/app/admin/seo/queries/page.tsx)).
 
-## 2. Pre-Publication 742-Page Semantic Overlap Matrix (18 Candidates)
+## 2. Pre-Publication 742-Page Semantic Overlap Matrix (19 Candidates)
 Every expansion proposal is compared via stopword-filtered Jaccard token overlap against all 371 EN canonical routes (mirrored 1:1 to 371 MR routes = 742 total pages) in `compareCandidateAgainst742Pages()`.
 
 | Candidate Key | Decision | Closest Existing URL | Title Token Overlap | Semantic Overlap | Competing / Related Canonical URLs |
 | --- | --- | --- | ---: | ---: | --- |
-| `EXP-PROC-MAHARASHTRA-7-12-CORRECTIONS` | `CREATE` | `/legal-resources/property-mutation-and-land-records` | 15.4% | 16.7% | Distinct / No >=30% conflict |
-| `EXP-DOC-ANCESTRAL-PROPERTY-CHECKLIST` | `CREATE` | `/legal-resources/property-disputes` | 16.7% | 16.7% | Distinct / No >=30% conflict |
-| `EXP-PROC-CIVIL-JURISDICTION-FORUM-GUIDE` | `CREATE` | `/legal-resources/civil-disputes` | 20.0% | 23.5% | Distinct / No >=30% conflict |
-| `EXP-DOC-MATRIMONIAL-AND-BANKING-EVIDENCE` | `CREATE` | `/legal-resources/banking-disputes/dhule` | 16.7% | 18.2% | Distinct / No >=30% conflict |
+| `EXP-CREATE-WILLS-SUCCESSION-LEGAL-HEIR` | `CREATE` | `/practice` | 8.3% | 8.3% | Distinct / No >=30% conflict |
+| `EXP-PROC-MAHARASHTRA-7-12-CORRECTIONS` | `EXPAND` | `/legal-resources/property-mutation-and-land-records` | 50.0% | 50.0% | Distinct / No >=30% conflict |
+| `EXP-DOC-ANCESTRAL-PROPERTY-CHECKLIST` | `EXPAND` | `/legal-resources/property-disputes` | 18.2% | 22.2% | Distinct / No >=30% conflict |
+| `EXP-PROC-CIVIL-JURISDICTION-FORUM-GUIDE` | `EXPAND` | `/legal-resources/limitation-and-jurisdiction-assessment` | 16.7% | 29.2% | Distinct / No >=30% conflict |
+| `EXP-DOC-MATRIMONIAL-AND-BANKING-EVIDENCE` | `MERGE` | `/legal-resources/banking-disputes` | 54.5% | 54.5% | `/legal-resources/banking-disputes/dhule`, `/legal-resources/banking-disputes/nashik`, `/legal-resources/banking-disputes/pune` |
 | `EXP-EXPAND-PROPERTY-DISPUTES` | `EXPAND` | `/legal-resources/property-disputes` | 23.1% | 33.3% | `/practice/property-law` |
 | `EXP-EXPAND-BAIL-PROCEDURE` | `EXPAND` | `/legal-resources/bail` | 18.8% | 21.7% | Distinct / No >=30% conflict |
 | `EXP-REJECT-HINDI-LOCAL-CLONES` | `DO NOT CREATE` | `/areas-served/dhule/dhule` | 11.1% | 22.2% | Distinct / No >=30% conflict |
@@ -28,6 +29,6 @@ Every expansion proposal is compared via stopword-filtered Jaccard token overlap
 | `WITHHELD-MERGE-FINANCIAL-DOCUMENT-REVIEW` | `MERGE` | `/legal-resources/loan-documentation` | 40.0% | 40.0% | `/legal-resources/loan-documentation`, `/practice/legal-consultation`, `/legal-resources/property-document-review` |
 
 ## 3. Cannibalization Prevention Controls Enforced
-1. `WITHHELD_TOPIC_CANDIDATES` (10 items) are consolidated into existing parent topics (`MERGE`), preventing near-duplicate legal resource URLs.
+1. `WITHHELD_TOPIC_CANDIDATES` (11 items) are consolidated into existing parent topics (`MERGE`), preventing near-duplicate legal resource URLs.
 2. High-overlap bail and ancestral partition refinements (`EXP-EXPAND-BAIL-PROCEDURE`, `EXP-EXPAND-PROPERTY-DISPUTES`) route directly to existing canonical URLs (`EXPAND`) rather than creating competing slugs.
 3. Doorway/out-of-scope requests (`EXP-REJECT-HINDI-LOCAL-CLONES`, `EXP-REJECT-UNVERIFIED-BRANCH-LANDINGS`) are permanently blocked (`DO NOT CREATE`).

@@ -1,14 +1,14 @@
 # Topical Authority Map — 8 Approved Practice Pillars
 
-All published legal topics (26 bilingual pairs), merged withheld candidates (10), and `DRAFT_AWAITING_APPROVAL` expansion candidates (4) organized cleanly under the firm's 8 approved practice domains.
+All published legal topics (26 bilingual pairs), merged withheld candidates (10), and `DRAFT_AWAITING_APPROVAL` expansion candidates (1) organized cleanly under the firm's 8 approved practice domains.
 
 | Cluster ID | Practice Domain | EN / MR Pillars | Published Topics | Merged Withheld Candidates | Gated Draft Expansion Keys |
 | --- | --- | --- | ---: | --- | --- |
-| `CLUSTER-PROPERTY-LAW` | Property Law / मालमत्ता व जमीन विषयक कायदा | `/practice/property-law`<br>`/mr/practice/property-law` | 4 | title-related-matters -> property-document-review<br>inheritance-property -> property-disputes | maharashtra-7-12-extract-and-mutation-correction-procedure (DRAFT_AWAITING_APPROVAL)<br>ancestral-property-partition-documents-checklist-maharashtra (DRAFT_AWAITING_APPROVAL) |
-| `CLUSTER-CIVIL-LAW` | Civil Law / दिवाणी कायदा | `/practice/civil-law`<br>`/mr/practice/civil-law` | 4 | contract-disputes -> civil-disputes<br>declaration-suits -> civil-disputes | civil-litigation-stages-and-court-jurisdiction-maharashtra (DRAFT_AWAITING_APPROVAL) |
+| `CLUSTER-PROPERTY-LAW` | Property Law / मालमत्ता व जमीन विषयक कायदा | `/practice/property-law`<br>`/mr/practice/property-law` | 4 | title-related-matters -> property-document-review<br>inheritance-property -> property-disputes | wills-succession-and-legal-heir-procedure-maharashtra (DRAFT_AWAITING_APPROVAL) |
+| `CLUSTER-CIVIL-LAW` | Civil Law / दिवाणी कायदा | `/practice/civil-law`<br>`/mr/practice/civil-law` | 4 | contract-disputes -> civil-disputes<br>declaration-suits -> civil-disputes | None |
 | `CLUSTER-CRIMINAL-LAW` | Criminal Law / फौजदारी कायदा | `/practice/criminal-law`<br>`/mr/practice/criminal-law` | 4 | criminal-proceedings -> bail | None |
 | `CLUSTER-FAMILY-LAW` | Family Law / कौटुंबिक कायदा | `/practice/family-law`<br>`/mr/practice/family-law` | 4 | mutual-consent-divorce -> divorce<br>family-disputes -> maintenance | None |
-| `CLUSTER-BANKING-FINANCE` | Banking & Finance / बँकिंग व आर्थिक प्रकरणे | `/practice/banking-finance`<br>`/mr/practice/banking-finance` | 3 | financial-document-review -> loan-documentation | banking-dispute-and-recovery-documentation-guide (DRAFT_AWAITING_APPROVAL) |
+| `CLUSTER-BANKING-FINANCE` | Banking & Finance / बँकिंग व आर्थिक प्रकरणे | `/practice/banking-finance`<br>`/mr/practice/banking-finance` | 3 | financial-document-review -> loan-documentation | None |
 | `CLUSTER-LEGAL-DRAFTING` | Legal Drafting & Notices / कायदेशीर मसुदा व नोटिसा | `/practice/legal-drafting`<br>`/mr/practice/legal-drafting` | 3 | contracts -> agreements<br>legal-document-review -> property-document-review | None |
 | `CLUSTER-HIGH-COURT-MATTERS` | High Court Matters (Aurangabad Bench) / उच्च न्यायालयीन कामकाज (औरंगाबाद खंडपीठ) | `/practice/high-court-matters`<br>`/mr/practice/high-court-matters` | 2 | None | None |
 | `CLUSTER-LEGAL-CONSULTATION` | Legal Opinion & Consultation / कायदेशीर सल्ला व प्रकरण मूल्यमापन | `/practice/legal-consultation`<br>`/mr/practice/legal-consultation` | 2 | None | None |
@@ -17,12 +17,12 @@ All published legal topics (26 bilingual pairs), merged withheld candidates (10)
 ### Property Law (`/practice/property-law`)
 - **Published Legal Topics (4):** `/legal-resources/property-disputes`, `/legal-resources/property-document-review`, `/legal-resources/sale-deed`, `/legal-resources/property-mutation-and-land-records`
 - **Withheld Merged Topics:** title-related-matters -> property-document-review; inheritance-property -> property-disputes
-- **Draft Candidates (Non-Indexable Pending Approval):** maharashtra-7-12-extract-and-mutation-correction-procedure (DRAFT_AWAITING_APPROVAL); ancestral-property-partition-documents-checklist-maharashtra (DRAFT_AWAITING_APPROVAL)
+- **Draft Candidates (Non-Indexable Pending Approval):** wills-succession-and-legal-heir-procedure-maharashtra (DRAFT_AWAITING_APPROVAL)
 
 ### Civil Law (`/practice/civil-law`)
 - **Published Legal Topics (4):** `/legal-resources/civil-disputes`, `/legal-resources/injunction`, `/legal-resources/recovery-of-money`, `/legal-resources/specific-performance`
 - **Withheld Merged Topics:** contract-disputes -> civil-disputes; declaration-suits -> civil-disputes
-- **Draft Candidates (Non-Indexable Pending Approval):** civil-litigation-stages-and-court-jurisdiction-maharashtra (DRAFT_AWAITING_APPROVAL)
+- **Draft Candidates (Non-Indexable Pending Approval):** None
 
 ### Criminal Law (`/practice/criminal-law`)
 - **Published Legal Topics (4):** `/legal-resources/bail`, `/legal-resources/anticipatory-bail`, `/legal-resources/criminal-complaints`, `/legal-resources/discharge-and-trial-process`
@@ -37,7 +37,7 @@ All published legal topics (26 bilingual pairs), merged withheld candidates (10)
 ### Banking & Finance (`/practice/banking-finance`)
 - **Published Legal Topics (3):** `/legal-resources/loan-documentation`, `/legal-resources/banking-disputes`, `/legal-resources/recovery-matters`
 - **Withheld Merged Topics:** financial-document-review -> loan-documentation
-- **Draft Candidates (Non-Indexable Pending Approval):** banking-dispute-and-recovery-documentation-guide (DRAFT_AWAITING_APPROVAL)
+- **Draft Candidates (Non-Indexable Pending Approval):** None
 
 ### Legal Drafting & Notices (`/practice/legal-drafting`)
 - **Published Legal Topics (3):** `/legal-resources/legal-notice`, `/legal-resources/agreements`, `/legal-resources/affidavits`

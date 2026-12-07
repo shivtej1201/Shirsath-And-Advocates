@@ -21,17 +21,17 @@
 | Intent Category | Row Count |
 | --- | ---: |
 | `practice_area` | 517 |
-| `informational` | 151 |
+| `informational` | 150 |
 | `local` | 134 |
 | `navigational` | 124 |
-| `legal_topic` | 44 |
+| `legal_topic` | 45 |
 
 ### By Coverage Status
 | Coverage Status | Row Count | Notes |
 | --- | ---: | --- |
 | `covered_dedicated` | 964 | Derived from 742-page canonical sync + 10-criteria eligibility engine |
-| `draft_candidate` | 4 | Derived from 742-page canonical sync + 10-criteria eligibility engine |
-| `expand_existing` | 2 | Derived from 742-page canonical sync + 10-criteria eligibility engine |
+| `expand_existing` | 5 | Derived from 742-page canonical sync + 10-criteria eligibility engine |
+| `draft_candidate` | 1 | Derived from 742-page canonical sync + 10-criteria eligibility engine |
 
 ### By Geographic Scope (4 Approved Districts)
 | District Key | Query Rows |
@@ -46,10 +46,10 @@
 | Practice Area | Query Rows |
 | --- | ---: |
 | `cross_practice` | 416 |
-| `property-law` | 81 |
-| `banking-finance` | 79 |
+| `property-law` | 82 |
 | `civil-law` | 79 |
 | `criminal-law` | 79 |
+| `banking-finance` | 78 |
 | `legal-consultation` | 78 |
 | `family-law` | 78 |
 | `legal-drafting` | 78 |

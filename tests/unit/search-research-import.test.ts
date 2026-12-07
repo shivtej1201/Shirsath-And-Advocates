@@ -94,12 +94,18 @@ describe('Search Research Import & Controlled Page Expansion (Stages 1-9)', () =
     expect(clusters.slice(0, 8).every((c) => c.isStage7InitialPriority)).toBe(true);
 
     const createClusters = clusters.filter((c) => c.decision === 'CREATE');
+    const expandClusters = clusters.filter((c) => c.decision === 'EXPAND');
+    const mergeClusters = clusters.filter((c) => c.decision === 'MERGE');
     const holdClusters = clusters.filter((c) => c.decision === 'HOLD FOR LEGAL REVIEW');
     const rejectClusters = clusters.filter((c) => c.decision === 'REJECT');
 
-    expect(createClusters.length).toBe(5);
+    expect(createClusters.length).toBe(1);
+    expect(expandClusters.length).toBe(6);
+    expect(mergeClusters.length).toBe(5);
     expect(holdClusters.length).toBe(5);
     expect(rejectClusters.length).toBe(3);
+
+    expect(createClusters[0]?.clusterId).toBe('CLU-P4-INHERITANCE-WILL-SUCCESSION');
 
     for (const c of createClusters) {
       expect(c.releaseStatus).toBe('DRAFT_AWAITING_APPROVAL');

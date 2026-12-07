@@ -138,6 +138,37 @@ function jaccardSet(a: Set<string>, b: Set<string>): number {
   return union === 0 ? 0 : Number((inter / union).toFixed(4));
 }
 
+let cachedCanonicalPages: ReturnType<typeof buildCanonicalSeoPageRecords> | null = null;
+let cachedTokenizedEnPages:
+  | Array<{
+      canonicalPath: string;
+      titleTokens: Set<string>;
+      semTokens: Set<string>;
+    }>
+  | null = null;
+
+export function getCachedCanonicalSeoPageRecords() {
+  if (!cachedCanonicalPages) {
+    cachedCanonicalPages = buildCanonicalSeoPageRecords();
+  }
+  return cachedCanonicalPages;
+}
+
+function getTokenizedEnPages() {
+  if (!cachedTokenizedEnPages) {
+    cachedTokenizedEnPages = getCachedCanonicalSeoPageRecords()
+      .filter((p) => p.locale === 'en')
+      .map((page) => ({
+        canonicalPath: page.canonicalPath,
+        titleTokens: tokenizeWords(
+          `${page.title} ${page.h1} ${page.canonicalPath.replace(/[-/]/g, ' ')}`
+        ),
+        semTokens: tokenizeWords(`${page.title} ${page.h1} ${page.metaDescription}`),
+      }));
+  }
+  return cachedTokenizedEnPages;
+}
+
 export function compareCandidateAgainst742Pages(params: {
   titleEn: string;
   h1En: string;
@@ -148,7 +179,7 @@ export function compareCandidateAgainst742Pages(params: {
   maxSemanticOverlap: number;
   competingUrls: string[];
 } {
-  const enPages = buildCanonicalSeoPageRecords().filter((p) => p.locale === 'en');
+  const enPages = getTokenizedEnPages();
   const titleTokens = tokenizeWords(`${params.titleEn} ${params.h1En}`);
   const bodyTokens = tokenizeWords(
     `${params.titleEn} ${params.h1En} ${params.proposedPathEn.replace(/[-/]/g, ' ')}`
@@ -161,12 +192,8 @@ export function compareCandidateAgainst742Pages(params: {
   const competingUrls: string[] = [];
 
   for (const page of enPages) {
-    const pTitleTokens = tokenizeWords(
-      `${page.title} ${page.h1} ${page.canonicalPath.replace(/[-/]/g, ' ')}`
-    );
-    const pSemTokens = tokenizeWords(`${page.title} ${page.h1} ${page.metaDescription}`);
-    const tOverlap = jaccardSet(titleTokens, pTitleTokens);
-    const sOverlap = jaccardSet(bodyTokens, pSemTokens);
+    const tOverlap = jaccardSet(titleTokens, page.titleTokens);
+    const sOverlap = jaccardSet(bodyTokens, page.semTokens);
     const blended = Number((tOverlap * 0.65 + sOverlap * 0.35).toFixed(4));
 
     if (tOverlap > maxTitleTokenOverlap) {
@@ -242,27 +269,27 @@ interface RawExpansionCandidateSeed {
 }
 
 const RAW_EXPANSION_SEEDS: RawExpansionCandidateSeed[] = [
-  // Genuinely distinct CREATE candidates (remain DRAFT_AWAITING_APPROVAL until owner approval)
+  // Stage 7 Verified Genuine CREATE Candidate (remains DRAFT_AWAITING_APPROVAL until owner & compliance approval)
   {
-    candidateKey: 'EXP-PROC-MAHARASHTRA-7-12-CORRECTIONS',
-    proposedSlugEn: 'maharashtra-7-12-extract-and-mutation-correction-procedure',
+    candidateKey: 'EXP-CREATE-WILLS-SUCCESSION-LEGAL-HEIR',
+    proposedSlugEn: 'wills-succession-and-legal-heir-procedure-maharashtra',
     category: 'process_guide',
     practiceSlug: 'property-law',
-    titleEn: 'Understanding Maharashtra 7/12 Extract & Mutation Entry Corrections',
-    titleMr: 'महाराष्ट्र ७/१२ उतारा व फेरफार नोंद दुरुस्ती प्रक्रिया',
-    h1En: 'Understanding Maharashtra 7/12 Extracts & Mutation Entry Corrections',
-    h1Mr: 'महाराष्ट्रातील ७/१२ उतारा आणि फेरफार नोंद दुरुस्तीची कायदेशीर प्रक्रिया',
+    titleEn: 'Wills Registration, Succession Certificate & Legal Heir Procedure in Maharashtra',
+    titleMr: 'मृत्युपत्र नोंदणी, वारस प्रमाणपत्र व उत्तराधिकार प्रक्रिया',
+    h1En: 'Wills, Succession Certificates & Legal Heir (Varas Nond) Overview',
+    h1Mr: 'मृत्युपत्र, वारस प्रमाणपत्र आणि उत्तराधिकार कायदेशीर प्रक्रिया',
     searchIntent: 'legal_topic',
     legalSources: [
-      'https://bhulekh.mahabhumi.gov.in/',
       'https://www.indiacode.nic.in/',
+      'https://igrmaharashtra.gov.in/',
     ],
     rationale:
-      'Distinct step-by-step Maharashtra Land Revenue Code (MLRC Sections 149-155 & 247) procedural walkthrough distinguishing fiscal revenue extracts from civil title adjudication.',
+      'Stage 7 Verified CREATE Draft: None of the 26 existing topic pages covers Indian Succession Act Wills, Probate, Sec. 372 Succession Certificates, or Bombay Regulation VIII Legal Heirship.',
     criteria: {
       searchDemandEvidence: 9,
-      intentUniqueness: 8,
-      existingPageOverlapInverse: 7,
+      intentUniqueness: 9,
+      existingPageOverlapInverse: 9,
       originalInfoAvailability: 9,
       legalSourceAvailability: 9,
       geographicRelevance: 9,
@@ -272,83 +299,118 @@ const RAW_EXPANSION_SEEDS: RawExpansionCandidateSeed[] = [
       internalLinkingOpportunity: 9,
     },
   },
+  // Downgraded from CREATE -> EXPAND/MERGE after Stage 7 inspection of 26 live topics
   {
-    candidateKey: 'EXP-DOC-ANCESTRAL-PROPERTY-CHECKLIST',
-    proposedSlugEn: 'ancestral-property-partition-documents-checklist-maharashtra',
-    category: 'document_checklist',
+    candidateKey: 'EXP-PROC-MAHARASHTRA-7-12-CORRECTIONS',
+    proposedSlugEn: 'property-mutation-and-land-records',
+    category: 'process_guide',
     practiceSlug: 'property-law',
-    titleEn: 'Documents Commonly Relevant to Ancestral Property & Partition Matters',
-    titleMr: 'वडिलोपार्जित मालमत्ता व वाटप दाव्यांसाठी लागणारी आवश्यक कागदपत्रे',
-    h1En: 'Documentation Checklist for Ancestral Property & Partition Proceedings',
-    h1Mr: 'वडिलोपार्जित मालमत्ता व वाटप प्रक्रियेसाठी कागदपत्रांची तपासणी यादी',
-    searchIntent: 'informational',
-    legalSources: ['https://bhulekh.mahabhumi.gov.in/', 'https://www.indiacode.nic.in/'],
+    titleEn: 'Expand 7/12 Extract, 8A & Mutation Entry (Ferfar) Terminology',
+    titleMr: '७/१२ उतारा, ८अ व फेरफार नोंद दुरुस्ती विस्तार',
+    h1En: 'Property Mutation (Ferfar), 7/12 & 8A Land Record Corrections',
+    h1Mr: 'फेरफार नोंद, ७/१२ आणि ८अ उतारा दुरुस्ती प्रक्रिया',
+    searchIntent: 'legal_topic',
+    legalSources: [
+      'https://bhulekh.mahabhumi.gov.in/',
+      'https://www.indiacode.nic.in/',
+    ],
     rationale:
-      'Distinguishes universally needed genealogy/extract records (7/12, Form 6D, Form 8A, Death Certificates, Genealogy Affidavit) from case-specific partition deeds or prior wills.',
+      'Stage 7 Downgrade (CREATE -> EXPAND): /legal-resources/property-mutation-and-land-records already covers MLRC Sec. 149-155 Ferfar & 7/12 extracts; enrich in place with Form 8A & Talathi/Tahsildar terminology.',
     criteria: {
       searchDemandEvidence: 9,
-      intentUniqueness: 8,
-      existingPageOverlapInverse: 8,
-      originalInfoAvailability: 9,
-      legalSourceAvailability: 8,
+      intentUniqueness: 4,
+      existingPageOverlapInverse: 3,
+      originalInfoAvailability: 7,
+      legalSourceAvailability: 9,
       geographicRelevance: 9,
       userUsefulness: 9,
       professionalCompliance: 10,
-      maintenanceRequirements: 8,
+      maintenanceRequirements: 7,
       internalLinkingOpportunity: 8,
     },
+    overrideDecision: 'EXPAND',
+  },
+  {
+    candidateKey: 'EXP-DOC-ANCESTRAL-PROPERTY-CHECKLIST',
+    proposedSlugEn: 'property-disputes',
+    category: 'document_checklist',
+    practiceSlug: 'property-law',
+    titleEn: 'Expand Ancestral Property & Partition Documents Checklist',
+    titleMr: 'वडिलोपार्जित मालमत्ता व वाटप कागदपत्र विस्तार',
+    h1En: 'Ancestral Property Partition Documents & Genealogy Reference',
+    h1Mr: 'वडिलोपार्जित मालमत्ता व वाटप प्रक्रियेसाठी कागदपत्रांचा आढावा',
+    searchIntent: 'informational',
+    legalSources: ['https://bhulekh.mahabhumi.gov.in/', 'https://www.indiacode.nic.in/'],
+    rationale:
+      'Stage 7 Downgrade (CREATE -> EXPAND): /legal-resources/property-disputes already addresses ancestral partition shares & 7/12/genealogy documents; enrich existing section instead of duplicating.',
+    criteria: {
+      searchDemandEvidence: 9,
+      intentUniqueness: 4,
+      existingPageOverlapInverse: 4,
+      originalInfoAvailability: 7,
+      legalSourceAvailability: 8,
+      geographicRelevance: 9,
+      userUsefulness: 8,
+      professionalCompliance: 10,
+      maintenanceRequirements: 7,
+      internalLinkingOpportunity: 7,
+    },
+    overrideDecision: 'EXPAND',
   },
   {
     candidateKey: 'EXP-PROC-CIVIL-JURISDICTION-FORUM-GUIDE',
-    proposedSlugEn: 'civil-litigation-stages-and-court-jurisdiction-maharashtra',
+    proposedSlugEn: 'limitation-and-jurisdiction-assessment',
     category: 'process_guide',
     practiceSlug: 'civil-law',
-    titleEn: 'General Stages of Civil Suits & Court Jurisdiction Across Maharashtra',
-    titleMr: 'महाराष्ट्रातील दिवाणी दाव्यांचे टप्पे व न्यायालयीन कार्यक्षेत्राची माहिती',
-    h1En: 'General Stages of Civil Litigation & Determining Court Jurisdiction',
-    h1Mr: 'दिवाणी खटल्यांचे सामान्य टप्पे आणि योग्य न्यायालयाची निवड कशी ठरते',
+    titleEn: 'Expand Civil Court Jurisdiction & Stages Across Maharashtra',
+    titleMr: 'दिवाणी न्यायालय कार्यक्षेत्र व टप्पे विस्तार',
+    h1En: 'Civil Litigation Jurisdiction (Taluka, District & High Court)',
+    h1Mr: 'दिवाणी खटल्यांचे टप्पे आणि योग्य न्यायालयाची कार्यकक्षा',
     searchIntent: 'informational',
     legalSources: ['https://dhule.dcourts.gov.in/', 'https://www.indiacode.nic.in/'],
     rationale:
-      'Fills procedural educational gap explaining pecuniary/territorial jurisdiction from Civil Judge Junior/Senior Division (Taluka) -> District Court -> Bombay High Court (Bench at Aurangabad).',
+      'Stage 7 Downgrade (CREATE -> EXPAND): /legal-resources/limitation-and-jurisdiction-assessment already owns Taluka -> District -> High Court territorial/pecuniary jurisdiction guidance.',
     criteria: {
       searchDemandEvidence: 8,
-      intentUniqueness: 9,
-      existingPageOverlapInverse: 8,
-      originalInfoAvailability: 9,
-      legalSourceAvailability: 9,
-      geographicRelevance: 8,
-      userUsefulness: 9,
-      professionalCompliance: 10,
-      maintenanceRequirements: 8,
-      internalLinkingOpportunity: 8,
-    },
-  },
-  {
-    candidateKey: 'EXP-DOC-MATRIMONIAL-AND-BANKING-EVIDENCE',
-    proposedSlugEn: 'banking-dispute-and-recovery-documentation-guide',
-    category: 'document_checklist',
-    practiceSlug: 'banking-finance',
-    titleEn: 'Banking Dispute, Cheque Return & Recovery Documentation Reference',
-    titleMr: 'बँकिंग वाद, चेक अनादर व वसुली प्रकरणांसाठी कागदपत्रांची माहिती',
-    h1En: 'Documentation Guide for Banking Recovery & Cheque Bounce Matters',
-    h1Mr: 'बँकिंग वसुली आणि चेक अनादर प्रकरणांसाठी लागणाऱ्या कागदपत्रांचा आढावा',
-    searchIntent: 'informational',
-    legalSources: ['https://www.indiacode.nic.in/', 'https://ecourts.gov.in/'],
-    rationale:
-      'Clarifies NI Act Sec. 138 cheque return memos, bank demand notices, postal receipts, loan sanction letters vs statutory DRT thresholds.',
-    criteria: {
-      searchDemandEvidence: 8,
-      intentUniqueness: 8,
-      existingPageOverlapInverse: 7,
-      originalInfoAvailability: 8,
+      intentUniqueness: 4,
+      existingPageOverlapInverse: 4,
+      originalInfoAvailability: 7,
       legalSourceAvailability: 9,
       geographicRelevance: 8,
       userUsefulness: 8,
       professionalCompliance: 10,
-      maintenanceRequirements: 8,
-      internalLinkingOpportunity: 8,
+      maintenanceRequirements: 7,
+      internalLinkingOpportunity: 7,
     },
+    overrideDecision: 'EXPAND',
+  },
+  {
+    candidateKey: 'EXP-DOC-MATRIMONIAL-AND-BANKING-EVIDENCE',
+    proposedSlugEn: 'banking-disputes',
+    category: 'document_checklist',
+    practiceSlug: 'banking-finance',
+    titleEn: 'Merge Cheque Dishonour & Banking Recovery Evidence Into Banking Disputes',
+    titleMr: 'बँकिंग वाद व चेक अनादर कागदपत्र विलीनीकरण',
+    h1En: 'Banking Dispute & Section 138 Cheque Dishonour Documentation',
+    h1Mr: 'बँकिंग वसुली आणि कलम १३८ चेक अनादर प्रक्रिया',
+    searchIntent: 'informational',
+    legalSources: ['https://www.indiacode.nic.in/', 'https://ecourts.gov.in/'],
+    rationale:
+      'Stage 7 Downgrade (CREATE -> MERGE): Small 4-query set directly covered by existing /legal-resources/banking-disputes and /recovery-matters.',
+    criteria: {
+      searchDemandEvidence: 6,
+      intentUniqueness: 3,
+      existingPageOverlapInverse: 2,
+      originalInfoAvailability: 5,
+      legalSourceAvailability: 9,
+      geographicRelevance: 8,
+      userUsefulness: 6,
+      professionalCompliance: 10,
+      maintenanceRequirements: 6,
+      internalLinkingOpportunity: 6,
+    },
+    forceMergeTarget: 'banking-disputes',
+    overrideDecision: 'MERGE',
   },
   // EXPAND candidates (improve existing indexed canonical pages rather than creating duplicate URLs)
   {
@@ -516,7 +578,11 @@ export function evaluateAllExpansionCandidates(): PageCandidateEvaluation[] {
       decision,
       releaseStatus,
       closestExistingPath:
-        seed.overrideDecision === 'EXPAND' ? proposedPathEn : overlap.closestExistingPath,
+        seed.overrideDecision === 'EXPAND'
+          ? proposedPathEn
+          : seed.forceMergeTarget
+            ? `/legal-resources/${seed.forceMergeTarget}`
+            : overlap.closestExistingPath,
       maxTitleTokenOverlap: overlap.maxTitleTokenOverlap,
       maxContentSemanticOverlap: overlap.maxSemanticOverlap,
       competingUrls: overlap.competingUrls,
@@ -589,7 +655,7 @@ export function evaluateAllExpansionCandidates(): PageCandidateEvaluation[] {
 
 export function buildSearchOpportunityDatabase(): UnifiedSearchOpportunityRow[] {
   const queries = buildTrackedQuerySeedCatalog();
-  const pages = buildCanonicalSeoPageRecords();
+  const pages = getCachedCanonicalSeoPageRecords();
   const pageMap = new Map(pages.map((p) => [p.canonicalPath, p]));
   const locations = getAllServiceLocations();
   const locMap = new Map(locations.map((l) => [l.slug, l]));
