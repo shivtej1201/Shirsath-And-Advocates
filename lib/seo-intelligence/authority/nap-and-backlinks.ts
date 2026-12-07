@@ -165,7 +165,7 @@ export function getBaselineNapListingsAndSources(): {
     {
       sourceName: 'eCourts Services India & District Judiciary Portals',
       sourceUrl: 'https://dhule.dcourts.gov.in/',
-      topic: 'District & Taluka Court Cause Lists & Case Status (Dhule, Nandurbar, Nashik, Pune)',
+      topic: 'Taluka & District Courts Cause Lists & Case Status (Dhule, Nandurbar, Nashik, Pune)',
       publicationDate: null,
       category: 'district_judiciary',
       jurisdiction: 'Dhule, Sakri, Nandurbar, Nashik, Pune',

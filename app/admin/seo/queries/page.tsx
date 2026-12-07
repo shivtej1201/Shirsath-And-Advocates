@@ -1,11 +1,17 @@
 import React from 'react';
 import { querySeedCatalogWithFilters } from '@/lib/seo-intelligence/inventory-service';
 import { detectCannibalizationGroups } from '@/lib/seo-intelligence/cannibalization';
+import {
+  buildTopicalAuthorityClusters,
+  evaluateAllExpansionCandidates,
+} from '@/lib/seo/coverage-expansion';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminSeoQueriesPage() {
   const catalog = querySeedCatalogWithFilters({ limit: 150 });
+  const clusters = buildTopicalAuthorityClusters();
+  const candidateEvaluations = evaluateAllExpansionCandidates();
   const cannibalizationGsc = detectCannibalizationGroups({
     providerCode: 'google_search_console',
     observations: [],
@@ -34,6 +40,102 @@ export default async function AdminSeoQueriesPage() {
             Bing Webmaster to analyze live query impression overlap.
           </p>
         ) : null}
+      </section>
+
+      <section className="rounded-lg border border-[#171717]/12 bg-white p-5">
+        <h2 className="font-serif text-xl font-medium text-[#171717]">
+          Topical Authority Map ({clusters.length} Practice Clusters)
+        </h2>
+        <p className="mt-1 text-xs text-[#6F6A62]">
+          Hierarchy across all 8 practice pillars, 26 published legal resource hubs, 10 merged
+          withheld candidates, and gated draft expansion topics (`DRAFT_AWAITING_APPROVAL`).
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full border-collapse text-left text-xs">
+            <thead className="border-b border-[#171717]/12 bg-[#F2EADF]/60 text-[11px] uppercase tracking-wider text-[#6F6A62]">
+              <tr>
+                <th className="px-3 py-2 font-semibold">Practice Cluster</th>
+                <th className="px-3 py-2 font-semibold">EN Pillar Path</th>
+                <th className="px-3 py-2 font-semibold">Published Topics</th>
+                <th className="px-3 py-2 font-semibold">Withheld / Merged</th>
+                <th className="px-3 py-2 font-semibold">Draft Candidates</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#171717]/8">
+              {clusters.map((cluster) => (
+                <tr key={cluster.clusterId}>
+                  <td className="px-3 py-2 font-medium text-[#171717]">
+                    {cluster.practiceTitleEn}
+                  </td>
+                  <td className="px-3 py-2 font-mono text-[11px] text-[#171717]">
+                    {cluster.pillarPathEn}
+                  </td>
+                  <td className="px-3 py-2 text-[#6F6A62]">{cluster.publishedTopicsCount}</td>
+                  <td className="px-3 py-2 text-[#6F6A62]">
+                    {cluster.withheldMergedSlugs.length > 0
+                      ? cluster.withheldMergedSlugs.join(', ')
+                      : 'None'}
+                  </td>
+                  <td className="px-3 py-2 text-[#6F6A62]">
+                    {cluster.draftExpansionKeys.length > 0
+                      ? cluster.draftExpansionKeys.join(', ')
+                      : 'None'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="rounded-lg border border-[#171717]/12 bg-white p-5">
+        <h2 className="font-serif text-xl font-medium text-[#171717]">
+          10-Criteria Page Eligibility &amp; Cannibalization Register ({candidateEvaluations.length}{' '}
+          Evaluated)
+        </h2>
+        <p className="mt-1 text-xs text-[#6F6A62]">
+          Every candidate page is scored against 742 canonical EN/MR routes and Bar Council Rule 36
+          before any `CREATE` draft leaves `DRAFT_AWAITING_APPROVAL`.
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full border-collapse text-left text-xs">
+            <thead className="border-b border-[#171717]/12 bg-[#F2EADF]/60 text-[11px] uppercase tracking-wider text-[#6F6A62]">
+              <tr>
+                <th className="px-3 py-2 font-semibold">Candidate</th>
+                <th className="px-3 py-2 font-semibold">Decision</th>
+                <th className="px-3 py-2 font-semibold">Score / 100</th>
+                <th className="px-3 py-2 font-semibold">Release Gate</th>
+                <th className="px-3 py-2 font-semibold">Closest 742-Page URL</th>
+                <th className="px-3 py-2 font-semibold">Semantic Overlap</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#171717]/8">
+              {candidateEvaluations.map((candidate) => (
+                <tr key={candidate.candidateKey}>
+                  <td className="px-3 py-2 text-[#171717]">
+                    <div className="font-medium">{candidate.candidateKey}</div>
+                    <div className="font-mono text-[10px] text-[#6F6A62]">
+                      {candidate.proposedPathEn}
+                    </div>
+                  </td>
+                  <td className="px-3 py-2 font-semibold text-[#171717]">{candidate.decision}</td>
+                  <td className="px-3 py-2 text-[#6F6A62]">
+                    {candidate.totalEligibilityScore}/100 ({candidate.complianceStatus})
+                  </td>
+                  <td className="px-3 py-2 font-mono text-[10px] text-[#6F6A62]">
+                    {candidate.releaseStatus}
+                  </td>
+                  <td className="px-3 py-2 font-mono text-[10px] text-[#171717]">
+                    {candidate.closestExistingPath}
+                  </td>
+                  <td className="px-3 py-2 text-[#6F6A62]">
+                    {(candidate.maxContentSemanticOverlap * 100).toFixed(0)}%
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <div className="overflow-x-auto rounded-lg border border-[#171717]/12 bg-white shadow-xs">
