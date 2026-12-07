@@ -20,7 +20,7 @@ export function Hero({ content }: HeroProps) {
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent"
       />
       <Container className="relative z-10 w-full">
-        <div className="pt-[168px] pb-20 min-[380px]:pt-[182px] sm:pt-[204px] sm:pb-14 md:max-w-[24.5rem] md:py-18 lg:max-w-[36rem] lg:py-20 xl:max-w-[41rem]">
+        <div className="pt-[168px] pb-24 min-[380px]:pt-[182px] sm:pt-[204px] sm:pb-14 md:max-w-[24.5rem] md:py-18 lg:max-w-[36rem] lg:py-20 xl:max-w-[41rem]">
           <p className="hero-rise font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-gold sm:text-xs sm:tracking-[0.26em]">
             {home.eyebrow}
           </p>

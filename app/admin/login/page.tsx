@@ -11,21 +11,9 @@ export default async function AdminLoginPage() {
     redirect('/admin/seo');
   }
 
-  const missingEnvKeys: string[] = [];
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL?.trim()) missingEnvKeys.push('NEXT_PUBLIC_SUPABASE_URL');
-  if (!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim()) {
-    missingEnvKeys.push('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY');
-  }
-  if (!process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()) {
-    missingEnvKeys.push('SUPABASE_SERVICE_ROLE_KEY');
-  }
-
   return (
     <main className="min-h-screen bg-[#FAF9F6]">
-      <AdminLoginClient
-        supabaseConfigured={session.configured}
-        missingEnvKeys={missingEnvKeys}
-      />
+      <AdminLoginClient supabaseConfigured={session.configured} />
     </main>
   );
 }

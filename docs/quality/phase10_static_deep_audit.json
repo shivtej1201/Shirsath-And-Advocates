@@ -1,0 +1,490 @@
+{
+  "bundleDiskAudit": {
+    "jsChunksCount": 100,
+    "totalJsDiskKb": 1720.1,
+    "largestJsChunksKb": [
+      [
+        "chunks\\app\\[locale]\\layout-1d237d06828c57d7.js",
+        244.6
+      ],
+      [
+        "chunks\\3794-5090ca8a051e112f.js",
+        236.0
+      ],
+      [
+        "chunks\\framework-7db505987826b98f.js",
+        213.8
+      ],
+      [
+        "chunks\\4bd1b696-e199e788e58acf79.js",
+        198.9
+      ],
+      [
+        "chunks\\3702-19683d9064aa6fa7.js",
+        194.4
+      ],
+      [
+        "chunks\\main-908e47592c41dd52.js",
+        129.0
+      ],
+      [
+        "chunks\\6201-dfe6231f36a688ed.js",
+        123.6
+      ],
+      [
+        "chunks\\polyfills-42372ed130431b0a.js",
+        110.0
+      ]
+    ],
+    "cssFilesCount": 3,
+    "totalCssDiskKb": 81.9,
+    "clientSourceMapsCount": 0
+  },
+  "htmlPagesAudit": {
+    "publicHtmlPagesCount": 742,
+    "duplicateTitlesCount": 0,
+    "duplicateDescsCount": 0,
+    "shortTitlesCount": 0,
+    "longTitlesCount": 0,
+    "longTitlesSample": [],
+    "shortDescsCount": 0,
+    "longDescsCount": 0,
+    "longDescsSample": [],
+    "headingIssuesCount": 0,
+    "headingIssuesSample": [],
+    "jsonldMissingCount": 0,
+    "mrLowDevanagariCount": 0,
+    "mrLowDevanagariSample": [],
+    "mrEnglishLeaksCount": 0,
+    "mrEnglishLeaksSample": [],
+    "complianceHitsCount": 0,
+    "complianceHits": []
+  },
+  "apiAudit": [
+    {
+      "route": "app/api/contact/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": true,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/health/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/ready/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/authority/actions/route.ts",
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": true,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/authority/entity/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/authority/mentions/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": true,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/authority/nap/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": true,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/cannibalization/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/content-gaps/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/cron/[job]/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/expansion/route.ts",
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH",
+        "PUT",
+        "DELETE"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": true,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/geo-observations/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": true,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/growth/competitors/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": true,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/growth/diffs/route.ts",
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": true,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/growth/impact/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/growth/links/route.ts",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": true,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/growth/opportunities/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/growth/sources/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": true,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/local/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/monitoring/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/overview/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/pages/[id]/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/pages/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/providers/bing/connect/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/providers/bing/disconnect/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/providers/gsc/callback/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/providers/gsc/connect/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/providers/gsc/disconnect/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/providers/gsc/properties/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": true,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/providers/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/queries/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/recommendations/generate/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/recommendations/route.ts",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": true,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/reports/export/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/technical/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": false,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/workers/[runId]/cancel/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": true,
+      "hasNoindex": true,
+      "hasNoStore": true
+    },
+    {
+      "route": "app/api/seo/workers/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "hasAuthOrPublicHealth": true,
+      "hasZodValidation": true,
+      "hasNoindex": true,
+      "hasNoStore": true
+    }
+  ],
+  "migrationsAudit": [
+    {
+      "file": "202612010001_contact_enquiry_consent.sql",
+      "tables": 5,
+      "rlsStatements": 5,
+      "revokeStatements": 7,
+      "hasDestructiveSql": false
+    },
+    {
+      "file": "202612060001_seo_command_center.sql",
+      "tables": 18,
+      "rlsStatements": 1,
+      "revokeStatements": 1,
+      "hasDestructiveSql": false
+    },
+    {
+      "file": "202612060002_seo_growth_engine.sql",
+      "tables": 8,
+      "rlsStatements": 1,
+      "revokeStatements": 1,
+      "hasDestructiveSql": false
+    },
+    {
+      "file": "202612060003_seo_digital_authority.sql",
+      "tables": 10,
+      "rlsStatements": 1,
+      "revokeStatements": 1,
+      "hasDestructiveSql": false
+    },
+    {
+      "file": "202612070001_search_research_expansion.sql",
+      "tables": 4,
+      "rlsStatements": 1,
+      "revokeStatements": 1,
+      "hasDestructiveSql": false
+    }
+  ]
+}

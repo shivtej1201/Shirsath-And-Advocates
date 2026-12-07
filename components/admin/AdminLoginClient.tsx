@@ -6,10 +6,8 @@ import { createClient } from '@/lib/supabase/client';
 
 export function AdminLoginClient({
   supabaseConfigured,
-  missingEnvKeys,
 }: {
   supabaseConfigured: boolean;
-  missingEnvKeys: string[];
 }) {
   const router = useRouter();
   const [email, setEmail] = useState('');
@@ -57,8 +55,8 @@ export function AdminLoginClient({
             SEO Command Center
           </h1>
           <p className="mt-1.5 text-sm text-[#6F6A62]">
-            Shirsath &amp; Associates — Allowlisted operator sign-in (`owner`, `admin`, `analyst`, or
-            `reviewer`). No public registration is enabled.
+            Shirsath &amp; Associates — Allowlisted operator sign-in (owner, admin, analyst, or
+            reviewer). No public registration is enabled.
           </p>
         </div>
 
@@ -69,8 +67,8 @@ export function AdminLoginClient({
           >
             <p className="font-semibold">Status: NOT_CONFIGURED</p>
             <p className="mt-1">
-              Supabase Auth is currently inactive in this environment. Missing keys:{' '}
-              <span className="font-mono">{missingEnvKeys.join(', ') || 'Supabase env'}</span>.
+              Authentication is currently inactive in this environment. Server credentials must be
+              configured before operator sign-in is enabled.
             </p>
           </div>
         ) : null}
@@ -129,7 +127,7 @@ export function AdminLoginClient({
 
         <p className="mt-6 border-t border-[#171717]/10 pt-4 text-[11px] text-[#6F6A62]">
           Strict separation notice: this portal never accesses client enquiries, privilege notes,
-          or consent logs. Protected with `X-Robots-Tag: noindex, nofollow`.
+          or consent logs. Protected with <code className="font-mono">X-Robots-Tag: noindex, nofollow</code>.
         </p>
       </div>
     </div>

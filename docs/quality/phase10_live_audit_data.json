@@ -1,0 +1,2644 @@
+{
+  "generatedAt": "2026-12-07T21:21:53.190Z",
+  "viewportMatrix": [
+    {
+      "viewport": "desktop",
+      "width": 1280,
+      "routeKey": "home-en",
+      "path": "/",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 7,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Chandan D. Shirsath",
+          "href": "/advocates/chandan-d-shirsath",
+          "w": 144,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Himanshu Sonawane",
+          "href": "/advocates/himanshu-sonawane",
+          "w": 148,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Yugandhara Gadage",
+          "href": "/advocates/yugandhara-gadage",
+          "w": 145,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Chandan D. Shirsath",
+          "href": "/advocates/chandan-d-shirsath",
+          "w": 144,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 95,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 7
+    },
+    {
+      "viewport": "desktop",
+      "width": 1280,
+      "routeKey": "home-mr",
+      "path": "/mr",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 0,
+      "smallTargetsCount": 7,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "मुख्य मजकुराकडे जा",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. चंदन डी. शिरसाठ",
+          "href": "/mr/advocates/chandan-d-shirsath",
+          "w": 108,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. हिमांशू सोनवणे",
+          "href": "/mr/advocates/himanshu-sonawane",
+          "w": 95,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. युगंधरा गाडगे",
+          "href": "/mr/advocates/yugandhara-gadage",
+          "w": 87,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. चंदन डी. शिरसाठ",
+          "href": "/mr/advocates/chandan-d-shirsath",
+          "w": 108,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 95,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 14
+    },
+    {
+      "viewport": "desktop",
+      "width": 1280,
+      "routeKey": "about-en",
+      "path": "/about",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 0,
+      "smallTargetsCount": 2,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 6
+    },
+    {
+      "viewport": "desktop",
+      "width": 1280,
+      "routeKey": "advocates-chandan",
+      "path": "/advocates/chandan-d-shirsath",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 3,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "7887512383",
+          "href": "tel:+917887512383",
+          "w": 81,
+          "h": 17
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 6
+    },
+    {
+      "viewport": "desktop",
+      "width": 1280,
+      "routeKey": "practice-property-law",
+      "path": "/practice/property-law",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 2,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 6
+    },
+    {
+      "viewport": "desktop",
+      "width": 1280,
+      "routeKey": "practice-location-criminal-dhule",
+      "path": "/practice/criminal-law/dhule",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 0,
+      "smallTargetsCount": 2,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 7
+    },
+    {
+      "viewport": "desktop",
+      "width": 1280,
+      "routeKey": "practice-location-criminal-dhule-mr",
+      "path": "/mr/practice/criminal-law/dhule",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 0,
+      "smallTargetsCount": 2,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "मुख्य मजकुराकडे जा",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 14
+    },
+    {
+      "viewport": "desktop",
+      "width": 1280,
+      "routeKey": "location-sakri",
+      "path": "/areas-served/dhule/sakri",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 0,
+      "smallTargetsCount": 3,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383 (WhatsApp & Telephone)",
+          "href": "tel:+917887512383",
+          "w": 238,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 7
+    },
+    {
+      "viewport": "desktop",
+      "width": 1280,
+      "routeKey": "legal-topic-mutation",
+      "path": "/legal-resources/property-mutation-and-land-records",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 0,
+      "smallTargetsCount": 5,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Chandan D. Shirsath",
+          "href": "/advocates/chandan-d-shirsath",
+          "w": 291,
+          "h": 24
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Himanshu Sonawane",
+          "href": "/advocates/himanshu-sonawane",
+          "w": 291,
+          "h": 24
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Yugandhara Gadage",
+          "href": "/advocates/yugandhara-gadage",
+          "w": 291,
+          "h": 24
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 6
+    },
+    {
+      "viewport": "desktop",
+      "width": 1280,
+      "routeKey": "legal-topic-mutation-mr",
+      "path": "/mr/legal-resources/property-mutation-and-land-records",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 0,
+      "smallTargetsCount": 6,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "मुख्य मजकुराकडे जा",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "पुणे",
+          "href": "/mr/areas-served/pune/pune",
+          "w": 42,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. चंदन डी. शिरसाठ",
+          "href": "/mr/advocates/chandan-d-shirsath",
+          "w": 291,
+          "h": 24
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. हिमांशू सोनवणे",
+          "href": "/mr/advocates/himanshu-sonawane",
+          "w": 291,
+          "h": 24
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. युगंधरा गाडगे",
+          "href": "/mr/advocates/yugandhara-gadage",
+          "w": 291,
+          "h": 24
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 11
+    },
+    {
+      "viewport": "desktop",
+      "width": 1280,
+      "routeKey": "office-en",
+      "path": "/office",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 0,
+      "smallTargetsCount": 9,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Chandan D. Shirsath",
+          "href": "/advocates/chandan-d-shirsath",
+          "w": 144,
+          "h": 16
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Himanshu Sonawane",
+          "href": "/advocates/himanshu-sonawane",
+          "w": 148,
+          "h": 16
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Yugandhara Gadage",
+          "href": "/advocates/yugandhara-gadage",
+          "w": 145,
+          "h": 16
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Chandan D. Shirsath",
+          "href": "/advocates/chandan-d-shirsath",
+          "w": 144,
+          "h": 16
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 110,
+          "h": 17
+        },
+        {
+          "tag": "a",
+          "text": "WhatsApp (+91 7887512383)",
+          "href": "https://wa.me/917887512383?text=Hello%2C%20I%20would%20like%20to%20enquire%20regarding%20a%20legal%20matter.%20Please%20let%20me%20know%20the%20appropriate%20way%20to%20share%20the%20relevant%20details.",
+          "w": 194,
+          "h": 17
+        },
+        {
+          "tag": "a",
+          "text": "About",
+          "href": "/about",
+          "w": 40,
+          "h": 44
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 6
+    },
+    {
+      "viewport": "desktop",
+      "width": 1280,
+      "routeKey": "contact-en",
+      "path": "/contact",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 0,
+      "smallTargetsCount": 5,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "About",
+          "href": "/about",
+          "w": 34,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "Areas",
+          "href": "/areas",
+          "w": 33,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "Office",
+          "href": "/office",
+          "w": 35,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 6
+    },
+    {
+      "viewport": "desktop",
+      "width": 1280,
+      "routeKey": "contact-mr",
+      "path": "/mr/contact",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 0,
+      "smallTargetsCount": 6,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "मुख्य मजकुराकडे जा",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "अधिवक्ते",
+          "href": "/mr/advocates",
+          "w": 41,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "कार्यक्षेत्रे",
+          "href": "/mr/practice",
+          "w": 36,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "सेवा क्षेत्रे",
+          "href": "/mr/areas",
+          "w": 38,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "कार्यालय",
+          "href": "/mr/office",
+          "w": 41,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 9
+    },
+    {
+      "viewport": "desktop",
+      "width": 1280,
+      "routeKey": "declaration-en",
+      "path": "/declaration",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 0,
+      "smallTargetsCount": 2,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 6
+    },
+    {
+      "viewport": "desktop",
+      "width": 1280,
+      "routeKey": "admin-login",
+      "path": "/admin/login",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 0,
+      "smallTargetsCount": 1,
+      "smallTargetsSample": [
+        {
+          "tag": "button",
+          "text": "Sign In to Command Center",
+          "href": "",
+          "w": 334,
+          "h": 40
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 0
+    },
+    {
+      "viewport": "tablet",
+      "width": 768,
+      "routeKey": "home-en",
+      "path": "/",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 7,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Chandan D. Shirsath",
+          "href": "/advocates/chandan-d-shirsath",
+          "w": 144,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Himanshu Sonawane",
+          "href": "/advocates/himanshu-sonawane",
+          "w": 148,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Yugandhara Gadage",
+          "href": "/advocates/yugandhara-gadage",
+          "w": 145,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Chandan D. Shirsath",
+          "href": "/advocates/chandan-d-shirsath",
+          "w": 144,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 95,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 7
+    },
+    {
+      "viewport": "tablet",
+      "width": 768,
+      "routeKey": "home-mr",
+      "path": "/mr",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 7,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "मुख्य मजकुराकडे जा",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. चंदन डी. शिरसाठ",
+          "href": "/mr/advocates/chandan-d-shirsath",
+          "w": 108,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. हिमांशू सोनवणे",
+          "href": "/mr/advocates/himanshu-sonawane",
+          "w": 95,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. युगंधरा गाडगे",
+          "href": "/mr/advocates/yugandhara-gadage",
+          "w": 87,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. चंदन डी. शिरसाठ",
+          "href": "/mr/advocates/chandan-d-shirsath",
+          "w": 108,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 95,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 14
+    },
+    {
+      "viewport": "tablet",
+      "width": 768,
+      "routeKey": "advocates-chandan",
+      "path": "/advocates/chandan-d-shirsath",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 3,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "7887512383",
+          "href": "tel:+917887512383",
+          "w": 81,
+          "h": 17
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 6
+    },
+    {
+      "viewport": "tablet",
+      "width": 768,
+      "routeKey": "practice-location-criminal-dhule",
+      "path": "/practice/criminal-law/dhule",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 2,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 7
+    },
+    {
+      "viewport": "tablet",
+      "width": 768,
+      "routeKey": "contact-en",
+      "path": "/contact",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 0,
+      "smallTargetsCount": 5,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "About",
+          "href": "/about",
+          "w": 34,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "Areas",
+          "href": "/areas",
+          "w": 33,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "Office",
+          "href": "/office",
+          "w": 35,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 6
+    },
+    {
+      "viewport": "mobile",
+      "width": 375,
+      "routeKey": "home-en",
+      "path": "/",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 7,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Chandan D. Shirsath",
+          "href": "/advocates/chandan-d-shirsath",
+          "w": 144,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Himanshu Sonawane",
+          "href": "/advocates/himanshu-sonawane",
+          "w": 148,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Yugandhara Gadage",
+          "href": "/advocates/yugandhara-gadage",
+          "w": 145,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Chandan D. Shirsath",
+          "href": "/advocates/chandan-d-shirsath",
+          "w": 144,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 95,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 7
+    },
+    {
+      "viewport": "mobile",
+      "width": 375,
+      "routeKey": "home-mr",
+      "path": "/mr",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 7,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "मुख्य मजकुराकडे जा",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. चंदन डी. शिरसाठ",
+          "href": "/mr/advocates/chandan-d-shirsath",
+          "w": 108,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. हिमांशू सोनवणे",
+          "href": "/mr/advocates/himanshu-sonawane",
+          "w": 95,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. युगंधरा गाडगे",
+          "href": "/mr/advocates/yugandhara-gadage",
+          "w": 87,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. चंदन डी. शिरसाठ",
+          "href": "/mr/advocates/chandan-d-shirsath",
+          "w": 108,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 95,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 14
+    },
+    {
+      "viewport": "mobile",
+      "width": 375,
+      "routeKey": "about-en",
+      "path": "/about",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 2,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 6
+    },
+    {
+      "viewport": "mobile",
+      "width": 375,
+      "routeKey": "advocates-chandan",
+      "path": "/advocates/chandan-d-shirsath",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 3,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "7887512383",
+          "href": "tel:+917887512383",
+          "w": 81,
+          "h": 17
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 6
+    },
+    {
+      "viewport": "mobile",
+      "width": 375,
+      "routeKey": "practice-property-law",
+      "path": "/practice/property-law",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 2,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 6
+    },
+    {
+      "viewport": "mobile",
+      "width": 375,
+      "routeKey": "practice-location-criminal-dhule",
+      "path": "/practice/criminal-law/dhule",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 2,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 7
+    },
+    {
+      "viewport": "mobile",
+      "width": 375,
+      "routeKey": "practice-location-criminal-dhule-mr",
+      "path": "/mr/practice/criminal-law/dhule",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 2,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "मुख्य मजकुराकडे जा",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 14
+    },
+    {
+      "viewport": "mobile",
+      "width": 375,
+      "routeKey": "location-sakri",
+      "path": "/areas-served/dhule/sakri",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 3,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383 (WhatsApp & Telephone)",
+          "href": "tel:+917887512383",
+          "w": 238,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 7
+    },
+    {
+      "viewport": "mobile",
+      "width": 375,
+      "routeKey": "legal-topic-mutation",
+      "path": "/legal-resources/property-mutation-and-land-records",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 5,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Chandan D. Shirsath",
+          "href": "/advocates/chandan-d-shirsath",
+          "w": 301,
+          "h": 24
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Himanshu Sonawane",
+          "href": "/advocates/himanshu-sonawane",
+          "w": 301,
+          "h": 24
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Yugandhara Gadage",
+          "href": "/advocates/yugandhara-gadage",
+          "w": 301,
+          "h": 24
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 6
+    },
+    {
+      "viewport": "mobile",
+      "width": 375,
+      "routeKey": "legal-topic-mutation-mr",
+      "path": "/mr/legal-resources/property-mutation-and-land-records",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 6,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "मुख्य मजकुराकडे जा",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "पुणे",
+          "href": "/mr/areas-served/pune/pune",
+          "w": 42,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. चंदन डी. शिरसाठ",
+          "href": "/mr/advocates/chandan-d-shirsath",
+          "w": 301,
+          "h": 24
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. हिमांशू सोनवणे",
+          "href": "/mr/advocates/himanshu-sonawane",
+          "w": 301,
+          "h": 24
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. युगंधरा गाडगे",
+          "href": "/mr/advocates/yugandhara-gadage",
+          "w": 301,
+          "h": 24
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 11
+    },
+    {
+      "viewport": "mobile",
+      "width": 375,
+      "routeKey": "office-en",
+      "path": "/office",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 0,
+      "smallTargetsCount": 9,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Chandan D. Shirsath",
+          "href": "/advocates/chandan-d-shirsath",
+          "w": 144,
+          "h": 16
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Himanshu Sonawane",
+          "href": "/advocates/himanshu-sonawane",
+          "w": 148,
+          "h": 16
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Yugandhara Gadage",
+          "href": "/advocates/yugandhara-gadage",
+          "w": 145,
+          "h": 16
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Chandan D. Shirsath",
+          "href": "/advocates/chandan-d-shirsath",
+          "w": 144,
+          "h": 16
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 110,
+          "h": 17
+        },
+        {
+          "tag": "a",
+          "text": "WhatsApp (+91 7887512383)",
+          "href": "https://wa.me/917887512383?text=Hello%2C%20I%20would%20like%20to%20enquire%20regarding%20a%20legal%20matter.%20Please%20let%20me%20know%20the%20appropriate%20way%20to%20share%20the%20relevant%20details.",
+          "w": 194,
+          "h": 17
+        },
+        {
+          "tag": "a",
+          "text": "About",
+          "href": "/about",
+          "w": 40,
+          "h": 44
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 6
+    },
+    {
+      "viewport": "mobile",
+      "width": 375,
+      "routeKey": "contact-en",
+      "path": "/contact",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 0,
+      "smallTargetsCount": 5,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "About",
+          "href": "/about",
+          "w": 34,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "Areas",
+          "href": "/areas",
+          "w": 33,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "Office",
+          "href": "/office",
+          "w": 35,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 6
+    },
+    {
+      "viewport": "mobile",
+      "width": 375,
+      "routeKey": "contact-mr",
+      "path": "/mr/contact",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 0,
+      "smallTargetsCount": 6,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "मुख्य मजकुराकडे जा",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "अधिवक्ते",
+          "href": "/mr/advocates",
+          "w": 41,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "कार्यक्षेत्रे",
+          "href": "/mr/practice",
+          "w": 36,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "सेवा क्षेत्रे",
+          "href": "/mr/areas",
+          "w": 38,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "कार्यालय",
+          "href": "/mr/office",
+          "w": 41,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 9
+    },
+    {
+      "viewport": "mobile",
+      "width": 375,
+      "routeKey": "declaration-en",
+      "path": "/declaration",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 0,
+      "smallTargetsCount": 2,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 6
+    },
+    {
+      "viewport": "mobile",
+      "width": 375,
+      "routeKey": "admin-login",
+      "path": "/admin/login",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 0,
+      "smallTargetsCount": 1,
+      "smallTargetsSample": [
+        {
+          "tag": "button",
+          "text": "Sign In to Command Center",
+          "href": "",
+          "w": 261,
+          "h": 40
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 0
+    },
+    {
+      "viewport": "mobile-320",
+      "width": 320,
+      "routeKey": "home-en",
+      "path": "/",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 7,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Chandan D. Shirsath",
+          "href": "/advocates/chandan-d-shirsath",
+          "w": 144,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Himanshu Sonawane",
+          "href": "/advocates/himanshu-sonawane",
+          "w": 148,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Yugandhara Gadage",
+          "href": "/advocates/yugandhara-gadage",
+          "w": 145,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "Adv. Chandan D. Shirsath",
+          "href": "/advocates/chandan-d-shirsath",
+          "w": 144,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 95,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 7
+    },
+    {
+      "viewport": "mobile-320",
+      "width": 320,
+      "routeKey": "home-mr",
+      "path": "/mr",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 7,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "मुख्य मजकुराकडे जा",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. चंदन डी. शिरसाठ",
+          "href": "/mr/advocates/chandan-d-shirsath",
+          "w": 108,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. हिमांशू सोनवणे",
+          "href": "/mr/advocates/himanshu-sonawane",
+          "w": 95,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. युगंधरा गाडगे",
+          "href": "/mr/advocates/yugandhara-gadage",
+          "w": 87,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "अ‍ॅड. चंदन डी. शिरसाठ",
+          "href": "/mr/advocates/chandan-d-shirsath",
+          "w": 108,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 95,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 14
+    },
+    {
+      "viewport": "mobile-320",
+      "width": 320,
+      "routeKey": "advocates-chandan",
+      "path": "/advocates/chandan-d-shirsath",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 3,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "7887512383",
+          "href": "tel:+917887512383",
+          "w": 81,
+          "h": 17
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 6
+    },
+    {
+      "viewport": "mobile-320",
+      "width": 320,
+      "routeKey": "practice-location-criminal-dhule",
+      "path": "/practice/criminal-law/dhule",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 1,
+      "smallTargetsCount": 2,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 7
+    },
+    {
+      "viewport": "mobile-320",
+      "width": 320,
+      "routeKey": "contact-en",
+      "path": "/contact",
+      "httpStatus": 200,
+      "overflowPx": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "brokenImgs": 0,
+      "smallTargetsCount": 5,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "a",
+          "text": "About",
+          "href": "/about",
+          "w": 34,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "Areas",
+          "href": "/areas",
+          "w": 33,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "Office",
+          "href": "/office",
+          "w": 35,
+          "h": 44
+        },
+        {
+          "tag": "a",
+          "text": "+91 7887512383",
+          "href": "tel:+917887512383",
+          "w": 93,
+          "h": 15
+        }
+      ],
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "fontsStatus": "loaded",
+      "fontsLoadedCount": 6
+    }
+  ],
+  "performanceLab": [
+    {
+      "viewport": "desktop",
+      "routeKey": "home-en",
+      "path": "/",
+      "ttfbMs": 8,
+      "fcpMs": 180,
+      "lcpMs": 180,
+      "cls": 0.0001,
+      "domContentLoadedMs": 39,
+      "loadMs": 250,
+      "resourceCount": 42,
+      "jsKb": 266.1,
+      "cssKb": 13.4,
+      "fontKb": 84.8,
+      "imgKb": 68.6,
+      "totalTransferKb": 527.4
+    },
+    {
+      "viewport": "desktop",
+      "routeKey": "home-mr",
+      "path": "/mr",
+      "ttfbMs": 11,
+      "fcpMs": 228,
+      "lcpMs": 228,
+      "cls": 0.0382,
+      "domContentLoadedMs": 33,
+      "loadMs": 232,
+      "resourceCount": 41,
+      "jsKb": 258.1,
+      "cssKb": 12.6,
+      "fontKb": 237.8,
+      "imgKb": 68.3,
+      "totalTransferKb": 674.9
+    },
+    {
+      "viewport": "desktop",
+      "routeKey": "about-en",
+      "path": "/about",
+      "ttfbMs": 17,
+      "fcpMs": 212,
+      "lcpMs": 212,
+      "cls": 0.0001,
+      "domContentLoadedMs": 202,
+      "loadMs": 278,
+      "resourceCount": 38,
+      "jsKb": 258.1,
+      "cssKb": 12.6,
+      "fontKb": 84.2,
+      "imgKb": 0,
+      "totalTransferKb": 429.9
+    },
+    {
+      "viewport": "desktop",
+      "routeKey": "advocates-chandan",
+      "path": "/advocates/chandan-d-shirsath",
+      "ttfbMs": 12,
+      "fcpMs": 104,
+      "lcpMs": 104,
+      "cls": 0.0001,
+      "domContentLoadedMs": 36,
+      "loadMs": 155,
+      "resourceCount": 57,
+      "jsKb": 258.4,
+      "cssKb": 20.4,
+      "fontKb": 84.2,
+      "imgKb": 0,
+      "totalTransferKb": 512.3
+    },
+    {
+      "viewport": "desktop",
+      "routeKey": "practice-property-law",
+      "path": "/practice/property-law",
+      "ttfbMs": 5,
+      "fcpMs": 116,
+      "lcpMs": 116,
+      "cls": 0.0001,
+      "domContentLoadedMs": 107,
+      "loadMs": 141,
+      "resourceCount": 62,
+      "jsKb": 258.4,
+      "cssKb": 12.6,
+      "fontKb": 84.2,
+      "imgKb": 0,
+      "totalTransferKb": 521.6
+    },
+    {
+      "viewport": "desktop",
+      "routeKey": "practice-location-criminal-dhule",
+      "path": "/practice/criminal-law/dhule",
+      "ttfbMs": 13,
+      "fcpMs": 128,
+      "lcpMs": 128,
+      "cls": 0.0003,
+      "domContentLoadedMs": 110,
+      "loadMs": 145,
+      "resourceCount": 85,
+      "jsKb": 258.4,
+      "cssKb": 12.6,
+      "fontKb": 84.2,
+      "imgKb": 0,
+      "totalTransferKb": 624.1
+    },
+    {
+      "viewport": "desktop",
+      "routeKey": "practice-location-criminal-dhule-mr",
+      "path": "/mr/practice/criminal-law/dhule",
+      "ttfbMs": 5,
+      "fcpMs": 180,
+      "lcpMs": 180,
+      "cls": 0,
+      "domContentLoadedMs": 172,
+      "loadMs": 208,
+      "resourceCount": 90,
+      "jsKb": 258.1,
+      "cssKb": 12.6,
+      "fontKb": 237.2,
+      "imgKb": 0,
+      "totalTransferKb": 825
+    },
+    {
+      "viewport": "desktop",
+      "routeKey": "location-sakri",
+      "path": "/areas-served/dhule/sakri",
+      "ttfbMs": 10,
+      "fcpMs": 120,
+      "lcpMs": 120,
+      "cls": 0.0001,
+      "domContentLoadedMs": 108,
+      "loadMs": 148,
+      "resourceCount": 74,
+      "jsKb": 258.4,
+      "cssKb": 12.6,
+      "fontKb": 84.2,
+      "imgKb": 0,
+      "totalTransferKb": 575.4
+    },
+    {
+      "viewport": "desktop",
+      "routeKey": "legal-topic-mutation",
+      "path": "/legal-resources/property-mutation-and-land-records",
+      "ttfbMs": 10,
+      "fcpMs": 116,
+      "lcpMs": 116,
+      "cls": 0.0001,
+      "domContentLoadedMs": 107,
+      "loadMs": 145,
+      "resourceCount": 71,
+      "jsKb": 259.8,
+      "cssKb": 12.6,
+      "fontKb": 84.2,
+      "imgKb": 0,
+      "totalTransferKb": 579.3
+    },
+    {
+      "viewport": "desktop",
+      "routeKey": "legal-topic-mutation-mr",
+      "path": "/mr/legal-resources/property-mutation-and-land-records",
+      "ttfbMs": 5,
+      "fcpMs": 228,
+      "lcpMs": 228,
+      "cls": 0,
+      "domContentLoadedMs": 23,
+      "loadMs": 67,
+      "resourceCount": 74,
+      "jsKb": 258.1,
+      "cssKb": 12.6,
+      "fontKb": 237.2,
+      "imgKb": 0,
+      "totalTransferKb": 761
+    },
+    {
+      "viewport": "desktop",
+      "routeKey": "office-en",
+      "path": "/office",
+      "ttfbMs": 5,
+      "fcpMs": 108,
+      "lcpMs": 108,
+      "cls": 0.0001,
+      "domContentLoadedMs": 27,
+      "loadMs": 147,
+      "resourceCount": 54,
+      "jsKb": 259.5,
+      "cssKb": 18.8,
+      "fontKb": 84.2,
+      "imgKb": 0,
+      "totalTransferKb": 493.6
+    },
+    {
+      "viewport": "desktop",
+      "routeKey": "contact-en",
+      "path": "/contact",
+      "ttfbMs": 4,
+      "fcpMs": 120,
+      "lcpMs": 120,
+      "cls": 0.0002,
+      "domContentLoadedMs": 104,
+      "loadMs": 155,
+      "resourceCount": 47,
+      "jsKb": 259.5,
+      "cssKb": 12.6,
+      "fontKb": 84.2,
+      "imgKb": 0,
+      "totalTransferKb": 483.4
+    },
+    {
+      "viewport": "desktop",
+      "routeKey": "contact-mr",
+      "path": "/mr/contact",
+      "ttfbMs": 4,
+      "fcpMs": 128,
+      "lcpMs": 128,
+      "cls": 0,
+      "domContentLoadedMs": 24,
+      "loadMs": 163,
+      "resourceCount": 48,
+      "jsKb": 259.5,
+      "cssKb": 12.6,
+      "fontKb": 208.5,
+      "imgKb": 0,
+      "totalTransferKb": 613.7
+    },
+    {
+      "viewport": "desktop",
+      "routeKey": "declaration-en",
+      "path": "/declaration",
+      "ttfbMs": 4,
+      "fcpMs": 88,
+      "lcpMs": 88,
+      "cls": 0.0204,
+      "domContentLoadedMs": 78,
+      "loadMs": 112,
+      "resourceCount": 42,
+      "jsKb": 258.4,
+      "cssKb": 12.6,
+      "fontKb": 84.2,
+      "imgKb": 0,
+      "totalTransferKb": 458.4
+    },
+    {
+      "viewport": "desktop",
+      "routeKey": "admin-login",
+      "path": "/admin/login",
+      "ttfbMs": 73,
+      "fcpMs": 120,
+      "lcpMs": 120,
+      "cls": 0,
+      "domContentLoadedMs": 83,
+      "loadMs": 157,
+      "resourceCount": 10,
+      "jsKb": 206.7,
+      "cssKb": 10.5,
+      "fontKb": 0,
+      "imgKb": 0,
+      "totalTransferKb": 217.2
+    },
+    {
+      "viewport": "mobile",
+      "routeKey": "home-en",
+      "path": "/",
+      "ttfbMs": 9,
+      "fcpMs": 152,
+      "lcpMs": 152,
+      "cls": 0,
+      "domContentLoadedMs": 63,
+      "loadMs": 205,
+      "resourceCount": 31,
+      "jsKb": 219.7,
+      "cssKb": 13.4,
+      "fontKb": 84.8,
+      "imgKb": 68.6,
+      "totalTransferKb": 436
+    },
+    {
+      "viewport": "mobile",
+      "routeKey": "home-mr",
+      "path": "/mr",
+      "ttfbMs": 8,
+      "fcpMs": 184,
+      "lcpMs": 200,
+      "cls": 0,
+      "domContentLoadedMs": 216,
+      "loadMs": 218,
+      "resourceCount": 32,
+      "jsKb": 215.6,
+      "cssKb": 12.6,
+      "fontKb": 237.8,
+      "imgKb": 68.3,
+      "totalTransferKb": 590.4
+    },
+    {
+      "viewport": "mobile",
+      "routeKey": "about-en",
+      "path": "/about",
+      "ttfbMs": 5,
+      "fcpMs": 96,
+      "lcpMs": 96,
+      "cls": 0,
+      "domContentLoadedMs": 33,
+      "loadMs": 121,
+      "resourceCount": 22,
+      "jsKb": 214.6,
+      "cssKb": 12.6,
+      "fontKb": 84.2,
+      "imgKb": 0,
+      "totalTransferKb": 339.1
+    },
+    {
+      "viewport": "mobile",
+      "routeKey": "advocates-chandan",
+      "path": "/advocates/chandan-d-shirsath",
+      "ttfbMs": 5,
+      "fcpMs": 112,
+      "lcpMs": 112,
+      "cls": 0,
+      "domContentLoadedMs": 38,
+      "loadMs": 126,
+      "resourceCount": 25,
+      "jsKb": 214.6,
+      "cssKb": 20.4,
+      "fontKb": 84.2,
+      "imgKb": 0,
+      "totalTransferKb": 353.8
+    },
+    {
+      "viewport": "mobile",
+      "routeKey": "practice-property-law",
+      "path": "/practice/property-law",
+      "ttfbMs": 5,
+      "fcpMs": 104,
+      "lcpMs": 104,
+      "cls": 0,
+      "domContentLoadedMs": 29,
+      "loadMs": 122,
+      "resourceCount": 24,
+      "jsKb": 214.6,
+      "cssKb": 12.6,
+      "fontKb": 84.2,
+      "imgKb": 0,
+      "totalTransferKb": 346.9
+    },
+    {
+      "viewport": "mobile",
+      "routeKey": "practice-location-criminal-dhule",
+      "path": "/practice/criminal-law/dhule",
+      "ttfbMs": 5,
+      "fcpMs": 96,
+      "lcpMs": 96,
+      "cls": 0,
+      "domContentLoadedMs": 89,
+      "loadMs": 123,
+      "resourceCount": 26,
+      "jsKb": 214.6,
+      "cssKb": 12.6,
+      "fontKb": 84.2,
+      "imgKb": 0,
+      "totalTransferKb": 354.9
+    },
+    {
+      "viewport": "mobile",
+      "routeKey": "practice-location-criminal-dhule-mr",
+      "path": "/mr/practice/criminal-law/dhule",
+      "ttfbMs": 6,
+      "fcpMs": 168,
+      "lcpMs": 168,
+      "cls": 0,
+      "domContentLoadedMs": 160,
+      "loadMs": 197,
+      "resourceCount": 28,
+      "jsKb": 214.3,
+      "cssKb": 12.6,
+      "fontKb": 237.2,
+      "imgKb": 0,
+      "totalTransferKb": 513.9
+    },
+    {
+      "viewport": "mobile",
+      "routeKey": "location-sakri",
+      "path": "/areas-served/dhule/sakri",
+      "ttfbMs": 10,
+      "fcpMs": 116,
+      "lcpMs": 116,
+      "cls": 0,
+      "domContentLoadedMs": 40,
+      "loadMs": 137,
+      "resourceCount": 26,
+      "jsKb": 214.6,
+      "cssKb": 12.6,
+      "fontKb": 84.2,
+      "imgKb": 0,
+      "totalTransferKb": 354.1
+    },
+    {
+      "viewport": "mobile",
+      "routeKey": "legal-topic-mutation",
+      "path": "/legal-resources/property-mutation-and-land-records",
+      "ttfbMs": 13,
+      "fcpMs": 124,
+      "lcpMs": 124,
+      "cls": 0,
+      "domContentLoadedMs": 45,
+      "loadMs": 145,
+      "resourceCount": 24,
+      "jsKb": 214.6,
+      "cssKb": 12.6,
+      "fontKb": 84.2,
+      "imgKb": 0,
+      "totalTransferKb": 353
+    },
+    {
+      "viewport": "mobile",
+      "routeKey": "legal-topic-mutation-mr",
+      "path": "/mr/legal-resources/property-mutation-and-land-records",
+      "ttfbMs": 6,
+      "fcpMs": 176,
+      "lcpMs": 176,
+      "cls": 0,
+      "domContentLoadedMs": 202,
+      "loadMs": 203,
+      "resourceCount": 26,
+      "jsKb": 214.3,
+      "cssKb": 12.6,
+      "fontKb": 237.2,
+      "imgKb": 0,
+      "totalTransferKb": 512.1
+    },
+    {
+      "viewport": "mobile",
+      "routeKey": "office-en",
+      "path": "/office",
+      "ttfbMs": 6,
+      "fcpMs": 104,
+      "lcpMs": 104,
+      "cls": 0,
+      "domContentLoadedMs": 94,
+      "loadMs": 129,
+      "resourceCount": 38,
+      "jsKb": 216.2,
+      "cssKb": 18.8,
+      "fontKb": 84.2,
+      "imgKb": 0,
+      "totalTransferKb": 402.6
+    },
+    {
+      "viewport": "mobile",
+      "routeKey": "contact-en",
+      "path": "/contact",
+      "ttfbMs": 7,
+      "fcpMs": 84,
+      "lcpMs": 84,
+      "cls": 0,
+      "domContentLoadedMs": 80,
+      "loadMs": 145,
+      "resourceCount": 40,
+      "jsKb": 260.4,
+      "cssKb": 12.6,
+      "fontKb": 84.2,
+      "imgKb": 0,
+      "totalTransferKb": 440.1
+    },
+    {
+      "viewport": "mobile",
+      "routeKey": "contact-mr",
+      "path": "/mr/contact",
+      "ttfbMs": 4,
+      "fcpMs": 124,
+      "lcpMs": 124,
+      "cls": 0,
+      "domContentLoadedMs": 26,
+      "loadMs": 173,
+      "resourceCount": 40,
+      "jsKb": 258.1,
+      "cssKb": 12.6,
+      "fontKb": 208.5,
+      "imgKb": 0,
+      "totalTransferKb": 572.7
+    },
+    {
+      "viewport": "mobile",
+      "routeKey": "declaration-en",
+      "path": "/declaration",
+      "ttfbMs": 4,
+      "fcpMs": 76,
+      "lcpMs": 76,
+      "cls": 0,
+      "domContentLoadedMs": 71,
+      "loadMs": 105,
+      "resourceCount": 28,
+      "jsKb": 256.8,
+      "cssKb": 12.6,
+      "fontKb": 84.2,
+      "imgKb": 0,
+      "totalTransferKb": 393.7
+    },
+    {
+      "viewport": "mobile",
+      "routeKey": "admin-login",
+      "path": "/admin/login",
+      "ttfbMs": 10,
+      "fcpMs": 56,
+      "lcpMs": 56,
+      "cls": 0,
+      "domContentLoadedMs": 49,
+      "loadMs": 93,
+      "resourceCount": 10,
+      "jsKb": 206.7,
+      "cssKb": 10.5,
+      "fontKb": 0,
+      "imgKb": 0,
+      "totalTransferKb": 217.2
+    }
+  ],
+  "functionalJourneys": [
+    {
+      "journey": "Entry Disclaimer Gate Validation & Acceptance",
+      "passed": true,
+      "details": {
+        "gateVisible": true,
+        "validationShown": 1,
+        "gateDismissed": true
+      }
+    },
+    {
+      "journey": "Bilingual Language Switcher Round-Trip (/practice/property-law <-> /mr/practice/property-law)",
+      "passed": true,
+      "details": {
+        "switchedToMr": true,
+        "switchedBackEn": true
+      }
+    },
+    {
+      "journey": "Contact Form Invalid Submission Accessibility & Error State",
+      "passed": true,
+      "details": {
+        "ariaInvalidCount": 5
+      }
+    },
+    {
+      "journey": "Custom 404 Unknown Route Behavior",
+      "passed": true,
+      "details": {
+        "nfStatus": 404,
+        "nfRobots": "noindex, nofollow"
+      }
+    }
+  ],
+  "securityRuntimeProbes": [
+    {
+      "name": "GET /api/health",
+      "status": 200,
+      "location": null,
+      "xRobotsTag": "noindex, nofollow",
+      "cacheControl": "no-store, max-age=0",
+      "cspPresent": true,
+      "xFrameOptions": "DENY",
+      "xContentTypeOptions": "nosniff",
+      "bodySample": "{\"ok\":true,\"status\":\"healthy\",\"requestId\":\"2d99cfff-e867-4a3e-94aa-6630cef610ae\",\"environm"
+    },
+    {
+      "name": "GET /api/ready (fail-closed unconfigured DB)",
+      "status": 503,
+      "location": null,
+      "xRobotsTag": "noindex, nofollow",
+      "cacheControl": "no-store, max-age=0",
+      "cspPresent": true,
+      "xFrameOptions": "DENY",
+      "xContentTypeOptions": "nosniff",
+      "bodySample": "{\"ok\":false,\"status\":\"degraded\",\"requestId\":\"fc601a2b-ccee-4162-a6b0-acd677a83f05\",\"checks"
+    },
+    {
+      "name": "GET /api/seo/overview (unauth)",
+      "status": 503,
+      "location": null,
+      "xRobotsTag": "noindex, nofollow",
+      "cacheControl": "no-store, max-age=0",
+      "cspPresent": true,
+      "xFrameOptions": "DENY",
+      "xContentTypeOptions": "nosniff",
+      "bodySample": "{\"ok\":false,\"errorCode\":\"CONFIGURATION_ERROR\",\"message\":\"Supabase authentication is not co"
+    },
+    {
+      "name": "GET /api/seo/expansion (unauth)",
+      "status": 503,
+      "location": null,
+      "xRobotsTag": "noindex, nofollow",
+      "cacheControl": "no-store, max-age=0",
+      "cspPresent": true,
+      "xFrameOptions": "DENY",
+      "xContentTypeOptions": "nosniff",
+      "bodySample": "{\"ok\":false,\"errorCode\":\"CONFIGURATION_ERROR\",\"message\":\"Supabase authentication is not co"
+    },
+    {
+      "name": "PUT /api/seo/expansion (method disallowed)",
+      "status": 405,
+      "location": null,
+      "xRobotsTag": "noindex, nofollow",
+      "cacheControl": "no-store, max-age=0",
+      "cspPresent": true,
+      "xFrameOptions": "DENY",
+      "xContentTypeOptions": "nosniff",
+      "bodySample": "{\"ok\":false,\"errorCode\":\"METHOD_NOT_ALLOWED\",\"message\":\"Method not allowed. Supported meth"
+    },
+    {
+      "name": "POST /api/seo/cron/sync_inventory (no secret)",
+      "status": 401,
+      "location": null,
+      "xRobotsTag": "noindex, nofollow",
+      "cacheControl": "no-store, max-age=0",
+      "cspPresent": true,
+      "xFrameOptions": "DENY",
+      "xContentTypeOptions": "nosniff",
+      "bodySample": "{\"ok\":false,\"errorCode\":\"CRON_UNAUTHORIZED\",\"message\":\"Valid CRON_SECRET bearer token is r"
+    },
+    {
+      "name": "GET /admin/seo (unauth)",
+      "status": 307,
+      "location": "/admin/login",
+      "xRobotsTag": "noindex, nofollow",
+      "cacheControl": "no-store, max-age=0",
+      "cspPresent": true,
+      "xFrameOptions": "DENY",
+      "xContentTypeOptions": "nosniff",
+      "bodySample": "<!DOCTYPE html><html id=\"__next_error__\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport"
+    },
+    {
+      "name": "GET /robots.txt",
+      "status": 200,
+      "location": null,
+      "xRobotsTag": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "cspPresent": true,
+      "xFrameOptions": "DENY",
+      "xContentTypeOptions": "nosniff",
+      "bodySample": "User-Agent: * Allow: / Disallow: /api/ Disallow: /admin/ User-Agent: Googlebot Allow: / Disallow: /api/ Disallow: /admin/ User-Agent: Bingbot Allow: / Disallow: /api/ Disallow: /"
+    },
+    {
+      "name": "GET Draft Wills & Succession EN (must be 404)",
+      "status": 404,
+      "location": null,
+      "xRobotsTag": null,
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "cspPresent": true,
+      "xFrameOptions": "DENY",
+      "xContentTypeOptions": "nosniff",
+      "bodySample": "<!DOCTYPE html><html id=\"__next_error__\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport"
+    },
+    {
+      "name": "GET Draft Marriage & Conjugal MR (must be 404)",
+      "status": 404,
+      "location": null,
+      "xRobotsTag": null,
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "cspPresent": true,
+      "xFrameOptions": "DENY",
+      "xContentTypeOptions": "nosniff",
+      "bodySample": "<!DOCTYPE html><html id=\"__next_error__\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport"
+    },
+    {
+      "name": "POST /api/contact (XSS + invalid email + unconsented fail-closed)",
+      "status": 400,
+      "xRobotsTag": "noindex, nofollow",
+      "cacheControl": "no-store, max-age=0",
+      "bodySample": "{\"ok\":false,\"error\":\"VALIDATION_ERROR\",\"message\":\"Please review the highlighted fields and try again.\",\"requestId\":\"0b278fbd-2777-4181-8411-"
+    }
+  ],
+  "screenshotsCaptured": [
+    "home-disclaimer-gate-desktop.png",
+    "home-en-desktop.png",
+    "home-mr-desktop.png",
+    "about-en-desktop.png",
+    "advocates-chandan-desktop.png",
+    "practice-property-law-desktop.png",
+    "practice-location-criminal-dhule-desktop.png",
+    "location-sakri-desktop.png",
+    "legal-topic-mutation-desktop.png",
+    "office-en-desktop.png",
+    "contact-en-desktop.png",
+    "admin-login-desktop.png",
+    "home-en-tablet.png",
+    "practice-location-criminal-dhule-tablet.png",
+    "contact-en-tablet.png",
+    "home-en-mobile.png",
+    "home-mr-mobile.png",
+    "practice-location-criminal-dhule-mr-mobile.png",
+    "contact-mr-mobile.png",
+    "home-en-mobile-320.png",
+    "contact-validation-error-desktop.png",
+    "not-found-404-desktop.png"
+  ]
+}

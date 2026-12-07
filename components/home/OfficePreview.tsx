@@ -48,7 +48,7 @@ export function OfficePreview({ content }: OfficePreviewProps) {
                 >
                   <Link
                     href={district.hubHref}
-                    className="group inline-flex min-h-[44px] items-center gap-1.5 font-serif text-lg font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                    className="group inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 font-serif text-lg font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
                   >
                     <span>{district.name}</span>
                     <ArrowRight

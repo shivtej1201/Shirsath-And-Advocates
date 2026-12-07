@@ -2,19 +2,48 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { getContent } from '@/content';
 import { DEFAULT_LOCALE, type Locale } from '@/lib/constants';
 import { isValidLocale, localizedPath } from '@/lib/utils';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { LinkButton } from '@/components/common/Button';
 
+const NOT_FOUND_COPY: Record<
+  Locale,
+  {
+    eyebrow: string;
+    title: string;
+    description: string;
+    homeLabel: string;
+    practiceLabel: string;
+    contactLabel: string;
+  }
+> = {
+  en: {
+    eyebrow: '404 · Page Not Found',
+    title: 'The requested page could not be located.',
+    description:
+      'The link you followed may have moved or does not correspond to a published page within Shirsath & Associates.',
+    homeLabel: 'Return to Home',
+    practiceLabel: 'Areas of Practice',
+    contactLabel: 'Contact Office',
+  },
+  mr: {
+    eyebrow: '४०४ · पृष्ठ आढळले नाही',
+    title: 'आपण शोधत असलेले पृष्ठ उपलब्ध नाही.',
+    description:
+      'आपण उघडलेला दुवा बदललेला असू शकतो किंवा शिरसाठ अँड असोसिएट्सच्या प्रकाशित पृष्ठांमध्ये अस्तित्वात नाही.',
+    homeLabel: 'मुख्यपृष्ठावर जा',
+    practiceLabel: 'विधी कार्यक्षेत्रे पहा',
+    contactLabel: 'संपर्क पृष्ठ',
+  },
+};
+
 export function NotFoundView() {
   const pathname = usePathname() || '/';
   const firstSegment = pathname.split('/').filter(Boolean)[0] ?? '';
   const locale: Locale = isValidLocale(firstSegment) ? firstSegment : DEFAULT_LOCALE;
-  const content = getContent(locale);
-  const { notFound: copy } = content;
+  const copy = NOT_FOUND_COPY[locale];
 
   return (
     <Section surface="ivory" spacing="hero">
