@@ -5,6 +5,12 @@ import {
   buildTopicalAuthorityClusters,
   evaluateAllExpansionCandidates,
 } from '@/lib/seo/coverage-expansion';
+import {
+  evaluatePdfTemplateCompliance,
+  evaluateResearchClustersForExpansion,
+  inspectImportedWorkbook,
+  reconcileWorkbookLocations,
+} from '@/lib/seo/research-import';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,6 +18,11 @@ export default async function AdminSeoQueriesPage() {
   const catalog = querySeedCatalogWithFilters({ limit: 150 });
   const clusters = buildTopicalAuthorityClusters();
   const candidateEvaluations = evaluateAllExpansionCandidates();
+  const workbookAudit = inspectImportedWorkbook();
+  const reconciledLocations = reconcileWorkbookLocations();
+  const researchClusters = evaluateResearchClustersForExpansion();
+  const pdfAudit = evaluatePdfTemplateCompliance();
+  const talukaMismatches = reconciledLocations.filter((l) => l.talukaMismatch);
   const cannibalizationGsc = detectCannibalizationGroups({
     providerCode: 'google_search_console',
     observations: [],
@@ -131,6 +142,60 @@ export default async function AdminSeoQueriesPage() {
                   <td className="px-3 py-2 text-[#6F6A62]">
                     {(candidate.maxContentSemanticOverlap * 100).toFixed(0)}%
                   </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="rounded-lg border border-[#171717]/12 bg-white p-5">
+        <h2 className="font-serif text-xl font-medium text-[#171717]">
+          Search Research Workbook Import &amp; 55-to-39 Geographic Reconciliation
+        </h2>
+        <p className="mt-1 text-xs text-[#6F6A62]">
+          Imported {workbookAudit.sheetCounts.keywords} keywords,{' '}
+          {workbookAudit.sheetCounts.locations} locations ({workbookAudit.locationsMissingLocalCourtCount}{' '}
+          missing Local Court, {workbookAudit.locationsWithVerifyTagCount} marked verify),{' '}
+          {workbookAudit.sheetCounts.pageCombos} doorway combinations (100% blocked), and{' '}
+          {pdfAudit.length} PDF template controls ({pdfAudit.filter((p) => p.verdict === 'REJECTED').length}{' '}
+          rejected). Single verified office stays Pimpalner, Tal. Sakri, Dist. Dhule 424306.
+          {talukaMismatches.length > 0
+            ? ` Taluka mismatch flagged: ${talukaMismatches.map((t) => t.cityOrArea).join(', ')}.`
+            : ''}
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full border-collapse text-left text-xs">
+            <thead className="border-b border-[#171717]/12 bg-[#F2EADF]/60 text-[11px] uppercase tracking-wider text-[#6F6A62]">
+              <tr>
+                <th className="px-3 py-2 font-semibold">Priority / Cluster</th>
+                <th className="px-3 py-2 font-semibold">Queries</th>
+                <th className="px-3 py-2 font-semibold">Decision</th>
+                <th className="px-3 py-2 font-semibold">Release Gate</th>
+                <th className="px-3 py-2 font-semibold">Target / Draft Path</th>
+                <th className="px-3 py-2 font-semibold">Compliance</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#171717]/8">
+              {researchClusters.map((c) => (
+                <tr key={c.clusterId}>
+                  <td className="px-3 py-2 text-[#171717]">
+                    <div className="font-medium">
+                      #{c.priorityOrder}{' '}
+                      {c.isStage7InitialPriority ? '(Stage 7 Priority) ' : ''}
+                      {c.clusterName}
+                    </div>
+                    <div className="font-mono text-[10px] text-[#6F6A62]">{c.clusterId}</div>
+                  </td>
+                  <td className="px-3 py-2 text-[#6F6A62]">{c.keywordCount}</td>
+                  <td className="px-3 py-2 font-semibold text-[#171717]">{c.decision}</td>
+                  <td className="px-3 py-2 font-mono text-[10px] text-[#6F6A62]">
+                    {c.releaseStatus}
+                  </td>
+                  <td className="px-3 py-2 font-mono text-[10px] text-[#171717]">
+                    {c.proposedDraftPathEn ?? c.targetCanonicalUrls[0] ?? 'BLOCKED'}
+                  </td>
+                  <td className="px-3 py-2 text-[#6F6A62]">{c.complianceApprovalStatus}</td>
                 </tr>
               ))}
             </tbody>
