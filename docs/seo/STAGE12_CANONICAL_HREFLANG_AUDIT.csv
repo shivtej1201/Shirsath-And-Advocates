@@ -1,0 +1,743 @@
+canonicalPath,locale,pageType,fullCanonicalUrl,pairedLocalePath,reciprocalPairExists,trailingSlashValid,xDefaultPath,noindexGuard
+/,en,Core,http://localhost:3000,/mr,true,true,/,false
+/about,en,Core,http://localhost:3000/about,/mr/about,true,true,/about,false
+/advocates,en,Team Hub,http://localhost:3000/advocates,/mr/advocates,true,true,/advocates,false
+/practice,en,Practice Hub,http://localhost:3000/practice,/mr/practice,true,true,/practice,false
+/office,en,Core,http://localhost:3000/office,/mr/office,true,true,/office,false
+/contact,en,Core,http://localhost:3000/contact,/mr/contact,true,true,/contact,false
+/declaration,en,Legal / Utility,http://localhost:3000/declaration,/mr/declaration,true,true,/declaration,false
+/advocates/chandan-d-shirsath,en,Advocate Profile,http://localhost:3000/advocates/chandan-d-shirsath,/mr/advocates/chandan-d-shirsath,true,true,/advocates/chandan-d-shirsath,false
+/advocates/himanshu-sonawane,en,Advocate Profile,http://localhost:3000/advocates/himanshu-sonawane,/mr/advocates/himanshu-sonawane,true,true,/advocates/himanshu-sonawane,false
+/advocates/yugandhara-gadage,en,Advocate Profile,http://localhost:3000/advocates/yugandhara-gadage,/mr/advocates/yugandhara-gadage,true,true,/advocates/yugandhara-gadage,false
+/practice/criminal-law,en,Practice Detail,http://localhost:3000/practice/criminal-law,/mr/practice/criminal-law,true,true,/practice/criminal-law,false
+/practice/civil-law,en,Practice Detail,http://localhost:3000/practice/civil-law,/mr/practice/civil-law,true,true,/practice/civil-law,false
+/practice/property-law,en,Practice Detail,http://localhost:3000/practice/property-law,/mr/practice/property-law,true,true,/practice/property-law,false
+/practice/family-law,en,Practice Detail,http://localhost:3000/practice/family-law,/mr/practice/family-law,true,true,/practice/family-law,false
+/practice/high-court-matters,en,Practice Detail,http://localhost:3000/practice/high-court-matters,/mr/practice/high-court-matters,true,true,/practice/high-court-matters,false
+/practice/banking-finance,en,Practice Detail,http://localhost:3000/practice/banking-finance,/mr/practice/banking-finance,true,true,/practice/banking-finance,false
+/practice/legal-drafting,en,Practice Detail,http://localhost:3000/practice/legal-drafting,/mr/practice/legal-drafting,true,true,/practice/legal-drafting,false
+/practice/legal-consultation,en,Practice Detail,http://localhost:3000/practice/legal-consultation,/mr/practice/legal-consultation,true,true,/practice/legal-consultation,false
+/areas,en,Geographic Hub,http://localhost:3000/areas,/mr/areas,true,true,/areas,false
+/areas-served/dhule,en,District Page,http://localhost:3000/areas-served/dhule,/mr/areas-served/dhule,true,true,/areas-served/dhule,false
+/areas-served/nashik,en,District Page,http://localhost:3000/areas-served/nashik,/mr/areas-served/nashik,true,true,/areas-served/nashik,false
+/areas-served/pune,en,District Page,http://localhost:3000/areas-served/pune,/mr/areas-served/pune,true,true,/areas-served/pune,false
+/areas-served/nandurbar,en,District Page,http://localhost:3000/areas-served/nandurbar,/mr/areas-served/nandurbar,true,true,/areas-served/nandurbar,false
+/areas-served/dhule/dhule,en,Location Page,http://localhost:3000/areas-served/dhule/dhule,/mr/areas-served/dhule/dhule,true,true,/areas-served/dhule/dhule,false
+/areas-served/dhule/sakri,en,Location Page,http://localhost:3000/areas-served/dhule/sakri,/mr/areas-served/dhule/sakri,true,true,/areas-served/dhule/sakri,false
+/areas-served/dhule/shirpur,en,Location Page,http://localhost:3000/areas-served/dhule/shirpur,/mr/areas-served/dhule/shirpur,true,true,/areas-served/dhule/shirpur,false
+/areas-served/dhule/shindkheda,en,Location Page,http://localhost:3000/areas-served/dhule/shindkheda,/mr/areas-served/dhule/shindkheda,true,true,/areas-served/dhule/shindkheda,false
+/areas-served/nashik/nashik,en,Location Page,http://localhost:3000/areas-served/nashik/nashik,/mr/areas-served/nashik/nashik,true,true,/areas-served/nashik/nashik,false
+/areas-served/nashik/malegaon,en,Location Page,http://localhost:3000/areas-served/nashik/malegaon,/mr/areas-served/nashik/malegaon,true,true,/areas-served/nashik/malegaon,false
+/areas-served/nashik/sinnar,en,Location Page,http://localhost:3000/areas-served/nashik/sinnar,/mr/areas-served/nashik/sinnar,true,true,/areas-served/nashik/sinnar,false
+/areas-served/nashik/niphad,en,Location Page,http://localhost:3000/areas-served/nashik/niphad,/mr/areas-served/nashik/niphad,true,true,/areas-served/nashik/niphad,false
+/areas-served/nashik/yeola,en,Location Page,http://localhost:3000/areas-served/nashik/yeola,/mr/areas-served/nashik/yeola,true,true,/areas-served/nashik/yeola,false
+/areas-served/nashik/nandgaon,en,Location Page,http://localhost:3000/areas-served/nashik/nandgaon,/mr/areas-served/nashik/nandgaon,true,true,/areas-served/nashik/nandgaon,false
+/areas-served/nashik/chandwad,en,Location Page,http://localhost:3000/areas-served/nashik/chandwad,/mr/areas-served/nashik/chandwad,true,true,/areas-served/nashik/chandwad,false
+/areas-served/nashik/deola,en,Location Page,http://localhost:3000/areas-served/nashik/deola,/mr/areas-served/nashik/deola,true,true,/areas-served/nashik/deola,false
+/areas-served/nashik/baglan,en,Location Page,http://localhost:3000/areas-served/nashik/baglan,/mr/areas-served/nashik/baglan,true,true,/areas-served/nashik/baglan,false
+/areas-served/nashik/kalwan,en,Location Page,http://localhost:3000/areas-served/nashik/kalwan,/mr/areas-served/nashik/kalwan,true,true,/areas-served/nashik/kalwan,false
+/areas-served/nashik/dindori,en,Location Page,http://localhost:3000/areas-served/nashik/dindori,/mr/areas-served/nashik/dindori,true,true,/areas-served/nashik/dindori,false
+/areas-served/nashik/peth,en,Location Page,http://localhost:3000/areas-served/nashik/peth,/mr/areas-served/nashik/peth,true,true,/areas-served/nashik/peth,false
+/areas-served/nashik/surgana,en,Location Page,http://localhost:3000/areas-served/nashik/surgana,/mr/areas-served/nashik/surgana,true,true,/areas-served/nashik/surgana,false
+/areas-served/nashik/igatpuri,en,Location Page,http://localhost:3000/areas-served/nashik/igatpuri,/mr/areas-served/nashik/igatpuri,true,true,/areas-served/nashik/igatpuri,false
+/areas-served/nashik/trimbakeshwar,en,Location Page,http://localhost:3000/areas-served/nashik/trimbakeshwar,/mr/areas-served/nashik/trimbakeshwar,true,true,/areas-served/nashik/trimbakeshwar,false
+/areas-served/pune/pune,en,Location Page,http://localhost:3000/areas-served/pune/pune,/mr/areas-served/pune/pune,true,true,/areas-served/pune/pune,false
+/areas-served/pune/haveli,en,Location Page,http://localhost:3000/areas-served/pune/haveli,/mr/areas-served/pune/haveli,true,true,/areas-served/pune/haveli,false
+/areas-served/pune/maval,en,Location Page,http://localhost:3000/areas-served/pune/maval,/mr/areas-served/pune/maval,true,true,/areas-served/pune/maval,false
+/areas-served/pune/mulshi,en,Location Page,http://localhost:3000/areas-served/pune/mulshi,/mr/areas-served/pune/mulshi,true,true,/areas-served/pune/mulshi,false
+/areas-served/pune/shirur,en,Location Page,http://localhost:3000/areas-served/pune/shirur,/mr/areas-served/pune/shirur,true,true,/areas-served/pune/shirur,false
+/areas-served/pune/baramati,en,Location Page,http://localhost:3000/areas-served/pune/baramati,/mr/areas-served/pune/baramati,true,true,/areas-served/pune/baramati,false
+/areas-served/pune/daund,en,Location Page,http://localhost:3000/areas-served/pune/daund,/mr/areas-served/pune/daund,true,true,/areas-served/pune/daund,false
+/areas-served/pune/indapur,en,Location Page,http://localhost:3000/areas-served/pune/indapur,/mr/areas-served/pune/indapur,true,true,/areas-served/pune/indapur,false
+/areas-served/pune/bhor,en,Location Page,http://localhost:3000/areas-served/pune/bhor,/mr/areas-served/pune/bhor,true,true,/areas-served/pune/bhor,false
+/areas-served/pune/velhe,en,Location Page,http://localhost:3000/areas-served/pune/velhe,/mr/areas-served/pune/velhe,true,true,/areas-served/pune/velhe,false
+/areas-served/pune/purandar,en,Location Page,http://localhost:3000/areas-served/pune/purandar,/mr/areas-served/pune/purandar,true,true,/areas-served/pune/purandar,false
+/areas-served/pune/khed,en,Location Page,http://localhost:3000/areas-served/pune/khed,/mr/areas-served/pune/khed,true,true,/areas-served/pune/khed,false
+/areas-served/pune/junnar,en,Location Page,http://localhost:3000/areas-served/pune/junnar,/mr/areas-served/pune/junnar,true,true,/areas-served/pune/junnar,false
+/areas-served/pune/ambegaon,en,Location Page,http://localhost:3000/areas-served/pune/ambegaon,/mr/areas-served/pune/ambegaon,true,true,/areas-served/pune/ambegaon,false
+/areas-served/nandurbar/nandurbar,en,Location Page,http://localhost:3000/areas-served/nandurbar/nandurbar,/mr/areas-served/nandurbar/nandurbar,true,true,/areas-served/nandurbar/nandurbar,false
+/areas-served/nandurbar/shahada,en,Location Page,http://localhost:3000/areas-served/nandurbar/shahada,/mr/areas-served/nandurbar/shahada,true,true,/areas-served/nandurbar/shahada,false
+/areas-served/nandurbar/taloda,en,Location Page,http://localhost:3000/areas-served/nandurbar/taloda,/mr/areas-served/nandurbar/taloda,true,true,/areas-served/nandurbar/taloda,false
+/areas-served/nandurbar/navapur,en,Location Page,http://localhost:3000/areas-served/nandurbar/navapur,/mr/areas-served/nandurbar/navapur,true,true,/areas-served/nandurbar/navapur,false
+/areas-served/nandurbar/akkalkuwa,en,Location Page,http://localhost:3000/areas-served/nandurbar/akkalkuwa,/mr/areas-served/nandurbar/akkalkuwa,true,true,/areas-served/nandurbar/akkalkuwa,false
+/areas-served/nandurbar/akrani,en,Location Page,http://localhost:3000/areas-served/nandurbar/akrani,/mr/areas-served/nandurbar/akrani,true,true,/areas-served/nandurbar/akrani,false
+/criminal-lawyers-in-dhule,en,Practice × District,http://localhost:3000/criminal-lawyers-in-dhule,/mr/criminal-lawyers-in-dhule,true,true,/criminal-lawyers-in-dhule,false
+/civil-lawyers-in-dhule,en,Practice × District,http://localhost:3000/civil-lawyers-in-dhule,/mr/civil-lawyers-in-dhule,true,true,/civil-lawyers-in-dhule,false
+/family-lawyers-in-dhule,en,Practice × District,http://localhost:3000/family-lawyers-in-dhule,/mr/family-lawyers-in-dhule,true,true,/family-lawyers-in-dhule,false
+/property-lawyers-in-dhule,en,Practice × District,http://localhost:3000/property-lawyers-in-dhule,/mr/property-lawyers-in-dhule,true,true,/property-lawyers-in-dhule,false
+/criminal-lawyers-in-pune,en,Practice × District,http://localhost:3000/criminal-lawyers-in-pune,/mr/criminal-lawyers-in-pune,true,true,/criminal-lawyers-in-pune,false
+/civil-lawyers-in-pune,en,Practice × District,http://localhost:3000/civil-lawyers-in-pune,/mr/civil-lawyers-in-pune,true,true,/civil-lawyers-in-pune,false
+/family-lawyers-in-pune,en,Practice × District,http://localhost:3000/family-lawyers-in-pune,/mr/family-lawyers-in-pune,true,true,/family-lawyers-in-pune,false
+/property-lawyers-in-pune,en,Practice × District,http://localhost:3000/property-lawyers-in-pune,/mr/property-lawyers-in-pune,true,true,/property-lawyers-in-pune,false
+/criminal-lawyers-in-nashik,en,Practice × District,http://localhost:3000/criminal-lawyers-in-nashik,/mr/criminal-lawyers-in-nashik,true,true,/criminal-lawyers-in-nashik,false
+/civil-lawyers-in-nashik,en,Practice × District,http://localhost:3000/civil-lawyers-in-nashik,/mr/civil-lawyers-in-nashik,true,true,/civil-lawyers-in-nashik,false
+/family-lawyers-in-nashik,en,Practice × District,http://localhost:3000/family-lawyers-in-nashik,/mr/family-lawyers-in-nashik,true,true,/family-lawyers-in-nashik,false
+/property-lawyers-in-nashik,en,Practice × District,http://localhost:3000/property-lawyers-in-nashik,/mr/property-lawyers-in-nashik,true,true,/property-lawyers-in-nashik,false
+/criminal-lawyers-in-nandurbar,en,Practice × District,http://localhost:3000/criminal-lawyers-in-nandurbar,/mr/criminal-lawyers-in-nandurbar,true,true,/criminal-lawyers-in-nandurbar,false
+/civil-lawyers-in-nandurbar,en,Practice × District,http://localhost:3000/civil-lawyers-in-nandurbar,/mr/civil-lawyers-in-nandurbar,true,true,/civil-lawyers-in-nandurbar,false
+/family-lawyers-in-nandurbar,en,Practice × District,http://localhost:3000/family-lawyers-in-nandurbar,/mr/family-lawyers-in-nandurbar,true,true,/family-lawyers-in-nandurbar,false
+/property-lawyers-in-nandurbar,en,Practice × District,http://localhost:3000/property-lawyers-in-nandurbar,/mr/property-lawyers-in-nandurbar,true,true,/property-lawyers-in-nandurbar,false
+/practice/criminal-law/dhule,en,Service × Location,http://localhost:3000/practice/criminal-law/dhule,/mr/practice/criminal-law/dhule,true,true,/practice/criminal-law/dhule,false
+/practice/criminal-law/sakri,en,Service × Location,http://localhost:3000/practice/criminal-law/sakri,/mr/practice/criminal-law/sakri,true,true,/practice/criminal-law/sakri,false
+/practice/criminal-law/shirpur,en,Service × Location,http://localhost:3000/practice/criminal-law/shirpur,/mr/practice/criminal-law/shirpur,true,true,/practice/criminal-law/shirpur,false
+/practice/criminal-law/shindkheda,en,Service × Location,http://localhost:3000/practice/criminal-law/shindkheda,/mr/practice/criminal-law/shindkheda,true,true,/practice/criminal-law/shindkheda,false
+/practice/criminal-law/nashik,en,Service × Location,http://localhost:3000/practice/criminal-law/nashik,/mr/practice/criminal-law/nashik,true,true,/practice/criminal-law/nashik,false
+/practice/criminal-law/malegaon,en,Service × Location,http://localhost:3000/practice/criminal-law/malegaon,/mr/practice/criminal-law/malegaon,true,true,/practice/criminal-law/malegaon,false
+/practice/criminal-law/sinnar,en,Service × Location,http://localhost:3000/practice/criminal-law/sinnar,/mr/practice/criminal-law/sinnar,true,true,/practice/criminal-law/sinnar,false
+/practice/criminal-law/niphad,en,Service × Location,http://localhost:3000/practice/criminal-law/niphad,/mr/practice/criminal-law/niphad,true,true,/practice/criminal-law/niphad,false
+/practice/criminal-law/yeola,en,Service × Location,http://localhost:3000/practice/criminal-law/yeola,/mr/practice/criminal-law/yeola,true,true,/practice/criminal-law/yeola,false
+/practice/criminal-law/nandgaon,en,Service × Location,http://localhost:3000/practice/criminal-law/nandgaon,/mr/practice/criminal-law/nandgaon,true,true,/practice/criminal-law/nandgaon,false
+/practice/criminal-law/chandwad,en,Service × Location,http://localhost:3000/practice/criminal-law/chandwad,/mr/practice/criminal-law/chandwad,true,true,/practice/criminal-law/chandwad,false
+/practice/criminal-law/deola,en,Service × Location,http://localhost:3000/practice/criminal-law/deola,/mr/practice/criminal-law/deola,true,true,/practice/criminal-law/deola,false
+/practice/criminal-law/baglan,en,Service × Location,http://localhost:3000/practice/criminal-law/baglan,/mr/practice/criminal-law/baglan,true,true,/practice/criminal-law/baglan,false
+/practice/criminal-law/kalwan,en,Service × Location,http://localhost:3000/practice/criminal-law/kalwan,/mr/practice/criminal-law/kalwan,true,true,/practice/criminal-law/kalwan,false
+/practice/criminal-law/dindori,en,Service × Location,http://localhost:3000/practice/criminal-law/dindori,/mr/practice/criminal-law/dindori,true,true,/practice/criminal-law/dindori,false
+/practice/criminal-law/peth,en,Service × Location,http://localhost:3000/practice/criminal-law/peth,/mr/practice/criminal-law/peth,true,true,/practice/criminal-law/peth,false
+/practice/criminal-law/surgana,en,Service × Location,http://localhost:3000/practice/criminal-law/surgana,/mr/practice/criminal-law/surgana,true,true,/practice/criminal-law/surgana,false
+/practice/criminal-law/igatpuri,en,Service × Location,http://localhost:3000/practice/criminal-law/igatpuri,/mr/practice/criminal-law/igatpuri,true,true,/practice/criminal-law/igatpuri,false
+/practice/criminal-law/trimbakeshwar,en,Service × Location,http://localhost:3000/practice/criminal-law/trimbakeshwar,/mr/practice/criminal-law/trimbakeshwar,true,true,/practice/criminal-law/trimbakeshwar,false
+/practice/criminal-law/pune,en,Service × Location,http://localhost:3000/practice/criminal-law/pune,/mr/practice/criminal-law/pune,true,true,/practice/criminal-law/pune,false
+/practice/criminal-law/haveli,en,Service × Location,http://localhost:3000/practice/criminal-law/haveli,/mr/practice/criminal-law/haveli,true,true,/practice/criminal-law/haveli,false
+/practice/criminal-law/maval,en,Service × Location,http://localhost:3000/practice/criminal-law/maval,/mr/practice/criminal-law/maval,true,true,/practice/criminal-law/maval,false
+/practice/criminal-law/mulshi,en,Service × Location,http://localhost:3000/practice/criminal-law/mulshi,/mr/practice/criminal-law/mulshi,true,true,/practice/criminal-law/mulshi,false
+/practice/criminal-law/shirur,en,Service × Location,http://localhost:3000/practice/criminal-law/shirur,/mr/practice/criminal-law/shirur,true,true,/practice/criminal-law/shirur,false
+/practice/criminal-law/baramati,en,Service × Location,http://localhost:3000/practice/criminal-law/baramati,/mr/practice/criminal-law/baramati,true,true,/practice/criminal-law/baramati,false
+/practice/criminal-law/daund,en,Service × Location,http://localhost:3000/practice/criminal-law/daund,/mr/practice/criminal-law/daund,true,true,/practice/criminal-law/daund,false
+/practice/criminal-law/indapur,en,Service × Location,http://localhost:3000/practice/criminal-law/indapur,/mr/practice/criminal-law/indapur,true,true,/practice/criminal-law/indapur,false
+/practice/criminal-law/bhor,en,Service × Location,http://localhost:3000/practice/criminal-law/bhor,/mr/practice/criminal-law/bhor,true,true,/practice/criminal-law/bhor,false
+/practice/criminal-law/velhe,en,Service × Location,http://localhost:3000/practice/criminal-law/velhe,/mr/practice/criminal-law/velhe,true,true,/practice/criminal-law/velhe,false
+/practice/criminal-law/purandar,en,Service × Location,http://localhost:3000/practice/criminal-law/purandar,/mr/practice/criminal-law/purandar,true,true,/practice/criminal-law/purandar,false
+/practice/criminal-law/khed,en,Service × Location,http://localhost:3000/practice/criminal-law/khed,/mr/practice/criminal-law/khed,true,true,/practice/criminal-law/khed,false
+/practice/criminal-law/junnar,en,Service × Location,http://localhost:3000/practice/criminal-law/junnar,/mr/practice/criminal-law/junnar,true,true,/practice/criminal-law/junnar,false
+/practice/criminal-law/ambegaon,en,Service × Location,http://localhost:3000/practice/criminal-law/ambegaon,/mr/practice/criminal-law/ambegaon,true,true,/practice/criminal-law/ambegaon,false
+/practice/criminal-law/nandurbar,en,Service × Location,http://localhost:3000/practice/criminal-law/nandurbar,/mr/practice/criminal-law/nandurbar,true,true,/practice/criminal-law/nandurbar,false
+/practice/criminal-law/shahada,en,Service × Location,http://localhost:3000/practice/criminal-law/shahada,/mr/practice/criminal-law/shahada,true,true,/practice/criminal-law/shahada,false
+/practice/criminal-law/taloda,en,Service × Location,http://localhost:3000/practice/criminal-law/taloda,/mr/practice/criminal-law/taloda,true,true,/practice/criminal-law/taloda,false
+/practice/criminal-law/navapur,en,Service × Location,http://localhost:3000/practice/criminal-law/navapur,/mr/practice/criminal-law/navapur,true,true,/practice/criminal-law/navapur,false
+/practice/criminal-law/akkalkuwa,en,Service × Location,http://localhost:3000/practice/criminal-law/akkalkuwa,/mr/practice/criminal-law/akkalkuwa,true,true,/practice/criminal-law/akkalkuwa,false
+/practice/criminal-law/akrani,en,Service × Location,http://localhost:3000/practice/criminal-law/akrani,/mr/practice/criminal-law/akrani,true,true,/practice/criminal-law/akrani,false
+/practice/civil-law/dhule,en,Service × Location,http://localhost:3000/practice/civil-law/dhule,/mr/practice/civil-law/dhule,true,true,/practice/civil-law/dhule,false
+/practice/civil-law/sakri,en,Service × Location,http://localhost:3000/practice/civil-law/sakri,/mr/practice/civil-law/sakri,true,true,/practice/civil-law/sakri,false
+/practice/civil-law/shirpur,en,Service × Location,http://localhost:3000/practice/civil-law/shirpur,/mr/practice/civil-law/shirpur,true,true,/practice/civil-law/shirpur,false
+/practice/civil-law/shindkheda,en,Service × Location,http://localhost:3000/practice/civil-law/shindkheda,/mr/practice/civil-law/shindkheda,true,true,/practice/civil-law/shindkheda,false
+/practice/civil-law/nashik,en,Service × Location,http://localhost:3000/practice/civil-law/nashik,/mr/practice/civil-law/nashik,true,true,/practice/civil-law/nashik,false
+/practice/civil-law/malegaon,en,Service × Location,http://localhost:3000/practice/civil-law/malegaon,/mr/practice/civil-law/malegaon,true,true,/practice/civil-law/malegaon,false
+/practice/civil-law/sinnar,en,Service × Location,http://localhost:3000/practice/civil-law/sinnar,/mr/practice/civil-law/sinnar,true,true,/practice/civil-law/sinnar,false
+/practice/civil-law/niphad,en,Service × Location,http://localhost:3000/practice/civil-law/niphad,/mr/practice/civil-law/niphad,true,true,/practice/civil-law/niphad,false
+/practice/civil-law/yeola,en,Service × Location,http://localhost:3000/practice/civil-law/yeola,/mr/practice/civil-law/yeola,true,true,/practice/civil-law/yeola,false
+/practice/civil-law/nandgaon,en,Service × Location,http://localhost:3000/practice/civil-law/nandgaon,/mr/practice/civil-law/nandgaon,true,true,/practice/civil-law/nandgaon,false
+/practice/civil-law/chandwad,en,Service × Location,http://localhost:3000/practice/civil-law/chandwad,/mr/practice/civil-law/chandwad,true,true,/practice/civil-law/chandwad,false
+/practice/civil-law/deola,en,Service × Location,http://localhost:3000/practice/civil-law/deola,/mr/practice/civil-law/deola,true,true,/practice/civil-law/deola,false
+/practice/civil-law/baglan,en,Service × Location,http://localhost:3000/practice/civil-law/baglan,/mr/practice/civil-law/baglan,true,true,/practice/civil-law/baglan,false
+/practice/civil-law/kalwan,en,Service × Location,http://localhost:3000/practice/civil-law/kalwan,/mr/practice/civil-law/kalwan,true,true,/practice/civil-law/kalwan,false
+/practice/civil-law/dindori,en,Service × Location,http://localhost:3000/practice/civil-law/dindori,/mr/practice/civil-law/dindori,true,true,/practice/civil-law/dindori,false
+/practice/civil-law/peth,en,Service × Location,http://localhost:3000/practice/civil-law/peth,/mr/practice/civil-law/peth,true,true,/practice/civil-law/peth,false
+/practice/civil-law/surgana,en,Service × Location,http://localhost:3000/practice/civil-law/surgana,/mr/practice/civil-law/surgana,true,true,/practice/civil-law/surgana,false
+/practice/civil-law/igatpuri,en,Service × Location,http://localhost:3000/practice/civil-law/igatpuri,/mr/practice/civil-law/igatpuri,true,true,/practice/civil-law/igatpuri,false
+/practice/civil-law/trimbakeshwar,en,Service × Location,http://localhost:3000/practice/civil-law/trimbakeshwar,/mr/practice/civil-law/trimbakeshwar,true,true,/practice/civil-law/trimbakeshwar,false
+/practice/civil-law/pune,en,Service × Location,http://localhost:3000/practice/civil-law/pune,/mr/practice/civil-law/pune,true,true,/practice/civil-law/pune,false
+/practice/civil-law/haveli,en,Service × Location,http://localhost:3000/practice/civil-law/haveli,/mr/practice/civil-law/haveli,true,true,/practice/civil-law/haveli,false
+/practice/civil-law/maval,en,Service × Location,http://localhost:3000/practice/civil-law/maval,/mr/practice/civil-law/maval,true,true,/practice/civil-law/maval,false
+/practice/civil-law/mulshi,en,Service × Location,http://localhost:3000/practice/civil-law/mulshi,/mr/practice/civil-law/mulshi,true,true,/practice/civil-law/mulshi,false
+/practice/civil-law/shirur,en,Service × Location,http://localhost:3000/practice/civil-law/shirur,/mr/practice/civil-law/shirur,true,true,/practice/civil-law/shirur,false
+/practice/civil-law/baramati,en,Service × Location,http://localhost:3000/practice/civil-law/baramati,/mr/practice/civil-law/baramati,true,true,/practice/civil-law/baramati,false
+/practice/civil-law/daund,en,Service × Location,http://localhost:3000/practice/civil-law/daund,/mr/practice/civil-law/daund,true,true,/practice/civil-law/daund,false
+/practice/civil-law/indapur,en,Service × Location,http://localhost:3000/practice/civil-law/indapur,/mr/practice/civil-law/indapur,true,true,/practice/civil-law/indapur,false
+/practice/civil-law/bhor,en,Service × Location,http://localhost:3000/practice/civil-law/bhor,/mr/practice/civil-law/bhor,true,true,/practice/civil-law/bhor,false
+/practice/civil-law/velhe,en,Service × Location,http://localhost:3000/practice/civil-law/velhe,/mr/practice/civil-law/velhe,true,true,/practice/civil-law/velhe,false
+/practice/civil-law/purandar,en,Service × Location,http://localhost:3000/practice/civil-law/purandar,/mr/practice/civil-law/purandar,true,true,/practice/civil-law/purandar,false
+/practice/civil-law/khed,en,Service × Location,http://localhost:3000/practice/civil-law/khed,/mr/practice/civil-law/khed,true,true,/practice/civil-law/khed,false
+/practice/civil-law/junnar,en,Service × Location,http://localhost:3000/practice/civil-law/junnar,/mr/practice/civil-law/junnar,true,true,/practice/civil-law/junnar,false
+/practice/civil-law/ambegaon,en,Service × Location,http://localhost:3000/practice/civil-law/ambegaon,/mr/practice/civil-law/ambegaon,true,true,/practice/civil-law/ambegaon,false
+/practice/civil-law/nandurbar,en,Service × Location,http://localhost:3000/practice/civil-law/nandurbar,/mr/practice/civil-law/nandurbar,true,true,/practice/civil-law/nandurbar,false
+/practice/civil-law/shahada,en,Service × Location,http://localhost:3000/practice/civil-law/shahada,/mr/practice/civil-law/shahada,true,true,/practice/civil-law/shahada,false
+/practice/civil-law/taloda,en,Service × Location,http://localhost:3000/practice/civil-law/taloda,/mr/practice/civil-law/taloda,true,true,/practice/civil-law/taloda,false
+/practice/civil-law/navapur,en,Service × Location,http://localhost:3000/practice/civil-law/navapur,/mr/practice/civil-law/navapur,true,true,/practice/civil-law/navapur,false
+/practice/civil-law/akkalkuwa,en,Service × Location,http://localhost:3000/practice/civil-law/akkalkuwa,/mr/practice/civil-law/akkalkuwa,true,true,/practice/civil-law/akkalkuwa,false
+/practice/civil-law/akrani,en,Service × Location,http://localhost:3000/practice/civil-law/akrani,/mr/practice/civil-law/akrani,true,true,/practice/civil-law/akrani,false
+/practice/property-law/dhule,en,Service × Location,http://localhost:3000/practice/property-law/dhule,/mr/practice/property-law/dhule,true,true,/practice/property-law/dhule,false
+/practice/property-law/sakri,en,Service × Location,http://localhost:3000/practice/property-law/sakri,/mr/practice/property-law/sakri,true,true,/practice/property-law/sakri,false
+/practice/property-law/shirpur,en,Service × Location,http://localhost:3000/practice/property-law/shirpur,/mr/practice/property-law/shirpur,true,true,/practice/property-law/shirpur,false
+/practice/property-law/shindkheda,en,Service × Location,http://localhost:3000/practice/property-law/shindkheda,/mr/practice/property-law/shindkheda,true,true,/practice/property-law/shindkheda,false
+/practice/property-law/nashik,en,Service × Location,http://localhost:3000/practice/property-law/nashik,/mr/practice/property-law/nashik,true,true,/practice/property-law/nashik,false
+/practice/property-law/malegaon,en,Service × Location,http://localhost:3000/practice/property-law/malegaon,/mr/practice/property-law/malegaon,true,true,/practice/property-law/malegaon,false
+/practice/property-law/sinnar,en,Service × Location,http://localhost:3000/practice/property-law/sinnar,/mr/practice/property-law/sinnar,true,true,/practice/property-law/sinnar,false
+/practice/property-law/niphad,en,Service × Location,http://localhost:3000/practice/property-law/niphad,/mr/practice/property-law/niphad,true,true,/practice/property-law/niphad,false
+/practice/property-law/yeola,en,Service × Location,http://localhost:3000/practice/property-law/yeola,/mr/practice/property-law/yeola,true,true,/practice/property-law/yeola,false
+/practice/property-law/nandgaon,en,Service × Location,http://localhost:3000/practice/property-law/nandgaon,/mr/practice/property-law/nandgaon,true,true,/practice/property-law/nandgaon,false
+/practice/property-law/chandwad,en,Service × Location,http://localhost:3000/practice/property-law/chandwad,/mr/practice/property-law/chandwad,true,true,/practice/property-law/chandwad,false
+/practice/property-law/deola,en,Service × Location,http://localhost:3000/practice/property-law/deola,/mr/practice/property-law/deola,true,true,/practice/property-law/deola,false
+/practice/property-law/baglan,en,Service × Location,http://localhost:3000/practice/property-law/baglan,/mr/practice/property-law/baglan,true,true,/practice/property-law/baglan,false
+/practice/property-law/kalwan,en,Service × Location,http://localhost:3000/practice/property-law/kalwan,/mr/practice/property-law/kalwan,true,true,/practice/property-law/kalwan,false
+/practice/property-law/dindori,en,Service × Location,http://localhost:3000/practice/property-law/dindori,/mr/practice/property-law/dindori,true,true,/practice/property-law/dindori,false
+/practice/property-law/peth,en,Service × Location,http://localhost:3000/practice/property-law/peth,/mr/practice/property-law/peth,true,true,/practice/property-law/peth,false
+/practice/property-law/surgana,en,Service × Location,http://localhost:3000/practice/property-law/surgana,/mr/practice/property-law/surgana,true,true,/practice/property-law/surgana,false
+/practice/property-law/igatpuri,en,Service × Location,http://localhost:3000/practice/property-law/igatpuri,/mr/practice/property-law/igatpuri,true,true,/practice/property-law/igatpuri,false
+/practice/property-law/trimbakeshwar,en,Service × Location,http://localhost:3000/practice/property-law/trimbakeshwar,/mr/practice/property-law/trimbakeshwar,true,true,/practice/property-law/trimbakeshwar,false
+/practice/property-law/pune,en,Service × Location,http://localhost:3000/practice/property-law/pune,/mr/practice/property-law/pune,true,true,/practice/property-law/pune,false
+/practice/property-law/haveli,en,Service × Location,http://localhost:3000/practice/property-law/haveli,/mr/practice/property-law/haveli,true,true,/practice/property-law/haveli,false
+/practice/property-law/maval,en,Service × Location,http://localhost:3000/practice/property-law/maval,/mr/practice/property-law/maval,true,true,/practice/property-law/maval,false
+/practice/property-law/mulshi,en,Service × Location,http://localhost:3000/practice/property-law/mulshi,/mr/practice/property-law/mulshi,true,true,/practice/property-law/mulshi,false
+/practice/property-law/shirur,en,Service × Location,http://localhost:3000/practice/property-law/shirur,/mr/practice/property-law/shirur,true,true,/practice/property-law/shirur,false
+/practice/property-law/baramati,en,Service × Location,http://localhost:3000/practice/property-law/baramati,/mr/practice/property-law/baramati,true,true,/practice/property-law/baramati,false
+/practice/property-law/daund,en,Service × Location,http://localhost:3000/practice/property-law/daund,/mr/practice/property-law/daund,true,true,/practice/property-law/daund,false
+/practice/property-law/indapur,en,Service × Location,http://localhost:3000/practice/property-law/indapur,/mr/practice/property-law/indapur,true,true,/practice/property-law/indapur,false
+/practice/property-law/bhor,en,Service × Location,http://localhost:3000/practice/property-law/bhor,/mr/practice/property-law/bhor,true,true,/practice/property-law/bhor,false
+/practice/property-law/velhe,en,Service × Location,http://localhost:3000/practice/property-law/velhe,/mr/practice/property-law/velhe,true,true,/practice/property-law/velhe,false
+/practice/property-law/purandar,en,Service × Location,http://localhost:3000/practice/property-law/purandar,/mr/practice/property-law/purandar,true,true,/practice/property-law/purandar,false
+/practice/property-law/khed,en,Service × Location,http://localhost:3000/practice/property-law/khed,/mr/practice/property-law/khed,true,true,/practice/property-law/khed,false
+/practice/property-law/junnar,en,Service × Location,http://localhost:3000/practice/property-law/junnar,/mr/practice/property-law/junnar,true,true,/practice/property-law/junnar,false
+/practice/property-law/ambegaon,en,Service × Location,http://localhost:3000/practice/property-law/ambegaon,/mr/practice/property-law/ambegaon,true,true,/practice/property-law/ambegaon,false
+/practice/property-law/nandurbar,en,Service × Location,http://localhost:3000/practice/property-law/nandurbar,/mr/practice/property-law/nandurbar,true,true,/practice/property-law/nandurbar,false
+/practice/property-law/shahada,en,Service × Location,http://localhost:3000/practice/property-law/shahada,/mr/practice/property-law/shahada,true,true,/practice/property-law/shahada,false
+/practice/property-law/taloda,en,Service × Location,http://localhost:3000/practice/property-law/taloda,/mr/practice/property-law/taloda,true,true,/practice/property-law/taloda,false
+/practice/property-law/navapur,en,Service × Location,http://localhost:3000/practice/property-law/navapur,/mr/practice/property-law/navapur,true,true,/practice/property-law/navapur,false
+/practice/property-law/akkalkuwa,en,Service × Location,http://localhost:3000/practice/property-law/akkalkuwa,/mr/practice/property-law/akkalkuwa,true,true,/practice/property-law/akkalkuwa,false
+/practice/property-law/akrani,en,Service × Location,http://localhost:3000/practice/property-law/akrani,/mr/practice/property-law/akrani,true,true,/practice/property-law/akrani,false
+/practice/family-law/dhule,en,Service × Location,http://localhost:3000/practice/family-law/dhule,/mr/practice/family-law/dhule,true,true,/practice/family-law/dhule,false
+/practice/family-law/sakri,en,Service × Location,http://localhost:3000/practice/family-law/sakri,/mr/practice/family-law/sakri,true,true,/practice/family-law/sakri,false
+/practice/family-law/shirpur,en,Service × Location,http://localhost:3000/practice/family-law/shirpur,/mr/practice/family-law/shirpur,true,true,/practice/family-law/shirpur,false
+/practice/family-law/shindkheda,en,Service × Location,http://localhost:3000/practice/family-law/shindkheda,/mr/practice/family-law/shindkheda,true,true,/practice/family-law/shindkheda,false
+/practice/family-law/nashik,en,Service × Location,http://localhost:3000/practice/family-law/nashik,/mr/practice/family-law/nashik,true,true,/practice/family-law/nashik,false
+/practice/family-law/malegaon,en,Service × Location,http://localhost:3000/practice/family-law/malegaon,/mr/practice/family-law/malegaon,true,true,/practice/family-law/malegaon,false
+/practice/family-law/sinnar,en,Service × Location,http://localhost:3000/practice/family-law/sinnar,/mr/practice/family-law/sinnar,true,true,/practice/family-law/sinnar,false
+/practice/family-law/niphad,en,Service × Location,http://localhost:3000/practice/family-law/niphad,/mr/practice/family-law/niphad,true,true,/practice/family-law/niphad,false
+/practice/family-law/yeola,en,Service × Location,http://localhost:3000/practice/family-law/yeola,/mr/practice/family-law/yeola,true,true,/practice/family-law/yeola,false
+/practice/family-law/nandgaon,en,Service × Location,http://localhost:3000/practice/family-law/nandgaon,/mr/practice/family-law/nandgaon,true,true,/practice/family-law/nandgaon,false
+/practice/family-law/chandwad,en,Service × Location,http://localhost:3000/practice/family-law/chandwad,/mr/practice/family-law/chandwad,true,true,/practice/family-law/chandwad,false
+/practice/family-law/deola,en,Service × Location,http://localhost:3000/practice/family-law/deola,/mr/practice/family-law/deola,true,true,/practice/family-law/deola,false
+/practice/family-law/baglan,en,Service × Location,http://localhost:3000/practice/family-law/baglan,/mr/practice/family-law/baglan,true,true,/practice/family-law/baglan,false
+/practice/family-law/kalwan,en,Service × Location,http://localhost:3000/practice/family-law/kalwan,/mr/practice/family-law/kalwan,true,true,/practice/family-law/kalwan,false
+/practice/family-law/dindori,en,Service × Location,http://localhost:3000/practice/family-law/dindori,/mr/practice/family-law/dindori,true,true,/practice/family-law/dindori,false
+/practice/family-law/peth,en,Service × Location,http://localhost:3000/practice/family-law/peth,/mr/practice/family-law/peth,true,true,/practice/family-law/peth,false
+/practice/family-law/surgana,en,Service × Location,http://localhost:3000/practice/family-law/surgana,/mr/practice/family-law/surgana,true,true,/practice/family-law/surgana,false
+/practice/family-law/igatpuri,en,Service × Location,http://localhost:3000/practice/family-law/igatpuri,/mr/practice/family-law/igatpuri,true,true,/practice/family-law/igatpuri,false
+/practice/family-law/trimbakeshwar,en,Service × Location,http://localhost:3000/practice/family-law/trimbakeshwar,/mr/practice/family-law/trimbakeshwar,true,true,/practice/family-law/trimbakeshwar,false
+/practice/family-law/pune,en,Service × Location,http://localhost:3000/practice/family-law/pune,/mr/practice/family-law/pune,true,true,/practice/family-law/pune,false
+/practice/family-law/haveli,en,Service × Location,http://localhost:3000/practice/family-law/haveli,/mr/practice/family-law/haveli,true,true,/practice/family-law/haveli,false
+/practice/family-law/maval,en,Service × Location,http://localhost:3000/practice/family-law/maval,/mr/practice/family-law/maval,true,true,/practice/family-law/maval,false
+/practice/family-law/mulshi,en,Service × Location,http://localhost:3000/practice/family-law/mulshi,/mr/practice/family-law/mulshi,true,true,/practice/family-law/mulshi,false
+/practice/family-law/shirur,en,Service × Location,http://localhost:3000/practice/family-law/shirur,/mr/practice/family-law/shirur,true,true,/practice/family-law/shirur,false
+/practice/family-law/baramati,en,Service × Location,http://localhost:3000/practice/family-law/baramati,/mr/practice/family-law/baramati,true,true,/practice/family-law/baramati,false
+/practice/family-law/daund,en,Service × Location,http://localhost:3000/practice/family-law/daund,/mr/practice/family-law/daund,true,true,/practice/family-law/daund,false
+/practice/family-law/indapur,en,Service × Location,http://localhost:3000/practice/family-law/indapur,/mr/practice/family-law/indapur,true,true,/practice/family-law/indapur,false
+/practice/family-law/bhor,en,Service × Location,http://localhost:3000/practice/family-law/bhor,/mr/practice/family-law/bhor,true,true,/practice/family-law/bhor,false
+/practice/family-law/velhe,en,Service × Location,http://localhost:3000/practice/family-law/velhe,/mr/practice/family-law/velhe,true,true,/practice/family-law/velhe,false
+/practice/family-law/purandar,en,Service × Location,http://localhost:3000/practice/family-law/purandar,/mr/practice/family-law/purandar,true,true,/practice/family-law/purandar,false
+/practice/family-law/khed,en,Service × Location,http://localhost:3000/practice/family-law/khed,/mr/practice/family-law/khed,true,true,/practice/family-law/khed,false
+/practice/family-law/junnar,en,Service × Location,http://localhost:3000/practice/family-law/junnar,/mr/practice/family-law/junnar,true,true,/practice/family-law/junnar,false
+/practice/family-law/ambegaon,en,Service × Location,http://localhost:3000/practice/family-law/ambegaon,/mr/practice/family-law/ambegaon,true,true,/practice/family-law/ambegaon,false
+/practice/family-law/nandurbar,en,Service × Location,http://localhost:3000/practice/family-law/nandurbar,/mr/practice/family-law/nandurbar,true,true,/practice/family-law/nandurbar,false
+/practice/family-law/shahada,en,Service × Location,http://localhost:3000/practice/family-law/shahada,/mr/practice/family-law/shahada,true,true,/practice/family-law/shahada,false
+/practice/family-law/taloda,en,Service × Location,http://localhost:3000/practice/family-law/taloda,/mr/practice/family-law/taloda,true,true,/practice/family-law/taloda,false
+/practice/family-law/navapur,en,Service × Location,http://localhost:3000/practice/family-law/navapur,/mr/practice/family-law/navapur,true,true,/practice/family-law/navapur,false
+/practice/family-law/akkalkuwa,en,Service × Location,http://localhost:3000/practice/family-law/akkalkuwa,/mr/practice/family-law/akkalkuwa,true,true,/practice/family-law/akkalkuwa,false
+/practice/family-law/akrani,en,Service × Location,http://localhost:3000/practice/family-law/akrani,/mr/practice/family-law/akrani,true,true,/practice/family-law/akrani,false
+/practice/banking-finance/dhule,en,Service × Location,http://localhost:3000/practice/banking-finance/dhule,/mr/practice/banking-finance/dhule,true,true,/practice/banking-finance/dhule,false
+/practice/banking-finance/sakri,en,Service × Location,http://localhost:3000/practice/banking-finance/sakri,/mr/practice/banking-finance/sakri,true,true,/practice/banking-finance/sakri,false
+/practice/banking-finance/shirpur,en,Service × Location,http://localhost:3000/practice/banking-finance/shirpur,/mr/practice/banking-finance/shirpur,true,true,/practice/banking-finance/shirpur,false
+/practice/banking-finance/shindkheda,en,Service × Location,http://localhost:3000/practice/banking-finance/shindkheda,/mr/practice/banking-finance/shindkheda,true,true,/practice/banking-finance/shindkheda,false
+/practice/banking-finance/nashik,en,Service × Location,http://localhost:3000/practice/banking-finance/nashik,/mr/practice/banking-finance/nashik,true,true,/practice/banking-finance/nashik,false
+/practice/banking-finance/malegaon,en,Service × Location,http://localhost:3000/practice/banking-finance/malegaon,/mr/practice/banking-finance/malegaon,true,true,/practice/banking-finance/malegaon,false
+/practice/banking-finance/sinnar,en,Service × Location,http://localhost:3000/practice/banking-finance/sinnar,/mr/practice/banking-finance/sinnar,true,true,/practice/banking-finance/sinnar,false
+/practice/banking-finance/niphad,en,Service × Location,http://localhost:3000/practice/banking-finance/niphad,/mr/practice/banking-finance/niphad,true,true,/practice/banking-finance/niphad,false
+/practice/banking-finance/yeola,en,Service × Location,http://localhost:3000/practice/banking-finance/yeola,/mr/practice/banking-finance/yeola,true,true,/practice/banking-finance/yeola,false
+/practice/banking-finance/nandgaon,en,Service × Location,http://localhost:3000/practice/banking-finance/nandgaon,/mr/practice/banking-finance/nandgaon,true,true,/practice/banking-finance/nandgaon,false
+/practice/banking-finance/chandwad,en,Service × Location,http://localhost:3000/practice/banking-finance/chandwad,/mr/practice/banking-finance/chandwad,true,true,/practice/banking-finance/chandwad,false
+/practice/banking-finance/deola,en,Service × Location,http://localhost:3000/practice/banking-finance/deola,/mr/practice/banking-finance/deola,true,true,/practice/banking-finance/deola,false
+/practice/banking-finance/baglan,en,Service × Location,http://localhost:3000/practice/banking-finance/baglan,/mr/practice/banking-finance/baglan,true,true,/practice/banking-finance/baglan,false
+/practice/banking-finance/kalwan,en,Service × Location,http://localhost:3000/practice/banking-finance/kalwan,/mr/practice/banking-finance/kalwan,true,true,/practice/banking-finance/kalwan,false
+/practice/banking-finance/dindori,en,Service × Location,http://localhost:3000/practice/banking-finance/dindori,/mr/practice/banking-finance/dindori,true,true,/practice/banking-finance/dindori,false
+/practice/banking-finance/peth,en,Service × Location,http://localhost:3000/practice/banking-finance/peth,/mr/practice/banking-finance/peth,true,true,/practice/banking-finance/peth,false
+/practice/banking-finance/surgana,en,Service × Location,http://localhost:3000/practice/banking-finance/surgana,/mr/practice/banking-finance/surgana,true,true,/practice/banking-finance/surgana,false
+/practice/banking-finance/igatpuri,en,Service × Location,http://localhost:3000/practice/banking-finance/igatpuri,/mr/practice/banking-finance/igatpuri,true,true,/practice/banking-finance/igatpuri,false
+/practice/banking-finance/trimbakeshwar,en,Service × Location,http://localhost:3000/practice/banking-finance/trimbakeshwar,/mr/practice/banking-finance/trimbakeshwar,true,true,/practice/banking-finance/trimbakeshwar,false
+/practice/banking-finance/pune,en,Service × Location,http://localhost:3000/practice/banking-finance/pune,/mr/practice/banking-finance/pune,true,true,/practice/banking-finance/pune,false
+/practice/banking-finance/haveli,en,Service × Location,http://localhost:3000/practice/banking-finance/haveli,/mr/practice/banking-finance/haveli,true,true,/practice/banking-finance/haveli,false
+/practice/banking-finance/maval,en,Service × Location,http://localhost:3000/practice/banking-finance/maval,/mr/practice/banking-finance/maval,true,true,/practice/banking-finance/maval,false
+/practice/banking-finance/mulshi,en,Service × Location,http://localhost:3000/practice/banking-finance/mulshi,/mr/practice/banking-finance/mulshi,true,true,/practice/banking-finance/mulshi,false
+/practice/banking-finance/shirur,en,Service × Location,http://localhost:3000/practice/banking-finance/shirur,/mr/practice/banking-finance/shirur,true,true,/practice/banking-finance/shirur,false
+/practice/banking-finance/baramati,en,Service × Location,http://localhost:3000/practice/banking-finance/baramati,/mr/practice/banking-finance/baramati,true,true,/practice/banking-finance/baramati,false
+/practice/banking-finance/daund,en,Service × Location,http://localhost:3000/practice/banking-finance/daund,/mr/practice/banking-finance/daund,true,true,/practice/banking-finance/daund,false
+/practice/banking-finance/indapur,en,Service × Location,http://localhost:3000/practice/banking-finance/indapur,/mr/practice/banking-finance/indapur,true,true,/practice/banking-finance/indapur,false
+/practice/banking-finance/bhor,en,Service × Location,http://localhost:3000/practice/banking-finance/bhor,/mr/practice/banking-finance/bhor,true,true,/practice/banking-finance/bhor,false
+/practice/banking-finance/velhe,en,Service × Location,http://localhost:3000/practice/banking-finance/velhe,/mr/practice/banking-finance/velhe,true,true,/practice/banking-finance/velhe,false
+/practice/banking-finance/purandar,en,Service × Location,http://localhost:3000/practice/banking-finance/purandar,/mr/practice/banking-finance/purandar,true,true,/practice/banking-finance/purandar,false
+/practice/banking-finance/khed,en,Service × Location,http://localhost:3000/practice/banking-finance/khed,/mr/practice/banking-finance/khed,true,true,/practice/banking-finance/khed,false
+/practice/banking-finance/junnar,en,Service × Location,http://localhost:3000/practice/banking-finance/junnar,/mr/practice/banking-finance/junnar,true,true,/practice/banking-finance/junnar,false
+/practice/banking-finance/ambegaon,en,Service × Location,http://localhost:3000/practice/banking-finance/ambegaon,/mr/practice/banking-finance/ambegaon,true,true,/practice/banking-finance/ambegaon,false
+/practice/banking-finance/nandurbar,en,Service × Location,http://localhost:3000/practice/banking-finance/nandurbar,/mr/practice/banking-finance/nandurbar,true,true,/practice/banking-finance/nandurbar,false
+/practice/banking-finance/shahada,en,Service × Location,http://localhost:3000/practice/banking-finance/shahada,/mr/practice/banking-finance/shahada,true,true,/practice/banking-finance/shahada,false
+/practice/banking-finance/taloda,en,Service × Location,http://localhost:3000/practice/banking-finance/taloda,/mr/practice/banking-finance/taloda,true,true,/practice/banking-finance/taloda,false
+/practice/banking-finance/navapur,en,Service × Location,http://localhost:3000/practice/banking-finance/navapur,/mr/practice/banking-finance/navapur,true,true,/practice/banking-finance/navapur,false
+/practice/banking-finance/akkalkuwa,en,Service × Location,http://localhost:3000/practice/banking-finance/akkalkuwa,/mr/practice/banking-finance/akkalkuwa,true,true,/practice/banking-finance/akkalkuwa,false
+/practice/banking-finance/akrani,en,Service × Location,http://localhost:3000/practice/banking-finance/akrani,/mr/practice/banking-finance/akrani,true,true,/practice/banking-finance/akrani,false
+/practice/legal-drafting/dhule,en,Service × Location,http://localhost:3000/practice/legal-drafting/dhule,/mr/practice/legal-drafting/dhule,true,true,/practice/legal-drafting/dhule,false
+/practice/legal-drafting/sakri,en,Service × Location,http://localhost:3000/practice/legal-drafting/sakri,/mr/practice/legal-drafting/sakri,true,true,/practice/legal-drafting/sakri,false
+/practice/legal-drafting/shirpur,en,Service × Location,http://localhost:3000/practice/legal-drafting/shirpur,/mr/practice/legal-drafting/shirpur,true,true,/practice/legal-drafting/shirpur,false
+/practice/legal-drafting/shindkheda,en,Service × Location,http://localhost:3000/practice/legal-drafting/shindkheda,/mr/practice/legal-drafting/shindkheda,true,true,/practice/legal-drafting/shindkheda,false
+/practice/legal-drafting/nashik,en,Service × Location,http://localhost:3000/practice/legal-drafting/nashik,/mr/practice/legal-drafting/nashik,true,true,/practice/legal-drafting/nashik,false
+/practice/legal-drafting/malegaon,en,Service × Location,http://localhost:3000/practice/legal-drafting/malegaon,/mr/practice/legal-drafting/malegaon,true,true,/practice/legal-drafting/malegaon,false
+/practice/legal-drafting/sinnar,en,Service × Location,http://localhost:3000/practice/legal-drafting/sinnar,/mr/practice/legal-drafting/sinnar,true,true,/practice/legal-drafting/sinnar,false
+/practice/legal-drafting/niphad,en,Service × Location,http://localhost:3000/practice/legal-drafting/niphad,/mr/practice/legal-drafting/niphad,true,true,/practice/legal-drafting/niphad,false
+/practice/legal-drafting/yeola,en,Service × Location,http://localhost:3000/practice/legal-drafting/yeola,/mr/practice/legal-drafting/yeola,true,true,/practice/legal-drafting/yeola,false
+/practice/legal-drafting/nandgaon,en,Service × Location,http://localhost:3000/practice/legal-drafting/nandgaon,/mr/practice/legal-drafting/nandgaon,true,true,/practice/legal-drafting/nandgaon,false
+/practice/legal-drafting/chandwad,en,Service × Location,http://localhost:3000/practice/legal-drafting/chandwad,/mr/practice/legal-drafting/chandwad,true,true,/practice/legal-drafting/chandwad,false
+/practice/legal-drafting/deola,en,Service × Location,http://localhost:3000/practice/legal-drafting/deola,/mr/practice/legal-drafting/deola,true,true,/practice/legal-drafting/deola,false
+/practice/legal-drafting/baglan,en,Service × Location,http://localhost:3000/practice/legal-drafting/baglan,/mr/practice/legal-drafting/baglan,true,true,/practice/legal-drafting/baglan,false
+/practice/legal-drafting/kalwan,en,Service × Location,http://localhost:3000/practice/legal-drafting/kalwan,/mr/practice/legal-drafting/kalwan,true,true,/practice/legal-drafting/kalwan,false
+/practice/legal-drafting/dindori,en,Service × Location,http://localhost:3000/practice/legal-drafting/dindori,/mr/practice/legal-drafting/dindori,true,true,/practice/legal-drafting/dindori,false
+/practice/legal-drafting/peth,en,Service × Location,http://localhost:3000/practice/legal-drafting/peth,/mr/practice/legal-drafting/peth,true,true,/practice/legal-drafting/peth,false
+/practice/legal-drafting/surgana,en,Service × Location,http://localhost:3000/practice/legal-drafting/surgana,/mr/practice/legal-drafting/surgana,true,true,/practice/legal-drafting/surgana,false
+/practice/legal-drafting/igatpuri,en,Service × Location,http://localhost:3000/practice/legal-drafting/igatpuri,/mr/practice/legal-drafting/igatpuri,true,true,/practice/legal-drafting/igatpuri,false
+/practice/legal-drafting/trimbakeshwar,en,Service × Location,http://localhost:3000/practice/legal-drafting/trimbakeshwar,/mr/practice/legal-drafting/trimbakeshwar,true,true,/practice/legal-drafting/trimbakeshwar,false
+/practice/legal-drafting/pune,en,Service × Location,http://localhost:3000/practice/legal-drafting/pune,/mr/practice/legal-drafting/pune,true,true,/practice/legal-drafting/pune,false
+/practice/legal-drafting/haveli,en,Service × Location,http://localhost:3000/practice/legal-drafting/haveli,/mr/practice/legal-drafting/haveli,true,true,/practice/legal-drafting/haveli,false
+/practice/legal-drafting/maval,en,Service × Location,http://localhost:3000/practice/legal-drafting/maval,/mr/practice/legal-drafting/maval,true,true,/practice/legal-drafting/maval,false
+/practice/legal-drafting/mulshi,en,Service × Location,http://localhost:3000/practice/legal-drafting/mulshi,/mr/practice/legal-drafting/mulshi,true,true,/practice/legal-drafting/mulshi,false
+/practice/legal-drafting/shirur,en,Service × Location,http://localhost:3000/practice/legal-drafting/shirur,/mr/practice/legal-drafting/shirur,true,true,/practice/legal-drafting/shirur,false
+/practice/legal-drafting/baramati,en,Service × Location,http://localhost:3000/practice/legal-drafting/baramati,/mr/practice/legal-drafting/baramati,true,true,/practice/legal-drafting/baramati,false
+/practice/legal-drafting/daund,en,Service × Location,http://localhost:3000/practice/legal-drafting/daund,/mr/practice/legal-drafting/daund,true,true,/practice/legal-drafting/daund,false
+/practice/legal-drafting/indapur,en,Service × Location,http://localhost:3000/practice/legal-drafting/indapur,/mr/practice/legal-drafting/indapur,true,true,/practice/legal-drafting/indapur,false
+/practice/legal-drafting/bhor,en,Service × Location,http://localhost:3000/practice/legal-drafting/bhor,/mr/practice/legal-drafting/bhor,true,true,/practice/legal-drafting/bhor,false
+/practice/legal-drafting/velhe,en,Service × Location,http://localhost:3000/practice/legal-drafting/velhe,/mr/practice/legal-drafting/velhe,true,true,/practice/legal-drafting/velhe,false
+/practice/legal-drafting/purandar,en,Service × Location,http://localhost:3000/practice/legal-drafting/purandar,/mr/practice/legal-drafting/purandar,true,true,/practice/legal-drafting/purandar,false
+/practice/legal-drafting/khed,en,Service × Location,http://localhost:3000/practice/legal-drafting/khed,/mr/practice/legal-drafting/khed,true,true,/practice/legal-drafting/khed,false
+/practice/legal-drafting/junnar,en,Service × Location,http://localhost:3000/practice/legal-drafting/junnar,/mr/practice/legal-drafting/junnar,true,true,/practice/legal-drafting/junnar,false
+/practice/legal-drafting/ambegaon,en,Service × Location,http://localhost:3000/practice/legal-drafting/ambegaon,/mr/practice/legal-drafting/ambegaon,true,true,/practice/legal-drafting/ambegaon,false
+/practice/legal-drafting/nandurbar,en,Service × Location,http://localhost:3000/practice/legal-drafting/nandurbar,/mr/practice/legal-drafting/nandurbar,true,true,/practice/legal-drafting/nandurbar,false
+/practice/legal-drafting/shahada,en,Service × Location,http://localhost:3000/practice/legal-drafting/shahada,/mr/practice/legal-drafting/shahada,true,true,/practice/legal-drafting/shahada,false
+/practice/legal-drafting/taloda,en,Service × Location,http://localhost:3000/practice/legal-drafting/taloda,/mr/practice/legal-drafting/taloda,true,true,/practice/legal-drafting/taloda,false
+/practice/legal-drafting/navapur,en,Service × Location,http://localhost:3000/practice/legal-drafting/navapur,/mr/practice/legal-drafting/navapur,true,true,/practice/legal-drafting/navapur,false
+/practice/legal-drafting/akkalkuwa,en,Service × Location,http://localhost:3000/practice/legal-drafting/akkalkuwa,/mr/practice/legal-drafting/akkalkuwa,true,true,/practice/legal-drafting/akkalkuwa,false
+/practice/legal-drafting/akrani,en,Service × Location,http://localhost:3000/practice/legal-drafting/akrani,/mr/practice/legal-drafting/akrani,true,true,/practice/legal-drafting/akrani,false
+/legal-resources,en,Legal Resource Hub,http://localhost:3000/legal-resources,/mr/legal-resources,true,true,/legal-resources,false
+/legal-resources/civil-disputes,en,Legal Topic,http://localhost:3000/legal-resources/civil-disputes,/mr/legal-resources/civil-disputes,true,true,/legal-resources/civil-disputes,false
+/legal-resources/injunction,en,Legal Topic,http://localhost:3000/legal-resources/injunction,/mr/legal-resources/injunction,true,true,/legal-resources/injunction,false
+/legal-resources/recovery-of-money,en,Legal Topic,http://localhost:3000/legal-resources/recovery-of-money,/mr/legal-resources/recovery-of-money,true,true,/legal-resources/recovery-of-money,false
+/legal-resources/bail,en,Legal Topic,http://localhost:3000/legal-resources/bail,/mr/legal-resources/bail,true,true,/legal-resources/bail,false
+/legal-resources/anticipatory-bail,en,Legal Topic,http://localhost:3000/legal-resources/anticipatory-bail,/mr/legal-resources/anticipatory-bail,true,true,/legal-resources/anticipatory-bail,false
+/legal-resources/criminal-complaints,en,Legal Topic,http://localhost:3000/legal-resources/criminal-complaints,/mr/legal-resources/criminal-complaints,true,true,/legal-resources/criminal-complaints,false
+/legal-resources/divorce,en,Legal Topic,http://localhost:3000/legal-resources/divorce,/mr/legal-resources/divorce,true,true,/legal-resources/divorce,false
+/legal-resources/maintenance,en,Legal Topic,http://localhost:3000/legal-resources/maintenance,/mr/legal-resources/maintenance,true,true,/legal-resources/maintenance,false
+/legal-resources/child-custody,en,Legal Topic,http://localhost:3000/legal-resources/child-custody,/mr/legal-resources/child-custody,true,true,/legal-resources/child-custody,false
+/legal-resources/property-disputes,en,Legal Topic,http://localhost:3000/legal-resources/property-disputes,/mr/legal-resources/property-disputes,true,true,/legal-resources/property-disputes,false
+/legal-resources/property-document-review,en,Legal Topic,http://localhost:3000/legal-resources/property-document-review,/mr/legal-resources/property-document-review,true,true,/legal-resources/property-document-review,false
+/legal-resources/sale-deed,en,Legal Topic,http://localhost:3000/legal-resources/sale-deed,/mr/legal-resources/sale-deed,true,true,/legal-resources/sale-deed,false
+/legal-resources/legal-notice,en,Legal Topic,http://localhost:3000/legal-resources/legal-notice,/mr/legal-resources/legal-notice,true,true,/legal-resources/legal-notice,false
+/legal-resources/agreements,en,Legal Topic,http://localhost:3000/legal-resources/agreements,/mr/legal-resources/agreements,true,true,/legal-resources/agreements,false
+/legal-resources/affidavits,en,Legal Topic,http://localhost:3000/legal-resources/affidavits,/mr/legal-resources/affidavits,true,true,/legal-resources/affidavits,false
+/legal-resources/loan-documentation,en,Legal Topic,http://localhost:3000/legal-resources/loan-documentation,/mr/legal-resources/loan-documentation,true,true,/legal-resources/loan-documentation,false
+/legal-resources/banking-disputes,en,Legal Topic,http://localhost:3000/legal-resources/banking-disputes,/mr/legal-resources/banking-disputes,true,true,/legal-resources/banking-disputes,false
+/legal-resources/recovery-matters,en,Legal Topic,http://localhost:3000/legal-resources/recovery-matters,/mr/legal-resources/recovery-matters,true,true,/legal-resources/recovery-matters,false
+/legal-resources/writ-petitions,en,Legal Topic,http://localhost:3000/legal-resources/writ-petitions,/mr/legal-resources/writ-petitions,true,true,/legal-resources/writ-petitions,false
+/legal-resources/high-court-appeals-and-bail,en,Legal Topic,http://localhost:3000/legal-resources/high-court-appeals-and-bail,/mr/legal-resources/high-court-appeals-and-bail,true,true,/legal-resources/high-court-appeals-and-bail,false
+/legal-resources/legal-opinion-and-case-assessment,en,Legal Topic,http://localhost:3000/legal-resources/legal-opinion-and-case-assessment,/mr/legal-resources/legal-opinion-and-case-assessment,true,true,/legal-resources/legal-opinion-and-case-assessment,false
+/legal-resources/limitation-and-jurisdiction-assessment,en,Legal Topic,http://localhost:3000/legal-resources/limitation-and-jurisdiction-assessment,/mr/legal-resources/limitation-and-jurisdiction-assessment,true,true,/legal-resources/limitation-and-jurisdiction-assessment,false
+/legal-resources/property-mutation-and-land-records,en,Legal Topic,http://localhost:3000/legal-resources/property-mutation-and-land-records,/mr/legal-resources/property-mutation-and-land-records,true,true,/legal-resources/property-mutation-and-land-records,false
+/legal-resources/specific-performance,en,Legal Topic,http://localhost:3000/legal-resources/specific-performance,/mr/legal-resources/specific-performance,true,true,/legal-resources/specific-performance,false
+/legal-resources/discharge-and-trial-process,en,Legal Topic,http://localhost:3000/legal-resources/discharge-and-trial-process,/mr/legal-resources/discharge-and-trial-process,true,true,/legal-resources/discharge-and-trial-process,false
+/legal-resources/domestic-violence-protection,en,Legal Topic,http://localhost:3000/legal-resources/domestic-violence-protection,/mr/legal-resources/domestic-violence-protection,true,true,/legal-resources/domestic-violence-protection,false
+/legal-resources/property-disputes/pune,en,Topic × Location,http://localhost:3000/legal-resources/property-disputes/pune,/mr/legal-resources/property-disputes/pune,true,true,/legal-resources/property-disputes/pune,false
+/legal-resources/sale-deed/haveli,en,Topic × Location,http://localhost:3000/legal-resources/sale-deed/haveli,/mr/legal-resources/sale-deed/haveli,true,true,/legal-resources/sale-deed/haveli,false
+/legal-resources/civil-disputes/pune,en,Topic × Location,http://localhost:3000/legal-resources/civil-disputes/pune,/mr/legal-resources/civil-disputes/pune,true,true,/legal-resources/civil-disputes/pune,false
+/legal-resources/agreements/pune,en,Topic × Location,http://localhost:3000/legal-resources/agreements/pune,/mr/legal-resources/agreements/pune,true,true,/legal-resources/agreements/pune,false
+/legal-resources/divorce/pune,en,Topic × Location,http://localhost:3000/legal-resources/divorce/pune,/mr/legal-resources/divorce/pune,true,true,/legal-resources/divorce/pune,false
+/legal-resources/recovery-matters/baramati,en,Topic × Location,http://localhost:3000/legal-resources/recovery-matters/baramati,/mr/legal-resources/recovery-matters/baramati,true,true,/legal-resources/recovery-matters/baramati,false
+/legal-resources/property-disputes/nashik,en,Topic × Location,http://localhost:3000/legal-resources/property-disputes/nashik,/mr/legal-resources/property-disputes/nashik,true,true,/legal-resources/property-disputes/nashik,false
+/legal-resources/maintenance/nashik,en,Topic × Location,http://localhost:3000/legal-resources/maintenance/nashik,/mr/legal-resources/maintenance/nashik,true,true,/legal-resources/maintenance/nashik,false
+/legal-resources/bail/nashik,en,Topic × Location,http://localhost:3000/legal-resources/bail/nashik,/mr/legal-resources/bail/nashik,true,true,/legal-resources/bail/nashik,false
+/legal-resources/property-document-review/sinnar,en,Topic × Location,http://localhost:3000/legal-resources/property-document-review/sinnar,/mr/legal-resources/property-document-review/sinnar,true,true,/legal-resources/property-document-review/sinnar,false
+/legal-resources/legal-notice/malegaon,en,Topic × Location,http://localhost:3000/legal-resources/legal-notice/malegaon,/mr/legal-resources/legal-notice/malegaon,true,true,/legal-resources/legal-notice/malegaon,false
+/legal-resources/loan-documentation/niphad,en,Topic × Location,http://localhost:3000/legal-resources/loan-documentation/niphad,/mr/legal-resources/loan-documentation/niphad,true,true,/legal-resources/loan-documentation/niphad,false
+/legal-resources/property-disputes/dhule,en,Topic × Location,http://localhost:3000/legal-resources/property-disputes/dhule,/mr/legal-resources/property-disputes/dhule,true,true,/legal-resources/property-disputes/dhule,false
+/legal-resources/property-document-review/sakri,en,Topic × Location,http://localhost:3000/legal-resources/property-document-review/sakri,/mr/legal-resources/property-document-review/sakri,true,true,/legal-resources/property-document-review/sakri,false
+/legal-resources/anticipatory-bail/dhule,en,Topic × Location,http://localhost:3000/legal-resources/anticipatory-bail/dhule,/mr/legal-resources/anticipatory-bail/dhule,true,true,/legal-resources/anticipatory-bail/dhule,false
+/legal-resources/child-custody/shirpur,en,Topic × Location,http://localhost:3000/legal-resources/child-custody/shirpur,/mr/legal-resources/child-custody/shirpur,true,true,/legal-resources/child-custody/shirpur,false
+/legal-resources/criminal-complaints/nandurbar,en,Topic × Location,http://localhost:3000/legal-resources/criminal-complaints/nandurbar,/mr/legal-resources/criminal-complaints/nandurbar,true,true,/legal-resources/criminal-complaints/nandurbar,false
+/legal-resources/injunction/shahada,en,Topic × Location,http://localhost:3000/legal-resources/injunction/shahada,/mr/legal-resources/injunction/shahada,true,true,/legal-resources/injunction/shahada,false
+/legal-resources/property-mutation-and-land-records/dhule,en,Topic × Location,http://localhost:3000/legal-resources/property-mutation-and-land-records/dhule,/mr/legal-resources/property-mutation-and-land-records/dhule,true,true,/legal-resources/property-mutation-and-land-records/dhule,false
+/legal-resources/banking-disputes/dhule,en,Topic × Location,http://localhost:3000/legal-resources/banking-disputes/dhule,/mr/legal-resources/banking-disputes/dhule,true,true,/legal-resources/banking-disputes/dhule,false
+/legal-resources/divorce/dhule,en,Topic × Location,http://localhost:3000/legal-resources/divorce/dhule,/mr/legal-resources/divorce/dhule,true,true,/legal-resources/divorce/dhule,false
+/legal-resources/bail/nandurbar,en,Topic × Location,http://localhost:3000/legal-resources/bail/nandurbar,/mr/legal-resources/bail/nandurbar,true,true,/legal-resources/bail/nandurbar,false
+/legal-resources/property-mutation-and-land-records/nashik,en,Topic × Location,http://localhost:3000/legal-resources/property-mutation-and-land-records/nashik,/mr/legal-resources/property-mutation-and-land-records/nashik,true,true,/legal-resources/property-mutation-and-land-records/nashik,false
+/legal-resources/banking-disputes/nashik,en,Topic × Location,http://localhost:3000/legal-resources/banking-disputes/nashik,/mr/legal-resources/banking-disputes/nashik,true,true,/legal-resources/banking-disputes/nashik,false
+/legal-resources/anticipatory-bail/nashik,en,Topic × Location,http://localhost:3000/legal-resources/anticipatory-bail/nashik,/mr/legal-resources/anticipatory-bail/nashik,true,true,/legal-resources/anticipatory-bail/nashik,false
+/legal-resources/specific-performance/nashik,en,Topic × Location,http://localhost:3000/legal-resources/specific-performance/nashik,/mr/legal-resources/specific-performance/nashik,true,true,/legal-resources/specific-performance/nashik,false
+/legal-resources/domestic-violence-protection/nashik,en,Topic × Location,http://localhost:3000/legal-resources/domestic-violence-protection/nashik,/mr/legal-resources/domestic-violence-protection/nashik,true,true,/legal-resources/domestic-violence-protection/nashik,false
+/legal-resources/property-mutation-and-land-records/pune,en,Topic × Location,http://localhost:3000/legal-resources/property-mutation-and-land-records/pune,/mr/legal-resources/property-mutation-and-land-records/pune,true,true,/legal-resources/property-mutation-and-land-records/pune,false
+/legal-resources/banking-disputes/pune,en,Topic × Location,http://localhost:3000/legal-resources/banking-disputes/pune,/mr/legal-resources/banking-disputes/pune,true,true,/legal-resources/banking-disputes/pune,false
+/legal-resources/anticipatory-bail/pune,en,Topic × Location,http://localhost:3000/legal-resources/anticipatory-bail/pune,/mr/legal-resources/anticipatory-bail/pune,true,true,/legal-resources/anticipatory-bail/pune,false
+/legal-resources/specific-performance/pune,en,Topic × Location,http://localhost:3000/legal-resources/specific-performance/pune,/mr/legal-resources/specific-performance/pune,true,true,/legal-resources/specific-performance/pune,false
+/legal-resources/domestic-violence-protection/pune,en,Topic × Location,http://localhost:3000/legal-resources/domestic-violence-protection/pune,/mr/legal-resources/domestic-violence-protection/pune,true,true,/legal-resources/domestic-violence-protection/pune,false
+/mr,mr,Core,http://localhost:3000/mr,/,true,true,/,false
+/mr/about,mr,Core,http://localhost:3000/mr/about,/about,true,true,/about,false
+/mr/advocates,mr,Team Hub,http://localhost:3000/mr/advocates,/advocates,true,true,/advocates,false
+/mr/practice,mr,Practice Hub,http://localhost:3000/mr/practice,/practice,true,true,/practice,false
+/mr/office,mr,Core,http://localhost:3000/mr/office,/office,true,true,/office,false
+/mr/contact,mr,Core,http://localhost:3000/mr/contact,/contact,true,true,/contact,false
+/mr/declaration,mr,Legal / Utility,http://localhost:3000/mr/declaration,/declaration,true,true,/declaration,false
+/mr/advocates/chandan-d-shirsath,mr,Advocate Profile,http://localhost:3000/mr/advocates/chandan-d-shirsath,/advocates/chandan-d-shirsath,true,true,/advocates/chandan-d-shirsath,false
+/mr/advocates/himanshu-sonawane,mr,Advocate Profile,http://localhost:3000/mr/advocates/himanshu-sonawane,/advocates/himanshu-sonawane,true,true,/advocates/himanshu-sonawane,false
+/mr/advocates/yugandhara-gadage,mr,Advocate Profile,http://localhost:3000/mr/advocates/yugandhara-gadage,/advocates/yugandhara-gadage,true,true,/advocates/yugandhara-gadage,false
+/mr/practice/criminal-law,mr,Practice Detail,http://localhost:3000/mr/practice/criminal-law,/practice/criminal-law,true,true,/practice/criminal-law,false
+/mr/practice/civil-law,mr,Practice Detail,http://localhost:3000/mr/practice/civil-law,/practice/civil-law,true,true,/practice/civil-law,false
+/mr/practice/property-law,mr,Practice Detail,http://localhost:3000/mr/practice/property-law,/practice/property-law,true,true,/practice/property-law,false
+/mr/practice/family-law,mr,Practice Detail,http://localhost:3000/mr/practice/family-law,/practice/family-law,true,true,/practice/family-law,false
+/mr/practice/high-court-matters,mr,Practice Detail,http://localhost:3000/mr/practice/high-court-matters,/practice/high-court-matters,true,true,/practice/high-court-matters,false
+/mr/practice/banking-finance,mr,Practice Detail,http://localhost:3000/mr/practice/banking-finance,/practice/banking-finance,true,true,/practice/banking-finance,false
+/mr/practice/legal-drafting,mr,Practice Detail,http://localhost:3000/mr/practice/legal-drafting,/practice/legal-drafting,true,true,/practice/legal-drafting,false
+/mr/practice/legal-consultation,mr,Practice Detail,http://localhost:3000/mr/practice/legal-consultation,/practice/legal-consultation,true,true,/practice/legal-consultation,false
+/mr/areas,mr,Geographic Hub,http://localhost:3000/mr/areas,/areas,true,true,/areas,false
+/mr/areas-served/dhule,mr,District Page,http://localhost:3000/mr/areas-served/dhule,/areas-served/dhule,true,true,/areas-served/dhule,false
+/mr/areas-served/nashik,mr,District Page,http://localhost:3000/mr/areas-served/nashik,/areas-served/nashik,true,true,/areas-served/nashik,false
+/mr/areas-served/pune,mr,District Page,http://localhost:3000/mr/areas-served/pune,/areas-served/pune,true,true,/areas-served/pune,false
+/mr/areas-served/nandurbar,mr,District Page,http://localhost:3000/mr/areas-served/nandurbar,/areas-served/nandurbar,true,true,/areas-served/nandurbar,false
+/mr/areas-served/dhule/dhule,mr,Location Page,http://localhost:3000/mr/areas-served/dhule/dhule,/areas-served/dhule/dhule,true,true,/areas-served/dhule/dhule,false
+/mr/areas-served/dhule/sakri,mr,Location Page,http://localhost:3000/mr/areas-served/dhule/sakri,/areas-served/dhule/sakri,true,true,/areas-served/dhule/sakri,false
+/mr/areas-served/dhule/shirpur,mr,Location Page,http://localhost:3000/mr/areas-served/dhule/shirpur,/areas-served/dhule/shirpur,true,true,/areas-served/dhule/shirpur,false
+/mr/areas-served/dhule/shindkheda,mr,Location Page,http://localhost:3000/mr/areas-served/dhule/shindkheda,/areas-served/dhule/shindkheda,true,true,/areas-served/dhule/shindkheda,false
+/mr/areas-served/nashik/nashik,mr,Location Page,http://localhost:3000/mr/areas-served/nashik/nashik,/areas-served/nashik/nashik,true,true,/areas-served/nashik/nashik,false
+/mr/areas-served/nashik/malegaon,mr,Location Page,http://localhost:3000/mr/areas-served/nashik/malegaon,/areas-served/nashik/malegaon,true,true,/areas-served/nashik/malegaon,false
+/mr/areas-served/nashik/sinnar,mr,Location Page,http://localhost:3000/mr/areas-served/nashik/sinnar,/areas-served/nashik/sinnar,true,true,/areas-served/nashik/sinnar,false
+/mr/areas-served/nashik/niphad,mr,Location Page,http://localhost:3000/mr/areas-served/nashik/niphad,/areas-served/nashik/niphad,true,true,/areas-served/nashik/niphad,false
+/mr/areas-served/nashik/yeola,mr,Location Page,http://localhost:3000/mr/areas-served/nashik/yeola,/areas-served/nashik/yeola,true,true,/areas-served/nashik/yeola,false
+/mr/areas-served/nashik/nandgaon,mr,Location Page,http://localhost:3000/mr/areas-served/nashik/nandgaon,/areas-served/nashik/nandgaon,true,true,/areas-served/nashik/nandgaon,false
+/mr/areas-served/nashik/chandwad,mr,Location Page,http://localhost:3000/mr/areas-served/nashik/chandwad,/areas-served/nashik/chandwad,true,true,/areas-served/nashik/chandwad,false
+/mr/areas-served/nashik/deola,mr,Location Page,http://localhost:3000/mr/areas-served/nashik/deola,/areas-served/nashik/deola,true,true,/areas-served/nashik/deola,false
+/mr/areas-served/nashik/baglan,mr,Location Page,http://localhost:3000/mr/areas-served/nashik/baglan,/areas-served/nashik/baglan,true,true,/areas-served/nashik/baglan,false
+/mr/areas-served/nashik/kalwan,mr,Location Page,http://localhost:3000/mr/areas-served/nashik/kalwan,/areas-served/nashik/kalwan,true,true,/areas-served/nashik/kalwan,false
+/mr/areas-served/nashik/dindori,mr,Location Page,http://localhost:3000/mr/areas-served/nashik/dindori,/areas-served/nashik/dindori,true,true,/areas-served/nashik/dindori,false
+/mr/areas-served/nashik/peth,mr,Location Page,http://localhost:3000/mr/areas-served/nashik/peth,/areas-served/nashik/peth,true,true,/areas-served/nashik/peth,false
+/mr/areas-served/nashik/surgana,mr,Location Page,http://localhost:3000/mr/areas-served/nashik/surgana,/areas-served/nashik/surgana,true,true,/areas-served/nashik/surgana,false
+/mr/areas-served/nashik/igatpuri,mr,Location Page,http://localhost:3000/mr/areas-served/nashik/igatpuri,/areas-served/nashik/igatpuri,true,true,/areas-served/nashik/igatpuri,false
+/mr/areas-served/nashik/trimbakeshwar,mr,Location Page,http://localhost:3000/mr/areas-served/nashik/trimbakeshwar,/areas-served/nashik/trimbakeshwar,true,true,/areas-served/nashik/trimbakeshwar,false
+/mr/areas-served/pune/pune,mr,Location Page,http://localhost:3000/mr/areas-served/pune/pune,/areas-served/pune/pune,true,true,/areas-served/pune/pune,false
+/mr/areas-served/pune/haveli,mr,Location Page,http://localhost:3000/mr/areas-served/pune/haveli,/areas-served/pune/haveli,true,true,/areas-served/pune/haveli,false
+/mr/areas-served/pune/maval,mr,Location Page,http://localhost:3000/mr/areas-served/pune/maval,/areas-served/pune/maval,true,true,/areas-served/pune/maval,false
+/mr/areas-served/pune/mulshi,mr,Location Page,http://localhost:3000/mr/areas-served/pune/mulshi,/areas-served/pune/mulshi,true,true,/areas-served/pune/mulshi,false
+/mr/areas-served/pune/shirur,mr,Location Page,http://localhost:3000/mr/areas-served/pune/shirur,/areas-served/pune/shirur,true,true,/areas-served/pune/shirur,false
+/mr/areas-served/pune/baramati,mr,Location Page,http://localhost:3000/mr/areas-served/pune/baramati,/areas-served/pune/baramati,true,true,/areas-served/pune/baramati,false
+/mr/areas-served/pune/daund,mr,Location Page,http://localhost:3000/mr/areas-served/pune/daund,/areas-served/pune/daund,true,true,/areas-served/pune/daund,false
+/mr/areas-served/pune/indapur,mr,Location Page,http://localhost:3000/mr/areas-served/pune/indapur,/areas-served/pune/indapur,true,true,/areas-served/pune/indapur,false
+/mr/areas-served/pune/bhor,mr,Location Page,http://localhost:3000/mr/areas-served/pune/bhor,/areas-served/pune/bhor,true,true,/areas-served/pune/bhor,false
+/mr/areas-served/pune/velhe,mr,Location Page,http://localhost:3000/mr/areas-served/pune/velhe,/areas-served/pune/velhe,true,true,/areas-served/pune/velhe,false
+/mr/areas-served/pune/purandar,mr,Location Page,http://localhost:3000/mr/areas-served/pune/purandar,/areas-served/pune/purandar,true,true,/areas-served/pune/purandar,false
+/mr/areas-served/pune/khed,mr,Location Page,http://localhost:3000/mr/areas-served/pune/khed,/areas-served/pune/khed,true,true,/areas-served/pune/khed,false
+/mr/areas-served/pune/junnar,mr,Location Page,http://localhost:3000/mr/areas-served/pune/junnar,/areas-served/pune/junnar,true,true,/areas-served/pune/junnar,false
+/mr/areas-served/pune/ambegaon,mr,Location Page,http://localhost:3000/mr/areas-served/pune/ambegaon,/areas-served/pune/ambegaon,true,true,/areas-served/pune/ambegaon,false
+/mr/areas-served/nandurbar/nandurbar,mr,Location Page,http://localhost:3000/mr/areas-served/nandurbar/nandurbar,/areas-served/nandurbar/nandurbar,true,true,/areas-served/nandurbar/nandurbar,false
+/mr/areas-served/nandurbar/shahada,mr,Location Page,http://localhost:3000/mr/areas-served/nandurbar/shahada,/areas-served/nandurbar/shahada,true,true,/areas-served/nandurbar/shahada,false
+/mr/areas-served/nandurbar/taloda,mr,Location Page,http://localhost:3000/mr/areas-served/nandurbar/taloda,/areas-served/nandurbar/taloda,true,true,/areas-served/nandurbar/taloda,false
+/mr/areas-served/nandurbar/navapur,mr,Location Page,http://localhost:3000/mr/areas-served/nandurbar/navapur,/areas-served/nandurbar/navapur,true,true,/areas-served/nandurbar/navapur,false
+/mr/areas-served/nandurbar/akkalkuwa,mr,Location Page,http://localhost:3000/mr/areas-served/nandurbar/akkalkuwa,/areas-served/nandurbar/akkalkuwa,true,true,/areas-served/nandurbar/akkalkuwa,false
+/mr/areas-served/nandurbar/akrani,mr,Location Page,http://localhost:3000/mr/areas-served/nandurbar/akrani,/areas-served/nandurbar/akrani,true,true,/areas-served/nandurbar/akrani,false
+/mr/criminal-lawyers-in-dhule,mr,Practice × District,http://localhost:3000/mr/criminal-lawyers-in-dhule,/criminal-lawyers-in-dhule,true,true,/criminal-lawyers-in-dhule,false
+/mr/civil-lawyers-in-dhule,mr,Practice × District,http://localhost:3000/mr/civil-lawyers-in-dhule,/civil-lawyers-in-dhule,true,true,/civil-lawyers-in-dhule,false
+/mr/family-lawyers-in-dhule,mr,Practice × District,http://localhost:3000/mr/family-lawyers-in-dhule,/family-lawyers-in-dhule,true,true,/family-lawyers-in-dhule,false
+/mr/property-lawyers-in-dhule,mr,Practice × District,http://localhost:3000/mr/property-lawyers-in-dhule,/property-lawyers-in-dhule,true,true,/property-lawyers-in-dhule,false
+/mr/criminal-lawyers-in-pune,mr,Practice × District,http://localhost:3000/mr/criminal-lawyers-in-pune,/criminal-lawyers-in-pune,true,true,/criminal-lawyers-in-pune,false
+/mr/civil-lawyers-in-pune,mr,Practice × District,http://localhost:3000/mr/civil-lawyers-in-pune,/civil-lawyers-in-pune,true,true,/civil-lawyers-in-pune,false
+/mr/family-lawyers-in-pune,mr,Practice × District,http://localhost:3000/mr/family-lawyers-in-pune,/family-lawyers-in-pune,true,true,/family-lawyers-in-pune,false
+/mr/property-lawyers-in-pune,mr,Practice × District,http://localhost:3000/mr/property-lawyers-in-pune,/property-lawyers-in-pune,true,true,/property-lawyers-in-pune,false
+/mr/criminal-lawyers-in-nashik,mr,Practice × District,http://localhost:3000/mr/criminal-lawyers-in-nashik,/criminal-lawyers-in-nashik,true,true,/criminal-lawyers-in-nashik,false
+/mr/civil-lawyers-in-nashik,mr,Practice × District,http://localhost:3000/mr/civil-lawyers-in-nashik,/civil-lawyers-in-nashik,true,true,/civil-lawyers-in-nashik,false
+/mr/family-lawyers-in-nashik,mr,Practice × District,http://localhost:3000/mr/family-lawyers-in-nashik,/family-lawyers-in-nashik,true,true,/family-lawyers-in-nashik,false
+/mr/property-lawyers-in-nashik,mr,Practice × District,http://localhost:3000/mr/property-lawyers-in-nashik,/property-lawyers-in-nashik,true,true,/property-lawyers-in-nashik,false
+/mr/criminal-lawyers-in-nandurbar,mr,Practice × District,http://localhost:3000/mr/criminal-lawyers-in-nandurbar,/criminal-lawyers-in-nandurbar,true,true,/criminal-lawyers-in-nandurbar,false
+/mr/civil-lawyers-in-nandurbar,mr,Practice × District,http://localhost:3000/mr/civil-lawyers-in-nandurbar,/civil-lawyers-in-nandurbar,true,true,/civil-lawyers-in-nandurbar,false
+/mr/family-lawyers-in-nandurbar,mr,Practice × District,http://localhost:3000/mr/family-lawyers-in-nandurbar,/family-lawyers-in-nandurbar,true,true,/family-lawyers-in-nandurbar,false
+/mr/property-lawyers-in-nandurbar,mr,Practice × District,http://localhost:3000/mr/property-lawyers-in-nandurbar,/property-lawyers-in-nandurbar,true,true,/property-lawyers-in-nandurbar,false
+/mr/practice/criminal-law/dhule,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/dhule,/practice/criminal-law/dhule,true,true,/practice/criminal-law/dhule,false
+/mr/practice/criminal-law/sakri,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/sakri,/practice/criminal-law/sakri,true,true,/practice/criminal-law/sakri,false
+/mr/practice/criminal-law/shirpur,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/shirpur,/practice/criminal-law/shirpur,true,true,/practice/criminal-law/shirpur,false
+/mr/practice/criminal-law/shindkheda,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/shindkheda,/practice/criminal-law/shindkheda,true,true,/practice/criminal-law/shindkheda,false
+/mr/practice/criminal-law/nashik,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/nashik,/practice/criminal-law/nashik,true,true,/practice/criminal-law/nashik,false
+/mr/practice/criminal-law/malegaon,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/malegaon,/practice/criminal-law/malegaon,true,true,/practice/criminal-law/malegaon,false
+/mr/practice/criminal-law/sinnar,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/sinnar,/practice/criminal-law/sinnar,true,true,/practice/criminal-law/sinnar,false
+/mr/practice/criminal-law/niphad,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/niphad,/practice/criminal-law/niphad,true,true,/practice/criminal-law/niphad,false
+/mr/practice/criminal-law/yeola,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/yeola,/practice/criminal-law/yeola,true,true,/practice/criminal-law/yeola,false
+/mr/practice/criminal-law/nandgaon,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/nandgaon,/practice/criminal-law/nandgaon,true,true,/practice/criminal-law/nandgaon,false
+/mr/practice/criminal-law/chandwad,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/chandwad,/practice/criminal-law/chandwad,true,true,/practice/criminal-law/chandwad,false
+/mr/practice/criminal-law/deola,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/deola,/practice/criminal-law/deola,true,true,/practice/criminal-law/deola,false
+/mr/practice/criminal-law/baglan,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/baglan,/practice/criminal-law/baglan,true,true,/practice/criminal-law/baglan,false
+/mr/practice/criminal-law/kalwan,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/kalwan,/practice/criminal-law/kalwan,true,true,/practice/criminal-law/kalwan,false
+/mr/practice/criminal-law/dindori,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/dindori,/practice/criminal-law/dindori,true,true,/practice/criminal-law/dindori,false
+/mr/practice/criminal-law/peth,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/peth,/practice/criminal-law/peth,true,true,/practice/criminal-law/peth,false
+/mr/practice/criminal-law/surgana,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/surgana,/practice/criminal-law/surgana,true,true,/practice/criminal-law/surgana,false
+/mr/practice/criminal-law/igatpuri,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/igatpuri,/practice/criminal-law/igatpuri,true,true,/practice/criminal-law/igatpuri,false
+/mr/practice/criminal-law/trimbakeshwar,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/trimbakeshwar,/practice/criminal-law/trimbakeshwar,true,true,/practice/criminal-law/trimbakeshwar,false
+/mr/practice/criminal-law/pune,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/pune,/practice/criminal-law/pune,true,true,/practice/criminal-law/pune,false
+/mr/practice/criminal-law/haveli,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/haveli,/practice/criminal-law/haveli,true,true,/practice/criminal-law/haveli,false
+/mr/practice/criminal-law/maval,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/maval,/practice/criminal-law/maval,true,true,/practice/criminal-law/maval,false
+/mr/practice/criminal-law/mulshi,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/mulshi,/practice/criminal-law/mulshi,true,true,/practice/criminal-law/mulshi,false
+/mr/practice/criminal-law/shirur,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/shirur,/practice/criminal-law/shirur,true,true,/practice/criminal-law/shirur,false
+/mr/practice/criminal-law/baramati,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/baramati,/practice/criminal-law/baramati,true,true,/practice/criminal-law/baramati,false
+/mr/practice/criminal-law/daund,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/daund,/practice/criminal-law/daund,true,true,/practice/criminal-law/daund,false
+/mr/practice/criminal-law/indapur,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/indapur,/practice/criminal-law/indapur,true,true,/practice/criminal-law/indapur,false
+/mr/practice/criminal-law/bhor,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/bhor,/practice/criminal-law/bhor,true,true,/practice/criminal-law/bhor,false
+/mr/practice/criminal-law/velhe,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/velhe,/practice/criminal-law/velhe,true,true,/practice/criminal-law/velhe,false
+/mr/practice/criminal-law/purandar,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/purandar,/practice/criminal-law/purandar,true,true,/practice/criminal-law/purandar,false
+/mr/practice/criminal-law/khed,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/khed,/practice/criminal-law/khed,true,true,/practice/criminal-law/khed,false
+/mr/practice/criminal-law/junnar,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/junnar,/practice/criminal-law/junnar,true,true,/practice/criminal-law/junnar,false
+/mr/practice/criminal-law/ambegaon,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/ambegaon,/practice/criminal-law/ambegaon,true,true,/practice/criminal-law/ambegaon,false
+/mr/practice/criminal-law/nandurbar,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/nandurbar,/practice/criminal-law/nandurbar,true,true,/practice/criminal-law/nandurbar,false
+/mr/practice/criminal-law/shahada,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/shahada,/practice/criminal-law/shahada,true,true,/practice/criminal-law/shahada,false
+/mr/practice/criminal-law/taloda,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/taloda,/practice/criminal-law/taloda,true,true,/practice/criminal-law/taloda,false
+/mr/practice/criminal-law/navapur,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/navapur,/practice/criminal-law/navapur,true,true,/practice/criminal-law/navapur,false
+/mr/practice/criminal-law/akkalkuwa,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/akkalkuwa,/practice/criminal-law/akkalkuwa,true,true,/practice/criminal-law/akkalkuwa,false
+/mr/practice/criminal-law/akrani,mr,Service × Location,http://localhost:3000/mr/practice/criminal-law/akrani,/practice/criminal-law/akrani,true,true,/practice/criminal-law/akrani,false
+/mr/practice/civil-law/dhule,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/dhule,/practice/civil-law/dhule,true,true,/practice/civil-law/dhule,false
+/mr/practice/civil-law/sakri,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/sakri,/practice/civil-law/sakri,true,true,/practice/civil-law/sakri,false
+/mr/practice/civil-law/shirpur,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/shirpur,/practice/civil-law/shirpur,true,true,/practice/civil-law/shirpur,false
+/mr/practice/civil-law/shindkheda,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/shindkheda,/practice/civil-law/shindkheda,true,true,/practice/civil-law/shindkheda,false
+/mr/practice/civil-law/nashik,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/nashik,/practice/civil-law/nashik,true,true,/practice/civil-law/nashik,false
+/mr/practice/civil-law/malegaon,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/malegaon,/practice/civil-law/malegaon,true,true,/practice/civil-law/malegaon,false
+/mr/practice/civil-law/sinnar,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/sinnar,/practice/civil-law/sinnar,true,true,/practice/civil-law/sinnar,false
+/mr/practice/civil-law/niphad,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/niphad,/practice/civil-law/niphad,true,true,/practice/civil-law/niphad,false
+/mr/practice/civil-law/yeola,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/yeola,/practice/civil-law/yeola,true,true,/practice/civil-law/yeola,false
+/mr/practice/civil-law/nandgaon,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/nandgaon,/practice/civil-law/nandgaon,true,true,/practice/civil-law/nandgaon,false
+/mr/practice/civil-law/chandwad,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/chandwad,/practice/civil-law/chandwad,true,true,/practice/civil-law/chandwad,false
+/mr/practice/civil-law/deola,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/deola,/practice/civil-law/deola,true,true,/practice/civil-law/deola,false
+/mr/practice/civil-law/baglan,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/baglan,/practice/civil-law/baglan,true,true,/practice/civil-law/baglan,false
+/mr/practice/civil-law/kalwan,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/kalwan,/practice/civil-law/kalwan,true,true,/practice/civil-law/kalwan,false
+/mr/practice/civil-law/dindori,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/dindori,/practice/civil-law/dindori,true,true,/practice/civil-law/dindori,false
+/mr/practice/civil-law/peth,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/peth,/practice/civil-law/peth,true,true,/practice/civil-law/peth,false
+/mr/practice/civil-law/surgana,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/surgana,/practice/civil-law/surgana,true,true,/practice/civil-law/surgana,false
+/mr/practice/civil-law/igatpuri,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/igatpuri,/practice/civil-law/igatpuri,true,true,/practice/civil-law/igatpuri,false
+/mr/practice/civil-law/trimbakeshwar,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/trimbakeshwar,/practice/civil-law/trimbakeshwar,true,true,/practice/civil-law/trimbakeshwar,false
+/mr/practice/civil-law/pune,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/pune,/practice/civil-law/pune,true,true,/practice/civil-law/pune,false
+/mr/practice/civil-law/haveli,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/haveli,/practice/civil-law/haveli,true,true,/practice/civil-law/haveli,false
+/mr/practice/civil-law/maval,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/maval,/practice/civil-law/maval,true,true,/practice/civil-law/maval,false
+/mr/practice/civil-law/mulshi,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/mulshi,/practice/civil-law/mulshi,true,true,/practice/civil-law/mulshi,false
+/mr/practice/civil-law/shirur,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/shirur,/practice/civil-law/shirur,true,true,/practice/civil-law/shirur,false
+/mr/practice/civil-law/baramati,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/baramati,/practice/civil-law/baramati,true,true,/practice/civil-law/baramati,false
+/mr/practice/civil-law/daund,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/daund,/practice/civil-law/daund,true,true,/practice/civil-law/daund,false
+/mr/practice/civil-law/indapur,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/indapur,/practice/civil-law/indapur,true,true,/practice/civil-law/indapur,false
+/mr/practice/civil-law/bhor,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/bhor,/practice/civil-law/bhor,true,true,/practice/civil-law/bhor,false
+/mr/practice/civil-law/velhe,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/velhe,/practice/civil-law/velhe,true,true,/practice/civil-law/velhe,false
+/mr/practice/civil-law/purandar,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/purandar,/practice/civil-law/purandar,true,true,/practice/civil-law/purandar,false
+/mr/practice/civil-law/khed,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/khed,/practice/civil-law/khed,true,true,/practice/civil-law/khed,false
+/mr/practice/civil-law/junnar,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/junnar,/practice/civil-law/junnar,true,true,/practice/civil-law/junnar,false
+/mr/practice/civil-law/ambegaon,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/ambegaon,/practice/civil-law/ambegaon,true,true,/practice/civil-law/ambegaon,false
+/mr/practice/civil-law/nandurbar,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/nandurbar,/practice/civil-law/nandurbar,true,true,/practice/civil-law/nandurbar,false
+/mr/practice/civil-law/shahada,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/shahada,/practice/civil-law/shahada,true,true,/practice/civil-law/shahada,false
+/mr/practice/civil-law/taloda,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/taloda,/practice/civil-law/taloda,true,true,/practice/civil-law/taloda,false
+/mr/practice/civil-law/navapur,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/navapur,/practice/civil-law/navapur,true,true,/practice/civil-law/navapur,false
+/mr/practice/civil-law/akkalkuwa,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/akkalkuwa,/practice/civil-law/akkalkuwa,true,true,/practice/civil-law/akkalkuwa,false
+/mr/practice/civil-law/akrani,mr,Service × Location,http://localhost:3000/mr/practice/civil-law/akrani,/practice/civil-law/akrani,true,true,/practice/civil-law/akrani,false
+/mr/practice/property-law/dhule,mr,Service × Location,http://localhost:3000/mr/practice/property-law/dhule,/practice/property-law/dhule,true,true,/practice/property-law/dhule,false
+/mr/practice/property-law/sakri,mr,Service × Location,http://localhost:3000/mr/practice/property-law/sakri,/practice/property-law/sakri,true,true,/practice/property-law/sakri,false
+/mr/practice/property-law/shirpur,mr,Service × Location,http://localhost:3000/mr/practice/property-law/shirpur,/practice/property-law/shirpur,true,true,/practice/property-law/shirpur,false
+/mr/practice/property-law/shindkheda,mr,Service × Location,http://localhost:3000/mr/practice/property-law/shindkheda,/practice/property-law/shindkheda,true,true,/practice/property-law/shindkheda,false
+/mr/practice/property-law/nashik,mr,Service × Location,http://localhost:3000/mr/practice/property-law/nashik,/practice/property-law/nashik,true,true,/practice/property-law/nashik,false
+/mr/practice/property-law/malegaon,mr,Service × Location,http://localhost:3000/mr/practice/property-law/malegaon,/practice/property-law/malegaon,true,true,/practice/property-law/malegaon,false
+/mr/practice/property-law/sinnar,mr,Service × Location,http://localhost:3000/mr/practice/property-law/sinnar,/practice/property-law/sinnar,true,true,/practice/property-law/sinnar,false
+/mr/practice/property-law/niphad,mr,Service × Location,http://localhost:3000/mr/practice/property-law/niphad,/practice/property-law/niphad,true,true,/practice/property-law/niphad,false
+/mr/practice/property-law/yeola,mr,Service × Location,http://localhost:3000/mr/practice/property-law/yeola,/practice/property-law/yeola,true,true,/practice/property-law/yeola,false
+/mr/practice/property-law/nandgaon,mr,Service × Location,http://localhost:3000/mr/practice/property-law/nandgaon,/practice/property-law/nandgaon,true,true,/practice/property-law/nandgaon,false
+/mr/practice/property-law/chandwad,mr,Service × Location,http://localhost:3000/mr/practice/property-law/chandwad,/practice/property-law/chandwad,true,true,/practice/property-law/chandwad,false
+/mr/practice/property-law/deola,mr,Service × Location,http://localhost:3000/mr/practice/property-law/deola,/practice/property-law/deola,true,true,/practice/property-law/deola,false
+/mr/practice/property-law/baglan,mr,Service × Location,http://localhost:3000/mr/practice/property-law/baglan,/practice/property-law/baglan,true,true,/practice/property-law/baglan,false
+/mr/practice/property-law/kalwan,mr,Service × Location,http://localhost:3000/mr/practice/property-law/kalwan,/practice/property-law/kalwan,true,true,/practice/property-law/kalwan,false
+/mr/practice/property-law/dindori,mr,Service × Location,http://localhost:3000/mr/practice/property-law/dindori,/practice/property-law/dindori,true,true,/practice/property-law/dindori,false
+/mr/practice/property-law/peth,mr,Service × Location,http://localhost:3000/mr/practice/property-law/peth,/practice/property-law/peth,true,true,/practice/property-law/peth,false
+/mr/practice/property-law/surgana,mr,Service × Location,http://localhost:3000/mr/practice/property-law/surgana,/practice/property-law/surgana,true,true,/practice/property-law/surgana,false
+/mr/practice/property-law/igatpuri,mr,Service × Location,http://localhost:3000/mr/practice/property-law/igatpuri,/practice/property-law/igatpuri,true,true,/practice/property-law/igatpuri,false
+/mr/practice/property-law/trimbakeshwar,mr,Service × Location,http://localhost:3000/mr/practice/property-law/trimbakeshwar,/practice/property-law/trimbakeshwar,true,true,/practice/property-law/trimbakeshwar,false
+/mr/practice/property-law/pune,mr,Service × Location,http://localhost:3000/mr/practice/property-law/pune,/practice/property-law/pune,true,true,/practice/property-law/pune,false
+/mr/practice/property-law/haveli,mr,Service × Location,http://localhost:3000/mr/practice/property-law/haveli,/practice/property-law/haveli,true,true,/practice/property-law/haveli,false
+/mr/practice/property-law/maval,mr,Service × Location,http://localhost:3000/mr/practice/property-law/maval,/practice/property-law/maval,true,true,/practice/property-law/maval,false
+/mr/practice/property-law/mulshi,mr,Service × Location,http://localhost:3000/mr/practice/property-law/mulshi,/practice/property-law/mulshi,true,true,/practice/property-law/mulshi,false
+/mr/practice/property-law/shirur,mr,Service × Location,http://localhost:3000/mr/practice/property-law/shirur,/practice/property-law/shirur,true,true,/practice/property-law/shirur,false
+/mr/practice/property-law/baramati,mr,Service × Location,http://localhost:3000/mr/practice/property-law/baramati,/practice/property-law/baramati,true,true,/practice/property-law/baramati,false
+/mr/practice/property-law/daund,mr,Service × Location,http://localhost:3000/mr/practice/property-law/daund,/practice/property-law/daund,true,true,/practice/property-law/daund,false
+/mr/practice/property-law/indapur,mr,Service × Location,http://localhost:3000/mr/practice/property-law/indapur,/practice/property-law/indapur,true,true,/practice/property-law/indapur,false
+/mr/practice/property-law/bhor,mr,Service × Location,http://localhost:3000/mr/practice/property-law/bhor,/practice/property-law/bhor,true,true,/practice/property-law/bhor,false
+/mr/practice/property-law/velhe,mr,Service × Location,http://localhost:3000/mr/practice/property-law/velhe,/practice/property-law/velhe,true,true,/practice/property-law/velhe,false
+/mr/practice/property-law/purandar,mr,Service × Location,http://localhost:3000/mr/practice/property-law/purandar,/practice/property-law/purandar,true,true,/practice/property-law/purandar,false
+/mr/practice/property-law/khed,mr,Service × Location,http://localhost:3000/mr/practice/property-law/khed,/practice/property-law/khed,true,true,/practice/property-law/khed,false
+/mr/practice/property-law/junnar,mr,Service × Location,http://localhost:3000/mr/practice/property-law/junnar,/practice/property-law/junnar,true,true,/practice/property-law/junnar,false
+/mr/practice/property-law/ambegaon,mr,Service × Location,http://localhost:3000/mr/practice/property-law/ambegaon,/practice/property-law/ambegaon,true,true,/practice/property-law/ambegaon,false
+/mr/practice/property-law/nandurbar,mr,Service × Location,http://localhost:3000/mr/practice/property-law/nandurbar,/practice/property-law/nandurbar,true,true,/practice/property-law/nandurbar,false
+/mr/practice/property-law/shahada,mr,Service × Location,http://localhost:3000/mr/practice/property-law/shahada,/practice/property-law/shahada,true,true,/practice/property-law/shahada,false
+/mr/practice/property-law/taloda,mr,Service × Location,http://localhost:3000/mr/practice/property-law/taloda,/practice/property-law/taloda,true,true,/practice/property-law/taloda,false
+/mr/practice/property-law/navapur,mr,Service × Location,http://localhost:3000/mr/practice/property-law/navapur,/practice/property-law/navapur,true,true,/practice/property-law/navapur,false
+/mr/practice/property-law/akkalkuwa,mr,Service × Location,http://localhost:3000/mr/practice/property-law/akkalkuwa,/practice/property-law/akkalkuwa,true,true,/practice/property-law/akkalkuwa,false
+/mr/practice/property-law/akrani,mr,Service × Location,http://localhost:3000/mr/practice/property-law/akrani,/practice/property-law/akrani,true,true,/practice/property-law/akrani,false
+/mr/practice/family-law/dhule,mr,Service × Location,http://localhost:3000/mr/practice/family-law/dhule,/practice/family-law/dhule,true,true,/practice/family-law/dhule,false
+/mr/practice/family-law/sakri,mr,Service × Location,http://localhost:3000/mr/practice/family-law/sakri,/practice/family-law/sakri,true,true,/practice/family-law/sakri,false
+/mr/practice/family-law/shirpur,mr,Service × Location,http://localhost:3000/mr/practice/family-law/shirpur,/practice/family-law/shirpur,true,true,/practice/family-law/shirpur,false
+/mr/practice/family-law/shindkheda,mr,Service × Location,http://localhost:3000/mr/practice/family-law/shindkheda,/practice/family-law/shindkheda,true,true,/practice/family-law/shindkheda,false
+/mr/practice/family-law/nashik,mr,Service × Location,http://localhost:3000/mr/practice/family-law/nashik,/practice/family-law/nashik,true,true,/practice/family-law/nashik,false
+/mr/practice/family-law/malegaon,mr,Service × Location,http://localhost:3000/mr/practice/family-law/malegaon,/practice/family-law/malegaon,true,true,/practice/family-law/malegaon,false
+/mr/practice/family-law/sinnar,mr,Service × Location,http://localhost:3000/mr/practice/family-law/sinnar,/practice/family-law/sinnar,true,true,/practice/family-law/sinnar,false
+/mr/practice/family-law/niphad,mr,Service × Location,http://localhost:3000/mr/practice/family-law/niphad,/practice/family-law/niphad,true,true,/practice/family-law/niphad,false
+/mr/practice/family-law/yeola,mr,Service × Location,http://localhost:3000/mr/practice/family-law/yeola,/practice/family-law/yeola,true,true,/practice/family-law/yeola,false
+/mr/practice/family-law/nandgaon,mr,Service × Location,http://localhost:3000/mr/practice/family-law/nandgaon,/practice/family-law/nandgaon,true,true,/practice/family-law/nandgaon,false
+/mr/practice/family-law/chandwad,mr,Service × Location,http://localhost:3000/mr/practice/family-law/chandwad,/practice/family-law/chandwad,true,true,/practice/family-law/chandwad,false
+/mr/practice/family-law/deola,mr,Service × Location,http://localhost:3000/mr/practice/family-law/deola,/practice/family-law/deola,true,true,/practice/family-law/deola,false
+/mr/practice/family-law/baglan,mr,Service × Location,http://localhost:3000/mr/practice/family-law/baglan,/practice/family-law/baglan,true,true,/practice/family-law/baglan,false
+/mr/practice/family-law/kalwan,mr,Service × Location,http://localhost:3000/mr/practice/family-law/kalwan,/practice/family-law/kalwan,true,true,/practice/family-law/kalwan,false
+/mr/practice/family-law/dindori,mr,Service × Location,http://localhost:3000/mr/practice/family-law/dindori,/practice/family-law/dindori,true,true,/practice/family-law/dindori,false
+/mr/practice/family-law/peth,mr,Service × Location,http://localhost:3000/mr/practice/family-law/peth,/practice/family-law/peth,true,true,/practice/family-law/peth,false
+/mr/practice/family-law/surgana,mr,Service × Location,http://localhost:3000/mr/practice/family-law/surgana,/practice/family-law/surgana,true,true,/practice/family-law/surgana,false
+/mr/practice/family-law/igatpuri,mr,Service × Location,http://localhost:3000/mr/practice/family-law/igatpuri,/practice/family-law/igatpuri,true,true,/practice/family-law/igatpuri,false
+/mr/practice/family-law/trimbakeshwar,mr,Service × Location,http://localhost:3000/mr/practice/family-law/trimbakeshwar,/practice/family-law/trimbakeshwar,true,true,/practice/family-law/trimbakeshwar,false
+/mr/practice/family-law/pune,mr,Service × Location,http://localhost:3000/mr/practice/family-law/pune,/practice/family-law/pune,true,true,/practice/family-law/pune,false
+/mr/practice/family-law/haveli,mr,Service × Location,http://localhost:3000/mr/practice/family-law/haveli,/practice/family-law/haveli,true,true,/practice/family-law/haveli,false
+/mr/practice/family-law/maval,mr,Service × Location,http://localhost:3000/mr/practice/family-law/maval,/practice/family-law/maval,true,true,/practice/family-law/maval,false
+/mr/practice/family-law/mulshi,mr,Service × Location,http://localhost:3000/mr/practice/family-law/mulshi,/practice/family-law/mulshi,true,true,/practice/family-law/mulshi,false
+/mr/practice/family-law/shirur,mr,Service × Location,http://localhost:3000/mr/practice/family-law/shirur,/practice/family-law/shirur,true,true,/practice/family-law/shirur,false
+/mr/practice/family-law/baramati,mr,Service × Location,http://localhost:3000/mr/practice/family-law/baramati,/practice/family-law/baramati,true,true,/practice/family-law/baramati,false
+/mr/practice/family-law/daund,mr,Service × Location,http://localhost:3000/mr/practice/family-law/daund,/practice/family-law/daund,true,true,/practice/family-law/daund,false
+/mr/practice/family-law/indapur,mr,Service × Location,http://localhost:3000/mr/practice/family-law/indapur,/practice/family-law/indapur,true,true,/practice/family-law/indapur,false
+/mr/practice/family-law/bhor,mr,Service × Location,http://localhost:3000/mr/practice/family-law/bhor,/practice/family-law/bhor,true,true,/practice/family-law/bhor,false
+/mr/practice/family-law/velhe,mr,Service × Location,http://localhost:3000/mr/practice/family-law/velhe,/practice/family-law/velhe,true,true,/practice/family-law/velhe,false
+/mr/practice/family-law/purandar,mr,Service × Location,http://localhost:3000/mr/practice/family-law/purandar,/practice/family-law/purandar,true,true,/practice/family-law/purandar,false
+/mr/practice/family-law/khed,mr,Service × Location,http://localhost:3000/mr/practice/family-law/khed,/practice/family-law/khed,true,true,/practice/family-law/khed,false
+/mr/practice/family-law/junnar,mr,Service × Location,http://localhost:3000/mr/practice/family-law/junnar,/practice/family-law/junnar,true,true,/practice/family-law/junnar,false
+/mr/practice/family-law/ambegaon,mr,Service × Location,http://localhost:3000/mr/practice/family-law/ambegaon,/practice/family-law/ambegaon,true,true,/practice/family-law/ambegaon,false
+/mr/practice/family-law/nandurbar,mr,Service × Location,http://localhost:3000/mr/practice/family-law/nandurbar,/practice/family-law/nandurbar,true,true,/practice/family-law/nandurbar,false
+/mr/practice/family-law/shahada,mr,Service × Location,http://localhost:3000/mr/practice/family-law/shahada,/practice/family-law/shahada,true,true,/practice/family-law/shahada,false
+/mr/practice/family-law/taloda,mr,Service × Location,http://localhost:3000/mr/practice/family-law/taloda,/practice/family-law/taloda,true,true,/practice/family-law/taloda,false
+/mr/practice/family-law/navapur,mr,Service × Location,http://localhost:3000/mr/practice/family-law/navapur,/practice/family-law/navapur,true,true,/practice/family-law/navapur,false
+/mr/practice/family-law/akkalkuwa,mr,Service × Location,http://localhost:3000/mr/practice/family-law/akkalkuwa,/practice/family-law/akkalkuwa,true,true,/practice/family-law/akkalkuwa,false
+/mr/practice/family-law/akrani,mr,Service × Location,http://localhost:3000/mr/practice/family-law/akrani,/practice/family-law/akrani,true,true,/practice/family-law/akrani,false
+/mr/practice/banking-finance/dhule,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/dhule,/practice/banking-finance/dhule,true,true,/practice/banking-finance/dhule,false
+/mr/practice/banking-finance/sakri,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/sakri,/practice/banking-finance/sakri,true,true,/practice/banking-finance/sakri,false
+/mr/practice/banking-finance/shirpur,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/shirpur,/practice/banking-finance/shirpur,true,true,/practice/banking-finance/shirpur,false
+/mr/practice/banking-finance/shindkheda,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/shindkheda,/practice/banking-finance/shindkheda,true,true,/practice/banking-finance/shindkheda,false
+/mr/practice/banking-finance/nashik,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/nashik,/practice/banking-finance/nashik,true,true,/practice/banking-finance/nashik,false
+/mr/practice/banking-finance/malegaon,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/malegaon,/practice/banking-finance/malegaon,true,true,/practice/banking-finance/malegaon,false
+/mr/practice/banking-finance/sinnar,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/sinnar,/practice/banking-finance/sinnar,true,true,/practice/banking-finance/sinnar,false
+/mr/practice/banking-finance/niphad,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/niphad,/practice/banking-finance/niphad,true,true,/practice/banking-finance/niphad,false
+/mr/practice/banking-finance/yeola,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/yeola,/practice/banking-finance/yeola,true,true,/practice/banking-finance/yeola,false
+/mr/practice/banking-finance/nandgaon,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/nandgaon,/practice/banking-finance/nandgaon,true,true,/practice/banking-finance/nandgaon,false
+/mr/practice/banking-finance/chandwad,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/chandwad,/practice/banking-finance/chandwad,true,true,/practice/banking-finance/chandwad,false
+/mr/practice/banking-finance/deola,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/deola,/practice/banking-finance/deola,true,true,/practice/banking-finance/deola,false
+/mr/practice/banking-finance/baglan,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/baglan,/practice/banking-finance/baglan,true,true,/practice/banking-finance/baglan,false
+/mr/practice/banking-finance/kalwan,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/kalwan,/practice/banking-finance/kalwan,true,true,/practice/banking-finance/kalwan,false
+/mr/practice/banking-finance/dindori,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/dindori,/practice/banking-finance/dindori,true,true,/practice/banking-finance/dindori,false
+/mr/practice/banking-finance/peth,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/peth,/practice/banking-finance/peth,true,true,/practice/banking-finance/peth,false
+/mr/practice/banking-finance/surgana,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/surgana,/practice/banking-finance/surgana,true,true,/practice/banking-finance/surgana,false
+/mr/practice/banking-finance/igatpuri,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/igatpuri,/practice/banking-finance/igatpuri,true,true,/practice/banking-finance/igatpuri,false
+/mr/practice/banking-finance/trimbakeshwar,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/trimbakeshwar,/practice/banking-finance/trimbakeshwar,true,true,/practice/banking-finance/trimbakeshwar,false
+/mr/practice/banking-finance/pune,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/pune,/practice/banking-finance/pune,true,true,/practice/banking-finance/pune,false
+/mr/practice/banking-finance/haveli,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/haveli,/practice/banking-finance/haveli,true,true,/practice/banking-finance/haveli,false
+/mr/practice/banking-finance/maval,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/maval,/practice/banking-finance/maval,true,true,/practice/banking-finance/maval,false
+/mr/practice/banking-finance/mulshi,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/mulshi,/practice/banking-finance/mulshi,true,true,/practice/banking-finance/mulshi,false
+/mr/practice/banking-finance/shirur,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/shirur,/practice/banking-finance/shirur,true,true,/practice/banking-finance/shirur,false
+/mr/practice/banking-finance/baramati,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/baramati,/practice/banking-finance/baramati,true,true,/practice/banking-finance/baramati,false
+/mr/practice/banking-finance/daund,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/daund,/practice/banking-finance/daund,true,true,/practice/banking-finance/daund,false
+/mr/practice/banking-finance/indapur,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/indapur,/practice/banking-finance/indapur,true,true,/practice/banking-finance/indapur,false
+/mr/practice/banking-finance/bhor,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/bhor,/practice/banking-finance/bhor,true,true,/practice/banking-finance/bhor,false
+/mr/practice/banking-finance/velhe,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/velhe,/practice/banking-finance/velhe,true,true,/practice/banking-finance/velhe,false
+/mr/practice/banking-finance/purandar,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/purandar,/practice/banking-finance/purandar,true,true,/practice/banking-finance/purandar,false
+/mr/practice/banking-finance/khed,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/khed,/practice/banking-finance/khed,true,true,/practice/banking-finance/khed,false
+/mr/practice/banking-finance/junnar,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/junnar,/practice/banking-finance/junnar,true,true,/practice/banking-finance/junnar,false
+/mr/practice/banking-finance/ambegaon,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/ambegaon,/practice/banking-finance/ambegaon,true,true,/practice/banking-finance/ambegaon,false
+/mr/practice/banking-finance/nandurbar,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/nandurbar,/practice/banking-finance/nandurbar,true,true,/practice/banking-finance/nandurbar,false
+/mr/practice/banking-finance/shahada,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/shahada,/practice/banking-finance/shahada,true,true,/practice/banking-finance/shahada,false
+/mr/practice/banking-finance/taloda,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/taloda,/practice/banking-finance/taloda,true,true,/practice/banking-finance/taloda,false
+/mr/practice/banking-finance/navapur,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/navapur,/practice/banking-finance/navapur,true,true,/practice/banking-finance/navapur,false
+/mr/practice/banking-finance/akkalkuwa,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/akkalkuwa,/practice/banking-finance/akkalkuwa,true,true,/practice/banking-finance/akkalkuwa,false
+/mr/practice/banking-finance/akrani,mr,Service × Location,http://localhost:3000/mr/practice/banking-finance/akrani,/practice/banking-finance/akrani,true,true,/practice/banking-finance/akrani,false
+/mr/practice/legal-drafting/dhule,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/dhule,/practice/legal-drafting/dhule,true,true,/practice/legal-drafting/dhule,false
+/mr/practice/legal-drafting/sakri,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/sakri,/practice/legal-drafting/sakri,true,true,/practice/legal-drafting/sakri,false
+/mr/practice/legal-drafting/shirpur,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/shirpur,/practice/legal-drafting/shirpur,true,true,/practice/legal-drafting/shirpur,false
+/mr/practice/legal-drafting/shindkheda,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/shindkheda,/practice/legal-drafting/shindkheda,true,true,/practice/legal-drafting/shindkheda,false
+/mr/practice/legal-drafting/nashik,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/nashik,/practice/legal-drafting/nashik,true,true,/practice/legal-drafting/nashik,false
+/mr/practice/legal-drafting/malegaon,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/malegaon,/practice/legal-drafting/malegaon,true,true,/practice/legal-drafting/malegaon,false
+/mr/practice/legal-drafting/sinnar,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/sinnar,/practice/legal-drafting/sinnar,true,true,/practice/legal-drafting/sinnar,false
+/mr/practice/legal-drafting/niphad,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/niphad,/practice/legal-drafting/niphad,true,true,/practice/legal-drafting/niphad,false
+/mr/practice/legal-drafting/yeola,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/yeola,/practice/legal-drafting/yeola,true,true,/practice/legal-drafting/yeola,false
+/mr/practice/legal-drafting/nandgaon,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/nandgaon,/practice/legal-drafting/nandgaon,true,true,/practice/legal-drafting/nandgaon,false
+/mr/practice/legal-drafting/chandwad,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/chandwad,/practice/legal-drafting/chandwad,true,true,/practice/legal-drafting/chandwad,false
+/mr/practice/legal-drafting/deola,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/deola,/practice/legal-drafting/deola,true,true,/practice/legal-drafting/deola,false
+/mr/practice/legal-drafting/baglan,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/baglan,/practice/legal-drafting/baglan,true,true,/practice/legal-drafting/baglan,false
+/mr/practice/legal-drafting/kalwan,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/kalwan,/practice/legal-drafting/kalwan,true,true,/practice/legal-drafting/kalwan,false
+/mr/practice/legal-drafting/dindori,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/dindori,/practice/legal-drafting/dindori,true,true,/practice/legal-drafting/dindori,false
+/mr/practice/legal-drafting/peth,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/peth,/practice/legal-drafting/peth,true,true,/practice/legal-drafting/peth,false
+/mr/practice/legal-drafting/surgana,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/surgana,/practice/legal-drafting/surgana,true,true,/practice/legal-drafting/surgana,false
+/mr/practice/legal-drafting/igatpuri,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/igatpuri,/practice/legal-drafting/igatpuri,true,true,/practice/legal-drafting/igatpuri,false
+/mr/practice/legal-drafting/trimbakeshwar,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/trimbakeshwar,/practice/legal-drafting/trimbakeshwar,true,true,/practice/legal-drafting/trimbakeshwar,false
+/mr/practice/legal-drafting/pune,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/pune,/practice/legal-drafting/pune,true,true,/practice/legal-drafting/pune,false
+/mr/practice/legal-drafting/haveli,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/haveli,/practice/legal-drafting/haveli,true,true,/practice/legal-drafting/haveli,false
+/mr/practice/legal-drafting/maval,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/maval,/practice/legal-drafting/maval,true,true,/practice/legal-drafting/maval,false
+/mr/practice/legal-drafting/mulshi,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/mulshi,/practice/legal-drafting/mulshi,true,true,/practice/legal-drafting/mulshi,false
+/mr/practice/legal-drafting/shirur,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/shirur,/practice/legal-drafting/shirur,true,true,/practice/legal-drafting/shirur,false
+/mr/practice/legal-drafting/baramati,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/baramati,/practice/legal-drafting/baramati,true,true,/practice/legal-drafting/baramati,false
+/mr/practice/legal-drafting/daund,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/daund,/practice/legal-drafting/daund,true,true,/practice/legal-drafting/daund,false
+/mr/practice/legal-drafting/indapur,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/indapur,/practice/legal-drafting/indapur,true,true,/practice/legal-drafting/indapur,false
+/mr/practice/legal-drafting/bhor,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/bhor,/practice/legal-drafting/bhor,true,true,/practice/legal-drafting/bhor,false
+/mr/practice/legal-drafting/velhe,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/velhe,/practice/legal-drafting/velhe,true,true,/practice/legal-drafting/velhe,false
+/mr/practice/legal-drafting/purandar,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/purandar,/practice/legal-drafting/purandar,true,true,/practice/legal-drafting/purandar,false
+/mr/practice/legal-drafting/khed,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/khed,/practice/legal-drafting/khed,true,true,/practice/legal-drafting/khed,false
+/mr/practice/legal-drafting/junnar,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/junnar,/practice/legal-drafting/junnar,true,true,/practice/legal-drafting/junnar,false
+/mr/practice/legal-drafting/ambegaon,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/ambegaon,/practice/legal-drafting/ambegaon,true,true,/practice/legal-drafting/ambegaon,false
+/mr/practice/legal-drafting/nandurbar,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/nandurbar,/practice/legal-drafting/nandurbar,true,true,/practice/legal-drafting/nandurbar,false
+/mr/practice/legal-drafting/shahada,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/shahada,/practice/legal-drafting/shahada,true,true,/practice/legal-drafting/shahada,false
+/mr/practice/legal-drafting/taloda,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/taloda,/practice/legal-drafting/taloda,true,true,/practice/legal-drafting/taloda,false
+/mr/practice/legal-drafting/navapur,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/navapur,/practice/legal-drafting/navapur,true,true,/practice/legal-drafting/navapur,false
+/mr/practice/legal-drafting/akkalkuwa,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/akkalkuwa,/practice/legal-drafting/akkalkuwa,true,true,/practice/legal-drafting/akkalkuwa,false
+/mr/practice/legal-drafting/akrani,mr,Service × Location,http://localhost:3000/mr/practice/legal-drafting/akrani,/practice/legal-drafting/akrani,true,true,/practice/legal-drafting/akrani,false
+/mr/legal-resources,mr,Legal Resource Hub,http://localhost:3000/mr/legal-resources,/legal-resources,true,true,/legal-resources,false
+/mr/legal-resources/civil-disputes,mr,Legal Topic,http://localhost:3000/mr/legal-resources/civil-disputes,/legal-resources/civil-disputes,true,true,/legal-resources/civil-disputes,false
+/mr/legal-resources/injunction,mr,Legal Topic,http://localhost:3000/mr/legal-resources/injunction,/legal-resources/injunction,true,true,/legal-resources/injunction,false
+/mr/legal-resources/recovery-of-money,mr,Legal Topic,http://localhost:3000/mr/legal-resources/recovery-of-money,/legal-resources/recovery-of-money,true,true,/legal-resources/recovery-of-money,false
+/mr/legal-resources/bail,mr,Legal Topic,http://localhost:3000/mr/legal-resources/bail,/legal-resources/bail,true,true,/legal-resources/bail,false
+/mr/legal-resources/anticipatory-bail,mr,Legal Topic,http://localhost:3000/mr/legal-resources/anticipatory-bail,/legal-resources/anticipatory-bail,true,true,/legal-resources/anticipatory-bail,false
+/mr/legal-resources/criminal-complaints,mr,Legal Topic,http://localhost:3000/mr/legal-resources/criminal-complaints,/legal-resources/criminal-complaints,true,true,/legal-resources/criminal-complaints,false
+/mr/legal-resources/divorce,mr,Legal Topic,http://localhost:3000/mr/legal-resources/divorce,/legal-resources/divorce,true,true,/legal-resources/divorce,false
+/mr/legal-resources/maintenance,mr,Legal Topic,http://localhost:3000/mr/legal-resources/maintenance,/legal-resources/maintenance,true,true,/legal-resources/maintenance,false
+/mr/legal-resources/child-custody,mr,Legal Topic,http://localhost:3000/mr/legal-resources/child-custody,/legal-resources/child-custody,true,true,/legal-resources/child-custody,false
+/mr/legal-resources/property-disputes,mr,Legal Topic,http://localhost:3000/mr/legal-resources/property-disputes,/legal-resources/property-disputes,true,true,/legal-resources/property-disputes,false
+/mr/legal-resources/property-document-review,mr,Legal Topic,http://localhost:3000/mr/legal-resources/property-document-review,/legal-resources/property-document-review,true,true,/legal-resources/property-document-review,false
+/mr/legal-resources/sale-deed,mr,Legal Topic,http://localhost:3000/mr/legal-resources/sale-deed,/legal-resources/sale-deed,true,true,/legal-resources/sale-deed,false
+/mr/legal-resources/legal-notice,mr,Legal Topic,http://localhost:3000/mr/legal-resources/legal-notice,/legal-resources/legal-notice,true,true,/legal-resources/legal-notice,false
+/mr/legal-resources/agreements,mr,Legal Topic,http://localhost:3000/mr/legal-resources/agreements,/legal-resources/agreements,true,true,/legal-resources/agreements,false
+/mr/legal-resources/affidavits,mr,Legal Topic,http://localhost:3000/mr/legal-resources/affidavits,/legal-resources/affidavits,true,true,/legal-resources/affidavits,false
+/mr/legal-resources/loan-documentation,mr,Legal Topic,http://localhost:3000/mr/legal-resources/loan-documentation,/legal-resources/loan-documentation,true,true,/legal-resources/loan-documentation,false
+/mr/legal-resources/banking-disputes,mr,Legal Topic,http://localhost:3000/mr/legal-resources/banking-disputes,/legal-resources/banking-disputes,true,true,/legal-resources/banking-disputes,false
+/mr/legal-resources/recovery-matters,mr,Legal Topic,http://localhost:3000/mr/legal-resources/recovery-matters,/legal-resources/recovery-matters,true,true,/legal-resources/recovery-matters,false
+/mr/legal-resources/writ-petitions,mr,Legal Topic,http://localhost:3000/mr/legal-resources/writ-petitions,/legal-resources/writ-petitions,true,true,/legal-resources/writ-petitions,false
+/mr/legal-resources/high-court-appeals-and-bail,mr,Legal Topic,http://localhost:3000/mr/legal-resources/high-court-appeals-and-bail,/legal-resources/high-court-appeals-and-bail,true,true,/legal-resources/high-court-appeals-and-bail,false
+/mr/legal-resources/legal-opinion-and-case-assessment,mr,Legal Topic,http://localhost:3000/mr/legal-resources/legal-opinion-and-case-assessment,/legal-resources/legal-opinion-and-case-assessment,true,true,/legal-resources/legal-opinion-and-case-assessment,false
+/mr/legal-resources/limitation-and-jurisdiction-assessment,mr,Legal Topic,http://localhost:3000/mr/legal-resources/limitation-and-jurisdiction-assessment,/legal-resources/limitation-and-jurisdiction-assessment,true,true,/legal-resources/limitation-and-jurisdiction-assessment,false
+/mr/legal-resources/property-mutation-and-land-records,mr,Legal Topic,http://localhost:3000/mr/legal-resources/property-mutation-and-land-records,/legal-resources/property-mutation-and-land-records,true,true,/legal-resources/property-mutation-and-land-records,false
+/mr/legal-resources/specific-performance,mr,Legal Topic,http://localhost:3000/mr/legal-resources/specific-performance,/legal-resources/specific-performance,true,true,/legal-resources/specific-performance,false
+/mr/legal-resources/discharge-and-trial-process,mr,Legal Topic,http://localhost:3000/mr/legal-resources/discharge-and-trial-process,/legal-resources/discharge-and-trial-process,true,true,/legal-resources/discharge-and-trial-process,false
+/mr/legal-resources/domestic-violence-protection,mr,Legal Topic,http://localhost:3000/mr/legal-resources/domestic-violence-protection,/legal-resources/domestic-violence-protection,true,true,/legal-resources/domestic-violence-protection,false
+/mr/legal-resources/property-disputes/pune,mr,Topic × Location,http://localhost:3000/mr/legal-resources/property-disputes/pune,/legal-resources/property-disputes/pune,true,true,/legal-resources/property-disputes/pune,false
+/mr/legal-resources/sale-deed/haveli,mr,Topic × Location,http://localhost:3000/mr/legal-resources/sale-deed/haveli,/legal-resources/sale-deed/haveli,true,true,/legal-resources/sale-deed/haveli,false
+/mr/legal-resources/civil-disputes/pune,mr,Topic × Location,http://localhost:3000/mr/legal-resources/civil-disputes/pune,/legal-resources/civil-disputes/pune,true,true,/legal-resources/civil-disputes/pune,false
+/mr/legal-resources/agreements/pune,mr,Topic × Location,http://localhost:3000/mr/legal-resources/agreements/pune,/legal-resources/agreements/pune,true,true,/legal-resources/agreements/pune,false
+/mr/legal-resources/divorce/pune,mr,Topic × Location,http://localhost:3000/mr/legal-resources/divorce/pune,/legal-resources/divorce/pune,true,true,/legal-resources/divorce/pune,false
+/mr/legal-resources/recovery-matters/baramati,mr,Topic × Location,http://localhost:3000/mr/legal-resources/recovery-matters/baramati,/legal-resources/recovery-matters/baramati,true,true,/legal-resources/recovery-matters/baramati,false
+/mr/legal-resources/property-disputes/nashik,mr,Topic × Location,http://localhost:3000/mr/legal-resources/property-disputes/nashik,/legal-resources/property-disputes/nashik,true,true,/legal-resources/property-disputes/nashik,false
+/mr/legal-resources/maintenance/nashik,mr,Topic × Location,http://localhost:3000/mr/legal-resources/maintenance/nashik,/legal-resources/maintenance/nashik,true,true,/legal-resources/maintenance/nashik,false
+/mr/legal-resources/bail/nashik,mr,Topic × Location,http://localhost:3000/mr/legal-resources/bail/nashik,/legal-resources/bail/nashik,true,true,/legal-resources/bail/nashik,false
+/mr/legal-resources/property-document-review/sinnar,mr,Topic × Location,http://localhost:3000/mr/legal-resources/property-document-review/sinnar,/legal-resources/property-document-review/sinnar,true,true,/legal-resources/property-document-review/sinnar,false
+/mr/legal-resources/legal-notice/malegaon,mr,Topic × Location,http://localhost:3000/mr/legal-resources/legal-notice/malegaon,/legal-resources/legal-notice/malegaon,true,true,/legal-resources/legal-notice/malegaon,false
+/mr/legal-resources/loan-documentation/niphad,mr,Topic × Location,http://localhost:3000/mr/legal-resources/loan-documentation/niphad,/legal-resources/loan-documentation/niphad,true,true,/legal-resources/loan-documentation/niphad,false
+/mr/legal-resources/property-disputes/dhule,mr,Topic × Location,http://localhost:3000/mr/legal-resources/property-disputes/dhule,/legal-resources/property-disputes/dhule,true,true,/legal-resources/property-disputes/dhule,false
+/mr/legal-resources/property-document-review/sakri,mr,Topic × Location,http://localhost:3000/mr/legal-resources/property-document-review/sakri,/legal-resources/property-document-review/sakri,true,true,/legal-resources/property-document-review/sakri,false
+/mr/legal-resources/anticipatory-bail/dhule,mr,Topic × Location,http://localhost:3000/mr/legal-resources/anticipatory-bail/dhule,/legal-resources/anticipatory-bail/dhule,true,true,/legal-resources/anticipatory-bail/dhule,false
+/mr/legal-resources/child-custody/shirpur,mr,Topic × Location,http://localhost:3000/mr/legal-resources/child-custody/shirpur,/legal-resources/child-custody/shirpur,true,true,/legal-resources/child-custody/shirpur,false
+/mr/legal-resources/criminal-complaints/nandurbar,mr,Topic × Location,http://localhost:3000/mr/legal-resources/criminal-complaints/nandurbar,/legal-resources/criminal-complaints/nandurbar,true,true,/legal-resources/criminal-complaints/nandurbar,false
+/mr/legal-resources/injunction/shahada,mr,Topic × Location,http://localhost:3000/mr/legal-resources/injunction/shahada,/legal-resources/injunction/shahada,true,true,/legal-resources/injunction/shahada,false
+/mr/legal-resources/property-mutation-and-land-records/dhule,mr,Topic × Location,http://localhost:3000/mr/legal-resources/property-mutation-and-land-records/dhule,/legal-resources/property-mutation-and-land-records/dhule,true,true,/legal-resources/property-mutation-and-land-records/dhule,false
+/mr/legal-resources/banking-disputes/dhule,mr,Topic × Location,http://localhost:3000/mr/legal-resources/banking-disputes/dhule,/legal-resources/banking-disputes/dhule,true,true,/legal-resources/banking-disputes/dhule,false
+/mr/legal-resources/divorce/dhule,mr,Topic × Location,http://localhost:3000/mr/legal-resources/divorce/dhule,/legal-resources/divorce/dhule,true,true,/legal-resources/divorce/dhule,false
+/mr/legal-resources/bail/nandurbar,mr,Topic × Location,http://localhost:3000/mr/legal-resources/bail/nandurbar,/legal-resources/bail/nandurbar,true,true,/legal-resources/bail/nandurbar,false
+/mr/legal-resources/property-mutation-and-land-records/nashik,mr,Topic × Location,http://localhost:3000/mr/legal-resources/property-mutation-and-land-records/nashik,/legal-resources/property-mutation-and-land-records/nashik,true,true,/legal-resources/property-mutation-and-land-records/nashik,false
+/mr/legal-resources/banking-disputes/nashik,mr,Topic × Location,http://localhost:3000/mr/legal-resources/banking-disputes/nashik,/legal-resources/banking-disputes/nashik,true,true,/legal-resources/banking-disputes/nashik,false
+/mr/legal-resources/anticipatory-bail/nashik,mr,Topic × Location,http://localhost:3000/mr/legal-resources/anticipatory-bail/nashik,/legal-resources/anticipatory-bail/nashik,true,true,/legal-resources/anticipatory-bail/nashik,false
+/mr/legal-resources/specific-performance/nashik,mr,Topic × Location,http://localhost:3000/mr/legal-resources/specific-performance/nashik,/legal-resources/specific-performance/nashik,true,true,/legal-resources/specific-performance/nashik,false
+/mr/legal-resources/domestic-violence-protection/nashik,mr,Topic × Location,http://localhost:3000/mr/legal-resources/domestic-violence-protection/nashik,/legal-resources/domestic-violence-protection/nashik,true,true,/legal-resources/domestic-violence-protection/nashik,false
+/mr/legal-resources/property-mutation-and-land-records/pune,mr,Topic × Location,http://localhost:3000/mr/legal-resources/property-mutation-and-land-records/pune,/legal-resources/property-mutation-and-land-records/pune,true,true,/legal-resources/property-mutation-and-land-records/pune,false
+/mr/legal-resources/banking-disputes/pune,mr,Topic × Location,http://localhost:3000/mr/legal-resources/banking-disputes/pune,/legal-resources/banking-disputes/pune,true,true,/legal-resources/banking-disputes/pune,false
+/mr/legal-resources/anticipatory-bail/pune,mr,Topic × Location,http://localhost:3000/mr/legal-resources/anticipatory-bail/pune,/legal-resources/anticipatory-bail/pune,true,true,/legal-resources/anticipatory-bail/pune,false
+/mr/legal-resources/specific-performance/pune,mr,Topic × Location,http://localhost:3000/mr/legal-resources/specific-performance/pune,/legal-resources/specific-performance/pune,true,true,/legal-resources/specific-performance/pune,false
+/mr/legal-resources/domestic-violence-protection/pune,mr,Topic × Location,http://localhost:3000/mr/legal-resources/domestic-violence-protection/pune,/legal-resources/domestic-violence-protection/pune,true,true,/legal-resources/domestic-violence-protection/pune,false

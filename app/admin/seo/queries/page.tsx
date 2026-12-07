@@ -21,6 +21,16 @@ import {
   inspectImportedWorkbook,
   reconcileWorkbookLocations,
 } from '@/lib/seo/research-import';
+import {
+  STAGE11_DRAFT_TOPICS,
+  STAGE11_INPLACE_EXPANSIONS,
+} from '@/lib/seo/stage11-expansion';
+import {
+  buildStage12ProviderStatus,
+  evaluateStage12PublicationEligibility,
+  simulateRollbackScenario,
+} from '@/lib/seo/stage12-publication';
+import { summarizePhase8Combinations } from '@/lib/seo/phase8-combinations';
 import { createSupabaseServiceClient, isSupabaseConfigured } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
@@ -101,6 +111,15 @@ export default async function AdminSeoQueriesPage() {
       ? 'postgresql_synced'
       : 'postgresql_ready_pending_sync'
     : 'static_snapshot_read_only';
+
+  const stage12Eligibility = evaluateStage12PublicationEligibility();
+  const stage12Providers = buildStage12ProviderStatus();
+  const stage12RollbackCheck = simulateRollbackScenario({
+    scenarioId: 'UI-BASELINE-ROLLBACK-CHECK',
+    scope: 'sitemap',
+    targetIdentifier: 'app/sitemap.ts',
+  });
+  const phase8Summary = summarizePhase8Combinations();
 
   const cannibalizationGsc = detectCannibalizationGroups({
     providerCode: 'google_search_console',
@@ -243,6 +262,41 @@ export default async function AdminSeoQueriesPage() {
             ? ` Taluka mismatch flagged: ${talukaMismatches.map((t) => t.cityOrArea).join(', ')}.`
             : ''}
         </p>
+      </section>
+
+      <section className="rounded-lg border border-[#171717]/12 bg-white p-5">
+        <h2 className="font-serif text-xl font-medium text-[#171717]">
+          Stage 11 Drafts, Stage 12 Publication Gate &amp; 920-Combination Individual Evaluation
+        </h2>
+        <div className="mt-3 grid gap-3 md:grid-cols-3 text-xs">
+          <div className="rounded border border-[#171717]/10 bg-[#FBF9F5] p-3">
+            <p className="font-semibold text-[#171717]">Stage 11 Authoring Baseline</p>
+            <p className="mt-1 text-[#6F6A62]">
+              {STAGE11_DRAFT_TOPICS.length} bilingual EN/MR draft ({STAGE11_DRAFT_TOPICS[0]?.draftId}) held
+              as non-indexable (`inSitemap: false`) + {STAGE11_INPLACE_EXPANSIONS.length} in-place enrichment
+              specs awaiting legal &amp; owner review.
+            </p>
+          </div>
+          <div className="rounded border border-[#171717]/10 bg-[#FBF9F5] p-3">
+            <p className="font-semibold text-[#171717]">Stage 12 Eligibility &amp; Providers</p>
+            <p className="mt-1 text-[#6F6A62]">
+              {stage12Eligibility.filter((r) => r.currentState === 'PUBLISHED').length} live EN/MR baseline
+              pairs published; {stage12Eligibility.filter((r) => !r.indexableInPublicSite).length} candidates
+              blocked pending Owner approval. Rollback check:{' '}
+              {stage12RollbackCheck.rollbackVerified ? 'VERIFIED' : 'FAILED'}. Providers:{' '}
+              {stage12Providers.map((p) => `${p.providerKey}=${p.status}`).join(', ')}.
+            </p>
+          </div>
+          <div className="rounded border border-[#171717]/10 bg-[#FBF9F5] p-3">
+            <p className="font-semibold text-[#171717]">Phase 8 Individual 920-Row Audit</p>
+            <p className="mt-1 text-[#6F6A62]">
+              {phase8Summary.totalRows} workbook combos ({phase8Summary.uniqueCitiesCount} cities &times;{' '}
+              {phase8Summary.uniqueKeywordsCount} keywords) individually audited. Approved public additions:{' '}
+              {phase8Summary.publicAdditionsApprovedCount}. Search volume &amp; GSC/Bing metrics: null /
+              NOT_CONFIGURED.
+            </p>
+          </div>
+        </div>
       </section>
 
       <ExpansionReviewClient

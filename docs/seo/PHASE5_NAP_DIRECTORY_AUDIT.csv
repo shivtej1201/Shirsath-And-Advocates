@@ -1,0 +1,3 @@
+directoryName,listingUrl,observedName,observedAddress,observedPin,observedPhone,isDuplicateListing,claimsExternalBranch,discrepancyStatus,discrepancyNotes,lastCheckedAt
+Justdial (Pimpalner),https://www.justdial.com/,Shirsath & Associates,"Pimpalner, Tal. Sakri, Dist. Dhule, Maharashtra",424305,+91 7887512383,false,false,pin_mismatch,Observed PIN '424305' (returned in 2026-12-03 search grounding) contradicts verified owner Pimpalner PIN '424306'. Queued for owner-approved manual correction.,2026-12-06T00:00:00.000Z
+Official Website Canonical Office,https://shirsathassociates.in/office,Shirsath & Associates,"Pimpalner, Tal. Sakri, Dist. Dhule 424306",424306,+91 7887512383,false,false,consistent,Primary canonical source of truth (Pimpalner 424306).,2026-12-06T00:00:00.000Z

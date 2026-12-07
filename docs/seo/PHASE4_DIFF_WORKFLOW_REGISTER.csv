@@ -1,0 +1,9 @@
+diffCode,canonicalPath,pairedLocalePath,locale,targetField,workflowState,complianceStatus,diffSummary,bilingualParityChecked
+DIFF-BASELINE-1,/practice/criminal-law,/mr/practice/criminal-law,en,meta_description,awaiting_approval,compliant,Update meta_description on /practice/criminal-law (155 -> 131 chars),true
+DIFF-BASELINE-2,/practice/civil-law,/mr/practice/civil-law,en,page_intro,awaiting_approval,compliant,Update page_intro on /practice/civil-law (22 -> 128 chars),true
+DIFF-BASELINE-3,/practice/property-law,/mr/practice/property-law,en,faq_answer,awaiting_approval,compliant,Update faq_answer on /practice/property-law (24 -> 130 chars),true
+DIFF-BASELINE-4,/practice/family-law,/mr/practice/family-law,en,meta_description,awaiting_approval,compliant,Update meta_description on /practice/family-law (155 -> 134 chars),true
+DIFF-BASELINE-5,/mr/practice/criminal-law,/practice/criminal-law,mr,page_intro,awaiting_approval,compliant,Update page_intro on /mr/practice/criminal-law (33 -> 143 chars),true
+DIFF-BASELINE-6,/mr/practice/civil-law,/practice/civil-law,mr,faq_answer,awaiting_approval,compliant,Update faq_answer on /mr/practice/civil-law (32 -> 142 chars),true
+DIFF-BASELINE-7,/mr/practice/property-law,/practice/property-law,mr,meta_description,awaiting_approval,compliant,Update meta_description on /mr/practice/property-law (144 -> 129 chars),true
+DIFF-BASELINE-8,/mr/practice/family-law,/practice/family-law,mr,page_intro,awaiting_approval,compliant,Update page_intro on /mr/practice/family-law (26 -> 136 chars),true

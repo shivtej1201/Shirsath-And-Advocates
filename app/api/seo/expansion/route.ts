@@ -21,6 +21,17 @@ import {
   normalizeAndClusterWorkbookKeywords,
   reconcileWorkbookLocations,
 } from '@/lib/seo/research-import';
+import {
+  STAGE11_DRAFT_TOPICS,
+  STAGE11_INPLACE_EXPANSIONS,
+  evaluateStage11OpportunityDecisions,
+} from '@/lib/seo/stage11-expansion';
+import {
+  buildStage12ProviderStatus,
+  evaluateStage12PublicationEligibility,
+  simulateRollbackScenario,
+} from '@/lib/seo/stage12-publication';
+import { summarizePhase8Combinations } from '@/lib/seo/phase8-combinations';
 import { createSupabaseServiceClient, isSupabaseConfigured } from '@/lib/supabase/server';
 
 const GetQuerySchema = z.object({
@@ -227,6 +238,44 @@ export async function GET(request: Request) {
         intentClusters: filteredClusters,
         pdfTemplateAudit,
       },
+      stage11: {
+        draftTopics: STAGE11_DRAFT_TOPICS.map((d) => ({
+          draftId: d.draftId,
+          publicationState: d.publicationState,
+          indexable: d.indexable,
+          approvedForIndexing: d.approvedForIndexing,
+          inSitemap: d.inSitemap,
+          urlEn: d.en.urlPath,
+          urlMr: d.mr.urlPath,
+        })),
+        inPlaceExpansions: STAGE11_INPLACE_EXPANSIONS,
+        decisionCount: evaluateStage11OpportunityDecisions().length,
+      },
+      stage12: {
+        providerStatus: buildStage12ProviderStatus(),
+        eligibilitySummary: {
+          totalEvaluated: evaluateStage12PublicationEligibility().length,
+          livePublishedBaseline: evaluateStage12PublicationEligibility().filter(
+            (r) => r.currentState === 'PUBLISHED'
+          ).length,
+          draftsHeldPreApproval: evaluateStage12PublicationEligibility().filter(
+            (r) => !r.indexableInPublicSite
+          ).length,
+        },
+        rollbackReadiness: [
+          simulateRollbackScenario({
+            scenarioId: 'RB-SINGLE-PAGE',
+            scope: 'single_page',
+            targetIdentifier: 'ST11-DRAFT-WILLS-SUCCESSION',
+          }),
+          simulateRollbackScenario({
+            scenarioId: 'RB-SITEMAP',
+            scope: 'sitemap',
+            targetIdentifier: 'app/sitemap.ts',
+          }),
+        ],
+      },
+      phase8Summary: summarizePhase8Combinations(),
     },
     auth.requestId
   );

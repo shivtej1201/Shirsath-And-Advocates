@@ -1,0 +1,4 @@
+sourceDomain,sourceUrl,targetPath,category,qualityTier,linkStatus,anchorTextSanitized,riskFlags,externalLiveDiscoveryStatus
+dhule.dcourts.gov.in,https://dhule.dcourts.gov.in/,/areas-served/dhule,gov_judiciary,authoritative,active,District Court Dhule Advocates Reference,,NOT_CONFIGURED (manual observed sample only)
+barcouncilmahgoa.org,https://barcouncilmahgoa.org/,/advocates,relevant_legal_reference,authoritative,active,Bar Council of Maharashtra & Goa Verification,,NOT_CONFIGURED (manual observed sample only)
+www.justdial.com,https://www.justdial.com/,/office,local_citation,neutral,active,Shirsath & Associates Pimpalner 424305,,NOT_CONFIGURED (manual observed sample only)

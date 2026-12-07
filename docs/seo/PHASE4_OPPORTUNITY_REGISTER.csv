@@ -1,0 +1,26 @@
+signalKey,signalSource,canonicalPath,locale,intentCategory,opportunityScore,summary,telemetryMeasured
+LINK:/practice/criminal-law/dhule->/practice/criminal-law,internal_linking,/practice/criminal-law/dhule,en,local,88,Reinforce topical practice hub authority from location service page.,false
+LINK:/practice/criminal-law/sakri->/practice/criminal-law,internal_linking,/practice/criminal-law/sakri,en,local,88,Reinforce topical practice hub authority from location service page.,false
+LINK:/practice/criminal-law/shirpur->/practice/criminal-law,internal_linking,/practice/criminal-law/shirpur,en,local,88,Reinforce topical practice hub authority from location service page.,false
+LINK:/practice/criminal-law/shindkheda->/practice/criminal-law,internal_linking,/practice/criminal-law/shindkheda,en,local,88,Reinforce topical practice hub authority from location service page.,false
+LINK:/mr/practice/criminal-law/dhule->/mr/practice/criminal-law,internal_linking,/mr/practice/criminal-law/dhule,mr,local,88,Reinforce topical practice hub authority from location service page.,false
+LINK:/mr/practice/criminal-law/sakri->/mr/practice/criminal-law,internal_linking,/mr/practice/criminal-law/sakri,mr,local,88,Reinforce topical practice hub authority from location service page.,false
+LINK:/mr/practice/criminal-law/shirpur->/mr/practice/criminal-law,internal_linking,/mr/practice/criminal-law/shirpur,mr,local,88,Reinforce topical practice hub authority from location service page.,false
+LINK:/mr/practice/criminal-law/shindkheda->/mr/practice/criminal-law,internal_linking,/mr/practice/criminal-law/shindkheda,mr,local,88,Reinforce topical practice hub authority from location service page.,false
+LOCAL:dhule,geographic_visibility,/areas-served/dhule,en,local,84,Geographic hub coverage (4 locations) via Adv. Chandan D. Shirsath,false
+LOCAL:nashik,geographic_visibility,/areas-served/nashik,en,local,72,Geographic hub coverage (15 locations) via Adv. Himanshu Sonawane,false
+LOCAL:pune,geographic_visibility,/areas-served/pune,en,local,72,Geographic hub coverage (14 locations) via Adv. Yugandhara Gadage,false
+LOCAL:nandurbar,geographic_visibility,/areas-served/nandurbar,en,local,72,Geographic hub coverage (6 locations) via Adv. Chandan D. Shirsath,false
+GEO:EN-001,ai_citation_observation,/,en,navigational,62,"AI visibility check for prompt ""Who is Shirsath & Associates in Maharashtra?"" (SSR Ready=true, AI Citation=UNMEASURED_PENDING_VERIFIED_OBSERVATION)",false
+GEO:EN-002,ai_citation_observation,/office,en,navigational,62,"AI visibility check for prompt ""What is the official office address and phone number of Shirsath & Associates?"" (SSR Ready=true, AI Citation=UNMEASURED_PENDING_VERIFIED_OBSERVATION)",false
+GEO:EN-003,ai_citation_observation,/office,en,navigational,62,"AI visibility check for prompt ""What are Shirsath & Associates office hours versus 24/7 enquiry availability?"" (SSR Ready=true, AI Citation=UNMEASURED_PENDING_VERIFIED_OBSERVATION)",false
+GEO:EN-004,ai_citation_observation,/contact,en,navigational,62,"AI visibility check for prompt ""How can a prospective client send a written legal enquiry to Shirsath & Associates?"" (SSR Ready=true, AI Citation=UNMEASURED_PENDING_VERIFIED_OBSERVATION)",false
+GEO:EN-005,ai_citation_observation,/office,en,navigational,62,"AI visibility check for prompt ""Does Shirsath & Associates have standalone physical branch offices in Pune or Nashik?"" (SSR Ready=true, AI Citation=UNMEASURED_PENDING_VERIFIED_OBSERVATION)",false
+GEO:EN-006,ai_citation_observation,/declaration,en,navigational,62,"AI visibility check for prompt ""Does Shirsath & Associates follow Bar Council non-solicitation rules and disclose enrolment numbers?"" (SSR Ready=true, AI Citation=UNMEASURED_PENDING_VERIFIED_OBSERVATION)",false
+GEO:EN-007,ai_citation_observation,/about,en,navigational,62,"AI visibility check for prompt ""Which courts and districts does Shirsath & Associates cover across Maharashtra?"" (SSR Ready=true, AI Citation=UNMEASURED_PENDING_VERIFIED_OBSERVATION)",false
+GEO:EN-008,ai_citation_observation,/areas,en,navigational,62,"AI visibility check for prompt ""Does Shirsath & Associates handle matters at Bombay High Court Aurangabad Bench?"" (SSR Ready=true, AI Citation=UNMEASURED_PENDING_VERIFIED_OBSERVATION)",false
+INTENT:en:who is shirsath & associates in maharashtra?,search_intent,/,en,navigational,55,Query intent 'navigational' -> /,false
+INTENT:en:what is the official office address and phone number of shirsath & associates?,search_intent,/office,en,navigational,55,Query intent 'navigational' -> /office,false
+INTENT:en:what are shirsath & associates office hours versus 24/7 enquiry availability?,search_intent,/office,en,navigational,55,Query intent 'navigational' -> /office,false
+INTENT:en:how can a prospective client send a written legal enquiry to shirsath & associates?,search_intent,/contact,en,navigational,55,Query intent 'navigational' -> /contact,false
+INTENT:en:does shirsath & associates have standalone physical branch offices in pune or nashik?,search_intent,/office,en,navigational,55,Query intent 'navigational' -> /office,false

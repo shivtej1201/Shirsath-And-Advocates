@@ -1,0 +1,9 @@
+diffCode,canonicalPath,windowDays,providerCode,measurementStatus,baselineClicks,baselineImpressions,postClicks,postImpressions,notes
+DIFF-BASELINE-1,/practice/criminal-law,28,google_search_console,unmeasured_pending_provider,,,,,NOT_CONFIGURED: Live GSC / Bing provider telemetry missing; no impact numbers fabricated.
+DIFF-BASELINE-2,/practice/civil-law,28,google_search_console,unmeasured_pending_provider,,,,,NOT_CONFIGURED: Live GSC / Bing provider telemetry missing; no impact numbers fabricated.
+DIFF-BASELINE-3,/practice/property-law,28,google_search_console,unmeasured_pending_provider,,,,,NOT_CONFIGURED: Live GSC / Bing provider telemetry missing; no impact numbers fabricated.
+DIFF-BASELINE-4,/practice/family-law,28,google_search_console,unmeasured_pending_provider,,,,,NOT_CONFIGURED: Live GSC / Bing provider telemetry missing; no impact numbers fabricated.
+DIFF-BASELINE-5,/mr/practice/criminal-law,28,google_search_console,unmeasured_pending_provider,,,,,NOT_CONFIGURED: Live GSC / Bing provider telemetry missing; no impact numbers fabricated.
+DIFF-BASELINE-6,/mr/practice/civil-law,28,google_search_console,unmeasured_pending_provider,,,,,NOT_CONFIGURED: Live GSC / Bing provider telemetry missing; no impact numbers fabricated.
+DIFF-BASELINE-7,/mr/practice/property-law,28,google_search_console,unmeasured_pending_provider,,,,,NOT_CONFIGURED: Live GSC / Bing provider telemetry missing; no impact numbers fabricated.
+DIFF-BASELINE-8,/mr/practice/family-law,28,google_search_console,unmeasured_pending_provider,,,,,NOT_CONFIGURED: Live GSC / Bing provider telemetry missing; no impact numbers fabricated.

@@ -1,0 +1,2 @@
+riskKey,classification,severity,evidenceUrl,verificationStatus,detectedAt,description
+OBS-JUSTDIAL-PIN-424305,correction_required,medium,https://www.justdial.com/,verified_issue,2026-12-03T00:00:00.000Z,Unverified third-party directory listing displays PIN 424305 instead of verified Pimpalner office PIN 424306.

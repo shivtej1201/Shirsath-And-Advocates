@@ -1,0 +1,8 @@
+itemId,itemType,urlEn,urlMr,wordCountEn,wordCountMr,hasLegalFramework,hasProcedures,hasVerifiedAuthorities,hasDocumentsChecklist,hasLimitationsAndDisclaimer,sourcesCount,semanticOverlapPct,compliancePassed,publicationState,indexable
+ST11-DRAFT-WILLS-SUCCESSION,PROPOSED_CREATE_DRAFT,/legal-resources/wills-succession-and-legal-heir-procedure-maharashtra,/mr/legal-resources/wills-succession-and-legal-heir-procedure-maharashtra,342,318,true,true,true,true,true,3,8.7,true,DRAFT,false
+ST11-EXP-ANCESTRAL-PARTITION,PROPOSED_EXPAND_SPEC,/legal-resources/property-disputes,/mr/legal-resources/property-disputes,0,0,true,true,true,true,true,2,0,true,REVIEW_PENDING,false
+ST11-EXP-7-12-FERFAR,PROPOSED_EXPAND_SPEC,/legal-resources/property-mutation-and-land-records,/mr/legal-resources/property-mutation-and-land-records,0,0,true,true,true,true,true,2,0,true,REVIEW_PENDING,false
+ST11-EXP-AGRI-BOUNDARY,PROPOSED_EXPAND_SPEC,/legal-resources/property-disputes,/mr/legal-resources/property-disputes,0,0,true,true,true,true,true,2,0,true,REVIEW_PENDING,false
+ST11-EXP-CRIMINAL-FIR-BAIL,PROPOSED_EXPAND_SPEC,/legal-resources/criminal-complaints,/mr/legal-resources/criminal-complaints,0,0,true,true,true,true,true,2,0,true,REVIEW_PENDING,false
+ST11-EXP-CIVIL-JURISDICTION,PROPOSED_EXPAND_SPEC,/legal-resources/limitation-and-jurisdiction-assessment,/mr/legal-resources/limitation-and-jurisdiction-assessment,0,0,true,true,true,true,true,2,0,true,REVIEW_PENDING,false
+ST11-EXP-MARATHI-GLOSSARY,PROPOSED_EXPAND_SPEC,/legal-resources,/mr/legal-resources/property-mutation-and-land-records,0,0,true,true,true,true,true,2,0,true,REVIEW_PENDING,false

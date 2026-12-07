@@ -1,0 +1,83 @@
+nodeKey,nodeType,labelEn,labelMr,canonicalUrl,verifiedAt
+firm:shirsath-associates,firm,Shirsath & Associates,शिरसाठ अँड असोसिएट्स,http://localhost:3000,2026-12-06T00:00:00.000Z
+office:pimpalner-424306,office,"Pimpalner, Tal. Sakri, Dist. Dhule 424306","पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६",http://localhost:3000/office,2026-12-06T00:00:00.000Z
+advocate:adv-chandan-shirsath,advocate,Adv. Chandan D. Shirsath,अ‍ॅड. चंदन डी. शिरसाठ,http://localhost:3000/advocates/chandan-d-shirsath,2026-12-06T00:00:00.000Z
+advocate:adv-himanshu-sonawane,advocate,Adv. Himanshu Sonawane,अ‍ॅड. हिमांशू सोनवणे,http://localhost:3000/advocates/himanshu-sonawane,2026-12-06T00:00:00.000Z
+advocate:adv-yugandhara-gadage,advocate,Adv. Yugandhara Gadage,अ‍ॅड. युगंधरा गाडगे,http://localhost:3000/advocates/yugandhara-gadage,2026-12-06T00:00:00.000Z
+practice:criminal-law,practice,Criminal Law & Litigation,फौजदारी कायदा व न्यायालयीन कामकाज,http://localhost:3000/practice/criminal-law,2026-12-06T00:00:00.000Z
+practice:civil-law,practice,Civil Law & Litigation,दिवाणी कायदा व न्यायालयीन कामकाज,http://localhost:3000/practice/civil-law,2026-12-06T00:00:00.000Z
+practice:property-law,practice,Property & Land Disputes,मालमत्ता व जमीन वाद,http://localhost:3000/practice/property-law,2026-12-06T00:00:00.000Z
+practice:family-law,practice,Family & Matrimonial Matters,कौटुंबिक व वैवाहिक प्रकरणे,http://localhost:3000/practice/family-law,2026-12-06T00:00:00.000Z
+practice:high-court-matters,practice,High Court Matters,उच्च न्यायालयीन कामकाज,http://localhost:3000/practice/high-court-matters,2026-12-06T00:00:00.000Z
+practice:banking-finance,practice,Financial & Banking Matters,वित्तीय व बँकिंग प्रकरणे,http://localhost:3000/practice/banking-finance,2026-12-06T00:00:00.000Z
+practice:legal-drafting,practice,Legal Drafting & Documentation,कायदेशीर मसुदा लेखन व दस्तऐवज,http://localhost:3000/practice/legal-drafting,2026-12-06T00:00:00.000Z
+practice:legal-consultation,practice,Legal Consultation & Opinions,कायदेशीर सल्ला व विधी अभिप्राय,http://localhost:3000/practice/legal-consultation,2026-12-06T00:00:00.000Z
+district:dhule,district,Dhule,धुळे,http://localhost:3000/areas-served/dhule,2026-12-06T00:00:00.000Z
+district:nashik,district,Nashik,नाशिक,http://localhost:3000/areas-served/nashik,2026-12-06T00:00:00.000Z
+district:pune,district,Pune,पुणे,http://localhost:3000/areas-served/pune,2026-12-06T00:00:00.000Z
+district:nandurbar,district,Nandurbar,नंदुरबार,http://localhost:3000/areas-served/nandurbar,2026-12-06T00:00:00.000Z
+location:dhule:dhule,location,Dhule,धुळे,http://localhost:3000/areas-served/dhule/dhule,2026-12-06T00:00:00.000Z
+location:dhule:sakri,location,Sakri,साक्री,http://localhost:3000/areas-served/dhule/sakri,2026-12-06T00:00:00.000Z
+location:dhule:shirpur,location,Shirpur,शिरपूर,http://localhost:3000/areas-served/dhule/shirpur,2026-12-06T00:00:00.000Z
+location:dhule:shindkheda,location,Shindkheda,शिंदखेडा,http://localhost:3000/areas-served/dhule/shindkheda,2026-12-06T00:00:00.000Z
+location:nashik:nashik,location,Nashik,नाशिक,http://localhost:3000/areas-served/nashik/nashik,2026-12-06T00:00:00.000Z
+location:nashik:malegaon,location,Malegaon,मालेगाव,http://localhost:3000/areas-served/nashik/malegaon,2026-12-06T00:00:00.000Z
+location:nashik:sinnar,location,Sinnar,सिन्नर,http://localhost:3000/areas-served/nashik/sinnar,2026-12-06T00:00:00.000Z
+location:nashik:niphad,location,Niphad,निफाड,http://localhost:3000/areas-served/nashik/niphad,2026-12-06T00:00:00.000Z
+location:nashik:yeola,location,Yeola,येवला,http://localhost:3000/areas-served/nashik/yeola,2026-12-06T00:00:00.000Z
+location:nashik:nandgaon,location,Nandgaon,नांदगाव,http://localhost:3000/areas-served/nashik/nandgaon,2026-12-06T00:00:00.000Z
+location:nashik:chandwad,location,Chandwad,चांदवड,http://localhost:3000/areas-served/nashik/chandwad,2026-12-06T00:00:00.000Z
+location:nashik:deola,location,Deola,देवळा,http://localhost:3000/areas-served/nashik/deola,2026-12-06T00:00:00.000Z
+location:nashik:baglan,location,Satana,सटाणा,http://localhost:3000/areas-served/nashik/baglan,2026-12-06T00:00:00.000Z
+location:nashik:kalwan,location,Kalwan,कळवण,http://localhost:3000/areas-served/nashik/kalwan,2026-12-06T00:00:00.000Z
+location:nashik:dindori,location,Dindori,दिंडोरी,http://localhost:3000/areas-served/nashik/dindori,2026-12-06T00:00:00.000Z
+location:nashik:peth,location,Peth,पेठ,http://localhost:3000/areas-served/nashik/peth,2026-12-06T00:00:00.000Z
+location:nashik:surgana,location,Surgana,सुरगाणा,http://localhost:3000/areas-served/nashik/surgana,2026-12-06T00:00:00.000Z
+location:nashik:igatpuri,location,Igatpuri,इगतपुरी,http://localhost:3000/areas-served/nashik/igatpuri,2026-12-06T00:00:00.000Z
+location:nashik:trimbakeshwar,location,Trimbakeshwar,त्र्यंबकेश्वर,http://localhost:3000/areas-served/nashik/trimbakeshwar,2026-12-06T00:00:00.000Z
+location:pune:pune,location,Pune,पुणे,http://localhost:3000/areas-served/pune/pune,2026-12-06T00:00:00.000Z
+location:pune:haveli,location,Haveli,हवेली,http://localhost:3000/areas-served/pune/haveli,2026-12-06T00:00:00.000Z
+location:pune:maval,location,Maval,मावळ,http://localhost:3000/areas-served/pune/maval,2026-12-06T00:00:00.000Z
+location:pune:mulshi,location,Mulshi,मुळशी,http://localhost:3000/areas-served/pune/mulshi,2026-12-06T00:00:00.000Z
+location:pune:shirur,location,Shirur,शिरूर,http://localhost:3000/areas-served/pune/shirur,2026-12-06T00:00:00.000Z
+location:pune:baramati,location,Baramati,बारामती,http://localhost:3000/areas-served/pune/baramati,2026-12-06T00:00:00.000Z
+location:pune:daund,location,Daund,दौंड,http://localhost:3000/areas-served/pune/daund,2026-12-06T00:00:00.000Z
+location:pune:indapur,location,Indapur,इंदापूर,http://localhost:3000/areas-served/pune/indapur,2026-12-06T00:00:00.000Z
+location:pune:bhor,location,Bhor,भोर,http://localhost:3000/areas-served/pune/bhor,2026-12-06T00:00:00.000Z
+location:pune:velhe,location,Velhe,वेल्हे,http://localhost:3000/areas-served/pune/velhe,2026-12-06T00:00:00.000Z
+location:pune:purandar,location,Purandar,पुरंदर,http://localhost:3000/areas-served/pune/purandar,2026-12-06T00:00:00.000Z
+location:pune:khed,location,Khed,खेड,http://localhost:3000/areas-served/pune/khed,2026-12-06T00:00:00.000Z
+location:pune:junnar,location,Junnar,जुन्नर,http://localhost:3000/areas-served/pune/junnar,2026-12-06T00:00:00.000Z
+location:pune:ambegaon,location,Ambegaon,आंबेगाव,http://localhost:3000/areas-served/pune/ambegaon,2026-12-06T00:00:00.000Z
+location:nandurbar:nandurbar,location,Nandurbar,नंदुरबार,http://localhost:3000/areas-served/nandurbar/nandurbar,2026-12-06T00:00:00.000Z
+location:nandurbar:shahada,location,Shahada,शहादा,http://localhost:3000/areas-served/nandurbar/shahada,2026-12-06T00:00:00.000Z
+location:nandurbar:taloda,location,Taloda,तळोदा,http://localhost:3000/areas-served/nandurbar/taloda,2026-12-06T00:00:00.000Z
+location:nandurbar:navapur,location,Navapur,नवापूर,http://localhost:3000/areas-served/nandurbar/navapur,2026-12-06T00:00:00.000Z
+location:nandurbar:akkalkuwa,location,Akkalkuwa,अक्कलकुवा,http://localhost:3000/areas-served/nandurbar/akkalkuwa,2026-12-06T00:00:00.000Z
+location:nandurbar:akrani,location,Akrani,अक्राणी,http://localhost:3000/areas-served/nandurbar/akrani,2026-12-06T00:00:00.000Z
+topic:civil-disputes,legal_topic,Civil Disputes & Original Suits,दिवाणी वाद व मूळ दावे,http://localhost:3000/legal-resources/civil-disputes,2026-12-06T00:00:00.000Z
+topic:injunction,legal_topic,Temporary & Permanent Injunctions,तात्पुरता व कायमस्वरूपी मनाई हुकूम,http://localhost:3000/legal-resources/injunction,2026-12-06T00:00:00.000Z
+topic:recovery-of-money,legal_topic,Recovery of Money & Summary Suits,आर्थिक वसुली व संक्षिप्त दावे,http://localhost:3000/legal-resources/recovery-of-money,2026-12-06T00:00:00.000Z
+topic:bail,legal_topic,Regular Bail Proceedings,नियमित जामीन कार्यवाही,http://localhost:3000/legal-resources/bail,2026-12-06T00:00:00.000Z
+topic:anticipatory-bail,legal_topic,Anticipatory Bail Considerations,अटकपूर्व जामीन कार्यवाही,http://localhost:3000/legal-resources/anticipatory-bail,2026-12-06T00:00:00.000Z
+topic:criminal-complaints,legal_topic,Private Criminal Complaints & Magisterial Procedure,खाजगी फौजदारी तक्रारी व प्रक्रिया,http://localhost:3000/legal-resources/criminal-complaints,2026-12-06T00:00:00.000Z
+topic:divorce,legal_topic,Matrimonial & Divorce Proceedings,विवाह विच्छेदन व संमतीने घटस्फोट प्रक्रिया,http://localhost:3000/legal-resources/divorce,2026-12-06T00:00:00.000Z
+topic:maintenance,legal_topic,Maintenance & Interim Support,पोटगी व अंतरिम निर्वाह भत्ता कार्यवाही,http://localhost:3000/legal-resources/maintenance,2026-12-06T00:00:00.000Z
+topic:child-custody,legal_topic,"Child Custody, Visitation & Guardianship","बालक ताबा, भेट अधिकार व पालकत्व",http://localhost:3000/legal-resources/child-custody,2026-12-06T00:00:00.000Z
+topic:property-disputes,legal_topic,"Immovable Property, Partition & Possession Disputes","स्थावर मालमत्ता, ताबा व वाटप वाद",http://localhost:3000/legal-resources/property-disputes,2026-12-06T00:00:00.000Z
+topic:property-document-review,legal_topic,Property Title & Document Review (Due Diligence),मालमत्ता हक्क व दस्तऐवज तपासणी,http://localhost:3000/legal-resources/property-document-review,2026-12-06T00:00:00.000Z
+topic:sale-deed,legal_topic,"Sale Deeds, Agreements & Registration Formalities","खरेदीखत, करार व दस्त नोंदणी प्रक्रिया",http://localhost:3000/legal-resources/sale-deed,2026-12-06T00:00:00.000Z
+topic:legal-notice,legal_topic,Statutory & Contractual Legal Notices,वैधानिक व करारविषयक कायदेशीर नोटिसा,http://localhost:3000/legal-resources/legal-notice,2026-12-06T00:00:00.000Z
+topic:agreements,legal_topic,"Agreements, Deeds & Contractual Instruments","करारनामे, दस्तऐवज व लेखी अटी मसुदे",http://localhost:3000/legal-resources/agreements,2026-12-06T00:00:00.000Z
+topic:affidavits,legal_topic,"Affidavits, Declarations & Indemnity Instruments","प्रतिज्ञापत्रे, घोषणापत्रे व हमीपत्र दस्तऐवज",http://localhost:3000/legal-resources/affidavits,2026-12-06T00:00:00.000Z
+topic:loan-documentation,legal_topic,"Loan Agreements, Mortgages & Security Scrutiny","कर्ज करार, गहाण व तारण दस्तऐवज तपासणी",http://localhost:3000/legal-resources/loan-documentation,2026-12-06T00:00:00.000Z
+topic:banking-disputes,legal_topic,Banking Disputes & Section 138 Cheque Dishonour,बँकिंग वाद व कलम १३८ धनादेश अनादर प्रकरणे,http://localhost:3000/legal-resources/banking-disputes,2026-12-06T00:00:00.000Z
+topic:recovery-matters,legal_topic,Debt Recovery Claims & Borrower Defences,कर्ज वसुली दावे व कायदेशीर बचाव,http://localhost:3000/legal-resources/recovery-matters,2026-12-06T00:00:00.000Z
+topic:writ-petitions,legal_topic,"Writ Petitions (Bombay High Court, Aurangabad Bench)","रिट याचिका (मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठ)",http://localhost:3000/legal-resources/writ-petitions,2026-12-06T00:00:00.000Z
+topic:high-court-appeals-and-bail,legal_topic,"High Court Bail, Criminal Appeals & Quashing (Aurangabad Bench)","उच्च न्यायालयीन जामीन, फौजदारी अपिले व रद्दबातल याचिका",http://localhost:3000/legal-resources/high-court-appeals-and-bail,2026-12-06T00:00:00.000Z
+topic:legal-opinion-and-case-assessment,legal_topic,Written Legal Opinions & Documentary Case Assessment,लेखी विधी अभिप्राय व कागदपत्र प्रकरण विश्लेषण,http://localhost:3000/legal-resources/legal-opinion-and-case-assessment,2026-12-06T00:00:00.000Z
+topic:limitation-and-jurisdiction-assessment,legal_topic,"Limitation Periods, Territorial Jurisdiction & Forum Assessment","मुदत मर्यादा (Limitation), अधिकारक्षेत्र व न्यायालयीन मंच निवड",http://localhost:3000/legal-resources/limitation-and-jurisdiction-assessment,2026-12-06T00:00:00.000Z
+topic:property-mutation-and-land-records,legal_topic,"Property Mutation (Ferfar), 7/12 Extract & Land Record Appeals","मालमत्ता फेरफार (Ferfar), सातबारा उतारा व जमीन अभिलेख अपिले",http://localhost:3000/legal-resources/property-mutation-and-land-records,2026-12-06T00:00:00.000Z
+topic:specific-performance,legal_topic,Specific Performance of Contracts & Agreements to Sell,करार पूर्तता (Specific Performance) व साठेखत अंमलबजावणी दावे,http://localhost:3000/legal-resources/specific-performance,2026-12-06T00:00:00.000Z
+topic:discharge-and-trial-process,legal_topic,"Criminal Discharge Applications, Chargesheet Scrutiny & Trial Stages","फौजदारी दोषमुक्ती अर्ज, आरोपपत्र पडताळणी व खटला प्रक्रिया",http://localhost:3000/legal-resources/discharge-and-trial-process,2026-12-06T00:00:00.000Z
+topic:domestic-violence-protection,legal_topic,Domestic Violence Act Protection & Residence Proceedings,कौटुंबिक हिंसाचार संरक्षण कायदा (PWDVA) व निवास आदेश कार्यवाही,http://localhost:3000/legal-resources/domestic-violence-protection,2026-12-06T00:00:00.000Z
