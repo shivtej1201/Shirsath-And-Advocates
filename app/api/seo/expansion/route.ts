@@ -32,6 +32,11 @@ import {
   simulateRollbackScenario,
 } from '@/lib/seo/stage12-publication';
 import { summarizePhase8Combinations } from '@/lib/seo/phase8-combinations';
+import {
+  PHASE9_2_BILINGUAL_DRAFTS,
+  PHASE9_2_EXPAND_BLUEPRINTS,
+  summarizePhase92Expansion,
+} from '@/lib/seo/phase9-2-bilingual-expansion';
 import { createSupabaseServiceClient, isSupabaseConfigured } from '@/lib/supabase/server';
 
 const GetQuerySchema = z.object({
@@ -276,6 +281,20 @@ export async function GET(request: Request) {
         ],
       },
       phase8Summary: summarizePhase8Combinations(),
+      phase92: {
+        summary: summarizePhase92Expansion(),
+        drafts: PHASE9_2_BILINGUAL_DRAFTS.map((d) => ({
+          draftId: d.draftId,
+          publicationState: d.publicationState,
+          indexable: d.indexable,
+          inSitemap: d.inSitemap,
+          urlEn: d.en.urlPath,
+          urlMr: d.mr.urlPath,
+          enWordCount: d.en.wordCount,
+          mrWordCount: d.mr.wordCount,
+        })),
+        expandBlueprintsCount: PHASE9_2_EXPAND_BLUEPRINTS.length,
+      },
     },
     auth.requestId
   );

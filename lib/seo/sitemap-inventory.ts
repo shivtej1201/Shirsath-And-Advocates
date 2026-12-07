@@ -28,11 +28,22 @@ import {
 import { getIndexableServiceLocationMatrixEntries } from '@/lib/service-location-matrix';
 import { getCachedCanonicalSeoPageRecords } from '@/lib/seo/coverage-expansion';
 import { evaluateResearchClustersForExpansion } from '@/lib/seo/research-import';
+import { PHASE9_2_BILINGUAL_DRAFTS } from '@/lib/seo/phase9-2-bilingual-expansion';
 import {
   STAGE11_DRAFT_TOPICS,
   STAGE11_INPLACE_EXPANSIONS,
   type Stage11BilingualDraftTopic,
 } from '@/lib/seo/stage11-expansion';
+
+export interface ApprovableSitemapDraftTopic {
+  slug: string;
+  practiceSlug: string;
+  indexable: boolean;
+  approvedForIndexing: boolean;
+  inSitemap: boolean;
+  publicationState: string;
+  lastReviewedAt: string;
+}
 import { canonical, localizedPath } from '@/lib/utils';
 
 export type SitemapReconciliationClassification =
@@ -94,7 +105,7 @@ export const VERIFIED_CONTENT_TIMESTAMPS = {
 export const SITEMAP_PROTOCOL_URL_LIMIT = 50_000;
 
 export function getAuthoritativePublishedSitemapRecords(
-  extraApprovedTopics: Stage11BilingualDraftTopic[] = []
+  extraApprovedTopics: Array<Stage11BilingualDraftTopic | ApprovableSitemapDraftTopic> = []
 ): PublishedSitemapSourceRecord[] {
   const seenSubpaths = new Set<string>();
   const records: PublishedSitemapSourceRecord[] = [];
@@ -313,8 +324,8 @@ export function getAuthoritativePublishedSitemapRecords(
     });
   }
 
-  // 12. Newly authorized & promoted Stage 11+ topics (strictly skipped unless explicitly published & indexable)
-  for (const item of [...STAGE11_DRAFT_TOPICS, ...extraApprovedTopics]) {
+  // 12. Newly authorized & promoted Stage 11+ / Phase 9.2 topics (strictly skipped unless explicitly published & indexable)
+  for (const item of [...STAGE11_DRAFT_TOPICS, ...PHASE9_2_BILINGUAL_DRAFTS, ...extraApprovedTopics]) {
     if (
       (item.indexable as boolean) === true &&
       (item.approvedForIndexing as boolean) === true &&
@@ -342,7 +353,7 @@ export function getAuthoritativePublishedSitemapRecords(
 
 export function buildAuthoritativeSitemapEntries(params?: {
   baseUrl?: string;
-  extraApprovedTopics?: Stage11BilingualDraftTopic[];
+  extraApprovedTopics?: Array<Stage11BilingualDraftTopic | ApprovableSitemapDraftTopic>;
 }): MetadataRoute.Sitemap {
   const baseUrl = params?.baseUrl ?? getSiteUrl();
   const records = getAuthoritativePublishedSitemapRecords(params?.extraApprovedTopics);
@@ -585,18 +596,40 @@ export function buildCompleteUrlReconciliationInventory(params?: {
     }
   }
 
-  // 6. Stage 11 Draft Topics (EN + MR held non-indexable pending 5-stage approvals)
-  for (const d of STAGE11_DRAFT_TOPICS) {
+  // 6. Stage 11 & Phase 9.2 Bilingual Draft Topics (EN + MR held non-indexable pending 5-stage approvals)
+  const seenDraftPaths = new Set<string>();
+  for (const d of [
+    ...STAGE11_DRAFT_TOPICS.map((x) => ({
+      slug: x.slug,
+      practiceSlug: x.practiceSlug,
+      publicationState: x.publicationState,
+      enPath: x.en.urlPath,
+      mrPath: x.mr.urlPath,
+      sourceLabel: 'STAGE11_DRAFT_TOPICS (lib/seo/stage11-expansion.ts)',
+      typeLabel: 'Stage 11 Draft Legal Topic',
+    })),
+    ...PHASE9_2_BILINGUAL_DRAFTS.map((x) => ({
+      slug: x.slug,
+      practiceSlug: x.practiceSlug,
+      publicationState: x.publicationState,
+      enPath: x.en.urlPath,
+      mrPath: x.mr.urlPath,
+      sourceLabel: 'PHASE9_2_BILINGUAL_DRAFTS (lib/seo/phase9-2-bilingual-expansion.ts)',
+      typeLabel: 'Phase 9.2 Bilingual Draft Legal Topic',
+    })),
+  ]) {
     for (const locale of LOCALES) {
-      const rp = locale === 'en' ? d.en.urlPath : d.mr.urlPath;
+      const rp = locale === 'en' ? d.enPath : d.mrPath;
+      if (seenDraftPaths.has(rp)) continue;
+      seenDraftPaths.add(rp);
       allRoutes.push({
         routePath: rp,
         absoluteCanonicalUrl: canonical(rp, baseUrl),
         locale,
-        pageType: 'Stage 11 Draft Legal Topic',
+        pageType: d.typeLabel,
         practiceArea: d.practiceSlug,
         districtOrLocation: 'Maharashtra',
-        routeSource: 'STAGE11_DRAFT_TOPICS (lib/seo/stage11-expansion.ts)',
+        routeSource: d.sourceLabel,
         expectedHttpStatus: 404,
         canonicalTarget: canonical(rp, baseUrl),
         robotsIndexability: 'noindex, nofollow',

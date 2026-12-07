@@ -31,6 +31,7 @@ import {
   simulateRollbackScenario,
 } from '@/lib/seo/stage12-publication';
 import { summarizePhase8Combinations } from '@/lib/seo/phase8-combinations';
+import { summarizePhase92Expansion } from '@/lib/seo/phase9-2-bilingual-expansion';
 import { createSupabaseServiceClient, isSupabaseConfigured } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
@@ -120,6 +121,7 @@ export default async function AdminSeoQueriesPage() {
     targetIdentifier: 'app/sitemap.ts',
   });
   const phase8Summary = summarizePhase8Combinations();
+  const phase92Summary = summarizePhase92Expansion();
 
   const cannibalizationGsc = detectCannibalizationGroups({
     providerCode: 'google_search_console',
@@ -288,12 +290,13 @@ export default async function AdminSeoQueriesPage() {
             </p>
           </div>
           <div className="rounded border border-[#171717]/10 bg-[#FBF9F5] p-3">
-            <p className="font-semibold text-[#171717]">Phase 8 Individual 920-Row Audit</p>
+            <p className="font-semibold text-[#171717]">Phase 8 &amp; Phase 9.2 Bilingual Expansion</p>
             <p className="mt-1 text-[#6F6A62]">
               {phase8Summary.totalRows} workbook combos ({phase8Summary.uniqueCitiesCount} cities &times;{' '}
-              {phase8Summary.uniqueKeywordsCount} keywords) individually audited. Approved public additions:{' '}
-              {phase8Summary.publicAdditionsApprovedCount}. Search volume &amp; GSC/Bing metrics: null /
-              NOT_CONFIGURED.
+              {phase8Summary.uniqueKeywordsCount} keywords) + {phase92Summary.reconciledKeywordsTotal}/
+              {phase92Summary.workbookKeywordsTotal} keywords mapped ({phase92Summary.bilingualCreateDraftsCount}{' '}
+              EN/MR drafts held off-sitemap, {phase92Summary.bilingualExpandBlueprintsCount} enrichments).
+              Search volume &amp; GSC/Bing metrics: null / NOT_CONFIGURED.
             </p>
           </div>
         </div>
