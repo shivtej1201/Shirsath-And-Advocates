@@ -1,0 +1,20 @@
+metricOrCategory,count,notes
+previousBaselineCount,742,Prior verified 742-URL baseline (371 EN + 371 MR)
+totalDiscoveredRoutesAndEntries,863,"All public eligible routes, drafts, withheld candidates, redirects, admin, API, system assets, and workbook summary"
+totalPublicEligibleUrls,742,"All approved, published, indexable, non-duplicate EN + MR routes"
+totalAlreadyInSitemap,742,Exact entries emitted by app/sitemap.ts
+totalMissingEligibleUrls,0,Must always equal 0
+totalAddedUrls,0,No unapproved drafts promoted automatically
+totalEnEligible,371,Unprefixed English canonicals
+totalMrEligible,371,1:1 reciprocal /mr/* canonicals
+totalExcludedUrls,121,"Redirects, 404s, Admin, APIs, protocol files, unapproved drafts & legal holds"
+orphanPageCount,0,Verified zero orphans across all 742 built HTML routes
+duplicateCanonicalCount,0,Zero duplicate canonicals inside sitemap.xml
+classification:ELIGIBLE_AND_IN_SITEMAP,742,Exact one-to-one URL reconciliation bucket
+classification:INVALID_OR_404,23,Exact one-to-one URL reconciliation bucket
+classification:DRAFT_OR_UNAPPROVED,4,Exact one-to-one URL reconciliation bucket
+classification:NEEDS_CONTENT_REVIEW,10,Exact one-to-one URL reconciliation bucket
+classification:LEGAL_REVIEW_REQUIRED,5,Exact one-to-one URL reconciliation bucket
+classification:REDIRECT,26,Exact one-to-one URL reconciliation bucket
+classification:NON_INDEXABLE,52,Exact one-to-one URL reconciliation bucket
+classification:DUPLICATE_CANONICAL,1,Exact one-to-one URL reconciliation bucket

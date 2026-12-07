@@ -1,0 +1,3 @@
+urlOrKey,duplicateType,source,resolution
+/en/* (371 duplicate English prefix paths),CANONICAL_LOCALE_ALIAS_308,proxy.ts + generateStaticParams,Cleanly consolidated via 308 permanent redirect to unprefixed root EN canonicals
+public/llms.txt origin mismatch (`shirsath-and-advocates.vercel.app`),DOCUMENTED_ORIGIN_CONFLICT,public/llms.txt vs .env.local (localhost:3000) vs nap-and-backlinks (shirsathassociates.in),Do not silently overwrite content; align to final custom production domain at deploy time
