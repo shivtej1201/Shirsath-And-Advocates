@@ -5,8 +5,10 @@ import {
 import {
   buildPhase9ProductionMonitoringSnapshot,
   buildPhase9SearchIntelligenceBaseline,
+  buildUnifiedSearchIntelligenceDashboard,
   evaluatePhase9ApprovalBlockers,
   inspectPhase9EnvironmentAndMigrationStatus,
+  verifyNoClientServiceRoleExposure,
 } from '@/lib/seo/phase9-production-readiness';
 
 export async function GET(request: Request) {
@@ -19,9 +21,11 @@ export async function GET(request: Request) {
     {
       ok: true,
       environmentAndMigrations: inspectPhase9EnvironmentAndMigrationStatus(),
+      clientSecretSafety: verifyNoClientServiceRoleExposure(),
       monitors: buildPhase9ProductionMonitoringSnapshot(),
       approvalBlockers: evaluatePhase9ApprovalBlockers(),
       searchIntelligenceBaseline: buildPhase9SearchIntelligenceBaseline(),
+      unifiedIntelligenceReports: buildUnifiedSearchIntelligenceDashboard(),
     },
     auth.requestId
   );

@@ -14,6 +14,12 @@ export type ProviderConnectionStatus =
   | 'error'
   | 'disconnected';
 
+export type OperationalProviderState =
+  | 'NOT_CONFIGURED'
+  | 'CONNECTED'
+  | 'EXPIRED'
+  | 'ERROR';
+
 export type RankingBucket =
   | 'pos_1_3'
   | 'pos_4_10'
@@ -172,8 +178,10 @@ export interface ProviderStatusSummary {
   providerCode: SearchProviderCode;
   displayName: string;
   status: ProviderConnectionStatus;
+  operationalState: OperationalProviderState;
   envConfigured: boolean;
   propertyUri: string | null;
+  tokenExpiresAt?: string | null;
   lastVerifiedAt: string | null;
   lastErrorCode: string | null;
   missingEnvKeys: string[];

@@ -6,22 +6,36 @@ import {
 } from '@/app/api/seo/providers/gsc/properties/route';
 import { GET as readyGet } from '@/app/api/ready/route';
 import { GET as healthGet } from '@/app/api/health/route';
-import { fetchBingSitemapInfo } from '@/lib/seo-intelligence/providers/bing';
 import {
+  BingConfigurationError,
+  fetchBingSitemapInfo,
+  getBingConfig,
+} from '@/lib/seo-intelligence/providers/bing';
+import {
+  GscConfigurationError,
   fetchGscSearchAnalytics,
   fetchGscVerifiedSites,
+  getGscOAuthConfig,
   mapGscRowsToQueryObservations,
   refreshGscAccessToken,
 } from '@/lib/seo-intelligence/providers/gsc';
 import {
+  getRolePermissions,
   resolveAuthorizedAdminRecord,
 } from '@/lib/seo-intelligence/auth';
+import { resolveOperationalProviderState } from '@/lib/seo-intelligence/providers/status';
+import {
+  MULTI_STAGE_APPROVAL_STAGES,
+  applyMultiStageApprovalStep,
+} from '@/lib/seo/expansion-governance';
 import {
   buildPhase9ProductionMonitoringSnapshot,
   buildPhase9SearchIntelligenceBaseline,
+  buildUnifiedSearchIntelligenceDashboard,
   evaluatePhase9ApprovalBlockers,
   getCanonical742Summary,
   inspectPhase9EnvironmentAndMigrationStatus,
+  verifyNoClientServiceRoleExposure,
 } from '@/lib/seo/phase9-production-readiness';
 
 describe('Phase 9 Production Readiness, Provider Integration & Monitoring', () => {
@@ -227,5 +241,142 @@ describe('Phase 9 Production Readiness, Provider Integration & Monitoring', () =
     });
     expect(analystCheck.ok).toBe(false);
     if (!analystCheck.ok) expect(analystCheck.status).toBe(403);
+  });
+
+  it('validates migration schema constraints, zero client secret exposure, provider expiry/retries, 5-stage approvals, and 10 dashboard reports', async () => {
+    const envAudit = inspectPhase9EnvironmentAndMigrationStatus();
+    expect(
+      envAudit.migrations.every(
+        (m) =>
+          m.tablesCreatedCount > 0 &&
+          m.hasRlsEnabled &&
+          m.revokesPublicAccess &&
+          m.grantsServiceRoleAccess
+      )
+    ).toBe(true);
+    const totalExplicitIndexes = envAudit.migrations.reduce((sum, m) => sum + m.indexesCount, 0);
+    expect(totalExplicitIndexes).toBeGreaterThanOrEqual(20);
+
+    const clientSafety = verifyNoClientServiceRoleExposure();
+    expect(clientSafety.clean).toBe(true);
+    expect(clientSafety.exposedFiles).toEqual([]);
+
+    expect(
+      resolveOperationalProviderState({
+        status: 'connected',
+        envConfigured: true,
+        tokenExpiresAt: '2020-01-01T00:00:00.000Z',
+        nowMs: Date.parse('2026-12-08T00:00:00.000Z'),
+      })
+    ).toBe('EXPIRED');
+    expect(
+      resolveOperationalProviderState({
+        status: 'error',
+        envConfigured: true,
+      })
+    ).toBe('ERROR');
+    expect(
+      resolveOperationalProviderState({
+        status: 'not_configured',
+        envConfigured: false,
+      })
+    ).toBe('NOT_CONFIGURED');
+
+    const prevGoogleId = process.env.GOOGLE_CLIENT_ID;
+    const prevBingKey = process.env.BING_WEBMASTER_API_KEY;
+    delete process.env.GOOGLE_CLIENT_ID;
+    delete process.env.BING_WEBMASTER_API_KEY;
+    expect(() => getGscOAuthConfig()).toThrow(GscConfigurationError);
+    expect(() => getBingConfig()).toThrow(BingConfigurationError);
+    if (prevGoogleId !== undefined) process.env.GOOGLE_CLIENT_ID = prevGoogleId;
+    if (prevBingKey !== undefined) process.env.BING_WEBMASTER_API_KEY = prevBingKey;
+
+    let callCount = 0;
+    const flakyFetch = vi.fn(async () => {
+      callCount += 1;
+      if (callCount === 1) {
+        return new Response('Rate limited', { status: 429 });
+      }
+      return new Response(
+        JSON.stringify({ siteEntry: [{ siteUrl: 'https://shirsathassociates.in', permissionLevel: 'siteOwner' }] }),
+        { status: 200 }
+      );
+    }) as unknown as typeof fetch;
+
+    const sitesAfterRetry = await fetchGscVerifiedSites({ accessToken: 'tok', fetchImpl: flakyFetch });
+    expect(callCount).toBe(2);
+    expect(sitesAfterRetry[0].verified).toBe(true);
+
+    const reviewerUser = {
+      id: 'rev-1',
+      authUserId: 'rev-auth-1',
+      email: 'reviewer@example.com',
+      displayName: 'Reviewer',
+      role: 'reviewer' as const,
+      active: true,
+    };
+    const ownerUser = {
+      id: 'own-1',
+      authUserId: 'own-auth-1',
+      email: 'owner@example.com',
+      displayName: 'Adv. Chandan Shirsath',
+      role: 'owner' as const,
+      active: true,
+    };
+
+    const unauthorizedOwnerStage = applyMultiStageApprovalStep({
+      targetId: 'ST11-DRAFT-WILLS-SUCCESSION',
+      stage: 'owner_review',
+      decision: 'approved',
+      actorUser: reviewerUser,
+      actorPermissions: getRolePermissions('reviewer'),
+      complianceStatus: 'compliant',
+      versionReviewed: 'v1.0',
+      comments: 'Reviewer cannot execute owner review stage.',
+      requestId: 'req-1',
+    });
+    expect(unauthorizedOwnerStage.ok).toBe(false);
+
+    const missingReason = applyMultiStageApprovalStep({
+      targetId: 'ST11-DRAFT-WILLS-SUCCESSION',
+      stage: 'editorial_review',
+      decision: 'revision_requested',
+      actorUser: reviewerUser,
+      actorPermissions: getRolePermissions('reviewer'),
+      complianceStatus: 'compliant',
+      versionReviewed: 'v1.0',
+      comments: 'Needs Marathi citation clarity.',
+      requestId: 'req-2',
+    });
+    expect(missingReason.ok).toBe(false);
+
+    let wfState;
+    for (const st of MULTI_STAGE_APPROVAL_STAGES) {
+      const actor = st === 'owner_review' || st === 'final_publication_authorization' ? ownerUser : reviewerUser;
+      const stepRes = applyMultiStageApprovalStep({
+        workflow: wfState,
+        targetId: 'ST11-DRAFT-WILLS-SUCCESSION',
+        stage: st,
+        decision: 'approved',
+        actorUser: actor,
+        actorPermissions: getRolePermissions(actor.role),
+        complianceStatus: 'compliant',
+        versionReviewed: 'v1.0',
+        comments: `Verified stage ${st} cleanly with statutory compliance.`,
+        requestId: `req-${st}`,
+      });
+      expect(stepRes.ok).toBe(true);
+      if (stepRes.ok) {
+        wfState = stepRes.state;
+        if (st !== 'final_publication_authorization') {
+          expect(wfState.indexableAllowed).toBe(false);
+        }
+      }
+    }
+    expect(wfState?.indexableAllowed).toBe(true);
+
+    const dashboardReports = buildUnifiedSearchIntelligenceDashboard();
+    expect(dashboardReports).toHaveLength(10);
+    expect(dashboardReports.every((r) => r.observedMetricValue === null)).toBe(true);
   });
 });

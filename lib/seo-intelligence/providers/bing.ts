@@ -1,7 +1,7 @@
 import { createSupabaseServiceClient, isSupabaseConfigured } from '@/lib/supabase/server';
 import { decryptCredentialPayload, encryptCredentialPayload } from '../crypto';
 import type { PagePerformanceObservation, SearchQueryObservation } from '../types';
-import { normalizeObservedCanonicalPath } from './gsc';
+import { fetchWithTimeoutAndRetry, normalizeObservedCanonicalPath } from './gsc';
 
 export class BingConfigurationError extends Error {
   constructor(message = 'Bing Webmaster API credentials are NOT_CONFIGURED.') {
@@ -92,7 +92,12 @@ async function callBingEndpoint<T>(params: {
     endpoint.searchParams.set(k, v);
   }
 
-  const res = await fetchFn(endpoint.toString(), { method: 'GET' });
+  const res = await fetchWithTimeoutAndRetry({
+    url: endpoint.toString(),
+    init: { method: 'GET' },
+    fetchImpl: fetchFn,
+    retryDelayMs: params.fetchImpl ? 0 : 200,
+  });
   if (res.status === 429) {
     throw new BingApiError('Bing Webmaster API rate limit reached.', 429, 'RATE_LIMITED', true);
   }

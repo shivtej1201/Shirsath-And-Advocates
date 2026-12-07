@@ -200,3 +200,157 @@ export function applyClusterApprovalTransition(params: {
     },
   };
 }
+
+export const MULTI_STAGE_APPROVAL_STAGES = [
+  'editorial_review',
+  'legal_review',
+  'seo_technical_review',
+  'owner_review',
+  'final_publication_authorization',
+] as const;
+
+export type MultiStageApprovalStage = (typeof MULTI_STAGE_APPROVAL_STAGES)[number];
+export type MultiStageDecision = 'approved' | 'rejected' | 'revision_requested';
+
+export interface MultiStageReviewEntry {
+  stage: MultiStageApprovalStage;
+  decision: MultiStageDecision;
+  reviewerUserId: string;
+  reviewerEmail: string;
+  reviewerRole: SeoAdminUser['role'];
+  versionReviewed: string;
+  comments: string;
+  rejectionOrRevisionReason: string | null;
+  decidedAt: string;
+  requestId: string;
+}
+
+export interface MultiStageWorkflowState {
+  targetId: string;
+  versionReviewed: string;
+  indexableAllowed: boolean;
+  stageStates: Partial<Record<MultiStageApprovalStage, MultiStageReviewEntry>>;
+  auditTrail: MultiStageReviewEntry[];
+}
+
+export function applyMultiStageApprovalStep(params: {
+  workflow?: MultiStageWorkflowState;
+  targetId: string;
+  stage: MultiStageApprovalStage;
+  decision: MultiStageDecision;
+  actorUser: SeoAdminUser;
+  actorPermissions: SeoRolePermissions;
+  complianceStatus: 'compliant' | 'blocked_compliance' | 'pending_scope_review';
+  versionReviewed: string;
+  comments: string;
+  rejectionOrRevisionReason?: string;
+  requestId: string;
+  nowIso?: string;
+}):
+  | { ok: true; state: MultiStageWorkflowState; entry: MultiStageReviewEntry }
+  | { ok: false; status: number; errorCode: string; message: string } {
+  const { actorUser, actorPermissions, stage, decision, complianceStatus } = params;
+
+  if (!actorUser.active || !actorPermissions.canApproveChanges) {
+    return {
+      ok: false,
+      status: 403,
+      errorCode: 'INSUFFICIENT_ROLE',
+      message: 'User lacks approval permission.',
+    };
+  }
+
+  if (
+    (stage === 'owner_review' || stage === 'final_publication_authorization') &&
+    actorUser.role !== 'owner'
+  ) {
+    return {
+      ok: false,
+      status: 403,
+      errorCode: 'OWNER_ROLE_REQUIRED',
+      message: `Stage '${stage}' requires strict owner role authorization.`,
+    };
+  }
+
+  if (
+    decision === 'approved' &&
+    complianceStatus === 'blocked_compliance' &&
+    (stage === 'legal_review' || stage === 'final_publication_authorization')
+  ) {
+    return {
+      ok: false,
+      status: 409,
+      errorCode: 'COMPLIANCE_BLOCKED',
+      message: 'Blocked Bar Council compliance item cannot receive legal or final publication approval.',
+    };
+  }
+
+  const trimmedComments = params.comments.trim();
+  if (trimmedComments.length < 8) {
+    return {
+      ok: false,
+      status: 400,
+      errorCode: 'VALIDATION_ERROR',
+      message: 'Comments must be at least 8 characters.',
+    };
+  }
+
+  const trimmedReason = params.rejectionOrRevisionReason?.trim() || null;
+  if ((decision === 'rejected' || decision === 'revision_requested') && !trimmedReason) {
+    return {
+      ok: false,
+      status: 400,
+      errorCode: 'REASON_REQUIRED',
+      message: 'Rejection or revision reason is mandatory when declining approval.',
+    };
+  }
+
+  const prevStages = { ...(params.workflow?.stageStates ?? {}) };
+  if (stage === 'final_publication_authorization' && decision === 'approved') {
+    const priorStages: MultiStageApprovalStage[] = [
+      'editorial_review',
+      'legal_review',
+      'seo_technical_review',
+      'owner_review',
+    ];
+    const incomplete = priorStages.filter((s) => prevStages[s]?.decision !== 'approved');
+    if (incomplete.length > 0) {
+      return {
+        ok: false,
+        status: 409,
+        errorCode: 'PRIOR_STAGES_INCOMPLETE',
+        message: `Cannot issue final publication authorization; incomplete stages: ${incomplete.join(', ')}.`,
+      };
+    }
+  }
+
+  const entry: MultiStageReviewEntry = {
+    stage,
+    decision,
+    reviewerUserId: actorUser.id,
+    reviewerEmail: actorUser.email,
+    reviewerRole: actorUser.role,
+    versionReviewed: params.versionReviewed,
+    comments: trimmedComments,
+    rejectionOrRevisionReason: trimmedReason,
+    decidedAt: params.nowIso ?? new Date().toISOString(),
+    requestId: params.requestId,
+  };
+
+  prevStages[stage] = entry;
+  const allApproved = MULTI_STAGE_APPROVAL_STAGES.every(
+    (s) => prevStages[s]?.decision === 'approved'
+  );
+
+  return {
+    ok: true,
+    entry,
+    state: {
+      targetId: params.targetId,
+      versionReviewed: params.versionReviewed,
+      indexableAllowed: allApproved && complianceStatus === 'compliant',
+      stageStates: prevStages,
+      auditTrail: [entry, ...(params.workflow?.auditTrail ?? [])],
+    },
+  };
+}

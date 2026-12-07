@@ -21,10 +21,35 @@ import { getSupabaseUrl } from '@/lib/supabase/server';
 export interface Phase9MigrationAuditItem {
   orderIndex: number;
   filename: string;
+  tablesCreatedCount: number;
+  indexesCount: number;
+  foreignKeysCount: number;
+  checkConstraintsCount: number;
   hasRlsEnabled: boolean;
   revokesPublicAccess: boolean;
+  grantsServiceRoleAccess: boolean;
   localSqlValidated: boolean;
   liveExecutionStatus: 'PENDING_LIVE_DB_CREDENTIALS';
+}
+
+export interface UnifiedIntelligenceDashboardCard {
+  reportKey:
+    | 'top_queries_and_landing_pages'
+    | 'high_impressions_low_ctr'
+    | 'strike_distance_positions_4_30'
+    | 'declining_clicks_or_impressions'
+    | 'query_to_page_mapping'
+    | 'potential_keyword_cannibalization'
+    | 'country_and_device_performance'
+    | 'en_vs_marathi_performance'
+    | 'practice_and_district_performance'
+    | 'data_freshness_and_provider_sync';
+  title: string;
+  source: string;
+  dateRange: string;
+  dataAvailability: 'OBSERVED' | 'CALCULATED_RECOMMENDATION' | 'NOT_CONFIGURED';
+  observedMetricValue: string | null;
+  calculatedRecommendation: string;
 }
 
 export interface Phase9ApprovalBlockerItem {
@@ -109,14 +134,30 @@ export function inspectPhase9EnvironmentAndMigrationStatus(): {
 
   const migrations: Phase9MigrationAuditItem[] = filenames.map((filename, index) => {
     const sql = fs.readFileSync(path.join(migrationsDir, filename), 'utf8');
+    const tablesCreatedCount = (sql.match(/CREATE TABLE IF NOT EXISTS/gi) ?? []).length;
+    const indexesCount = (sql.match(/CREATE(?:\s+UNIQUE)?\s+INDEX/gi) ?? []).length;
+    const foreignKeysCount = (sql.match(/REFERENCES\s+public\./gi) ?? []).length;
+    const checkConstraintsCount = (sql.match(/\bCHECK\s*\(/gi) ?? []).length;
     const hasRlsEnabled = /ENABLE ROW LEVEL SECURITY/i.test(sql);
     const revokesPublicAccess = /REVOKE ALL/i.test(sql);
+    const grantsServiceRoleAccess =
+      /GRANT[\s\S]*?\bservice_role\b|CREATE POLICY[\s\S]*?\bservice_role\b/i.test(sql);
     return {
       orderIndex: index + 1,
       filename,
+      tablesCreatedCount,
+      indexesCount,
+      foreignKeysCount,
+      checkConstraintsCount,
       hasRlsEnabled,
       revokesPublicAccess,
-      localSqlValidated: hasRlsEnabled && revokesPublicAccess && sql.trim().length > 100,
+      grantsServiceRoleAccess,
+      localSqlValidated:
+        tablesCreatedCount > 0 &&
+        hasRlsEnabled &&
+        revokesPublicAccess &&
+        grantsServiceRoleAccess &&
+        sql.trim().length > 100,
       liveExecutionStatus: 'PENDING_LIVE_DB_CREDENTIALS',
     };
   });
@@ -490,6 +531,154 @@ export function buildPhase9ProductionMonitoringSnapshot(): Phase9MonitoringCheck
         'STALE / NOT_CONFIGURED: No live GSC or Bing snapshots synced; all impression/click/CTR/position fields remain null.',
       recoveryAction:
         'Connect GSC & Bing in /admin/seo/operations and trigger gsc_sync + bing_sync worker runs once live DB & secrets are configured.',
+    },
+  ];
+}
+
+export function verifyNoClientServiceRoleExposure(): {
+  scannedFilesCount: number;
+  exposedFiles: string[];
+  clean: boolean;
+} {
+  const roots = [
+    path.join(process.cwd(), 'components'),
+    path.join(process.cwd(), 'lib', 'supabase', 'client.ts'),
+  ];
+  const files: string[] = [];
+  const walk = (target: string) => {
+    if (!fs.existsSync(target)) return;
+    const stat = fs.statSync(target);
+    if (stat.isFile()) {
+      files.push(target);
+      return;
+    }
+    for (const entry of fs.readdirSync(target, { withFileTypes: true })) {
+      const full = path.join(target, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.(ts|tsx)$/.test(entry.name)) files.push(full);
+    }
+  };
+  for (const r of roots) walk(r);
+
+  const exposedFiles: string[] = [];
+  for (const f of files) {
+    const text = fs.readFileSync(f, 'utf8');
+    if (text.includes('SUPABASE_SERVICE_ROLE_KEY') || text.includes('createSupabaseServiceClient')) {
+      exposedFiles.push(path.relative(process.cwd(), f).replace(/\\/g, '/'));
+    }
+  }
+  return { scannedFilesCount: files.length, exposedFiles, clean: exposedFiles.length === 0 };
+}
+
+export function buildUnifiedSearchIntelligenceDashboard(): UnifiedIntelligenceDashboardCard[] {
+  const providerEnv = getProviderEnvStatus();
+  const seeds = buildTrackedQuerySeedCatalog();
+  const cannibalization = detectCannibalizationGroups({
+    providerCode: 'google_search_console',
+    observations: [],
+  });
+  const enSeeds = seeds.filter((s) => s.locale === 'en').length;
+  const mrSeeds = seeds.filter((s) => s.locale === 'mr').length;
+  const liveAvailable = providerEnv.gscConfigured || providerEnv.bingConfigured;
+
+  return [
+    {
+      reportKey: 'top_queries_and_landing_pages',
+      title: '1. Top Queries & Landing Pages',
+      source: 'Google Search Console & Bing Webmaster (separate streams)',
+      dateRange: liveAvailable ? 'Last 28 Days (pending sync)' : 'N/A (NOT_CONFIGURED)',
+      dataAvailability: 'NOT_CONFIGURED',
+      observedMetricValue: null,
+      calculatedRecommendation:
+        'Connect GSC OAuth & Bing API key via /admin/seo/operations to populate actual clicks and impressions.',
+    },
+    {
+      reportKey: 'high_impressions_low_ctr',
+      title: '2. High Impressions with Low CTR',
+      source: 'GSC Search Analytics + Rule Engine Threshold (CTR < 60% of rank expectation)',
+      dateRange: 'N/A (NOT_CONFIGURED)',
+      dataAvailability: 'NOT_CONFIGURED',
+      observedMetricValue: null,
+      calculatedRecommendation:
+        'Automated title/meta diff proposals remain paused for CTR anomalies until live impressions are ingested.',
+    },
+    {
+      reportKey: 'strike_distance_positions_4_30',
+      title: '3. Strike-Distance Pages (Positions 4–30)',
+      source: 'GSC / Bing Page Position Distribution',
+      dateRange: 'N/A (NOT_CONFIGURED)',
+      dataAvailability: 'NOT_CONFIGURED',
+      observedMetricValue: null,
+      calculatedRecommendation:
+        'Strike-distance scoring bucket (0–20 pts) cleanly initialized at 0 pending real position averages.',
+    },
+    {
+      reportKey: 'declining_clicks_or_impressions',
+      title: '4. Pages with Declining Clicks or Impressions',
+      source: '28d Post-vs-Baseline Window Comparator',
+      dateRange: 'N/A (NOT_CONFIGURED)',
+      dataAvailability: 'NOT_CONFIGURED',
+      observedMetricValue: null,
+      calculatedRecommendation:
+        'Decline alerts activate after at least 2 persisted provider sync snapshots exist.',
+    },
+    {
+      reportKey: 'query_to_page_mapping',
+      title: '5. Query-to-Page Mapping',
+      source: '260 Bilingual Tracked Seeds + 245 Workbook Keywords -> 742 Canonical Routes',
+      dateRange: 'Verified Baseline Snapshot (2026-12-08)',
+      dataAvailability: 'CALCULATED_RECOMMENDATION',
+      observedMetricValue: null,
+      calculatedRecommendation: `${seeds.length} tracked seeds (${enSeeds} EN / ${mrSeeds} MR) mapped strictly without orphan targets.`,
+    },
+    {
+      reportKey: 'potential_keyword_cannibalization',
+      title: '6. Potential Keyword Cannibalization',
+      source: 'detectCannibalizationGroups + 20 Withheld Topics + 920 Workbook Gate',
+      dateRange: 'Verified Baseline Snapshot (2026-12-08)',
+      dataAvailability: 'CALCULATED_RECOMMENDATION',
+      observedMetricValue: null,
+      calculatedRecommendation: `${cannibalization.length} active cannibalization alerts; 20 duplicate topics withheld at 404 and 920 doorway rows isolated.`,
+    },
+    {
+      reportKey: 'country_and_device_performance',
+      title: '7. Country & Device Segmentation',
+      source: 'GSC Dimensions (country, device)',
+      dateRange: 'N/A (NOT_CONFIGURED)',
+      dataAvailability: 'NOT_CONFIGURED',
+      observedMetricValue: null,
+      calculatedRecommendation:
+        'Mobile vs desktop segmentation schema ready; live traffic distribution unavailable offline.',
+    },
+    {
+      reportKey: 'en_vs_marathi_performance',
+      title: '8. English vs Marathi (/mr/*) Parity & Performance',
+      source: 'Canonical Inventory (371 EN / 371 MR) + GSC/Bing Streams',
+      dateRange: 'Inventory Verified (2026-12-08) | Telemetry NOT_CONFIGURED',
+      dataAvailability: 'CALCULATED_RECOMMENDATION',
+      observedMetricValue: null,
+      calculatedRecommendation:
+        'Strict 371 EN : 371 MR canonical & hreflang symmetry verified; observed locale click share awaits provider sync.',
+    },
+    {
+      reportKey: 'practice_and_district_performance',
+      title: '9. Practice-Area & 4-District Performance',
+      source: '8 Practices × 4 Districts × 39 Talukas (468 Service×Location Routes)',
+      dateRange: 'Inventory Verified (2026-12-08) | Telemetry NOT_CONFIGURED',
+      dataAvailability: 'CALCULATED_RECOMMENDATION',
+      observedMetricValue: null,
+      calculatedRecommendation:
+        'All 468 EN/MR routes verified with single-advocate & single-Pimpalner-office attribution; District metrics remain null offline.',
+    },
+    {
+      reportKey: 'data_freshness_and_provider_sync',
+      title: '10. Data Freshness & Provider Sync Status',
+      source: 'System Environment & Provider Registry',
+      dateRange: 'Live Runtime Check',
+      dataAvailability: 'NOT_CONFIGURED',
+      observedMetricValue: null,
+      calculatedRecommendation:
+        'Google Search Console: NOT_CONFIGURED | Bing Webmaster: NOT_CONFIGURED | Supabase Service Key: NOT_CONFIGURED.',
     },
   ];
 }

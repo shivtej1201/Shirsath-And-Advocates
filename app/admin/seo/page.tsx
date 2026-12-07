@@ -3,6 +3,7 @@ import { HorizontalDistributionChart } from '@/components/admin/AdminCharts';
 import { getCommandCenterOverviewData } from '@/lib/seo-intelligence/inventory-service';
 import { detectContentOpportunities } from '@/lib/seo-intelligence/content-gap';
 import { getTechnicalMonitorSnapshot } from '@/lib/seo-intelligence/technical-monitor';
+import { buildUnifiedSearchIntelligenceDashboard } from '@/lib/seo/phase9-production-readiness';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,6 +11,7 @@ export default async function AdminSeoOverviewPage() {
   const overview = await getCommandCenterOverviewData();
   const opportunities = detectContentOpportunities({});
   const technical = getTechnicalMonitorSnapshot();
+  const unifiedReports = buildUnifiedSearchIntelligenceDashboard();
 
   return (
     <div className="space-y-6">
@@ -119,6 +121,42 @@ export default async function AdminSeoOverviewPage() {
           ]}
         />
       </div>
+
+      <section
+        aria-label="Unified Search Intelligence Reports"
+        className="rounded-lg border border-[#171717]/12 bg-white p-5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-serif text-xl font-medium text-[#171717]">
+              Unified Search Intelligence Dashboard (10 Reports)
+            </h2>
+            <p className="mt-1 text-xs text-[#6F6A62]">
+              Every module distinguishes verified source/date range and separates calculated baseline
+              logic from observed GSC/Bing metrics (null while NOT_CONFIGURED).
+            </p>
+          </div>
+          <span className="rounded bg-[#F2EADF] px-2.5 py-1 text-[11px] font-medium text-[#7D5F32]">
+            Zero Fabricated Telemetry Enforced
+          </span>
+        </div>
+        <div className="mt-4 grid gap-3 md:grid-cols-2 text-xs">
+          {unifiedReports.map((rep) => (
+            <div key={rep.reportKey} className="rounded border border-[#171717]/10 bg-[#FBF9F5] p-3">
+              <div className="flex items-start justify-between gap-2">
+                <span className="font-semibold text-[#171717]">{rep.title}</span>
+                <span className="shrink-0 rounded bg-[#F2EADF] px-2 py-0.5 text-[10px] font-semibold text-[#7D5F32]">
+                  {rep.dataAvailability}
+                </span>
+              </div>
+              <p className="mt-1 text-[11px] text-[#6F6A62]">
+                Source: {rep.source} · Window: {rep.dateRange}
+              </p>
+              <p className="mt-1 text-[#171717]">{rep.calculatedRecommendation}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

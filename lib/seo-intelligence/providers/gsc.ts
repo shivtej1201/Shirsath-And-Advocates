@@ -11,6 +11,43 @@ import type {
 export const GSC_READONLY_SCOPE = 'https://www.googleapis.com/auth/webmasters.readonly';
 const OAUTH_STATE_TTL_MS = 10 * 60 * 1000;
 
+export async function fetchWithTimeoutAndRetry(params: {
+  url: string;
+  init?: RequestInit;
+  fetchImpl?: typeof fetch;
+  timeoutMs?: number;
+  maxRetries?: number;
+  retryDelayMs?: number;
+}): Promise<Response> {
+  const fetchFn = params.fetchImpl ?? fetch;
+  const timeoutMs = params.timeoutMs ?? 12_000;
+  const maxRetries = Math.max(0, Math.min(params.maxRetries ?? 2, 4));
+  const retryDelayMs = params.retryDelayMs ?? 150;
+
+  let lastError: unknown;
+  for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+    try {
+      const res = await fetchFn(params.url, {
+        ...params.init,
+        signal: params.init?.signal ?? AbortSignal.timeout(timeoutMs),
+      });
+      if ((res.status === 429 || res.status >= 500) && attempt < maxRetries) {
+        if (retryDelayMs > 0) {
+          await new Promise((resolve) => setTimeout(resolve, retryDelayMs * (attempt + 1)));
+        }
+        continue;
+      }
+      return res;
+    } catch (err) {
+      lastError = err;
+      if (attempt < maxRetries && retryDelayMs > 0) {
+        await new Promise((resolve) => setTimeout(resolve, retryDelayMs * (attempt + 1)));
+      }
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error('Provider network request failed.');
+}
+
 export class GscConfigurationError extends Error {
   constructor(message = 'Google Search Console credentials are NOT_CONFIGURED.') {
     super(message);
@@ -261,19 +298,24 @@ export async function fetchGscSearchAnalytics(params: {
 
   for (let pageIdx = 0; pageIdx < maxPages; pageIdx += 1) {
     const startRow = pageIdx * rowLimit;
-    const res = await fetchFn(endpoint, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${params.accessToken}`,
-        'Content-Type': 'application/json',
+    const res = await fetchWithTimeoutAndRetry({
+      url: endpoint,
+      init: {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${params.accessToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          startDate: params.startDate,
+          endDate: params.endDate,
+          dimensions: params.dimensions,
+          rowLimit,
+          startRow,
+        }),
       },
-      body: JSON.stringify({
-        startDate: params.startDate,
-        endDate: params.endDate,
-        dimensions: params.dimensions,
-        rowLimit,
-        startRow,
-      }),
+      fetchImpl: fetchFn,
+      retryDelayMs: params.fetchImpl ? 0 : 200,
     });
 
     if (res.status === 429) {
@@ -511,11 +553,16 @@ export async function fetchGscVerifiedSites(params: {
   fetchImpl?: typeof fetch;
 }): Promise<GscVerifiedSiteEntry[]> {
   const fetchFn = params.fetchImpl ?? fetch;
-  const res = await fetchFn('https://www.googleapis.com/webmasters/v3/sites', {
-    method: 'GET',
-    headers: {
-      Authorization: `Bearer ${params.accessToken}`,
+  const res = await fetchWithTimeoutAndRetry({
+    url: 'https://www.googleapis.com/webmasters/v3/sites',
+    init: {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${params.accessToken}`,
+      },
     },
+    fetchImpl: fetchFn,
+    retryDelayMs: params.fetchImpl ? 0 : 200,
   });
 
   if (res.status === 429) {

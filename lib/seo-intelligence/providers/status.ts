@@ -1,6 +1,31 @@
 import { createSupabaseServiceClient, isSupabaseConfigured } from '@/lib/supabase/server';
 import { isEncryptionConfigured } from '../crypto';
-import type { ProviderStatusSummary, SearchProviderCode } from '../types';
+import type {
+  OperationalProviderState,
+  ProviderStatusSummary,
+  SearchProviderCode,
+} from '../types';
+
+export function resolveOperationalProviderState(params: {
+  status: ProviderStatusSummary['status'];
+  envConfigured: boolean;
+  tokenExpiresAt?: string | null;
+  nowMs?: number;
+}): OperationalProviderState {
+  if (!params.envConfigured || params.status === 'not_configured' || params.status === 'disconnected') {
+    return 'NOT_CONFIGURED';
+  }
+  if (params.status === 'error') {
+    return 'ERROR';
+  }
+  if (params.tokenExpiresAt) {
+    const expMs = Date.parse(params.tokenExpiresAt);
+    if (!Number.isNaN(expMs) && expMs <= (params.nowMs ?? Date.now())) {
+      return 'EXPIRED';
+    }
+  }
+  return params.status === 'connected' ? 'CONNECTED' : 'NOT_CONFIGURED';
+}
 
 export function getProviderEnvStatus(): {
   supabaseConfigured: boolean;
@@ -41,6 +66,7 @@ export async function getAllProviderStatuses(): Promise<ProviderStatusSummary[]>
       providerCode: 'google_search_console',
       displayName: 'Google Search Console',
       status: 'not_configured',
+      operationalState: 'NOT_CONFIGURED',
       envConfigured: env.gscConfigured,
       propertyUri: null,
       lastVerifiedAt: null,
@@ -54,6 +80,7 @@ export async function getAllProviderStatuses(): Promise<ProviderStatusSummary[]>
       providerCode: 'bing_webmaster',
       displayName: 'Bing Webmaster Tools',
       status: 'not_configured',
+      operationalState: 'NOT_CONFIGURED',
       envConfigured: env.bingConfigured,
       propertyUri: process.env.BING_WEBMASTER_SITE_URL?.trim() || null,
       lastVerifiedAt: null,
@@ -67,6 +94,7 @@ export async function getAllProviderStatuses(): Promise<ProviderStatusSummary[]>
       providerCode: 'geo_manual',
       displayName: 'GEO / AI Search Verification Ledger',
       status: 'connected',
+      operationalState: 'CONNECTED',
       envConfigured: true,
       propertyUri: null,
       lastVerifiedAt: null,
@@ -85,7 +113,7 @@ export async function getAllProviderStatuses(): Promise<ProviderStatusSummary[]>
     const [{ data: connections }, { data: properties }] = await Promise.all([
       service
         .from('seo_provider_connections')
-        .select('provider_code, status, last_verified_at, last_error_code'),
+        .select('provider_code, status, token_expires_at, last_verified_at, last_error_code'),
       service
         .from('seo_search_properties')
         .select('provider_code, property_uri, is_primary'),
@@ -103,9 +131,15 @@ export async function getAllProviderStatuses(): Promise<ProviderStatusSummary[]>
       const code = c.provider_code as SearchProviderCode;
       if (defaults[code]) {
         defaults[code].status = c.status as ProviderStatusSummary['status'];
+        defaults[code].tokenExpiresAt = (c.token_expires_at as string | null) ?? null;
         defaults[code].lastVerifiedAt = (c.last_verified_at as string | null) ?? null;
         defaults[code].lastErrorCode = (c.last_error_code as string | null) ?? null;
         defaults[code].propertyUri = propByProvider.get(code) ?? defaults[code].propertyUri;
+        defaults[code].operationalState = resolveOperationalProviderState({
+          status: defaults[code].status,
+          envConfigured: defaults[code].envConfigured,
+          tokenExpiresAt: defaults[code].tokenExpiresAt,
+        });
       }
     }
   } catch {
