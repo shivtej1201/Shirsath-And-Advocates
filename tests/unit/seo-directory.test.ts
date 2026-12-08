@@ -67,18 +67,21 @@ describe('Single-source directory, approval gating, and advocate coverage contex
     expect(nonExistent).toBeUndefined();
   });
 
-  it('exposes verified phone/WhatsApp 7887512383 by default while allowing clean explicit overrides', () => {
+  it('exposes verified phone/WhatsApp 7887512383 and email shirsathassociates@gmail.com by default while allowing clean explicit overrides', () => {
     const defaultChannels = getContactChannels('en');
     expect(defaultChannels.hasVerifiedPhone).toBe(true);
     expect(defaultChannels.phoneDisplay).toBe('7887512383');
     expect(defaultChannels.phoneHref).toBe('tel:+917887512383');
     expect(defaultChannels.whatsapp.href).toBe('https://wa.me/917887512383');
-    expect(defaultChannels.hasVerifiedEmail).toBe(false);
-    expect(defaultChannels.emailHref).toBeNull();
+    expect(defaultChannels.hasVerifiedEmail).toBe(true);
+    expect(defaultChannels.emailDisplay).toBe('shirsathassociates@gmail.com');
+    expect(defaultChannels.emailHref).toBe('mailto:shirsathassociates@gmail.com');
 
     const overriddenNull = getContactChannels('en', { phone: null, email: null, whatsappNumber: null });
     expect(overriddenNull.hasVerifiedPhone).toBe(false);
     expect(overriddenNull.phoneHref).toBeNull();
+    expect(overriddenNull.hasVerifiedEmail).toBe(false);
+    expect(overriddenNull.emailHref).toBeNull();
     expect(overriddenNull.whatsapp.enabled).toBe(false);
     expect(overriddenNull.contactFormHref).toBe('/contact');
 

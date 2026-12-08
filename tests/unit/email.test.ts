@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   buildOfficeEmailSubject,
@@ -63,6 +65,7 @@ describe('Contact email templates and delivery', () => {
     );
     expect(acknowledgementHtml).toContain('ENQ-2026-000123');
     expect(acknowledgementHtml).toContain('General office query');
+    expect(acknowledgementHtml).toContain('shirsathassociates@gmail.com');
     expect(acknowledgementHtml).toContain('does not establish an advocate-client relationship');
   });
 
@@ -181,8 +184,8 @@ describe('Contact email templates and delivery', () => {
     ).rejects.toBeInstanceOf(EmailTimeoutError);
   });
 
-  it('rejects unverified freemail sender addresses and allows verified domain or Resend sandbox senders', () => {
-    expect(isValidResendSenderAddress('sonawaneshivtej12@gmail.com')).toBe(false);
+  it('routes office notifications to shirsathassociates@gmail.com while keeping sender identity separately configured and rejecting Gmail senders', async () => {
+    expect(isValidResendSenderAddress('shirsathassociates@gmail.com')).toBe(false);
     expect(isValidResendSenderAddress('Shirsath <user@gmail.com>')).toBe(false);
     expect(isValidResendSenderAddress('office@yahoo.com')).toBe(false);
     expect(
@@ -197,6 +200,44 @@ describe('Contact email templates and delivery', () => {
     expect(buildVisitorAcknowledgementSubject('en')).toBe(
       'Acknowledgement of your enquiry — Shirsath & Associates'
     );
+
+    process.env.RESEND_API_KEY = 're_test_key';
+    process.env.CONTACT_EMAIL = 'shirsathassociates@gmail.com';
+    process.env.CONTACT_FROM_EMAIL = 'Shirsath & Associates <no-reply@shirsathassociates.in>';
+
+    sendMock
+      .mockResolvedValueOnce({ data: { id: 'adm_2' }, error: null })
+      .mockResolvedValueOnce({ data: { id: 'ack_2' }, error: null });
+
+    await sendContactEmails({
+      name: 'Meera Deshmukh',
+      email: 'meera@example.com',
+      phone: '+91 98230 12346',
+      subject: 'Office contact check',
+      preferredLanguage: 'en',
+      message: 'Confirming office correspondence details.',
+      consent: true,
+      honeypot: '',
+      locale: 'en',
+    });
+
+    expect(sendMock.mock.calls[0][0]).toMatchObject({
+      from: 'Shirsath & Associates <no-reply@shirsathassociates.in>',
+      to: 'shirsathassociates@gmail.com',
+      replyTo: 'meera@example.com',
+    });
+    expect(sendMock.mock.calls[1][0]).toMatchObject({
+      from: 'Shirsath & Associates <no-reply@shirsathassociates.in>',
+      to: 'meera@example.com',
+    });
+  });
+
+  it('preserves valid SVG XML syntax on public SVG assets without stale email strings', () => {
+    const svgPath = path.join(process.cwd(), 'public', 'favicon', 'favicon.svg');
+    const svg = fs.readFileSync(svgPath, 'utf8');
+    expect(svg).toMatch(/^<svg[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"[^>]*viewBox="0 0 64 64"/);
+    expect(svg).toContain('</svg>');
+    expect(svg).not.toMatch(/sonawaneshivtej|@example\./i);
   });
 
   it('tracks office and visitor acknowledgement delivery statuses independently', async () => {

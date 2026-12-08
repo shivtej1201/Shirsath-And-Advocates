@@ -288,7 +288,7 @@ export default async function OfficePage({
                             href={row.href}
                             target={row.isExternal ? '_blank' : undefined}
                             rel={row.isExternal ? 'noopener noreferrer' : undefined}
-                            className="font-medium underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                            className="inline-flex min-h-[44px] items-center break-all font-medium underline decoration-gold underline-offset-4 hover:text-gold-accessible sm:break-normal"
                           >
                             {row.value}
                           </a>

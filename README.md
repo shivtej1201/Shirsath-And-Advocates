@@ -59,8 +59,9 @@ See [.env.example](.env.example):
 ```text
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 RESEND_API_KEY=
-CONTACT_EMAIL=
+CONTACT_EMAIL=shirsathassociates@gmail.com
 CONTACT_FROM_EMAIL=
+NEXT_PUBLIC_VERIFIED_OFFICE_EMAIL=shirsathassociates@gmail.com
 NEXT_PUBLIC_GA_MEASUREMENT_ID=
 NEXT_PUBLIC_GOOGLE_MAPS_URL=https://www.google.com/maps/search/?api=1&query=Dhule,+Maharashtra
 ```

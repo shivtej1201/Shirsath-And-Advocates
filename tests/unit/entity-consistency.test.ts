@@ -161,6 +161,11 @@ describe('US-07 GEO / Entity / Knowledge-Graph readiness', () => {
       description: getContent('mr').seo.pages.home.description,
     });
 
+    const orgEn = buildOrganizationEntity('en');
+    const orgMr = buildOrganizationEntity('mr');
+    expect(orgEn.email).toBe('shirsathassociates@gmail.com');
+    expect(orgMr.email).toBe('shirsathassociates@gmail.com');
+
     expect(
       validatePageEntityConsistency({
         routePath: '/',

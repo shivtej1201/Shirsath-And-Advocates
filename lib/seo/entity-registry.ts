@@ -35,6 +35,7 @@ export interface RegistryOrganizationEntity {
   officialOfficeAddressEn: string;
   officialOfficeAddressMr: string;
   telephone: string;
+  email: string;
   officeHoursEn: string;
   officeHoursMr: string;
   enquiryAvailability: string;
@@ -142,6 +143,7 @@ export function getCanonicalEntityGraph(
     officialOfficeAddressEn: OFFICE_CONFIG.addressEn,
     officialOfficeAddressMr: OFFICE_CONFIG.addressMr,
     telephone: OFFICE_CONFIG.phoneE164,
+    email: OFFICE_CONFIG.email,
     officeHoursEn: OFFICE_CONFIG.officeHoursEn,
     officeHoursMr: OFFICE_CONFIG.officeHoursMr,
     enquiryAvailability: OFFICE_CONFIG.availabilityEn,

@@ -62,6 +62,32 @@ function buildPostalAddress(model: CanonicalEntityModel) {
   };
 }
 
+function buildEnquiryAvailableChannel(model: CanonicalEntityModel): Record<string, unknown> {
+  const channel: Record<string, unknown> = {
+    '@type': 'ServiceChannel',
+    serviceUrl: model.contact.contactPageUrl,
+    availableLanguage: ['English', 'Hindi', 'Marathi'],
+    hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
+  };
+
+  if (model.contact.telephone || model.contact.email) {
+    const contactPoint: Record<string, unknown> = {
+      '@type': 'ContactPoint',
+      contactType: 'enquiries',
+      availableLanguage: ['English', 'Hindi', 'Marathi'],
+    };
+    if (model.contact.telephone) {
+      contactPoint.telephone = model.contact.telephone;
+    }
+    if (model.contact.email) {
+      contactPoint.email = model.contact.email;
+    }
+    channel.servicePhone = contactPoint;
+  }
+
+  return channel;
+}
+
 function buildAreaServedRef(location: CanonicalVerifiedLocation, locale: Locale) {
   return {
     '@type': 'AdministrativeArea',
@@ -271,6 +297,10 @@ export function buildOrganizationEntity(
     organization.telephone = model.contact.telephone;
   }
 
+  if (model.contact.email) {
+    organization.email = model.contact.email;
+  }
+
   if (model.sameAs.length > 0) {
     organization.sameAs = model.sameAs;
   }
@@ -289,20 +319,7 @@ export function buildLegalServiceEntity(
     url: member.url,
   }));
 
-  const availableChannel: Record<string, unknown> = {
-    '@type': 'ServiceChannel',
-    serviceUrl: model.contact.contactPageUrl,
-    availableLanguage: ['English', 'Hindi', 'Marathi'],
-    hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
-  };
-  if (model.contact.telephone) {
-    availableChannel.servicePhone = {
-      '@type': 'ContactPoint',
-      telephone: model.contact.telephone,
-      contactType: 'enquiries',
-      availableLanguage: ['English', 'Hindi', 'Marathi'],
-    };
-  }
+  const availableChannel = buildEnquiryAvailableChannel(model);
 
   const legalService: Record<string, unknown> = {
     '@context': SCHEMA_CONTEXT,
@@ -327,6 +344,9 @@ export function buildLegalServiceEntity(
 
   if (model.contact.telephone) {
     legalService.telephone = model.contact.telephone;
+  }
+  if (model.contact.email) {
+    legalService.email = model.contact.email;
   }
 
   const highCourtArea = buildHighCourtAreaRef(model, locale);
@@ -458,12 +478,7 @@ export function buildServiceEntity(params: {
       '@id': model.organization.id,
       name: model.organization.name,
     },
-    availableChannel: {
-      '@type': 'ServiceChannel',
-      serviceUrl: model.contact.contactPageUrl,
-      availableLanguage: ['English', 'Hindi', 'Marathi'],
-      hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
-    },
+    availableChannel: buildEnquiryAvailableChannel(model),
   };
 
   if (isHighCourt) {
@@ -676,16 +691,14 @@ export function buildAreasServedDistrictEntityGraph(params: {
       name: member.name,
       url: member.url,
     })),
-    availableChannel: {
-      '@type': 'ServiceChannel',
-      serviceUrl: model.contact.contactPageUrl,
-      availableLanguage: ['English', 'Hindi', 'Marathi'],
-      hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
-    },
+    availableChannel: buildEnquiryAvailableChannel(model),
   };
 
   if (model.contact.telephone) {
     districtLegalService.telephone = model.contact.telephone;
+  }
+  if (model.contact.email) {
+    districtLegalService.email = model.contact.email;
   }
 
   if (model.sameAs.length > 0) {
@@ -791,12 +804,7 @@ export function buildPracticeLocationEntityGraph(params: {
         url: adv.url,
       })),
       areaServed,
-      availableChannel: {
-        '@type': 'ServiceChannel',
-        serviceUrl: model.contact.contactPageUrl,
-        availableLanguage: ['English', 'Hindi', 'Marathi'],
-        hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
-      },
+      availableChannel: buildEnquiryAvailableChannel(model),
     },
     ...matchedTeam.map((adv) => buildPersonNode(adv, model)),
     buildBreadcrumbEntity(breadcrumbs),
@@ -871,20 +879,7 @@ export function buildServiceLocationEntityGraph(params: {
     url: member.url,
   }));
 
-  const availableChannel: Record<string, unknown> = {
-    '@type': 'ServiceChannel',
-    serviceUrl: model.contact.contactPageUrl,
-    availableLanguage: ['English', 'Hindi', 'Marathi'],
-    hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
-  };
-  if (model.contact.telephone) {
-    availableChannel.servicePhone = {
-      '@type': 'ContactPoint',
-      telephone: model.contact.telephone,
-      contactType: 'enquiries',
-      availableLanguage: ['English', 'Hindi', 'Marathi'],
-    };
-  }
+  const availableChannel = buildEnquiryAvailableChannel(model);
 
   const locationLegalService: Record<string, unknown> = {
     '@context': SCHEMA_CONTEXT,
@@ -908,6 +903,9 @@ export function buildServiceLocationEntityGraph(params: {
 
   if (model.contact.telephone) {
     locationLegalService.telephone = model.contact.telephone;
+  }
+  if (model.contact.email) {
+    locationLegalService.email = model.contact.email;
   }
 
   const graph: Record<string, unknown>[] = [
@@ -1018,20 +1016,7 @@ export function buildServiceLocationMatrixEntityGraph(params: {
     url: member.url,
   }));
 
-  const availableChannel: Record<string, unknown> = {
-    '@type': 'ServiceChannel',
-    serviceUrl: model.contact.contactPageUrl,
-    availableLanguage: ['English', 'Hindi', 'Marathi'],
-    hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
-  };
-  if (model.contact.telephone) {
-    availableChannel.servicePhone = {
-      '@type': 'ContactPoint',
-      telephone: model.contact.telephone,
-      contactType: 'enquiries',
-      availableLanguage: ['English', 'Hindi', 'Marathi'],
-    };
-  }
+  const availableChannel = buildEnquiryAvailableChannel(model);
 
   const legalServiceNode: Record<string, unknown> = {
     '@context': SCHEMA_CONTEXT,
@@ -1056,6 +1041,9 @@ export function buildServiceLocationMatrixEntityGraph(params: {
 
   if (model.contact.telephone) {
     legalServiceNode.telephone = model.contact.telephone;
+  }
+  if (model.contact.email) {
+    legalServiceNode.email = model.contact.email;
   }
 
   const serviceNode: Record<string, unknown> = {
@@ -1251,19 +1239,33 @@ export function buildLegalTopicEntityGraph(params: {
     url: member.url,
   }));
 
-  const availableChannel: Record<string, unknown> = {
-    '@type': 'ServiceChannel',
-    serviceUrl: model.contact.contactPageUrl,
-    availableLanguage: ['English', 'Hindi', 'Marathi'],
-    hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
+  const availableChannel = buildEnquiryAvailableChannel(model);
+
+  const topicLegalService: Record<string, unknown> = {
+    '@context': SCHEMA_CONTEXT,
+    '@type': 'LegalService',
+    '@id': legalServiceId,
+    name: `${model.organization.name} — ${entry.title}`,
+    description: entry.seoDescription,
+    url: pageUrl,
+    inLanguage: LOCALE_HTML_LANG[locale],
+    serviceType: entry.practiceTitle,
+    address: buildPostalAddress(model),
+    openingHoursSpecification: [VERIFIED_OFFICE_HOURS_SPEC],
+    areaServed: areaServedValue,
+    parentOrganization: {
+      '@type': 'Organization',
+      '@id': model.organization.id,
+      name: model.organization.name,
+    },
+    provider: providerRefs,
+    availableChannel,
   };
   if (model.contact.telephone) {
-    availableChannel.servicePhone = {
-      '@type': 'ContactPoint',
-      telephone: model.contact.telephone,
-      contactType: 'enquiries',
-      availableLanguage: ['English', 'Hindi', 'Marathi'],
-    };
+    topicLegalService.telephone = model.contact.telephone;
+  }
+  if (model.contact.email) {
+    topicLegalService.email = model.contact.email;
   }
 
   const graph: Record<string, unknown>[] = [
@@ -1297,26 +1299,7 @@ export function buildLegalTopicEntityGraph(params: {
       provider: providerRefs.length === 1 ? providerRefs[0] : providerRefs,
       availableChannel,
     },
-    {
-      '@context': SCHEMA_CONTEXT,
-      '@type': 'LegalService',
-      '@id': legalServiceId,
-      name: `${model.organization.name} — ${entry.title}`,
-      description: entry.seoDescription,
-      url: pageUrl,
-      inLanguage: LOCALE_HTML_LANG[locale],
-      serviceType: entry.practiceTitle,
-      address: buildPostalAddress(model),
-      openingHoursSpecification: [VERIFIED_OFFICE_HOURS_SPEC],
-      areaServed: areaServedValue,
-      parentOrganization: {
-        '@type': 'Organization',
-        '@id': model.organization.id,
-        name: model.organization.name,
-      },
-      provider: providerRefs,
-      availableChannel,
-    },
+    topicLegalService,
   ];
 
   if (entry.faqs.length > 0) {
@@ -1388,20 +1371,7 @@ export function buildTopicLocationEntityGraph(params: {
     url: primaryProvider.url,
   };
 
-  const availableChannel: Record<string, unknown> = {
-    '@type': 'ServiceChannel',
-    serviceUrl: model.contact.contactPageUrl,
-    availableLanguage: ['English', 'Hindi', 'Marathi'],
-    hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
-  };
-  if (model.contact.telephone) {
-    availableChannel.servicePhone = {
-      '@type': 'ContactPoint',
-      telephone: model.contact.telephone,
-      contactType: 'enquiries',
-      availableLanguage: ['English', 'Hindi', 'Marathi'],
-    };
-  }
+  const availableChannel = buildEnquiryAvailableChannel(model);
 
   const legalServiceNode: Record<string, unknown> = {
     '@context': SCHEMA_CONTEXT,
@@ -1425,6 +1395,9 @@ export function buildTopicLocationEntityGraph(params: {
   };
   if (model.contact.telephone) {
     legalServiceNode.telephone = model.contact.telephone;
+  }
+  if (model.contact.email) {
+    legalServiceNode.email = model.contact.email;
   }
 
   const graph: Record<string, unknown>[] = [

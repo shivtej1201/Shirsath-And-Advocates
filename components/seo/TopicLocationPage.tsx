@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import { getVerifiedAdvocatesForCoverage } from '@/lib/advocate-directory';
 import { getContactChannels } from '@/lib/contact-directory';
 import { getOfficeSnapshot } from '@/lib/office';
@@ -92,8 +92,8 @@ export function TopicLocationPage({
               </p>
               <p className="mt-2 font-sans text-xs leading-relaxed text-charcoal/85">
                 {isMr
-                  ? `संपर्क व व्हॉट्सअ‍ॅप: ${officeSnapshot.phoneDisplay} · उपलब्धता: ${officeSnapshot.availability} · कार्यालय वेळ: ${officeSnapshot.officeHours} · अधिकृत कार्यालय तपशील कार्यालय पृष्ठावर पहा.`
-                  : `Mobile & WhatsApp: ${officeSnapshot.phoneDisplay} · Availability: ${officeSnapshot.availability} · Office Hours: ${officeSnapshot.officeHours} · Central office particulars on the Office page.`}
+                  ? `संपर्क व व्हॉट्सअ‍ॅप: ${officeSnapshot.phoneDisplay} · ईमेल: ${officeSnapshot.email} · उपलब्धता: ${officeSnapshot.availability} · कार्यालय वेळ: ${officeSnapshot.officeHours} · अधिकृत कार्यालय तपशील कार्यालय पृष्ठावर पहा.`
+                  : `Mobile & WhatsApp: ${officeSnapshot.phoneDisplay} · Email: ${officeSnapshot.email} · Availability: ${officeSnapshot.availability} · Office Hours: ${officeSnapshot.officeHours} · Central office particulars on the Office page.`}
               </p>
             </NoticeCallout>
 
@@ -336,6 +336,17 @@ export function TopicLocationPage({
                     className="tracking-[0.12em]"
                   >
                     {siteContent.office.phoneValue}
+                  </LinkButton>
+                ) : null}
+                {channels.hasVerifiedEmail && channels.emailHref ? (
+                  <LinkButton
+                    href={channels.emailHref}
+                    variant="outline"
+                    size="sm"
+                    className="normal-case tracking-normal break-all"
+                  >
+                    <Mail aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                    <span>{channels.emailDisplay}</span>
                   </LinkButton>
                 ) : null}
               </div>

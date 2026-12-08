@@ -28,6 +28,7 @@ export const OFFICE_CONFIG = {
   phoneDisplay: '+91 7887512383',
   phoneE164: '+917887512383',
   whatsappNumber: '917887512383',
+  email: 'shirsathassociates@gmail.com',
   availabilityEn: '24/7',
   availabilityMr: '२४/७',
   officeHoursEn: '08:00 AM – 7:00 PM, All days',
@@ -72,6 +73,7 @@ export interface LocalizedOfficeSnapshot {
   phoneDisplay: string;
   phoneE164: string;
   whatsappNumber: string;
+  email: string;
   availability: string;
   officeHours: string;
   languages: string;
@@ -95,6 +97,7 @@ export function getOfficeSnapshot(locale: Locale): LocalizedOfficeSnapshot {
     phoneDisplay: OFFICE_CONFIG.phoneDisplay,
     phoneE164: OFFICE_CONFIG.phoneE164,
     whatsappNumber: OFFICE_CONFIG.whatsappNumber,
+    email: OFFICE_CONFIG.email,
     availability: isMr ? OFFICE_CONFIG.availabilityMr : OFFICE_CONFIG.availabilityEn,
     officeHours: isMr ? OFFICE_CONFIG.officeHoursMr : OFFICE_CONFIG.officeHoursEn,
     languages: isMr ? OFFICE_CONFIG.languagesMr : OFFICE_CONFIG.languagesEn,

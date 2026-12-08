@@ -45,10 +45,22 @@ test.describe('US-06 Compliance, Professional Identity & Content QA', () => {
       for (const href of telHrefs) {
         expect(href).toBe('tel:+917887512383');
       }
-      await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+      await expect(page.locator('header a[href^="mailto:"]')).toHaveCount(0);
+      const mailtoHrefs = await page
+        .locator('a[href^="mailto:"]')
+        .evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+      expect(mailtoHrefs.length).toBeGreaterThanOrEqual(1);
+      for (const href of mailtoHrefs) {
+        expect(href).toBe('mailto:shirsathassociates@gmail.com');
+      }
 
       const ldRaw = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(' ');
-      expect(ldRaw).not.toMatch(/AggregateRating|"Review"|"@type":\s*"Award"|"email"|"hasCredential"/i);
+      expect(ldRaw).not.toMatch(/AggregateRating|"Review"|"@type":\s*"Award"|"hasCredential"/i);
+      expect(ldRaw).not.toMatch(/sonawaneshivtej/i);
+      const ldEmails = Array.from(ldRaw.matchAll(/"email"\s*:\s*"([^"]*)"/gi)).map((m) => m[1]);
+      for (const emailVal of ldEmails) {
+        expect(emailVal).toBe('shirsathassociates@gmail.com');
+      }
 
       const visibleText = await page.locator('body').innerText();
       expect(visibleText).not.toMatch(
@@ -81,10 +93,16 @@ test.describe('US-06 Compliance, Professional Identity & Content QA', () => {
     const officeMain = await page.locator('main').innerText();
     expect(officeMain).toContain('Pimpalner, Tal. Sakri, Dist. Dhule 424306');
     expect(officeMain).toContain('+91 7887512383');
+    expect(officeMain).toContain('shirsathassociates@gmail.com');
+    await expect(page.locator('a[href="mailto:shirsathassociates@gmail.com"]').first()).toBeVisible();
     expect(officeMain).toContain('English, Hindi and Marathi');
     expect(officeMain).toMatch(/Office Hours/i);
     expect(officeMain).toMatch(/08:00 AM\s*[–-]\s*7:00 PM/i);
     expect(officeMain).not.toMatch(/Office available 24\/7/i);
+
+    await page.goto('/mr/office');
+    await expect(page.locator('main')).toContainText('shirsathassociates@gmail.com');
+    await expect(page.locator('a[href="mailto:shirsathassociates@gmail.com"]').first()).toBeVisible();
   });
 
   test('Contact form disclosures, Pune regional attribution, and Header Phone/WhatsApp prefill comply on mobile & desktop', async ({
@@ -95,11 +113,13 @@ test.describe('US-06 Compliance, Professional Identity & Content QA', () => {
     expect(contactMain).toContain('does not create an advocate-client relationship');
     expect(contactMain).toMatch(/do not include confidential or highly sensitive information/i);
     expect(contactMain).toContain('+91 7887512383');
+    expect(contactMain).toContain('shirsathassociates@gmail.com');
     expect(contactMain).toContain('English, Hindi and Marathi');
 
     await page.goto('/mr/contact');
     const mrContactMain = await page.locator('main').innerText();
     expect(mrContactMain).toContain('वकील-पक्षकार संबंध प्रस्थापित होत नाही');
+    expect(mrContactMain).toContain('shirsathassociates@gmail.com');
 
     await page.goto('/areas');
     expect(await page.locator('main').innerText()).not.toContain('coordinated with the Pimpalner office');

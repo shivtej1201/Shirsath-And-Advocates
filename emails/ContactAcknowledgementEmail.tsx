@@ -171,7 +171,9 @@ export function ContactAcknowledgementEmail({
                       <br />
                       कार्यालय: {SITE_CONFIG.officeAddressMr}
                       <br />
-                      दूरध्वनी: {SITE_CONFIG.officePhoneDisplay} · कार्यालयीन वेळ: {SITE_CONFIG.officeHoursMr}
+                      दूरध्वनी: {SITE_CONFIG.officePhoneDisplay} · ईमेल: {SITE_CONFIG.officeEmail}
+                      <br />
+                      कार्यालयीन वेळ: {SITE_CONFIG.officeHoursMr}
                       <br />
                       कृपया लक्षात घ्या: हा स्वयंचलित ईमेल आहे; यावर थेट उत्तर देऊ नये.
                     </p>
@@ -194,7 +196,9 @@ export function ContactAcknowledgementEmail({
                       <br />
                       Office: {SITE_CONFIG.officeAddress}
                       <br />
-                      Telephone: {SITE_CONFIG.officePhoneDisplay} · Office Hours: {SITE_CONFIG.officeHours}
+                      Telephone: {SITE_CONFIG.officePhoneDisplay} · Email: {SITE_CONFIG.officeEmail}
+                      <br />
+                      Office Hours: {SITE_CONFIG.officeHours}
                       <br />
                       Automated Email Notice: Please do not reply directly to this message.
                     </p>

@@ -54,6 +54,15 @@ export function AdvocateProfile({
       value: channels.phoneDisplay,
       href: channels.phoneHref,
     },
+    ...(channels.hasVerifiedEmail && channels.emailHref
+      ? [
+          {
+            label: content.office.emailLabel,
+            value: channels.emailDisplay,
+            href: channels.emailHref,
+          },
+        ]
+      : []),
     {
       label: content.office.availabilityLabel ?? (isMr ? 'उपलब्धता' : 'Availability'),
       value: availability,
@@ -155,7 +164,7 @@ export function AdvocateProfile({
                       {row.href ? (
                         <a
                           href={row.href}
-                          className="underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                          className="inline-flex min-h-[44px] items-center break-all underline decoration-gold underline-offset-4 hover:text-gold-accessible sm:break-normal"
                         >
                           {row.value}
                         </a>

@@ -147,10 +147,10 @@ export function getCoreEntityQuickFacts(
     value: isMr ? OFFICE_CONFIG.addressMr : OFFICE_CONFIG.addressEn,
   };
   const baseContact = {
-    label: isMr ? 'संपर्क व कार्यालयीन वेळ' : 'Telephone, Availability & Office Hours',
+    label: isMr ? 'संपर्क, ईमेल व कार्यालयीन वेळ' : 'Telephone, Email & Office Hours',
     value: isMr
-      ? `${OFFICE_CONFIG.phoneDisplay} · चौकशी उपलब्धता: ${OFFICE_CONFIG.availabilityMr} · कार्यालयीन वेळ: ${OFFICE_CONFIG.officeHoursMr}`
-      : `${OFFICE_CONFIG.phoneDisplay} · Enquiry Availability: ${OFFICE_CONFIG.availabilityEn} · Office Hours: ${OFFICE_CONFIG.officeHoursEn}`,
+      ? `${OFFICE_CONFIG.phoneDisplay} · ईमेल: ${OFFICE_CONFIG.email} · चौकशी उपलब्धता: ${OFFICE_CONFIG.availabilityMr} · कार्यालयीन वेळ: ${OFFICE_CONFIG.officeHoursMr}`
+      : `${OFFICE_CONFIG.phoneDisplay} · Email: ${OFFICE_CONFIG.email} · Enquiry Availability: ${OFFICE_CONFIG.availabilityEn} · Office Hours: ${OFFICE_CONFIG.officeHoursEn}`,
   };
   const baseReviewed = {
     label: isMr ? 'माहिती पडताळणी व अद्ययावत दिनांक' : 'Verification & Editorial Review',

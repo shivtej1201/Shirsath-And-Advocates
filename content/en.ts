@@ -623,7 +623,7 @@ export const en: SiteContent = {
     phoneValue: SITE_CONFIG.officePhoneDisplay,
     whatsappLabel: 'WhatsApp',
     emailLabel: 'Email',
-    emailValue: 'No public office email is published; use written enquiry or +91 7887512383.',
+    emailValue: SITE_CONFIG.officeEmail,
     availabilityLabel: 'Availability',
     availabilityValue: SITE_CONFIG.availability,
     timingsLabel: 'Office Hours',
@@ -727,7 +727,7 @@ export const en: SiteContent = {
     emailLabel: 'Email',
     emailAriaLabel: 'Email Shirsath & Associates',
     channelsPendingNote:
-      'Use the Contact page or call 7887512383 for office correspondence.',
+      'Use the Contact page, shirsathassociates@gmail.com, or +91 7887512383 for office correspondence.',
     notice:
       'Communication through WhatsApp, email, or this website does not by itself create an advocate-client relationship. Avoid sharing confidential information.',
   },
@@ -804,12 +804,12 @@ export const en: SiteContent = {
       office: {
         title: 'Office Address: Pimpalner, Sakri, Dhule | Shirsath & Associates',
         description:
-          'Official Pimpalner, Tal. Sakri, Dist. Dhule 424306 office address, mobile/WhatsApp (+91 7887512383), 24/7 availability, and 08:00 AM – 7:00 PM hours.',
+          'Official Pimpalner, Tal. Sakri, Dist. Dhule 424306 office, mobile (+91 7887512383), email (shirsathassociates@gmail.com), and office hours.',
       },
       contact: {
         title: 'Contact Shirsath & Associates | Pimpalner, Dhule Enquiries',
         description:
-          'Submit a written enquiry or reach Shirsath & Associates at Pimpalner, Tal. Sakri, Dist. Dhule 424306 (Mobile/WhatsApp: +91 7887512383).',
+          'Send a written enquiry to Shirsath & Associates, Pimpalner, Dhule 424306 (Mobile: +91 7887512383, Email: shirsathassociates@gmail.com).',
       },
       declaration: {
         title: 'Professional Declaration | Shirsath & Associates',

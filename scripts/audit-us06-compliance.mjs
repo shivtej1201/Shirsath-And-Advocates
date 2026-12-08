@@ -301,11 +301,14 @@ async function main() {
           status: 'VIOLATION',
         });
       }
-      if (!process.env.NEXT_PUBLIC_VERIFIED_OFFICE_EMAIL && !process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_EMAIL && snap.mailtoLinks.length > 0) {
+      const unexpectedMailto = snap.mailtoLinks.filter(
+        (href) => href !== 'mailto:shirsathassociates@gmail.com'
+      );
+      if (unexpectedMailto.length > 0) {
         findings.push({
           url: routePath,
           language: lang,
-          claim: `Unverified mailto link emitted: ${snap.mailtoLinks.join(', ')}`,
+          claim: `Unverified mailto link emitted: ${unexpectedMailto.join(', ')}`,
           category: 'Unverified Contact Channel',
           severity: 'CRITICAL',
           source: 'dom',
@@ -345,7 +348,13 @@ async function main() {
       const expectedAdvName = resolvedDistrictSlug ? expectedAdvByDistrict[resolvedDistrictSlug] : null;
       const expectedFirmName = lang === 'mr-IN' ? 'शिरसाठ अँड असोसिएट्स' : 'Shirsath & Associates';
       for (const raw of snap.jsonLdRaw) {
-        if (/AggregateRating|"Review"|"@type":\s*"Award"|"@type":\s*"Rating"|"email"|"hasCredential"/i.test(raw)) {
+        const unexpectedEmailInLd = Array.from(raw.matchAll(/"email"\s*:\s*"([^"]*)"/gi)).some(
+          (m) => m[1] !== 'shirsathassociates@gmail.com'
+        );
+        if (
+          /AggregateRating|"Review"|"@type":\s*"Award"|"@type":\s*"Rating"|"hasCredential"/i.test(raw) ||
+          unexpectedEmailInLd
+        ) {
           findings.push({
             url: routePath,
             language: lang,
@@ -461,15 +470,12 @@ async function main() {
         waHref.startsWith('https://wa.me/917887512383?text=') &&
         (new URL(waHref).searchParams.get('text') || '').includes('Dhule')
     );
-    const hasUnverifiedEmail =
-      !process.env.NEXT_PUBLIC_VERIFIED_OFFICE_EMAIL &&
-      !process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_EMAIL &&
-      (await page.locator('header a[href^="mailto:"]').count()) > 0;
-    if (obsoleteHeaderControls > 0 || !validCall || !validWa || hasUnverifiedEmail) {
+    const hasHeaderEmail = (await page.locator('header a[href^="mailto:"]').count()) > 0;
+    if (obsoleteHeaderControls > 0 || !validCall || !validWa || hasHeaderEmail) {
       findings.push({
         url: '/criminal-lawyers-in-dhule/',
         language: 'en-IN',
-        claim: 'Floating WhatsApp invalid, deprecated header/Direct Connect controls still mounted, or exposed unverified Email',
+        claim: 'Floating WhatsApp invalid, deprecated header/Direct Connect controls still mounted, or unexpected header Email link',
         category: 'Floating Contact Compliance',
         severity: 'CRITICAL',
         source: 'floating-contact',
@@ -480,7 +486,7 @@ async function main() {
     // Informational warnings tracking genuinely withheld owner particulars
     const warnings = [
       { item: 'Advocate enrolment number, Bar Council particulars & associate undisclosed degrees (intentionally omitted)', status: 'WITHHELD' },
-      { item: 'Direct office public email & Maps URL (intentionally omitted unless configured)', status: 'WITHHELD' },
+      { item: 'Google Maps URL (intentionally omitted unless configured)', status: 'WITHHELD' },
       { item: 'Individual advocate portraits & office photography (shared brand visuals active)', status: 'WITHHELD' },
     ];
 

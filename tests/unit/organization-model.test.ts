@@ -56,6 +56,8 @@ describe('US-10A Shirsath & Associates Organization Model & Rebrand', () => {
     expect(en.brand.callAriaLabel).toBe('Call Shirsath & Associates');
     expect(en.brand.whatsappAriaLabel).toBe('WhatsApp Shirsath & Associates');
     expect(en.office.phoneValue).toBe('+91 7887512383');
+    expect(en.office.emailValue).toBe('shirsathassociates@gmail.com');
+    expect(mr.office.emailValue).toBe('shirsathassociates@gmail.com');
     expect(en.office.timingsValue).toBe('08:00 AM – 7:00 PM, All days');
     expect(en.office.languagesValue).toBe('English, Hindi and Marathi');
   });
@@ -79,6 +81,7 @@ describe('US-10A Shirsath & Associates Organization Model & Rebrand', () => {
     expect(JSON.stringify(orgEn.address)).toContain('Pimpalner');
     expect(JSON.stringify(orgEn.address)).toContain('424306');
     expect(orgEn.telephone).toBe('7887512383');
+    expect(orgEn.email).toBe('shirsathassociates@gmail.com');
 
     expect(classifyEntityNameVariant('Shirsath & Associates')).toBe('canonical');
     expect(classifyEntityNameVariant('शिरसाठ अँड असोसिएट्स')).toBe('canonical');

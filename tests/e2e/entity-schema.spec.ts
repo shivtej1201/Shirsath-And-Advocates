@@ -54,8 +54,14 @@ test.describe('US-07 GEO / Entity / Knowledge-Graph JSON-LD Verification', () =>
     expect(enServiceSerialized).toContain('Nashik');
     expect(enServiceSerialized).toContain('Pune');
     expect(enServiceSerialized).toContain('7887512383');
+    expect(enServiceSerialized).toContain('shirsathassociates@gmail.com');
     expect(enServiceSerialized).toContain('424306');
-    expect(enServiceSerialized).not.toMatch(/AggregateRating|"email"|sameAs/i);
+    expect(enServiceSerialized).not.toMatch(/AggregateRating|sameAs/i);
+    expect(enOrg?.email).toBe('shirsathassociates@gmail.com');
+    expect(mrOrg?.email).toBe('shirsathassociates@gmail.com');
+    for (const p of enPersons) {
+      expect(p).not.toHaveProperty('email');
+    }
   });
 
   test('Advocate, Contact, and District graphs link WebPage about/mainEntity semantically and assign the right provider', async ({
@@ -86,7 +92,8 @@ test.describe('US-07 GEO / Entity / Knowledge-Graph JSON-LD Verification', () =>
     const contactPoint = contactNodes.find((n: Record<string, unknown>) => n['@type'] === 'ContactPoint');
     expect(contactPoint?.url).toMatch(/\/contact$/);
     expect(contactPoint?.telephone).toBe('7887512383');
-    expect(JSON.stringify(contactNodes)).not.toMatch(/"email"|"sameAs"/i);
+    expect(contactPoint?.email).toBe('shirsathassociates@gmail.com');
+    expect(JSON.stringify(contactNodes)).not.toMatch(/sameAs/i);
 
     await page.goto('/areas-served/pune');
     const puneText = (

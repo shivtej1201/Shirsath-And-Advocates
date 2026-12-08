@@ -588,8 +588,14 @@ async function main() {
         structuredDataErrors.push(`${routePath} missing JSON-LD`);
       }
       for (const rawLd of data.jsonLdRaw) {
-        if (/AggregateRating|"Review"|"@type":\s*"Award"|"@type":\s*"Rating"|"email"|"hasCredential"/i.test(rawLd)) {
+        if (/AggregateRating|"Review"|"@type":\s*"Award"|"@type":\s*"Rating"|"hasCredential"/i.test(rawLd)) {
           structuredDataErrors.push(`${routePath} JSON-LD contains prohibited rating/unverified contact field`);
+        }
+        const mismatchedEmails = Array.from(rawLd.matchAll(/"email"\s*:\s*"([^"]*)"/gi)).filter(
+          (m) => m[1] !== 'shirsathassociates@gmail.com'
+        );
+        if (mismatchedEmails.length > 0) {
+          structuredDataErrors.push(`${routePath} JSON-LD contains unexpected email: ${mismatchedEmails.map((m) => m[1]).join(', ')}`);
         }
         try {
           const parsed = JSON.parse(rawLd);

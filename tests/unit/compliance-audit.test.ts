@@ -109,12 +109,13 @@ describe('US-06 legal compliance, professional identity & data boundaries', () =
     expect(getPracticeLocationEntry('en', 'criminal-lawyers-in-sakri')).toBeUndefined();
   });
 
-  it('exposes verified phone 7887512383 while keeping email disabled until supplied and rejecting placeholder overrides', () => {
+  it('exposes verified phone 7887512383 and verified public email shirsathassociates@gmail.com while rejecting placeholder overrides', () => {
     const defaultChannels = getContactChannels('en');
     expect(defaultChannels.hasVerifiedPhone).toBe(true);
     expect(defaultChannels.phoneDisplay).toBe('7887512383');
-    expect(defaultChannels.hasVerifiedEmail).toBe(false);
-    expect(defaultChannels.emailHref).toBeNull();
+    expect(defaultChannels.hasVerifiedEmail).toBe(true);
+    expect(defaultChannels.emailDisplay).toBe('shirsathassociates@gmail.com');
+    expect(defaultChannels.emailHref).toBe('mailto:shirsathassociates@gmail.com');
 
     const unverifiedOverride = getContactChannels('en', { phone: null, email: null, whatsappNumber: null });
     expect(unverifiedOverride.hasVerifiedPhone).toBe(false);
@@ -160,7 +161,9 @@ describe('US-06 legal compliance, professional identity & data boundaries', () =
       }),
     ]);
 
-    expect(ld).not.toMatch(/AggregateRating|"Review"|Award|"email"|"hasCredential"/i);
+    expect(ld).not.toMatch(/AggregateRating|"Review"|Award|"hasCredential"/i);
+    expect(ld).toContain('"email":"shirsathassociates@gmail.com"');
+    expect(ld).not.toMatch(/sonawaneshivtej/i);
 
     const clientDirs = ['app/[locale]', 'components', 'content'];
     const walk = (dir: string) => {

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Clock, Globe, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Clock, Globe, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { getAdvocateForPage } from '@/lib/advocate-mapping';
 import { SITE_CONFIG } from '@/lib/constants';
 import { getContactChannels } from '@/lib/contact-directory';
@@ -126,6 +126,24 @@ export function OfficePreview({ content }: OfficePreviewProps) {
                   )}
                 </dd>
               </div>
+              {channels.hasVerifiedEmail && channels.emailHref ? (
+                <div className="flex items-start gap-3">
+                  <Mail
+                    aria-hidden="true"
+                    className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.75] text-gold-accessible"
+                  />
+                  <dt className="sr-only">{office.emailLabel}</dt>
+                  <dd className="text-charcoal/90">
+                    <span className="font-medium text-charcoal">{office.emailLabel}: </span>
+                    <a
+                      href={channels.emailHref}
+                      className="inline-flex min-h-[44px] items-center break-all font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible sm:break-normal"
+                    >
+                      {channels.emailDisplay}
+                    </a>
+                  </dd>
+                </div>
+              ) : null}
               <div className="flex items-start gap-3">
                 <ShieldCheck
                   aria-hidden="true"

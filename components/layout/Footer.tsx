@@ -61,7 +61,7 @@ export function Footer({ content }: FooterProps) {
                 {channels.phoneHref ? (
                   <a
                     href={channels.phoneHref}
-                    className="text-ivory underline decoration-gold/60 underline-offset-4 hover:text-gold"
+                    className="inline-flex min-h-[44px] items-center text-ivory underline decoration-gold/60 underline-offset-4 hover:text-gold"
                   >
                     {office.phoneValue}
                   </a>
@@ -72,6 +72,17 @@ export function Footer({ content }: FooterProps) {
                 <span className="text-ivory/65">{office.timingsLabel}: </span>
                 <span>{office.timingsValue}</span>
               </p>
+              {channels.hasVerifiedEmail && channels.emailHref ? (
+                <p>
+                  <span className="text-ivory/65">{office.emailLabel}: </span>
+                  <a
+                    href={channels.emailHref}
+                    className="inline-flex min-h-[44px] items-center break-all text-ivory underline decoration-gold/60 underline-offset-4 hover:text-gold sm:break-normal"
+                  >
+                    {channels.emailDisplay}
+                  </a>
+                </p>
+              ) : null}
               <p>
                 <span className="text-ivory/65">{office.languagesLabel}: </span>
                 <span>{office.languagesValue}</span>

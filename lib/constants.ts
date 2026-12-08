@@ -117,6 +117,7 @@ export const SITE_CONFIG = {
   officePhoneDisplay: OFFICE_CONFIG.phoneDisplay,
   officePhoneE164: OFFICE_CONFIG.phoneE164,
   officeWhatsApp: OFFICE_CONFIG.whatsappNumber,
+  officeEmail: OFFICE_CONFIG.email,
   availability: OFFICE_CONFIG.availabilityEn,
   availabilityMr: OFFICE_CONFIG.availabilityMr,
   officeHours: OFFICE_CONFIG.officeHoursEn,

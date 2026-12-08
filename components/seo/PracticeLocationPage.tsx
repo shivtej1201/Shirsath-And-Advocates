@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import type { SiteContent } from '@/lib/types';
 import type { PracticeLocationEntry, PracticeLocationPendingUi } from '@/lib/practice-directory';
 import { getContactChannels } from '@/lib/contact-directory';
@@ -261,6 +261,15 @@ export function PracticeLocationPage({
                 >
                   {siteContent.home.officeLinkLabel}
                 </Link>
+                {channels.hasVerifiedEmail && channels.emailHref ? (
+                  <a
+                    href={channels.emailHref}
+                    className="inline-flex min-h-[44px] items-center gap-2 break-all font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible sm:break-normal"
+                  >
+                    <Mail aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-accessible" />
+                    <span>{channels.emailDisplay}</span>
+                  </a>
+                ) : null}
               </div>
             </article>
           </div>

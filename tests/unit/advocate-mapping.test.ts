@@ -23,6 +23,7 @@ describe('Advocate Mapping, Owner Source of Truth & WhatsApp Quick Connect', () 
     expect(SITE_CONFIG.officeAddress).toBe('Pimpalner, Tal. Sakri, Dist. Dhule 424306');
     expect(SITE_CONFIG.officePhone).toBe('7887512383');
     expect(SITE_CONFIG.officePhoneDisplay).toBe('+91 7887512383');
+    expect(SITE_CONFIG.officeEmail).toBe('shirsathassociates@gmail.com');
     expect(SITE_CONFIG.availability).toBe('24/7');
     expect(SITE_CONFIG.officeHours).toBe('08:00 AM – 7:00 PM, All days');
 
@@ -47,12 +48,15 @@ describe('Advocate Mapping, Owner Source of Truth & WhatsApp Quick Connect', () 
     expect(channels.phoneHref).toBe('tel:+917887512383');
     expect(channels.whatsapp.enabled).toBe(true);
     expect(channels.whatsapp.href).toBe('https://wa.me/917887512383');
-    expect(channels.hasVerifiedEmail).toBe(false);
-    expect(channels.emailHref).toBeNull();
+    expect(channels.hasVerifiedEmail).toBe(true);
+    expect(channels.emailDisplay).toBe('shirsathassociates@gmail.com');
+    expect(channels.emailHref).toBe('mailto:shirsathassociates@gmail.com');
 
     const dc = getDirectConnectConfig('en');
     expect(dc.whatsapp.enabled).toBe(true);
-    expect(dc.email.enabled).toBe(false);
+    expect(dc.email.enabled).toBe(true);
+    expect(dc.email.address).toBe('shirsathassociates@gmail.com');
+    expect(dc.email.href).toBe('mailto:shirsathassociates@gmail.com');
   });
 
   it('maps ALL 39 locations, 4 districts, and Khandesh deterministically to the right advocate with zero conflicts', () => {

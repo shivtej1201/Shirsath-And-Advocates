@@ -18,7 +18,7 @@ const EXPECTED_404_ROUTES = [
 ];
 
 const FORBIDDEN_UNVERIFIED_REGEX =
-  /(?:AggregateRating|"Review"|"@type"\s*:\s*"(?:Award|Rating)"|"email"|"hasCredential")/i;
+  /(?:AggregateRating|"Review"|"@type"\s*:\s*"(?:Award|Rating)"|"hasCredential")/i;
 
 const DISALLOWED_SAME_AS_HOST_REGEX =
   /(?:facebook\.com|instagram\.com|linkedin\.com|x\.com|twitter\.com|youtube\.com|justdial\.com|indiamart\.com|lawrato\.com|sulekha\.com|google\.com|goo\.gl)/i;
@@ -128,7 +128,7 @@ async function main() {
   const criticalFailures = [];
   const warnings = [
     { item: 'Advocate enrolment number, Bar Council particulars & qualifications (intentionally omitted)', status: 'WITHHELD' },
-    { item: 'Direct office public email & Maps URL (intentionally omitted unless configured)', status: 'WITHHELD' },
+    { item: 'Google Maps URL (intentionally omitted unless configured)', status: 'WITHHELD' },
     { item: 'Individual advocate portraits & office photography (shared brand visuals active)', status: 'WITHHELD' },
   ];
   const statusReasons = [];
@@ -212,7 +212,10 @@ async function main() {
 
       const nodes = [];
       for (const rawLd of snap.jsonLdRaw) {
-        if (FORBIDDEN_UNVERIFIED_REGEX.test(rawLd)) {
+        const mismatchedEmail = Array.from(rawLd.matchAll(/"email"\s*:\s*"([^"]*)"/gi)).some(
+          (m) => m[1] !== 'shirsathassociates@gmail.com'
+        );
+        if (FORBIDDEN_UNVERIFIED_REGEX.test(rawLd) || mismatchedEmail) {
           metrics.contactEntityErrors += 1;
           metrics.unsupportedEntityClaims += 1;
           criticalFailures.push(`UNVERIFIED_SCHEMA_FIELD: ${routePath}`);

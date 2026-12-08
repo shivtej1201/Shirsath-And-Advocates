@@ -118,7 +118,7 @@ export function ContactDetails({ content }: ContactDetailsProps) {
               <dd className="mt-1 pl-7 font-sans text-sm leading-relaxed text-charcoal">
                 <a
                   href={channels.emailHref}
-                  className="inline-flex min-h-[44px] items-center font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                  className="inline-flex min-h-[44px] items-center break-all font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible sm:break-normal"
                 >
                   {channels.emailDisplay}
                 </a>

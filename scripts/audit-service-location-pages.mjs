@@ -280,7 +280,9 @@ async function main() {
           internalLinks: Array.from(document.querySelectorAll('main a[href^="/"]')).map(
             (a) => a.getAttribute('href') || ''
           ),
-          mailtoCount: document.querySelectorAll('a[href^="mailto:"]').length,
+          mailtoLinks: Array.from(document.querySelectorAll('a[href^="mailto:"]')).map(
+            (a) => a.getAttribute('href') || ''
+          ),
           jsonLdRaw: Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map(
             (s) => s.textContent || ''
           ),
@@ -380,7 +382,7 @@ async function main() {
         if (current.districtSlug === 'nashik') coverageByAdvocate.himanshu += 1;
         else if (current.districtSlug === 'pune') coverageByAdvocate.yugandhara += 1;
         else coverageByAdvocate.chandan += 1;
-        if (!process.env.NEXT_PUBLIC_VERIFIED_OFFICE_EMAIL && snap.mailtoCount > 0) {
+        if (snap.mailtoLinks.some((href) => href !== 'mailto:shirsathassociates@gmail.com')) {
           criticalFailures.push(`UNVERIFIED_MAILTO_LEAK: ${current.path}`);
         }
 

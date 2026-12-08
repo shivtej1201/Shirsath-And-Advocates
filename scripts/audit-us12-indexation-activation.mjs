@@ -285,10 +285,14 @@ async function main() {
           PROHIBITED_TERMS_REGEX.test(snap.metaDescription) ||
           PROHIBITED_TERMS_REGEX.test(snap.mainText);
 
+        const unexpectedLdEmail = Array.from(joinedLd.matchAll(/"email"\s*:\s*"([^"]*)"/gi)).some(
+          (m) => m[1] !== 'shirsathassociates@gmail.com'
+        );
         const compliancePass =
           !fakeAdvocateLeak &&
           !prohibitedHit &&
-          !/AggregateRating|"email"|"hasCredential"/i.test(joinedLd) &&
+          !/AggregateRating|"hasCredential"/i.test(joinedLd) &&
+          !unexpectedLdEmail &&
           !snap.mainText.includes('Planned / Pending Verification') &&
           !snap.mainText.includes('नियोजित / पडताळणीच्या अधीन');
 

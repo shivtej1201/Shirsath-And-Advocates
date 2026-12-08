@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import { getContactChannels } from '@/lib/contact-directory';
 import type { LegalTopicEntry, TopicLocationEntry } from '@/lib/legal-topics';
 import { getLegalResourcesUi } from '@/lib/legal-topics';
@@ -357,6 +357,17 @@ export function LegalTopicPage({
                     className="tracking-[0.12em]"
                   >
                     {channels.phoneDisplay}
+                  </LinkButton>
+                ) : null}
+                {channels.hasVerifiedEmail && channels.emailHref ? (
+                  <LinkButton
+                    href={channels.emailHref}
+                    variant="outline"
+                    size="sm"
+                    className="normal-case tracking-normal break-all"
+                  >
+                    <Mail aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                    <span>{channels.emailDisplay}</span>
                   </LinkButton>
                 ) : null}
               </div>

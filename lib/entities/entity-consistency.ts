@@ -156,6 +156,17 @@ export function validatePageEntityConsistency(
       routePath,
       message: 'JSON-LD must not emit email when no verified official email exists.',
     });
+  } else if (model.contact.email) {
+    const emailMatches = Array.from(serializedGraph.matchAll(/"email"\s*:\s*"([^"]*)"/gi));
+    const mismatched = emailMatches.filter((m) => m[1] !== model.contact.email);
+    if (mismatched.length > 0) {
+      issues.push({
+        code: 'UNVERIFIED_OR_PROHIBITED_SCHEMA_FIELD',
+        severity: 'critical',
+        routePath,
+        message: `JSON-LD exposes unexpected email address(es): ${mismatched.map((m) => m[1]).join(', ')}`,
+      });
+    }
   }
 
   const leaks = detectHostLeakage(serializedGraph, expectedOrigin);

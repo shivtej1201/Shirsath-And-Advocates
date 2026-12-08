@@ -115,7 +115,9 @@ export function getContactChannels(
   const envEmail =
     overrides && 'email' in overrides
       ? overrides.email
-      : process.env.NEXT_PUBLIC_VERIFIED_OFFICE_EMAIL ?? process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_EMAIL;
+      : process.env.NEXT_PUBLIC_VERIFIED_OFFICE_EMAIL?.trim() ||
+        process.env.NEXT_PUBLIC_VERIFIED_CHAMBER_EMAIL?.trim() ||
+        SITE_CONFIG.officeEmail;
   const envWhatsApp =
     overrides && 'whatsappNumber' in overrides
       ? overrides.whatsappNumber
