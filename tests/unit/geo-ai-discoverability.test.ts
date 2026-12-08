@@ -109,7 +109,7 @@ describe('SEO + GEO + AI-Agent Discoverability Quality Gates', () => {
   });
 
   it('emits clean robots.txt allowing Googlebot, Bingbot, and AI search crawlers while keeping /api disallowed', () => {
-    process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsath-and-advocates.vercel.app';
+    process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsathassociates.in';
     process.env.VERCEL_ENV = 'production';
 
     const config = robots();
@@ -148,12 +148,12 @@ describe('SEO + GEO + AI-Agent Discoverability Quality Gates', () => {
     ].join('\n');
 
     expect(
-      validateRobotsTxt(bodyLines, 'https://shirsath-and-advocates.vercel.app/sitemap.xml', true).valid
+      validateRobotsTxt(bodyLines, 'https://shirsathassociates.in/sitemap.xml', true).valid
     ).toBe(true);
   });
 
   it('publishes compact, compliant public/llms.txt and public/llms-full.txt with 100% valid canonical sitemap URLs', () => {
-    process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsath-and-advocates.vercel.app';
+    process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsathassociates.in';
     process.env.VERCEL_ENV = 'production';
 
     const sitemapEntries = sitemap();
@@ -172,13 +172,14 @@ describe('SEO + GEO + AI-Agent Discoverability Quality Gates', () => {
       expect(content).toContain('Pimpalner, Tal. Sakri, Dist. Dhule 424306');
       expect(content).toContain('7887512383');
       expect(content).not.toMatch(/\bchambers?\b|चेंबर|Shirsath\s*(?:&|and)\s*Advocates?/i);
+      expect(content).not.toMatch(/localhost|127\.0\.0\.1|\.vercel\.app/i);
 
       for (const p of PROHIBITED_SEO_PATTERNS) {
         expect(content).not.toMatch(p);
       }
 
       // Extract all canonical on-site URLs listed cleanly without surrounding punctuation/backticks
-      const urlMatches = content.match(/https:\/\/shirsath-and-advocates\.vercel\.app[^\s)\]>`]*/g) ?? [];
+      const urlMatches = content.match(/https:\/\/shirsathassociates\.in[^\s)\]>`]*/g) ?? [];
       expect(urlMatches.length).toBeGreaterThanOrEqual(15);
       for (const urlStr of urlMatches) {
         const parsed = new URL(urlStr);
@@ -202,7 +203,7 @@ describe('SEO + GEO + AI-Agent Discoverability Quality Gates', () => {
   });
 
   it('validates zero non-Pimpalner branch claims and unique/clean metadata across core + district + location models', () => {
-    process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsath-and-advocates.vercel.app';
+    process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsathassociates.in';
     const locations = getAllServiceLocations();
     const coverages = getAllCoverages();
 
@@ -244,14 +245,14 @@ describe('SEO + GEO + AI-Agent Discoverability Quality Gates', () => {
       title: getContent('en').seo.pages.home.title,
       description: getContent('en').seo.pages.home.description,
     });
-    expect(orgEntity['@id']).toBe('https://shirsath-and-advocates.vercel.app/#organization');
+    expect(orgEntity['@id']).toBe('https://shirsathassociates.in/#organization');
     expect(
       validatePageEntityConsistency({
         routePath: '/',
         locale: 'en',
         isIndexable: true,
-        expectedOrigin: 'https://shirsath-and-advocates.vercel.app',
-        canonicalUrl: 'https://shirsath-and-advocates.vercel.app/',
+        expectedOrigin: 'https://shirsathassociates.in',
+        canonicalUrl: 'https://shirsathassociates.in/',
         htmlLang: 'en-IN',
         jsonLdNodes: homeGraph,
       })
@@ -268,7 +269,7 @@ describe('SEO + GEO + AI-Agent Discoverability Quality Gates', () => {
   });
 
   it('passes seo-content-linter deduplication on sample enriched EN/MR hubs', () => {
-    process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsath-and-advocates.vercel.app';
+    process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsathassociates.in';
     const dhule = getDistrictBySlug('en', 'dhule')!;
     const pl = getIndexablePracticeLocationEntries('en')[0];
     const bailTopic = getLegalTopicBySlug('en', 'bail')!;
@@ -298,13 +299,13 @@ describe('SEO + GEO + AI-Agent Discoverability Quality Gates', () => {
       path: '/about',
       title: en.seo.pages.about.title,
       description: en.seo.pages.about.description,
-      canonical: 'https://shirsath-and-advocates.vercel.app/about',
+      canonical: 'https://shirsathassociates.in/about',
       og: {
         title: en.seo.pages.about.title,
         description: en.seo.pages.about.description,
         type: 'website',
-        url: 'https://shirsath-and-advocates.vercel.app/about',
-        image: 'https://shirsath-and-advocates.vercel.app/images/og-default.png',
+        url: 'https://shirsathassociates.in/about',
+        image: 'https://shirsathassociates.in/images/og-default.png',
       },
       h1Texts: [en.about.title],
       headingLevels: [1, 2, 2],

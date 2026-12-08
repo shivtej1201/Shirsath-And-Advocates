@@ -14,7 +14,7 @@ import { getIndexablePracticeLocationEntries } from '@/lib/practice-directory';
 import { getIndexableServiceLocationMatrixEntries } from '@/lib/service-location-matrix';
 
 const ROOT = process.cwd();
-const PRODUCTION_ORIGIN = 'https://shirsath-and-advocates.vercel.app';
+const PRODUCTION_ORIGIN = 'https://shirsathassociates.in';
 const PORT_PREFERENCE = Number(process.env.ALL_PAGE_AUDIT_PORT || 3145);
 
 const GENERIC_ANCHOR_REGEX =
@@ -815,11 +815,11 @@ async function main(): Promise<void> {
     }
 
     const llmsUrls = new Set<string>(
-      [...(llmsText.matchAll(/https:\/\/shirsath-and-advocates\.vercel\.app([^\s)>]*)/g) || [])]
+      [...(llmsText.matchAll(/https:\/\/shirsathassociates\.in([^\s)>]*)/g) || [])]
         .map((m) => normalizePath(m[1] || '/'))
     );
     const llmsFullUrls = new Set<string>(
-      [...(llmsFullText.matchAll(/https:\/\/shirsath-and-advocates\.vercel\.app([^\s)>]*)/g) || [])]
+      [...(llmsFullText.matchAll(/https:\/\/shirsathassociates\.in([^\s)>]*)/g) || [])]
         .map((m) => normalizePath(m[1] || '/'))
     );
 

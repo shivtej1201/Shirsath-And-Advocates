@@ -260,4 +260,20 @@ test.describe('Master Task & US-12 Full Indexation & Advocate Mapping Verificati
     const robotsTxt = await robotsRes.text();
     expect(robotsTxt).toMatch(/Sitemap:\s*https?:\/\/[^\s]+\/sitemap\.xml/i);
   });
+
+  test('Phase 15: live /llms.txt and /llms-full.txt serve canonical production origin cleanly', async ({
+    request,
+    isMobile,
+  }) => {
+    test.skip(isMobile, 'Desktop live /llms.txt and /llms-full.txt verification');
+
+    for (const manifestPath of ['/llms.txt', '/llms-full.txt']) {
+      const res = await request.get(manifestPath);
+      expect(res.status()).toBe(200);
+      const body = await res.text();
+      expect(body).toContain('https://shirsathassociates.in/sitemap.xml');
+      expect(body).toContain('https://shirsathassociates.in/robots.txt');
+      expect(body).not.toMatch(/vercel\.app|localhost|127\.0\.0\.1|shirsathadvocates\.in/i);
+    }
+  });
 });

@@ -41,6 +41,7 @@ import {
   discoverAppRouterStructure,
   reconcileAppRoutesWithSitemap,
 } from '@/lib/seo/app-route-discovery';
+import { inspectPublicLlmsOriginConflicts } from '@/lib/seo/llms-manifests';
 
 export interface ApprovableSitemapDraftTopic {
   slug: string;
@@ -993,12 +994,16 @@ export function buildCompleteUrlReconciliationInventory(params?: {
     source: 'proxy.ts + generateStaticParams',
     resolution: 'Cleanly consolidated via 308 permanent redirect to unprefixed root EN canonicals',
   });
-  duplicateUrls.push({
-    urlOrKey: 'public/llms.txt origin mismatch (`shirsath-and-advocates.vercel.app`)',
-    duplicateType: 'DOCUMENTED_ORIGIN_CONFLICT',
-    source: 'public/llms.txt vs .env.local (localhost:3000) vs nap-and-backlinks (shirsathassociates.in)',
-    resolution: 'Do not silently overwrite content; align to final custom production domain at deploy time',
-  });
+
+  const llmsConflicts = inspectPublicLlmsOriginConflicts();
+  for (const conflict of llmsConflicts) {
+    duplicateUrls.push({
+      urlOrKey: `${conflict.file} (${conflict.offendingHosts.join(', ')})`,
+      duplicateType: 'DOCUMENTED_ORIGIN_CONFLICT',
+      source: 'public/llms*.txt vs canonical https://shirsathassociates.in',
+      resolution: 'Regenerate public/llms.txt & public/llms-full.txt using NEXT_PUBLIC_SITE_URL=https://shirsathassociates.in',
+    });
+  }
 
   const eligibleUrls = allRoutes.filter((r) => r.sitemapEligible);
   const missingFromSitemap = eligibleUrls.filter(
@@ -1025,7 +1030,13 @@ export function buildCompleteUrlReconciliationInventory(params?: {
       totalExcludedUrls: excludedUrls.length,
       duplicateCanonicalCount: Array.from(seenAbsolute.values()).filter((c) => c > 1).length,
       conflictNotes: [
-        'Origin registry discrepancy documented cleanly: public/llms.txt & public/llms-full.txt use https://shirsath-and-advocates.vercel.app, .env.local uses http://localhost:3000, and authority NAP canonical record references https://shirsathassociates.in.',
+        ...(llmsConflicts.length > 0
+          ? [
+              `Origin registry discrepancy detected in ${llmsConflicts.map((c) => c.file).join(', ')} (${llmsConflicts.flatMap((c) => c.offendingHosts).join(', ')}).`,
+            ]
+          : [
+              'AI discovery manifests (public/llms.txt & public/llms-full.txt) align with https://shirsathassociates.in (0 legacy .vercel.app or localhost URLs).',
+            ]),
         'Workbook Dondaicha Taluka label conflicts with verified Shindkheda Taluka (flagged cleanly; excluded from sitemap).',
         '32 Practice × District friendly slugs (/criminal-lawyers-in-<district>) coexist intentionally alongside 468 /practice/<service>/<location> matrix pages without duplicate content (<65% full similarity verified).',
       ],
