@@ -14,6 +14,7 @@ export interface AdminNavItem {
 const NAV_ITEMS: AdminNavItem[] = [
   { href: '/admin/seo', label: 'Overview' },
   { href: '/admin/seo/queries', label: 'Queries' },
+  { href: '/admin/seo/drafts', label: 'Drafts (2+6)' },
   { href: '/admin/seo/pages', label: 'Pages (742)' },
   { href: '/admin/seo/opportunities', label: 'Opportunities & Diffs' },
   { href: '/admin/seo/impact', label: 'Growth Impact' },

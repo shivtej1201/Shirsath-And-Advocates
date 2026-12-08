@@ -11,10 +11,13 @@ import {
   PHASE9_2_BILINGUAL_DRAFTS,
   PHASE9_2_EXPAND_BLUEPRINTS,
   auditPhase92DraftQualityAndCompliance,
+  auditPhase92ExpandBlueprints,
   buildPhase92ContentApprovalRegister,
   buildPhase92KeywordCoverageMatrix,
   buildPhase92UrlGapRegister,
   evaluatePhase92ApprovalStep,
+  getAllPhase92DraftPreviewIds,
+  getPhase92RenderableDraftItem,
   mapPhase8ActionToPhase92,
   simulatePhase92Rollback,
   summarizePhase92Expansion,
@@ -327,5 +330,40 @@ describe('Phase 9.2 — Controlled Bilingual (EN + MR) SEO Expansion Suite', () 
     expect(rb.sitemapUrlsRestoredTo742).toBe(true);
     expect(rb.baselineUrlCountAfter).toBe(742);
     expect(rb.residualBrokenLinksCount).toBe(0);
+  });
+
+  it('13. renders full 5-FAQ bilingual drafts and all 6 compliant in-place enrichment specs via preview lookup', () => {
+    const previewIds = getAllPhase92DraftPreviewIds();
+    expect(previewIds).toHaveLength(8);
+
+    const blueprintAudits = auditPhase92ExpandBlueprints();
+    expect(blueprintAudits).toHaveLength(6);
+    for (const bpAudit of blueprintAudits) {
+      expect(bpAudit.compliancePassed).toBe(true);
+      expect(bpAudit.symmetricArraysVerified).toBe(true);
+      expect(bpAudit.hasProhibitedStrings).toBe(false);
+      expect(bpAudit.enWordCount).toBeGreaterThanOrEqual(220);
+      expect(bpAudit.mrWordCount).toBeGreaterThanOrEqual(190);
+    }
+
+    for (const draft of PHASE9_2_BILINGUAL_DRAFTS) {
+      expect(draft.en.faqs).toHaveLength(5);
+      expect(draft.mr.faqs).toHaveLength(5);
+      expect(draft.en.dlsaHelplineNote).toContain('15100');
+      expect(draft.mr.dlsaHelplineNote).toContain('१५१००');
+      expect(draft.districtForumMatrix).toHaveLength(4);
+      expect(
+        draft.districtForumMatrix.find((d) => d.districtSlug === 'nashik')?.advocateSlug
+      ).toBe('himanshu-sonawane');
+    }
+
+    for (const id of previewIds) {
+      const item = getPhase92RenderableDraftItem(id);
+      expect(item).toBeDefined();
+      expect(item?.audit.compliancePassed).toBe(true);
+      expect(item?.mappedWorkbookKeywords.length).toBeGreaterThan(0);
+    }
+
+    expect(getPhase92RenderableDraftItem('nonexistent-draft-id')).toBeUndefined();
   });
 });

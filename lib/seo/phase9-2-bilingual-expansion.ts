@@ -44,6 +44,19 @@ export interface Phase92DraftFaqItem {
   answer: string;
 }
 
+export interface Phase92DistrictForumEntry {
+  districtSlug: MappedDistrictSlug;
+  districtNameEn: string;
+  districtNameMr: string;
+  talukaForumsEn: string;
+  talukaForumsMr: string;
+  districtAndAppellateForumsEn: string;
+  districtAndAppellateForumsMr: string;
+  advocateSlug: string;
+  advocateNameEn: string;
+  advocateNameMr: string;
+}
+
 export interface Phase92LocalizedDraftBody {
   locale: Locale;
   urlPath: string;
@@ -64,6 +77,8 @@ export interface Phase92LocalizedDraftBody {
   documentsChecklist: string[];
   limitationsAndExceptions: string[];
   faqs: Phase92DraftFaqItem[];
+  dlsaHelplineNote: string;
+  relatedCanonicalLinks: Array<{ label: string; href: string }>;
   disclaimerNote: string;
   wordCount: number;
   schemaGraphTypes: Array<'WebPage' | 'Article' | 'LegalService' | 'FAQPage' | 'BreadcrumbList'>;
@@ -84,6 +99,7 @@ export interface Phase92BilingualDraftPage {
   lastReviewedAt: string;
   applicableDistricts: MappedDistrictSlug[];
   assignedAdvocateSlugs: string[];
+  districtForumMatrix: Phase92DistrictForumEntry[];
   officeAttributionNote: string;
   verifiedLegalSources: Array<{ label: string; url: string }>;
   en: Phase92LocalizedDraftBody;
@@ -100,10 +116,20 @@ export interface Phase92ExpandBlueprint {
   indexableAdditionPendingApproval: false;
   enSectionTitle: string;
   enSummary: string;
+  enDetailedParagraphs: string[];
   enPoints: string[];
+  enPreparationSteps: string[];
+  enDocumentsChecklist: string[];
+  enCourtHierarchyNote: string;
+  enFaqs: Phase92DraftFaqItem[];
   mrSectionTitle: string;
   mrSummary: string;
+  mrDetailedParagraphs: string[];
   mrPoints: string[];
+  mrPreparationSteps: string[];
+  mrDocumentsChecklist: string[];
+  mrCourtHierarchyNote: string;
+  mrFaqs: Phase92DraftFaqItem[];
   verifiedLegalSources: string[];
   complianceStatus: 'compliant';
 }
@@ -316,6 +342,11 @@ const WILLS_EN_FAQS: Phase92DraftFaqItem[] = [
     answer:
       'Depending on local pecuniary valuation and statutory notification across Taluka Civil Judge Senior Division Courts, District Courts, or the Bombay High Court jurisdiction in appropriate matters, applications are filed at the appropriate civil forum within whose jurisdiction the deceased resided or assets lie.',
   },
+  {
+    question: 'Is free statutory legal aid available for eligible succession or heirship matters in Maharashtra?',
+    answer:
+      'Yes. Eligible citizens under Section 12 of the Legal Services Authorities Act, 1987 (such as women, children, Scheduled Caste/Tribe applicants, or income-eligible persons) may approach their Taluka Legal Services Committee or District Legal Services Authority (DLSA) or dial NALSA Helpline 15100 for legal aid allocation.',
+  },
 ];
 
 const WILLS_MR_INTRO =
@@ -369,6 +400,11 @@ const WILLS_MR_FAQS: Phase92DraftFaqItem[] = [
     question: 'वारस प्रमाणपत्र किंवा उत्तराधिकार प्रमाणपत्र कोणत्या न्यायालयात दाखल केले जाते?',
     answer:
       'प्रकरणाच्या आर्थिक कार्यकक्षेनुरूप संबंधित तालुका दिवाणी न्यायाधीश (वरिष्ठ स्तर), जिल्हा न्यायालय किंवा लागू क्षेत्रानुसार उच्च न्यायालयाच्या अधिकारक्षेत्रात अर्ज दाखल करावा लागतो.',
+  },
+  {
+    question: 'वारसा हक्क किंवा उत्तराधिकार प्रकरणांत पात्र नागरिकांना विनामूल्य विधी सहाय्य मिळू शकते का?',
+    answer:
+      'होय. विधी सेवा प्राधिकरण अधिनियम, १९८७ कलम १२ अंतर्गत पात्र नागरिकांना तालुका विधी सेवा समिती किंवा जिल्हा विधी सेवा प्राधिकरण (DLSA) मार्फत मोफत विधी सहाय्य उपलब्ध होते; अधिकृत NALSA हेल्पलाइन क्रमांक १५१०० आहे.',
   },
 ];
 
@@ -427,6 +463,11 @@ const MARRIAGE_EN_FAQS: Phase92DraftFaqItem[] = [
     answer:
       'Civil marriage notices and memorandums sit before Sub-Registrar / Municipal / Gram Panchayat Marriage Officers; matrimonial litigation sits at Taluka CJSD or District Family Courts; and constitutional protection writs lie exclusively before the Bombay High Court.',
   },
+  {
+    question: 'Can eligible litigants request statutory legal aid for matrimonial or protection proceedings?',
+    answer:
+      'Yes. Women, low-income petitioners, and other eligible applicants under Section 12 of the Legal Services Authorities Act, 1987 can request representation through their Taluka Legal Services Committee, District Legal Services Authority (DLSA), or NALSA Helpline 15100.',
+  },
 ];
 
 const MARRIAGE_MR_INTRO =
@@ -481,9 +522,89 @@ const MARRIAGE_MR_FAQS: Phase92DraftFaqItem[] = [
     answer:
       'विवाह नोंदणी उपनिबंधक/निबंधक कार्यालयात होते; कलम ९ व घटस्फोट प्रकरणे दिवाणी न्यायाधीश (वरिष्ठ स्तर) किंवा कौटुंबिक न्यायालयात चालतात; आणि संविधानिक संरक्षण याचिका मुंबई उच्च न्यायालयात दाखल होतात.',
   },
+  {
+    question: 'कौटुंबिक किंवा संरक्षण प्रकरणांमध्ये पात्र अर्जदारांना शासकीय विधी सहाय्य उपलब्ध असते का?',
+    answer:
+      'होय. विधी सेवा प्राधिकरण अधिनियम, १९८७ कलम १२ नुसार महिला व आर्थिकदृष्ट्या पात्र अर्जदार संबंधित तालुका विधी सेवा समिती, जिल्हा विधी सेवा प्राधिकरण (DLSA) किंवा NALSA हेल्पलाइन १५१०० वर मोफत विधी सहाय्यासाठी अर्ज करू शकतात.',
+  },
 ];
 
 const SITE_URL = getSiteUrl();
+
+function buildDistrictForumMatrix(): Phase92DistrictForumEntry[] {
+  const enCopy = getAreasServedCopy('en');
+  const mrCopy = getAreasServedCopy('mr');
+  const definitions: Array<{
+    districtSlug: MappedDistrictSlug;
+    talukaForumsEn: string;
+    talukaForumsMr: string;
+    districtAndAppellateForumsEn: string;
+    districtAndAppellateForumsMr: string;
+  }> = [
+    {
+      districtSlug: 'dhule',
+      talukaForumsEn:
+        'Taluka Civil Courts (Junior & Senior Division), JMFC Courts, and Talathi / Circle Officer / Sub-Divisional Officer (SDO) Revenue Offices across Dhule, Sakri, Shirpur, and Shindkheda.',
+      talukaForumsMr:
+        'धुळे, साक्री, शिरपूर व शिंदखेडा येथील तालुका दिवाणी न्यायालये (कनिष्ठ व वरिष्ठ स्तर), न्यायदंडाधिकारी (JMFC) तसेच तलाठी, मंडळ अधिकारी व उपविभागीय अधिकारी (SDO) महसुली कार्यालये.',
+      districtAndAppellateForumsEn:
+        'District & Sessions Court, Dhule; appellate jurisdiction lies before the Bombay High Court, Bench at Aurangabad.',
+      districtAndAppellateForumsMr:
+        'जिल्हा व सत्र न्यायालय, धुळे; पुढील अपिलीय अधिकारक्षेत्र मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठ यांच्याकडे आहे.',
+    },
+    {
+      districtSlug: 'nandurbar',
+      talukaForumsEn:
+        'Taluka Civil Courts & JMFC forums plus Sub-Registrar / Revenue authorities across Nandurbar, Shahada, Taloda, Navapur, Akkalkuwa, and Akrani (Dhadgaon).',
+      talukaForumsMr:
+        'नंदुरबार, शहादा, तळोदा, नवापूर, अक्कलकुवा व अक्राणी (धडगाव) येथील तालुका दिवाणी न्यायालये, न्यायदंडाधिकारी व दुय्यम निबंधक / महसुली कार्यालये.',
+      districtAndAppellateForumsEn:
+        'District & Sessions Court, Nandurbar; subsequent appeals and writ proceedings lie before the Bombay High Court, Bench at Aurangabad.',
+      districtAndAppellateForumsMr:
+        'जिल्हा व सत्र न्यायालय, नंदुरबार; पुढील अपील व रिट याचिका मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठ यांच्याकडे चालतात.',
+    },
+    {
+      districtSlug: 'nashik',
+      talukaForumsEn:
+        'Taluka Civil Courts, JMFC forums, Marriage Registrars, and Tahsildar / SDO offices across Malegaon, Baglan (Satana), Niphad, Sinnar, Yeola, Nandgaon, Chandwad, Deola, Kalwan, Dindori, Igatpuri, Trimbakeshwar, Peth, Surgana, and Nashik.',
+      talukaForumsMr:
+        'मालेगाव, बागलाण (सटाणा), निफाड, सिन्नर, येवला, नांदगाव, चांदवड, देवळा, कळवण, दिंडोरी, इगतपुरी, त्र्यंबकेश्वर, पेठ, सुरगाणा व नाशिक येथील तालुका दिवाणी न्यायालये, विवाह निबंधक व तहसीलदार/SDO कार्यालये.',
+      districtAndAppellateForumsEn:
+        'District & Sessions Court and Family Court at Nashik HQ; supervisory writ and appellate matters ascend to the Bombay High Court (Principal Seat).',
+      districtAndAppellateForumsMr:
+        'जिल्हा व सत्र न्यायालय तसेच कौटुंबिक न्यायालय, नाशिक मुख्यालय; पुढील अपिलीय व रिट अधिकारक्षेत्र मुंबई उच्च न्यायालय (मुख्य पीठ) यांच्याकडे असते.',
+    },
+    {
+      districtSlug: 'pune',
+      talukaForumsEn:
+        'Taluka Civil Courts (Junior & Senior Division), JMFC forums, Marriage Officers, and Tahsildar / Sub-Registrar offices across Haveli, Baramati, Maval, Mulshi, Shirur, Daund, Indapur, Bhor, Velhe, Purandar (Saswad), Khed (Rajgurunagar), Junnar, Ambegaon, and Pune.',
+      talukaForumsMr:
+        'हवेली, बारामती, मावळ, मुळशी, शिरूर, दौंड, इंदापूर, भोर, वेल्हे, पुरंदर (सासवड), खेड (राजगुरूनगर), जुन्नर, आंबेगाव व पुणे येथील तालुका दिवाणी न्यायालये, विवाह अधिकारी व दुय्यम निबंधक कार्यालये.',
+      districtAndAppellateForumsEn:
+        'District & Sessions Court and Family Court at Pune HQ; appeals and constitutional petitions lie before the Bombay High Court (Principal Seat).',
+      districtAndAppellateForumsMr:
+        'जिल्हा व सत्र न्यायालय तसेच कौटुंबिक न्यायालय, पुणे मुख्यालय; पुढील अपील व रिट याचिका मुंबई उच्च न्यायालय (मुख्य पीठ) येथे चालतात.',
+    },
+  ];
+
+  return definitions.map((def) => {
+    const advocate = getAdvocateForDistrict(def.districtSlug);
+    return {
+      districtSlug: def.districtSlug,
+      districtNameEn: enCopy.districts[def.districtSlug].name,
+      districtNameMr: mrCopy.districts[def.districtSlug].name,
+      talukaForumsEn: def.talukaForumsEn,
+      talukaForumsMr: def.talukaForumsMr,
+      districtAndAppellateForumsEn: def.districtAndAppellateForumsEn,
+      districtAndAppellateForumsMr: def.districtAndAppellateForumsMr,
+      advocateSlug: advocate.slug,
+      advocateNameEn: advocate.name.en,
+      advocateNameMr: advocate.name.mr,
+    };
+  });
+}
+
+const SHARED_DISTRICT_FORUM_MATRIX = buildDistrictForumMatrix();
 
 export const PHASE9_2_BILINGUAL_DRAFTS: Phase92BilingualDraftPage[] = [
   {
@@ -500,6 +621,7 @@ export const PHASE9_2_BILINGUAL_DRAFTS: Phase92BilingualDraftPage[] = [
     lastReviewedAt: '2026-12-08',
     applicableDistricts: ['dhule', 'nandurbar', 'nashik', 'pune'],
     assignedAdvocateSlugs: ['chandan-d-shirsath', 'himanshu-sonawane', 'yugandhara-gadage'],
+    districtForumMatrix: SHARED_DISTRICT_FORUM_MATRIX,
     officeAttributionNote:
       'Single verified physical office: Pimpalner, Tal. Sakri, Dist. Dhule, Maharashtra 424306 (+91 7887512383). District-scoped representation across Dhule, Nandurbar, Nashik, and Pune only.',
     verifiedLegalSources: [
@@ -529,6 +651,14 @@ export const PHASE9_2_BILINGUAL_DRAFTS: Phase92BilingualDraftPage[] = [
       documentsChecklist: WILLS_EN_DOCS,
       limitationsAndExceptions: WILLS_EN_LIMITS,
       faqs: WILLS_EN_FAQS,
+      dlsaHelplineNote:
+        'Statutory Legal Aid Reference: Eligible applicants under Section 12 of the Legal Services Authorities Act, 1987 may request free legal aid through Taluka Legal Services Committees, District Legal Services Authority (DLSA), or NALSA Helpline 15100.',
+      relatedCanonicalLinks: [
+        { label: 'Property Law Overview', href: '/practice/property-law' },
+        { label: 'Property Disputes Guide', href: '/legal-resources/property-disputes' },
+        { label: 'Property Mutation & 7/12 Land Records', href: '/legal-resources/property-mutation-and-land-records' },
+        { label: 'Sale Deed Verification Guide', href: '/legal-resources/sale-deed' },
+      ],
       disclaimerNote:
         'General educational legal information drafted offline prior to human Owner & Advocate review. It does not solicit professional work or replace document verification.',
       wordCount: countWords(
@@ -576,6 +706,14 @@ export const PHASE9_2_BILINGUAL_DRAFTS: Phase92BilingualDraftPage[] = [
       documentsChecklist: WILLS_MR_DOCS,
       limitationsAndExceptions: WILLS_MR_LIMITS,
       faqs: WILLS_MR_FAQS,
+      dlsaHelplineNote:
+        'वैधानिक विधी सहाय्य संदर्भ: विधी सेवा प्राधिकरण अधिनियम, १९८७ कलम १२ अंतर्गत पात्र नागरिक संबंधित तालुका विधी सेवा समिती, जिल्हा विधी सेवा प्राधिकरण (DLSA) किंवा NALSA हेल्पलाइन १५१०० द्वारे विनामूल्य कायदेशीर मदतीसाठी अर्ज करू शकतात.',
+      relatedCanonicalLinks: [
+        { label: 'मालमत्ता कायदा कार्यक्षेत्र', href: '/mr/practice/property-law' },
+        { label: 'मालमत्ता वाद मार्गदर्शन', href: '/mr/legal-resources/property-disputes' },
+        { label: '७/१२ व फेरफार नोंद प्रक्रिया', href: '/mr/legal-resources/property-mutation-and-land-records' },
+        { label: 'खरेदीखत दस्त तपासणी माहिती', href: '/mr/legal-resources/sale-deed' },
+      ],
       disclaimerNote:
         'ही माहिती केवळ सामान्य कायदेशीर जनजागृतीसाठी तयार केलेला मसुदा आहे; प्रत्यक्ष कागदपत्र पडताळणीशिवाय तो वैयक्तिक कायदेशीर सल्ला मानला जाऊ नये.',
       wordCount: countWords(
@@ -616,6 +754,7 @@ export const PHASE9_2_BILINGUAL_DRAFTS: Phase92BilingualDraftPage[] = [
     lastReviewedAt: '2026-12-08',
     applicableDistricts: ['dhule', 'nandurbar', 'nashik', 'pune'],
     assignedAdvocateSlugs: ['chandan-d-shirsath', 'himanshu-sonawane', 'yugandhara-gadage'],
+    districtForumMatrix: SHARED_DISTRICT_FORUM_MATRIX,
     officeAttributionNote:
       'Single verified physical office: Pimpalner, Tal. Sakri, Dist. Dhule, Maharashtra 424306 (+91 7887512383). Strictly neutral educational Family Law draft.',
     verifiedLegalSources: [
@@ -645,6 +784,14 @@ export const PHASE9_2_BILINGUAL_DRAFTS: Phase92BilingualDraftPage[] = [
       documentsChecklist: MARRIAGE_EN_DOCS,
       limitationsAndExceptions: MARRIAGE_EN_LIMITS,
       faqs: MARRIAGE_EN_FAQS,
+      dlsaHelplineNote:
+        'Statutory Legal Aid Reference: Eligible petitioners under Section 12 of the Legal Services Authorities Act, 1987 may contact their Taluka Legal Services Committee, District Legal Services Authority (DLSA), or NALSA Helpline 15100 for legal assistance.',
+      relatedCanonicalLinks: [
+        { label: 'Family Law Overview', href: '/practice/family-law' },
+        { label: 'Divorce Procedure Guide', href: '/legal-resources/divorce' },
+        { label: 'Maintenance Law Guide', href: '/legal-resources/maintenance' },
+        { label: 'Domestic Violence Protection Remedies', href: '/legal-resources/domestic-violence' },
+      ],
       disclaimerNote:
         'General educational legal information drafted offline prior to human Owner & Advocate review. It does not solicit professional briefs or promise outcomes.',
       wordCount: countWords(
@@ -692,6 +839,14 @@ export const PHASE9_2_BILINGUAL_DRAFTS: Phase92BilingualDraftPage[] = [
       documentsChecklist: MARRIAGE_MR_DOCS,
       limitationsAndExceptions: MARRIAGE_MR_LIMITS,
       faqs: MARRIAGE_MR_FAQS,
+      dlsaHelplineNote:
+        'वैधानिक विधी सहाय्य संदर्भ: विधी सेवा प्राधिकरण अधिनियम, १९८७ कलम १२ नुसार पात्र पक्षकार संबंधित तालुका विधी सेवा समिती, जिल्हा विधी सेवा प्राधिकरण (DLSA) किंवा NALSA हेल्पलाइन १५१०० वर मोफत विधी सहाय्य मिळवू शकतात.',
+      relatedCanonicalLinks: [
+        { label: 'कौटुंबिक कायदा कार्यक्षेत्र', href: '/mr/practice/family-law' },
+        { label: 'घटस्फोट प्रक्रिया मार्गदर्शन', href: '/mr/legal-resources/divorce' },
+        { label: 'पोटगी कायदेशीर हक्क माहिती', href: '/mr/legal-resources/maintenance' },
+        { label: 'कौटुंबिक हिंसाचार संरक्षण कायदा', href: '/mr/legal-resources/domestic-violence' },
+      ],
       disclaimerNote:
         'ही माहिती केवळ सामान्य कायदेशीर जनजागृतीसाठी तयार केलेला मसुदा आहे; प्रत्यक्ष कागदपत्र पडताळणीशिवाय तो वैयक्तिक कायदेशीर सल्ला मानला जाऊ नये.',
       wordCount: countWords(
@@ -732,18 +887,86 @@ export const PHASE9_2_EXPAND_BLUEPRINTS: Phase92ExpandBlueprint[] = [
     enSectionTitle: 'Ancestral Coparcenary Shares & Partition Decree Execution (CPC Sec. 54 & MLRC Sec. 85)',
     enSummary:
       'Enriches existing Property Disputes guide with Hindu Succession (Amendment) Act, 2005 daughters coparcenary share clarification and distinction between mutual MLRC Sec. 85 subdivision before the Tahsildar versus contested Civil Partition Suits.',
+    enDetailedParagraphs: [
+      'Across Dhule, Nandurbar, Nashik, and Pune agricultural and residential holdings, ancestral property partition disputes frequently arise over whether married or unmarried daughters possess an equal share by birth and how revenue partition differs from a Civil Court partition decree. Following the Hindu Succession (Amendment) Act, 2005 and settled Supreme Court interpretation, daughters in a Hindu Mitakshara coparcenary hold equal coparcenary rights and liabilities by birth unless disposition or registered partition occurred before the statutory cut-off.',
+      'Where co-sharers consent in writing without dispute over shares, agricultural land assessed to land revenue may be partitioned through an application to the District Collector or Tahsildar under Section 85 of the Maharashtra Land Revenue Code, 1966. Conversely, where title, exclusion, oral arrangement, or urban residential shares are disputed, co-sharers must institute a civil suit for partition and separate possession before the competent Taluka Civil Judge Senior Division or Junior Division Court, after which agricultural execution proceeds through revenue measurement under Section 54 of the Code of Civil Procedure, 1908.',
+    ],
     enPoints: [
       'Clarify equal coparcenary share by birth for daughters under Hindu Succession Act Section 6 as amended in 2005.',
       'Explain agricultural partition execution through Collector / Tahsildar Batwara precepts under CPC Section 54.',
       'Integrate family genealogy tree (Vanshavali) & Index II verification checklist.',
     ],
+    enPreparationSteps: [
+      'Compile chronological 7/12 extracts, prior inheritance Ferfar entries, and Sub-Registrar Index II records showing how ancestral or self-acquired title devolved.',
+      'Prepare a complete family genealogy chart (Vanshavali) naming every living and deceased Class I heir across generations.',
+      'Determine whether co-owners agree to amicable registered Partition Deed / MLRC Section 85 subdivision or require formal pre-suit legal notice and civil partition plaint.',
+    ],
+    enDocumentsChecklist: [
+      'Current and historical 7/12 (Satbara) Extracts and Form 8A Khata records for every agricultural survey or Gat number.',
+      'Copies of prior mutation (Ferfar / Hissa Form 12) entries and certified registered partition or release deeds.',
+      'Signed family genealogy tree (Vanshavali) affidavit along with death certificates of deceased predecessors.',
+      'Municipal property card, house-tax assessment, or sanctioned layout map for residential or non-agricultural plots.',
+    ],
+    enCourtHierarchyNote:
+      'Uncontested agricultural division sits before Revenue Officers (Tahsildar / District Collector under MLRC Section 85); contested partition suits are instituted in Taluka Civil Courts (Junior Division or Senior Division based on pecuniary valuation), with civil appeals lying to the District Court and second appeals before the Bombay High Court.',
+    enFaqs: [
+      {
+        question: 'Can a Tahsildar partition ancestral land under MLRC Section 85 if one co-sharer objects to the share ratio?',
+        answer:
+          'No. Section 85 applies where shares are undisputed or already settled by a Civil Court decree. If co-sharers dispute entitlement or legitimacy of transfer, title adjudication lies solely before a Civil Court.',
+      },
+      {
+        question: 'Do married daughters retain coparcenary claim in ancestral agricultural land in Maharashtra?',
+        answer:
+          'Under Section 6 of the Hindu Succession Act as amended in 2005, daughters acquire coparcenary status by birth irrespective of marital status, subject to prior registered partition or statutory cut-off exceptions.',
+      },
+      {
+        question: 'How does an eligible co-sharer obtain legal aid for a family partition claim?',
+        answer:
+          'Applicants satisfying Section 12 criteria of the Legal Services Authorities Act, 1987 (including women applicants) may apply to the Taluka Legal Services Committee, District Legal Services Authority (DLSA), or dial NALSA Helpline 15100.',
+      },
+    ],
     mrSectionTitle: 'वडिलोपार्जित सहहिस्सेदार हक्क व वाटप हुकूमनामा अंमलबजावणी (CPC कलम ५४ व MLRC कलम ८५)',
     mrSummary:
       'विद्यमान मालमत्ता वाद मार्गदर्शनामध्ये हिंदू उत्तराधिकार (सुधारणा) अधिनियम २००५ नुसार मुलींचा सहहिस्सेदार हक्क व तहसीलदारांकडील संमतीने हिस्सा वाटप विरुद्ध दिवाणी न्यायालयातील बटवारा दाव्याची स्पष्ट माहिती जोडणे.',
+    mrDetailedParagraphs: [
+      'धुळे, नंदुरबार, नाशिक व पुणे जिल्ह्यांतील शेतजमीन व घरगुती मालमत्तेच्या वाटपावरून कुटुंबामध्ये वारंवार वाद उद्भवतात. हिंदू उत्तराधिकार (सुधारणा) अधिनियम, २००५ अंतर्गत कलम ६ नुसार विवाहित किंवा अविवाहित मुलींना जन्मापासून वडिलोपार्जित संयुक्त कुटुंब मालमत्तेत समान सहहिस्सेदारीचा कायदेशीर हक्क प्राप्त होतो (कायद्याने ठरवलेल्या पूर्व-नोंदणीकृत अपवादांशिवाय).',
+      'जर सर्व सहहिस्सेदारांमध्ये हिस्स्यांबाबत एकमत असेल, तर महाराष्ट्र जमीन महसूल संहिता, १९६६ कलम ८५ अन्वये तहसीलदार किंवा जिल्हाधिकारी यांच्याकडे शेतजमीन वाटपासाठी अर्ज करता येतो. परंतु मालकी हक्क, बक्षीसपत्र, दस्तऐवज किंवा हिस्स्याबाबत वाद असल्यास सक्षम तालुका दिवाणी न्यायालयात वाटप व स्वतंत्र ताबा (Partition Suit) दावा दाखल करावा लागतो; हुकूमनाम्यानंतर शेतजमिनीची मोजणी व प्रत्यक्ष बटवारा दिवाणी प्रक्रिया संहिता कलम ५४ नुसार महसुली यंत्रणेमार्फत पूर्ण होतो.',
+    ],
     mrPoints: [
       'हिंदू वारसा सुधारणा कायदा २००५ अंतर्गत वडिलोपार्जित मालमत्तेतील समान सहहिस्सेदारी हक्काचे स्पष्टीकरण.',
       'दिवाणी न्यायालयाच्या वाटप हुकूमनाम्यानंतर जिल्हाधिकारी/तहसीलदार मार्फत जमीन मोजणी व प्रत्यक्ष ताबा (बटवारा) प्रक्रिया.',
       'वंशावळ प्रतिज्ञापत्र व जुने फेरफार उतारे पडताळणी तपासणी यादी.',
+    ],
+    mrPreparationSteps: [
+      'मालमत्ता वडिलोपार्जित की स्वकष्टार्जित आहे हे तपासण्यासाठी जुने ७/१२ उतारे, सर्व फेरफार नोंदी व इंडेक्स-२ दस्त संकलित करणे.',
+      'सर्व हयात व मृत वारसांचा अचूक उल्लेख असलेले कुटुंबाचे वंशावळ प्रतिज्ञापत्र तयार ठेवणे.',
+      'सर्व हिस्सेदार संमतीने नोंदणीकृत वाटपपत्र / कलम ८५ अर्ज करण्यास तयार आहेत का की दिवाणी न्यायालयात बटवारा दावा आवश्यक आहे हे निश्चित करणे.',
+    ],
+    mrDocumentsChecklist: [
+      'संबंधित गट क्रमांकांचे अद्ययावत व जुने ७/१२ उतारे तसेच गाव नमुना ८अ खाते उतारा.',
+      'पूर्वीचे सर्व फेरफार उतारे, हिस्सा फॉर्म १२ आणि नोंदणीकृत वाटपपत्र किंवा हक्कसोड दस्तऐवज.',
+      'संपूर्ण कुटुंबाचा वंशावळ तक्ता व मृत पूर्वजांचे अधिकृत मृत्यू दाखले.',
+      'निवासी घर किंवा अकृषिक भूखंड असल्यास प्रॉपर्टी कार्ड, कर पावती आणि मंजूर लेआउट नकाशा.',
+    ],
+    mrCourtHierarchyNote:
+      'बिनविरोध शेतजमीन वाटपाचे कामकाज तहसीलदार / जिल्हाधिकारी (MLRC कलम ८५) यांच्याकडे चालते; वादग्रस्त दावे तालुका दिवाणी न्यायालयात (कनिष्ठ किंवा वरिष्ठ स्तर) दाखल होतात, त्यावरील अपील जिल्हा न्यायालयात आणि पुढील कायदेशीर दाद मुंबई उच्च न्यायालयात मागता येते.',
+    mrFaqs: [
+      {
+        question: 'एखाद्या सहहिस्सेदाराचा विरोध असताना तहसीलदार कलम ८५ खाली बटवारा करू शकतात का?',
+        answer:
+          'नाही. जिथे हिस्से वादग्रस्त नसतात तिथेच कलम ८५ लागू होते. हक्क किंवा हिस्सा ठरवण्यावरून वाद असल्यास त्याचा निर्णय केवळ दिवाणी न्यायालयाद्वारेच केला जातो.',
+      },
+      {
+        question: 'महाराष्ट्रात विवाहित मुलींचा वडिलोपार्जित शेतजमिनीवर सहहिस्सा हक्क कायम राहतो का?',
+        answer:
+          'होय. हिंदू उत्तराधिकार (सुधारणा) अधिनियम २००५ कलम ६ नुसार मुलींना जन्मतःच समान सहहिस्सेदार हक्क प्राप्त आहे (कायदेशीर अपवादाधीन).',
+      },
+      {
+        question: 'कौटुंबिक वाटप दाव्यासाठी पात्र नागरिकांना मोफत विधी सहाय्य मिळते का?',
+        answer:
+          'होय. विधी सेवा प्राधिकरण अधिनियम १९८७ कलम १२ अंतर्गत महिला व पात्र अर्जदार तालुका विधी सेवा समिती, जिल्हा विधी सेवा प्राधिकरण (DLSA) किंवा NALSA हेल्पलाइन १५१०० मार्फत मदत मागू शकतात.',
+      },
     ],
     verifiedLegalSources: ['https://www.indiacode.nic.in/', 'https://bhulekh.mahabhumi.gov.in/'],
     complianceStatus: 'compliant',
@@ -759,16 +982,84 @@ export const PHASE9_2_EXPAND_BLUEPRINTS: Phase92ExpandBlueprint[] = [
     enSectionTitle: 'Maharashtra Revenue Terminology Equivalency (Talathi, 7/12, 8A, Ferfar & Consolidation)',
     enSummary:
       'Expands existing Property Mutation guide with Form 8A Khata explanation and clean cross-regional terminology translation equating North-Indian terms (Dakhil Kharij, Khasra Khatauni, Patwari, Jamabandi, Chakbandi) to Maharashtra MLRC equivalents without creating duplicate URLs.',
+    enDetailedParagraphs: [
+      'Property buyers, families, and migrant workers frequently search Maharashtra land issues using cross-regional Hinglish or North Indian terms such as Dakhil Kharij, Khasra Khatauni, Patwari, Jamabandi, or Chakbandi. Under the Maharashtra Land Revenue Code, 1966 (MLRC), these map cleanly onto statutory Maharashtra documents: Dakhil Kharij corresponds to Mutation Entry (Ferfar / Village Form VI), Khasra-Khatauni corresponds to Gat or Survey Number 7/12 (Satbara Extract) and Village Form 8A Khata holding summary, Patwari corresponds to the village Talathi, and Chakbandi corresponds to land consolidation under the Maharashtra Prevention of Fragmentation and Consolidation of Holdings Act, 1947.',
+      'Importantly, revenue entries recorded in Village Form VI (Ferfar) or Form 7/12 serve fiscal and presumptive possession purposes and do not independently confer or extinguish substantive title without a registered instrument, succession devolution, or Civil Court decree. Any party aggrieved by certification or refusal of a Ferfar entry by the Circle Officer must observe the 60-day statutory appeal limitation before the Sub-Divisional Officer (SDO) under Section 247 of MLRC or seek appropriate correction under Section 155 for clerical errors.',
+    ],
     enPoints: [
       'Translate Dakhil Kharij -> Ferfar Entry; Khasra/Khatauni -> Gat/Survey No. 7/12 & Form 8A; Patwari -> Talathi; Chakbandi -> Fragmentation & Consolidation Act.',
       'Outline 60-day RTS Appeal limitation before the Sub-Divisional Officer (SDO) under MLRC Section 247.',
     ],
+    enPreparationSteps: [
+      'Download digitally signed or certified current 7/12, Form 8A, and Ferfar (Village Form VI) history for the relevant Gat number.',
+      'Check exact reason behind pending, cancelled, or disputed Ferfar remarks (registered sale, inheritance Varas Nond, bank encumbrance, or Fragmentation/Tukdebundi restriction).',
+      'Compute limitation from date of notice or certification for filing RTS Appeal under MLRC Section 247 (60 days) before SDO or clerical correction under Section 155.',
+    ],
+    enDocumentsChecklist: [
+      'Latest 7/12 Extract (Satbara) and Form 8A holding register showing total consolidated Khata survey numbers.',
+      'Certified copy of the disputed or cancelled Mutation Entry (Ferfar Extract No. VI) with Circle Officer endorsement.',
+      'Underlying source document (registered Sale Deed Index II, Gift/Release Deed, Consolidation Ekatrikaran Utara, or Heirship record).',
+      'Proof of statutory notice service / refusal endorsement for limitation verification in RTS Appeal.',
+    ],
+    enCourtHierarchyNote:
+      'Mutation applications begin with the Talathi and Circle Officer (Tahsildar jurisdiction); RTS Appeals proceed to Sub-Divisional Officer (SDO), Additional Collector, and Divisional Commissioner; substantive ownership declarations belong strictly to Taluka Civil Courts, District Courts, and the Bombay High Court.',
+    enFaqs: [
+      {
+        question: 'What are Dakhil Kharij, Khasra Khatauni, and Patwari called in Maharashtra revenue records?',
+        answer:
+          'In Maharashtra MLRC terminology, Dakhil Kharij corresponds to Ferfar (Mutation Entry), Khasra/Khatauni corresponds to Gat/Survey 7/12 Extract and Form 8A Khata, and Patwari corresponds to the village Talathi.',
+      },
+      {
+        question: 'What is the limitation period to challenge a disputed Ferfar entry before the SDO?',
+        answer:
+          'Under Section 250 / Section 247 of the Maharashtra Land Revenue Code, a first RTS appeal before the Sub-Divisional Officer generally carries a 60-day limitation period from the date of order or notice communication, subject to condonation grounds under Section 251.',
+      },
+      {
+        question: 'Can a Circle Officer cancel a registered Sale Deed during Ferfar mutation?',
+        answer:
+          'Revenue officers decide only summary fiscal mutation entries. Cancellation of a registered deed or final determination of ownership fraud lies exclusively within Civil Court jurisdiction under the Specific Relief Act, 1963.',
+      },
+    ],
     mrSectionTitle: 'महाराष्ट्र महसुली अभिलेख परिभाषा — सातबारा, ८अ उतारा, फेरफार व तुकडेबंदी/एकत्रीकरण',
     mrSummary:
       'विद्यमान फेरफार व सातबारा मार्गदर्शनात गाव नमुना ८अ खाते उतारा, तलाठी व मंडळ अधिकारी अधिकार आणि उत्तर भारतीय शब्दांचा (दाखिल खारीज, खसरा खतौनी, पटवारी) महाराष्ट्र जमीन महसूल संहितेतील अचूक मराठी संदर्भ.',
+    mrDetailedParagraphs: [
+      'ऑनलाइन माहिती शोधताना अनेकदा नागरिक महाराष्ट्राबाहेरील प्रचलित शब्द जसे दाखिल खारीज, खसरा-खतौनी, पटवारी किंवा चकबंदी शोधतात. महाराष्ट्र जमीन महसूल संहिता, १९६६ अंतर्गत त्यांचे अचूक महसुली पर्याय म्हणजे: दाखिल खारीज = गाव नमुना ६ मधील फेरफार नोंद (Mutation Entry), खसरा/खतौनी = गट क्रमांकाचा ७/१२ उतारा व गाव नमुना ८अ खाते उतारा, पटवारी = ग्राम महसूल अधिकारी (तलाठी), आणि चकबंदी = तुकडेबंदी व एकत्रीकरण कायद्यांतर्गत जमीन एकत्रीकरण नोंद.',
+      'महसुली दप्तरातील ७/१२ किंवा फेरफार नोंदी या करआकारणी व प्राथमिक ताब्याचे द्योतक असतात; त्या स्वतःहून स्वतंत्र मालकी हक्क निर्माण किंवा रद्द करत नाहीत. मंडळ अधिकाऱ्याने फेरफार नोंद मंजूर किंवा नामंजूर केल्यास त्या आदेशाविरुद्ध महाराष्ट्र जमीन महसूल संहिता कलम २४७ अन्वये उपविभागीय अधिकारी (SDO) यांच्याकडे ६० दिवसांच्या मुदतीत RTS अपील दाखल करावे लागते, तर लिपिकीय चूक दुरुस्तीसाठी कलम १५५ अंतर्गत अर्ज केला जातो.',
+    ],
     mrPoints: [
       'दाखिल खारीज = फेरफार नोंद; खसरा-खतौनी = गट क्र. ७/१२ व ८अ उतारा; पटवारी = तलाठी; चकबंदी = एकत्रीकरण (तुकडेबंदी कायदा).',
       'फेरफार नोंदीवरील आक्षेपांसाठी उपविभागीय अधिकारी (SDO) यांचेकडील ६० दिवसांच्या RTS अपिलाची प्रक्रिया.',
+    ],
+    mrPreparationSteps: [
+      'संबंधित गट क्रमांकाचा डिजिटल स्वाक्षरीत ७/१२, गाव नमुना ८अ आणि जुन्या फेरफार नोंदींचा संपूर्ण संच मिळवणे.',
+      'फेरफार रद्द किंवा प्रलंबित राहण्यामागील नेमके कारण (खरेदीखत, वारस नोंद, बँक बोजा किंवा तुकडेबंदी शेरा) तपासणे.',
+      'मंडळ अधिकारी आदेशाची प्रत व नोटीस तारीख पाहून ६० दिवसांत SDO कार्यालयात RTS अपील किंवा कलम १५५ दुरुस्ती अर्ज तयार करणे.',
+    ],
+    mrDocumentsChecklist: [
+      'गट/सर्व्हे क्रमांकाचा ताजा ७/१२ उतारा व सर्व खात्यांची एकत्रित नोंद दर्शविणारा गाव नमुना ८अ.',
+      'वादग्रस्त किंवा नामंजूर झालेल्या फेरफार नोंदीची (गाव नमुना ६) प्रमाणित प्रत.',
+      'मूळ आधारभूत दस्तऐवज (खरेदीखत इंडेक्स-२, बक्षीसपत्र, एकत्रीकरण उतारा किंवा वारस दाखला).',
+      'मुदत तपासणीसाठी महसुली नोटीस पोच किंवा आदेश प्राप्त झाल्याचा पुरावा.',
+    ],
+    mrCourtHierarchyNote:
+      'महसुली फेरफार कामकाज तलाठी व मंडळ अधिकारी (तहसीलदार कार्यक्षेत्र) यांच्याकडे सुरू होते; त्यावरील RTS अपील उपविभागीय अधिकारी (SDO), अपर जिल्हाधिकारी व विभागीय आयुक्त यांच्याकडे चालते; तर मूळ मालकी हक्काचे दावे तालुका दिवाणी न्यायालये, जिल्हा न्यायालये व मुंबई उच्च न्यायालयात चालतात.',
+    mrFaqs: [
+      {
+        question: 'महाराष्ट्रातील महसूल दप्तरात दाखिल खारीज, खसरा व पटवारी यांना काय म्हणतात?',
+        answer:
+          'महाराष्ट्रात दाखिल खारीज म्हणजे फेरफार नोंद (गाव नमुना ६), खसरा/खतौनी म्हणजे गट क्र. ७/१२ व ८अ उतारा, आणि पटवारी म्हणजे तलाठी.',
+      },
+      {
+        question: 'फेरफार नोंदीविरुद्ध उपविभागीय अधिकाऱ्याकडे (SDO) अपील करण्याची मुदत किती असते?',
+        answer:
+          'महाराष्ट्र जमीन महसूल संहिता कलम २४७ व २५० नुसार साधारणपणे आदेश समजल्यापासून ६० दिवसांच्या आत उपविभागीय अधिकाऱ्याकडे (SDO) प्रथम RTS अपील दाखल करावे लागते.',
+      },
+      {
+        question: 'फेरफार नोंदीदरम्यान मंडळ अधिकारी नोंदणीकृत खरेदीखत रद्द करू शकतात का?',
+        answer:
+          'नाही. महसुली अधिकारी केवळ प्राथमिक नोंद तपासतात; नोंदणीकृत खरेदीखत रद्द करण्याचा अधिकार केवळ सक्षम दिवाणी न्यायालयालाच असतो.',
+      },
     ],
     verifiedLegalSources: ['https://bhulekh.mahabhumi.gov.in/', 'https://www.indiacode.nic.in/'],
     complianceStatus: 'compliant',
@@ -784,18 +1075,86 @@ export const PHASE9_2_EXPAND_BLUEPRINTS: Phase92ExpandBlueprint[] = [
     enSectionTitle: 'Agricultural Bund Disputes, Fraudulent Sale Deed Cancellation & Power of Attorney Controls',
     enSummary:
       'Enriches Property Disputes, Sale Deed & Agreements guides with Mamlatdar Courts Act, 1906 boundary/right-of-way obstruction remedies, Specific Relief Act Sec. 31 civil deed cancellation rules, and Power of Attorney registration/revocation safeguards (Suraj Lamp compliance).',
+    enDetailedParagraphs: [
+      'Rural agricultural property grievances across Khandesh and Pune divisions regularly split into three separate legal remedies: acute farm road or bund (Bandh / Shetrasta) obstruction, unlawful dispossession or forged/fraudulent sale deeds, and disputes stemming from unregistered agreements or Power of Attorney abuse. For agricultural access obstructions created within six months prior to filing, the Mamlatdar / Tahsildar exercises summary jurisdiction under Section 5 of the Mamlatdar Courts Act, 1906 to remove physical obstructions or restore customary agricultural use pending civil determination.',
+      'Where a third party relies on a forged, impersonated, or fraudulently procured Sale Deed registered before the Sub-Registrar, merely complaining to the Sub-Registrar cannot cancel registered title. Under Section 31 of the Specific Relief Act, 1963, the aggrieved owner must file a Civil Suit seeking cancellation of the void or voidable instrument and temporary injunction. Similarly, as reiterated by the Supreme Court in Suraj Lamp & Industries, an unregistered General Power of Attorney (GPA) or Agreement to Sell does not lawfully convey immovable property title without a stamped and registered conveyance deed.',
+    ],
     enPoints: [
       'Clarify Mamlatdar Courts Act Section 5 summary right-of-way (Shetrasta/Bund) relief versus Civil Court possession suits under SRA Section 6.',
       'Explain why only a Civil Court decree under SRA Section 31—and not the Sub-Registrar alone—cancels a fraudulently registered Sale Deed.',
       'Add registered General/Special Power of Attorney (PoA) & revocation safeguards inside Agreements guide.',
     ],
+    enPreparationSteps: [
+      'Establish exact date when physical boundary, farm road (Shetrasta), or possession interference occurred so the strict 6-month Mamlatdar Court limitation or Specific Relief Act limitation is preserved.',
+      'Obtain certified true copy of any allegedly fraudulent Sale Deed or Power of Attorney along with Index II, thumb/signature records, and Taluka TILR official measurement map (Hadd Kayam / Mojani).',
+      'Where an authorized Power of Attorney is abused or revoked, execute a registered Deed of Cancellation/Revocation and serve public/written notice immediately.',
+    ],
+    enDocumentsChecklist: [
+      'Village map (Nakasha / Tipan) and certified TILR boundary measurement (Hadd Kayam / Pot Hissa) records.',
+      '7/12 extract, old customary easement Panchnama, and dated site photos showing bund or road obstruction.',
+      'Certified copy of impugned Sale Deed, Agreement to Sell, or General/Special Power of Attorney from Sub-Registrar.',
+      'Executed Revocation Deed / registered public notice records where PoA authority has been terminated.',
+    ],
+    enCourtHierarchyNote:
+      'Summary agricultural access and bund petitions start before the Tahsildar (Mamlatdar Court) with Revision before the SDO / Collector; civil possession, injunction, and Section 31 deed-cancellation suits proceed through Taluka Civil Courts, District Courts, and the Bombay High Court.',
+    enFaqs: [
+      {
+        question: 'Within what period must a farmer apply before the Tahsildar under the Mamlatdar Courts Act for a blocked farm road?',
+        answer:
+          'Under Section 5(3) of the Mamlatdar Courts Act, 1906, an application challenging newly created obstruction to an existing agricultural way or watercourse must be filed within six months from the date the cause of action arose.',
+      },
+      {
+        question: 'Does a registered Power of Attorney transfer ownership of a plot or agricultural land in Maharashtra?',
+        answer:
+          'No. Settled Supreme Court precedent confirms that a Power of Attorney merely creates agency and cannot substitute a duly stamped, registered Sale Deed for conveying ownership.',
+      },
+      {
+        question: 'How can a forged or fraudulently executed Sale Deed be legally cancelled?',
+        answer:
+          'Only a Civil Court decree under Section 31 of the Specific Relief Act, 1963 (followed by communication to the Sub-Registrar and Talathi) cancels a registered Sale Deed.',
+      },
+    ],
     mrSectionTitle: 'शेतजमीन बांध/रस्ता वाद, बनावट खरेदीखत रद्द प्रक्रिया आणि कुलमुखत्यारपत्र (POA) अटी',
     mrSummary:
       'विद्यमान मालमत्ता वाद, खरेदीखत व करारनामा पृष्ठांवर मामलेदार न्यायालय अधिनियम १९०६ शेत रस्ता वाद, विशिष्ट अनुतोष कायदा कलम ३१ नुसार दस्त रद्द प्रक्रिया आणि नोंदणीकृत कुलमुखत्यारपत्राचे (POA) नियम.',
+    mrDetailedParagraphs: [
+      'ग्रामीण शेतीमालमत्तेतील वाद प्रामुख्याने तीन वेगवेगळ्या कायदेशीर उपायांमध्ये विभागले जातात: शेतजमिनीचा बांध किंवा वहिवाटीचा शेतरस्ता अडवणे, ताब्यात बेकायदेशीर अतिक्रमण किंवा बनावट खरेदीखत तयार करणे, आणि पॉवर ऑफ ॲटर्नी (कुलमुखत्यारपत्र) किंवा कच्च्या साठेखताचा गैरवापर. जर सध्याचा शेतरस्ता किंवा पाण्याचा मार्ग मागील ६ महिन्यांच्या आत अडवला गेला असेल, तर मामलेदार न्यायालय अधिनियम, १९०६ कलम ५ अन्वये तहसीलदार कार्यालयात त्वरित संक्षिप्त दाद मागता येते.',
+      'परंतु दुय्यम निबंधक कार्यालयात फसवणुकीने किंवा तोतयागिरीने बनावट खरेदीखत नोंदवले गेले असल्यास केवळ निबंधक कार्यालयाकडे तक्रार देऊन दस्त रद्द होत नाही; त्यासाठी विशिष्ट अनुतोष अधिनियम (Specific Relief Act), १९६३ कलम ३१ अंतर्गत सक्षम दिवाणी न्यायालयात दस्त रद्दबातल करण्याचा दावा दाखल करावा लागतो. तसेच सर्वोच्च न्यायालयाच्या निर्देशांनुसार केवळ जनरल पॉवर ऑफ ॲटर्नी किंवा अनोंदणीकृत कराराद्वारे मालमत्तेची मालकी हस्तांतरित होत नाही.',
+    ],
     mrPoints: [
       'शेतीचा रस्ता व बांध अडवल्यास तहसीलदार/मामलेदार न्यायालयासमोरील ६ महिन्यांच्या आत अर्जाची प्रक्रिया.',
       'नोंदणीकृत खरेदीखत दस्त रद्द करण्यासाठी केवळ दुय्यम निबंधकाकडे नव्हे तर दिवाणी न्यायालयात कलम ३१ अंतर्गत दावा आवश्यक.',
       'जनरल/स्पेशल पॉवर ऑफ ॲटर्नी (कुलमुखत्यारपत्र) मर्यादा व रद्दबातल नोटीस प्रक्रिया.',
+    ],
+    mrPreparationSteps: [
+      'शेत रस्ता किंवा बांध अडवल्याची नेमकी तारीख नोंदवून ६ महिन्यांच्या आत मामलेदार न्यायालयात किंवा दिवाणी मुदतीत अर्ज सादर करणे.',
+      'भुमिअभिलेख कार्यालयाकडून अधिकृत मोजणी नकाशा (हद्द कायम / क-प्रत) व दुय्यम निबंधकांकडून वादग्रस्त दस्ताची प्रमाणित प्रत मिळवणे.',
+      'कुलमुखत्यारपत्र रद्द करायचे असल्यास नोंदणीकृत रद्दबातल दस्त (Revocation Deed) व लेखी नोटीस तात्काळ पाठवणे.',
+    ],
+    mrDocumentsChecklist: [
+      'गाव नकाशा, टीपन उतारा आणि भूमी अभिलेख (TILR) मोजणीची प्रमाणित क-प्रत.',
+      '७/१२ उतारा, पूर्वीचा वहिवाट पंचनामा व अडथळ्याची तारीख दर्शवणारी छायाचित्रे.',
+      'दुय्यम निबंधक कार्यालयातील बनावट/वादग्रस्त खरेदीखत, साठेखत किंवा पॉवर ऑफ ॲटर्नीची प्रमाणित प्रत.',
+      'कुलमुखत्यारपत्र रद्द केल्यास नोंदणीकृत रद्द दस्त व पोचपावतीसह पाठवलेल्या कायदेशीर नोटिशीचा पुरावा.',
+    ],
+    mrCourtHierarchyNote:
+      'शेतरस्ता व बांध अडथळ्यासाठी प्राथमिक अर्ज तहसीलदार (मामलेदार न्यायालय) व पुनरीक्षण उपविभागीय अधिकारी/जिल्हाधिकारी यांच्याकडे चालतो; तर ताबा, मनाई हुकूम व दस्त रद्दबातल दावे तालुका दिवाणी न्यायालये, जिल्हा न्यायालये आणि मुंबई उच्च न्यायालयात चालतात.',
+    mrFaqs: [
+      {
+        question: 'मामलेदार न्यायालय कायद्याखाली शेत रस्ता अडवल्याचा अर्ज किती महिन्यांच्या आत करावा लागतो?',
+        answer:
+          'मामलेदार न्यायालय अधिनियम १९०६ कलम ५(३) नुसार रस्ता किंवा पाण्याचा मार्ग अडवल्यापासून ६ महिन्यांच्या आत तहसीलदारांकडे अर्ज दाखल करणे आवश्यक असते.',
+      },
+      {
+        question: 'केवळ पॉवर ऑफ ॲटर्नी (कुलमुखत्यारपत्र) करून जमीन मालकी मिळते का?',
+        answer:
+          'नाही. कुलमुखत्यारपत्र म्हणजे केवळ अधिकार नेमणूक असते; मालकी हक्क हस्तांतरणासाठी रीतसर मुद्रांकित व नोंदणीकृत खरेदीखत आवश्यक असते.',
+      },
+      {
+        question: 'फसवणूक करून केलेले नोंदणीकृत खरेदीखत रद्द करण्याची कायदेशीर प्रक्रिया कोणती?',
+        answer:
+          'विशिष्ट अनुतोष अधिनियम कलम ३१ अन्वये सक्षम दिवाणी न्यायालयात दस्त रद्द करण्याचा व ताबा/मनाई हुकमाचा दावा दाखल करावा लागतो.',
+      },
     ],
     verifiedLegalSources: ['https://www.indiacode.nic.in/', 'https://igrmaharashtra.gov.in/'],
     complianceStatus: 'compliant',
@@ -811,18 +1170,86 @@ export const PHASE9_2_EXPAND_BLUEPRINTS: Phase92ExpandBlueprint[] = [
     enSectionTitle: 'BNSS Section 173 Zero FIR / CCTNS e-FIR, Police Refusal & Legacy IPC -> BNS Cross-Map',
     enSummary:
       'Updates Criminal Complaints, Bail & Trial guides with BNSS Sec. 173(1)/(3)/(4) Zero FIR & SP/JMFC refusal remedies, CCTNS portal boundaries, NBW recall under BNSS Sec. 72(2), and accurate BNS 85 (498A), BNS 318 (420), BNS 316 (406), and BNS 103 (302) statutory cross-references.',
+    enDetailedParagraphs: [
+      'Criminal complaints, arrest safeguards, and bail remedies across Maharashtra transitioned in July 2024 from the Code of Criminal Procedure (CrPC) and Indian Penal Code (IPC) to the Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS) and Bharatiya Nyaya Sanhita, 2023 (BNS). Under BNSS Section 173(1), police stations cannot turn away information disclosing a cognizable offence merely because the occurrence falls outside territorial station bounds; Zero FIR and statutory e-FIR confirmation protocols apply, while refusal by an officer-in-charge permits escalating in writing to the Superintendent of Police and thereafter moving the Judicial Magistrate First Class (JMFC) under BNSS Section 173(4).',
+      'Equally important are clear statutory section equivalents for common criminal allegations and warrant/quashing forums: cruelty by husband or relatives (former IPC 498A) now aligns with BNS Section 85; cheating (former IPC 420) corresponds to BNS Section 318; criminal breach of trust (former IPC 406) maps to BNS Section 316; and murder (former IPC 302) maps to BNS Section 103. Where an accused faces a Non-Bailable Warrant (NBW) due to non-appearance, an application for warrant cancellation / recall sits before the issuing Magistrate under BNSS Section 72(2), whereas regular or anticipatory bail and quashing petitions follow strict statutory hierarchies from Taluka JMFC Courts to District Sessions / Special Courts and the Bombay High Court under BNSS Section 528.',
+    ],
     enPoints: [
       'Explain Zero FIR obligation across police station jurisdictions regardless of territorial occurrence.',
       'Detail statutory hierarchy from Police Station -> Superintendent of Police -> Taluka JMFC under BNSS Sec. 173(4) (replacing CrPC 156(3)).',
       'Clarify Taluka JMFC bail vs District Sessions / High Court anticipatory & Special Act bail jurisdiction.',
     ],
+    enPreparationSteps: [
+      'Verify exact offence date to determine whether IPC/CrPC (offences prior to July 1, 2024) or BNS/BNSS provisions apply cleanly in remand, bail, or charge-sheet filings.',
+      'When filing a refused complaint, send signed written facts with annexures by registered post to the Superintendent of Police before filing the supported Section 173(4) affidavit application before Taluka JMFC.',
+      'Gather copy of FIR, arrest/station-diary memo, BNSS Section 35 notice (where applicable), medical/CDR dates, and identity proofs prior to seeking bail or NBW recall.',
+    ],
+    enDocumentsChecklist: [
+      'Copy of lodged complaint, CCTNS acknowledgment / Zero FIR number, and registered post receipt sent to SP (where police refused FIR).',
+      'Certified FIR / Remand Report / BNSS Section 35 (former 41A) notice and Charge-Sheet volume (where filed).',
+      'Previous bail orders, summons / Non-Bailable Warrant order sheet, and medical/employment/travel records supporting appearance.',
+      'Surety solvency documents, Aadhaar, ration card/tax receipt, or cash security readiness for Bail Bond compliance.',
+    ],
+    enCourtHierarchyNote:
+      'Regular bail in bailable/Magistrate-triable offences, BNSS Section 72(2) NBW recall, and Section 173(4) private complaint directions sit before Taluka JMFC Courts; anticipatory bail (BNSS Section 482) and NDPS/POCSO Special Act bail sit at District & Sessions / Special Courts at district headquarters; FIR quashing under BNSS Section 528 lies exclusively before the Bombay High Court.',
+    enFaqs: [
+      {
+        question: 'What remedy exists if a local police station refuses to register a cognizable FIR?',
+        answer:
+          'Under BNSS Section 173(4), the complainant should transmit the substance of the complaint in writing to the Superintendent of Police (SP); if grievance persists, an affidavit-supported application may be filed before the jurisdictional Taluka JMFC seeking direction for investigation.',
+      },
+      {
+        question: 'Can a Taluka JMFC Court grant anticipatory bail or quash an FIR?',
+        answer:
+          'No. Anticipatory bail (BNSS Section 482) lies strictly before the Court of Session (District Court) or Bombay High Court, while statutory FIR quashing under BNSS Section 528 vests exclusively in the Bombay High Court.',
+      },
+      {
+        question: 'What are the BNS equivalents for legacy IPC sections 498A, 420, 406, and 302?',
+        answer:
+          'In Bharatiya Nyaya Sanhita, 2023 (for offences from July 1, 2024 onward), IPC 498A aligns with BNS Section 85, IPC 420 with BNS Section 318, IPC 406 with BNS Section 316, and IPC 302 with BNS Section 103.',
+      },
+    ],
     mrSectionTitle: 'BNSS कलम १७३ झिरो FIR, पोलीस तक्रार नकार उपाय आणि BNS कलम अद्यतन संदर्भ',
     mrSummary:
       'विद्यमान फौजदारी तक्रार व जामीन मार्गदर्शनावर BNSS कलम १७३ झिरो एफआयआर, पोलीस अधीक्षकांकडे दाद, JMFC कलम १७३(४) अर्ज आणि जुन्या IPC ४९८अ/४२०/४०६/३०२ ऐवजी नवीन BNS ८५/३१८/३१६/१०३ तरतुदी.',
+    mrDetailedParagraphs: [
+      '१ जुलै २०२४ पासून महाराष्ट्रासह देशभरात जुन्या IPC व CrPC ऐवजी भारतीय न्याय संहिता (BNS) आणि भारतीय नागरिक सुरक्षा संहिता (BNSS), २०२३ लागू झाले आहेत. BNSS कलम १७३(१) नुसार दखलपात्र गुन्हा पोलीस ठाण्याच्या हद्दीबाहेर घडला तरीही कोणत्याही पोलीस ठाण्यात झिरो FIR नोंदवून घेणे बंधनकारक आहे. जर संबंधित पोलीस ठाण्याने तक्रार घेण्यास नकार दिला, तर तक्रारीचा तपशील लेखी स्वरूपात पोलीस अधीक्षक (SP) यांच्याकडे पाठवून त्यानंतर तालुका न्यायदंडाधिकारी (JMFC) यांच्याकडे BNSS कलम १७३(४) खाली अर्जाद्वारे दाद मागता येते.',
+      'तसेच नागरिकांच्या माहितीसाठी प्रचलित गुन्ह्यांची नवीन BNS कलमे स्पष्ट असणे गरजेचे आहे: कौटुंबिक छळ (पूर्वीचे IPC ४९८अ) = BNS कलम ८५; फसवणूक (IPC ४२०) = BNS कलम ३१८; विश्वासघात (IPC ४०६) = BNS कलम ३१६; आणि खुनाचा गुन्हा (IPC ३०२) = BNS कलम १०३. समन्स किंवा अजामीनपात्र वॉरंट (NBW) जारी झाल्यास BNSS कलम ७२(२) अंतर्गत संबंधित न्यायालयात वॉरंट रद्दबातल अर्ज दाखल केला जातो, तर नियमित जामीन तालुका JMFC / सत्र न्यायालयात आणि अटकपूर्व जामीन (BNSS ४८२) व FIR रद्द याचिका (BNSS ५२८) अनुक्रमे जिल्हा सत्र न्यायालय व मुंबई उच्च न्यायालयात चालतात.',
+    ],
     mrPoints: [
       'हद्दीबाहेरील गुन्ह्याबाबतही कोणत्याही पोलीस ठाण्यात झिरो FIR नोंदवण्याची व हस्तांतरणाची वैधानिक तरतूद.',
       'एफआयआर नोंदवण्यास नकार दिल्यास पोलीस अधीक्षक व तालुका दंडाधिकारी (JMFC) यांच्याकडे दाद मागण्याची प्रक्रिया.',
       'तालुका न्यायालय नियमित जामीन विरुद्ध जिल्हा सत्र व उच्च न्यायालय अटकपूर्व जामीन कार्यक्षेत्र.',
+    ],
+    mrPreparationSteps: [
+      'गुन्ह्याच्या तारखेनुसार जुना IPC/CrPC कायदा लागू आहे की नवीन BNS/BNSS कलमे लागू होतात याची खात्री करणे.',
+      'पोलीस ठाण्याने तक्रार नाकारल्यास पोलीस अधीक्षकांना नोंदणीकृत टपालाने तक्रार पाठवून पावतीसह तालुका JMFC कार्यालयात कलम १७३(४) अर्ज तयार ठेवणे.',
+      'जामीन किंवा वॉरंट रद्द अर्जापूर्वी FIR प्रत, रिमांड रिपोर्ट, BNSS कलम ३५ नोटीस व जामीनदार कागदपत्रे तयार ठेवणे.',
+    ],
+    mrDocumentsChecklist: [
+      'पोलीस ठाण्यात दिलेला लेखी तक्रार अर्ज, झिरो FIR / CCTNS पावती व पोलीस अधीक्षकांना पाठवलेल्या टपालाची पावती.',
+      'FIR ची प्रमाणित प्रत, अटक मेमो / रिमांड रिपोर्ट आणि दोषारोपपत्र (दाखल असल्यास).',
+      'पूर्वीचे जामीन आदेश, समन्स किंवा अजामीनपात्र वॉरंट प्रत व हजर राहण्यास असमर्थतेचे वैद्यकीय/अधिकृत पुरावे.',
+      'सक्षम जामीनदाराचे आधार कार्ड, ७/१२ किंवा घरपट्टी सॉल्व्हन्सी दाखला आणि ओळखपत्र.',
+    ],
+    mrCourtHierarchyNote:
+      'तालुका न्यायदंडाधिकारी (JMFC) न्यायालयांत नियमित जामीन, BNSS कलम ७२(२) वॉरंट रद्द अर्ज व कलम १७३(४) तक्रार कार्यवाही चालते; जिल्हा व सत्र न्यायालये (आणि विशेष NDPS/POCSO न्यायालये) अटकपूर्व जामीन व गंभीर सत्र खटले पाहतात; तर FIR रद्द करण्याच्या (कलम ५२८) रिट याचिका केवळ मुंबई उच्च न्यायालयात चालतात.',
+    mrFaqs: [
+      {
+        question: 'पोलिसांनी FIR नोंदवण्यास नकार दिल्यास तक्रारदाराने काय करावे?',
+        answer:
+          'BNSS कलम १७३(४) नुसार लेखी तक्रार पोलीस अधीक्षकांकडे पाठवूनही कार्यवाही न झाल्यास शपथपत्रासह संबंधित तालुका न्यायदंडाधिकाऱ्यांकडे (JMFC) अर्जाद्वारे तपासाचे आदेश मागता येतात.',
+      },
+      {
+        question: 'तालुका JMFC न्यायालय अटकपूर्व जामीन किंवा FIR रद्द करू शकते का?',
+        answer:
+          'नाही. अटकपूर्व जामीन (BNSS ४८२) फक्त जिल्हा व सत्र न्यायालय किंवा मुंबई उच्च न्यायालयातून मिळतो, तर FIR रद्द करण्याचा अधिकार फक्त मुंबई उच्च न्यायालयास आहे.',
+      },
+      {
+        question: 'जुन्या IPC ४९८अ, ४२०, ४०६ व ३०२ साठी नवीन BNS कलमे कोणती आहेत?',
+        answer:
+          'भारतीय न्याय संहिता २०२३ नुसार (१ जुलै २०२४ नंतरच्या गुन्ह्यांसाठी) IPC ४९८अ साठी BNS ८५, IPC ४२० साठी BNS ३१८, IPC ४०६ साठी BNS ३१६ आणि IPC ३०२ साठी BNS १०३ ही कलमे लागू आहेत.',
+      },
     ],
     verifiedLegalSources: ['https://www.indiacode.nic.in/', 'https://bombayhighcourt.nic.in/'],
     complianceStatus: 'compliant',
@@ -838,18 +1265,86 @@ export const PHASE9_2_EXPAND_BLUEPRINTS: Phase92ExpandBlueprint[] = [
     enSectionTitle: 'Taluka -> District -> High Court Pecuniary Tiers, Money Suits, Partnership & Defamation Notice',
     enSummary:
       'Expands Limitation & Jurisdiction, Recovery of Money, and Civil Disputes guides with Maharashtra Civil Courts pecuniary tiers (Taluka CJJD/CJSD -> District Judge -> High Court), Order XXXVII Summary Suits, partnership accounts dissolution, and civil defamation notice pre-requisites.',
+    enDetailedParagraphs: [
+      'Determining the exact civil court tier and limitation window before issuing notice or instituting litigation prevents fatal dismissal on technical grounds. Under the Bombay Civil Courts Act, 1869 (as applicable across Maharashtra), suits up to statutory pecuniary limits begin at the Taluka Civil Judge (Junior Division), higher-value civil suits and special commercial/jurisdictional matters proceed before the Civil Judge (Senior Division) or designated Commercial Courts, appeals ascend to the District Court, and second appeals or extraordinary constitutional writs proceed before the Bombay High Court.',
+      'For liquidated written dues such as dishonoured cheques, written loan agreements, invoices, or promissory notes, plaintiffs should evaluate Summary Suits under Order XXXVII of the Code of Civil Procedure, 1908 within the three-year limitation window under the Limitation Act, 1963. Likewise, partnership dissolution and rendition of accounts depend strictly on registered Partnership Deed arbitration/dissolution clauses (Sections 40–44 and 69 of the Indian Partnership Act, 1932), while civil defamation demands careful pre-suit factual verification and reasoned retraction notice before any damages plaint.',
+    ],
     enPoints: [
       'Document Maharashtra Taluka Civil Judge Junior/Senior Division pecuniary boundaries ascending cleanly to District Courts & Bombay High Court.',
       'Outline documentary money recovery under CPC Order XXXVII alongside three-year Limitation Act timeline.',
       'Cover partnership dissolution/arbitration clauses and civil defamation retraction notices concisely inside Civil Disputes.',
     ],
+    enPreparationSteps: [
+      'Audit original acknowledgment dates, cheque return memos, ledger balances, or part-payments to verify strict 3-year Limitation Act compliance.',
+      'Calculate suit valuation for Court Fee valuation and pecuniary allocation between Civil Judge Junior Division, Senior Division, Commercial Court, or District Court.',
+      'Dispatch a clear documentary demand notice (or Section 138 notice within 30 days of bank dishonour where cheque recovery runs parallel) preserving postal proof.',
+    ],
+    enDocumentsChecklist: [
+      'Executed promissory note, loan contract, Tax Invoices, or Partnership Deed (with Registrar of Firms Form A/G entry).',
+      'Bank statements, RTGS/NEFT transfer UTR logs, and signed balance acknowledgments or dishonour return memos.',
+      'Pre-litigation statutory demand notice, postal receipts, and delivered tracking confirmation.',
+      'Defamatory publication record / archived electronic certification under BSA Section 63 (where civil defamation is claimed).',
+    ],
+    enCourtHierarchyNote:
+      'Pecuniary civil disputes institute at Taluka Civil Judge (Junior Division) or Senior Division Courts based on claim value and territorial cause of action; statutory first appeals go to the District Court; second appeals and writ challenges proceed before the Bombay High Court.',
+    enFaqs: [
+      {
+        question: 'What is the general limitation period for filing a civil money recovery suit in Maharashtra?',
+        answer:
+          'Under the Schedule to the Limitation Act, 1963, most money-lent, promissory-note, or unpaid invoice recovery suits carry a strict three-year limitation period calculated from the date of loan, due date, or valid written acknowledgment.',
+      },
+      {
+        question: 'When should a Summary Suit under CPC Order XXXVII be preferred over an ordinary recovery suit?',
+        answer:
+          'Where recovery rests exclusively on written bills of exchange, cheques, hundies, promissory notes, or liquidated written contracts, Order XXXVII requires the defendant to seek leave to defend before raising triable issues.',
+      },
+      {
+        question: 'Does Section 69 of the Indian Partnership Act restrict suits by an unregistered firm?',
+        answer:
+          'Yes. Under Section 69, an unregistered partnership firm faces statutory bar on filing suits to enforce contractual rights against third parties or partners, though suits for dissolution or accounts of a dissolved firm carry specific statutory exceptions.',
+      },
+    ],
     mrSectionTitle: 'दिवाणी न्यायालयीन पायरी (तालुका -> जिल्हा -> उच्च न्यायालय), वसुली व भागीदारी वाद',
     mrSummary:
       'मुदत मर्यादा व अधिकारक्षेत्र, आर्थिक वसुली आणि दिवाणी वाद पृष्ठांवर महाराष्ट्रातील कनिष्ठ/वरिष्ठ स्तर तालुका न्यायालय ते जिल्हा व उच्च न्यायालय टप्पे, संक्षिप्त दावे (Order 37), भागीदारी हिशोब व अब्रुनुकसानीची नोटीस प्रक्रिया.',
+    mrDetailedParagraphs: [
+      'दिवाणी दावा किंवा आर्थिक वसुलीची कार्यवाही सुरू करण्यापूर्वी नेमके आर्थिक अधिकारक्षेत्र (Pecuniary Jurisdiction) व कायदेशीर मुदत मर्यादा तपासणे अत्यावश्यक असते. बॉम्बे सिव्हिल कोर्ट्स ॲक्ट, १८६९ नुसार दाव्याच्या मूल्यानुसार खटले तालुका दिवाणी न्यायाधीश (कनिष्ठ स्तर) किंवा दिवाणी न्यायाधीश (वरिष्ठ स्तर) यांच्याकडे दाखल होतात; त्यावरील प्रथम अपील जिल्हा न्यायालयात आणि पुढील कायदेशीर दाद मुंबई उच्च न्यायालयात चालते.',
+      'चेक बाउन्स, हुंडी, वचनचिठ्ठी किंवा लेखी करारावरील थकबाकीसाठी मुदत मर्यादा अधिनियम, १९६३ नुसार ३ वर्षांच्या आत दिवाणी प्रक्रिया संहिता Order XXXVII अन्वये संक्षिप्त वसुली दावा (Summary Suit) दाखल करण्याचा पर्याय तपासता येतो. तसेच भागीदारी संस्थेतील वाद व हिशोबासाठी भागीदारी कायदा १९३२ कलम ६९ (नोंदणीकृत भागीदारी अट) आणि दिवाणी मानहानीसाठी अचूक पुराव्यासह पूर्व-नोटीस प्रक्रिया पाळणे बंधनकारक ठरते.',
+    ],
     mrPoints: [
       'तालुका दिवाणी न्यायालय (कनिष्ठ/वरिष्ठ स्तर) ते जिल्हा न्यायालय व मुंबई उच्च न्यायालय या चढत्या क्रमाने अधिकारक्षेत्र.',
       'धनादेश/करारावर आधारित संक्षिप्त दिवाणी वसुली दावा व ३ वर्षांची मुदत मर्यादा (Limitation Act).',
       'भागीदारी संस्थेतील हिशोब वाद व दिवाणी मानहानी नोटीस प्रक्रिया.',
+    ],
+    mrPreparationSteps: [
+      'रक्कम दिल्याची तारीख, चेक बाउन्स मेमो किंवा लेखी पोचपावतीपासून ३ वर्षांची दिवाणी मुदत शिल्लक आहे का याची पडताळणी करणे.',
+      'दाव्याच्या रकमेनुसार तालुका कनिष्ठ स्तर, वरिष्ठ स्तर की जिल्हा वाणिज्य न्यायालय यांपैकी योग्य कोर्ट फी व मंच निश्चित करणे.',
+      'पुराव्यासह लेखी कायदेशीर मागणी नोटीस नोंदणीकृत टपालाने पाठवून पोच जतन करणे.',
+    ],
+    mrDocumentsChecklist: [
+      'लेखी कर्ज करार, वचनचिठ्ठी, कर बीजक (Invoices) किंवा नोंदणीकृत भागीदारी करारनामा (फर्म नोंदणी फॉर्म सह).',
+      'बँक व्यवहार तपशील (NEFT/RTGS), लेखी शिल्लक कबुली आणि चेक अनादर मेमो.',
+      'वसुली किंवा मानहानीसाठी पाठवलेली लेखी नोटीस व टपाल पोच पुरावा.',
+      'इलेक्ट्रॉनिक मानहानी प्रकरणात भारतीय साक्ष अधिनियम (BSA) कलम ६३ प्रमाणपत्रासह जतन केलेले पुरावे.',
+    ],
+    mrCourtHierarchyNote:
+      'रक्कम व कार्यक्षेत्रानुसार दिवाणी दावे तालुका दिवाणी न्यायाधीश (कनिष्ठ स्तर) किंवा वरिष्ठ स्तर न्यायालयांत दाखल होतात; प्रथम अपील जिल्हा न्यायालयात आणि द्वितीय अपील व रिट याचिका मुंबई उच्च न्यायालयात चालतात.',
+    mrFaqs: [
+      {
+        question: 'पैशांच्या वसुलीचा दिवाणी दावा किती वर्षांच्या आत दाखल करावा लागतो?',
+        answer:
+          'मुदत मर्यादा अधिनियम १९६३ नुसार साधारणपणे रक्कम देय झाल्याच्या तारखेपासून किंवा वैध लेखी कबुलीपासून ३ वर्षांच्या आत दिवाणी दावा दाखल करावा लागतो.',
+      },
+      {
+        question: 'Order XXXVII संक्षिप्त वसुली दावा केव्हा फायदेशीर ठरतो?',
+        answer:
+          'जेव्हा थकबाकी धनादेश, वचनचिठ्ठी किंवा लेखी निश्चित करारावर आधारित असते, तेव्हा Order XXXVII अंतर्गत प्रतिवादीला बचाव मांडण्यासाठी न्यायालयाची पूर्वपरवानगी (Leave to Defend) घ्यावी लागते.',
+      },
+      {
+        question: 'अनोंदणीकृत भागीदारी संस्था (Unregistered Partnership) कराराच्या वसुलीसाठी दावा करू शकते का?',
+        answer:
+          'भारतीय भागीदारी कायदा कलम ६९ नुसार अनोंदणीकृत संस्थेस करारावरून तिसऱ्या पक्षकाराविरुद्ध दावा दाखल करण्यावर वैधानिक मर्यादा येतात (संस्था विसर्जनाचे अपवाद वगळता).',
+      },
     ],
     verifiedLegalSources: ['https://dhule.dcourts.gov.in/', 'https://www.indiacode.nic.in/'],
     complianceStatus: 'compliant',
@@ -877,15 +1372,84 @@ export const PHASE9_2_EXPAND_BLUEPRINTS: Phase92ExpandBlueprint[] = [
     enSectionTitle: 'Bilingual Marathi-English Statutory Terminology Bridge',
     enSummary:
       'Integrates accurate Marathi legal terms into corresponding EN & /mr/ canonical pages while avoiding low-value standalone Roman-Marathi or Hindi duplicate routes.',
+    enDetailedParagraphs: [
+      'A substantial proportion of Maharashtra legal searches combine Roman-Marathi revenue and court vocabulary (satbara utara, ferfar nond, kharedikhat, varas nond, ghatspot, potgi, jamin) or request the same underlying procedural guidance in Marathi rather than English. Rather than spawning thin transliterated doorway pages that split authority, accurate Marathi-English statutory terminology bridges map every vernacular search term directly to verified canonical guides across both en-IN and mr-IN routes.',
+      'Across all 5 target canonical topic pairs, natural Marathi judiciary phrasing (rather than literal word-for-word machine translation) explains exact court forms, statutory limitation deadlines, and required exhibits cleanly, keeping reciprocal hreflang en-IN, mr-IN, and x-default tags aligned.',
+    ],
     enPoints: [
       'Preserve strict 1:1 EN/MR reciprocal hreflang alignment across all core legal resources.',
+      'Anchor Roman-Marathi and Devanagari query terms cleanly to verified 7/12, Sale Deed, Divorce, Maintenance, and Bail canonical guides.',
+    ],
+    enPreparationSteps: [
+      'Review natural Marathi Devanagari search phrases (सातबारा उतारा, फेरफार नोंद, खरेदीखत, घटस्फोट, पोटगी, जामीन) alongside common Roman-Marathi transliterations.',
+      'Ensure corresponding Marathi guides cite Maharashtra judicial terminology consistently without inserting non-Maharashtra Hindi portal labels.',
+      'Verify identical statutory references and clean reciprocal en-IN / mr-IN alternates before publication.',
+    ],
+    enDocumentsChecklist: [
+      'Bilingual glossary pairing (`Satbara = 7/12 Extract`, `Ferfar = Mutation Entry`, `Kharedikhat = Registered Sale Deed`, `Potgi = Statutory Maintenance`, `Jamin = Bail`).',
+      'Official MahaBhulekh, IGR Maharashtra, and Maharashtra Judiciary Marathi form names.',
+      'Verified target URL audit across all 5 EN + 5 MR canonical pairs.',
+      'Native Marathi advocate linguistic approval sign-off.',
+    ],
+    enCourtHierarchyNote:
+      'Standardizes Marathi judicial forum nomenclature bottom-up across Taluka Courts (तालुका न्यायालये), District & Sessions Courts (जिल्हा व सत्र न्यायालये), and the Bombay High Court (मुंबई उच्च न्यायालय).',
+    enFaqs: [
+      {
+        question: 'Why does Shirsath & Associates use canonical /mr/ routes instead of separate Roman-Marathi URLs like satbara-utara?',
+        answer:
+          'Creating separate transliterated or Hinglish URLs fragments relevance across duplicate pages. Mapping Devanagari and Roman-Marathi legal vocabulary into verified /mr/legal-resources/* routes preserves complete topical clarity and clean hreflang signals.',
+      },
+      {
+        question: 'Are statutory section citations identical across both English and Marathi editions?',
+        answer:
+          'Yes. Every statutory reference (MLRC 1966, Registration Act 1908, BNSS 2023, BNS 2023, Hindu Marriage Act 1955) matches identically between paired en-IN and mr-IN editions.',
+      },
+      {
+        question: 'How does linguistic review verify Marathi legal copy before live promotion?',
+        answer:
+          'Each Marathi enrichment undergoes native Marathi Advocate review for authentic court usage alongside technical SEO hreflang verification prior to Owner authorization.',
+      },
     ],
     mrSectionTitle: 'नैसर्गिक मराठी कायदेशीर परिभाषा व समानार्थी संज्ञा मार्गदर्शन',
     mrSummary:
       'सातबारा उतारा (७/१२), गाव नमुना ८अ, फेरफार नोंद, खरेदीखत, वारस नोंद, मृत्युपत्र, घटस्फोट, पोटगी, जामीन आणि धनादेश अनादर या नैसर्गिक मराठी शोध शब्दांसाठी प्रमाणित मराठी मजकूर बळकट करणे.',
+    mrDetailedParagraphs: [
+      'महाराष्ट्रातील नागरिक कायदेशीर माहिती शोधताना अस्सल मराठी व रोमन-मराठी संज्ञांचा (उदा. सातबारा उतारा / satbara utara, फेरफार नोंद / ferfar, खरेदीखत / kharedikhat, घटस्फोट / ghatspot, पोटगी / potgi, जामीन / jamin) मोठ्या प्रमाणावर वापर करतात. प्रत्येक शब्दासाठी स्वतंत्र दुय्यम किंवा कृत्रिम पृष्ठे तयार करण्याऐवजी विद्यमान प्रमाणित /mr/ कायदेशीर मार्गदर्शन पृष्ठांवरच नैसर्गिक मराठी न्यायालयीन व महसुली शब्दप्रयोग अधिक स्पष्ट केले आहेत.',
+      'या परिभाषा सुधारणेमुळे महसूल कार्यालये, दुय्यम निबंधक कार्यालये आणि तालुका ते उच्च न्यायालय स्तरावरील प्रक्रियांमधील मराठी आणि इंग्रजी संदर्भ पूर्णपणे सुसंगत राहतात आणि कोणतीही यांत्रिक भाषांतरातील चूक राहात नाही.',
+    ],
     mrPoints: [
       'कृत्रिम किंवा यांत्रिक भाषांतराऐवजी अस्सल महाराष्ट्र न्यायालयीन व महसुली मराठी शब्दप्रयोग.',
       'रोमन-मराठी शोध संज्ञा (उदा. satbara utara, ghatspot, potgi, jamin) थेट प्रमाणित /mr/ पृष्ठाशी जोडणे.',
+    ],
+    mrPreparationSteps: [
+      'सातबारा उतारा, फेरफार, खरेदीखत, घटस्फोट, पोटगी व जामीन या शोध शब्दांची प्रमाणित मराठी परिभाषा तपासणे.',
+      'परराज्यातील हिंदी महसुली संज्ञांचा अनावश्यक वापर टाळून अस्सल महाराष्ट्र अधिनियम परिभाषा लागू करणे.',
+      'प्रत्येक इंग्रजी व मराठी जोडीमध्ये समान कायदेशीर कलमे व अचूक भाषा दुवे (hreflang) कायम ठेवणे.',
+    ],
+    mrDocumentsChecklist: [
+      'द्विभाषिक शब्दसंग्रह संदर्भ (सातबारा = 7/12 Extract, फेरफार = Mutation Entry, खरेदीखत = Sale Deed, पोटगी = Maintenance, जामीन = Bail).',
+      'महाभूलेख, नोंदणी व मुद्रांक विभाग (IGR) आणि महाराष्ट्र न्यायपालिका प्रमाणित मराठी नमुने.',
+      'सर्व ५ प्रमाणित मराठी व इंग्रजी पृष्ठ जोड्यांची तांत्रिक दुवा पडताळणी.',
+      'मराठी भाषिक अधिवक्ता भाषिक तपासणी व संमती नोंद.',
+    ],
+    mrCourtHierarchyNote:
+      'संपूर्ण मराठी मजकुरात न्यायालयांची रचना नेहमी चढत्या क्रमाने ठेवली जाते: तालुका न्यायालये व महसुली अधिकारी -> जिल्हा व सत्र न्यायालये -> मुंबई उच्च न्यायालय.',
+    mrFaqs: [
+      {
+        question: 'रोमन-मराठी किंवा हिंग्लिश शब्दांसाठी वेगळी स्वतंत्र URL का तयार केली जात नाही?',
+        answer:
+          'वेगवेगळ्या स्पेलिंग किंवा हिंग्लिश शब्दांसाठी स्वतंत्र पृष्ठे तयार केल्यास एकाच विषयाची पुनरावृत्ती होते; त्यामुळे सर्व प्रमाणित माहिती थेट अस्सल /mr/ पृष्ठांवर दिली जाते.',
+      },
+      {
+        question: 'इंग्रजी आणि मराठी दोन्ही पृष्ठांवरील कायदेशीर कलमे व प्रक्रिया सारख्याच असतात का?',
+        answer:
+          'होय. प्रत्येक कायदेशीर कलम (MLRC १९६६, नोंदणी अधिनियम १९०८, BNSS २०२३, BNS २०२३, हिंदू विवाह कायदा १९५५) दोन्ही भाषांमध्ये तंतोतंत समान असते.',
+      },
+      {
+        question: 'मराठी मजकूर प्रसिद्ध करण्यापूर्वी कोणती तपासणी केली जाते?',
+        answer:
+          'अधिवक्त्यांकडून अस्सल मराठी न्यायालयीन शब्दावलीची तपासणी आणि तांत्रिक SEO पडताळणी पूर्ण झाल्यानंतरच अंतिम परवानगी दिली जाते.',
+      },
     ],
     verifiedLegalSources: ['https://bhulekh.mahabhumi.gov.in/', 'https://www.indiacode.nic.in/'],
     complianceStatus: 'compliant',
@@ -1407,6 +1971,152 @@ export function simulatePhase92Rollback(draftId: string) {
     scope: 'single_page',
     targetIdentifier: draftId,
   });
+}
+
+export interface Phase92ExpandBlueprintAuditResult {
+  expansionId: string;
+  sourceClusterId: string;
+  enWordCount: number;
+  mrWordCount: number;
+  symmetricArraysVerified: boolean;
+  compliancePassed: boolean;
+  hasProhibitedStrings: boolean;
+  targetPairsCount: number;
+}
+
+export type Phase92RenderableDraftItem =
+  | {
+      kind: 'draft_topic';
+      id: string;
+      titleEn: string;
+      titleMr: string;
+      draft: Phase92BilingualDraftPage;
+      audit: ReturnType<typeof auditPhase92DraftQualityAndCompliance>[number];
+      mappedWorkbookKeywords: Phase92KeywordCoverageRow[];
+    }
+  | {
+      kind: 'expand_blueprint';
+      id: string;
+      titleEn: string;
+      titleMr: string;
+      blueprint: Phase92ExpandBlueprint;
+      audit: Phase92ExpandBlueprintAuditResult;
+      districtForumMatrix: Phase92DistrictForumEntry[];
+      mappedWorkbookKeywords: Phase92KeywordCoverageRow[];
+    };
+
+export function auditPhase92ExpandBlueprints(): Phase92ExpandBlueprintAuditResult[] {
+  return PHASE9_2_EXPAND_BLUEPRINTS.map((bp) => {
+    const enText = [
+      bp.enSectionTitle,
+      bp.enSummary,
+      ...bp.enDetailedParagraphs,
+      ...bp.enPoints,
+      ...bp.enPreparationSteps,
+      ...bp.enDocumentsChecklist,
+      bp.enCourtHierarchyNote,
+      ...bp.enFaqs.map((f) => `${f.question} ${f.answer}`),
+    ].join(' ');
+    const mrText = [
+      bp.mrSectionTitle,
+      bp.mrSummary,
+      ...bp.mrDetailedParagraphs,
+      ...bp.mrPoints,
+      ...bp.mrPreparationSteps,
+      ...bp.mrDocumentsChecklist,
+      bp.mrCourtHierarchyNote,
+      ...bp.mrFaqs.map((f) => `${f.question} ${f.answer}`),
+    ].join(' ');
+
+    const compEn = screenRecommendationCompliance(enText);
+    const compMr = screenRecommendationCompliance(mrText);
+    const hasProhibitedStrings =
+      /\bchambers?\b|चेंबर|विकलाशी|Shirsath\s*(?:&|and)\s*Advocates|424305/i.test(
+        JSON.stringify(bp)
+      );
+    const symmetricArraysVerified =
+      bp.targetCanonicalUrlsEn.length > 0 &&
+      bp.targetCanonicalUrlsEn.length === bp.targetCanonicalUrlsMr.length &&
+      bp.enDetailedParagraphs.length === bp.mrDetailedParagraphs.length &&
+      bp.enPreparationSteps.length === bp.mrPreparationSteps.length &&
+      bp.enDocumentsChecklist.length === bp.mrDocumentsChecklist.length &&
+      bp.enFaqs.length === bp.mrFaqs.length;
+
+    return {
+      expansionId: bp.expansionId,
+      sourceClusterId: bp.sourceClusterId,
+      enWordCount: countWords(enText),
+      mrWordCount: countWords(mrText),
+      symmetricArraysVerified,
+      compliancePassed:
+        compEn.status === 'compliant' &&
+        compMr.status === 'compliant' &&
+        !hasProhibitedStrings &&
+        symmetricArraysVerified,
+      hasProhibitedStrings,
+      targetPairsCount: bp.targetCanonicalUrlsEn.length,
+    };
+  });
+}
+
+export function getAllPhase92DraftPreviewIds(): string[] {
+  return [
+    ...PHASE9_2_BILINGUAL_DRAFTS.map((d) => d.draftId),
+    ...PHASE9_2_EXPAND_BLUEPRINTS.map((e) => e.expansionId),
+  ];
+}
+
+export function getPhase92RenderableDraftItem(id: string): Phase92RenderableDraftItem | undefined {
+  const normalized = decodeURIComponent(id).trim();
+  const keywordMatrix = buildPhase92KeywordCoverageMatrix();
+
+  const matchedDraft = PHASE9_2_BILINGUAL_DRAFTS.find(
+    (d) => d.draftId === normalized || d.slug === normalized
+  );
+  if (matchedDraft) {
+    const audit = auditPhase92DraftQualityAndCompliance().find(
+      (a) => a.draftId === matchedDraft.draftId
+    )!;
+    const mappedWorkbookKeywords = keywordMatrix.filter(
+      (k) => k.targetUrlEn === matchedDraft.en.urlPath
+    );
+    return {
+      kind: 'draft_topic',
+      id: matchedDraft.draftId,
+      titleEn: matchedDraft.en.h1,
+      titleMr: matchedDraft.mr.h1,
+      draft: matchedDraft,
+      audit,
+      mappedWorkbookKeywords,
+    };
+  }
+
+  const matchedBlueprint = PHASE9_2_EXPAND_BLUEPRINTS.find(
+    (b) => b.expansionId === normalized || b.sourceClusterId === normalized
+  );
+  if (matchedBlueprint) {
+    const audit = auditPhase92ExpandBlueprints().find(
+      (a) => a.expansionId === matchedBlueprint.expansionId
+    )!;
+    const mappedWorkbookKeywords = keywordMatrix.filter(
+      (k) =>
+        k.clusterId === matchedBlueprint.sourceClusterId ||
+        (matchedBlueprint.expansionId === 'P9_2-EXP-MARATHI-GLOSSARY' &&
+          k.phase92Action === 'TRANSLATE')
+    );
+    return {
+      kind: 'expand_blueprint',
+      id: matchedBlueprint.expansionId,
+      titleEn: matchedBlueprint.enSectionTitle,
+      titleMr: matchedBlueprint.mrSectionTitle,
+      blueprint: matchedBlueprint,
+      audit,
+      districtForumMatrix: SHARED_DISTRICT_FORUM_MATRIX,
+      mappedWorkbookKeywords,
+    };
+  }
+
+  return undefined;
 }
 
 export function summarizePhase92Expansion() {

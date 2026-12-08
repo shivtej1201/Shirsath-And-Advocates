@@ -275,5 +275,16 @@ test.describe('Master Task & US-12 Full Indexation & Advocate Mapping Verificati
       expect(body).toContain('https://shirsathassociates.in/robots.txt');
       expect(body).not.toMatch(/vercel\.app|localhost|127\.0\.0\.1|shirsathadvocates\.in/i);
     }
+
+    for (const adminDraftPath of [
+      '/admin/seo/drafts',
+      '/admin/seo/drafts/P9_2-DRAFT-WILLS-SUCCESSION',
+      '/admin/seo/drafts/P9_2-EXP-ANCESTRAL-PARTITION',
+    ]) {
+      const res = await request.get(adminDraftPath, { maxRedirects: 0 });
+      expect(res.status()).toBe(307);
+      expect(res.headers()['location'] ?? '').toContain('/admin/login');
+      expect(res.headers()['x-robots-tag'] ?? '').toMatch(/noindex,\s*nofollow/i);
+    }
   });
 });

@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import {
   ExpansionReviewClient,
   type EnrichedExpansionCluster,
@@ -298,6 +299,12 @@ export default async function AdminSeoQueriesPage() {
               EN/MR drafts held off-sitemap, {phase92Summary.bilingualExpandBlueprintsCount} enrichments).
               Search volume &amp; GSC/Bing metrics: null / NOT_CONFIGURED.
             </p>
+            <Link
+              href="/admin/seo/drafts"
+              className="mt-2 inline-flex items-center rounded bg-[#171717] px-2.5 py-1 text-[11px] font-medium text-white hover:bg-[#2a2a2a]"
+            >
+              Inspect Full EN/MR Drafts &amp; Enrichments (2 + 6)
+            </Link>
           </div>
         </div>
       </section>
