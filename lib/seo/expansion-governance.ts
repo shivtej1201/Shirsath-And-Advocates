@@ -306,6 +306,20 @@ export function applyMultiStageApprovalStep(params: {
   }
 
   const prevStages = { ...(params.workflow?.stageStates ?? {}) };
+  if (
+    (stage === 'owner_review' || stage === 'final_publication_authorization') &&
+    prevStages.legal_review?.decision === 'approved' &&
+    (prevStages.legal_review.reviewerUserId === actorUser.id ||
+      prevStages.legal_review.reviewerEmail.toLowerCase() === actorUser.email.toLowerCase())
+  ) {
+    return {
+      ok: false,
+      status: 409,
+      errorCode: 'SELF_APPROVAL_FORBIDDEN',
+      message: 'The same user who recorded legal review cannot self-approve owner or publication stages.',
+    };
+  }
+
   if (stage === 'final_publication_authorization' && decision === 'approved') {
     const priorStages: MultiStageApprovalStage[] = [
       'editorial_review',
@@ -351,6 +365,354 @@ export function applyMultiStageApprovalStep(params: {
       indexableAllowed: allApproved && complianceStatus === 'compliant',
       stageStates: prevStages,
       auditTrail: [entry, ...(params.workflow?.auditTrail ?? [])],
+    },
+  };
+}
+
+export const BILINGUAL_DRAFT_APPROVAL_STATES = [
+  'DRAFT',
+  'READY_FOR_ADVOCATE_REVIEW',
+  'ADVOCATE_REVIEW_IN_PROGRESS',
+  'ADVOCATE_CHANGES_REQUIRED',
+  'ADVOCATE_APPROVED',
+  'OWNER_REVIEW_PENDING',
+  'OWNER_CHANGES_REQUIRED',
+  'OWNER_APPROVED',
+  'READY_FOR_PUBLICATION',
+  'PUBLISHED',
+  'REJECTED',
+] as const;
+
+export type BilingualDraftApprovalState = (typeof BILINGUAL_DRAFT_APPROVAL_STATES)[number];
+
+export interface BilingualPublicationPreconditions {
+  advocateApproved: boolean;
+  ownerApproved: boolean;
+  legalContentValidated: boolean;
+  bilingualParityValidated: boolean;
+  canonicalHreflangValidated: boolean;
+  indexabilityValidated: boolean;
+  sitemapInclusionValidated: boolean;
+}
+
+export interface BilingualWorkflowSignOffRecord {
+  reviewerUserId: string;
+  reviewerEmail: string;
+  reviewerRole: SeoAdminUser['role'];
+  versionReviewed: string;
+  comments: string;
+  decidedAt: string;
+  requestId: string;
+}
+
+export interface BilingualDraftRevisionEntry {
+  fromState: BilingualDraftApprovalState;
+  toState: BilingualDraftApprovalState;
+  actorUserId: string;
+  actorEmail: string;
+  actorRole: SeoAdminUser['role'];
+  versionReviewed: string;
+  comments: string;
+  changesRequested: string[];
+  decidedAt: string;
+  requestId: string;
+}
+
+export interface BilingualDraftApprovalWorkflowState {
+  targetId: string;
+  currentState: BilingualDraftApprovalState;
+  versionReviewed: string;
+  authorUserId: string;
+  isPublicIndexable: boolean;
+  inSitemap: boolean;
+  advocateApproval: BilingualWorkflowSignOffRecord | null;
+  ownerApproval: BilingualWorkflowSignOffRecord | null;
+  changesRequestedLog: string[];
+  revisionHistory: BilingualDraftRevisionEntry[];
+}
+
+export const ALLOWED_BILINGUAL_DRAFT_TRANSITIONS: Record<
+  BilingualDraftApprovalState,
+  readonly BilingualDraftApprovalState[]
+> = {
+  DRAFT: ['READY_FOR_ADVOCATE_REVIEW', 'REJECTED'],
+  READY_FOR_ADVOCATE_REVIEW: ['ADVOCATE_REVIEW_IN_PROGRESS', 'REJECTED'],
+  ADVOCATE_REVIEW_IN_PROGRESS: ['ADVOCATE_CHANGES_REQUIRED', 'ADVOCATE_APPROVED', 'REJECTED'],
+  ADVOCATE_CHANGES_REQUIRED: ['READY_FOR_ADVOCATE_REVIEW', 'DRAFT', 'REJECTED'],
+  ADVOCATE_APPROVED: ['OWNER_REVIEW_PENDING', 'REJECTED'],
+  OWNER_REVIEW_PENDING: ['OWNER_CHANGES_REQUIRED', 'OWNER_APPROVED', 'REJECTED'],
+  OWNER_CHANGES_REQUIRED: ['READY_FOR_ADVOCATE_REVIEW', 'DRAFT', 'REJECTED'],
+  OWNER_APPROVED: ['READY_FOR_PUBLICATION', 'OWNER_CHANGES_REQUIRED', 'REJECTED'],
+  READY_FOR_PUBLICATION: ['PUBLISHED', 'OWNER_CHANGES_REQUIRED', 'REJECTED'],
+  PUBLISHED: ['DRAFT'],
+  REJECTED: ['DRAFT'],
+};
+
+const ADVOCATE_STAGE_TARGETS = new Set<BilingualDraftApprovalState>([
+  'ADVOCATE_REVIEW_IN_PROGRESS',
+  'ADVOCATE_CHANGES_REQUIRED',
+  'ADVOCATE_APPROVED',
+]);
+
+const OWNER_STAGE_TARGETS = new Set<BilingualDraftApprovalState>([
+  'OWNER_REVIEW_PENDING',
+  'OWNER_CHANGES_REQUIRED',
+  'OWNER_APPROVED',
+  'READY_FOR_PUBLICATION',
+  'PUBLISHED',
+]);
+
+export function checkBilingualPublicationPreconditions(
+  preconditions: BilingualPublicationPreconditions
+): { satisfied: boolean; missing: string[] } {
+  const missing: string[] = [];
+  if (!preconditions.advocateApproved) missing.push('advocateApproved');
+  if (!preconditions.ownerApproved) missing.push('ownerApproved');
+  if (!preconditions.legalContentValidated) missing.push('legalContentValidated');
+  if (!preconditions.bilingualParityValidated) missing.push('bilingualParityValidated');
+  if (!preconditions.canonicalHreflangValidated) missing.push('canonicalHreflangValidated');
+  if (!preconditions.indexabilityValidated) missing.push('indexabilityValidated');
+  if (!preconditions.sitemapInclusionValidated) missing.push('sitemapInclusionValidated');
+  return { satisfied: missing.length === 0, missing };
+}
+
+export function createInitialBilingualDraftWorkflow(params: {
+  targetId: string;
+  versionReviewed: string;
+  authorUserId: string;
+}): BilingualDraftApprovalWorkflowState {
+  return {
+    targetId: params.targetId,
+    currentState: 'DRAFT',
+    versionReviewed: params.versionReviewed,
+    authorUserId: params.authorUserId,
+    isPublicIndexable: false,
+    inSitemap: false,
+    advocateApproval: null,
+    ownerApproval: null,
+    changesRequestedLog: [],
+    revisionHistory: [],
+  };
+}
+
+export function transitionBilingualDraftWorkflow(params: {
+  workflow: BilingualDraftApprovalWorkflowState;
+  targetState: BilingualDraftApprovalState;
+  actorUser: SeoAdminUser;
+  actorPermissions: SeoRolePermissions;
+  versionReviewed: string;
+  comments: string;
+  changesRequested?: string[];
+  preconditions?: BilingualPublicationPreconditions;
+  explicitConfirmation?: boolean;
+  requestId: string;
+  nowIso?: string;
+}):
+  | { ok: true; state: BilingualDraftApprovalWorkflowState; entry: BilingualDraftRevisionEntry }
+  | { ok: false; status: number; errorCode: string; message: string } {
+  const { workflow, targetState, actorUser, actorPermissions, versionReviewed, requestId } = params;
+
+  if (!actorUser.active || !actorPermissions.canApproveChanges) {
+    return {
+      ok: false,
+      status: 403,
+      errorCode: 'INSUFFICIENT_ROLE',
+      message: 'Active authorized approver or reviewer role required for workflow transition.',
+    };
+  }
+
+  const allowedNext = ALLOWED_BILINGUAL_DRAFT_TRANSITIONS[workflow.currentState];
+  if (!allowedNext.includes(targetState)) {
+    return {
+      ok: false,
+      status: 409,
+      errorCode: 'INVALID_STATE_TRANSITION',
+      message: `Cannot transition bilingual draft from '${workflow.currentState}' directly to '${targetState}'.`,
+    };
+  }
+
+  if (ADVOCATE_STAGE_TARGETS.has(targetState)) {
+    if (actorUser.role === 'owner' && actorUser.id === workflow.authorUserId) {
+      return {
+        ok: false,
+        status: 409,
+        errorCode: 'SELF_APPROVAL_FORBIDDEN',
+        message: 'Author cannot self-review their own draft in advocate review stage.',
+      };
+    }
+    if (actorUser.id === workflow.authorUserId && targetState === 'ADVOCATE_APPROVED') {
+      return {
+        ok: false,
+        status: 409,
+        errorCode: 'SELF_APPROVAL_FORBIDDEN',
+        message: 'Draft author cannot approve their own content as advocate reviewer.',
+      };
+    }
+  }
+
+  if (OWNER_STAGE_TARGETS.has(targetState)) {
+    if (actorUser.role !== 'owner') {
+      return {
+        ok: false,
+        status: 403,
+        errorCode: 'OWNER_ROLE_REQUIRED',
+        message: `State '${targetState}' strictly requires owner role authorization.`,
+      };
+    }
+    if (
+      workflow.advocateApproval &&
+      (workflow.advocateApproval.reviewerUserId === actorUser.id ||
+        workflow.advocateApproval.reviewerEmail.toLowerCase() === actorUser.email.toLowerCase())
+    ) {
+      return {
+        ok: false,
+        status: 409,
+        errorCode: 'SELF_APPROVAL_FORBIDDEN',
+        message: 'Owner approval must be separate from advocate legal approval; self-approval is blocked.',
+      };
+    }
+  }
+
+  const trimmedComments = params.comments.trim();
+  if (trimmedComments.length < 8) {
+    return {
+      ok: false,
+      status: 400,
+      errorCode: 'VALIDATION_ERROR',
+      message: 'Comments must contain at least 8 characters documenting the review rationale.',
+    };
+  }
+
+  const cleanChanges = (params.changesRequested ?? []).map((s) => s.trim()).filter(Boolean);
+  if (
+    (targetState === 'ADVOCATE_CHANGES_REQUIRED' ||
+      targetState === 'OWNER_CHANGES_REQUIRED' ||
+      targetState === 'REJECTED') &&
+    cleanChanges.length === 0
+  ) {
+    return {
+      ok: false,
+      status: 400,
+      errorCode: 'CHANGES_OR_REASON_REQUIRED',
+      message: `Transition to '${targetState}' requires explicit changes requested or rejection reason.`,
+    };
+  }
+
+  let nextAdvocateApproval = workflow.advocateApproval;
+  let nextOwnerApproval = workflow.ownerApproval;
+  const decidedAt = params.nowIso ?? new Date().toISOString();
+
+  // Clear downstream sign-offs whenever revision or return to draft occurs
+  if (
+    targetState === 'DRAFT' ||
+    targetState === 'READY_FOR_ADVOCATE_REVIEW' ||
+    targetState === 'ADVOCATE_CHANGES_REQUIRED' ||
+    targetState === 'REJECTED'
+  ) {
+    nextAdvocateApproval = null;
+    nextOwnerApproval = null;
+  } else if (targetState === 'OWNER_CHANGES_REQUIRED') {
+    nextOwnerApproval = null;
+  } else if (targetState === 'ADVOCATE_APPROVED') {
+    nextAdvocateApproval = {
+      reviewerUserId: actorUser.id,
+      reviewerEmail: actorUser.email,
+      reviewerRole: actorUser.role,
+      versionReviewed,
+      comments: trimmedComments,
+      decidedAt,
+      requestId,
+    };
+  } else if (targetState === 'OWNER_APPROVED') {
+    if (!nextAdvocateApproval) {
+      return {
+        ok: false,
+        status: 409,
+        errorCode: 'ADVOCATE_APPROVAL_REQUIRED',
+        message: 'Separate advocate approval is required before owner approval.',
+      };
+    }
+    nextOwnerApproval = {
+      reviewerUserId: actorUser.id,
+      reviewerEmail: actorUser.email,
+      reviewerRole: actorUser.role,
+      versionReviewed,
+      comments: trimmedComments,
+      decidedAt,
+      requestId,
+    };
+  }
+
+  if (targetState === 'READY_FOR_PUBLICATION' || targetState === 'PUBLISHED') {
+    if (params.explicitConfirmation !== true) {
+      return {
+        ok: false,
+        status: 400,
+        errorCode: 'EXPLICIT_CONFIRMATION_REQUIRED',
+        message: `Transition to '${targetState}' requires explicitConfirmation=true.`,
+      };
+    }
+    if (!nextAdvocateApproval || !nextOwnerApproval) {
+      return {
+        ok: false,
+        status: 409,
+        errorCode: 'DUAL_APPROVAL_REQUIRED',
+        message: 'Separate recorded advocate approval and owner approval are mandatory before publication.',
+      };
+    }
+    const evaluatedPreconditions: BilingualPublicationPreconditions = {
+      ...(params.preconditions ?? {
+        advocateApproved: false,
+        ownerApproved: false,
+        legalContentValidated: false,
+        bilingualParityValidated: false,
+        canonicalHreflangValidated: false,
+        indexabilityValidated: false,
+        sitemapInclusionValidated: false,
+      }),
+      advocateApproved: Boolean(nextAdvocateApproval) && Boolean(params.preconditions?.advocateApproved),
+      ownerApproved: Boolean(nextOwnerApproval) && Boolean(params.preconditions?.ownerApproved),
+    };
+    const gateCheck = checkBilingualPublicationPreconditions(evaluatedPreconditions);
+    if (!gateCheck.satisfied) {
+      return {
+        ok: false,
+        status: 409,
+        errorCode: 'PUBLICATION_PRECONDITIONS_INCOMPLETE',
+        message: `Cannot advance to '${targetState}'; missing preconditions: ${gateCheck.missing.join(', ')}.`,
+      };
+    }
+  }
+
+  const entry: BilingualDraftRevisionEntry = {
+    fromState: workflow.currentState,
+    toState: targetState,
+    actorUserId: actorUser.id,
+    actorEmail: actorUser.email,
+    actorRole: actorUser.role,
+    versionReviewed,
+    comments: trimmedComments,
+    changesRequested: cleanChanges,
+    decidedAt,
+    requestId,
+  };
+
+  const isPublished = targetState === 'PUBLISHED';
+
+  return {
+    ok: true,
+    entry,
+    state: {
+      targetId: workflow.targetId,
+      currentState: targetState,
+      versionReviewed,
+      authorUserId: workflow.authorUserId,
+      isPublicIndexable: isPublished,
+      inSitemap: isPublished,
+      advocateApproval: nextAdvocateApproval,
+      ownerApproval: nextOwnerApproval,
+      changesRequestedLog: [...cleanChanges, ...workflow.changesRequestedLog],
+      revisionHistory: [entry, ...workflow.revisionHistory],
     },
   };
 }

@@ -12,6 +12,19 @@ import type {
 
 type PreviewMode = 'en' | 'mr' | 'side_by_side';
 
+export function isSafeHttpsExternalUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl.trim());
+    return parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+export function serializeSafePreviewJsonLd(data: Record<string, unknown>): string {
+  return JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
+}
+
 interface LocalizedPreviewContent {
   locale: 'en' | 'mr';
   badgeText: string;
@@ -375,6 +388,11 @@ export function DraftBilingualPreview({ item }: { item: Phase92RenderableDraftIt
                 {workflowState} · Non-Indexable (`noindex, nofollow`) · Excluded from 742-URL Public Sitemap
               </p>
               <p className="mt-1 text-[#171717]">
+                Approval Gates: Advocate Legal Review <span className="font-semibold">PENDING</span>{' '}
+                · Owner Publication Sign-Off <span className="font-semibold">PENDING</span> · Auto-Publish
+                Lock: <span className="font-semibold">ENFORCED</span>
+              </p>
+              <p className="mt-1 text-[#171717]">
                 <span className="font-mono font-semibold">{item.id}</span> ({clusterId}) — BCI Rule
                 36 Compliance:{' '}
                 <span className="font-semibold">
@@ -464,7 +482,7 @@ export function DraftBilingualPreview({ item }: { item: Phase92RenderableDraftIt
               English JSON-LD `@graph` ({item.draft.en.schemaGraphTypes.join(', ')})
             </h3>
             <pre className="mt-2 max-h-80 overflow-auto rounded bg-[#FAF9F6] p-3 text-[11px] text-[#171717]">
-              {JSON.stringify(item.draft.en.schemaJsonLd, null, 2)}
+              {serializeSafePreviewJsonLd(item.draft.en.schemaJsonLd)}
             </pre>
           </div>
           <div className="rounded-lg border border-[#171717]/12 bg-white p-4">
@@ -472,7 +490,7 @@ export function DraftBilingualPreview({ item }: { item: Phase92RenderableDraftIt
               Marathi JSON-LD `@graph` ({item.draft.mr.schemaGraphTypes.join(', ')})
             </h3>
             <pre className="mt-2 max-h-80 overflow-auto rounded bg-[#FAF9F6] p-3 text-[11px] text-[#171717]">
-              {JSON.stringify(item.draft.mr.schemaJsonLd, null, 2)}
+              {serializeSafePreviewJsonLd(item.draft.mr.schemaJsonLd)}
             </pre>
           </div>
         </section>
@@ -493,7 +511,9 @@ export function DraftBilingualPreview({ item }: { item: Phase92RenderableDraftIt
             Verified Statutory Sources &amp; Official Portals ({legalSources.length})
           </h3>
           <ul className="mt-3 space-y-2 text-xs">
-            {legalSources.map((src) => (
+            {legalSources
+              .filter((src) => isSafeHttpsExternalUrl(src.url))
+              .map((src) => (
               <li key={src.url} className="flex items-center justify-between gap-2 rounded border border-[#171717]/10 bg-[#FAF7F2]/40 p-2.5">
                 <span className="font-medium text-[#171717]">{src.label}</span>
                 <a
