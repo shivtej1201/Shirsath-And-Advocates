@@ -9,6 +9,10 @@ import { buildTrackedQuerySeedCatalog } from '@/lib/seo-intelligence/ranking-eng
 import { getCachedCanonicalSeoPageRecords } from '@/lib/seo/coverage-expansion';
 import { evaluateResearchClustersForExpansion } from '@/lib/seo/research-import';
 import {
+  getAuthoritativePublishedSitemapRecords,
+} from '@/lib/seo/sitemap-inventory';
+import { PHASE9_2_BILINGUAL_DRAFTS } from '@/lib/seo/phase9-2-bilingual-expansion';
+import {
   STAGE11_DRAFT_TOPICS,
   STAGE11_INPLACE_EXPANSIONS,
 } from '@/lib/seo/stage11-expansion';
@@ -418,10 +422,17 @@ export function buildPhase9SearchIntelligenceBaseline(): Phase9SearchIntelligenc
 export function buildPhase9ProductionMonitoringSnapshot(): Phase9MonitoringCheck[] {
   const envStatus = inspectPhase9EnvironmentAndMigrationStatus();
   const sitemapUrls = sitemap();
+  const expectedSitemapCount = getAuthoritativePublishedSitemapRecords().length * 2;
   const hreflangAudit = buildStage12CanonicalHreflangAudit();
   const eligibility = evaluateStage12PublicationEligibility();
 
-  const sitemapHasDraft = sitemapUrls.some((e) => e.url.includes('wills-succession'));
+  const draftSlugs = new Set([
+    ...STAGE11_DRAFT_TOPICS.map((d) => d.slug),
+    ...PHASE9_2_BILINGUAL_DRAFTS.map((d) => d.slug),
+  ]);
+  const sitemapHasDraft = sitemapUrls.some((e) =>
+    Array.from(draftSlugs).some((slug) => e.url.includes(slug))
+  );
   const brokenCanonicalOrHreflang = hreflangAudit.filter(
     (h) => !h.reciprocalPairExists || !h.trailingSlashValid
   ).length;
@@ -432,15 +443,15 @@ export function buildPhase9ProductionMonitoringSnapshot(): Phase9MonitoringCheck
   return [
     {
       monitorKey: 'sitemap_consistency',
-      monitorName: 'Sitemap Consistency & 742-URL Baseline Integrity',
-      status: sitemapUrls.length === 742 && !sitemapHasDraft ? 'healthy' : 'critical',
-      observedState: `sitemapCount=${sitemapUrls.length}, draftLeakage=${sitemapHasDraft}`,
+      monitorName: 'Sitemap Consistency & Approved Inventory Integrity',
+      status: sitemapUrls.length === expectedSitemapCount && !sitemapHasDraft ? 'healthy' : 'critical',
+      observedState: `sitemapCount=${sitemapUrls.length}, expectedCount=${expectedSitemapCount}, draftLeakage=${sitemapHasDraft}`,
       alertMessage:
-        sitemapUrls.length === 742 && !sitemapHasDraft
-          ? 'OK: sitemap.xml matches exact 742 canonical EN/MR URLs (371 + 371) with zero unapproved drafts.'
-          : 'ALERT: Sitemap URL count or draft leakage deviated from verified 742 baseline.',
+        sitemapUrls.length === expectedSitemapCount && !sitemapHasDraft
+          ? `OK: sitemap.xml matches exact ${expectedSitemapCount} canonical EN/MR URLs (${expectedSitemapCount / 2} + ${expectedSitemapCount / 2}) with zero unapproved drafts.`
+          : `ALERT: Sitemap URL count (${sitemapUrls.length}) or draft leakage deviated from expected approved baseline (${expectedSitemapCount}).`,
       recoveryAction:
-        'If deviant, inspect app/sitemap.ts and STAGE11_DRAFT_TOPICS flags; run npm run audit:seo-production.',
+        'If deviant, inspect app/sitemap.ts, lib/seo/app-route-discovery.ts, and draft flags; run npm run audit:seo-production.',
     },
     {
       monitorKey: 'indexability_and_canonical_errors',

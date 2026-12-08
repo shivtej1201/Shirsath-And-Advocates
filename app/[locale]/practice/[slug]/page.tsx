@@ -23,6 +23,8 @@ import { SectionHeading } from '@/components/common/SectionHeading';
 import { AuthoritativeSources } from '@/components/seo/EntitySummaryAndSources';
 import { getSourcesForPractice } from '@/lib/content-sources';
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return LOCALES.flatMap((locale) =>
     PRACTICE_SLUGS.map((slug) => ({ locale, slug }))

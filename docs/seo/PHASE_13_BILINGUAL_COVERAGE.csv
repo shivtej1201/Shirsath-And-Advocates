@@ -1,0 +1,372 @@
+subpath,pageType,enPath,mrPath,enInSitemap,mrInSitemap,enLiveStatus,mrLiveStatus,enHasSelfCanonical,mrHasSelfCanonical,enXmlAlternatesComplete,mrXmlAlternatesComplete,enHtmlAlternatesComplete,mrHtmlAlternatesComplete,pairedCorrectly
+/,Core Page,/,/mr,true,true,200,200,true,true,true,true,true,true,true
+about,Core Page,/about,/mr/about,true,true,200,200,true,true,true,true,true,true,true
+advocates,Core Page,/advocates,/mr/advocates,true,true,200,200,true,true,true,true,true,true,true
+practice,Core Page,/practice,/mr/practice,true,true,200,200,true,true,true,true,true,true,true
+office,Core Page,/office,/mr/office,true,true,200,200,true,true,true,true,true,true,true
+contact,Core Page,/contact,/mr/contact,true,true,200,200,true,true,true,true,true,true,true
+declaration,Legal / Utility,/declaration,/mr/declaration,true,true,200,200,true,true,true,true,true,true,true
+advocates/chandan-d-shirsath,Advocate Profile,/advocates/chandan-d-shirsath,/mr/advocates/chandan-d-shirsath,true,true,200,200,true,true,true,true,true,true,true
+advocates/himanshu-sonawane,Advocate Profile,/advocates/himanshu-sonawane,/mr/advocates/himanshu-sonawane,true,true,200,200,true,true,true,true,true,true,true
+advocates/yugandhara-gadage,Advocate Profile,/advocates/yugandhara-gadage,/mr/advocates/yugandhara-gadage,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law,Practice Detail,/practice/criminal-law,/mr/practice/criminal-law,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law,Practice Detail,/practice/civil-law,/mr/practice/civil-law,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law,Practice Detail,/practice/property-law,/mr/practice/property-law,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law,Practice Detail,/practice/family-law,/mr/practice/family-law,true,true,200,200,true,true,true,true,true,true,true
+practice/high-court-matters,Practice Detail,/practice/high-court-matters,/mr/practice/high-court-matters,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance,Practice Detail,/practice/banking-finance,/mr/practice/banking-finance,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting,Practice Detail,/practice/legal-drafting,/mr/practice/legal-drafting,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-consultation,Practice Detail,/practice/legal-consultation,/mr/practice/legal-consultation,true,true,200,200,true,true,true,true,true,true,true
+areas,Areas Hub,/areas,/mr/areas,true,true,200,200,true,true,true,true,true,true,true
+areas-served/dhule,District Page,/areas-served/dhule,/mr/areas-served/dhule,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nashik,District Page,/areas-served/nashik,/mr/areas-served/nashik,true,true,200,200,true,true,true,true,true,true,true
+areas-served/pune,District Page,/areas-served/pune,/mr/areas-served/pune,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nandurbar,District Page,/areas-served/nandurbar,/mr/areas-served/nandurbar,true,true,200,200,true,true,true,true,true,true,true
+areas-served/dhule/dhule,City/Taluka Location,/areas-served/dhule/dhule,/mr/areas-served/dhule/dhule,true,true,200,200,true,true,true,true,true,true,true
+areas-served/dhule/sakri,City/Taluka Location,/areas-served/dhule/sakri,/mr/areas-served/dhule/sakri,true,true,200,200,true,true,true,true,true,true,true
+areas-served/dhule/shirpur,City/Taluka Location,/areas-served/dhule/shirpur,/mr/areas-served/dhule/shirpur,true,true,200,200,true,true,true,true,true,true,true
+areas-served/dhule/shindkheda,City/Taluka Location,/areas-served/dhule/shindkheda,/mr/areas-served/dhule/shindkheda,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nashik/nashik,City/Taluka Location,/areas-served/nashik/nashik,/mr/areas-served/nashik/nashik,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nashik/malegaon,City/Taluka Location,/areas-served/nashik/malegaon,/mr/areas-served/nashik/malegaon,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nashik/sinnar,City/Taluka Location,/areas-served/nashik/sinnar,/mr/areas-served/nashik/sinnar,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nashik/niphad,City/Taluka Location,/areas-served/nashik/niphad,/mr/areas-served/nashik/niphad,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nashik/yeola,City/Taluka Location,/areas-served/nashik/yeola,/mr/areas-served/nashik/yeola,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nashik/nandgaon,City/Taluka Location,/areas-served/nashik/nandgaon,/mr/areas-served/nashik/nandgaon,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nashik/chandwad,City/Taluka Location,/areas-served/nashik/chandwad,/mr/areas-served/nashik/chandwad,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nashik/deola,City/Taluka Location,/areas-served/nashik/deola,/mr/areas-served/nashik/deola,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nashik/baglan,City/Taluka Location,/areas-served/nashik/baglan,/mr/areas-served/nashik/baglan,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nashik/kalwan,City/Taluka Location,/areas-served/nashik/kalwan,/mr/areas-served/nashik/kalwan,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nashik/dindori,City/Taluka Location,/areas-served/nashik/dindori,/mr/areas-served/nashik/dindori,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nashik/peth,City/Taluka Location,/areas-served/nashik/peth,/mr/areas-served/nashik/peth,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nashik/surgana,City/Taluka Location,/areas-served/nashik/surgana,/mr/areas-served/nashik/surgana,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nashik/igatpuri,City/Taluka Location,/areas-served/nashik/igatpuri,/mr/areas-served/nashik/igatpuri,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nashik/trimbakeshwar,City/Taluka Location,/areas-served/nashik/trimbakeshwar,/mr/areas-served/nashik/trimbakeshwar,true,true,200,200,true,true,true,true,true,true,true
+areas-served/pune/pune,City/Taluka Location,/areas-served/pune/pune,/mr/areas-served/pune/pune,true,true,200,200,true,true,true,true,true,true,true
+areas-served/pune/haveli,City/Taluka Location,/areas-served/pune/haveli,/mr/areas-served/pune/haveli,true,true,200,200,true,true,true,true,true,true,true
+areas-served/pune/maval,City/Taluka Location,/areas-served/pune/maval,/mr/areas-served/pune/maval,true,true,200,200,true,true,true,true,true,true,true
+areas-served/pune/mulshi,City/Taluka Location,/areas-served/pune/mulshi,/mr/areas-served/pune/mulshi,true,true,200,200,true,true,true,true,true,true,true
+areas-served/pune/shirur,City/Taluka Location,/areas-served/pune/shirur,/mr/areas-served/pune/shirur,true,true,200,200,true,true,true,true,true,true,true
+areas-served/pune/baramati,City/Taluka Location,/areas-served/pune/baramati,/mr/areas-served/pune/baramati,true,true,200,200,true,true,true,true,true,true,true
+areas-served/pune/daund,City/Taluka Location,/areas-served/pune/daund,/mr/areas-served/pune/daund,true,true,200,200,true,true,true,true,true,true,true
+areas-served/pune/indapur,City/Taluka Location,/areas-served/pune/indapur,/mr/areas-served/pune/indapur,true,true,200,200,true,true,true,true,true,true,true
+areas-served/pune/bhor,City/Taluka Location,/areas-served/pune/bhor,/mr/areas-served/pune/bhor,true,true,200,200,true,true,true,true,true,true,true
+areas-served/pune/velhe,City/Taluka Location,/areas-served/pune/velhe,/mr/areas-served/pune/velhe,true,true,200,200,true,true,true,true,true,true,true
+areas-served/pune/purandar,City/Taluka Location,/areas-served/pune/purandar,/mr/areas-served/pune/purandar,true,true,200,200,true,true,true,true,true,true,true
+areas-served/pune/khed,City/Taluka Location,/areas-served/pune/khed,/mr/areas-served/pune/khed,true,true,200,200,true,true,true,true,true,true,true
+areas-served/pune/junnar,City/Taluka Location,/areas-served/pune/junnar,/mr/areas-served/pune/junnar,true,true,200,200,true,true,true,true,true,true,true
+areas-served/pune/ambegaon,City/Taluka Location,/areas-served/pune/ambegaon,/mr/areas-served/pune/ambegaon,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nandurbar/nandurbar,City/Taluka Location,/areas-served/nandurbar/nandurbar,/mr/areas-served/nandurbar/nandurbar,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nandurbar/shahada,City/Taluka Location,/areas-served/nandurbar/shahada,/mr/areas-served/nandurbar/shahada,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nandurbar/taloda,City/Taluka Location,/areas-served/nandurbar/taloda,/mr/areas-served/nandurbar/taloda,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nandurbar/navapur,City/Taluka Location,/areas-served/nandurbar/navapur,/mr/areas-served/nandurbar/navapur,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nandurbar/akkalkuwa,City/Taluka Location,/areas-served/nandurbar/akkalkuwa,/mr/areas-served/nandurbar/akkalkuwa,true,true,200,200,true,true,true,true,true,true,true
+areas-served/nandurbar/akrani,City/Taluka Location,/areas-served/nandurbar/akrani,/mr/areas-served/nandurbar/akrani,true,true,200,200,true,true,true,true,true,true,true
+criminal-lawyers-in-dhule,Practice × District,/criminal-lawyers-in-dhule,/mr/criminal-lawyers-in-dhule,true,true,200,200,true,true,true,true,true,true,true
+civil-lawyers-in-dhule,Practice × District,/civil-lawyers-in-dhule,/mr/civil-lawyers-in-dhule,true,true,200,200,true,true,true,true,true,true,true
+family-lawyers-in-dhule,Practice × District,/family-lawyers-in-dhule,/mr/family-lawyers-in-dhule,true,true,200,200,true,true,true,true,true,true,true
+property-lawyers-in-dhule,Practice × District,/property-lawyers-in-dhule,/mr/property-lawyers-in-dhule,true,true,200,200,true,true,true,true,true,true,true
+criminal-lawyers-in-pune,Practice × District,/criminal-lawyers-in-pune,/mr/criminal-lawyers-in-pune,true,true,200,200,true,true,true,true,true,true,true
+civil-lawyers-in-pune,Practice × District,/civil-lawyers-in-pune,/mr/civil-lawyers-in-pune,true,true,200,200,true,true,true,true,true,true,true
+family-lawyers-in-pune,Practice × District,/family-lawyers-in-pune,/mr/family-lawyers-in-pune,true,true,200,200,true,true,true,true,true,true,true
+property-lawyers-in-pune,Practice × District,/property-lawyers-in-pune,/mr/property-lawyers-in-pune,true,true,200,200,true,true,true,true,true,true,true
+criminal-lawyers-in-nashik,Practice × District,/criminal-lawyers-in-nashik,/mr/criminal-lawyers-in-nashik,true,true,200,200,true,true,true,true,true,true,true
+civil-lawyers-in-nashik,Practice × District,/civil-lawyers-in-nashik,/mr/civil-lawyers-in-nashik,true,true,200,200,true,true,true,true,true,true,true
+family-lawyers-in-nashik,Practice × District,/family-lawyers-in-nashik,/mr/family-lawyers-in-nashik,true,true,200,200,true,true,true,true,true,true,true
+property-lawyers-in-nashik,Practice × District,/property-lawyers-in-nashik,/mr/property-lawyers-in-nashik,true,true,200,200,true,true,true,true,true,true,true
+criminal-lawyers-in-nandurbar,Practice × District,/criminal-lawyers-in-nandurbar,/mr/criminal-lawyers-in-nandurbar,true,true,200,200,true,true,true,true,true,true,true
+civil-lawyers-in-nandurbar,Practice × District,/civil-lawyers-in-nandurbar,/mr/civil-lawyers-in-nandurbar,true,true,200,200,true,true,true,true,true,true,true
+family-lawyers-in-nandurbar,Practice × District,/family-lawyers-in-nandurbar,/mr/family-lawyers-in-nandurbar,true,true,200,200,true,true,true,true,true,true,true
+property-lawyers-in-nandurbar,Practice × District,/property-lawyers-in-nandurbar,/mr/property-lawyers-in-nandurbar,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/dhule,Service × Location,/practice/criminal-law/dhule,/mr/practice/criminal-law/dhule,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/sakri,Service × Location,/practice/criminal-law/sakri,/mr/practice/criminal-law/sakri,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/shirpur,Service × Location,/practice/criminal-law/shirpur,/mr/practice/criminal-law/shirpur,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/shindkheda,Service × Location,/practice/criminal-law/shindkheda,/mr/practice/criminal-law/shindkheda,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/nashik,Service × Location,/practice/criminal-law/nashik,/mr/practice/criminal-law/nashik,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/malegaon,Service × Location,/practice/criminal-law/malegaon,/mr/practice/criminal-law/malegaon,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/sinnar,Service × Location,/practice/criminal-law/sinnar,/mr/practice/criminal-law/sinnar,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/niphad,Service × Location,/practice/criminal-law/niphad,/mr/practice/criminal-law/niphad,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/yeola,Service × Location,/practice/criminal-law/yeola,/mr/practice/criminal-law/yeola,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/nandgaon,Service × Location,/practice/criminal-law/nandgaon,/mr/practice/criminal-law/nandgaon,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/chandwad,Service × Location,/practice/criminal-law/chandwad,/mr/practice/criminal-law/chandwad,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/deola,Service × Location,/practice/criminal-law/deola,/mr/practice/criminal-law/deola,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/baglan,Service × Location,/practice/criminal-law/baglan,/mr/practice/criminal-law/baglan,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/kalwan,Service × Location,/practice/criminal-law/kalwan,/mr/practice/criminal-law/kalwan,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/dindori,Service × Location,/practice/criminal-law/dindori,/mr/practice/criminal-law/dindori,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/peth,Service × Location,/practice/criminal-law/peth,/mr/practice/criminal-law/peth,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/surgana,Service × Location,/practice/criminal-law/surgana,/mr/practice/criminal-law/surgana,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/igatpuri,Service × Location,/practice/criminal-law/igatpuri,/mr/practice/criminal-law/igatpuri,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/trimbakeshwar,Service × Location,/practice/criminal-law/trimbakeshwar,/mr/practice/criminal-law/trimbakeshwar,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/pune,Service × Location,/practice/criminal-law/pune,/mr/practice/criminal-law/pune,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/haveli,Service × Location,/practice/criminal-law/haveli,/mr/practice/criminal-law/haveli,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/maval,Service × Location,/practice/criminal-law/maval,/mr/practice/criminal-law/maval,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/mulshi,Service × Location,/practice/criminal-law/mulshi,/mr/practice/criminal-law/mulshi,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/shirur,Service × Location,/practice/criminal-law/shirur,/mr/practice/criminal-law/shirur,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/baramati,Service × Location,/practice/criminal-law/baramati,/mr/practice/criminal-law/baramati,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/daund,Service × Location,/practice/criminal-law/daund,/mr/practice/criminal-law/daund,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/indapur,Service × Location,/practice/criminal-law/indapur,/mr/practice/criminal-law/indapur,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/bhor,Service × Location,/practice/criminal-law/bhor,/mr/practice/criminal-law/bhor,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/velhe,Service × Location,/practice/criminal-law/velhe,/mr/practice/criminal-law/velhe,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/purandar,Service × Location,/practice/criminal-law/purandar,/mr/practice/criminal-law/purandar,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/khed,Service × Location,/practice/criminal-law/khed,/mr/practice/criminal-law/khed,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/junnar,Service × Location,/practice/criminal-law/junnar,/mr/practice/criminal-law/junnar,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/ambegaon,Service × Location,/practice/criminal-law/ambegaon,/mr/practice/criminal-law/ambegaon,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/nandurbar,Service × Location,/practice/criminal-law/nandurbar,/mr/practice/criminal-law/nandurbar,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/shahada,Service × Location,/practice/criminal-law/shahada,/mr/practice/criminal-law/shahada,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/taloda,Service × Location,/practice/criminal-law/taloda,/mr/practice/criminal-law/taloda,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/navapur,Service × Location,/practice/criminal-law/navapur,/mr/practice/criminal-law/navapur,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/akkalkuwa,Service × Location,/practice/criminal-law/akkalkuwa,/mr/practice/criminal-law/akkalkuwa,true,true,200,200,true,true,true,true,true,true,true
+practice/criminal-law/akrani,Service × Location,/practice/criminal-law/akrani,/mr/practice/criminal-law/akrani,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/dhule,Service × Location,/practice/civil-law/dhule,/mr/practice/civil-law/dhule,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/sakri,Service × Location,/practice/civil-law/sakri,/mr/practice/civil-law/sakri,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/shirpur,Service × Location,/practice/civil-law/shirpur,/mr/practice/civil-law/shirpur,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/shindkheda,Service × Location,/practice/civil-law/shindkheda,/mr/practice/civil-law/shindkheda,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/nashik,Service × Location,/practice/civil-law/nashik,/mr/practice/civil-law/nashik,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/malegaon,Service × Location,/practice/civil-law/malegaon,/mr/practice/civil-law/malegaon,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/sinnar,Service × Location,/practice/civil-law/sinnar,/mr/practice/civil-law/sinnar,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/niphad,Service × Location,/practice/civil-law/niphad,/mr/practice/civil-law/niphad,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/yeola,Service × Location,/practice/civil-law/yeola,/mr/practice/civil-law/yeola,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/nandgaon,Service × Location,/practice/civil-law/nandgaon,/mr/practice/civil-law/nandgaon,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/chandwad,Service × Location,/practice/civil-law/chandwad,/mr/practice/civil-law/chandwad,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/deola,Service × Location,/practice/civil-law/deola,/mr/practice/civil-law/deola,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/baglan,Service × Location,/practice/civil-law/baglan,/mr/practice/civil-law/baglan,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/kalwan,Service × Location,/practice/civil-law/kalwan,/mr/practice/civil-law/kalwan,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/dindori,Service × Location,/practice/civil-law/dindori,/mr/practice/civil-law/dindori,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/peth,Service × Location,/practice/civil-law/peth,/mr/practice/civil-law/peth,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/surgana,Service × Location,/practice/civil-law/surgana,/mr/practice/civil-law/surgana,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/igatpuri,Service × Location,/practice/civil-law/igatpuri,/mr/practice/civil-law/igatpuri,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/trimbakeshwar,Service × Location,/practice/civil-law/trimbakeshwar,/mr/practice/civil-law/trimbakeshwar,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/pune,Service × Location,/practice/civil-law/pune,/mr/practice/civil-law/pune,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/haveli,Service × Location,/practice/civil-law/haveli,/mr/practice/civil-law/haveli,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/maval,Service × Location,/practice/civil-law/maval,/mr/practice/civil-law/maval,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/mulshi,Service × Location,/practice/civil-law/mulshi,/mr/practice/civil-law/mulshi,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/shirur,Service × Location,/practice/civil-law/shirur,/mr/practice/civil-law/shirur,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/baramati,Service × Location,/practice/civil-law/baramati,/mr/practice/civil-law/baramati,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/daund,Service × Location,/practice/civil-law/daund,/mr/practice/civil-law/daund,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/indapur,Service × Location,/practice/civil-law/indapur,/mr/practice/civil-law/indapur,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/bhor,Service × Location,/practice/civil-law/bhor,/mr/practice/civil-law/bhor,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/velhe,Service × Location,/practice/civil-law/velhe,/mr/practice/civil-law/velhe,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/purandar,Service × Location,/practice/civil-law/purandar,/mr/practice/civil-law/purandar,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/khed,Service × Location,/practice/civil-law/khed,/mr/practice/civil-law/khed,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/junnar,Service × Location,/practice/civil-law/junnar,/mr/practice/civil-law/junnar,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/ambegaon,Service × Location,/practice/civil-law/ambegaon,/mr/practice/civil-law/ambegaon,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/nandurbar,Service × Location,/practice/civil-law/nandurbar,/mr/practice/civil-law/nandurbar,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/shahada,Service × Location,/practice/civil-law/shahada,/mr/practice/civil-law/shahada,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/taloda,Service × Location,/practice/civil-law/taloda,/mr/practice/civil-law/taloda,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/navapur,Service × Location,/practice/civil-law/navapur,/mr/practice/civil-law/navapur,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/akkalkuwa,Service × Location,/practice/civil-law/akkalkuwa,/mr/practice/civil-law/akkalkuwa,true,true,200,200,true,true,true,true,true,true,true
+practice/civil-law/akrani,Service × Location,/practice/civil-law/akrani,/mr/practice/civil-law/akrani,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/dhule,Service × Location,/practice/property-law/dhule,/mr/practice/property-law/dhule,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/sakri,Service × Location,/practice/property-law/sakri,/mr/practice/property-law/sakri,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/shirpur,Service × Location,/practice/property-law/shirpur,/mr/practice/property-law/shirpur,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/shindkheda,Service × Location,/practice/property-law/shindkheda,/mr/practice/property-law/shindkheda,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/nashik,Service × Location,/practice/property-law/nashik,/mr/practice/property-law/nashik,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/malegaon,Service × Location,/practice/property-law/malegaon,/mr/practice/property-law/malegaon,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/sinnar,Service × Location,/practice/property-law/sinnar,/mr/practice/property-law/sinnar,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/niphad,Service × Location,/practice/property-law/niphad,/mr/practice/property-law/niphad,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/yeola,Service × Location,/practice/property-law/yeola,/mr/practice/property-law/yeola,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/nandgaon,Service × Location,/practice/property-law/nandgaon,/mr/practice/property-law/nandgaon,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/chandwad,Service × Location,/practice/property-law/chandwad,/mr/practice/property-law/chandwad,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/deola,Service × Location,/practice/property-law/deola,/mr/practice/property-law/deola,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/baglan,Service × Location,/practice/property-law/baglan,/mr/practice/property-law/baglan,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/kalwan,Service × Location,/practice/property-law/kalwan,/mr/practice/property-law/kalwan,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/dindori,Service × Location,/practice/property-law/dindori,/mr/practice/property-law/dindori,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/peth,Service × Location,/practice/property-law/peth,/mr/practice/property-law/peth,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/surgana,Service × Location,/practice/property-law/surgana,/mr/practice/property-law/surgana,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/igatpuri,Service × Location,/practice/property-law/igatpuri,/mr/practice/property-law/igatpuri,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/trimbakeshwar,Service × Location,/practice/property-law/trimbakeshwar,/mr/practice/property-law/trimbakeshwar,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/pune,Service × Location,/practice/property-law/pune,/mr/practice/property-law/pune,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/haveli,Service × Location,/practice/property-law/haveli,/mr/practice/property-law/haveli,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/maval,Service × Location,/practice/property-law/maval,/mr/practice/property-law/maval,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/mulshi,Service × Location,/practice/property-law/mulshi,/mr/practice/property-law/mulshi,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/shirur,Service × Location,/practice/property-law/shirur,/mr/practice/property-law/shirur,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/baramati,Service × Location,/practice/property-law/baramati,/mr/practice/property-law/baramati,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/daund,Service × Location,/practice/property-law/daund,/mr/practice/property-law/daund,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/indapur,Service × Location,/practice/property-law/indapur,/mr/practice/property-law/indapur,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/bhor,Service × Location,/practice/property-law/bhor,/mr/practice/property-law/bhor,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/velhe,Service × Location,/practice/property-law/velhe,/mr/practice/property-law/velhe,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/purandar,Service × Location,/practice/property-law/purandar,/mr/practice/property-law/purandar,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/khed,Service × Location,/practice/property-law/khed,/mr/practice/property-law/khed,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/junnar,Service × Location,/practice/property-law/junnar,/mr/practice/property-law/junnar,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/ambegaon,Service × Location,/practice/property-law/ambegaon,/mr/practice/property-law/ambegaon,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/nandurbar,Service × Location,/practice/property-law/nandurbar,/mr/practice/property-law/nandurbar,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/shahada,Service × Location,/practice/property-law/shahada,/mr/practice/property-law/shahada,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/taloda,Service × Location,/practice/property-law/taloda,/mr/practice/property-law/taloda,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/navapur,Service × Location,/practice/property-law/navapur,/mr/practice/property-law/navapur,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/akkalkuwa,Service × Location,/practice/property-law/akkalkuwa,/mr/practice/property-law/akkalkuwa,true,true,200,200,true,true,true,true,true,true,true
+practice/property-law/akrani,Service × Location,/practice/property-law/akrani,/mr/practice/property-law/akrani,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/dhule,Service × Location,/practice/family-law/dhule,/mr/practice/family-law/dhule,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/sakri,Service × Location,/practice/family-law/sakri,/mr/practice/family-law/sakri,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/shirpur,Service × Location,/practice/family-law/shirpur,/mr/practice/family-law/shirpur,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/shindkheda,Service × Location,/practice/family-law/shindkheda,/mr/practice/family-law/shindkheda,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/nashik,Service × Location,/practice/family-law/nashik,/mr/practice/family-law/nashik,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/malegaon,Service × Location,/practice/family-law/malegaon,/mr/practice/family-law/malegaon,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/sinnar,Service × Location,/practice/family-law/sinnar,/mr/practice/family-law/sinnar,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/niphad,Service × Location,/practice/family-law/niphad,/mr/practice/family-law/niphad,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/yeola,Service × Location,/practice/family-law/yeola,/mr/practice/family-law/yeola,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/nandgaon,Service × Location,/practice/family-law/nandgaon,/mr/practice/family-law/nandgaon,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/chandwad,Service × Location,/practice/family-law/chandwad,/mr/practice/family-law/chandwad,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/deola,Service × Location,/practice/family-law/deola,/mr/practice/family-law/deola,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/baglan,Service × Location,/practice/family-law/baglan,/mr/practice/family-law/baglan,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/kalwan,Service × Location,/practice/family-law/kalwan,/mr/practice/family-law/kalwan,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/dindori,Service × Location,/practice/family-law/dindori,/mr/practice/family-law/dindori,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/peth,Service × Location,/practice/family-law/peth,/mr/practice/family-law/peth,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/surgana,Service × Location,/practice/family-law/surgana,/mr/practice/family-law/surgana,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/igatpuri,Service × Location,/practice/family-law/igatpuri,/mr/practice/family-law/igatpuri,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/trimbakeshwar,Service × Location,/practice/family-law/trimbakeshwar,/mr/practice/family-law/trimbakeshwar,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/pune,Service × Location,/practice/family-law/pune,/mr/practice/family-law/pune,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/haveli,Service × Location,/practice/family-law/haveli,/mr/practice/family-law/haveli,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/maval,Service × Location,/practice/family-law/maval,/mr/practice/family-law/maval,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/mulshi,Service × Location,/practice/family-law/mulshi,/mr/practice/family-law/mulshi,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/shirur,Service × Location,/practice/family-law/shirur,/mr/practice/family-law/shirur,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/baramati,Service × Location,/practice/family-law/baramati,/mr/practice/family-law/baramati,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/daund,Service × Location,/practice/family-law/daund,/mr/practice/family-law/daund,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/indapur,Service × Location,/practice/family-law/indapur,/mr/practice/family-law/indapur,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/bhor,Service × Location,/practice/family-law/bhor,/mr/practice/family-law/bhor,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/velhe,Service × Location,/practice/family-law/velhe,/mr/practice/family-law/velhe,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/purandar,Service × Location,/practice/family-law/purandar,/mr/practice/family-law/purandar,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/khed,Service × Location,/practice/family-law/khed,/mr/practice/family-law/khed,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/junnar,Service × Location,/practice/family-law/junnar,/mr/practice/family-law/junnar,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/ambegaon,Service × Location,/practice/family-law/ambegaon,/mr/practice/family-law/ambegaon,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/nandurbar,Service × Location,/practice/family-law/nandurbar,/mr/practice/family-law/nandurbar,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/shahada,Service × Location,/practice/family-law/shahada,/mr/practice/family-law/shahada,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/taloda,Service × Location,/practice/family-law/taloda,/mr/practice/family-law/taloda,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/navapur,Service × Location,/practice/family-law/navapur,/mr/practice/family-law/navapur,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/akkalkuwa,Service × Location,/practice/family-law/akkalkuwa,/mr/practice/family-law/akkalkuwa,true,true,200,200,true,true,true,true,true,true,true
+practice/family-law/akrani,Service × Location,/practice/family-law/akrani,/mr/practice/family-law/akrani,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/dhule,Service × Location,/practice/banking-finance/dhule,/mr/practice/banking-finance/dhule,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/sakri,Service × Location,/practice/banking-finance/sakri,/mr/practice/banking-finance/sakri,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/shirpur,Service × Location,/practice/banking-finance/shirpur,/mr/practice/banking-finance/shirpur,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/shindkheda,Service × Location,/practice/banking-finance/shindkheda,/mr/practice/banking-finance/shindkheda,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/nashik,Service × Location,/practice/banking-finance/nashik,/mr/practice/banking-finance/nashik,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/malegaon,Service × Location,/practice/banking-finance/malegaon,/mr/practice/banking-finance/malegaon,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/sinnar,Service × Location,/practice/banking-finance/sinnar,/mr/practice/banking-finance/sinnar,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/niphad,Service × Location,/practice/banking-finance/niphad,/mr/practice/banking-finance/niphad,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/yeola,Service × Location,/practice/banking-finance/yeola,/mr/practice/banking-finance/yeola,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/nandgaon,Service × Location,/practice/banking-finance/nandgaon,/mr/practice/banking-finance/nandgaon,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/chandwad,Service × Location,/practice/banking-finance/chandwad,/mr/practice/banking-finance/chandwad,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/deola,Service × Location,/practice/banking-finance/deola,/mr/practice/banking-finance/deola,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/baglan,Service × Location,/practice/banking-finance/baglan,/mr/practice/banking-finance/baglan,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/kalwan,Service × Location,/practice/banking-finance/kalwan,/mr/practice/banking-finance/kalwan,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/dindori,Service × Location,/practice/banking-finance/dindori,/mr/practice/banking-finance/dindori,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/peth,Service × Location,/practice/banking-finance/peth,/mr/practice/banking-finance/peth,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/surgana,Service × Location,/practice/banking-finance/surgana,/mr/practice/banking-finance/surgana,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/igatpuri,Service × Location,/practice/banking-finance/igatpuri,/mr/practice/banking-finance/igatpuri,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/trimbakeshwar,Service × Location,/practice/banking-finance/trimbakeshwar,/mr/practice/banking-finance/trimbakeshwar,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/pune,Service × Location,/practice/banking-finance/pune,/mr/practice/banking-finance/pune,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/haveli,Service × Location,/practice/banking-finance/haveli,/mr/practice/banking-finance/haveli,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/maval,Service × Location,/practice/banking-finance/maval,/mr/practice/banking-finance/maval,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/mulshi,Service × Location,/practice/banking-finance/mulshi,/mr/practice/banking-finance/mulshi,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/shirur,Service × Location,/practice/banking-finance/shirur,/mr/practice/banking-finance/shirur,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/baramati,Service × Location,/practice/banking-finance/baramati,/mr/practice/banking-finance/baramati,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/daund,Service × Location,/practice/banking-finance/daund,/mr/practice/banking-finance/daund,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/indapur,Service × Location,/practice/banking-finance/indapur,/mr/practice/banking-finance/indapur,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/bhor,Service × Location,/practice/banking-finance/bhor,/mr/practice/banking-finance/bhor,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/velhe,Service × Location,/practice/banking-finance/velhe,/mr/practice/banking-finance/velhe,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/purandar,Service × Location,/practice/banking-finance/purandar,/mr/practice/banking-finance/purandar,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/khed,Service × Location,/practice/banking-finance/khed,/mr/practice/banking-finance/khed,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/junnar,Service × Location,/practice/banking-finance/junnar,/mr/practice/banking-finance/junnar,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/ambegaon,Service × Location,/practice/banking-finance/ambegaon,/mr/practice/banking-finance/ambegaon,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/nandurbar,Service × Location,/practice/banking-finance/nandurbar,/mr/practice/banking-finance/nandurbar,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/shahada,Service × Location,/practice/banking-finance/shahada,/mr/practice/banking-finance/shahada,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/taloda,Service × Location,/practice/banking-finance/taloda,/mr/practice/banking-finance/taloda,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/navapur,Service × Location,/practice/banking-finance/navapur,/mr/practice/banking-finance/navapur,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/akkalkuwa,Service × Location,/practice/banking-finance/akkalkuwa,/mr/practice/banking-finance/akkalkuwa,true,true,200,200,true,true,true,true,true,true,true
+practice/banking-finance/akrani,Service × Location,/practice/banking-finance/akrani,/mr/practice/banking-finance/akrani,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/dhule,Service × Location,/practice/legal-drafting/dhule,/mr/practice/legal-drafting/dhule,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/sakri,Service × Location,/practice/legal-drafting/sakri,/mr/practice/legal-drafting/sakri,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/shirpur,Service × Location,/practice/legal-drafting/shirpur,/mr/practice/legal-drafting/shirpur,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/shindkheda,Service × Location,/practice/legal-drafting/shindkheda,/mr/practice/legal-drafting/shindkheda,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/nashik,Service × Location,/practice/legal-drafting/nashik,/mr/practice/legal-drafting/nashik,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/malegaon,Service × Location,/practice/legal-drafting/malegaon,/mr/practice/legal-drafting/malegaon,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/sinnar,Service × Location,/practice/legal-drafting/sinnar,/mr/practice/legal-drafting/sinnar,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/niphad,Service × Location,/practice/legal-drafting/niphad,/mr/practice/legal-drafting/niphad,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/yeola,Service × Location,/practice/legal-drafting/yeola,/mr/practice/legal-drafting/yeola,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/nandgaon,Service × Location,/practice/legal-drafting/nandgaon,/mr/practice/legal-drafting/nandgaon,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/chandwad,Service × Location,/practice/legal-drafting/chandwad,/mr/practice/legal-drafting/chandwad,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/deola,Service × Location,/practice/legal-drafting/deola,/mr/practice/legal-drafting/deola,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/baglan,Service × Location,/practice/legal-drafting/baglan,/mr/practice/legal-drafting/baglan,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/kalwan,Service × Location,/practice/legal-drafting/kalwan,/mr/practice/legal-drafting/kalwan,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/dindori,Service × Location,/practice/legal-drafting/dindori,/mr/practice/legal-drafting/dindori,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/peth,Service × Location,/practice/legal-drafting/peth,/mr/practice/legal-drafting/peth,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/surgana,Service × Location,/practice/legal-drafting/surgana,/mr/practice/legal-drafting/surgana,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/igatpuri,Service × Location,/practice/legal-drafting/igatpuri,/mr/practice/legal-drafting/igatpuri,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/trimbakeshwar,Service × Location,/practice/legal-drafting/trimbakeshwar,/mr/practice/legal-drafting/trimbakeshwar,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/pune,Service × Location,/practice/legal-drafting/pune,/mr/practice/legal-drafting/pune,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/haveli,Service × Location,/practice/legal-drafting/haveli,/mr/practice/legal-drafting/haveli,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/maval,Service × Location,/practice/legal-drafting/maval,/mr/practice/legal-drafting/maval,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/mulshi,Service × Location,/practice/legal-drafting/mulshi,/mr/practice/legal-drafting/mulshi,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/shirur,Service × Location,/practice/legal-drafting/shirur,/mr/practice/legal-drafting/shirur,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/baramati,Service × Location,/practice/legal-drafting/baramati,/mr/practice/legal-drafting/baramati,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/daund,Service × Location,/practice/legal-drafting/daund,/mr/practice/legal-drafting/daund,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/indapur,Service × Location,/practice/legal-drafting/indapur,/mr/practice/legal-drafting/indapur,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/bhor,Service × Location,/practice/legal-drafting/bhor,/mr/practice/legal-drafting/bhor,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/velhe,Service × Location,/practice/legal-drafting/velhe,/mr/practice/legal-drafting/velhe,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/purandar,Service × Location,/practice/legal-drafting/purandar,/mr/practice/legal-drafting/purandar,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/khed,Service × Location,/practice/legal-drafting/khed,/mr/practice/legal-drafting/khed,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/junnar,Service × Location,/practice/legal-drafting/junnar,/mr/practice/legal-drafting/junnar,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/ambegaon,Service × Location,/practice/legal-drafting/ambegaon,/mr/practice/legal-drafting/ambegaon,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/nandurbar,Service × Location,/practice/legal-drafting/nandurbar,/mr/practice/legal-drafting/nandurbar,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/shahada,Service × Location,/practice/legal-drafting/shahada,/mr/practice/legal-drafting/shahada,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/taloda,Service × Location,/practice/legal-drafting/taloda,/mr/practice/legal-drafting/taloda,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/navapur,Service × Location,/practice/legal-drafting/navapur,/mr/practice/legal-drafting/navapur,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/akkalkuwa,Service × Location,/practice/legal-drafting/akkalkuwa,/mr/practice/legal-drafting/akkalkuwa,true,true,200,200,true,true,true,true,true,true,true
+practice/legal-drafting/akrani,Service × Location,/practice/legal-drafting/akrani,/mr/practice/legal-drafting/akrani,true,true,200,200,true,true,true,true,true,true,true
+legal-resources,Legal Resources Hub,/legal-resources,/mr/legal-resources,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/civil-disputes,Legal Topic,/legal-resources/civil-disputes,/mr/legal-resources/civil-disputes,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/injunction,Legal Topic,/legal-resources/injunction,/mr/legal-resources/injunction,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/recovery-of-money,Legal Topic,/legal-resources/recovery-of-money,/mr/legal-resources/recovery-of-money,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/bail,Legal Topic,/legal-resources/bail,/mr/legal-resources/bail,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/anticipatory-bail,Legal Topic,/legal-resources/anticipatory-bail,/mr/legal-resources/anticipatory-bail,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/criminal-complaints,Legal Topic,/legal-resources/criminal-complaints,/mr/legal-resources/criminal-complaints,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/divorce,Legal Topic,/legal-resources/divorce,/mr/legal-resources/divorce,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/maintenance,Legal Topic,/legal-resources/maintenance,/mr/legal-resources/maintenance,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/child-custody,Legal Topic,/legal-resources/child-custody,/mr/legal-resources/child-custody,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/property-disputes,Legal Topic,/legal-resources/property-disputes,/mr/legal-resources/property-disputes,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/property-document-review,Legal Topic,/legal-resources/property-document-review,/mr/legal-resources/property-document-review,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/sale-deed,Legal Topic,/legal-resources/sale-deed,/mr/legal-resources/sale-deed,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/legal-notice,Legal Topic,/legal-resources/legal-notice,/mr/legal-resources/legal-notice,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/agreements,Legal Topic,/legal-resources/agreements,/mr/legal-resources/agreements,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/affidavits,Legal Topic,/legal-resources/affidavits,/mr/legal-resources/affidavits,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/loan-documentation,Legal Topic,/legal-resources/loan-documentation,/mr/legal-resources/loan-documentation,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/banking-disputes,Legal Topic,/legal-resources/banking-disputes,/mr/legal-resources/banking-disputes,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/recovery-matters,Legal Topic,/legal-resources/recovery-matters,/mr/legal-resources/recovery-matters,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/writ-petitions,Legal Topic,/legal-resources/writ-petitions,/mr/legal-resources/writ-petitions,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/high-court-appeals-and-bail,Legal Topic,/legal-resources/high-court-appeals-and-bail,/mr/legal-resources/high-court-appeals-and-bail,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/legal-opinion-and-case-assessment,Legal Topic,/legal-resources/legal-opinion-and-case-assessment,/mr/legal-resources/legal-opinion-and-case-assessment,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/limitation-and-jurisdiction-assessment,Legal Topic,/legal-resources/limitation-and-jurisdiction-assessment,/mr/legal-resources/limitation-and-jurisdiction-assessment,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/property-mutation-and-land-records,Legal Topic,/legal-resources/property-mutation-and-land-records,/mr/legal-resources/property-mutation-and-land-records,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/specific-performance,Legal Topic,/legal-resources/specific-performance,/mr/legal-resources/specific-performance,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/discharge-and-trial-process,Legal Topic,/legal-resources/discharge-and-trial-process,/mr/legal-resources/discharge-and-trial-process,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/domestic-violence-protection,Legal Topic,/legal-resources/domestic-violence-protection,/mr/legal-resources/domestic-violence-protection,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/property-disputes/pune,Topic × Location,/legal-resources/property-disputes/pune,/mr/legal-resources/property-disputes/pune,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/sale-deed/haveli,Topic × Location,/legal-resources/sale-deed/haveli,/mr/legal-resources/sale-deed/haveli,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/civil-disputes/pune,Topic × Location,/legal-resources/civil-disputes/pune,/mr/legal-resources/civil-disputes/pune,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/agreements/pune,Topic × Location,/legal-resources/agreements/pune,/mr/legal-resources/agreements/pune,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/divorce/pune,Topic × Location,/legal-resources/divorce/pune,/mr/legal-resources/divorce/pune,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/recovery-matters/baramati,Topic × Location,/legal-resources/recovery-matters/baramati,/mr/legal-resources/recovery-matters/baramati,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/property-disputes/nashik,Topic × Location,/legal-resources/property-disputes/nashik,/mr/legal-resources/property-disputes/nashik,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/maintenance/nashik,Topic × Location,/legal-resources/maintenance/nashik,/mr/legal-resources/maintenance/nashik,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/bail/nashik,Topic × Location,/legal-resources/bail/nashik,/mr/legal-resources/bail/nashik,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/property-document-review/sinnar,Topic × Location,/legal-resources/property-document-review/sinnar,/mr/legal-resources/property-document-review/sinnar,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/legal-notice/malegaon,Topic × Location,/legal-resources/legal-notice/malegaon,/mr/legal-resources/legal-notice/malegaon,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/loan-documentation/niphad,Topic × Location,/legal-resources/loan-documentation/niphad,/mr/legal-resources/loan-documentation/niphad,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/property-disputes/dhule,Topic × Location,/legal-resources/property-disputes/dhule,/mr/legal-resources/property-disputes/dhule,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/property-document-review/sakri,Topic × Location,/legal-resources/property-document-review/sakri,/mr/legal-resources/property-document-review/sakri,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/anticipatory-bail/dhule,Topic × Location,/legal-resources/anticipatory-bail/dhule,/mr/legal-resources/anticipatory-bail/dhule,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/child-custody/shirpur,Topic × Location,/legal-resources/child-custody/shirpur,/mr/legal-resources/child-custody/shirpur,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/criminal-complaints/nandurbar,Topic × Location,/legal-resources/criminal-complaints/nandurbar,/mr/legal-resources/criminal-complaints/nandurbar,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/injunction/shahada,Topic × Location,/legal-resources/injunction/shahada,/mr/legal-resources/injunction/shahada,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/property-mutation-and-land-records/dhule,Topic × Location,/legal-resources/property-mutation-and-land-records/dhule,/mr/legal-resources/property-mutation-and-land-records/dhule,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/banking-disputes/dhule,Topic × Location,/legal-resources/banking-disputes/dhule,/mr/legal-resources/banking-disputes/dhule,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/divorce/dhule,Topic × Location,/legal-resources/divorce/dhule,/mr/legal-resources/divorce/dhule,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/bail/nandurbar,Topic × Location,/legal-resources/bail/nandurbar,/mr/legal-resources/bail/nandurbar,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/property-mutation-and-land-records/nashik,Topic × Location,/legal-resources/property-mutation-and-land-records/nashik,/mr/legal-resources/property-mutation-and-land-records/nashik,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/banking-disputes/nashik,Topic × Location,/legal-resources/banking-disputes/nashik,/mr/legal-resources/banking-disputes/nashik,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/anticipatory-bail/nashik,Topic × Location,/legal-resources/anticipatory-bail/nashik,/mr/legal-resources/anticipatory-bail/nashik,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/specific-performance/nashik,Topic × Location,/legal-resources/specific-performance/nashik,/mr/legal-resources/specific-performance/nashik,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/domestic-violence-protection/nashik,Topic × Location,/legal-resources/domestic-violence-protection/nashik,/mr/legal-resources/domestic-violence-protection/nashik,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/property-mutation-and-land-records/pune,Topic × Location,/legal-resources/property-mutation-and-land-records/pune,/mr/legal-resources/property-mutation-and-land-records/pune,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/banking-disputes/pune,Topic × Location,/legal-resources/banking-disputes/pune,/mr/legal-resources/banking-disputes/pune,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/anticipatory-bail/pune,Topic × Location,/legal-resources/anticipatory-bail/pune,/mr/legal-resources/anticipatory-bail/pune,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/specific-performance/pune,Topic × Location,/legal-resources/specific-performance/pune,/mr/legal-resources/specific-performance/pune,true,true,200,200,true,true,true,true,true,true,true
+legal-resources/domestic-violence-protection/pune,Topic × Location,/legal-resources/domestic-violence-protection/pune,/mr/legal-resources/domestic-violence-protection/pune,true,true,200,200,true,true,true,true,true,true,true

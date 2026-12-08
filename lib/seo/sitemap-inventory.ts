@@ -27,13 +27,20 @@ import {
 } from '@/lib/practice-directory';
 import { getIndexableServiceLocationMatrixEntries } from '@/lib/service-location-matrix';
 import { getCachedCanonicalSeoPageRecords } from '@/lib/seo/coverage-expansion';
-import { evaluateResearchClustersForExpansion } from '@/lib/seo/research-import';
+import {
+  evaluateResearchClustersForExpansion,
+  reconcileWorkbookLocations,
+} from '@/lib/seo/research-import';
 import { PHASE9_2_BILINGUAL_DRAFTS } from '@/lib/seo/phase9-2-bilingual-expansion';
 import {
   STAGE11_DRAFT_TOPICS,
   STAGE11_INPLACE_EXPANSIONS,
   type Stage11BilingualDraftTopic,
 } from '@/lib/seo/stage11-expansion';
+import {
+  discoverAppRouterStructure,
+  reconcileAppRoutesWithSitemap,
+} from '@/lib/seo/app-route-discovery';
 
 export interface ApprovableSitemapDraftTopic {
   slug: string;
@@ -119,7 +126,7 @@ export function getAuthoritativePublishedSitemapRecords(
     records.push({ ...rec, subpath: cleanSubpath });
   };
 
-  // 1. Core Static Pages
+  // 1. Core Static Pages (STATIC_PAGE_PATHS + any discovered static app/[locale]/**/page.tsx)
   for (const rawPath of STATIC_PAGE_PATHS) {
     const subpath = rawPath.replace(/^\//, '');
     pushUnique({
@@ -131,6 +138,25 @@ export function getAuthoritativePublishedSitemapRecords(
       routeSource: 'STATIC_PAGE_PATHS (lib/constants.ts)',
       changeFrequency: subpath === '' ? 'weekly' : 'monthly',
       priority: subpath === '' ? 1.0 : subpath === 'declaration' ? 0.5 : 0.8,
+      lastModifiedIso: VERIFIED_CONTENT_TIMESTAMPS.CORE_AND_PRACTICE_CONTENT,
+      approvedForIndexing: true,
+      editorialStatus: 'published',
+    });
+  }
+
+  for (const discoveredSubpath of discoverAppRouterStructure().staticLocaleSubpaths) {
+    if (discoveredSubpath === 'areas' || discoveredSubpath === 'legal-resources') {
+      continue;
+    }
+    pushUnique({
+      subpath: discoveredSubpath,
+      pageType: discoveredSubpath === 'declaration' ? 'Legal / Utility' : 'Core Page',
+      practiceArea: null,
+      district: null,
+      locationSlug: null,
+      routeSource: `app/[locale]/${discoveredSubpath ? `${discoveredSubpath}/` : ''}page.tsx`,
+      changeFrequency: discoveredSubpath === '' ? 'weekly' : 'monthly',
+      priority: discoveredSubpath === '' ? 1.0 : discoveredSubpath === 'declaration' ? 0.5 : 0.8,
       lastModifiedIso: VERIFIED_CONTENT_TIMESTAMPS.CORE_AND_PRACTICE_CONTENT,
       approvedForIndexing: true,
       editorialStatus: 'published',
@@ -689,31 +715,50 @@ export function buildCompleteUrlReconciliationInventory(params?: {
     }
   }
 
-  // 9. Unapproved Workbook Sub-Locations (Dondaicha, Manmad, Pimpri-Chinchwad)
-  for (const sub of [
-    { slug: '/areas-served/dhule/dondaicha', parent: '/areas-served/dhule/shindkheda', status: 'NEEDS_CONTENT_REVIEW' as const, reason: 'Workbook Taluka mismatch + outside 39-location registry' },
-    { slug: '/areas-served/nashik/manmad', parent: '/areas-served/nashik/nandgaon', status: 'NEEDS_CONTENT_REVIEW' as const, reason: 'Unapproved railway town covered via Nandgaon Taluka' },
-    { slug: '/areas-served/pune/pimpri-chinchwad', parent: '/areas-served/pune/haveli', status: 'DRAFT_OR_UNAPPROVED' as const, reason: 'Prospective PCMC candidate pending Owner & Adv. Yugandhara Gadage verification' },
-  ]) {
+  // 9. Unapproved Workbook Sub-Locations (derived dynamically across all 18 held locations)
+  const seenUnapprovedSubSlugs = new Set<string>();
+  for (const row of reconcileWorkbookLocations()) {
+    if (row.reconciliationStatus !== 'sub_taluka_or_urban_area_unapproved') continue;
+    const distSlug = row.district.trim().toLowerCase();
+    const citySlug = row.cityOrArea
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    const enSub = `/areas-served/${distSlug}/${citySlug}`;
+    if (seenUnapprovedSubSlugs.has(enSub)) continue;
+    seenUnapprovedSubSlugs.add(enSub);
+
+    const parentFallback =
+      citySlug === 'dondaicha'
+        ? '/areas-served/dhule/shindkheda'
+        : (row.matchedCanonicalUrlEn ?? `/areas-served/${distSlug}`);
+    const status =
+      citySlug === 'pimpri-chinchwad' ? ('DRAFT_OR_UNAPPROVED' as const) : ('NEEDS_CONTENT_REVIEW' as const);
+    const reason =
+      citySlug === 'pimpri-chinchwad'
+        ? 'Prospective PCMC candidate pending Owner & Adv. Yugandhara Gadage verification'
+        : row.notes;
+
     for (const locale of LOCALES) {
-      const rp = locale === 'en' ? sub.slug : `/mr${sub.slug}`;
+      const rp = locale === 'en' ? enSub : `/mr${enSub}`;
       allRoutes.push({
         routePath: rp,
-        absoluteCanonicalUrl: canonical(sub.parent, baseUrl),
+        absoluteCanonicalUrl: canonical(parentFallback, baseUrl),
         locale,
         pageType: 'Unapproved Workbook Location Candidate',
         practiceArea: 'N/A',
-        districtOrLocation: sub.slug.split('/').pop() ?? '',
+        districtOrLocation: citySlug,
         routeSource: 'data/search-research-import.json Locations/Page Combos',
         expectedHttpStatus: 404,
-        canonicalTarget: canonical(sub.parent, baseUrl),
+        canonicalTarget: canonical(parentFallback, baseUrl),
         robotsIndexability: '404_not_found',
         sitemapEligible: false,
         inCurrentSitemap: false,
         publicationApprovalStatus: 'UNAPPROVED',
         internalLinkDiscoverable: false,
-        exclusionReason: sub.reason,
-        classification: sub.status,
+        exclusionReason: reason,
+        classification: status,
       });
     }
   }
@@ -759,21 +804,56 @@ export function buildCompleteUrlReconciliationInventory(params?: {
     });
   }
 
-  // 11. Admin (11), API (31), Error/Catch-All (3), and Protocol/LLM Assets (4)
-  const adminRoutes = [
-    '/admin/login',
-    '/admin/seo',
-    '/admin/seo/authority',
-    '/admin/seo/geo',
-    '/admin/seo/impact',
-    '/admin/seo/local',
-    '/admin/seo/operations',
-    '/admin/seo/opportunities',
-    '/admin/seo/pages',
-    '/admin/seo/queries',
-    '/admin/seo/technical',
-  ];
-  for (const ar of adminRoutes) {
+  // 11. Independent App Router Discovery & System Routes (Admin, API, Error/Catch-All, Protocol Assets)
+  const appRecon = reconcileAppRoutesWithSitemap(sitemapList);
+  const existingRouteSet = new Set(allRoutes.map((r) => r.routePath));
+
+  for (const missingRoute of appRecon.eligibleMissingFromSitemap) {
+    if (existingRouteSet.has(missingRoute)) continue;
+    const isMr = missingRoute === '/mr' || missingRoute.startsWith('/mr/');
+    allRoutes.push({
+      routePath: missingRoute,
+      absoluteCanonicalUrl: canonical(missingRoute, baseUrl),
+      locale: isMr ? 'mr' : 'en',
+      pageType: 'Discovered App Router Page',
+      practiceArea: 'N/A',
+      districtOrLocation: 'Maharashtra',
+      routeSource: 'discoverAppRouterStructure (app/[locale])',
+      expectedHttpStatus: 200,
+      canonicalTarget: canonical(missingRoute, baseUrl),
+      robotsIndexability: 'index, follow',
+      sitemapEligible: true,
+      inCurrentSitemap: false,
+      publicationApprovalStatus: 'APPROVED_AND_PUBLISHED',
+      internalLinkDiscoverable: true,
+      exclusionReason: 'Eligible App Router route omitted from current sitemap output',
+      classification: 'ELIGIBLE_BUT_MISSING_FROM_SITEMAP',
+    });
+    existingRouteSet.add(missingRoute);
+  }
+
+  for (const unhandledTpl of appRecon.unhandledDynamicTemplates) {
+    allRoutes.push({
+      routePath: unhandledTpl,
+      absoluteCanonicalUrl: 'NONE',
+      locale: 'all',
+      pageType: 'Unhandled Dynamic Route Template',
+      practiceArea: 'N/A',
+      districtOrLocation: 'N/A',
+      routeSource: `app${unhandledTpl}/page.tsx`,
+      expectedHttpStatus: 200,
+      canonicalTarget: 'NONE',
+      robotsIndexability: 'noindex, nofollow',
+      sitemapEligible: true,
+      inCurrentSitemap: false,
+      publicationApprovalStatus: 'UNREGISTERED_DYNAMIC_TEMPLATE',
+      internalLinkDiscoverable: false,
+      exclusionReason: `Dynamic route template ${unhandledTpl} is not wired into app-route-discovery / sitemap reconciliation`,
+      classification: 'ELIGIBLE_BUT_MISSING_FROM_SITEMAP',
+    });
+  }
+
+  for (const ar of appRecon.structure.adminRoutes) {
     allRoutes.push({
       routePath: ar,
       absoluteCanonicalUrl: canonical(ar, baseUrl),
@@ -794,46 +874,7 @@ export function buildCompleteUrlReconciliationInventory(params?: {
     });
   }
 
-  const apiRoutes = [
-    '/api/contact',
-    '/api/health',
-    '/api/ready',
-    '/api/seo/authority/actions',
-    '/api/seo/authority/entity',
-    '/api/seo/authority/mentions',
-    '/api/seo/authority/nap',
-    '/api/seo/cannibalization',
-    '/api/seo/content-gaps',
-    '/api/seo/cron/[job]',
-    '/api/seo/expansion',
-    '/api/seo/geo-observations',
-    '/api/seo/growth/competitors',
-    '/api/seo/growth/diffs',
-    '/api/seo/growth/impact',
-    '/api/seo/growth/links',
-    '/api/seo/growth/opportunities',
-    '/api/seo/growth/sources',
-    '/api/seo/local',
-    '/api/seo/monitoring',
-    '/api/seo/overview',
-    '/api/seo/pages',
-    '/api/seo/pages/[id]',
-    '/api/seo/providers',
-    '/api/seo/providers/bing/connect',
-    '/api/seo/providers/bing/disconnect',
-    '/api/seo/providers/gsc/callback',
-    '/api/seo/providers/gsc/connect',
-    '/api/seo/providers/gsc/disconnect',
-    '/api/seo/providers/gsc/properties',
-    '/api/seo/queries',
-    '/api/seo/recommendations',
-    '/api/seo/recommendations/generate',
-    '/api/seo/reports/export',
-    '/api/seo/technical',
-    '/api/seo/workers',
-    '/api/seo/workers/[runId]/cancel',
-  ];
-  for (const apiPath of apiRoutes) {
+  for (const apiPath of appRecon.structure.apiRoutes) {
     allRoutes.push({
       routePath: apiPath,
       absoluteCanonicalUrl: canonical(apiPath, baseUrl),
@@ -854,22 +895,24 @@ export function buildCompleteUrlReconciliationInventory(params?: {
     });
   }
 
-  for (const sys of [
-    { path: '/sitemap.xml', src: 'app/sitemap.ts', type: 'XML Sitemap Endpoint' },
-    { path: '/robots.txt', src: 'app/robots.ts', type: 'Robots Directive Endpoint' },
-    { path: '/llms.txt', src: 'public/llms.txt', type: 'AI Discovery Manifest' },
-    { path: '/llms-full.txt', src: 'public/llms-full.txt', type: 'Extended AI Discovery Manifest' },
-  ]) {
+  const protocolMeta: Record<string, { src: string; type: string }> = {
+    '/sitemap.xml': { src: 'app/sitemap.ts', type: 'XML Sitemap Endpoint' },
+    '/robots.txt': { src: 'app/robots.ts', type: 'Robots Directive Endpoint' },
+    '/llms.txt': { src: 'public/llms.txt', type: 'AI Discovery Manifest' },
+    '/llms-full.txt': { src: 'public/llms-full.txt', type: 'Extended AI Discovery Manifest' },
+  };
+  for (const sysPath of appRecon.structure.protocolAssets) {
+    const meta = protocolMeta[sysPath] ?? { src: sysPath, type: 'Protocol Asset' };
     allRoutes.push({
-      routePath: sys.path,
-      absoluteCanonicalUrl: canonical(sys.path, baseUrl),
+      routePath: sysPath,
+      absoluteCanonicalUrl: canonical(sysPath, baseUrl),
       locale: 'system',
-      pageType: sys.type,
+      pageType: meta.type,
       practiceArea: 'N/A',
       districtOrLocation: 'N/A',
-      routeSource: sys.src,
+      routeSource: meta.src,
       expectedHttpStatus: 200,
-      canonicalTarget: canonical(sys.path, baseUrl),
+      canonicalTarget: canonical(sysPath, baseUrl),
       robotsIndexability: 'machine_asset',
       sitemapEligible: false,
       inCurrentSitemap: false,
@@ -880,15 +923,16 @@ export function buildCompleteUrlReconciliationInventory(params?: {
     });
   }
 
-  for (const catchAll of ['/[locale]/[...rest]', '/_not-found', '/_global-error']) {
+  for (const catchAll of appRecon.structure.systemErrorRoutes) {
+    const cleanRoute = catchAll.startsWith('/[locale]/') ? catchAll : catchAll;
     allRoutes.push({
-      routePath: catchAll,
+      routePath: cleanRoute,
       absoluteCanonicalUrl: 'NONE',
       locale: 'system',
       pageType: 'Catch-All / System Error Route',
       practiceArea: 'N/A',
       districtOrLocation: 'N/A',
-      routeSource: `app${catchAll}`,
+      routeSource: `app${cleanRoute}`,
       expectedHttpStatus: 404,
       canonicalTarget: 'NONE',
       robotsIndexability: '404_not_found',
@@ -944,7 +988,7 @@ export function buildCompleteUrlReconciliationInventory(params?: {
     }
   }
   duplicateUrls.push({
-    urlOrKey: '/en/* (371 duplicate English prefix paths)',
+    urlOrKey: `/en/* (${publishedRecords.length} duplicate English prefix paths)`,
     duplicateType: 'CANONICAL_LOCALE_ALIAS_308',
     source: 'proxy.ts + generateStaticParams',
     resolution: 'Cleanly consolidated via 308 permanent redirect to unprefixed root EN canonicals',

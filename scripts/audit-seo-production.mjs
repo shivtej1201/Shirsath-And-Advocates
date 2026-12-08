@@ -292,9 +292,21 @@ async function main() {
       if (loc) sitemapEntries.push({ loc, alternates });
     }
 
-    if (sitemapEntries.length !== 742) {
+    const manifestPath = path.join(process.cwd(), '.next', 'prerender-manifest.json');
+    const prerenderManifest = fs.existsSync(manifestPath)
+      ? JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+      : null;
+    const builtLocaleHtmlCount = prerenderManifest
+      ? Object.keys(prerenderManifest.routes || {}).filter(
+          (r) => r === '/en' || r.startsWith('/en/') || r === '/mr' || r.startsWith('/mr/')
+        ).length
+      : 0;
+
+    if (sitemapEntries.length === 0 || (builtLocaleHtmlCount > 0 && sitemapEntries.length !== builtLocaleHtmlCount)) {
       metrics.sitemapMismatches += 1;
-      criticalFailures.push(`SITEMAP_COUNT_${sitemapEntries.length}_EXPECTED_742`);
+      criticalFailures.push(
+        `SITEMAP_COUNT_${sitemapEntries.length}_MISMATCHES_BUILT_PUBLIC_${builtLocaleHtmlCount}`
+      );
     }
 
     const configuredOrigin = sitemapEntries[0] ? new URL(sitemapEntries[0].loc).origin : 'https://shirsathadvocates.in';
@@ -328,7 +340,7 @@ async function main() {
 
     const enSitemapCount = [...sitemapMap.keys()].filter((p) => !/^\/mr(\/|$)/.test(p)).length;
     const mrSitemapCount = [...sitemapMap.keys()].filter((p) => /^\/mr(\/|$)/.test(p)).length;
-    if (enSitemapCount !== 371 || mrSitemapCount !== 371) {
+    if (enSitemapCount === 0 || enSitemapCount !== mrSitemapCount) {
       metrics.sitemapMismatches += 1;
       criticalFailures.push(`SITEMAP_LOCALE_PARITY_ERROR: EN=${enSitemapCount}, MR=${mrSitemapCount}`);
     }

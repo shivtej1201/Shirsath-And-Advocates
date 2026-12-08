@@ -1,44 +1,206 @@
 import { describe, expect, it } from 'vitest';
 import sitemap from '@/app/sitemap';
-import { getSiteUrl } from '@/lib/constants';
-import { getWithheldTopicCandidates } from '@/lib/legal-topics';
-import { STAGE11_DRAFT_TOPICS } from '@/lib/seo/stage11-expansion';
+import matrix from '@/content/approval-matrix.json';
+import { generateStaticParams as generateAdvocateParams } from '@/app/[locale]/advocates/[slug]/page';
+import { generateStaticParams as generateDistrictParams } from '@/app/[locale]/areas-served/[district]/page';
+import { generateStaticParams as generateLocationParams } from '@/app/[locale]/areas-served/[district]/[location]/page';
+import { generateStaticParams as generateTopicParams } from '@/app/[locale]/legal-resources/[topic]/page';
+import { generateStaticParams as generateTopicLocationParams } from '@/app/[locale]/legal-resources/[topic]/[location]/page';
+import { generateStaticParams as generatePracticeParams } from '@/app/[locale]/practice/[slug]/page';
+import { generateStaticParams as generateServiceLocationParams } from '@/app/[locale]/practice/[slug]/[location]/page';
+import { generateStaticParams as generatePracticeDistrictParams } from '@/app/[locale]/[seoSlug]/page';
+import { LOCALES, PRACTICE_SLUGS, getSiteUrl, type Locale } from '@/lib/constants';
 import {
+  getAllLegalTopics,
+  getAllTopicLocationEntries,
+  getWithheldTopicCandidates,
+} from '@/lib/legal-topics';
+import { getAllDistricts, getAllServiceLocations } from '@/lib/location-directory';
+import { getPracticeLocationEntry } from '@/lib/practice-directory';
+import { getAllServiceLocationMatrixEntries } from '@/lib/service-location-matrix';
+import { PHASE9_2_BILINGUAL_DRAFTS } from '@/lib/seo/phase9-2-bilingual-expansion';
+import {
+  reconcileAppRoutesWithSitemap,
+} from '@/lib/seo/app-route-discovery';
+import {
+  SITEMAP_PROTOCOL_URL_LIMIT,
   buildAuthoritativeSitemapEntries,
   buildCompleteUrlReconciliationInventory,
   getAuthoritativePublishedSitemapRecords,
 } from '@/lib/seo/sitemap-inventory';
+import { STAGE11_DRAFT_TOPICS } from '@/lib/seo/stage11-expansion';
+import { localizedPath } from '@/lib/utils';
 
-describe('Phase 9.1 Sitemap Completeness, Determinism & Regression Guard', () => {
-  it('includes 100% of eligible published EN/MR pages with zero missing, duplicate, or invalid URLs', () => {
+describe('Phase 13 Dynamic Sitemap Completeness, App Router Parity & Regression Guard', () => {
+  it('derives expected eligible routes dynamically from App Router pages, generateStaticParams, and approved registries with 0 missing URLs', () => {
     const entries = sitemap();
     const urls = entries.map((e) => e.url);
-    const paths = urls.map((u) => new URL(u).pathname);
+    const sitemapPathSet = new Set(urls.map((u) => new URL(u).pathname));
 
-    // 5. No duplicate URLs
+    // 4. No duplicate URLs & within sitemap protocol limits
     expect(new Set(urls).size).toBe(urls.length);
+    expect(urls.length).toBeGreaterThan(0);
+    expect(urls.length).toBeLessThanOrEqual(SITEMAP_PROTOCOL_URL_LIMIT);
 
+    // 1. Independent App Router discovery + every generateStaticParams() route matches sitemap 1:1
+    const appRecon = reconcileAppRoutesWithSitemap(entries);
+    expect(appRecon.unhandledDynamicTemplates).toEqual([]);
+    expect(appRecon.eligibleMissingFromSitemap).toEqual([]);
+    expect(appRecon.sitemapPathsWithoutEligibleRoute).toEqual([]);
+    expect(sitemapPathSet.size).toBe(appRecon.eligiblePathsSet.size);
+
+    const dynamicGeneratedPaths = new Set<string>();
+    for (const subpath of appRecon.structure.staticLocaleSubpaths) {
+      for (const locale of LOCALES) {
+        dynamicGeneratedPaths.add(localizedPath(locale, subpath));
+      }
+    }
+    for (const p of generateAdvocateParams()) {
+      dynamicGeneratedPaths.add(localizedPath(p.locale as Locale, `advocates/${p.slug}`));
+    }
+    for (const p of generatePracticeParams()) {
+      dynamicGeneratedPaths.add(localizedPath(p.locale as Locale, `practice/${p.slug}`));
+    }
+
+    const districtIndexable = new Map(getAllDistricts('en').map((d) => [d.slug, d.isIndexable]));
+    for (const p of generateDistrictParams()) {
+      if (districtIndexable.get(p.district)) {
+        dynamicGeneratedPaths.add(localizedPath(p.locale as Locale, `areas-served/${p.district}`));
+      }
+    }
+
+    const locIndexable = new Map(
+      getAllServiceLocations().map((l) => [`${l.districtId}:${l.slug}`, l.isIndexable && l.verified && l.approvedForPublication && l.approvedForIndexing])
+    );
+    for (const p of generateLocationParams()) {
+      if (locIndexable.get(`${p.district}:${p.location}`)) {
+        dynamicGeneratedPaths.add(
+          localizedPath(p.locale as Locale, `areas-served/${p.district}/${p.location}`)
+        );
+      }
+    }
+
+    const slIndexable = new Set(
+      getAllServiceLocationMatrixEntries('en')
+        .filter((e) => !e.excluded && e.isIndexable && e.indexationState === 'INDEXABLE')
+        .map((e) => `${e.serviceSlug}:${e.locationSlug}`)
+    );
+    for (const p of generateServiceLocationParams()) {
+      if (slIndexable.has(`${p.slug}:${p.location}`)) {
+        dynamicGeneratedPaths.add(localizedPath(p.locale as Locale, `practice/${p.slug}/${p.location}`));
+      }
+    }
+
+    const topicIndexable = new Set(
+      getAllLegalTopics('en')
+        .filter((t) => t.isIndexable)
+        .map((t) => t.slug)
+    );
+    for (const p of generateTopicParams()) {
+      if (topicIndexable.has(p.topic)) {
+        dynamicGeneratedPaths.add(localizedPath(p.locale as Locale, `legal-resources/${p.topic}`));
+      }
+    }
+
+    const tlIndexable = new Set(
+      getAllTopicLocationEntries('en')
+        .filter((tl) => tl.isIndexable)
+        .map((tl) => `${tl.topicSlug}:${tl.locationSlug}`)
+    );
+    for (const p of generateTopicLocationParams()) {
+      if (tlIndexable.has(`${p.topic}:${p.location}`)) {
+        dynamicGeneratedPaths.add(
+          localizedPath(p.locale as Locale, `legal-resources/${p.topic}/${p.location}`)
+        );
+      }
+    }
+
+    for (const p of generatePracticeDistrictParams()) {
+      const pd = getPracticeLocationEntry('en', p.seoSlug);
+      if (pd?.isIndexable) {
+        dynamicGeneratedPaths.add(localizedPath(p.locale as Locale, p.seoSlug));
+      }
+    }
+
+    expect(Array.from(dynamicGeneratedPaths).sort()).toEqual(Array.from(sitemapPathSet).sort());
+
+    // Independent approval-matrix check (every approved advocate, district, location, matrix practice, practice-district)
+    const approvedAdvocates = matrix.advocates.filter((a) => a.approved && a.editorialStatus === 'published' && a.slug);
+    const approvedDistricts = matrix.districts.filter((d) => d.approved && d.editorialStatus === 'published');
+    const approvedLocations = matrix.locationCoverageApprovals.filter(
+      (l) => l.verified && l.approvedForPublication && l.approvedForIndexing
+    );
+    const approvedMatrixServices = matrix.serviceLocationGovernance.serviceApprovals.filter(
+      (s) => s.verified && s.approvedForPublication && s.approvedForIndexing && s.editorialStatus === 'published'
+    );
+    const approvedPracticeDistrict = matrix.practiceLocationPages.filter(
+      (p) => p.approved && p.editorialStatus === 'published'
+    );
+
+    for (const locale of LOCALES) {
+      for (const adv of approvedAdvocates) {
+        expect(sitemapPathSet.has(localizedPath(locale, `advocates/${adv.slug}`))).toBe(true);
+      }
+      for (const pSlug of PRACTICE_SLUGS) {
+        expect(sitemapPathSet.has(localizedPath(locale, `practice/${pSlug}`))).toBe(true);
+      }
+      for (const dist of approvedDistricts) {
+        expect(sitemapPathSet.has(localizedPath(locale, `areas-served/${dist.slug}`))).toBe(true);
+      }
+      for (const loc of approvedLocations) {
+        expect(sitemapPathSet.has(localizedPath(locale, `areas-served/${loc.district}/${loc.location}`))).toBe(true);
+        for (const svc of approvedMatrixServices) {
+          expect(sitemapPathSet.has(localizedPath(locale, `practice/${svc.service}/${loc.location}`))).toBe(true);
+        }
+      }
+      for (const pd of approvedPracticeDistrict) {
+        expect(sitemapPathSet.has(localizedPath(locale, pd.slug))).toBe(true);
+      }
+    }
+  });
+
+  it('excludes all admin, API, error, redirect, draft, unapproved sub-location, and withheld routes', () => {
+    const entries = sitemap();
     const recon = buildCompleteUrlReconciliationInventory({ currentSitemapEntries: entries });
+    const appRecon = reconcileAppRoutesWithSitemap(entries);
+    const paths = new Set(entries.map((e) => new URL(e.url).pathname));
 
-    // 1. Every eligible published page is in sitemap (fails immediately if any eligible URL is omitted)
     expect(recon.missingFromSitemap).toEqual([]);
     expect(recon.summary.totalMissingFromSitemap).toBe(0);
     expect(recon.summary.totalPublicEligibleUrls).toBe(entries.length);
     expect(recon.summary.totalEnEligible).toBe(recon.summary.totalMrEligible);
 
-    // 2 & 6. Every URL in sitemap corresponds strictly to an eligible HTTP 200 route (no excluded/redirect/404)
-    const eligiblePathSet = new Set(recon.eligibleUrls.map((r) => r.routePath));
-    for (const p of paths) {
-      expect(eligiblePathSet.has(p)).toBe(true);
-    }
+    // Every excluded route (admin, api, redirects, drafts, unapproved locations, withheld topics, error handlers) is absent
     for (const excl of recon.excludedUrls) {
-      expect(new Set(paths).has(excl.routePath)).toBe(false);
+      expect(paths.has(excl.routePath)).toBe(false);
     }
-
-    // Withheld topics must never appear
+    for (const adminPath of appRecon.structure.adminRoutes) {
+      expect(paths.has(adminPath)).toBe(false);
+    }
+    for (const apiPath of appRecon.structure.apiRoutes) {
+      expect(paths.has(apiPath)).toBe(false);
+    }
     for (const withheld of getWithheldTopicCandidates()) {
-      expect(paths).not.toContain(`/legal-resources/${withheld.slug}`);
-      expect(paths).not.toContain(`/mr/legal-resources/${withheld.slug}`);
+      expect(paths.has(`/legal-resources/${withheld.slug}`)).toBe(false);
+      expect(paths.has(`/mr/legal-resources/${withheld.slug}`)).toBe(false);
+    }
+    for (const draft of [...STAGE11_DRAFT_TOPICS, ...PHASE9_2_BILINGUAL_DRAFTS]) {
+      expect(draft.indexable).toBe(false);
+      expect(draft.inSitemap).toBe(false);
+      expect(paths.has(draft.en.urlPath)).toBe(false);
+      expect(paths.has(draft.mr.urlPath)).toBe(false);
+    }
+    for (const legacyRedirect of [
+      '/en',
+      '/en/about',
+      '/advocate',
+      '/mr/advocate',
+      '/advocates/chandan-shirsath',
+      '/areas-served',
+      '/mr/areas-served',
+      '/areas-served/pune/pune-city',
+    ]) {
+      expect(paths.has(legacyRedirect)).toBe(false);
     }
   });
 
@@ -47,39 +209,32 @@ describe('Phase 9.1 Sitemap Completeness, Determinism & Regression Guard', () =>
     const run1 = sitemap();
     const run2 = sitemap();
 
-    // Deterministic timestamps (never fabricated runtime new Date())
     expect(run1.map((e) => String(e.lastModified))).toEqual(run2.map((e) => String(e.lastModified)));
 
     const recon = buildCompleteUrlReconciliationInventory({ currentSitemapEntries: run1, baseUrl });
     expect(recon.eligibleUrls.every((r) => r.internalLinkDiscoverable)).toBe(true);
     expect(recon.localeCoverage.every((lc) => lc.pairedCorrectly)).toBe(true);
 
+    const sitemapUrlSet = new Set(run1.map((e) => e.url));
     for (const entry of run1) {
       const parsed = new URL(entry.url);
       if (parsed.pathname !== '/') {
         expect(parsed.pathname.endsWith('/')).toBe(false);
       }
+      expect(parsed.pathname.startsWith('/en')).toBe(false);
       expect(entry.url).not.toContain('vercel.app');
+
       const langs = entry.alternates?.languages as Record<string, string>;
       expect(langs['en-IN']).toBeTruthy();
       expect(langs['mr-IN']).toBeTruthy();
       expect(langs['x-default']).toBe(langs['en-IN']);
+      expect(sitemapUrlSet.has(langs['en-IN'])).toBe(true);
+      expect(sitemapUrlSet.has(langs['mr-IN'])).toBe(true);
     }
   });
 
-  it('keeps unapproved drafts excluded until authorized and automatically includes newly approved published pages', () => {
+  it('dynamically admits newly approved bilingual topics into sitemap without hardcoded baseline assumptions', () => {
     const baseEntries = sitemap();
-    const baseUrls = new Set(baseEntries.map((e) => new URL(e.url).pathname));
-
-    // Drafts strictly remain excluded
-    for (const draft of STAGE11_DRAFT_TOPICS) {
-      expect(draft.indexable).toBe(false);
-      expect(draft.inSitemap).toBe(false);
-      expect(baseUrls.has(draft.en.urlPath)).toBe(false);
-      expect(baseUrls.has(draft.mr.urlPath)).toBe(false);
-    }
-
-    // Approved & published topic automatically enters sitemap cleanly (EN + MR)
     const approvedClone = {
       ...STAGE11_DRAFT_TOPICS[0],
       publicationState: 'PUBLISHED',

@@ -198,4 +198,66 @@ test.describe('Master Task & US-12 Full Indexation & Advocate Mapping Verificati
     const notFoundRes = await page.goto('/areas-served/pune/nonexistent-city');
     expect(notFoundRes?.status()).toBe(404);
   });
+
+  test('Phase 13: live /sitemap.xml returns HTTP 200 XML covering all eligible EN/MR categories cleanly', async ({
+    request,
+    isMobile,
+  }) => {
+    test.skip(isMobile, 'Desktop live /sitemap.xml E2E protocol verification');
+
+    const res = await request.get('/sitemap.xml');
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type'] ?? '').toMatch(/xml/);
+
+    const xml = await res.text();
+    expect(xml).toContain('<urlset');
+    const locs = Array.from(xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)).map((m) =>
+      new URL(m[1].trim()).pathname
+    );
+    expect(locs.length).toBeGreaterThan(0);
+    expect(new Set(locs).size).toBe(locs.length);
+
+    const enLocs = locs.filter((p) => p !== '/mr' && !p.startsWith('/mr/'));
+    const mrLocs = locs.filter((p) => p === '/mr' || p.startsWith('/mr/'));
+    expect(enLocs.length).toBe(mrLocs.length);
+
+    const locSet = new Set(locs);
+    for (const p of [
+      '/',
+      '/mr',
+      '/areas',
+      '/mr/areas',
+      '/legal-resources',
+      '/mr/legal-resources',
+      '/practice/property-law',
+      '/mr/practice/property-law',
+      '/criminal-lawyers-in-dhule',
+      '/mr/criminal-lawyers-in-dhule',
+      '/practice/civil-law/pune',
+      '/mr/practice/civil-law/pune',
+      '/legal-resources/property-disputes',
+      '/mr/legal-resources/property-disputes',
+    ]) {
+      expect(locSet.has(p)).toBe(true);
+    }
+
+    for (const excluded of [
+      '/admin/login',
+      '/admin/seo',
+      '/api/health',
+      '/en',
+      '/en/about',
+      '/advocate',
+      '/legal-resources/wills-succession-and-legal-heir-procedure-maharashtra',
+      '/legal-resources/marriage-registration-and-conjugal-rights',
+      '/areas-served/pune/pimpri-chinchwad',
+    ]) {
+      expect(locSet.has(excluded)).toBe(false);
+    }
+
+    const robotsRes = await request.get('/robots.txt');
+    expect(robotsRes.status()).toBe(200);
+    const robotsTxt = await robotsRes.text();
+    expect(robotsTxt).toMatch(/Sitemap:\s*https?:\/\/[^\s]+\/sitemap\.xml/i);
+  });
 });
