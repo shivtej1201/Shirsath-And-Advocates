@@ -110,6 +110,10 @@ export default async function AdminSeoDraftsPage() {
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
           {PHASE9_2_BILINGUAL_DRAFTS.map((draft) => {
             const audit = draftAudits.find((a) => a.draftId === draft.draftId)!;
+            const itemPendingCount = findingRegister.filter(
+              (f) => f.targetId === draft.draftId && f.finalRemediationStatus !== 'REMEDIATION_APPLIED'
+            ).length;
+            const parity = semanticParity.find((p) => p.targetId === draft.draftId);
             return (
               <article
                 key={draft.draftId}
@@ -152,6 +156,18 @@ export default async function AdminSeoDraftsPage() {
                       <ShieldCheck aria-hidden="true" className="h-3 w-3" />
                       Rule 36 {audit.compliancePassed ? 'Clean' : 'Flagged'}
                     </span>
+                    <span className="rounded border border-amber-700/25 bg-amber-50 px-2 py-0.5 font-semibold text-amber-900">
+                      {itemPendingCount} Finding(s) Pending
+                    </span>
+                    <span
+                      className={`rounded border px-2 py-0.5 font-semibold ${
+                        parity?.overallSemanticParityPassed
+                          ? 'border-emerald-700/20 bg-emerald-50 text-emerald-900'
+                          : 'border-rose-700/25 bg-rose-50 text-rose-900'
+                      }`}
+                    >
+                      Parity {parity?.overallSemanticParityPassed ? 'PASS' : 'BLOCKED'}
+                    </span>
                   </div>
                 </div>
 
@@ -183,6 +199,10 @@ export default async function AdminSeoDraftsPage() {
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           {PHASE9_2_EXPAND_BLUEPRINTS.map((bp) => {
             const audit = blueprintAudits.find((a) => a.expansionId === bp.expansionId)!;
+            const bpPendingCount = findingRegister.filter(
+              (f) => f.targetId === bp.expansionId && f.finalRemediationStatus !== 'REMEDIATION_APPLIED'
+            ).length;
+            const parity = semanticParity.find((p) => p.targetId === bp.expansionId);
             return (
               <article
                 key={bp.expansionId}
@@ -215,6 +235,18 @@ export default async function AdminSeoDraftsPage() {
                     </span>
                     <span className="rounded border border-[#171717]/12 bg-white px-2 py-0.5">
                       {bp.enDocumentsChecklist.length} Docs · {bp.enPreparationSteps.length} Steps
+                    </span>
+                    <span className="rounded border border-amber-700/25 bg-amber-50 px-2 py-0.5 font-semibold text-amber-900">
+                      {bpPendingCount} Finding(s) Pending
+                    </span>
+                    <span
+                      className={`rounded border px-2 py-0.5 font-semibold ${
+                        parity?.overallSemanticParityPassed
+                          ? 'border-emerald-700/20 bg-emerald-50 text-emerald-900'
+                          : 'border-rose-700/25 bg-rose-50 text-rose-900'
+                      }`}
+                    >
+                      Parity {parity?.overallSemanticParityPassed ? 'PASS' : 'BLOCKED'}
                     </span>
                   </div>
                 </div>

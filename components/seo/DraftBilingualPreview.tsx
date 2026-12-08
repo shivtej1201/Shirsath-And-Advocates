@@ -3,6 +3,10 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, ShieldAlert } from 'lucide-react';
+import {
+  LegalFindingAdjudicationPanel,
+  type LegalFindingAdjudicationPanelProps,
+} from '@/components/admin/LegalFindingAdjudicationPanel';
 import type {
   Phase92DistrictForumEntry,
   Phase92DraftFaqItem,
@@ -352,8 +356,14 @@ function LocalizedContentArticle({
   );
 }
 
-export function DraftBilingualPreview({ item }: { item: Phase92RenderableDraftItem }) {
-  const [mode, setMode] = useState<PreviewMode>('en');
+export function DraftBilingualPreview({
+  item,
+  adjudicationProps,
+}: {
+  item: Phase92RenderableDraftItem;
+  adjudicationProps?: LegalFindingAdjudicationPanelProps;
+}) {
+  const [mode, setMode] = useState<PreviewMode>('side_by_side');
   const [showJsonLd, setShowJsonLd] = useState(false);
 
   const enContent =
@@ -452,7 +462,7 @@ export function DraftBilingualPreview({ item }: { item: Phase92RenderableDraftIt
                 type="button"
                 aria-pressed={active}
                 onClick={() => setMode(key)}
-                className={`rounded-md border px-3 py-1.5 text-xs font-medium transition ${
+                className={`min-h-[44px] rounded-md border px-3 py-2 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] ${
                   active
                     ? 'border-[#171717] bg-[#171717] text-white'
                     : 'border-[#171717]/20 bg-[#FAF7F2] text-[#171717] hover:bg-[#F2EADF]'
@@ -504,6 +514,8 @@ export function DraftBilingualPreview({ item }: { item: Phase92RenderableDraftIt
           <LocalizedContentArticle content={mrContent} districtMatrix={districtMatrix} />
         ) : null}
       </div>
+
+      {adjudicationProps ? <LegalFindingAdjudicationPanel {...adjudicationProps} /> : null}
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="rounded-lg border border-[#171717]/12 bg-white p-5">

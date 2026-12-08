@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { resolveRequestId } from '@/lib/observability/request-id';
+import { checkRateLimit } from '@/lib/rate-limit';
 import { authenticateSeoAdmin, buildSeoApiResponse } from '@/lib/seo-intelligence/auth';
 import { recordSeoAuditLog } from '@/lib/seo-intelligence/db';
 import {
@@ -50,6 +51,36 @@ const PatchAdjudicationSchema = z.discriminatedUnion('action', [
     })
     .strict(),
 ]);
+
+const MAX_ADJUDICATION_BODY_BYTES = 32 * 1024;
+
+function mapRpcErrorToHttp(
+  errorMessage: string
+): { status: number; errorCode: string; message: string } | null {
+  const known: Array<[string, number]> = [
+    ['VALIDATION_ERROR:', 400],
+    ['APPROVED_WORDING_REQUIRED:', 400],
+    ['EXPLICIT_CONFIRMATION_REQUIRED:', 400],
+    ['INSUFFICIENT_ROLE:', 403],
+    ['OWNER_ROLE_REQUIRED:', 403],
+    ['CONCURRENT_MODIFICATION:', 409],
+    ['REPLAYED_REQUEST:', 409],
+    ['STALE_CONTENT_REVISION:', 409],
+    ['SELF_APPROVAL_FORBIDDEN:', 409],
+    ['ADVOCATE_APPROVAL_REQUIRED:', 409],
+    ['UNRESOLVED_LEGAL_FINDINGS:', 409],
+  ];
+  for (const [prefix, status] of known) {
+    if (errorMessage.includes(prefix)) {
+      return {
+        status,
+        errorCode: prefix.slice(0, -1),
+        message: 'Adjudication transaction rejected by server-side integrity rules.',
+      };
+    }
+  }
+  return null;
+}
 
 function methodNotAllowedResponse(request: Request) {
   return buildSeoApiResponse(
@@ -168,7 +199,7 @@ export async function GET(request: Request) {
       persistenceMode: isSupabaseConfigured() ? 'postgresql_or_pending_migration' : 'static_read_only',
       findingsCount: findings.length,
       unresolvedFindingsCount: findings.filter(
-        (f) => f.finalRemediationStatus !== 'REMEDIATION_APPLIED' && f.finalRemediationStatus !== 'OWNER_APPROVED_READY_FOR_REMEDIATION'
+        (f) => f.finalRemediationStatus !== 'REMEDIATION_APPLIED'
       ).length,
       findings,
       workflows,
@@ -188,9 +219,62 @@ export async function PATCH(request: Request) {
     return auth.response;
   }
 
+  const contentType = request.headers.get('content-type')?.toLowerCase() ?? '';
+  if (!contentType.includes('application/json')) {
+    return buildSeoApiResponse(
+      {
+        ok: false,
+        errorCode: 'UNSUPPORTED_MEDIA_TYPE',
+        message: 'Content-Type must be application/json.',
+      },
+      auth.requestId,
+      415
+    );
+  }
+
+  const rateLimit = checkRateLimit(`seo-adjudication:${auth.user.id}`, {
+    windowMs: 60_000,
+    maxRequests: 60,
+  });
+  if (!rateLimit.allowed) {
+    return buildSeoApiResponse(
+      {
+        ok: false,
+        errorCode: 'RATE_LIMITED',
+        message: 'Too many adjudication requests. Please retry shortly.',
+      },
+      auth.requestId,
+      429,
+      { 'Retry-After': String(rateLimit.retryAfterSeconds) }
+    );
+  }
+
+  let rawText = '';
+  try {
+    rawText = await request.text();
+  } catch {
+    return buildSeoApiResponse(
+      { ok: false, errorCode: 'VALIDATION_ERROR', message: 'Unable to read request body.' },
+      auth.requestId,
+      400
+    );
+  }
+
+  if (Buffer.byteLength(rawText, 'utf8') > MAX_ADJUDICATION_BODY_BYTES) {
+    return buildSeoApiResponse(
+      {
+        ok: false,
+        errorCode: 'PAYLOAD_TOO_LARGE',
+        message: 'Adjudication payload exceeds maximum 32 KB limit.',
+      },
+      auth.requestId,
+      413
+    );
+  }
+
   let body: unknown;
   try {
-    body = await request.json();
+    body = JSON.parse(rawText);
   } catch {
     return buildSeoApiResponse(
       { ok: false, errorCode: 'VALIDATION_ERROR', message: 'Invalid JSON request payload.' },
@@ -305,8 +389,81 @@ export async function PATCH(request: Request) {
       );
     }
 
+    const rpcClient = service as unknown as {
+      rpc?: (
+        fn: string,
+        args: Record<string, unknown>
+      ) => Promise<{ data: Array<Record<string, unknown>> | null; error: { message?: string } | null }>;
+    };
+
+    if (typeof rpcClient.rpc === 'function') {
+      const rpcRes = await rpcClient.rpc('rpc_adjudicate_legal_finding', {
+        p_finding_id: seed.findingId,
+        p_target_id: seed.targetId,
+        p_category: seed.category,
+        p_severity: seed.severity,
+        p_affected_sections_en: seed.affectedSectionsEn,
+        p_affected_sections_mr: seed.affectedSectionsMr,
+        p_statutory_source: seed.statutorySource,
+        p_source_verification_status: seed.sourceVerificationStatus,
+        p_existing_wording: seed.existingWording,
+        p_proposed_wording: seed.proposedWording,
+        p_reviewed_content_hash: adjudicationInput.reviewedContentHash,
+        p_current_content_hash: currentContentHash,
+        p_expected_version: adjudicationInput.expectedAdjudicationVersion,
+        p_review_lane: adjudicationInput.reviewLane,
+        p_decision: adjudicationInput.decision,
+        p_actor_user_id: auth.user.id,
+        p_approved_wording_en: adjudicationInput.approvedWordingEn ?? null,
+        p_approved_wording_mr: adjudicationInput.approvedWordingMr ?? null,
+        p_decision_reason: adjudicationInput.decisionReason,
+        p_request_id: auth.requestId,
+      });
+
+      if (rpcRes.error) {
+        const mapped = mapRpcErrorToHttp(rpcRes.error.message ?? '');
+        if (mapped) {
+          return buildSeoApiResponse(
+            { ok: false, errorCode: mapped.errorCode, message: mapped.message },
+            auth.requestId,
+            mapped.status
+          );
+        }
+        return buildSeoApiResponse(
+          {
+            ok: false,
+            errorCode: 'REQUEST_FAILED',
+            message: 'Transactional finding adjudication rolled back without partial changes.',
+          },
+          auth.requestId,
+          500
+        );
+      }
+
+      const row = rpcRes.data?.[0];
+      return buildSeoApiResponse(
+        {
+          ok: true,
+          transactionMode: 'postgresql_rpc_atomic',
+          finding: row
+            ? {
+                ...adjudication.record,
+                adjudicationVersion: Number(row.adjudication_version ?? adjudication.record.adjudicationVersion),
+                advocateDecision: (row.advocate_decision as LegalFindingAdjudicationRecord['advocateDecision']) ?? adjudication.record.advocateDecision,
+                ownerDecision: (row.owner_decision as LegalFindingAdjudicationRecord['ownerDecision']) ?? adjudication.record.ownerDecision,
+                finalRemediationStatus:
+                  (row.final_remediation_status as LegalFindingAdjudicationRecord['finalRemediationStatus']) ??
+                  adjudication.record.finalRemediationStatus,
+              }
+            : adjudication.record,
+          publicSitemapUrlsLocked: 742,
+        },
+        auth.requestId
+      );
+    }
+
     if (!workflowRow) {
-      await service.from('seo_bilingual_draft_workflows').upsert(
+      const wfSeedRes = await service.from('seo_bilingual_draft_workflows').upsert(
         {
           target_id: seed.targetId,
           target_kind: seed.targetId.startsWith('P9_2-DRAFT-') ? 'draft_topic' : 'expand_blueprint',
@@ -317,9 +474,20 @@ export async function PATCH(request: Request) {
         },
         { onConflict: 'target_id', ignoreDuplicates: true }
       );
+      if (wfSeedRes?.error) {
+        return buildSeoApiResponse(
+          {
+            ok: false,
+            errorCode: 'REQUEST_FAILED',
+            message: 'Failed initializing workflow parent record; no adjudication recorded.',
+          },
+          auth.requestId,
+          500
+        );
+      }
     }
 
-    await service.from('seo_legal_finding_adjudications').upsert(
+    const findingUpsertRes = await service.from('seo_legal_finding_adjudications').upsert(
       {
         finding_id: adjudication.record.findingId,
         target_id: adjudication.record.targetId,
@@ -350,8 +518,19 @@ export async function PATCH(request: Request) {
       },
       { onConflict: 'finding_id' }
     );
+    if (findingUpsertRes?.error) {
+      return buildSeoApiResponse(
+        {
+          ok: false,
+          errorCode: 'REQUEST_FAILED',
+          message: 'Failed persisting finding adjudication; no history committed.',
+        },
+        auth.requestId,
+        500
+      );
+    }
 
-    await service.from('seo_legal_finding_adjudication_history').insert({
+    const historyInsertRes = await service.from('seo_legal_finding_adjudication_history').insert({
       finding_id: adjudication.record.findingId,
       target_id: adjudication.record.targetId,
       actor_user_id: auth.user.id,
@@ -367,6 +546,43 @@ export async function PATCH(request: Request) {
       request_id: adjudication.historyEntry.requestId,
       decided_at: adjudication.historyEntry.decidedAt,
     });
+    if (historyInsertRes?.error) {
+      if (existingRow) {
+        await service
+          .from('seo_legal_finding_adjudications')
+          .upsert(existingRow, { onConflict: 'finding_id' });
+      } else {
+        await service.from('seo_legal_finding_adjudications').upsert(
+          {
+            finding_id: seed.findingId,
+            target_id: seed.targetId,
+            category: seed.category,
+            severity: seed.severity,
+            affected_sections_en: seed.affectedSectionsEn,
+            affected_sections_mr: seed.affectedSectionsMr,
+            statutory_source: seed.statutorySource,
+            source_verification_status: seed.sourceVerificationStatus,
+            existing_wording: seed.existingWording,
+            proposed_wording: seed.proposedWording,
+            content_hash_reviewed: currentContentHash,
+            adjudication_version: 1,
+            advocate_decision: 'PENDING',
+            owner_decision: 'PENDING',
+            final_remediation_status: 'OPEN_FOR_ADVOCATE_REVIEW',
+          },
+          { onConflict: 'finding_id' }
+        );
+      }
+      return buildSeoApiResponse(
+        {
+          ok: false,
+          errorCode: 'REQUEST_FAILED',
+          message: 'Adjudication history insert failed; reverted finding state cleanly.',
+        },
+        auth.requestId,
+        500
+      );
+    }
 
     await recordSeoAuditLog({
       actorUserId: auth.user.id,
@@ -497,7 +713,66 @@ export async function PATCH(request: Request) {
     );
   }
 
-  await service.from('seo_bilingual_draft_workflows').upsert(
+  const wfRpcClient = service as unknown as {
+    rpc?: (
+      fn: string,
+      args: Record<string, unknown>
+    ) => Promise<{ data: Array<Record<string, unknown>> | null; error: { message?: string } | null }>;
+  };
+
+  if (typeof wfRpcClient.rpc === 'function') {
+    const rpcRes = await wfRpcClient.rpc('rpc_transition_bilingual_draft_workflow', {
+      p_target_id: targetId,
+      p_target_state: transition.state.currentState,
+      p_version_reviewed: transition.state.versionReviewed,
+      p_reviewed_content_hash: transitionInput.reviewedContentHash,
+      p_current_content_hash: currentContentHash,
+      p_expected_version: transitionInput.expectedWorkflowVersion,
+      p_actor_user_id: auth.user.id,
+      p_comments: transitionInput.comments,
+      p_changes_requested: transition.entry.changesRequested,
+      p_next_advocate_approval: transition.state.advocateApproval,
+      p_next_owner_approval: transition.state.ownerApproval,
+      p_next_changes_log: transition.state.changesRequestedLog,
+      p_next_revision_history: transition.state.revisionHistory,
+      p_next_processed_request_ids: transition.state.processedRequestIds,
+      p_is_public_indexable: transition.state.isPublicIndexable,
+      p_in_sitemap: transition.state.inSitemap,
+      p_request_id: auth.requestId,
+    });
+
+    if (rpcRes.error) {
+      const mapped = mapRpcErrorToHttp(rpcRes.error.message ?? '');
+      if (mapped) {
+        return buildSeoApiResponse(
+          { ok: false, errorCode: mapped.errorCode, message: mapped.message },
+          auth.requestId,
+          mapped.status
+        );
+      }
+      return buildSeoApiResponse(
+        {
+          ok: false,
+          errorCode: 'REQUEST_FAILED',
+          message: 'Transactional workflow transition rolled back without partial changes.',
+        },
+        auth.requestId,
+        500
+      );
+    }
+
+    return buildSeoApiResponse(
+      {
+        ok: true,
+        transactionMode: 'postgresql_rpc_atomic',
+        workflow: transition.state,
+        publicSitemapUrlsLocked: 742,
+      },
+      auth.requestId
+    );
+  }
+
+  const wfUpsertRes = await service.from('seo_bilingual_draft_workflows').upsert(
     {
       target_id: targetId,
       target_kind: targetId.startsWith('P9_2-DRAFT-') ? 'draft_topic' : 'expand_blueprint',
@@ -517,6 +792,17 @@ export async function PATCH(request: Request) {
     },
     { onConflict: 'target_id' }
   );
+  if (wfUpsertRes?.error) {
+    return buildSeoApiResponse(
+      {
+        ok: false,
+        errorCode: 'REQUEST_FAILED',
+        message: 'Failed persisting workflow transition.',
+      },
+      auth.requestId,
+      500
+    );
+  }
 
   await recordSeoAuditLog({
     actorUserId: auth.user.id,

@@ -129,22 +129,33 @@ export function verifyCronSecret(request: Request, configuredSecret = process.en
 
 export function verifyAdminOrigin(request: Request): boolean {
   const originHeader = request.headers.get('origin')?.trim();
-  if (!originHeader) {
-    return true;
+  const refererHeader = request.headers.get('referer')?.trim();
+  const allowedOrigins = new Set<string>([getSiteUrl()]);
+  const hostHeader = request.headers.get('host')?.trim();
+  if (hostHeader) {
+    allowedOrigins.add(`http://${hostHeader}`);
+    allowedOrigins.add(`https://${hostHeader}`);
   }
 
-  try {
-    const origin = new URL(originHeader);
-    const allowedOrigins = new Set<string>([getSiteUrl()]);
-    const hostHeader = request.headers.get('host')?.trim();
-    if (hostHeader) {
-      allowedOrigins.add(`http://${hostHeader}`);
-      allowedOrigins.add(`https://${hostHeader}`);
+  if (originHeader) {
+    try {
+      const origin = new URL(originHeader);
+      return allowedOrigins.has(origin.origin);
+    } catch {
+      return false;
     }
-    return allowedOrigins.has(origin.origin);
-  } catch {
-    return false;
   }
+
+  if (refererHeader) {
+    try {
+      const refererOrigin = new URL(refererHeader).origin;
+      return allowedOrigins.has(refererOrigin);
+    } catch {
+      return false;
+    }
+  }
+
+  return true;
 }
 
 export function buildSeoApiResponse(
@@ -225,7 +236,13 @@ export async function authenticateSeoAdmin(params?: {
       error: authError,
     } = await supabaseAuth.auth.getUser();
 
-    if (authError || !authUser || !authUser.email) {
+    if (
+      authError ||
+      !authUser ||
+      !authUser.email ||
+      (authUser as { is_anonymous?: boolean }).is_anonymous === true ||
+      ('email_confirmed_at' in authUser && authUser.email_confirmed_at === null)
+    ) {
       return {
         ok: false,
         response: buildSeoApiResponse(
@@ -262,6 +279,24 @@ export async function authenticateSeoAdmin(params?: {
     }
 
     const matched = rows?.[0] ?? null;
+    if (
+      matched &&
+      ((matched.auth_user_id && matched.auth_user_id !== authUser.id) ||
+        matched.email.trim().toLowerCase() !== normalizedEmail)
+    ) {
+      return {
+        ok: false,
+        response: buildSeoApiResponse(
+          {
+            ok: false,
+            errorCode: 'FORBIDDEN',
+            message: 'Authenticated identity does not match allowlisted reviewer record.',
+          },
+          requestId,
+          403
+        ),
+      };
+    }
     const resolution = resolveAuthorizedAdminRecord({
       record: matched,
       requiredPermission: params?.requiredPermission,
