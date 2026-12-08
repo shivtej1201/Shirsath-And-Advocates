@@ -157,5 +157,12 @@ describe('US-05 deterministic performance & bundle regression guards', () => {
       'utf8'
     );
     expect(footerSource).toContain('loading="eager"');
+
+    const homePageSource = fs.readFileSync(
+      path.join(ROOT, 'app', '[locale]', 'page.tsx'),
+      'utf8'
+    );
+    expect(homePageSource).toContain("preload('/images/hero-emblem-bg.webp'");
+    expect(homePageSource).toContain("fetchPriority: 'high'");
   });
 });

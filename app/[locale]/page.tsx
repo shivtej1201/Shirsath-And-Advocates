@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { preload } from 'react-dom';
 import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -46,6 +47,13 @@ export default async function HomePage({
   const content = getContent(locale);
   const publishedMembers = getPublishedTeamMembers(locale);
   const allAdvocatesHref = localizedPath(locale, 'advocates');
+
+  // Hint browser HTML parser cleanly for the homepage CSS background LCP emblem
+  preload('/images/hero-emblem-bg.webp', {
+    as: 'image',
+    fetchPriority: 'high',
+    type: 'image/webp',
+  });
 
   return (
     <>
