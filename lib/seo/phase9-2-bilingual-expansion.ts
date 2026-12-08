@@ -8,6 +8,8 @@ import type { SeoAdminUser, SeoRolePermissions } from '@/lib/seo-intelligence/ty
 import { compareCandidateAgainst742Pages, getCachedCanonicalSeoPageRecords } from '@/lib/seo/coverage-expansion';
 import {
   applyMultiStageApprovalStep,
+  computeBilingualContentRevisionHash,
+  type LegalFindingAdjudicationRecord,
   type MultiStageApprovalStage,
   type MultiStageDecision,
   type MultiStageWorkflowState,
@@ -2016,7 +2018,7 @@ export function auditPhase92ExpandBlueprints(): Phase92ExpandBlueprintAuditResul
       ...bp.enDocumentsChecklist,
       bp.enCourtHierarchyNote,
       ...bp.enFaqs.map((f) => `${f.question} ${f.answer}`),
-    ].join(' ');
+    ].join('\n');
     const mrText = [
       bp.mrSectionTitle,
       bp.mrSummary,
@@ -2026,7 +2028,7 @@ export function auditPhase92ExpandBlueprints(): Phase92ExpandBlueprintAuditResul
       ...bp.mrDocumentsChecklist,
       bp.mrCourtHierarchyNote,
       ...bp.mrFaqs.map((f) => `${f.question} ${f.answer}`),
-    ].join(' ');
+    ].join('\n');
 
     const compEn = screenRecommendationCompliance(enText);
     const compMr = screenRecommendationCompliance(mrText);
@@ -2117,6 +2119,598 @@ export function getPhase92RenderableDraftItem(id: string): Phase92RenderableDraf
   }
 
   return undefined;
+}
+
+export interface Phase17LegalFindingSeed {
+  findingId: string;
+  targetId: string;
+  category: string;
+  severity: string;
+  affectedSectionsEn: string;
+  affectedSectionsMr: string;
+  existingWording: string;
+  proposedWording: string;
+  statutorySource: string;
+  sourceVerificationStatus: string;
+}
+
+export const PHASE17_LEGAL_FINDING_SEEDS: readonly Phase17LegalFindingSeed[] = [
+  {
+    findingId: 'P16-LEG-001',
+    targetId: 'P9_2-DRAFT-WILLS-SUCCESSION',
+    category: 'Statutory Update (Sec. 213 Repeal)',
+    severity: 'P1 - High',
+    affectedSectionsEn: 'WILLS_EN_FRAMEWORK, WILLS_EN_FAQS[3]',
+    affectedSectionsMr: 'WILLS_MR_FRAMEWORK, WILLS_MR_FAQS[3]',
+    existingWording:
+      'Indian Succession Act, 1925 — Section 63 governs valid execution and attestation of unprivileged Wills by two independent witnesses, while Sections 276–383 regulate Probate, Letters of Administration, and Section 372 Succession Certificates for movable debts and securities.',
+    proposedWording:
+      'Clarify alongside Ss. 276–383 & 372 that following the December 2025 omission of Section 213 (Repealing and Amending Act, 2025), Probate is no longer statutorily compulsory even for former Presidency towns, while banks/institutions may still request Sec. 372 Succession Certificates or court validation.',
+    statutorySource: 'Indian Succession Act, 1925 (Ss. 63, 276–383, 372); Repealing and Amending Act, 2025',
+    sourceVerificationStatus: 'VERIFIED_NEEDS_ADVOCATE_UPDATE',
+  },
+  {
+    findingId: 'P16-LEG-002',
+    targetId: 'P9_2-DRAFT-WILLS-SUCCESSION',
+    category: 'Statutory Scope Clarification',
+    severity: 'P2 - Medium',
+    affectedSectionsEn: 'WILLS_EN_FRAMEWORK[2], WILLS_EN_LIMITS',
+    affectedSectionsMr: 'WILLS_MR_FRAMEWORK[2], WILLS_MR_LIMITS',
+    existingWording:
+      'Bombay Regulation VIII of 1827 — Prescribes formal Court recognition of legal heirship across Maharashtra when general proof of heirship for property administration or statutory utility transfer is sought before a competent Civil Judge.',
+    proposedWording:
+      'Clarify in WILLS_EN_LIMITS & WILLS_MR_LIMITS that a Heirship Certificate under Bombay Regulation VIII of 1827 provides formal representative recognition rather than final adjudication of ownership title, and note Sec. 388(2) appellate routing.',
+    statutorySource: 'Bombay Regulation VIII of 1827; Indian Succession Act, 1925 Sec. 388(2)',
+    sourceVerificationStatus: 'VERIFIED_NEEDS_CLARIFICATION',
+  },
+  {
+    findingId: 'P16-LEG-003',
+    targetId: 'P9_2-DRAFT-MARRIAGE-CONJUGAL-RIGHTS',
+    category: 'Statutory & Parity Error (Witnesses)',
+    severity: 'P0 - Legal Accuracy',
+    affectedSectionsEn: 'MARRIAGE_EN_DOCS[2]',
+    affectedSectionsMr: 'MARRIAGE_MR_DOCS[2]',
+    existingWording:
+      'EN: "Signed witness declarations along with government photo ID of three statutory witnesses (two for Hindu Marriage Act local registration)." | MR: "साक्षीदारांचे प्रतिज्ञापत्र व छायाचित्र ओळखपत्रे (विशेष विवाहात तीन, स्थानिक नोंदणीसाठी लागू नियमनुसार साक्षीदार)."',
+    proposedWording:
+      'Align both EN and MR checklists under Section 6 of the Maharashtra Regulation of Marriage Bureaus and Registration of Marriages Act, 1998 & Special Marriage Act Ss. 11/16 to uniformly require three (3) statutory witnesses.',
+    statutorySource:
+      'Maharashtra Regulation of Marriage Bureaus and Registration of Marriages Act, 1998 Sec. 6; Special Marriage Act, 1954 Ss. 11, 16',
+    sourceVerificationStatus: 'INCORRECT_ASSERTION_AND_PARITY_MISMATCH',
+  },
+  {
+    findingId: 'P16-LEG-004',
+    targetId: 'P9_2-DRAFT-MARRIAGE-CONJUGAL-RIGHTS',
+    category: 'Ambiguous Limitation & Personal Law Scope',
+    severity: 'P2 - Medium',
+    affectedSectionsEn: 'MARRIAGE_EN_LIMITS[0]',
+    affectedSectionsMr: 'MARRIAGE_MR_LIMITS[0]',
+    existingWording:
+      'Remarrying during the subsistence of a prior undissolved marriage or pending statutory appeal window under Section 15 of the Hindu Marriage Act carries void status under Section 11 and penal exposure under Bharatiya Nyaya Sanhita (BNS) Section 82.',
+    proposedWording:
+      'Specify that applicable appeal limitation depends on forum (30 days under Family Courts Act Sec. 19 vs 90 days under HMA Sec. 28) and distinguish personal-law status provisions (HMA/SMA) from pan-religious penal liability under BNS Sec. 82.',
+    statutorySource: 'Hindu Marriage Act, 1955 Ss. 11, 15, 28; Family Courts Act, 1984 Sec. 19; BNS 2023 Sec. 82',
+    sourceVerificationStatus: 'VERIFIED_NEEDS_CLARIFICATION',
+  },
+  {
+    findingId: 'P16-LEG-005',
+    targetId: 'P9_2-EXP-ANCESTRAL-PARTITION',
+    category: 'Statutory Cut-Off Precision',
+    severity: 'P2 - Medium',
+    affectedSectionsEn: 'enDetailedParagraphs[0]',
+    affectedSectionsMr: 'mrDetailedParagraphs[0]',
+    existingWording:
+      'daughters in a Hindu Mitakshara coparcenary hold equal coparcenary rights and liabilities by birth unless disposition or registered partition occurred before the statutory cut-off.',
+    proposedWording:
+      'Replace generic `"statutory cut-off"` in both EN & MR with explicit `"20 December 2004"` registered partition / court-decree cut-off under the proviso to Section 6(1) & Explanation to Section 6(5) (*Vineeta Sharma v. Rakesh Sharma*, 2020).',
+    statutorySource: 'Hindu Succession Act, 1956 Sec. 6(1), 6(5) (as amended 2005); (2020) 9 SCC 1',
+    sourceVerificationStatus: 'VERIFIED_NEEDS_PRECISION',
+  },
+  {
+    findingId: 'P16-LEG-006',
+    targetId: 'P9_2-EXP-7-12-FERFAR',
+    category: 'Revenue Appeal Limitation Nuance',
+    severity: 'P1 - High',
+    affectedSectionsEn: 'enDetailedParagraphs[1], enPreparationSteps[2], enFaqs[1]',
+    affectedSectionsMr: 'mrDetailedParagraphs[1], mrPreparationSteps[2], mrFaqs[1]',
+    existingWording:
+      'Under Section 250 / Section 247 of the Maharashtra Land Revenue Code, a first RTS appeal before the Sub-Divisional Officer generally carries a 60-day limitation period from the date of order or notice communication, subject to condonation grounds under Section 251.',
+    proposedWording:
+      'Clarify across EN & MR that MLRC Sec. 250 computes `60` days (orders inferior to Collector/SLR) vs `90` days (other orders) from the date decision/order is **received** by the appellant, excluding certified-copy processing time.',
+    statutorySource: 'Maharashtra Land Revenue Code, 1966 Ss. 247, 250, 251',
+    sourceVerificationStatus: 'AMBIGUOUS_LIMITATION_WORDING',
+  },
+  {
+    findingId: 'P16-LEG-007',
+    targetId: 'P9_2-EXP-7-12-FERFAR',
+    category: 'Revenue Administrative Circular Nuance',
+    severity: 'P2 - Medium',
+    affectedSectionsEn: 'enDetailedParagraphs[1], enPreparationSteps[2]',
+    affectedSectionsMr: 'mrDetailedParagraphs[1], mrPreparationSteps[2]',
+    existingWording:
+      'or seek appropriate correction under Section 155 for clerical errors.',
+    proposedWording:
+      'Add a concise caveat noting that Maharashtra administrative circulars require senior revenue authority approval before altering long-standing entries (>5 years) under Section 155.',
+    statutorySource: 'Maharashtra Land Revenue Code, 1966 Sec. 155 & Maharashtra Revenue Dept. Guidelines',
+    sourceVerificationStatus: 'VERIFIED_NEEDS_ADVOCATE_CAVEAT',
+  },
+  {
+    findingId: 'P16-LEG-008',
+    targetId: 'P9_2-EXP-AGRI-BOUNDARY',
+    category: 'Jurisdiction Error (SDO vs Collector Revision)',
+    severity: 'P1 - High',
+    affectedSectionsEn: 'enCourtHierarchyNote',
+    affectedSectionsMr: 'mrCourtHierarchyNote',
+    existingWording:
+      'EN: "Summary agricultural access and bund petitions start before the Tahsildar (Mamlatdar Court) with Revision before the SDO / Collector" | MR: "प्राथमिक अर्ज तहसीलदार (मामलेदार न्यायालय) व पुनरीक्षण उपविभागीय अधिकारी/जिल्हाधिकारी यांच्याकडे चालतो"',
+    proposedWording:
+      'Correct both EN & MR hierarchy notes to state Revision under Section 23(2) vests in the **Collector**, who may delegate strictly under Section 23(2A) to an Assistant Collector, Deputy Collector, or Assistant Commissioner — not inherently to any SDO without valid notification.',
+    statutorySource: 'Mamlatdars Courts Act, 1906 Sec. 23(1), 23(2), 23(2A); Bombay HC precedent',
+    sourceVerificationStatus: 'INCORRECT_OR_OVERBROAD_FORUM_STATEMENT',
+  },
+  {
+    findingId: 'P16-LEG-009',
+    targetId: 'P9_2-EXP-CRIMINAL-FIR-BAIL',
+    category: 'Criminal Procedure Section Omission',
+    severity: 'P1 - High',
+    affectedSectionsEn: 'enPoints[1], enPreparationSteps[1], enCourtHierarchyNote, enFaqs[0]',
+    affectedSectionsMr: 'mrPoints[1], mrDetailedParagraphs[0], mrPreparationSteps[1], mrFaqs[0]',
+    existingWording:
+      'Detail statutory hierarchy from Police Station -> Superintendent of Police -> Taluka JMFC under BNSS Sec. 173(4) (replacing CrPC 156(3)).',
+    proposedWording:
+      'Clarify across EN & MR that BNSS Sec. 173(4) covers SP written escalation and application to Magistrate, while **BNSS Sec. 175(3)** is the statutory provision empowering the Magistrate to order police investigation (successor to CrPC 156(3)).',
+    statutorySource: 'Bharatiya Nagarik Suraksha Sanhita, 2023 Ss. 173(4), 175(3)',
+    sourceVerificationStatus: 'INCOMPLETE_SECTION_CITATION',
+  },
+  {
+    findingId: 'P16-LEG-010',
+    targetId: 'P9_2-EXP-CRIMINAL-FIR-BAIL',
+    category: 'e-FIR Statutory Deadline Omission',
+    severity: 'P2 - Medium',
+    affectedSectionsEn: 'enSectionTitle, enDetailedParagraphs[0]',
+    affectedSectionsMr: 'mrSectionTitle, mrDetailedParagraphs[0]',
+    existingWording:
+      'Zero FIR and statutory e-FIR confirmation protocols apply',
+    proposedWording:
+      'Specify that under BNSS Sec. 173(1)(ii), information communicated electronically (e-FIR) must be physically signed by the informant within **three (3) days** to be formally taken on record.',
+    statutorySource: 'Bharatiya Nagarik Suraksha Sanhita, 2023 Sec. 173(1)(ii)',
+    sourceVerificationStatus: 'VERIFIED_NEEDS_COMPLETION',
+  },
+  {
+    findingId: 'P16-LEG-011',
+    targetId: 'P9_2-EXP-CIVIL-JURISDICTION',
+    category: 'Civil Pecuniary & Commercial Clarity',
+    severity: 'P2 - Medium',
+    affectedSectionsEn: 'enDetailedParagraphs[0]',
+    affectedSectionsMr: 'mrDetailedParagraphs[0]',
+    existingWording:
+      'Under the Bombay Civil Courts Act, 1869 (as applicable across Maharashtra), suits up to statutory pecuniary limits begin at the Taluka Civil Judge (Junior Division)',
+    proposedWording:
+      'Update act short title to `Maharashtra Civil Courts Act, 1869`, noting CJJD ordinary pecuniary limit up to ₹5,00,000 under Sec. 24 and Commercial Courts specified value threshold of ₹3,00,000.',
+    statutorySource: 'Maharashtra Civil Courts Act, 1869 Sec. 24; Commercial Courts Act, 2015',
+    sourceVerificationStatus: 'OUTDATED_SHORT_TITLE_AND_OMITTED_LIMITS',
+  },
+  {
+    findingId: 'P16-LEG-012',
+    targetId: 'P9_2-EXP-CIVIL-JURISDICTION',
+    category: 'Electronic Evidence Certification Clarity',
+    severity: 'P2 - Medium',
+    affectedSectionsEn: 'enDocumentsChecklist[3]',
+    affectedSectionsMr: 'mrDocumentsChecklist[3]',
+    existingWording:
+      'Defamatory publication record / archived electronic certification under BSA Section 63 (where civil defamation is claimed).',
+    proposedWording:
+      'Add explicit note to preserve hash values and two-part Schedule compliance under BSA Sec. 63(4) (Part A party declaration + Part B technical endorsement).',
+    statutorySource: 'Bharatiya Sakshya Adhiniyam, 2023 Sec. 63(4) & Schedule; Pune Bar Association v. UoI (SC)',
+    sourceVerificationStatus: 'VERIFIED_NEEDS_SCHEDULE_NOTE',
+  },
+  {
+    findingId: 'P16-PAR-001',
+    targetId: 'P9_2-EXP-MARATHI-GLOSSARY',
+    category: 'EN/MR Topic Scope & Parity Mismatch',
+    severity: 'P2 - Medium',
+    affectedSectionsEn: 'enDetailedParagraphs, targetCanonicalUrlsEn',
+    affectedSectionsMr: 'mrSummary, targetCanonicalUrlsMr',
+    existingWording:
+      'MR mrSummary includes `आणि धनादेश अनादर` (Cheque Dishonour), while EN enDetailedParagraphs and targetCanonicalUrls omit Cheque Dishonour / `/legal-resources/banking-disputes`.',
+    proposedWording:
+      'Advocate/Owner decision required either to include `/legal-resources/banking-disputes` & `/mr/legal-resources/banking-disputes` in targetCanonicalUrls plus matching EN prose, or remove `धनादेश अनादर` from mrSummary.',
+    statutorySource: 'Negotiable Instruments Act, 1881 Sec. 138 (scope consistency)',
+    sourceVerificationStatus: 'CONFIRMED_EN_MR_SCOPE_MISMATCH',
+  },
+];
+
+export function getBilingualItemContentHash(targetId: string): string | undefined {
+  const draft = PHASE9_2_BILINGUAL_DRAFTS.find((d) => d.draftId === targetId || d.slug === targetId);
+  if (draft) {
+    return computeBilingualContentRevisionHash({
+      id: draft.draftId,
+      slug: draft.slug,
+      verifiedLegalSources: draft.verifiedLegalSources,
+      en: {
+        seoTitle: draft.en.seoTitle,
+        seoDescription: draft.en.seoDescription,
+        h1: draft.en.h1,
+        introduction: draft.en.introduction,
+        statutoryFramework: draft.en.statutoryFramework,
+        proceduralSteps: draft.en.proceduralSteps,
+        competentForumsAndAuthorities: draft.en.competentForumsAndAuthorities,
+        documentsChecklist: draft.en.documentsChecklist,
+        limitationsAndExceptions: draft.en.limitationsAndExceptions,
+        faqs: draft.en.faqs,
+        dlsaHelplineNote: draft.en.dlsaHelplineNote,
+        relatedCanonicalLinks: draft.en.relatedCanonicalLinks,
+        disclaimerNote: draft.en.disclaimerNote,
+      },
+      mr: {
+        seoTitle: draft.mr.seoTitle,
+        seoDescription: draft.mr.seoDescription,
+        h1: draft.mr.h1,
+        introduction: draft.mr.introduction,
+        statutoryFramework: draft.mr.statutoryFramework,
+        proceduralSteps: draft.mr.proceduralSteps,
+        competentForumsAndAuthorities: draft.mr.competentForumsAndAuthorities,
+        documentsChecklist: draft.mr.documentsChecklist,
+        limitationsAndExceptions: draft.mr.limitationsAndExceptions,
+        faqs: draft.mr.faqs,
+        dlsaHelplineNote: draft.mr.dlsaHelplineNote,
+        relatedCanonicalLinks: draft.mr.relatedCanonicalLinks,
+        disclaimerNote: draft.mr.disclaimerNote,
+      },
+    });
+  }
+
+  const bp = PHASE9_2_EXPAND_BLUEPRINTS.find((b) => b.expansionId === targetId);
+  if (bp) {
+    return computeBilingualContentRevisionHash({
+      id: bp.expansionId,
+      targetCanonicalUrlsEn: bp.targetCanonicalUrlsEn,
+      targetCanonicalUrlsMr: bp.targetCanonicalUrlsMr,
+      enSectionTitle: bp.enSectionTitle,
+      enSummary: bp.enSummary,
+      enDetailedParagraphs: bp.enDetailedParagraphs,
+      enPoints: bp.enPoints,
+      enPreparationSteps: bp.enPreparationSteps,
+      enDocumentsChecklist: bp.enDocumentsChecklist,
+      enCourtHierarchyNote: bp.enCourtHierarchyNote,
+      enFaqs: bp.enFaqs,
+      mrSectionTitle: bp.mrSectionTitle,
+      mrSummary: bp.mrSummary,
+      mrDetailedParagraphs: bp.mrDetailedParagraphs,
+      mrPoints: bp.mrPoints,
+      mrPreparationSteps: bp.mrPreparationSteps,
+      mrDocumentsChecklist: bp.mrDocumentsChecklist,
+      mrCourtHierarchyNote: bp.mrCourtHierarchyNote,
+      mrFaqs: bp.mrFaqs,
+      verifiedLegalSources: bp.verifiedLegalSources,
+    });
+  }
+
+  return undefined;
+}
+
+export function buildPhase17FindingAdjudicationRegister(): LegalFindingAdjudicationRecord[] {
+  return PHASE17_LEGAL_FINDING_SEEDS.map((seed) => {
+    const contentHash = getBilingualItemContentHash(seed.targetId);
+    if (!contentHash) {
+      throw new Error(`Missing target preview for finding seed ${seed.findingId} (${seed.targetId})`);
+    }
+    return {
+      ...seed,
+      contentHashReviewed: contentHash,
+      adjudicationVersion: 1,
+      advocateDecision: 'PENDING',
+      advocateReviewerUserId: null,
+      advocateReviewerEmail: null,
+      advocateDecidedAt: null,
+      approvedWordingEn: null,
+      approvedWordingMr: null,
+      advocateRationale: null,
+      ownerDecision: 'PENDING',
+      ownerReviewerUserId: null,
+      ownerReviewerEmail: null,
+      ownerDecidedAt: null,
+      ownerRationale: null,
+      finalRemediationStatus: 'OPEN_FOR_ADVOCATE_REVIEW',
+      processedRequestIds: [],
+      history: [],
+    };
+  });
+}
+
+export interface Phase17SemanticParityResult {
+  targetId: string;
+  kind: 'draft_topic' | 'expand_blueprint';
+  contentHash: string;
+  matchingDraftIds: boolean;
+  equivalentLegalScope: boolean;
+  consistentStatutoryReferences: boolean;
+  consistentCourtHierarchy: boolean;
+  consistentDistrictAdvocateMapping: boolean;
+  matchingDocumentPreparation: boolean;
+  matchingDisclaimersAndCaveats: boolean;
+  noUnsupportedClaims: boolean;
+  canonicalLinksSymmetry: boolean;
+  detectedIssues: string[];
+  overallSemanticParityPassed: boolean;
+}
+
+const DEVANAGARI_DIGITS: Record<string, string> = {
+  '०': '0',
+  '१': '1',
+  '२': '2',
+  '३': '3',
+  '४': '4',
+  '५': '5',
+  '६': '6',
+  '७': '7',
+  '८': '8',
+  '९': '9',
+};
+
+function normalizeIndicDigits(text: string): string {
+  return text.replace(/[०-९]/g, (d) => DEVANAGARI_DIGITS[d] ?? d);
+}
+
+const KEY_STATUTE_NUMBERS = [
+  '63',
+  '372',
+  '1827',
+  '15100',
+  '1954',
+  '1955',
+  '1998',
+  '82',
+  '54',
+  '85',
+  '2005',
+  '155',
+  '247',
+  '31',
+  '173',
+  '72',
+  '35',
+  '482',
+  '528',
+  '318',
+  '316',
+  '103',
+  '69',
+];
+
+function extractMatchedStatuteTokens(text: string): Set<string> {
+  const normalized = normalizeIndicDigits(text);
+  const found = new Set<string>();
+  for (const num of KEY_STATUTE_NUMBERS) {
+    if (new RegExp(`\\b${num}\\b`).test(normalized)) {
+      found.add(num);
+    }
+  }
+  return found;
+}
+
+export function auditPhase17BilingualSemanticParity(): Phase17SemanticParityResult[] {
+  const results: Phase17SemanticParityResult[] = [];
+  const reversedCourtRegex =
+    /\bHigh\s+Courts?\b[^.\n;]{0,180}\b(?:District|Taluka)\s+Courts?\b|\bDistrict\s*(?:&|and)\s*Taluka\s+Courts?\b|उच्च\s+न्यायाल[याये][^.\n;]{0,180}(?:जिल्हा|तालुका)\s+न्यायाल|जिल्हा\s*(?:व|आणि)\s*तालुका\s+न्यायाल/iu;
+  const unsupportedClaimsRegex =
+    /\b(?:best\s+advocate|top\s+advocate|leading\s+law\s+firm|guaranteed|free\s+consultation|30\s+minute|5-star|Bar\s+Council\s+verified)\b|\bchambers?\b|चेंबर|विकलाशी|424305/i;
+
+  for (const draft of PHASE9_2_BILINGUAL_DRAFTS) {
+    const issues: string[] = [];
+    const enText = [
+      draft.en.introduction,
+      ...draft.en.statutoryFramework,
+      ...draft.en.proceduralSteps,
+      draft.en.competentForumsAndAuthorities,
+      ...draft.en.documentsChecklist,
+      ...draft.en.limitationsAndExceptions,
+      ...draft.en.faqs.map((f) => `${f.question} ${f.answer}`),
+      draft.en.dlsaHelplineNote,
+      draft.en.disclaimerNote,
+    ].join('\n');
+    const mrText = [
+      draft.mr.introduction,
+      ...draft.mr.statutoryFramework,
+      ...draft.mr.proceduralSteps,
+      draft.mr.competentForumsAndAuthorities,
+      ...draft.mr.documentsChecklist,
+      ...draft.mr.limitationsAndExceptions,
+      ...draft.mr.faqs.map((f) => `${f.question} ${f.answer}`),
+      draft.mr.dlsaHelplineNote,
+      draft.mr.disclaimerNote,
+    ].join('\n');
+
+    const matchingDraftIds =
+      draft.en.urlPath.endsWith(`/${draft.slug}`) &&
+      draft.mr.urlPath === `/mr${draft.en.urlPath}` &&
+      draft.en.alternateMrUrl === draft.mr.canonicalUrl &&
+      draft.mr.alternateEnUrl === draft.en.canonicalUrl;
+
+    // Detect witness specification discrepancy (EN mentions "two for Hindu Marriage" while MR states vague "लागू नियमनुसार")
+    const witnessMismatch =
+      /two\s+for\s+Hindu\s+Marriage/i.test(draft.en.documentsChecklist.join(' ')) &&
+      /लागू\s+नियमनुसार/.test(draft.mr.documentsChecklist.join(' '));
+    if (witnessMismatch) {
+      issues.push('Witness count specificity mismatch between EN (two) and MR (लागू नियमनुसार) under P16-LEG-003.');
+    }
+
+    const enNums = extractMatchedStatuteTokens(enText);
+    const mrNums = extractMatchedStatuteTokens(mrText);
+    const numDiffs = [...enNums].filter((n) => !mrNums.has(n));
+    const consistentStatutoryReferences = numDiffs.length === 0;
+    if (!consistentStatutoryReferences) {
+      issues.push(`Statutory section reference variance EN vs MR: ${numDiffs.join(', ')}`);
+    }
+
+    const consistentCourtHierarchy =
+      !reversedCourtRegex.test(enText) && !reversedCourtRegex.test(mrText);
+    const consistentDistrictAdvocateMapping =
+      draft.districtForumMatrix.length === 4 &&
+      draft.districtForumMatrix.every(
+        (d) => d.advocateSlug === getAdvocateForDistrict(d.districtSlug).slug
+      );
+    const matchingDocumentPreparation =
+      draft.en.proceduralSteps.length === draft.mr.proceduralSteps.length &&
+      draft.en.documentsChecklist.length === draft.mr.documentsChecklist.length &&
+      draft.en.faqs.length === draft.mr.faqs.length;
+    const matchingDisclaimersAndCaveats =
+      draft.en.disclaimerNote.length > 20 &&
+      draft.mr.disclaimerNote.length > 20 &&
+      draft.en.limitationsAndExceptions.length === draft.mr.limitationsAndExceptions.length;
+    const noUnsupportedClaims =
+      screenRecommendationCompliance(enText).status === 'compliant' &&
+      screenRecommendationCompliance(mrText).status === 'compliant' &&
+      !unsupportedClaimsRegex.test(enText) &&
+      !unsupportedClaimsRegex.test(mrText) &&
+      draft.officeAttributionNote.includes('424306');
+    if (!consistentCourtHierarchy) {
+      issues.push('Court hierarchy sentence ordering violation detected (must follow Taluka -> District -> High Court).');
+    }
+    if (!noUnsupportedClaims) {
+      issues.push('BCI Rule 36 / unsupported promotional claim or office-PIN guard triggered.');
+    }
+    const canonicalLinksSymmetry =
+      draft.en.relatedCanonicalLinks.length === draft.mr.relatedCanonicalLinks.length &&
+      draft.en.relatedCanonicalLinks.every((lnk, idx) => {
+        const mrHref = draft.mr.relatedCanonicalLinks[idx]?.href;
+        return mrHref === `/mr${lnk.href}`;
+      });
+
+    const equivalentLegalScope = !witnessMismatch;
+
+    results.push({
+      targetId: draft.draftId,
+      kind: 'draft_topic',
+      contentHash: getBilingualItemContentHash(draft.draftId)!,
+      matchingDraftIds,
+      equivalentLegalScope,
+      consistentStatutoryReferences,
+      consistentCourtHierarchy,
+      consistentDistrictAdvocateMapping,
+      matchingDocumentPreparation,
+      matchingDisclaimersAndCaveats,
+      noUnsupportedClaims,
+      canonicalLinksSymmetry,
+      detectedIssues: issues,
+      overallSemanticParityPassed:
+        issues.length === 0 &&
+        matchingDraftIds &&
+        equivalentLegalScope &&
+        consistentStatutoryReferences &&
+        consistentCourtHierarchy &&
+        consistentDistrictAdvocateMapping &&
+        matchingDocumentPreparation &&
+        matchingDisclaimersAndCaveats &&
+        noUnsupportedClaims &&
+        canonicalLinksSymmetry,
+    });
+  }
+
+  for (const bp of PHASE9_2_EXPAND_BLUEPRINTS) {
+    const issues: string[] = [];
+    const enText = [
+      bp.enSectionTitle,
+      bp.enSummary,
+      ...bp.enDetailedParagraphs,
+      ...bp.enPoints,
+      ...bp.enPreparationSteps,
+      ...bp.enDocumentsChecklist,
+      bp.enCourtHierarchyNote,
+      ...bp.enFaqs.map((f) => `${f.question} ${f.answer}`),
+    ].join('\n');
+    const mrText = [
+      bp.mrSectionTitle,
+      bp.mrSummary,
+      ...bp.mrDetailedParagraphs,
+      ...bp.mrPoints,
+      ...bp.mrPreparationSteps,
+      ...bp.mrDocumentsChecklist,
+      bp.mrCourtHierarchyNote,
+      ...bp.mrFaqs.map((f) => `${f.question} ${f.answer}`),
+    ].join('\n');
+
+    const matchingDraftIds =
+      bp.targetCanonicalUrlsEn.length > 0 &&
+      bp.targetCanonicalUrlsEn.length === bp.targetCanonicalUrlsMr.length &&
+      bp.targetCanonicalUrlsEn.every((u, i) => bp.targetCanonicalUrlsMr[i] === `/mr${u}`);
+
+    // Detect P16-PAR-001 cheque dishonour (`धनादेश अनादर`) in MR without EN / banking-disputes link
+    const chequeScopeMismatch =
+      /धनादेश\s+अनादर/.test(mrText) &&
+      (!/cheque\s+(?:bounce|dishonour)/i.test(enText) ||
+        !bp.targetCanonicalUrlsEn.includes('/legal-resources/banking-disputes'));
+    if (chequeScopeMismatch) {
+      issues.push(
+        'Scope mismatch: MR copy references `धनादेश अनादर` (cheque dishonour) omitted from EN narrative and targetCanonicalUrls (P16-PAR-001).'
+      );
+    }
+
+    const enNums = extractMatchedStatuteTokens(enText);
+    const mrNums = extractMatchedStatuteTokens(mrText);
+    const numDiffs = [...enNums].filter((n) => !mrNums.has(n));
+    const consistentStatutoryReferences = numDiffs.length === 0;
+    if (!consistentStatutoryReferences) {
+      issues.push(`Statutory section reference variance EN vs MR: ${numDiffs.join(', ')}`);
+    }
+
+    const consistentCourtHierarchy =
+      !reversedCourtRegex.test(enText) && !reversedCourtRegex.test(mrText);
+    const consistentDistrictAdvocateMapping =
+      SHARED_DISTRICT_FORUM_MATRIX.length === 4 &&
+      SHARED_DISTRICT_FORUM_MATRIX.every(
+        (d) => d.advocateSlug === getAdvocateForDistrict(d.districtSlug).slug
+      );
+    const matchingDocumentPreparation =
+      bp.enDetailedParagraphs.length === bp.mrDetailedParagraphs.length &&
+      bp.enPreparationSteps.length === bp.mrPreparationSteps.length &&
+      bp.enDocumentsChecklist.length === bp.mrDocumentsChecklist.length &&
+      bp.enFaqs.length === bp.mrFaqs.length;
+    const matchingDisclaimersAndCaveats =
+      bp.enCourtHierarchyNote.length > 20 && bp.mrCourtHierarchyNote.length > 20;
+    const noUnsupportedClaims =
+      screenRecommendationCompliance(enText).status === 'compliant' &&
+      screenRecommendationCompliance(mrText).status === 'compliant' &&
+      !unsupportedClaimsRegex.test(enText) &&
+      !unsupportedClaimsRegex.test(mrText);
+    if (!consistentCourtHierarchy) {
+      issues.push('Court hierarchy sentence ordering violation detected (must follow Taluka -> District -> High Court).');
+    }
+    if (!noUnsupportedClaims) {
+      issues.push('BCI Rule 36 / unsupported promotional claim guard triggered.');
+    }
+    const canonicalLinksSymmetry = matchingDraftIds;
+    const equivalentLegalScope = !chequeScopeMismatch;
+
+    results.push({
+      targetId: bp.expansionId,
+      kind: 'expand_blueprint',
+      contentHash: getBilingualItemContentHash(bp.expansionId)!,
+      matchingDraftIds,
+      equivalentLegalScope,
+      consistentStatutoryReferences,
+      consistentCourtHierarchy,
+      consistentDistrictAdvocateMapping,
+      matchingDocumentPreparation,
+      matchingDisclaimersAndCaveats,
+      noUnsupportedClaims,
+      canonicalLinksSymmetry,
+      detectedIssues: issues,
+      overallSemanticParityPassed:
+        issues.length === 0 &&
+        matchingDraftIds &&
+        equivalentLegalScope &&
+        consistentStatutoryReferences &&
+        consistentCourtHierarchy &&
+        consistentDistrictAdvocateMapping &&
+        matchingDocumentPreparation &&
+        matchingDisclaimersAndCaveats &&
+        noUnsupportedClaims &&
+        canonicalLinksSymmetry,
+    });
+  }
+
+  return results;
 }
 
 export function summarizePhase92Expansion() {

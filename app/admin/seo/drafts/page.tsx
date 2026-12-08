@@ -4,8 +4,10 @@ import { ArrowRight, FileText, ShieldCheck } from 'lucide-react';
 import {
   PHASE9_2_BILINGUAL_DRAFTS,
   PHASE9_2_EXPAND_BLUEPRINTS,
+  auditPhase17BilingualSemanticParity,
   auditPhase92DraftQualityAndCompliance,
   auditPhase92ExpandBlueprints,
+  buildPhase17FindingAdjudicationRegister,
   buildPhase92ContentApprovalRegister,
   summarizePhase92Expansion,
 } from '@/lib/seo/phase9-2-bilingual-expansion';
@@ -17,6 +19,12 @@ export default async function AdminSeoDraftsPage() {
   const draftAudits = auditPhase92DraftQualityAndCompliance();
   const blueprintAudits = auditPhase92ExpandBlueprints();
   const approvalRegister = buildPhase92ContentApprovalRegister();
+  const findingRegister = buildPhase17FindingAdjudicationRegister();
+  const semanticParity = auditPhase17BilingualSemanticParity();
+  const pendingFindingsCount = findingRegister.filter(
+    (f) => f.finalRemediationStatus !== 'REMEDIATION_APPLIED'
+  ).length;
+  const parityFlaggedCount = semanticParity.filter((p) => !p.overallSemanticParityPassed).length;
 
   const heldScopeItems = approvalRegister.filter((r) => r.itemType === 'LEGAL_REVIEW_HOLD');
   const heldLocationItems = approvalRegister.filter(
@@ -76,9 +84,13 @@ export default async function AdminSeoDraftsPage() {
           <p className="mt-1 text-[11px] text-[#6F6A62]">371 EN + 371 MR · 0 drafts exposed publicly</p>
         </div>
         <div className="rounded-lg border border-[#171717]/12 bg-white p-4">
-          <p className="text-xs text-[#6F6A62]">Rule 36 &amp; Single-Office Guard</p>
-          <p className="mt-1 text-2xl font-semibold text-emerald-800">PASS</p>
-          <p className="mt-1 text-[11px] text-[#6F6A62]">Pimpalner 424306 · Zero fees/ratings/years</p>
+          <p className="text-xs text-[#6F6A62]">Rule 36 &amp; Phase 17 Legal Gate</p>
+          <p className="mt-1 text-2xl font-semibold text-amber-800">
+            {pendingFindingsCount} PENDING
+          </p>
+          <p className="mt-1 text-[11px] text-[#6F6A62]">
+            Pimpalner 424306 · {parityFlaggedCount}/8 semantic parity hold(s)
+          </p>
         </div>
       </section>
 

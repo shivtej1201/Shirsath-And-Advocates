@@ -286,5 +286,21 @@ test.describe('Master Task & US-12 Full Indexation & Advocate Mapping Verificati
       expect(res.headers()['location'] ?? '').toContain('/admin/login');
       expect(res.headers()['x-robots-tag'] ?? '').toMatch(/noindex,\s*nofollow/i);
     }
+
+    // Phase 17: adjudication API must fail closed when unauthenticated with noindex + no-store headers
+    const adjGet = await request.get('/api/seo/expansion/adjudication');
+    expect([401, 503]).toContain(adjGet.status());
+    expect(adjGet.headers()['x-robots-tag'] ?? '').toMatch(/noindex,\s*nofollow/i);
+    expect(adjGet.headers()['cache-control'] ?? '').toContain('no-store');
+
+    const adjPatch = await request.patch('/api/seo/expansion/adjudication', {
+      data: { action: 'adjudicate_finding' },
+    });
+    expect([401, 403, 503]).toContain(adjPatch.status());
+    expect(adjPatch.headers()['x-robots-tag'] ?? '').toMatch(/noindex,\s*nofollow/i);
+
+    const adjPost = await request.post('/api/seo/expansion/adjudication');
+    expect(adjPost.status()).toBe(405);
+    expect(adjPost.headers()['allow'] ?? '').toBe('GET, PATCH');
   });
 });

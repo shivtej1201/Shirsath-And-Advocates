@@ -400,6 +400,7 @@ export interface BilingualWorkflowSignOffRecord {
   reviewerEmail: string;
   reviewerRole: SeoAdminUser['role'];
   versionReviewed: string;
+  contentHashReviewed: string;
   comments: string;
   decidedAt: string;
   requestId: string;
@@ -408,10 +409,12 @@ export interface BilingualWorkflowSignOffRecord {
 export interface BilingualDraftRevisionEntry {
   fromState: BilingualDraftApprovalState;
   toState: BilingualDraftApprovalState;
+  workflowVersionAfter: number;
   actorUserId: string;
   actorEmail: string;
   actorRole: SeoAdminUser['role'];
   versionReviewed: string;
+  contentHashReviewed: string;
   comments: string;
   changesRequested: string[];
   decidedAt: string;
@@ -421,7 +424,9 @@ export interface BilingualDraftRevisionEntry {
 export interface BilingualDraftApprovalWorkflowState {
   targetId: string;
   currentState: BilingualDraftApprovalState;
+  workflowVersion: number;
   versionReviewed: string;
+  contentHash: string;
   authorUserId: string;
   isPublicIndexable: boolean;
   inSitemap: boolean;
@@ -429,6 +434,7 @@ export interface BilingualDraftApprovalWorkflowState {
   ownerApproval: BilingualWorkflowSignOffRecord | null;
   changesRequestedLog: string[];
   revisionHistory: BilingualDraftRevisionEntry[];
+  processedRequestIds: string[];
 }
 
 export const ALLOWED_BILINGUAL_DRAFT_TRANSITIONS: Record<
@@ -476,15 +482,22 @@ export function checkBilingualPublicationPreconditions(
   return { satisfied: missing.length === 0, missing };
 }
 
+export function computeBilingualContentRevisionHash(payload: unknown): string {
+  return `sha256-${createHash('sha256').update(JSON.stringify(payload), 'utf8').digest('hex')}`;
+}
+
 export function createInitialBilingualDraftWorkflow(params: {
   targetId: string;
   versionReviewed: string;
+  contentHash?: string;
   authorUserId: string;
 }): BilingualDraftApprovalWorkflowState {
   return {
     targetId: params.targetId,
     currentState: 'DRAFT',
+    workflowVersion: 1,
     versionReviewed: params.versionReviewed,
+    contentHash: params.contentHash ?? 'sha256-unspecified',
     authorUserId: params.authorUserId,
     isPublicIndexable: false,
     inSitemap: false,
@@ -492,6 +505,7 @@ export function createInitialBilingualDraftWorkflow(params: {
     ownerApproval: null,
     changesRequestedLog: [],
     revisionHistory: [],
+    processedRequestIds: [],
   };
 }
 
@@ -501,6 +515,9 @@ export function transitionBilingualDraftWorkflow(params: {
   actorUser: SeoAdminUser;
   actorPermissions: SeoRolePermissions;
   versionReviewed: string;
+  currentContentHash?: string;
+  expectedWorkflowVersion?: number;
+  unresolvedFindingIds?: string[];
   comments: string;
   changesRequested?: string[];
   preconditions?: BilingualPublicationPreconditions;
@@ -520,6 +537,30 @@ export function transitionBilingualDraftWorkflow(params: {
       message: 'Active authorized approver or reviewer role required for workflow transition.',
     };
   }
+
+  if (workflow.processedRequestIds.includes(requestId)) {
+    return {
+      ok: false,
+      status: 409,
+      errorCode: 'REPLAYED_REQUEST',
+      message: `Duplicate approval requestId '${requestId}' rejected by replay protection.`,
+    };
+  }
+
+  if (
+    params.expectedWorkflowVersion !== undefined &&
+    params.expectedWorkflowVersion !== workflow.workflowVersion
+  ) {
+    return {
+      ok: false,
+      status: 409,
+      errorCode: 'CONCURRENT_MODIFICATION',
+      message: `Expected workflowVersion ${params.expectedWorkflowVersion}, but current version is ${workflow.workflowVersion}.`,
+    };
+  }
+
+  const effectiveHash = params.currentContentHash ?? workflow.contentHash;
+  const contentHashChanged = effectiveHash !== workflow.contentHash;
 
   const allowedNext = ALLOWED_BILINGUAL_DRAFT_TRANSITIONS[workflow.currentState];
   if (!allowedNext.includes(targetState)) {
@@ -548,6 +589,14 @@ export function transitionBilingualDraftWorkflow(params: {
         message: 'Draft author cannot approve their own content as advocate reviewer.',
       };
     }
+    if (contentHashChanged && targetState === 'ADVOCATE_APPROVED') {
+      return {
+        ok: false,
+        status: 409,
+        errorCode: 'STALE_CONTENT_REVISION',
+        message: 'Draft content changed while in advocate review; return to READY_FOR_ADVOCATE_REVIEW with updated hash before approving.',
+      };
+    }
   }
 
   if (OWNER_STAGE_TARGETS.has(targetState)) {
@@ -569,6 +618,20 @@ export function transitionBilingualDraftWorkflow(params: {
         status: 409,
         errorCode: 'SELF_APPROVAL_FORBIDDEN',
         message: 'Owner approval must be separate from advocate legal approval; self-approval is blocked.',
+      };
+    }
+    if (
+      (targetState === 'OWNER_APPROVED' ||
+        targetState === 'READY_FOR_PUBLICATION' ||
+        targetState === 'PUBLISHED') &&
+      workflow.advocateApproval &&
+      workflow.advocateApproval.contentHashReviewed !== effectiveHash
+    ) {
+      return {
+        ok: false,
+        status: 409,
+        errorCode: 'STALE_CONTENT_REVISION',
+        message: 'Advocate approval references an outdated content hash; re-review current content revision first.',
       };
     }
   }
@@ -619,6 +682,7 @@ export function transitionBilingualDraftWorkflow(params: {
       reviewerEmail: actorUser.email,
       reviewerRole: actorUser.role,
       versionReviewed,
+      contentHashReviewed: effectiveHash,
       comments: trimmedComments,
       decidedAt,
       requestId,
@@ -637,6 +701,7 @@ export function transitionBilingualDraftWorkflow(params: {
       reviewerEmail: actorUser.email,
       reviewerRole: actorUser.role,
       versionReviewed,
+      contentHashReviewed: effectiveHash,
       comments: trimmedComments,
       decidedAt,
       requestId,
@@ -658,6 +723,25 @@ export function transitionBilingualDraftWorkflow(params: {
         status: 409,
         errorCode: 'DUAL_APPROVAL_REQUIRED',
         message: 'Separate recorded advocate approval and owner approval are mandatory before publication.',
+      };
+    }
+    if (
+      nextAdvocateApproval.contentHashReviewed !== effectiveHash ||
+      nextOwnerApproval.contentHashReviewed !== effectiveHash
+    ) {
+      return {
+        ok: false,
+        status: 409,
+        errorCode: 'STALE_CONTENT_REVISION',
+        message: 'Advocate or Owner sign-off does not match the current content hash.',
+      };
+    }
+    if (params.unresolvedFindingIds && params.unresolvedFindingIds.length > 0) {
+      return {
+        ok: false,
+        status: 409,
+        errorCode: 'UNRESOLVED_LEGAL_FINDINGS',
+        message: `Cannot advance to '${targetState}'; unresolved findings remain: ${params.unresolvedFindingIds.join(', ')}.`,
       };
     }
     const evaluatedPreconditions: BilingualPublicationPreconditions = {
@@ -684,13 +768,16 @@ export function transitionBilingualDraftWorkflow(params: {
     }
   }
 
+  const nextVersion = workflow.workflowVersion + 1;
   const entry: BilingualDraftRevisionEntry = {
     fromState: workflow.currentState,
     toState: targetState,
+    workflowVersionAfter: nextVersion,
     actorUserId: actorUser.id,
     actorEmail: actorUser.email,
     actorRole: actorUser.role,
     versionReviewed,
+    contentHashReviewed: effectiveHash,
     comments: trimmedComments,
     changesRequested: cleanChanges,
     decidedAt,
@@ -705,7 +792,9 @@ export function transitionBilingualDraftWorkflow(params: {
     state: {
       targetId: workflow.targetId,
       currentState: targetState,
+      workflowVersion: nextVersion,
       versionReviewed,
+      contentHash: effectiveHash,
       authorUserId: workflow.authorUserId,
       isPublicIndexable: isPublished,
       inSitemap: isPublished,
@@ -713,6 +802,289 @@ export function transitionBilingualDraftWorkflow(params: {
       ownerApproval: nextOwnerApproval,
       changesRequestedLog: [...cleanChanges, ...workflow.changesRequestedLog],
       revisionHistory: [entry, ...workflow.revisionHistory],
+      processedRequestIds: [requestId, ...workflow.processedRequestIds].slice(0, 100),
+    },
+  };
+}
+
+export type LegalFindingDecision = 'PENDING' | 'APPROVED' | 'REJECTED' | 'REVISION_REQUIRED';
+
+export type LegalFindingRemediationStatus =
+  | 'OPEN_FOR_ADVOCATE_REVIEW'
+  | 'APPROVED_PENDING_OWNER'
+  | 'OWNER_APPROVED_READY_FOR_REMEDIATION'
+  | 'REMEDIATION_APPLIED'
+  | 'REVISION_REQUIRED'
+  | 'REJECTED';
+
+export interface LegalFindingAdjudicationHistoryEntry {
+  actorUserId: string;
+  actorEmail: string;
+  actorRole: SeoAdminUser['role'];
+  reviewLane: 'advocate' | 'owner';
+  previousDecision: LegalFindingDecision;
+  newDecision: LegalFindingDecision;
+  contentHashReviewed: string;
+  approvedWordingEn: string | null;
+  approvedWordingMr: string | null;
+  decisionReason: string;
+  decidedAt: string;
+  requestId: string;
+}
+
+export interface LegalFindingAdjudicationRecord {
+  findingId: string;
+  targetId: string;
+  category: string;
+  severity: string;
+  affectedSectionsEn: string;
+  affectedSectionsMr: string;
+  statutorySource: string;
+  sourceVerificationStatus: string;
+  existingWording: string;
+  proposedWording: string;
+  contentHashReviewed: string;
+  adjudicationVersion: number;
+  advocateDecision: LegalFindingDecision;
+  advocateReviewerUserId: string | null;
+  advocateReviewerEmail: string | null;
+  advocateDecidedAt: string | null;
+  approvedWordingEn: string | null;
+  approvedWordingMr: string | null;
+  advocateRationale: string | null;
+  ownerDecision: LegalFindingDecision;
+  ownerReviewerUserId: string | null;
+  ownerReviewerEmail: string | null;
+  ownerDecidedAt: string | null;
+  ownerRationale: string | null;
+  finalRemediationStatus: LegalFindingRemediationStatus;
+  processedRequestIds: string[];
+  history: LegalFindingAdjudicationHistoryEntry[];
+}
+
+export function adjudicateLegalFinding(params: {
+  record: LegalFindingAdjudicationRecord;
+  reviewLane: 'advocate' | 'owner';
+  decision: Exclude<LegalFindingDecision, 'PENDING'>;
+  actorUser: SeoAdminUser;
+  actorPermissions: SeoRolePermissions;
+  authorUserId?: string;
+  reviewedContentHash: string;
+  currentContentHash: string;
+  expectedAdjudicationVersion?: number;
+  approvedWordingEn?: string;
+  approvedWordingMr?: string;
+  decisionReason: string;
+  requestId: string;
+  nowIso?: string;
+}):
+  | {
+      ok: true;
+      record: LegalFindingAdjudicationRecord;
+      historyEntry: LegalFindingAdjudicationHistoryEntry;
+    }
+  | { ok: false; status: number; errorCode: string; message: string } {
+  const { record, reviewLane, decision, actorUser, actorPermissions, requestId } = params;
+
+  if (!actorUser.active || !actorPermissions.canApproveChanges) {
+    return {
+      ok: false,
+      status: 403,
+      errorCode: 'INSUFFICIENT_ROLE',
+      message: 'Active reviewer or owner approval permission required to adjudicate findings.',
+    };
+  }
+
+  if (record.processedRequestIds.includes(requestId)) {
+    return {
+      ok: false,
+      status: 409,
+      errorCode: 'REPLAYED_REQUEST',
+      message: `Duplicate adjudication requestId '${requestId}' rejected.`,
+    };
+  }
+
+  if (
+    params.expectedAdjudicationVersion !== undefined &&
+    params.expectedAdjudicationVersion !== record.adjudicationVersion
+  ) {
+    return {
+      ok: false,
+      status: 409,
+      errorCode: 'CONCURRENT_MODIFICATION',
+      message: `Expected finding version ${params.expectedAdjudicationVersion}, got ${record.adjudicationVersion}.`,
+    };
+  }
+
+  if (params.reviewedContentHash !== params.currentContentHash) {
+    return {
+      ok: false,
+      status: 409,
+      errorCode: 'STALE_CONTENT_REVISION',
+      message: `Content hash mismatch (${params.reviewedContentHash} vs current ${params.currentContentHash}).`,
+    };
+  }
+
+  const trimmedReason = params.decisionReason.trim();
+  if (trimmedReason.length < 8) {
+    return {
+      ok: false,
+      status: 400,
+      errorCode: 'VALIDATION_ERROR',
+      message: 'Decision reason must be at least 8 characters.',
+    };
+  }
+
+  if (reviewLane === 'advocate') {
+    if (params.authorUserId && actorUser.id === params.authorUserId) {
+      return {
+        ok: false,
+        status: 409,
+        errorCode: 'SELF_APPROVAL_FORBIDDEN',
+        message: 'Content author cannot self-adjudicate their own finding as advocate.',
+      };
+    }
+    if (
+      record.ownerReviewerUserId === actorUser.id ||
+      (record.ownerReviewerEmail &&
+        record.ownerReviewerEmail.toLowerCase() === actorUser.email.toLowerCase())
+    ) {
+      return {
+        ok: false,
+        status: 409,
+        errorCode: 'SELF_APPROVAL_FORBIDDEN',
+        message: 'Same user cannot hold both advocate and owner adjudication roles.',
+      };
+    }
+  }
+
+  if (reviewLane === 'owner') {
+    if (actorUser.role !== 'owner') {
+      return {
+        ok: false,
+        status: 403,
+        errorCode: 'OWNER_ROLE_REQUIRED',
+        message: 'Owner finding adjudication strictly requires owner role.',
+      };
+    }
+    if (decision === 'APPROVED' && record.advocateDecision !== 'APPROVED') {
+      return {
+        ok: false,
+        status: 409,
+        errorCode: 'ADVOCATE_APPROVAL_REQUIRED',
+        message: 'Cannot record owner APPROVED before separate advocate APPROVED decision.',
+      };
+    }
+    if (
+      record.advocateReviewerUserId === actorUser.id ||
+      (record.advocateReviewerEmail &&
+        record.advocateReviewerEmail.toLowerCase() === actorUser.email.toLowerCase())
+    ) {
+      return {
+        ok: false,
+        status: 409,
+        errorCode: 'SELF_APPROVAL_FORBIDDEN',
+        message: 'Owner cannot self-approve a finding already adjudicated by the same user as advocate.',
+      };
+    }
+  }
+
+  const cleanWordingEn = params.approvedWordingEn?.trim() || record.approvedWordingEn;
+  const cleanWordingMr = params.approvedWordingMr?.trim() || record.approvedWordingMr;
+  if (reviewLane === 'advocate' && decision === 'APPROVED' && (!cleanWordingEn || !cleanWordingMr)) {
+    return {
+      ok: false,
+      status: 400,
+      errorCode: 'APPROVED_WORDING_REQUIRED',
+      message: 'Advocate approval requires exact approved English and Marathi wording.',
+    };
+  }
+
+  const decidedAt = params.nowIso ?? new Date().toISOString();
+  const previousDecision =
+    reviewLane === 'advocate' ? record.advocateDecision : record.ownerDecision;
+
+  let nextAdvDecision = record.advocateDecision;
+  let nextAdvUserId = record.advocateReviewerUserId;
+  let nextAdvEmail = record.advocateReviewerEmail;
+  let nextAdvAt = record.advocateDecidedAt;
+  let nextAdvRationale = record.advocateRationale;
+  let nextOwnDecision = record.ownerDecision;
+  let nextOwnUserId = record.ownerReviewerUserId;
+  let nextOwnEmail = record.ownerReviewerEmail;
+  let nextOwnAt = record.ownerDecidedAt;
+  let nextOwnRationale = record.ownerRationale;
+  let nextFinalStatus: LegalFindingRemediationStatus = record.finalRemediationStatus;
+
+  if (reviewLane === 'advocate') {
+    nextAdvDecision = decision;
+    nextAdvUserId = actorUser.id;
+    nextAdvEmail = actorUser.email;
+    nextAdvAt = decidedAt;
+    nextAdvRationale = trimmedReason;
+    // Reset downstream owner decision whenever advocate changes adjudication
+    nextOwnDecision = 'PENDING';
+    nextOwnUserId = null;
+    nextOwnEmail = null;
+    nextOwnAt = null;
+    nextOwnRationale = null;
+    nextFinalStatus =
+      decision === 'APPROVED'
+        ? 'APPROVED_PENDING_OWNER'
+        : decision === 'REVISION_REQUIRED'
+          ? 'REVISION_REQUIRED'
+          : 'REJECTED';
+  } else {
+    nextOwnDecision = decision;
+    nextOwnUserId = actorUser.id;
+    nextOwnEmail = actorUser.email;
+    nextOwnAt = decidedAt;
+    nextOwnRationale = trimmedReason;
+    nextFinalStatus =
+      decision === 'APPROVED'
+        ? 'OWNER_APPROVED_READY_FOR_REMEDIATION'
+        : decision === 'REVISION_REQUIRED'
+          ? 'REVISION_REQUIRED'
+          : 'REJECTED';
+  }
+
+  const historyEntry: LegalFindingAdjudicationHistoryEntry = {
+    actorUserId: actorUser.id,
+    actorEmail: actorUser.email,
+    actorRole: actorUser.role,
+    reviewLane,
+    previousDecision,
+    newDecision: decision,
+    contentHashReviewed: params.currentContentHash,
+    approvedWordingEn: cleanWordingEn,
+    approvedWordingMr: cleanWordingMr,
+    decisionReason: trimmedReason,
+    decidedAt,
+    requestId,
+  };
+
+  return {
+    ok: true,
+    historyEntry,
+    record: {
+      ...record,
+      contentHashReviewed: params.currentContentHash,
+      adjudicationVersion: record.adjudicationVersion + 1,
+      advocateDecision: nextAdvDecision,
+      advocateReviewerUserId: nextAdvUserId,
+      advocateReviewerEmail: nextAdvEmail,
+      advocateDecidedAt: nextAdvAt,
+      approvedWordingEn: cleanWordingEn,
+      approvedWordingMr: cleanWordingMr,
+      advocateRationale: nextAdvRationale,
+      ownerDecision: nextOwnDecision,
+      ownerReviewerUserId: nextOwnUserId,
+      ownerReviewerEmail: nextOwnEmail,
+      ownerDecidedAt: nextOwnAt,
+      ownerRationale: nextOwnRationale,
+      finalRemediationStatus: nextFinalStatus,
+      processedRequestIds: [requestId, ...record.processedRequestIds].slice(0, 100),
+      history: [historyEntry, ...record.history],
     },
   };
 }

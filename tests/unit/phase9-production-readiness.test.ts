@@ -46,13 +46,14 @@ describe('Phase 9 Production Readiness, Provider Integration & Monitoring', () =
     expect(baseline.mrCanonicalCount).toBe(371);
 
     const envAudit = inspectPhase9EnvironmentAndMigrationStatus();
-    expect(envAudit.migrations).toHaveLength(5);
+    expect(envAudit.migrations).toHaveLength(6);
     expect(envAudit.migrations.map((m) => m.filename)).toEqual([
       '202612010001_contact_enquiry_consent.sql',
       '202612060001_seo_command_center.sql',
       '202612060002_seo_growth_engine.sql',
       '202612060003_seo_digital_authority.sql',
       '202612070001_search_research_expansion.sql',
+      '202612080001_bilingual_adjudication_and_workflow.sql',
     ]);
     expect(envAudit.migrations.every((m) => m.hasRlsEnabled && m.revokesPublicAccess)).toBe(true);
 
