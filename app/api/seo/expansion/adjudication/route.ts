@@ -462,6 +462,18 @@ export async function PATCH(request: Request) {
       );
     }
 
+    if (process.env.NODE_ENV !== 'test') {
+      return buildSeoApiResponse(
+        {
+          ok: false,
+          errorCode: 'CONFIGURATION_ERROR',
+          message: 'Atomic PostgreSQL RPC persistence is required outside unit test doubles.',
+        },
+        auth.requestId,
+        503
+      );
+    }
+
     if (!workflowRow) {
       const wfSeedRes = await service.from('seo_bilingual_draft_workflows').upsert(
         {
@@ -769,6 +781,18 @@ export async function PATCH(request: Request) {
         publicSitemapUrlsLocked: 742,
       },
       auth.requestId
+    );
+  }
+
+  if (process.env.NODE_ENV !== 'test') {
+    return buildSeoApiResponse(
+      {
+        ok: false,
+        errorCode: 'CONFIGURATION_ERROR',
+        message: 'Atomic PostgreSQL RPC workflow persistence is required outside unit test doubles.',
+      },
+      auth.requestId,
+      503
     );
   }
 

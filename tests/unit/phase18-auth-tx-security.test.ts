@@ -516,6 +516,54 @@ describe('Phase 18 — Server-Side Identity, Transaction Atomicity, Limits & Rev
     const rpcJson = (await rpcSuccess.json()) as { transactionMode?: string };
     expect(rpcJson.transactionMode).toBe('postgresql_rpc_atomic');
 
+    // 4b. Sequential non-RPC fallback strictly disabled outside NODE_ENV=test -> 503 CONFIGURATION_ERROR
+    mockState.rpcMode = false;
+    vi.stubEnv('NODE_ENV', 'production');
+    try {
+      const prodFallbackFinding = await PATCH(
+        new Request('https://shirsathassociates.in/api/seo/expansion/adjudication', {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-request-id': 'req-prod-no-rpc-1',
+          },
+          body: JSON.stringify({
+            action: 'adjudicate_finding',
+            findingId: 'P16-LEG-001',
+            reviewLane: 'advocate',
+            decision: 'REVISION_REQUIRED',
+            reviewedContentHash: willsHash,
+            expectedAdjudicationVersion: 1,
+            decisionReason: 'Ensure non-RPC fallback blocked in production.',
+          }),
+        })
+      );
+      expect(prodFallbackFinding.status).toBe(503);
+
+      const prodFallbackWf = await PATCH(
+        new Request('https://shirsathassociates.in/api/seo/expansion/adjudication', {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-request-id': 'req-prod-no-rpc-2',
+          },
+          body: JSON.stringify({
+            action: 'transition_draft_workflow',
+            targetId: 'P9_2-DRAFT-WILLS-SUCCESSION',
+            targetState: 'READY_FOR_ADVOCATE_REVIEW',
+            versionReviewed: 'p18-v1',
+            reviewedContentHash: willsHash,
+            expectedWorkflowVersion: 1,
+            comments: 'Ensure non-RPC workflow fallback blocked in production.',
+          }),
+        })
+      );
+      expect(prodFallbackWf.status).toBe(503);
+    } finally {
+      vi.unstubAllEnvs();
+      mockState.rpcMode = true;
+    }
+
     // 5. Rate-limit guard triggers 429 + Retry-After after 60 rapid PATCH requests
     let saw429 = false;
     let retryAfterHeader = '';
