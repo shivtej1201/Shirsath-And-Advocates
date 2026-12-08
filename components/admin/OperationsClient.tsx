@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import { Button } from '@/components/common/Button';
+import { NoticeCallout, StatusBadge, SurfaceCard } from '@/components/common/SurfaceCard';
 import type { ProviderStatusSummary, WorkerRunRecord } from '@/lib/seo-intelligence/types';
 
 export function OperationsClient({
@@ -107,30 +109,21 @@ export function OperationsClient({
   return (
     <div className="space-y-6">
       {opFeedback ? (
-        <div
-          role="status"
-          className="rounded-md border border-[#B08D57]/50 bg-[#F2EADF] px-4 py-2.5 text-xs text-[#171717]"
-        >
+        <NoticeCallout as="div" role="status" tone="gold" className="px-4 py-3 text-xs">
           {opFeedback}
-        </div>
+        </NoticeCallout>
       ) : null}
 
       <section aria-label="Search providers configuration" className="grid gap-4 md:grid-cols-3">
         {providers.map((p) => (
-          <div key={p.providerCode} className="rounded-lg border border-[#171717]/12 bg-white p-5">
+          <SurfaceCard key={p.providerCode}>
             <div className="flex items-start justify-between gap-2">
-              <h2 className="font-serif text-lg font-medium text-[#171717]">{p.displayName}</h2>
-              <span
-                className={`rounded px-2 py-0.5 text-[10px] font-semibold uppercase ${
-                  p.status === 'connected'
-                    ? 'bg-emerald-100 text-emerald-900'
-                    : 'bg-amber-100 text-amber-900'
-                }`}
-              >
+              <h2 className="font-serif text-lg font-medium text-charcoal">{p.displayName}</h2>
+              <StatusBadge tone={p.status === 'connected' ? 'success' : 'warning'} className="text-[10px] uppercase">
                 {p.status}
-              </span>
+              </StatusBadge>
             </div>
-            <p className="mt-2 text-xs text-[#6F6A62]">{p.note}</p>
+            <p className="mt-2 text-xs text-muted">{p.note}</p>
             {p.missingEnvKeys.length > 0 ? (
               <p className="mt-2 font-mono text-[11px] text-amber-900">
                 Missing env: {p.missingEnvKeys.join(', ')}
@@ -140,20 +133,18 @@ export function OperationsClient({
             {canManageProviders && p.providerCode === 'google_search_console' ? (
               <div className="mt-4 flex flex-wrap gap-2 text-xs">
                 <form action="/api/seo/providers/gsc/connect" method="GET">
-                  <button
-                    type="submit"
-                    className="rounded bg-[#171717] px-3 py-1.5 font-medium text-[#FAF9F6]"
-                  >
+                  <Button type="submit" variant="primary" size="sm">
                     Connect GSC OAuth
-                  </button>
+                  </Button>
                 </form>
-                <button
+                <Button
                   type="button"
+                  variant="outline"
+                  size="sm"
                   onClick={() => disconnectProvider('gsc')}
-                  className="rounded border border-[#171717]/20 px-3 py-1.5"
                 >
                   Disconnect
-                </button>
+                </Button>
               </div>
             ) : null}
 
@@ -164,91 +155,92 @@ export function OperationsClient({
                   placeholder="Bing Webmaster API Key"
                   value={bingApiKey}
                   onChange={(e) => setBingApiKey(e.target.value)}
-                  className="w-full rounded border border-[#171717]/20 bg-[#FAF9F6] px-2.5 py-1.5"
+                  className="min-h-[44px] w-full rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                 />
                 <input
                   type="url"
                   placeholder="https://shirsathassociates.in"
                   value={bingSiteUrl}
                   onChange={(e) => setBingSiteUrl(e.target.value)}
-                  className="w-full rounded border border-[#171717]/20 bg-[#FAF9F6] px-2.5 py-1.5"
+                  className="min-h-[44px] w-full rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                 />
-                <div className="flex gap-2">
-                  <button
-                    type="submit"
-                    className="rounded bg-[#171717] px-3 py-1.5 font-medium text-[#FAF9F6]"
-                  >
+                <div className="flex flex-wrap gap-2">
+                  <Button type="submit" variant="primary" size="sm">
                     Connect Bing API
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
+                    variant="outline"
+                    size="sm"
                     onClick={() => disconnectProvider('bing')}
-                    className="rounded border border-[#171717]/20 px-3 py-1.5"
                   >
                     Disconnect
-                  </button>
+                  </Button>
                 </div>
               </form>
             ) : null}
-          </div>
+          </SurfaceCard>
         ))}
       </section>
 
       {canExportReports ? (
-        <section className="rounded-lg border border-[#171717]/12 bg-white p-5">
-          <h2 className="font-serif text-xl font-medium text-[#171717]">
+        <SurfaceCard as="section">
+          <h2 className="font-serif text-xl font-medium text-charcoal">
             Native CSV &amp; Multi-Sheet Excel (.xlsx) Reports
           </h2>
-          <p className="mt-1 text-xs text-[#6F6A62]">
+          <p className="mt-1 text-xs text-muted">
             All workbooks enforce UTF-8 Devanagari rendering, formula-injection neutralization, and
             `X-Robots-Tag: noindex, nofollow`.
           </p>
           <div className="mt-4 flex flex-wrap gap-2 text-xs">
             {(['all', 'pages', 'queries', 'opportunities', 'recommendations', 'geo', 'local', 'technical', 'growth', 'authority'] as const).map(
               (scope) => (
-                <button
+                <Button
                   key={scope}
                   type="button"
+                  variant="secondary"
+                  size="sm"
                   onClick={() => downloadScopeXlsx(scope)}
-                  className="rounded-md border border-[#171717]/20 bg-[#FAF9F6] px-3 py-1.5 font-medium text-[#171717] hover:border-[#B08D57]"
                 >
                   XLSX: {scope}
-                </button>
+                </Button>
               )
             )}
           </div>
-        </section>
+        </SurfaceCard>
       ) : null}
 
-      <section className="rounded-lg border border-[#171717]/12 bg-white p-5">
+      <SurfaceCard as="section">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-serif text-xl font-medium text-[#171717]">
+            <h2 className="font-serif text-xl font-medium text-charcoal">
               PostgreSQL Background Workers &amp; Vercel Cron
             </h2>
-            <p className="mt-1 text-xs text-[#6F6A62]">
+            <p className="mt-1 text-xs text-muted">
               Idempotent job queue backed by `seo_worker_runs` with checkpoints and retry backoff.
             </p>
           </div>
           {!persisted ? (
-            <span className="rounded bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-900">
-              DB NOT_CONFIGURED
-            </span>
+            <StatusBadge tone="warning">DB NOT_CONFIGURED</StatusBadge>
           ) : null}
         </div>
 
         {canRunWorkers ? (
           <div className="mt-4 flex flex-wrap gap-2">
             {supportedJobs.map((job) => (
-              <button
+              <Button
                 key={job}
                 type="button"
+                variant="primary"
+                size="sm"
                 disabled={busyJob !== null || !persisted}
+                isLoading={busyJob === job}
+                loadingLabel={`Running ${job}...`}
                 onClick={() => triggerWorker(job)}
-                className="rounded-md bg-[#171717] px-3 py-1.5 font-mono text-[11px] text-[#FAF9F6] disabled:cursor-not-allowed disabled:opacity-45"
+                className="font-mono text-[11px]"
               >
-                {busyJob === job ? `Running ${job}...` : `Run ${job}`}
-              </button>
+                Run {job}
+              </Button>
             ))}
           </div>
         ) : null}
@@ -282,15 +274,16 @@ export function OperationsClient({
                     <td className="px-3 py-2 text-[#6F6A62]">{run.startedAt}</td>
                     <td className="px-3 py-2">
                       {canRunWorkers && (run.status === 'queued' || run.status === 'running') ? (
-                        <button
+                        <Button
                           type="button"
+                          variant="destructive"
+                          size="sm"
                           onClick={() => cancelRun(run.id)}
-                          className="rounded border border-red-700/30 px-2 py-0.5 text-[11px] text-red-900"
                         >
                           Cancel
-                        </button>
+                        </Button>
                       ) : (
-                        <span className="text-[#6F6A62]">—</span>
+                        <span className="text-muted">—</span>
                       )}
                     </td>
                   </tr>
@@ -299,7 +292,7 @@ export function OperationsClient({
             </tbody>
           </table>
         </div>
-      </section>
+      </SurfaceCard>
     </div>
   );
 }

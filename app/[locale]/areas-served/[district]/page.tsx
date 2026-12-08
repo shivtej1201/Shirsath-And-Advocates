@@ -261,7 +261,7 @@ export default async function DistrictHubPage({
                       </Link>
                       <Link
                         href={otherAdv.profileHref}
-                        className="text-xs text-muted underline decoration-charcoal/25 underline-offset-4 hover:text-gold-accessible"
+                        className="inline-flex min-h-[44px] items-center text-xs text-muted underline decoration-charcoal/25 underline-offset-4 hover:text-gold-accessible"
                       >
                         {otherAdv.name}
                       </Link>

@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Cormorant_Garamond, Inter } from 'next/font/google';
+import { buttonClasses } from '@/components/common/Button';
+import { Container } from '@/components/layout/Container';
 import { en } from '@/content/en';
 import { mr } from '@/content/mr';
 
@@ -38,7 +40,7 @@ export default function GlobalNotFound() {
           >
             {en.brand.skipToContent}
           </a>
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-5 sm:px-8">
+          <Container className="flex items-center justify-between">
             <Link href="/" className="flex min-h-[44px] items-center gap-3">
               <Image
                 src="/logo/shirsath-associates-logo.webp"
@@ -74,49 +76,45 @@ export default function GlobalNotFound() {
                 मराठी
               </Link>
             </div>
-          </div>
+          </Container>
         </header>
 
         <main
           id="main-content"
           tabIndex={-1}
-          className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 py-20 sm:px-8"
+          className="flex flex-1 flex-col justify-center py-20"
         >
-          <div className="max-w-2xl">
-            <p className="font-sans text-xs font-medium uppercase tracking-[0.22em] text-gold-accessible">
-              {en.notFound.eyebrow}
-            </p>
-            <h1 className="mt-3 font-serif text-4xl font-medium text-charcoal sm:text-5xl">
-              {en.notFound.title}
-            </h1>
-            <div aria-hidden="true" className="mt-5 h-px w-16 bg-gold/75" />
-            <p className="mt-5 font-sans text-base leading-relaxed text-muted">
-              {en.notFound.description}
-            </p>
-            <p className="mt-3 font-sans text-sm leading-relaxed text-muted">
-              {mr.notFound.title} {mr.notFound.description}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link
-                href="/"
-                className="inline-flex min-h-[44px] items-center border border-charcoal bg-charcoal px-6 py-2.5 font-sans text-sm font-medium text-ivory transition-colors hover:bg-charcoal/90"
-              >
-                {en.notFound.homeLabel}
-              </Link>
-              <Link
-                href="/mr"
-                className="inline-flex min-h-[44px] items-center border border-charcoal/30 px-6 py-2.5 font-sans text-sm font-medium text-charcoal transition-colors hover:border-charcoal"
-              >
-                {mr.notFound.homeLabel}
-              </Link>
+          <Container>
+            <div className="max-w-2xl">
+              <p className="font-sans text-xs font-medium uppercase tracking-[0.22em] text-gold-accessible">
+                {en.notFound.eyebrow}
+              </p>
+              <h1 className="mt-3 font-serif text-4xl font-medium text-charcoal sm:text-5xl">
+                {en.notFound.title}
+              </h1>
+              <div aria-hidden="true" className="mt-5 h-px w-16 bg-gold/75" />
+              <p className="mt-5 font-sans text-base leading-relaxed text-muted">
+                {en.notFound.description}
+              </p>
+              <p className="mt-3 font-sans text-sm leading-relaxed text-muted">
+                {mr.notFound.title} {mr.notFound.description}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Link href="/" className={buttonClasses({ variant: 'primary' })}>
+                  {en.notFound.homeLabel}
+                </Link>
+                <Link href="/mr" className={buttonClasses({ variant: 'outline' })}>
+                  {mr.notFound.homeLabel}
+                </Link>
+              </div>
             </div>
-          </div>
+          </Container>
         </main>
 
         <footer className="border-t border-gold/30 bg-charcoal py-6 text-ivory">
-          <div className="mx-auto max-w-6xl px-5 font-sans text-xs text-ivory/80 sm:px-8">
+          <Container className="font-sans text-xs text-ivory/80">
             © {new Date().getFullYear()} Shirsath &amp; Associates · Maharashtra, India
-          </div>
+          </Container>
         </footer>
       </body>
     </html>

@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { Button } from '@/components/common/Button';
+import { NoticeCallout, SurfaceCard } from '@/components/common/SurfaceCard';
 import { createClient } from '@/lib/supabase/client';
 
 export function AdminLoginClient({
@@ -46,36 +48,33 @@ export function AdminLoginClient({
 
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-12">
-      <div className="rounded-xl border border-[#171717]/15 bg-white p-8 shadow-sm">
-        <div className="mb-6 border-b border-[#171717]/10 pb-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7D5F32]">
+      <SurfaceCard variant="featured" padding="spacious" className="p-8">
+        <div className="mb-6 border-b border-charcoal/12 pb-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-accessible">
             Internal Operations Only
           </p>
-          <h1 className="mt-2 font-serif text-3xl font-medium text-[#171717]">
+          <h1 className="mt-2 font-serif text-3xl font-medium text-charcoal">
             SEO Command Center
           </h1>
-          <p className="mt-1.5 text-sm text-[#6F6A62]">
+          <p className="mt-1.5 text-sm leading-relaxed text-muted">
             Shirsath &amp; Associates — Allowlisted operator sign-in (owner, admin, analyst, or
             reviewer). No public registration is enabled.
           </p>
         </div>
 
         {!supabaseConfigured ? (
-          <div
-            role="status"
-            className="mb-5 rounded-lg border border-amber-700/30 bg-amber-50 p-4 text-xs text-amber-950"
-          >
+          <NoticeCallout as="div" role="status" tone="warning" className="mb-5 p-4 text-xs">
             <p className="font-semibold">Status: NOT_CONFIGURED</p>
             <p className="mt-1">
               Authentication is currently inactive in this environment. Server credentials must be
               configured before operator sign-in is enabled.
             </p>
-          </div>
+          </NoticeCallout>
         ) : null}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="admin-email" className="block text-xs font-medium text-[#171717]">
+            <label htmlFor="admin-email" className="block text-xs font-medium text-charcoal">
               Allowlisted Work Email
             </label>
             <input
@@ -87,12 +86,12 @@ export function AdminLoginClient({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="advocate@shirsathassociates.in"
-              className="mt-1.5 w-full rounded-md border border-[#171717]/20 bg-[#FAF9F6] px-3 py-2.5 text-sm text-[#171717] focus:border-[#B08D57]"
+              className="mt-1.5 min-h-[44px] w-full rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2.5 text-sm text-charcoal focus:border-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             />
           </div>
 
           <div>
-            <label htmlFor="admin-password" className="block text-xs font-medium text-[#171717]">
+            <label htmlFor="admin-password" className="block text-xs font-medium text-charcoal">
               Password
             </label>
             <input
@@ -103,33 +102,33 @@ export function AdminLoginClient({
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1.5 w-full rounded-md border border-[#171717]/20 bg-[#FAF9F6] px-3 py-2.5 text-sm text-[#171717] focus:border-[#B08D57]"
+              className="mt-1.5 min-h-[44px] w-full rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2.5 text-sm text-charcoal focus:border-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             />
           </div>
 
           {errorMsg ? (
-            <div
-              role="alert"
-              className="rounded-md border border-red-700/25 bg-red-50 px-3 py-2 text-xs text-red-900"
-            >
+            <NoticeCallout as="div" role="alert" tone="danger" className="px-3.5 py-2.5 text-xs">
               {errorMsg}
-            </div>
+            </NoticeCallout>
           ) : null}
 
-          <button
+          <Button
             type="submit"
-            disabled={submitting || !supabaseConfigured}
-            className="w-full rounded-md bg-[#171717] px-4 py-2.5 text-sm font-medium text-[#FAF9F6] transition hover:bg-[#2a2a2a] disabled:cursor-not-allowed disabled:opacity-50"
+            variant="primary"
+            disabled={!supabaseConfigured}
+            isLoading={submitting}
+            loadingLabel="Verifying session..."
+            className="w-full"
           >
-            {submitting ? 'Verifying session...' : 'Sign In to Command Center'}
-          </button>
+            Sign In to Command Center
+          </Button>
         </form>
 
-        <p className="mt-6 border-t border-[#171717]/10 pt-4 text-[11px] text-[#6F6A62]">
+        <p className="mt-6 border-t border-charcoal/12 pt-4 text-[11px] leading-relaxed text-muted">
           Strict separation notice: this portal never accesses client enquiries, privilege notes,
           or consent logs. Protected with <code className="font-mono">X-Robots-Tag: noindex, nofollow</code>.
         </p>
-      </div>
+      </SurfaceCard>
     </div>
   );
 }

@@ -171,7 +171,7 @@ export function AdvocateProfile({
                   {advocate.practiceAreasLabel}
                 </dt>
                 <dd className="sm:col-span-8">
-                  <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                  <ul className="grid gap-x-6 gap-y-0 sm:grid-cols-2">
                     {displayedPracticeSlugs.map((areaSlug) => (
                       <li key={areaSlug}>
                         <Link

@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import { Button } from '@/components/common/Button';
+import { StatusBadge, SurfaceCard } from '@/components/common/SurfaceCard';
 import type {
   ExternalReviewActionRecord,
   ExternalReviewActionState,
@@ -39,91 +41,83 @@ export function AuthorityWorkspaceClient({
   }
 
   return (
-    <section className="rounded-lg border border-[#171717]/12 bg-white p-5">
+    <SurfaceCard as="section">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="font-serif text-2xl font-medium text-[#171717]">
+          <h2 className="font-serif text-2xl font-medium text-charcoal">
             10-State Human-Gated External Review &amp; NAP Correction Queue
           </h2>
-          <p className="mt-1 text-xs text-[#6F6A62]">
+          <p className="mt-1 text-xs text-muted">
             Strict ethical policy: zero automated directory editing, zero paid link buying, and
             zero solicited/fake reviews. Every external correction tracks before/after values,
             evidence, compliance gate status, reviewer, and full action history.
           </p>
         </div>
         {!persisted ? (
-          <span className="rounded bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-900">
-            Preview Only · DB NOT_CONFIGURED
-          </span>
+          <StatusBadge tone="warning">Preview Only · DB NOT_CONFIGURED</StatusBadge>
         ) : null}
       </div>
 
       {statusMsg ? (
-        <p className="mt-3 rounded bg-[#F2EADF] px-3 py-2 text-xs text-[#171717]">{statusMsg}</p>
+        <p className="mt-3 border border-gold/40 bg-ivory px-3 py-2 text-xs text-charcoal">{statusMsg}</p>
       ) : null}
 
       <div className="mt-4 space-y-3">
         {actions.map((action) => (
           <article
             key={action.actionCode}
-            className="rounded border border-[#171717]/10 bg-[#FAF9F6] p-4"
+            className="border border-charcoal/14 bg-ivory-soft p-4"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                  <span className="font-mono font-semibold text-[#171717]">
+                  <span className="font-mono font-semibold text-charcoal">
                     {action.actionCode}
                   </span>
-                  <span className="rounded bg-[#F2EADF] px-2 py-0.5 font-medium text-[#7D5F32]">
-                    {action.workflowState}
-                  </span>
-                  <span
-                    className={`rounded px-2 py-0.5 font-semibold ${
-                      action.complianceStatus === 'blocked'
-                        ? 'bg-red-100 text-red-900'
-                        : 'bg-emerald-50 text-emerald-900'
-                    }`}
-                  >
+                  <StatusBadge tone="gold">{action.workflowState}</StatusBadge>
+                  <StatusBadge tone={action.complianceStatus === 'blocked' ? 'danger' : 'success'}>
                     Compliance: {action.complianceStatus}
-                  </span>
-                  <span className="font-mono text-[#6F6A62]">{action.actionType}</span>
+                  </StatusBadge>
+                  <span className="font-mono text-muted">{action.actionType}</span>
                 </div>
-                <p className="mt-1 font-mono text-xs text-[#6F6A62]">{action.platformOrUrl}</p>
-                <p className="mt-2 text-xs text-[#171717]">{action.proposedInstruction}</p>
+                <p className="mt-1 font-mono text-xs text-muted">{action.platformOrUrl}</p>
+                <p className="mt-2 text-xs text-charcoal">{action.proposedInstruction}</p>
                 <div className="mt-2 grid gap-2 text-[11px] sm:grid-cols-2">
-                  <div className="rounded border border-[#171717]/10 bg-white p-2">
-                    <span className="font-semibold text-[#6F6A62]">Before: </span>
+                  <div className="border border-charcoal/12 bg-white p-2">
+                    <span className="font-semibold text-muted">Before: </span>
                     {action.beforeValue}
                   </div>
-                  <div className="rounded border border-[#B08D57]/30 bg-white p-2">
-                    <span className="font-semibold text-[#7D5F32]">After: </span>
+                  <div className="border border-gold/40 bg-white p-2">
+                    <span className="font-semibold text-gold-accessible">After: </span>
                     {action.afterValue}
                   </div>
                 </div>
-                <p className="mt-1.5 text-[11px] text-[#6F6A62]">
+                <p className="mt-1.5 text-[11px] text-muted">
                   {action.complianceNotes} · History entries: {action.actionHistory.length}
                 </p>
               </div>
 
               {canApprove && persisted ? (
-                <div className="flex gap-2 text-xs">
+                <div className="flex flex-wrap gap-2 text-xs">
                   {action.workflowState === 'awaiting_approval' ? (
                     <>
-                      <button
+                      <Button
                         type="button"
+                        variant="primary"
+                        size="sm"
                         disabled={action.complianceStatus === 'blocked'}
                         onClick={() => transitionAction(action.actionCode, 'approved')}
-                        className="rounded bg-[#171717] px-3 py-1.5 text-[#FAF9F6] disabled:opacity-40"
                       >
                         Approve
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         type="button"
+                        variant="outline"
+                        size="sm"
                         onClick={() => transitionAction(action.actionCode, 'rejected')}
-                        className="rounded border border-[#171717]/20 px-3 py-1.5"
                       >
                         Reject
-                      </button>
+                      </Button>
                     </>
                   ) : null}
                 </div>
@@ -132,6 +126,6 @@ export function AuthorityWorkspaceClient({
           </article>
         ))}
       </div>
-    </section>
+    </SurfaceCard>
   );
 }

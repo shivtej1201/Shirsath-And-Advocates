@@ -32,11 +32,11 @@ export function HorizontalDistributionChart({
   return (
     <section
       aria-label={title}
-      className="rounded-lg border border-[#171717]/12 bg-white p-5 shadow-xs"
+      className="rounded-none border border-charcoal/14 bg-white p-5 sm:p-6"
     >
       <div className="mb-4">
-        <h2 className="font-serif text-xl font-medium text-[#171717]">{title}</h2>
-        {subtitle ? <p className="mt-1 text-xs text-[#6F6A62]">{subtitle}</p> : null}
+        <h2 className="font-serif text-xl font-medium text-charcoal">{title}</h2>
+        {subtitle ? <p className="mt-1 text-xs text-muted">{subtitle}</p> : null}
       </div>
 
       <div className="space-y-3">
@@ -55,7 +55,7 @@ export function HorizontalDistributionChart({
               <svg
                 viewBox="0 0 100 6"
                 preserveAspectRatio="none"
-                className="h-2 w-full rounded-full bg-[#F2EADF]"
+                className="h-2 w-full bg-ivory-deep"
                 role="img"
                 aria-label={`${item.label}: ${item.value}`}
               >
@@ -64,7 +64,6 @@ export function HorizontalDistributionChart({
                   y="0"
                   width={Math.max(2, widthPct)}
                   height="6"
-                  rx="3"
                   fill={fill}
                 />
               </svg>

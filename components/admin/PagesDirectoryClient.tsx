@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import { Button } from '@/components/common/Button';
+import { StatusBadge, SurfaceCard } from '@/components/common/SurfaceCard';
 import type { SeoPageInventoryRecord } from '@/lib/seo-intelligence/types';
 
 export function PagesDirectoryClient({
@@ -40,7 +42,7 @@ export function PagesDirectoryClient({
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 rounded-lg border border-[#171717]/12 bg-white p-4 sm:grid-cols-2 lg:grid-cols-5">
+      <SurfaceCard padding="compact" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <input
           type="search"
           aria-label="Filter pages by URL path, title, or heading"
@@ -50,7 +52,7 @@ export function PagesDirectoryClient({
             setPageNum(1);
           }}
           placeholder="Search path, title, Marathi heading..."
-          className="rounded-md border border-[#171717]/20 bg-[#FAF9F6] px-3 py-2 text-xs text-[#171717]"
+          className="min-h-[44px] rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
         />
 
         <select
@@ -60,7 +62,7 @@ export function PagesDirectoryClient({
             setLocale(e.target.value as 'all' | 'en' | 'mr');
             setPageNum(1);
           }}
-          className="rounded-md border border-[#171717]/20 bg-[#FAF9F6] px-3 py-2 text-xs text-[#171717]"
+          className="min-h-[44px] rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
         >
           <option value="all">All Locales (EN + MR)</option>
           <option value="en">English (/en)</option>
@@ -74,7 +76,7 @@ export function PagesDirectoryClient({
             setPageType(e.target.value);
             setPageNum(1);
           }}
-          className="rounded-md border border-[#171717]/20 bg-[#FAF9F6] px-3 py-2 text-xs text-[#171717]"
+          className="min-h-[44px] rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
         >
           <option value="all">All Page Types</option>
           {facets.pageTypes.map((pt) => (
@@ -91,7 +93,7 @@ export function PagesDirectoryClient({
             setDistrict(e.target.value);
             setPageNum(1);
           }}
-          className="rounded-md border border-[#171717]/20 bg-[#FAF9F6] px-3 py-2 text-xs text-[#171717]"
+          className="min-h-[44px] rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
         >
           <option value="all">All 4 Districts</option>
           {facets.districts.map((d) => (
@@ -108,7 +110,7 @@ export function PagesDirectoryClient({
             setPractice(e.target.value);
             setPageNum(1);
           }}
-          className="rounded-md border border-[#171717]/20 bg-[#FAF9F6] px-3 py-2 text-xs text-[#171717]"
+          className="min-h-[44px] rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
         >
           <option value="all">All 8 Practices</option>
           {facets.practices.map((pr) => (
@@ -117,39 +119,41 @@ export function PagesDirectoryClient({
             </option>
           ))}
         </select>
-      </div>
+      </SurfaceCard>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6F6A62]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
         <span>
-          Showing <strong className="text-[#171717]">{filtered.length}</strong> of{' '}
+          Showing <strong className="text-charcoal">{filtered.length}</strong> of{' '}
           {initialPages.length} canonical indexable pages
         </span>
         <div className="flex items-center gap-2">
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="sm"
             disabled={clampedPage <= 1}
             onClick={() => setPageNum((p) => Math.max(1, p - 1))}
-            className="rounded border border-[#171717]/20 bg-white px-2.5 py-1 disabled:opacity-40"
           >
             Prev
-          </button>
+          </Button>
           <span className="tabular-nums">
             Page {clampedPage} / {totalPages}
           </span>
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="sm"
             disabled={clampedPage >= totalPages}
             onClick={() => setPageNum((p) => Math.min(totalPages, p + 1))}
-            className="rounded border border-[#171717]/20 bg-white px-2.5 py-1 disabled:opacity-40"
           >
             Next
-          </button>
+          </Button>
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-[#171717]/12 bg-white shadow-xs">
+      <SurfaceCard className="overflow-x-auto p-0 sm:p-0">
         <table className="w-full border-collapse text-left text-xs">
-          <thead className="border-b border-[#171717]/12 bg-[#F2EADF]/60 text-[11px] uppercase tracking-wider text-[#6F6A62]">
+          <thead className="border-b border-charcoal/14 bg-ivory-deep/70 text-[11px] uppercase tracking-wider text-muted">
             <tr>
               <th className="px-4 py-3 font-semibold">Canonical Path</th>
               <th className="px-3 py-3 font-semibold">Locale</th>
@@ -176,92 +180,90 @@ export function PagesDirectoryClient({
                   <span className="font-normal text-[#6F6A62]">/100</span>
                 </td>
                 <td className="px-3 py-2.5">
-                  <span className="rounded bg-[#F2EADF] px-2 py-0.5 text-[10px] font-medium text-[#7D5F32]">
+                  <StatusBadge tone="gold" className="px-2 py-0.5 text-[10px]">
                     {p.healthBreakdown.searchPerformanceStatus === 'measured'
                       ? 'Measured'
                       : 'Unavailable'}
-                  </span>
+                  </StatusBadge>
                 </td>
                 <td className="px-3 py-2.5">
-                  <button
+                  <Button
                     type="button"
+                    variant="outline"
+                    size="sm"
                     onClick={() => setSelected(p)}
-                    className="rounded border border-[#171717]/20 px-2 py-1 text-[11px] font-medium hover:border-[#B08D57]"
                   >
                     Breakdown
-                  </button>
+                  </Button>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
-      </div>
+      </SurfaceCard>
 
       {selected ? (
-        <aside
+        <SurfaceCard
+          as="aside"
+          variant="featured"
           aria-label="Explainable health score breakdown"
-          className="rounded-lg border border-[#B08D57]/50 bg-white p-5 shadow-sm"
         >
-          <div className="flex items-start justify-between gap-4 border-b border-[#171717]/10 pb-3">
+          <div className="flex items-start justify-between gap-4 border-b border-charcoal/12 pb-3">
             <div>
-              <p className="font-mono text-xs text-[#7D5F32]">{selected.canonicalPath}</p>
-              <h3 className="mt-1 font-serif text-xl font-medium text-[#171717]">
+              <p className="font-mono text-xs text-gold-accessible">{selected.canonicalPath}</p>
+              <h3 className="mt-1 font-serif text-xl font-medium text-charcoal">
                 {selected.h1}
               </h3>
             </div>
-            <button
-              type="button"
-              onClick={() => setSelected(null)}
-              className="rounded border border-[#171717]/20 px-2.5 py-1 text-xs"
-            >
+            <Button type="button" variant="outline" size="sm" onClick={() => setSelected(null)}>
               Close
-            </button>
+            </Button>
           </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-4 lg:grid-cols-7">
-            <div className="rounded bg-[#FAF9F6] p-3 text-xs">
-              <p className="text-[#6F6A62]">Technical SEO</p>
+            <div className="border border-charcoal/12 bg-ivory-soft p-3 text-xs">
+              <p className="text-muted">Technical SEO</p>
               <p className="mt-1 text-base font-semibold">{selected.healthBreakdown.technicalSeo}/25</p>
             </div>
-            <div className="rounded bg-[#FAF9F6] p-3 text-xs">
-              <p className="text-[#6F6A62]">Search Perf</p>
+            <div className="border border-charcoal/12 bg-ivory-soft p-3 text-xs">
+              <p className="text-muted">Search Perf</p>
               <p className="mt-1 text-base font-semibold">
                 {selected.healthBreakdown.searchPerformance === null
                   ? 'N/A (0/20)'
                   : `${selected.healthBreakdown.searchPerformance}/20`}
               </p>
             </div>
-            <div className="rounded bg-[#FAF9F6] p-3 text-xs">
-              <p className="text-[#6F6A62]">Content Quality</p>
+            <div className="border border-charcoal/12 bg-ivory-soft p-3 text-xs">
+              <p className="text-muted">Content Quality</p>
               <p className="mt-1 text-base font-semibold">{selected.healthBreakdown.contentQuality}/20</p>
             </div>
-            <div className="rounded bg-[#FAF9F6] p-3 text-xs">
-              <p className="text-[#6F6A62]">Search Intent</p>
+            <div className="border border-charcoal/12 bg-ivory-soft p-3 text-xs">
+              <p className="text-muted">Search Intent</p>
               <p className="mt-1 text-base font-semibold">
                 {selected.healthBreakdown.searchIntentAlignment}/10
               </p>
             </div>
-            <div className="rounded bg-[#FAF9F6] p-3 text-xs">
-              <p className="text-[#6F6A62]">Internal Links</p>
+            <div className="border border-charcoal/12 bg-ivory-soft p-3 text-xs">
+              <p className="text-muted">Internal Links</p>
               <p className="mt-1 text-base font-semibold">
                 {selected.healthBreakdown.internalLinking}/10
               </p>
             </div>
-            <div className="rounded bg-[#FAF9F6] p-3 text-xs">
-              <p className="text-[#6F6A62]">Structured Data</p>
+            <div className="border border-charcoal/12 bg-ivory-soft p-3 text-xs">
+              <p className="text-muted">Structured Data</p>
               <p className="mt-1 text-base font-semibold">
                 {selected.healthBreakdown.structuredData}/10
               </p>
             </div>
-            <div className="rounded bg-[#FAF9F6] p-3 text-xs">
-              <p className="text-[#6F6A62]">Localization</p>
+            <div className="border border-charcoal/12 bg-ivory-soft p-3 text-xs">
+              <p className="text-muted">Localization</p>
               <p className="mt-1 text-base font-semibold">
                 {selected.healthBreakdown.localization}/5
               </p>
             </div>
           </div>
-          <p className="mt-4 text-xs text-[#7D5F32]">{selected.healthBreakdown.disclaimer}</p>
+          <p className="mt-4 text-xs text-gold-accessible">{selected.healthBreakdown.disclaimer}</p>
           {selected.healthBreakdown.deductions.length > 0 ? (
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#6F6A62]">
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-muted">
               {selected.healthBreakdown.deductions.map((ded, idx) => (
                 <li key={idx}>{ded}</li>
               ))}
@@ -272,7 +274,7 @@ export function PagesDirectoryClient({
               {selected.healthBreakdown.availableMaxPoints}).
             </p>
           )}
-        </aside>
+        </SurfaceCard>
       ) : null}
     </div>
   );

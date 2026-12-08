@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import { Button } from '@/components/common/Button';
+import { SurfaceCard } from '@/components/common/SurfaceCard';
 import type { GeoBenchmarkSummaryItem } from '@/lib/seo-intelligence/geo-monitor';
 
 export function GeoObservationsClient({
@@ -57,7 +59,7 @@ export function GeoObservationsClient({
       {canVerify ? (
         <form
           onSubmit={handleRecordObservation}
-          className="rounded-lg border border-[#171717]/12 bg-white p-5 shadow-xs"
+          className="border border-charcoal/14 bg-white p-5"
         >
           <h2 className="font-serif text-xl font-medium text-[#171717]">
             Log Verified Manual AI Visibility Observation
@@ -72,7 +74,7 @@ export function GeoObservationsClient({
               aria-label="Benchmark query"
               value={benchmarkQueryId}
               onChange={(e) => setBenchmarkQueryId(e.target.value)}
-              className="rounded-md border border-[#171717]/20 bg-[#FAF9F6] px-3 py-2 text-xs"
+              className="min-h-[44px] rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               {benchmarks.slice(0, 120).map((b) => (
                 <option key={b.id} value={b.id}>
@@ -85,7 +87,7 @@ export function GeoObservationsClient({
               aria-label="AI Platform"
               value={provider}
               onChange={(e) => setProvider(e.target.value)}
-              className="rounded-md border border-[#171717]/20 bg-[#FAF9F6] px-3 py-2 text-xs"
+              className="min-h-[44px] rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               <option value="google_ai_overviews">Google AI Overviews</option>
               <option value="chatgpt_search">ChatGPT Search</option>
@@ -100,7 +102,7 @@ export function GeoObservationsClient({
               placeholder="https://... cited source URL"
               value={citedSourceUrl}
               onChange={(e) => setCitedSourceUrl(e.target.value)}
-              className="rounded-md border border-[#171717]/20 bg-[#FAF9F6] px-3 py-2 text-xs"
+              className="min-h-[44px] rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             />
 
             <input
@@ -108,7 +110,7 @@ export function GeoObservationsClient({
               placeholder="https://... optional search result URL"
               value={resultUrl}
               onChange={(e) => setResultUrl(e.target.value)}
-              className="rounded-md border border-[#171717]/20 bg-[#FAF9F6] px-3 py-2 text-xs"
+              className="min-h-[44px] rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             />
 
             <input
@@ -118,13 +120,13 @@ export function GeoObservationsClient({
               placeholder="Evidence verification note (min 8 chars)"
               value={evidenceNote}
               onChange={(e) => setEvidenceNote(e.target.value)}
-              className="rounded-md border border-[#171717]/20 bg-[#FAF9F6] px-3 py-2 text-xs sm:col-span-2"
+              className="min-h-[44px] rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal sm:col-span-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             />
           </div>
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-4 text-xs">
-            <div className="flex items-center gap-4">
-              <label className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-4">
+              <label className="flex min-h-[44px] items-center gap-2">
                 <input
                   type="checkbox"
                   checked={firmMentioned}
@@ -132,7 +134,7 @@ export function GeoObservationsClient({
                 />
                 Firm mentioned
               </label>
-              <label className="flex items-center gap-1.5">
+              <label className="flex min-h-[44px] items-center gap-2">
                 <input
                   type="checkbox"
                   checked={websiteCited}
@@ -141,13 +143,9 @@ export function GeoObservationsClient({
                 Website URL cited
               </label>
             </div>
-            <button
-              type="submit"
-              disabled={!persisted}
-              className="rounded-md bg-[#171717] px-4 py-2 text-xs font-medium text-[#FAF9F6] disabled:opacity-45"
-            >
+            <Button type="submit" variant="primary" size="sm" disabled={!persisted}>
               {persisted ? 'Record Observation' : 'Requires Live Supabase'}
-            </button>
+            </Button>
           </div>
 
           {statusMsg ? (
@@ -164,7 +162,7 @@ export function GeoObservationsClient({
           aria-label="Filter GEO benchmarks by locale"
           value={locale}
           onChange={(e) => setLocale(e.target.value as 'all' | 'en' | 'mr')}
-          className="rounded-md border border-[#171717]/20 bg-white px-3 py-1.5 text-xs"
+          className="min-h-[44px] border border-charcoal/25 bg-white px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
         >
           <option value="all">All ({benchmarks.length})</option>
           <option value="en">English Only</option>
@@ -172,9 +170,9 @@ export function GeoObservationsClient({
         </select>
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-[#171717]/12 bg-white shadow-xs">
+      <SurfaceCard className="overflow-x-auto p-0 sm:p-0">
         <table className="w-full border-collapse text-left text-xs">
-          <thead className="border-b border-[#171717]/12 bg-[#F2EADF]/60 text-[11px] uppercase tracking-wider text-[#6F6A62]">
+          <thead className="border-b border-charcoal/14 bg-ivory-deep/60 text-[11px] uppercase tracking-wider text-muted">
             <tr>
               <th className="px-4 py-3 font-semibold">Query</th>
               <th className="px-3 py-3 font-semibold">Locale</th>
@@ -183,21 +181,21 @@ export function GeoObservationsClient({
               <th className="px-3 py-3 font-semibold">AI Citation State</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#171717]/8">
+          <tbody className="divide-y divide-charcoal/10">
             {visibleBenchmarks.map((b) => (
               <tr key={b.id}>
-                <td className="px-4 py-2.5 text-[#171717]">{b.query}</td>
-                <td className="px-3 py-2.5 uppercase text-[#6F6A62]">{b.locale}</td>
-                <td className="px-3 py-2.5 font-mono text-[11px] text-[#6F6A62]">
+                <td className="px-4 py-2.5 text-charcoal">{b.query}</td>
+                <td className="px-3 py-2.5 uppercase text-muted">{b.locale}</td>
+                <td className="px-3 py-2.5 font-mono text-[11px] text-muted">
                   {b.expectedPath}
                 </td>
                 <td className="px-3 py-2.5">
-                  <span className="rounded bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-900">
+                  <span className="border border-emerald-700/20 bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-900">
                     SSR Ready
                   </span>
                 </td>
                 <td className="px-3 py-2.5">
-                  <span className="rounded bg-[#F2EADF] px-2 py-0.5 text-[10px] font-medium text-[#7D5F32]">
+                  <span className="bg-ivory-deep px-2 py-0.5 text-[10px] font-medium text-gold-accessible">
                     {b.aiCitationStatus}
                   </span>
                 </td>
@@ -205,7 +203,7 @@ export function GeoObservationsClient({
             ))}
           </tbody>
         </table>
-      </div>
+      </SurfaceCard>
     </div>
   );
 }

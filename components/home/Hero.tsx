@@ -20,7 +20,7 @@ export function Hero({ content }: HeroProps) {
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent"
       />
       <Container className="relative z-10 w-full">
-        <div className="pt-[168px] pb-24 min-[380px]:pt-[182px] sm:pt-[204px] sm:pb-14 md:max-w-[24.5rem] md:py-18 lg:max-w-[36rem] lg:py-20 xl:max-w-[41rem]">
+        <div className="pt-[156px] pb-24 min-[380px]:pt-[170px] sm:pt-[204px] sm:pb-14 md:max-w-[24.5rem] md:py-18 lg:max-w-[36rem] lg:py-20 xl:max-w-[41rem]">
           <p className="hero-rise font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-gold sm:text-xs sm:tracking-[0.26em]">
             {home.eyebrow}
           </p>
@@ -40,11 +40,11 @@ export function Hero({ content }: HeroProps) {
           <p className="mt-5 max-w-[56ch] font-sans text-[15px] leading-[1.68] text-ivory/90 sm:mt-6 sm:text-lg sm:leading-[1.72]">
             {home.factualDescription}
           </p>
-          <div className="mt-7 flex flex-col items-start gap-3.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7 sm:gap-y-4">
+          <div className="mt-7 flex flex-col items-start gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7 sm:gap-y-4">
             <LinkButton
               href={localizedPath(locale, 'advocates')}
               variant="light"
-              className="group w-full sm:w-auto"
+              className="group w-auto max-w-full"
             >
               <span>{home.primaryCta}</span>
               <ArrowRight

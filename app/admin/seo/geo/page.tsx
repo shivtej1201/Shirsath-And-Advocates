@@ -11,11 +11,11 @@ export default async function AdminSeoGeoPage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-lg border border-[#171717]/12 bg-white p-5">
-        <h1 className="font-serif text-3xl font-medium text-[#171717]">
+      <div className="border border-charcoal/14 bg-white p-5">
+        <h1 className="font-serif text-3xl font-medium text-charcoal">
           GEO / AEO &amp; AI Search Visibility Intelligence
         </h1>
-        <p className="mt-1 text-xs text-[#6F6A62]">
+        <p className="mt-1 text-xs text-muted">
           {geo.totalQueries} benchmark prompts ({geo.enCount} EN · {geo.mrCount} MR). SSR retrieval
           and `/llms.txt` + `/llms-full.txt` readiness are verified automatically; AI citations on
           ChatGPT, Perplexity, Gemini, Claude, and AI Overviews are recorded exclusively via manual

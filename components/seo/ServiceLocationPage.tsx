@@ -15,6 +15,7 @@ import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
 import { AdvocateCoverageCard } from '@/components/advocate/AdvocateCoverageCard';
 import { LinkButton } from '@/components/common/Button';
+import { NoticeCallout } from '@/components/common/SurfaceCard';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { AuthoritativeSources } from '@/components/seo/EntitySummaryAndSources';
@@ -119,7 +120,7 @@ export function ServiceLocationPage({
       <Section surface="white">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="space-y-10 lg:col-span-8">
-            <div className="border-l-2 border-gold bg-ivory/50 p-5">
+            <NoticeCallout as="div">
               <p className="font-sans text-xs font-medium uppercase tracking-[0.18em] text-gold-accessible">
                 {isPending ? ui.statusBadgePending : ui.statusBadgeVerified}
               </p>
@@ -132,7 +133,7 @@ export function ServiceLocationPage({
               <p className="mt-2 font-sans text-xs leading-relaxed text-muted">
                 {location.verificationNote[locale]}
               </p>
-            </div>
+            </NoticeCallout>
 
             <article className="space-y-4">
               <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">

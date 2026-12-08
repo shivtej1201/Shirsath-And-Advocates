@@ -387,8 +387,13 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
         </div>
 
         <div className="pt-2">
-          <Button type="submit" variant="primary" disabled={isSubmitting}>
-            {isSubmitting ? fields.submitting : fields.submit}
+          <Button
+            type="submit"
+            variant="primary"
+            isLoading={isSubmitting}
+            loadingLabel={fields.submitting}
+          >
+            {fields.submit}
           </Button>
         </div>
       </form>

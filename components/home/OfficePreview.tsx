@@ -57,10 +57,10 @@ export function OfficePreview({ content }: OfficePreviewProps) {
                     />
                   </Link>
                   <p className="font-sans text-xs text-muted">{courtScopeText}</p>
-                  <p className="mt-1 font-sans text-xs text-charcoal/85">
+                  <p className="font-sans text-xs text-charcoal/85">
                     <Link
                       href={assignedAdv.profileHref}
-                      className="underline decoration-charcoal/25 underline-offset-4 hover:text-gold-accessible"
+                      className="inline-flex min-h-[44px] items-center underline decoration-charcoal/25 underline-offset-4 hover:text-gold-accessible"
                     >
                       {assignedAdv.name}
                     </Link>

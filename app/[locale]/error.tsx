@@ -1,9 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
-import { Button } from '@/components/common/Button';
+import { Button, LinkButton } from '@/components/common/Button';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { OPERATIONAL_EVENTS } from '@/lib/observability/errors';
@@ -49,12 +48,9 @@ export default function LocaleErrorBoundary({
           <Button type="button" variant="primary" onClick={() => retry()}>
             {isMr ? 'पुन्हा प्रयत्न करा' : 'Try Again'}
           </Button>
-          <Link
-            href={homeHref}
-            className="inline-flex min-h-[44px] items-center border border-charcoal/30 px-6 py-2.5 font-sans text-sm font-medium text-charcoal transition-colors hover:border-charcoal"
-          >
+          <LinkButton href={homeHref} variant="outline">
             {isMr ? 'मुख्य पृष्ठाकडे जा' : 'Return to Home'}
-          </Link>
+          </LinkButton>
         </div>
       </div>
     </Section>

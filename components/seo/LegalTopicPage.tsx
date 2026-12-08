@@ -6,6 +6,7 @@ import { getLegalResourcesUi } from '@/lib/legal-topics';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
 import { LinkButton } from '@/components/common/Button';
+import { NoticeCallout } from '@/components/common/SurfaceCard';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { AuthoritativeSources } from '@/components/seo/EntitySummaryAndSources';
@@ -70,9 +71,8 @@ export function LegalTopicPage({
       <Section surface="white">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="space-y-10 lg:col-span-8">
-            <aside
+            <NoticeCallout
               aria-label={isMr ? 'संक्षिप्त कायदेशीर सारांश' : 'Direct Legal Reference Summary'}
-              className="border-l-2 border-gold bg-ivory/50 p-6"
             >
               <h2 className="font-serif text-xl font-medium text-charcoal sm:text-2xl">
                 {isMr ? `${entry.title} — संक्षिप्त माहिती` : `What does ${entry.title} involve?`}
@@ -83,7 +83,7 @@ export function LegalTopicPage({
               <p className="mt-2 font-sans text-xs leading-relaxed text-muted">
                 {entry.whenAdviceRelevant}
               </p>
-            </aside>
+            </NoticeCallout>
 
             <article className="space-y-4">
               <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
@@ -293,16 +293,18 @@ export function LegalTopicPage({
                 </h2>
                 <ul className="mt-4 space-y-3">
                   {entry.assignedAdvocates.map((adv) => (
-                    <li key={adv.advocateId} className="border border-charcoal/12 bg-ivory/40 p-4">
+                    <li key={adv.advocateId}>
                       <Link
                         href={adv.href}
-                        className="block font-serif text-base font-medium text-charcoal hover:text-gold-accessible"
+                        className="group flex min-h-[44px] flex-col justify-center border border-charcoal/14 bg-ivory-soft p-4 transition-colors hover:border-gold"
                       >
-                        {adv.name}
+                        <span className="font-serif text-base font-medium text-charcoal group-hover:text-gold-accessible">
+                          {adv.name}
+                        </span>
+                        <span className="mt-0.5 font-sans text-xs text-muted">
+                          {adv.regionLabel}
+                        </span>
                       </Link>
-                      <p className="mt-0.5 font-sans text-xs text-muted">
-                        {adv.regionLabel}
-                      </p>
                     </li>
                   ))}
                 </ul>
@@ -348,12 +350,14 @@ export function LegalTopicPage({
                   {ui.contactEnquiryLabel}
                 </LinkButton>
                 {channels.phoneHref ? (
-                  <a
+                  <LinkButton
                     href={channels.phoneHref}
-                    className="inline-flex min-h-[44px] items-center justify-center border border-charcoal/20 px-4 py-2 font-sans text-xs font-medium tracking-[0.14em] text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                    variant="outline"
+                    size="sm"
+                    className="tracking-[0.12em]"
                   >
                     {channels.phoneDisplay}
-                  </a>
+                  </LinkButton>
                 ) : null}
               </div>
               <div className="mt-4 flex flex-wrap gap-4 border-t border-charcoal/12 pt-4">

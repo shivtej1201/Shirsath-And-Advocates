@@ -11,6 +11,7 @@ import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
 import { AdvocateCoverageCard } from '@/components/advocate/AdvocateCoverageCard';
 import { LinkButton } from '@/components/common/Button';
+import { NoticeCallout } from '@/components/common/SurfaceCard';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { getSourcesForTopicLocation } from '@/lib/content-sources';
@@ -85,7 +86,7 @@ export function TopicLocationPage({
       <Section surface="white">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="space-y-10 lg:col-span-8">
-            <div className="border-l-2 border-gold bg-ivory/50 p-5">
+            <NoticeCallout as="div">
               <p className="font-sans text-xs font-medium uppercase tracking-[0.18em] text-gold-accessible">
                 {entry.advocateName} · {entry.advocateDesignation}
               </p>
@@ -94,7 +95,7 @@ export function TopicLocationPage({
                   ? `संपर्क व व्हॉट्सअ‍ॅप: ${officeSnapshot.phoneDisplay} · उपलब्धता: ${officeSnapshot.availability} · कार्यालय वेळ: ${officeSnapshot.officeHours} · अधिकृत कार्यालय तपशील कार्यालय पृष्ठावर पहा.`
                   : `Mobile & WhatsApp: ${officeSnapshot.phoneDisplay} · Availability: ${officeSnapshot.availability} · Office Hours: ${officeSnapshot.officeHours} · Central office particulars on the Office page.`}
               </p>
-            </div>
+            </NoticeCallout>
 
             <article className="space-y-4">
               <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
@@ -328,12 +329,14 @@ export function TopicLocationPage({
                   {ui.contactEnquiryLabel}
                 </LinkButton>
                 {channels.phoneHref ? (
-                  <a
+                  <LinkButton
                     href={channels.phoneHref}
-                    className="inline-flex min-h-[44px] items-center justify-center border border-charcoal/20 px-4 py-2 font-sans text-xs font-medium tracking-[0.14em] text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                    variant="outline"
+                    size="sm"
+                    className="tracking-[0.12em]"
                   >
                     {siteContent.office.phoneValue}
-                  </a>
+                  </LinkButton>
                 ) : null}
               </div>
               <div className="mt-4 flex flex-wrap gap-4 border-t border-charcoal/12 pt-4">

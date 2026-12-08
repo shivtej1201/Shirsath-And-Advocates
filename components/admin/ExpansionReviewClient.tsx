@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import { Button } from '@/components/common/Button';
+import { NoticeCallout, StatusBadge, SurfaceCard } from '@/components/common/SurfaceCard';
 import type { ExpansionApprovalRecord, ExpansionReleaseStatus } from '@/lib/seo/expansion-governance';
 import type {
   ResearchClusterDecision,
@@ -173,14 +175,14 @@ export function ExpansionReviewClient({
   }
 
   return (
-    <section className="rounded-lg border border-[#171717]/12 bg-white p-5">
+    <SurfaceCard as="section">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="font-serif text-xl font-medium text-[#171717]">
+          <h2 className="font-serif text-xl font-medium text-charcoal">
             Controlled Page Expansion &amp; Human Approval Queue ({visibleClusters.length} of{' '}
             {clusters.length})
           </h2>
-          <p className="mt-1 text-xs text-[#6F6A62]">
+          <p className="mt-1 text-xs text-muted">
             Persistence mode: <span className="font-mono">{syncState.mode}</span> | Source SHA-256:{' '}
             <span className="font-mono">{workbookChecksum.slice(0, 12)}</span> | Live public pages
             remain locked at 742 regardless of queue status.
@@ -188,42 +190,39 @@ export function ExpansionReviewClient({
         </div>
 
         {canGenerate ? (
-          <button
+          <Button
             type="button"
-            disabled={busyKey === '__sync__'}
+            variant="primary"
+            size="sm"
+            isLoading={busyKey === '__sync__'}
+            loadingLabel="Syncing..."
             onClick={handleSyncWorkbook}
-            className="rounded border border-[#7D5F32] bg-[#7D5F32] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#664C26] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7D5F32] disabled:opacity-50"
           >
-            {busyKey === '__sync__' ? 'Syncing...' : 'Sync Workbook to PostgreSQL'}
-          </button>
+            Sync Workbook to PostgreSQL
+          </Button>
         ) : null}
       </div>
 
       {feedback ? (
-        <div
-          role="status"
-          className="mt-3 rounded border border-[#7D5F32]/30 bg-[#F2EADF]/70 px-3 py-2 text-xs text-[#171717]"
-        >
+        <NoticeCallout as="div" role="status" tone="gold" className="mt-3 p-3 text-xs">
           {feedback}
-        </div>
+        </NoticeCallout>
       ) : null}
 
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Decision filters">
         {FILTER_TABS.map((tab) => {
           const active = activeFilter === tab.key;
           return (
-            <button
+            <Button
               key={tab.key}
               type="button"
+              variant={active ? 'primary' : 'secondary'}
+              size="sm"
+              aria-pressed={active}
               onClick={() => setActiveFilter(tab.key)}
-              className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7D5F32] ${
-                active
-                  ? 'border-[#171717] bg-[#171717] text-white'
-                  : 'border-[#171717]/20 bg-[#FAF7F2] text-[#171717] hover:bg-[#F2EADF]'
-              }`}
             >
               {tab.label} ({filterCounts[tab.key]})
-            </button>
+            </Button>
           );
         })}
       </div>
@@ -244,39 +243,41 @@ export function ExpansionReviewClient({
           return (
             <article
               key={c.clusterId}
-              className="rounded-lg border border-[#171717]/12 bg-[#FAF7F2]/40 p-4 text-xs"
+              className="border border-charcoal/14 bg-ivory-soft p-4 text-xs"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded bg-[#171717] px-2 py-0.5 font-mono text-[10px] text-white">
+                    <StatusBadge tone="charcoal" className="font-mono text-[10px]">
                       #{c.priorityOrder}
-                    </span>
+                    </StatusBadge>
                     {c.isStage7InitialPriority ? (
-                      <span className="rounded bg-[#F2EADF] px-2 py-0.5 text-[10px] font-semibold text-[#7D5F32]">
+                      <StatusBadge tone="gold" className="text-[10px] font-semibold">
                         Stage 7 Priority
-                      </span>
+                      </StatusBadge>
                     ) : null}
-                    <span className="rounded border border-[#171717]/20 bg-white px-2 py-0.5 text-[10px] font-semibold text-[#171717]">
+                    <StatusBadge tone="neutral" className="bg-white text-[10px] font-semibold">
                       {c.decision}
-                    </span>
-                    <span className="font-mono text-[10px] text-[#6F6A62]">
+                    </StatusBadge>
+                    <span className="font-mono text-[10px] text-muted">
                       {c.releaseStatus}
                     </span>
                   </div>
-                  <h3 className="mt-1.5 font-serif text-base font-medium text-[#171717]">
+                  <h3 className="mt-1.5 font-serif text-base font-medium text-charcoal">
                     {c.clusterName}
                   </h3>
-                  <p className="font-mono text-[11px] text-[#6F6A62]">{c.clusterId}</p>
+                  <p className="font-mono text-[11px] text-muted">{c.clusterId}</p>
                 </div>
 
-                <button
+                <Button
                   type="button"
+                  variant="outline"
+                  size="sm"
+                  aria-expanded={isOpen}
                   onClick={() => setExpandedId(isOpen ? null : c.clusterId)}
-                  className="rounded border border-[#171717]/25 bg-white px-2.5 py-1 text-[11px] font-medium text-[#171717] hover:bg-[#F2EADF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7D5F32]"
                 >
                   {isOpen ? 'Hide Review & Audit' : 'Inspect & Review'}
-                </button>
+                </Button>
               </div>
 
               <dl className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -389,50 +390,53 @@ export function ExpansionReviewClient({
                       </label>
                       <div className="flex flex-wrap gap-2">
                         {c.decision === 'CREATE' ? (
-                          <button
+                          <Button
                             type="button"
+                            variant="primary"
+                            size="sm"
                             disabled={busyKey === c.clusterId}
                             onClick={() =>
                               handleTransition(c, 'CREATE', 'APPROVED_FOR_AUTHORING')
                             }
-                            className="rounded border border-[#7D5F32] bg-[#7D5F32] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#664C26] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7D5F32] disabled:opacity-50"
                           >
                             Approve for Authoring (Requires All 6 Preconditions)
-                          </button>
+                          </Button>
                         ) : null}
-                        <button
+                        <Button
                           type="button"
+                          variant="outline"
+                          size="sm"
                           disabled={busyKey === c.clusterId}
                           onClick={() =>
                             handleTransition(c, 'HOLD FOR LEGAL REVIEW', 'HOLD_FOR_LEGAL_REVIEW')
                           }
-                          className="rounded border border-[#171717]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#171717] hover:bg-[#F2EADF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7D5F32] disabled:opacity-50"
                         >
                           Hold for Legal Review
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                           type="button"
+                          variant="destructive"
+                          size="sm"
                           disabled={busyKey === c.clusterId}
                           onClick={() =>
                             handleTransition(c, 'REJECT', 'REJECTED_DO_NOT_CREATE')
                           }
-                          className="rounded border border-red-800/30 bg-red-50 px-3 py-1.5 text-xs font-medium text-red-900 hover:bg-red-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-800 disabled:opacity-50"
                         >
                           Reject
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   ) : (
-                    <p className="mt-2 text-[11px] text-[#6F6A62]">
+                    <p className="mt-2 text-[11px] text-muted">
                       Read-only role (`analyst`): only `reviewer`, `admin`, or `owner` roles may
                       submit Stage 6 approval transitions.
                     </p>
                   )}
 
                   {c.approvalState.approvalHistory.length > 0 ? (
-                    <div className="mt-3 rounded border border-[#171717]/10 bg-white p-2.5">
-                      <div className="font-semibold text-[#171717]">Audit History</div>
-                      <ul className="mt-1 space-y-1 text-[11px] text-[#6F6A62]">
+                    <div className="mt-3 border border-charcoal/12 bg-white p-2.5">
+                      <div className="font-semibold text-charcoal">Audit History</div>
+                      <ul className="mt-1 space-y-1 text-[11px] text-muted">
                         {c.approvalState.approvalHistory.map((h, idx) => (
                           <li key={`${h.requestId}-${idx}`}>
                             {h.decidedAt} — {h.actorEmail} ({h.actorRole}):{' '}
@@ -448,6 +452,6 @@ export function ExpansionReviewClient({
           );
         })}
       </div>
-    </section>
+    </SurfaceCard>
   );
 }

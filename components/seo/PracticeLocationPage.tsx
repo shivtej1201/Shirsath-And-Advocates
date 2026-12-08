@@ -7,6 +7,7 @@ import { getSourcesForTopicLocation } from '@/lib/content-sources';
 import { getLegalTopicsForPractice } from '@/lib/legal-topics';
 import { localizedPath } from '@/lib/utils';
 import { LinkButton } from '@/components/common/Button';
+import { NoticeCallout } from '@/components/common/SurfaceCard';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { AdvocateCoverageCard } from '@/components/advocate/AdvocateCoverageCard';
@@ -76,14 +77,14 @@ export function PracticeLocationPage({
 
         <Section surface="white">
           <div className="max-w-3xl space-y-8">
-            <div className="border-l-2 border-gold py-1 pl-5">
+            <NoticeCallout tone="gold">
               <h2 className="font-serif text-2xl font-medium text-charcoal">
                 {ui.pendingNoticeHeading}
               </h2>
               <p className="mt-2 font-sans text-sm leading-relaxed text-muted">
                 {ui.pendingNoticeBody}
               </p>
-            </div>
+            </NoticeCallout>
 
             <div className="flex flex-wrap gap-6 border-t border-charcoal/12 pt-6">
               <LinkButton href={areasPath} variant="primary">

@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import { Lock, Scale, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { Button } from '@/components/common/Button';
+import { NoticeCallout, StatusBadge, SurfaceCard } from '@/components/common/SurfaceCard';
 import type {
   BilingualDraftApprovalWorkflowState,
   LegalFindingAdjudicationRecord,
@@ -150,32 +152,30 @@ export function LegalFindingAdjudicationPanel({
   }
 
   return (
-    <section
+    <SurfaceCard
+      as="section"
       aria-labelledby="adjudication-workbench-heading"
-      className="space-y-5 rounded-lg border border-[#171717]/15 bg-white p-5"
+      className="space-y-5"
     >
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#171717]/10 pb-4">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-charcoal/12 pb-4">
         <div className="space-y-1.5">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#7D5F32]">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold-accessible">
             <Scale aria-hidden="true" className="h-4 w-4" />
             <span>Phase 18 Legal Findings &amp; Publication Gate Workbench</span>
           </div>
-          <h2 id="adjudication-workbench-heading" className="font-serif text-xl font-medium text-[#171717]">
+          <h2 id="adjudication-workbench-heading" className="font-serif text-xl font-medium text-charcoal">
             Adjudication Status ({pendingCount} Unresolved Finding{pendingCount === 1 ? '' : 's'})
           </h2>
-          <p className="text-xs text-[#6F6A62]">
-            Target: <code className="font-mono text-[#171717]">{targetId}</code> · Content Revision Hash:{' '}
-            <code className="break-all font-mono text-[11px] text-[#171717]">{contentHash}</code>
+          <p className="text-xs text-muted">
+            Target: <code className="font-mono text-charcoal">{targetId}</code> · Content Revision Hash:{' '}
+            <code className="break-all font-mono text-[11px] text-charcoal">{contentHash}</code>
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span
-            className={`inline-flex items-center gap-1.5 rounded border px-3 py-1.5 font-semibold ${
-              parityResult.overallSemanticParityPassed
-                ? 'border-emerald-700/30 bg-emerald-50 text-emerald-900'
-                : 'border-rose-700/30 bg-rose-50 text-rose-900'
-            }`}
+          <StatusBadge
+            tone={parityResult.overallSemanticParityPassed ? 'success' : 'danger'}
+            className="gap-1.5 px-3 py-1.5 font-semibold"
           >
             {parityResult.overallSemanticParityPassed ? (
               <ShieldCheck aria-hidden="true" className="h-4 w-4" />
@@ -185,24 +185,26 @@ export function LegalFindingAdjudicationPanel({
             <span>
               Semantic EN/MR Parity: {parityResult.overallSemanticParityPassed ? 'PASS' : 'BLOCKED'}
             </span>
-          </span>
+          </StatusBadge>
 
-          <span className="inline-flex items-center gap-1.5 rounded border border-amber-800/30 bg-amber-50 px-3 py-1.5 font-semibold text-amber-950">
+          <StatusBadge tone="warning" className="gap-1.5 px-3 py-1.5 font-semibold">
             <Lock aria-hidden="true" className="h-4 w-4" />
             <span>
               {allSevenGatesPassed
                 ? 'Publication Eligible (Awaiting Explicit Owner Release)'
                 : 'Publication Blocked (742-URL Sitemap Locked)'}
             </span>
-          </span>
+          </StatusBadge>
         </div>
       </div>
 
       {!parityResult.overallSemanticParityPassed && parityResult.detectedIssues.length > 0 ? (
-        <div
+        <NoticeCallout
+          as="div"
           role="region"
+          tone="danger"
           aria-label="Automated semantic parity blockers"
-          className="rounded-md border border-rose-700/30 bg-rose-50/70 p-3.5 text-xs text-rose-950"
+          className="p-4 text-xs"
         >
           <p className="font-semibold">Automated Bilingual Parity Issues Blocking Release:</p>
           <ul className="mt-1 list-disc space-y-1 pl-5">
@@ -210,18 +212,18 @@ export function LegalFindingAdjudicationPanel({
               <li key={issue}>{issue}</li>
             ))}
           </ul>
-        </div>
+        </NoticeCallout>
       ) : null}
 
-      <div className="rounded-md border border-[#171717]/12 bg-[#FAF7F2]/60 p-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#171717]">
+      <div className="border border-charcoal/14 bg-ivory-soft p-4">
+        <p className="text-xs font-semibold uppercase tracking-wider text-charcoal">
           7-Gate Publication Preconditions ({workflowState.currentState} · v{workflowState.workflowVersion})
         </p>
         <ul className="mt-3 grid gap-2 text-xs sm:grid-cols-2 lg:grid-cols-3">
           {gateRows.map((gate) => (
             <li
               key={gate.key}
-              className={`flex items-center justify-between gap-2 rounded border px-3 py-2 ${
+              className={`flex items-center justify-between gap-2 border px-3 py-2 ${
                 gate.satisfied
                   ? 'border-emerald-700/20 bg-white text-emerald-950'
                   : 'border-amber-700/25 bg-white text-amber-950'
@@ -234,24 +236,21 @@ export function LegalFindingAdjudicationPanel({
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-[11px] text-[#6F6A62]">
+        <p className="mt-3 text-[11px] text-muted">
           No publication control is exposed until all unresolved findings reach REMEDIATION_APPLIED,
           bilingual parity passes, and separate non-author Advocate and Owner sign-offs match the current hash.
         </p>
       </div>
 
       {statusMessage ? (
-        <div
+        <NoticeCallout
+          as="div"
           role="status"
-          aria-live="polite"
-          className={`rounded-md border p-3 text-xs font-medium ${
-            statusMessage.type === 'ok'
-              ? 'border-emerald-700/30 bg-emerald-50 text-emerald-950'
-              : 'border-rose-700/30 bg-rose-50 text-rose-950'
-          }`}
+          tone={statusMessage.type === 'ok' ? 'success' : 'danger'}
+          className="p-3 text-xs font-medium"
         >
           {statusMessage.text}
-        </div>
+        </NoticeCallout>
       ) : null}
 
       {findings.length === 0 ? (
@@ -273,7 +272,7 @@ export function LegalFindingAdjudicationPanel({
               <article
                 key={finding.findingId}
                 aria-labelledby={`finding-title-${finding.findingId}`}
-                className="rounded-lg border border-[#171717]/15 bg-[#FAF9F6] p-4 space-y-4"
+                className="space-y-4 border border-charcoal/14 bg-ivory-soft p-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
@@ -342,7 +341,7 @@ export function LegalFindingAdjudicationPanel({
                       e.preventDefault();
                       void handleSubmitDecision(finding, defaultLane);
                     }}
-                    className="space-y-3 rounded-md border border-[#171717]/12 bg-white p-3.5"
+                    className="space-y-3 border border-charcoal/14 bg-white p-3.5"
                   >
                     <p className="text-xs font-semibold text-[#171717]">
                       Record Server-Verified {defaultLane === 'owner' ? 'Owner Confirmation' : 'Advocate Review'} Decision
@@ -436,18 +435,18 @@ export function LegalFindingAdjudicationPanel({
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                      <span className="font-mono text-[11px] text-[#6F6A62]">
+                      <span className="font-mono text-[11px] text-muted">
                         Revision Hash Locked: {contentHash.slice(0, 23)}...
                       </span>
-                      <button
+                      <Button
                         type="submit"
-                        disabled={isBusy}
-                        className="inline-flex min-h-[44px] items-center justify-center rounded bg-[#171717] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#2a2a2a] disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717]"
+                        variant="primary"
+                        size="sm"
+                        isLoading={isBusy}
+                        loadingLabel="Saving Transactional Decision..."
                       >
-                        {isBusy
-                          ? 'Saving Transactional Decision...'
-                          : `Record ${defaultLane === 'owner' ? 'Owner' : 'Advocate'} Decision`}
-                      </button>
+                        Record {defaultLane === 'owner' ? 'Owner' : 'Advocate'} Decision
+                      </Button>
                     </div>
                   </form>
                 ) : (
@@ -461,6 +460,6 @@ export function LegalFindingAdjudicationPanel({
           })}
         </div>
       )}
-    </section>
+    </SurfaceCard>
   );
 }

@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+import { Button } from '@/components/common/Button';
+import { StatusBadge } from '@/components/common/SurfaceCard';
 import { createClient } from '@/lib/supabase/client';
 import type { SeoAdminUser, SeoRolePermissions } from '@/lib/seo-intelligence/types';
 
@@ -64,18 +66,18 @@ export function AdminShell({
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#171717]">
-      <header className="sticky top-0 z-30 border-b border-[#171717]/12 bg-white/95 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <div className="min-h-screen bg-ivory-soft text-charcoal">
+      <header className="sticky top-0 z-30 border-b border-charcoal/14 bg-white/95 backdrop-blur-xs">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-3 sm:px-8">
           <div className="flex items-center gap-3">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#171717] font-serif text-sm font-semibold text-[#FAF9F6]">
+            <span className="inline-flex h-9 w-9 items-center justify-center border border-gold/50 bg-charcoal font-serif text-sm font-semibold text-ivory">
               S
             </span>
             <div>
-              <p className="font-serif text-lg font-medium leading-tight text-[#171717]">
+              <p className="font-serif text-lg font-medium leading-tight text-charcoal">
                 Shirsath &amp; Associates · SEO Intelligence
               </p>
-              <p className="text-[11px] text-[#6F6A62]">
+              <p className="text-[11px] text-muted">
                 Private Internal Command Center · Bilingual 742-Page Corpus
               </p>
             </div>
@@ -84,44 +86,49 @@ export function AdminShell({
           <div className="flex flex-wrap items-center gap-3 text-xs">
             {permissions.canExportReports ? (
               <div className="flex items-center gap-2">
-                <button
+                <Button
                   type="button"
+                  variant="outline"
+                  size="sm"
                   onClick={() => handleExport('csv', 'pages')}
-                  className="rounded-md border border-[#171717]/20 bg-white px-2.5 py-1.5 font-medium text-[#171717] transition hover:border-[#B08D57]"
                 >
                   Export CSV
-                </button>
-                <button
+                </Button>
+                <Button
                   type="button"
+                  variant="primary"
+                  size="sm"
                   onClick={() => handleExport('xlsx', 'all')}
-                  className="rounded-md bg-[#171717] px-2.5 py-1.5 font-medium text-[#FAF9F6] transition hover:bg-[#2a2a2a]"
                 >
                   Export Full XLSX
-                </button>
+                </Button>
               </div>
             ) : null}
 
-            <div className="flex items-center gap-2 rounded-full border border-[#B08D57]/40 bg-[#F2EADF]/70 px-3 py-1">
-              <span className="font-medium text-[#171717]">{user.displayName ?? user.email}</span>
-              <span className="rounded bg-[#171717] px-1.5 py-0.5 text-[10px] font-semibold uppercase text-[#FAF9F6]">
+            <div className="flex min-h-[44px] items-center gap-2 border border-gold/50 bg-ivory px-3 py-1">
+              <span className="font-medium text-charcoal">{user.displayName ?? user.email}</span>
+              <StatusBadge tone="charcoal" className="px-1.5 py-0.5 text-[10px] uppercase">
                 {user.role}
-              </span>
+              </StatusBadge>
             </div>
 
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="sm"
               onClick={handleSignOut}
-              disabled={signingOut}
-              className="rounded-md border border-[#171717]/15 px-2.5 py-1.5 font-medium text-[#6F6A62] transition hover:border-[#171717] hover:text-[#171717]"
+              isLoading={signingOut}
+              loadingLabel="Signing out..."
+              className="border border-charcoal/18 text-muted hover:text-charcoal"
             >
-              {signingOut ? 'Signing out...' : 'Sign out'}
-            </button>
+              Sign out
+            </Button>
           </div>
         </div>
 
         <nav
           aria-label="Command Center sections"
-          className="mx-auto flex max-w-7xl gap-1 overflow-x-auto border-t border-[#171717]/8 px-4 py-2 sm:px-6"
+          className="mx-auto flex max-w-7xl gap-1 overflow-x-auto border-t border-charcoal/10 px-5 py-1.5 sm:px-8"
         >
           {NAV_ITEMS.map((item) => {
             const active =
@@ -132,10 +139,11 @@ export function AdminShell({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition ${
+                aria-current={active ? 'page' : undefined}
+                className={`inline-flex min-h-[44px] items-center whitespace-nowrap px-3 py-2 text-xs font-medium transition-colors ${
                   active
-                    ? 'bg-[#171717] text-[#FAF9F6]'
-                    : 'text-[#6F6A62] hover:bg-[#F2EADF]/70 hover:text-[#171717]'
+                    ? 'bg-charcoal text-ivory'
+                    : 'text-muted hover:bg-ivory-deep/70 hover:text-charcoal'
                 }`}
               >
                 {item.label}
@@ -145,7 +153,7 @@ export function AdminShell({
         </nav>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">{children}</main>
+      <main className="mx-auto max-w-7xl px-5 py-6 sm:px-8">{children}</main>
     </div>
   );
 }

@@ -194,13 +194,13 @@ export default async function AreasPage({
                     <p className="mt-2 font-sans text-sm leading-relaxed text-muted">
                       {district.summary}
                     </p>
-                    <p className="mt-3 font-sans text-xs text-charcoal">
+                    <p className="mt-1 font-sans text-xs text-charcoal">
                       <span className="text-muted">
                         {isMr ? 'जबाबदार अधिवक्ता: ' : 'Assigned Advocate: '}
                       </span>
                       <Link
                         href={assignedAdv.profileHref}
-                        className="font-medium underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                        className="inline-flex min-h-[44px] items-center font-medium underline decoration-gold underline-offset-4 hover:text-gold-accessible"
                       >
                         {assignedAdv.name}
                       </Link>

@@ -203,14 +203,9 @@ export default async function OfficePage({
               </p>
               {office.mapUrl ? (
                 <div className="mt-4">
-                  <a
-                    href={office.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center border border-charcoal/25 px-4 py-2 font-sans text-sm font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
-                  >
+                  <LinkButton href={office.mapUrl} variant="outline" external>
                     {office.mapLinkLabel}
-                  </a>
+                  </LinkButton>
                 </div>
               ) : null}
             </div>
@@ -241,7 +236,7 @@ export default async function OfficePage({
                       </Link>
                       <Link
                         href={adv.profileHref}
-                        className="text-xs text-muted underline decoration-charcoal/25 underline-offset-4 hover:text-gold-accessible"
+                        className="inline-flex min-h-[44px] items-center text-xs text-muted underline decoration-charcoal/25 underline-offset-4 hover:text-gold-accessible"
                       >
                         {adv.name}
                       </Link>

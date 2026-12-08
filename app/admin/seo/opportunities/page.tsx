@@ -16,11 +16,11 @@ export default async function AdminSeoOpportunitiesPage() {
 
   return (
     <div className="space-y-8">
-      <div className="rounded-lg border border-[#171717]/12 bg-white p-5">
-        <h1 className="font-serif text-3xl font-medium text-[#171717]">
+      <div className="border border-charcoal/14 bg-white p-5">
+        <h1 className="font-serif text-3xl font-medium text-charcoal">
           Content Opportunities, Diffs &amp; Human-Approved Queue
         </h1>
-        <p className="mt-1 text-xs text-[#6F6A62]">
+        <p className="mt-1 text-xs text-muted">
           {opportunities.length} deterministic baseline opportunities identified across the 742-page
           bilingual architecture. All recommendations and Phase 4 before/after diffs require Bar
           Council compliance clearance and authorized reviewer/owner approval before implementation.

@@ -166,12 +166,12 @@ export default async function AdvocatesDirectoryPage({
                         <dt className="font-medium uppercase tracking-[0.14em] text-muted">
                           {isMr ? 'नेमलेले जिल्हे' : 'Assigned Districts'}
                         </dt>
-                        <dd className="mt-1 flex flex-wrap gap-3">
+                        <dd className="mt-1 flex flex-wrap gap-x-4 gap-y-0">
                           {memberDistricts.map((dist) => (
                             <Link
                               key={dist.slug}
                               href={dist.hubHref}
-                              className="font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                              className="inline-flex min-h-[44px] items-center font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
                             >
                               {dist.name}
                             </Link>
@@ -192,7 +192,7 @@ export default async function AdvocatesDirectoryPage({
                     <div className="mt-6">
                       <LinkButton
                         href={member.profileHref}
-                        variant="primary"
+                        variant={member.isPrincipal ? 'primary' : 'outline'}
                         className="group w-full justify-center whitespace-nowrap px-4"
                       >
                         <span>{team.viewProfileLabel}</span>

@@ -16,11 +16,11 @@ export default async function AdminSeoPagesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-lg border border-[#171717]/12 bg-white p-5">
-        <h1 className="font-serif text-3xl font-medium text-[#171717]">
+      <div className="border border-charcoal/14 bg-white p-5">
+        <h1 className="font-serif text-3xl font-medium text-charcoal">
           742-Page Bilingual Directory &amp; Explainable Health Scorer
         </h1>
-        <p className="mt-1 text-xs text-[#6F6A62]">
+        <p className="mt-1 text-xs text-muted">
           Every indexable route ({dir.enCount} English + {dir.mrCount} Marathi) evaluated across 7
           weighted pillars (`25 / 20 / 20 / 10 / 10 / 10 / 5`). Search Performance stays `Unavailable`
           rather than failing when GSC/Bing credentials are disconnected.

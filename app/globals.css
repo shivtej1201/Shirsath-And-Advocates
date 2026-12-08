@@ -4,10 +4,14 @@
 :root {
   --color-charcoal: #171717;
   --color-ivory: #f7f3ea;
+  --color-ivory-soft: #faf7f2;
+  --color-ivory-deep: #efe8da;
+  --color-sand: #efe8da;
   --color-gold: #b08d57;
   --color-gold-accessible: #7d5f32;
   --color-muted: #6f6a62;
   --color-white: #ffffff;
+  --color-border-editorial: rgba(23, 23, 23, 0.14);
 }
 
 @layer base {

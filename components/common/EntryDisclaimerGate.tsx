@@ -266,7 +266,7 @@ export function EntryDisclaimerGate({
                   </Button>
                   <Button
                     type="button"
-                    variant="secondary"
+                    variant="outline"
                     onClick={handleDecline}
                     className="w-full sm:w-auto"
                   >
@@ -329,7 +329,7 @@ export function EntryDisclaimerGate({
               </Button>
               <Button
                 type="button"
-                variant="secondary"
+                variant="outline"
                 onClick={handleReturnPrevious}
                 className="w-full border-ivory/35 text-ivory hover:border-ivory hover:bg-ivory/10 sm:w-auto"
               >

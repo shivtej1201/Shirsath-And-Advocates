@@ -7,6 +7,7 @@ import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
+import { NoticeCallout } from '@/components/common/SurfaceCard';
 import { AuthoritativeSources } from '@/components/seo/EntitySummaryAndSources';
 import { LocationBreadcrumb } from '@/components/seo/LocationBreadcrumb';
 import { getSourcesForCoreScope } from '@/lib/content-sources';
@@ -72,7 +73,7 @@ export function LegalResourcesHubPage({
           title={ui.hubTitle}
           description={ui.hubLead}
         />
-        <div className="mt-8 border-l-2 border-gold bg-white/80 p-5">
+        <NoticeCallout as="div" className="mt-8 bg-white/85">
           <p className="font-sans text-xs leading-relaxed text-charcoal/85">
             {ui.hubComplianceNote}
           </p>
@@ -82,7 +83,7 @@ export function LegalResourcesHubPage({
             </span>
             <span>{ui.statutoryReviewStatus}</span>
           </p>
-        </div>
+        </NoticeCallout>
       </Section>
 
       <Section surface="white">
@@ -119,7 +120,7 @@ export function LegalResourcesHubPage({
                   {items.map((topic) => (
                     <article
                       key={topic.slug}
-                      className="flex flex-col justify-between border border-charcoal/14 bg-ivory/40 p-6 transition-colors hover:border-gold"
+                      className="group relative flex flex-col justify-between border border-charcoal/14 bg-ivory-soft p-6 transition-colors hover:border-gold focus-within:border-gold"
                     >
                       <div>
                         <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-gold-accessible">
@@ -128,25 +129,25 @@ export function LegalResourcesHubPage({
                         <h4 className="mt-2 font-serif text-xl font-medium text-charcoal">
                           <Link
                             href={topic.href}
-                            className="hover:text-gold-accessible focus-visible:underline"
+                            className="inline-flex min-h-[44px] items-center transition-colors group-hover:text-gold-accessible after:absolute after:inset-0"
                           >
                             {topic.title}
                           </Link>
                         </h4>
-                        <p className="mt-3 font-sans text-xs leading-relaxed text-muted">
+                        <p className="mt-2.5 font-sans text-xs leading-relaxed text-muted">
                           {topic.seoDescription}
                         </p>
                       </div>
-                      <div className="mt-5 flex items-center justify-between border-t border-charcoal/10 pt-4">
-                        <Link
-                          href={topic.href}
-                          className="inline-flex min-h-[44px] items-center gap-1.5 font-sans text-xs font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
-                        >
+                      <div className="mt-5 flex items-center justify-between border-t border-charcoal/12 pt-4">
+                        <span className="inline-flex min-h-[44px] items-center gap-1.5 font-sans text-xs font-medium text-charcoal underline decoration-gold underline-offset-4 transition-colors group-hover:text-gold-accessible">
                           <span>
                             {locale === 'mr' ? 'विषय वाचा' : 'Read Topic Guide'}
                           </span>
-                          <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-                        </Link>
+                          <ArrowRight
+                            aria-hidden="true"
+                            className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                          />
+                        </span>
                         {topic.selectiveGuideCount > 0 ? (
                           <span className="font-sans text-[11px] text-muted">
                             {locale === 'mr'
@@ -175,18 +176,21 @@ export function LegalResourcesHubPage({
             </p>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {topicLocations.map((entry) => (
               <article
                 key={entry.key}
-                className="flex flex-col justify-between border border-charcoal/14 bg-white p-5 transition-colors hover:border-gold"
+                className="group relative flex flex-col justify-between border border-charcoal/14 bg-white p-6 transition-colors hover:border-gold focus-within:border-gold"
               >
                 <div>
                   <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-gold-accessible">
                     {entry.districtName} · {entry.locationDisplay}
                   </p>
                   <h3 className="mt-2 font-serif text-lg font-medium text-charcoal">
-                    <Link href={entry.href} className="hover:text-gold-accessible">
+                    <Link
+                      href={entry.href}
+                      className="inline-flex min-h-[44px] items-center transition-colors group-hover:text-gold-accessible after:absolute after:inset-0"
+                    >
                       {entry.h1}
                     </Link>
                   </h3>
@@ -194,23 +198,26 @@ export function LegalResourcesHubPage({
                     {entry.subtitle}
                   </p>
                 </div>
-                <div className="mt-4 space-y-2 border-t border-charcoal/10 pt-3">
-                  <p className="font-sans text-[11px] text-charcoal/80">
-                    <Link href={entry.advocateHref} className="hover:text-gold-accessible">
+                <div className="relative z-10 mt-4 space-y-1 border-t border-charcoal/12 pt-3">
+                  <p className="font-sans text-xs text-charcoal/85">
+                    <Link
+                      href={entry.advocateHref}
+                      className="inline-flex min-h-[44px] items-center font-medium underline decoration-charcoal/25 underline-offset-4 hover:text-gold-accessible"
+                    >
                       {entry.advocateName}
                     </Link>
                   </p>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Link
-                      href={entry.href}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 font-sans text-xs font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
-                    >
+                    <span className="inline-flex min-h-[44px] items-center gap-1.5 font-sans text-xs font-medium text-charcoal underline decoration-gold underline-offset-4 transition-colors group-hover:text-gold-accessible">
                       <span>{locale === 'mr' ? 'स्थानिक माहिती पहा' : 'View Local Guide'}</span>
-                      <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-                    </Link>
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                      />
+                    </span>
                     <Link
                       href={entry.serviceLocationHref}
-                      className="inline-flex min-h-[44px] items-center font-sans text-[11px] text-muted underline decoration-charcoal/25 underline-offset-4 hover:text-gold-accessible"
+                      className="inline-flex min-h-[44px] items-center font-sans text-xs text-muted underline decoration-charcoal/25 underline-offset-4 hover:text-gold-accessible"
                     >
                       {entry.practiceTitle}
                     </Link>

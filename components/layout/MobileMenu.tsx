@@ -9,6 +9,7 @@ import { Menu, X } from 'lucide-react';
 import type { Locale } from '@/lib/constants';
 import type { NavigationItem } from '@/lib/types';
 import { cn, localizedPath, normalizePublicPathname } from '@/lib/utils';
+import { Button } from '@/components/common/Button';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 
 interface MobileMenuProps {
@@ -178,18 +179,19 @@ export function MobileMenu({
                     {brandName}
                   </span>
                 </Link>
-                <button
+                <Button
                   ref={closeButtonRef}
                   type="button"
+                  variant="outline"
+                  size="icon"
                   onClick={() => {
                     setOpenedPath(null);
                     triggerRef.current?.focus({ preventScroll: true });
                   }}
                   aria-label={closeLabel}
-                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-charcoal/20 text-charcoal hover:border-charcoal"
                 >
                   <X aria-hidden="true" className="h-5 w-5" />
-                </button>
+                </Button>
               </div>
 
               <nav
@@ -262,21 +264,23 @@ export function MobileMenu({
 
   return (
     <div className="lg:hidden">
-      <button
+      <Button
         ref={triggerRef}
         type="button"
+        variant="outline"
+        size="icon"
         onClick={() => setOpenedPath((prev) => (prev === pathname ? null : pathname))}
         aria-expanded={isOpen}
         aria-controls="mobile-navigation-drawer"
         aria-label={isOpen ? closeLabel : openLabel}
-        className="inline-flex h-11 w-11 items-center justify-center border border-charcoal/20 bg-white/80 text-charcoal transition-colors hover:border-charcoal"
+        className="bg-white/80"
       >
         {isOpen ? (
           <X aria-hidden="true" className="h-5 w-5" />
         ) : (
           <Menu aria-hidden="true" className="h-5 w-5" />
         )}
-      </button>
+      </Button>
 
       {isClient ? createPortal(drawerContent, document.body) : null}
     </div>

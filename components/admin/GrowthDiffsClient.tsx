@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import { Button } from '@/components/common/Button';
+import { StatusBadge, SurfaceCard } from '@/components/common/SurfaceCard';
 import type {
   GrowthDiffState,
   GrowthRecommendationDiffRecord,
@@ -56,60 +58,49 @@ export function GrowthDiffsClient({
 
   return (
     <section aria-label="Phase 4 Before and After Optimization Diffs" className="space-y-4">
-      <div className="rounded-lg border border-[#171717]/12 bg-white p-5">
+      <SurfaceCard>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-serif text-2xl font-medium text-[#171717]">
+            <h2 className="font-serif text-2xl font-medium text-charcoal">
               Phase 4 · 11-State Before/After Optimization Diffs &amp; Version Ledger
             </h2>
-            <p className="mt-1 text-xs text-[#6F6A62]">
+            <p className="mt-1 text-xs text-muted">
               Scored using `25/20/15/15/10/10/5` priority model separately from the mandatory Bar
               Council compliance gate. Optimistic version checks prevent concurrent overwrite races.
             </p>
           </div>
           {!persisted ? (
-            <span className="rounded bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-900">
-              Preview Only · DB NOT_CONFIGURED
-            </span>
+            <StatusBadge tone="warning">Preview Only · DB NOT_CONFIGURED</StatusBadge>
           ) : null}
         </div>
         {statusMsg ? (
-          <p className="mt-3 rounded bg-[#F2EADF] px-3 py-2 text-xs text-[#171717]">
+          <p className="mt-3 border border-gold/40 bg-ivory px-3 py-2 text-xs text-charcoal">
             {statusMsg}
           </p>
         ) : null}
-      </div>
+      </SurfaceCard>
 
       <div className="space-y-3">
         {diffs.map((diff) => (
-          <article
-            key={diff.diffCode}
-            className="rounded-lg border border-[#171717]/12 bg-white p-4 shadow-xs"
-          >
+          <SurfaceCard as="article" key={diff.diffCode} padding="compact">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                  <span className="font-mono font-semibold text-[#171717]">{diff.diffCode}</span>
-                  <span className="rounded bg-[#F2EADF] px-2 py-0.5 font-medium text-[#7D5F32]">
+                  <span className="font-mono font-semibold text-charcoal">{diff.diffCode}</span>
+                  <StatusBadge tone="gold">
                     State: {diff.workflowState} (v{diff.version})
-                  </span>
-                  <span
-                    className={`rounded px-2 py-0.5 font-semibold ${
-                      diff.complianceStatus === 'blocked'
-                        ? 'bg-red-100 text-red-900'
-                        : 'bg-emerald-50 text-emerald-900'
-                    }`}
-                  >
+                  </StatusBadge>
+                  <StatusBadge tone={diff.complianceStatus === 'blocked' ? 'danger' : 'success'}>
                     Compliance: {diff.complianceStatus}
-                  </span>
-                  <span className="rounded bg-[#FAF9F6] px-2 py-0.5 font-mono text-[#6F6A62]">
+                  </StatusBadge>
+                  <span className="bg-ivory-soft px-2 py-0.5 font-mono text-muted">
                     Field: {diff.targetField}
                   </span>
-                  <span className="rounded bg-[#F2EADF] px-2 py-0.5 font-semibold text-[#171717]">
+                  <span className="bg-ivory-deep px-2 py-0.5 font-semibold text-charcoal">
                     Priority Score: {diff.opportunityScore}/100
                   </span>
                 </div>
-                <p className="font-mono text-xs text-[#6F6A62]">
+                <p className="font-mono text-xs text-muted">
                   {diff.canonicalPath}
                   {diff.pairedLocalePath ? ` · Paired: ${diff.pairedLocalePath}` : ''}
                 </p>
@@ -119,61 +110,65 @@ export function GrowthDiffsClient({
                 <div className="flex flex-wrap gap-2 text-xs">
                   {diff.workflowState === 'awaiting_approval' ? (
                     <>
-                      <button
+                      <Button
                         type="button"
+                        variant="primary"
+                        size="sm"
                         disabled={busyCode === diff.diffCode || diff.complianceStatus === 'blocked'}
                         onClick={() => transitionDiff(diff, 'approved')}
-                        className="rounded bg-[#171717] px-3 py-1.5 text-[#FAF9F6] disabled:opacity-40"
                       >
                         Approve Diff
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         type="button"
+                        variant="outline"
+                        size="sm"
                         disabled={busyCode === diff.diffCode}
                         onClick={() => transitionDiff(diff, 'rejected')}
-                        className="rounded border border-[#171717]/20 px-3 py-1.5"
                       >
                         Reject
-                      </button>
+                      </Button>
                     </>
                   ) : null}
                   {(diff.workflowState === 'approved' || diff.workflowState === 'scheduled') ? (
-                    <button
+                    <Button
                       type="button"
+                      variant="primary"
+                      size="sm"
                       disabled={busyCode === diff.diffCode}
                       onClick={() => transitionDiff(diff, 'published')}
-                      className="rounded bg-[#2E6F4E] px-3 py-1.5 text-white"
                     >
                       Publish Controlled Diff
-                    </button>
+                    </Button>
                   ) : null}
                   {(diff.workflowState === 'published' || diff.workflowState === 'verified') ? (
-                    <button
+                    <Button
                       type="button"
+                      variant="destructive"
+                      size="sm"
                       disabled={busyCode === diff.diffCode}
                       onClick={() => transitionDiff(diff, 'rolled_back')}
-                      className="rounded border border-red-700/35 px-3 py-1.5 text-red-900"
                     >
                       Rollback
-                    </button>
+                    </Button>
                   ) : null}
                 </div>
               ) : null}
             </div>
 
             <div className="mt-3 grid gap-3 text-xs md:grid-cols-2">
-              <div className="rounded border border-[#171717]/10 bg-[#FAF9F6] p-3">
-                <p className="font-semibold text-[#6F6A62]">Current Content (Before)</p>
-                <p className="mt-1 text-[#171717]">{diff.beforeContent}</p>
+              <div className="border border-charcoal/12 bg-ivory-soft p-3">
+                <p className="font-semibold text-muted">Current Content (Before)</p>
+                <p className="mt-1 text-charcoal">{diff.beforeContent}</p>
               </div>
-              <div className="rounded border border-[#B08D57]/35 bg-[#FAF9F6] p-3">
-                <p className="font-semibold text-[#7D5F32]">Proposed Optimization (After)</p>
-                <p className="mt-1 text-[#171717]">{diff.afterContent}</p>
+              <div className="border border-gold/45 bg-ivory-soft p-3">
+                <p className="font-semibold text-gold-accessible">Proposed Optimization (After)</p>
+                <p className="mt-1 text-charcoal">{diff.afterContent}</p>
               </div>
             </div>
 
-            <p className="mt-2 text-[11px] text-[#6F6A62]">{diff.complianceNotes}</p>
-          </article>
+            <p className="mt-2 text-[11px] text-muted">{diff.complianceNotes}</p>
+          </SurfaceCard>
         ))}
       </div>
     </section>

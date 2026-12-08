@@ -7,6 +7,8 @@ import {
   LegalFindingAdjudicationPanel,
   type LegalFindingAdjudicationPanelProps,
 } from '@/components/admin/LegalFindingAdjudicationPanel';
+import { Button, LinkButton } from '@/components/common/Button';
+import { NoticeCallout, StatusBadge, SurfaceCard } from '@/components/common/SurfaceCard';
 import type {
   Phase92DistrictForumEntry,
   Phase92DraftFaqItem,
@@ -147,13 +149,13 @@ function DistrictForumMatrixCard({
 }) {
   const isMr = locale === 'mr';
   return (
-    <section className="rounded-lg border border-[#171717]/12 bg-[#FAF7F2]/60 p-5">
-      <h3 className="font-serif text-lg font-medium text-[#171717]">
+    <section className="border border-charcoal/14 bg-ivory-soft p-5">
+      <h3 className="font-serif text-lg font-medium text-charcoal">
         {isMr
           ? 'जिल्हावार तालुका -> जिल्हा -> उच्च न्यायालय कार्यक्षेत्र व जबाबदार अधिवक्ता'
           : 'District-Wise Court Hierarchy (Taluka -> District -> High Court) & Assigned Counsel'}
       </h3>
-      <p className="mt-1 text-xs text-[#6F6A62]">
+      <p className="mt-1 text-xs text-muted">
         {isMr
           ? 'प्रत्येक जिल्ह्यासाठी स्वतंत्र व निश्चित अधिवक्ता नेमणूक आणि चढत्या क्रमाने न्यायालयीन स्तर लागू आहेत.'
           : 'Strict single-district counsel isolation preserved across Dhule, Nandurbar, Nashik, and Pune with bottom-up court progression.'}
@@ -162,27 +164,27 @@ function DistrictForumMatrixCard({
         {rows.map((row) => (
           <div
             key={row.districtSlug}
-            className="rounded border border-[#171717]/12 bg-white p-3.5 text-xs"
+            className="border border-charcoal/14 bg-white p-4 text-xs"
           >
-            <div className="flex items-center justify-between gap-2 border-b border-[#171717]/8 pb-2">
-              <span className="font-serif text-sm font-semibold text-[#171717]">
+            <div className="flex items-center justify-between gap-2 border-b border-charcoal/10 pb-2">
+              <span className="font-serif text-sm font-semibold text-charcoal">
                 {isMr ? row.districtNameMr : row.districtNameEn}
               </span>
               <Link
                 href={isMr ? `/mr/advocates/${row.advocateSlug}` : `/advocates/${row.advocateSlug}`}
-                className="font-medium text-[#7D5F32] underline decoration-[#B08D57]/60 underline-offset-4 hover:text-[#171717]"
+                className="font-medium text-gold-accessible underline decoration-gold/60 underline-offset-4 hover:text-charcoal"
               >
                 {isMr ? row.advocateNameMr : row.advocateNameEn}
               </Link>
             </div>
-            <p className="mt-2 leading-relaxed text-[#171717]/90">
+            <p className="mt-2 leading-relaxed text-charcoal/90">
               <span className="font-semibold">
                 {isMr ? 'तालुका व स्थानिक स्तर: ' : 'Taluka & Local Tier: '}
               </span>
               {isMr ? row.talukaForumsMr : row.talukaForumsEn}
             </p>
-            <p className="mt-1.5 leading-relaxed text-[#6F6A62]">
-              <span className="font-semibold text-[#171717]">
+            <p className="mt-1.5 leading-relaxed text-muted">
+              <span className="font-semibold text-charcoal">
                 {isMr ? 'जिल्हा व अपिलीय स्तर: ' : 'District & Appellate Tier: '}
               </span>
               {isMr ? row.districtAndAppellateForumsMr : row.districtAndAppellateForumsEn}
@@ -205,14 +207,12 @@ function LocalizedContentArticle({
   return (
     <article
       lang={isMr ? 'mr-IN' : 'en-IN'}
-      className="space-y-6 rounded-lg border border-[#171717]/14 bg-white p-6 shadow-xs"
+      className="space-y-6 border border-charcoal/14 bg-white p-6"
     >
-      <div className="border-b border-[#171717]/10 pb-4">
+      <div className="border-b border-charcoal/12 pb-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="rounded-full bg-[#F2EADF] px-3 py-1 text-[11px] font-semibold text-[#7D5F32]">
-            {content.badgeText}
-          </span>
-          <span className="font-mono text-[11px] text-[#6F6A62]">
+          <StatusBadge tone="gold">{content.badgeText}</StatusBadge>
+          <span className="font-mono text-[11px] text-muted">
             robots: noindex, nofollow
           </span>
         </div>
@@ -267,7 +267,7 @@ function LocalizedContentArticle({
         <ol className="mt-2.5 space-y-2 text-xs leading-relaxed text-[#171717]/90">
           {content.steps.map((step, idx) => (
             <li key={idx} className="flex items-start gap-2.5 rounded border border-[#171717]/10 bg-white p-3">
-              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#171717] text-[10px] font-semibold text-white">
+              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center bg-charcoal text-[10px] font-semibold text-white">
                 {idx + 1}
               </span>
               <span>{step}</span>
@@ -389,20 +389,20 @@ export function DraftBilingualPreview({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-lg border-2 border-amber-700/40 bg-amber-50/70 p-4">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+      <NoticeCallout as="div" tone="warning" className="border-2 border-amber-700/45 p-5">
+        <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-2.5">
             <ShieldAlert aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-amber-800" />
             <div className="text-xs">
               <p className="font-semibold uppercase tracking-wider text-amber-900">
                 {workflowState} · Non-Indexable (`noindex, nofollow`) · Excluded from 742-URL Public Sitemap
               </p>
-              <p className="mt-1 text-[#171717]">
+              <p className="mt-1 text-charcoal">
                 Approval Gates: Advocate Legal Review <span className="font-semibold">PENDING</span>{' '}
                 · Owner Publication Sign-Off <span className="font-semibold">PENDING</span> · Auto-Publish
                 Lock: <span className="font-semibold">ENFORCED</span>
               </p>
-              <p className="mt-1 text-[#171717]">
+              <p className="mt-1 text-charcoal">
                 <span className="font-mono font-semibold">{item.id}</span> ({clusterId}) — BCI Rule
                 36 Compliance:{' '}
                 <span className="font-semibold">
@@ -413,13 +413,13 @@ export function DraftBilingualPreview({
                 Mapped: <span className="tabular-nums font-semibold">{item.mappedWorkbookKeywords.length}</span>
               </p>
               {isTopic ? (
-                <p className="mt-1 text-[#6F6A62]">
+                <p className="mt-1 text-muted">
                   Stage-12 Automated Criteria: {item.audit.criteriaPassedCount}/12 passed (awaiting{' '}
                   {item.audit.missingCriteria.join(', ')}). Semantic overlap with nearest live URL:{' '}
                   {item.audit.semanticOverlapPct}% ({item.audit.closestExistingPath}).
                 </p>
               ) : (
-                <p className="mt-1 text-[#6F6A62]">
+                <p className="mt-1 text-muted">
                   In-place canonical enrichment targeting {item.blueprint.targetCanonicalUrlsEn.length}{' '}
                   EN + {item.blueprint.targetCanonicalUrlsMr.length} MR existing published routes (0
                   doorway URLs created).
@@ -428,25 +428,19 @@ export function DraftBilingualPreview({
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <Link
-              href="/admin/seo/drafts"
-              className="inline-flex items-center gap-1.5 rounded border border-[#171717]/20 bg-white px-3 py-1.5 text-xs font-medium text-[#171717] hover:border-[#B08D57]"
-            >
+          <div className="flex flex-wrap items-center gap-2">
+            <LinkButton href="/admin/seo/drafts" variant="outline" size="sm">
               <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
               <span>All Drafts (2+6)</span>
-            </Link>
-            <Link
-              href="/admin/seo/queries"
-              className="rounded bg-[#171717] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#2a2a2a]"
-            >
+            </LinkButton>
+            <LinkButton href="/admin/seo/queries" variant="primary" size="sm">
               Approval Queue
-            </Link>
+            </LinkButton>
           </div>
         </div>
-      </div>
+      </NoticeCallout>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#171717]/12 bg-white p-4">
+      <SurfaceCard className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-4">
         <div role="group" aria-label="Draft language preview mode" className="flex flex-wrap gap-2">
           {(
             [
@@ -457,52 +451,50 @@ export function DraftBilingualPreview({
           ).map(([key, label]) => {
             const active = mode === key;
             return (
-              <button
+              <Button
                 key={key}
                 type="button"
+                variant={active ? 'primary' : 'secondary'}
+                size="sm"
                 aria-pressed={active}
                 onClick={() => setMode(key)}
-                className={`min-h-[44px] rounded-md border px-3 py-2 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] ${
-                  active
-                    ? 'border-[#171717] bg-[#171717] text-white'
-                    : 'border-[#171717]/20 bg-[#FAF7F2] text-[#171717] hover:bg-[#F2EADF]'
-                }`}
               >
                 {label}
-              </button>
+              </Button>
             );
           })}
         </div>
 
         {isTopic ? (
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="sm"
             onClick={() => setShowJsonLd((v) => !v)}
-            className="rounded border border-[#171717]/20 bg-white px-3 py-1.5 text-xs font-medium text-[#171717] hover:border-[#B08D57]"
           >
             {showJsonLd ? 'Hide Schema JSON-LD (@graph)' : 'Inspect Schema JSON-LD (@graph)'}
-          </button>
+          </Button>
         ) : null}
-      </div>
+      </SurfaceCard>
 
       {isTopic && showJsonLd ? (
         <section className="grid gap-4 lg:grid-cols-2">
-          <div className="rounded-lg border border-[#171717]/12 bg-white p-4">
-            <h3 className="font-serif text-base font-medium text-[#171717]">
+          <SurfaceCard padding="compact">
+            <h3 className="font-serif text-base font-medium text-charcoal">
               English JSON-LD `@graph` ({item.draft.en.schemaGraphTypes.join(', ')})
             </h3>
-            <pre className="mt-2 max-h-80 overflow-auto rounded bg-[#FAF9F6] p-3 text-[11px] text-[#171717]">
+            <pre className="mt-2 max-h-80 overflow-auto border border-charcoal/10 bg-ivory-soft p-3 text-[11px] text-charcoal">
               {serializeSafePreviewJsonLd(item.draft.en.schemaJsonLd)}
             </pre>
-          </div>
-          <div className="rounded-lg border border-[#171717]/12 bg-white p-4">
-            <h3 className="font-serif text-base font-medium text-[#171717]">
+          </SurfaceCard>
+          <SurfaceCard padding="compact">
+            <h3 className="font-serif text-base font-medium text-charcoal">
               Marathi JSON-LD `@graph` ({item.draft.mr.schemaGraphTypes.join(', ')})
             </h3>
-            <pre className="mt-2 max-h-80 overflow-auto rounded bg-[#FAF9F6] p-3 text-[11px] text-[#171717]">
+            <pre className="mt-2 max-h-80 overflow-auto border border-charcoal/10 bg-ivory-soft p-3 text-[11px] text-charcoal">
               {serializeSafePreviewJsonLd(item.draft.mr.schemaJsonLd)}
             </pre>
-          </div>
+          </SurfaceCard>
         </section>
       ) : null}
 
@@ -518,7 +510,7 @@ export function DraftBilingualPreview({
       {adjudicationProps ? <LegalFindingAdjudicationPanel {...adjudicationProps} /> : null}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-lg border border-[#171717]/12 bg-white p-5">
+        <section className="border border-charcoal/14 bg-white p-5">
           <h3 className="font-serif text-lg font-medium text-[#171717]">
             Verified Statutory Sources &amp; Official Portals ({legalSources.length})
           </h3>
@@ -542,7 +534,7 @@ export function DraftBilingualPreview({
           </ul>
         </section>
 
-        <section className="rounded-lg border border-[#171717]/12 bg-white p-5">
+        <section className="border border-charcoal/14 bg-white p-5">
           <h3 className="font-serif text-lg font-medium text-[#171717]">
             Workbook Queries Mapped Cleanly Here ({item.mappedWorkbookKeywords.length})
           </h3>

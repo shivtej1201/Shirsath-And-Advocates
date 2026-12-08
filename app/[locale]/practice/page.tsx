@@ -127,7 +127,7 @@ export default async function PracticeIndexPage({
               {practice.scopeDisclaimer}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-6 lg:col-span-5 lg:justify-end">
+          <div className="grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:col-span-5 lg:content-center">
             <Link
               href={localizedPath(locale, 'legal-resources')}
               className="group inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold underline-offset-8 hover:text-gold-accessible"
