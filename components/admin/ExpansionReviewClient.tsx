@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { Button } from '@/components/common/Button';
+import { ADMIN_LABEL_CLASSES, adminTextareaClass } from '@/components/common/FormPrimitives';
 import { NoticeCallout, StatusBadge, SurfaceCard } from '@/components/common/SurfaceCard';
 import type { ExpansionApprovalRecord, ExpansionReleaseStatus } from '@/lib/seo/expansion-governance';
 import type {
@@ -282,18 +283,18 @@ export function ExpansionReviewClient({
 
               <dl className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
                 <div>
-                  <dt className="font-semibold text-[#171717]">
+                  <dt className="font-semibold text-charcoal">
                     Keywords ({c.keywordCount}) &amp; Intent
                   </dt>
-                  <dd className="mt-0.5 text-[#6F6A62]">
+                  <dd className="mt-0.5 text-muted">
                     {c.sampleQueries.join(' | ')}
-                    <div className="mt-0.5 text-[11px] text-[#171717]">{c.distinctSearchIntent}</div>
+                    <div className="mt-0.5 text-[11px] text-charcoal">{c.distinctSearchIntent}</div>
                   </dd>
                 </div>
 
                 <div>
-                  <dt className="font-semibold text-[#171717]">Target / Proposed URLs</dt>
-                  <dd className="mt-0.5 font-mono text-[11px] text-[#171717]">
+                  <dt className="font-semibold text-charcoal">Target / Proposed URLs</dt>
+                  <dd className="mt-0.5 font-mono text-[11px] text-charcoal">
                     {c.proposedDraftPathEn ? (
                       <div>
                         Draft EN: {c.proposedDraftPathEn}
@@ -309,10 +310,10 @@ export function ExpansionReviewClient({
                 </div>
 
                 <div>
-                  <dt className="font-semibold text-[#171717]">
+                  <dt className="font-semibold text-charcoal">
                     Evidence, Bilingual &amp; Legal Status
                   </dt>
-                  <dd className="mt-0.5 text-[#6F6A62]">
+                  <dd className="mt-0.5 text-muted">
                     <div>Overlap vs 742: {c.semanticOverlapPct}% | Score: {c.opportunityScore}/100</div>
                     <div>EN/MR: {c.bilingualReviewStatus}</div>
                     <div>Compliance: {c.complianceApprovalStatus}</div>
@@ -320,16 +321,16 @@ export function ExpansionReviewClient({
                 </div>
 
                 <div>
-                  <dt className="font-semibold text-[#171717]">Geographic &amp; Court Jurisdiction</dt>
-                  <dd className="mt-0.5 text-[#6F6A62]">
+                  <dt className="font-semibold text-charcoal">Geographic &amp; Court Jurisdiction</dt>
+                  <dd className="mt-0.5 text-muted">
                     <div>{c.geographicJustification}</div>
                     <div className="text-[11px]">{c.accurateJurisdiction}</div>
                   </dd>
                 </div>
 
                 <div>
-                  <dt className="font-semibold text-[#171717]">Verified Legal Sources</dt>
-                  <dd className="mt-0.5 text-[#6F6A62]">
+                  <dt className="font-semibold text-charcoal">Verified Legal Sources</dt>
+                  <dd className="mt-0.5 text-muted">
                     {c.verifiedLegalSources.length > 0
                       ? c.verifiedLegalSources.join(', ')
                       : 'None verified (blocked / pending partner scope confirmation)'}
@@ -337,11 +338,11 @@ export function ExpansionReviewClient({
                 </div>
 
                 <div>
-                  <dt className="font-semibold text-[#171717]">Decision Rationale &amp; Audit</dt>
-                  <dd className="mt-0.5 text-[#6F6A62]">
+                  <dt className="font-semibold text-charcoal">Decision Rationale &amp; Audit</dt>
+                  <dd className="mt-0.5 text-muted">
                     <div>{c.rationale}</div>
                     {c.approvalState.reviewedByEmail ? (
-                      <div className="mt-1 font-mono text-[10px] text-[#171717]">
+                      <div className="mt-1 font-mono text-[10px] text-charcoal">
                         Last reviewed by {c.approvalState.reviewedByEmail} at{' '}
                         {c.approvalState.reviewedAt}
                       </div>
@@ -351,27 +352,28 @@ export function ExpansionReviewClient({
               </dl>
 
               {isOpen ? (
-                <div className="mt-4 border-t border-[#171717]/10 pt-3">
+                <div className="mt-4 border-t border-charcoal/12 pt-3">
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                     {preList.map(([field, label]) => (
                       <label
                         key={field}
-                        className="flex items-center gap-2 rounded border border-[#171717]/10 bg-white px-2.5 py-1.5"
+                        className="flex min-h-[44px] items-center gap-2 rounded-none border border-charcoal/12 bg-white px-2.5 py-1.5"
                       >
                         <input
                           type="checkbox"
                           checked={pre[field]}
                           disabled={!canApprove}
                           onChange={() => togglePrecondition(c.clusterId, field)}
+                          className="h-4 w-4 accent-charcoal"
                         />
-                        <span className="text-[#171717]">{label}</span>
+                        <span className="text-charcoal">{label}</span>
                       </label>
                     ))}
                   </div>
 
                   {canApprove ? (
                     <div className="mt-3 space-y-2">
-                      <label className="block text-[11px] font-medium text-[#171717]">
+                      <label className={ADMIN_LABEL_CLASSES}>
                         Reviewer Rationale (min 8 chars, recorded in immutable seo_audit_logs)
                         <textarea
                           rows={2}
@@ -385,7 +387,7 @@ export function ExpansionReviewClient({
                             }))
                           }
                           placeholder="Document legal verification, EN/MR review, or rejection reason..."
-                          className="mt-1 w-full rounded border border-[#171717]/20 bg-white p-2 text-xs text-[#171717] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7D5F32]"
+                          className={adminTextareaClass('mt-1')}
                         />
                       </label>
                       <div className="flex flex-wrap gap-2">

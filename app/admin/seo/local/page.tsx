@@ -1,9 +1,12 @@
 import React from 'react';
+import { ADMIN_TABLE_BODY_CLASSES, ADMIN_TABLE_HEAD_CLASSES } from '@/components/common/FormPrimitives';
+import { requireSeoAdminSession } from '@/lib/seo-intelligence/auth';
 import { getLocalSeoIntelligenceSummary } from '@/lib/seo-intelligence/local-intelligence';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminSeoLocalPage() {
+  await requireSeoAdminSession('canViewDashboard');
   const local = getLocalSeoIntelligenceSummary();
 
   return (
@@ -14,7 +17,7 @@ export default async function AdminSeoLocalPage() {
         </h1>
         <p className="mt-1 text-xs text-muted">
           {local.districts.length} districts and {local.locations.length} approved service
-          locations coordinated through one central office (`{local.singleOfficeRule.verifiedAddress}`, PIN{' '}
+          locations coordinated through one central office ({local.singleOfficeRule.verifiedAddress}, PIN{' '}
           <strong className="text-charcoal">{local.singleOfficeRule.verifiedPin}</strong>).
         </p>
         <div className="mt-3 border-l-2 border-amber-700 bg-amber-50 px-3 py-2 text-xs text-amber-950">
@@ -41,18 +44,19 @@ export default async function AdminSeoLocalPage() {
       </section>
 
       <div className="overflow-x-auto border border-charcoal/14 bg-white">
-        <table className="w-full border-collapse text-left text-xs">
-          <thead className="border-b border-charcoal/14 bg-ivory-deep/60 text-[11px] uppercase text-muted">
+        <table className="w-full min-w-[700px] border-collapse text-left text-xs">
+          <caption className="sr-only">Approved districts and service locations intelligence table</caption>
+          <thead className={ADMIN_TABLE_HEAD_CLASSES}>
             <tr>
-              <th className="px-4 py-3 font-semibold">Location (EN / MR)</th>
-              <th className="px-3 py-3 font-semibold">District</th>
-              <th className="px-3 py-3 font-semibold">Responsible Advocate</th>
-              <th className="px-3 py-3 font-semibold">EN Path</th>
-              <th className="px-3 py-3 font-semibold">MR Path</th>
-              <th className="px-3 py-3 font-semibold">Indexable</th>
+              <th scope="col" className="px-4 py-3 font-semibold">Location (EN / MR)</th>
+              <th scope="col" className="px-3 py-3 font-semibold">District</th>
+              <th scope="col" className="px-3 py-3 font-semibold">Responsible Advocate</th>
+              <th scope="col" className="px-3 py-3 font-semibold">EN Path</th>
+              <th scope="col" className="px-3 py-3 font-semibold">MR Path</th>
+              <th scope="col" className="px-3 py-3 font-semibold">Indexable</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-charcoal/10">
+          <tbody className={ADMIN_TABLE_BODY_CLASSES}>
             {local.locations.map((loc) => (
               <tr key={loc.locationSlug}>
                 <td className="px-4 py-2.5 text-charcoal">

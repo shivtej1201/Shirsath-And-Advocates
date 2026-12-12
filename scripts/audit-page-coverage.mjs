@@ -226,7 +226,7 @@ async function main() {
       m[1].trim()
     );
     const sitemapPaths = new Set(sitemapLocs.map((loc) => normalizePath(new URL(loc).pathname)));
-    const origin = sitemapLocs[0] ? new URL(sitemapLocs[0]).origin : 'https://shirsathadvocates.in';
+    const origin = sitemapLocs[0] ? new URL(sitemapLocs[0]).origin : 'https://shirsathassociates.in';
 
     const unexpectedSitemapEntries = [...sitemapPaths].filter((p) => !expectedIndexableSet.has(p));
     const missingFromSitemap = [...expectedIndexableSet].filter((p) => !sitemapPaths.has(p));

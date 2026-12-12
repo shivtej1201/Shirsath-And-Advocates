@@ -43,11 +43,31 @@ function resolveCanonicalRedirectTarget(normalizedPathname: string): string {
   return normalizedPathname;
 }
 
+function hasSupabaseSessionCookie(request: NextRequest): boolean {
+  return request.cookies
+    .getAll()
+    .some(
+      (cookie) =>
+        /^(?:__Host-|__Secure-)?sb-(?:[a-z0-9-]+-)?auth-token(?:\.\d+)?$|^(?:__Host-|__Secure-)?sb-(?:access|refresh)-token$/i.test(
+          cookie.name
+        ) && cookie.value.trim().length > 0
+    );
+}
+
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
   // Admin & SEO command center routes stay strictly excluded from /en locale rewriting
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    const cleanAdminPath = pathname.replace(/\/{2,}/g, '/').replace(/\/+$/, '') || '/';
+    if (cleanAdminPath !== '/admin/login' && !hasSupabaseSessionCookie(request)) {
+      const loginUrl = new URL('/admin/login', request.url);
+      const redirectResponse = NextResponse.redirect(loginUrl, 307);
+      redirectResponse.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      redirectResponse.headers.set('Cache-Control', 'no-store, max-age=0');
+      return redirectResponse;
+    }
+
     const response = NextResponse.next();
     response.headers.set('X-Robots-Tag', 'noindex, nofollow');
     response.headers.set('Cache-Control', 'no-store, max-age=0');

@@ -122,6 +122,8 @@ describe('SEO + GEO + AI-Agent Discoverability Quality Gates', () => {
       'Bingbot',
       'OAI-SearchBot',
       'ChatGPT-User',
+      'Claude-SearchBot',
+      'Claude-User',
       'PerplexityBot',
       'Perplexity-User',
       'Applebot',
@@ -150,6 +152,21 @@ describe('SEO + GEO + AI-Agent Discoverability Quality Gates', () => {
     expect(
       validateRobotsTxt(bodyLines, 'https://shirsathassociates.in/sitemap.xml', true).valid
     ).toBe(true);
+  });
+
+  it('keeps AI search/retrieval controls separate from training crawler toggles', async () => {
+    const { buildSeparatedCrawlerRules, AI_SEARCH_CRAWLERS, AI_TRAINING_CRAWLERS } = await import(
+      '@/lib/seo/ai-crawler-policy'
+    );
+    const rulesWithTrainingBlocked = buildSeparatedCrawlerRules({ blockAiTraining: true });
+    const ruleMap = new Map(rulesWithTrainingBlocked.map((r) => [r.userAgent, r]));
+
+    for (const searchBot of AI_SEARCH_CRAWLERS) {
+      expect(ruleMap.get(searchBot)?.allow).toBe('/');
+    }
+    for (const trainingBot of AI_TRAINING_CRAWLERS) {
+      expect(ruleMap.get(trainingBot)?.disallow).toBe('/');
+    }
   });
 
   it('publishes compact, compliant public/llms.txt and public/llms-full.txt with 100% valid canonical sitemap URLs', () => {

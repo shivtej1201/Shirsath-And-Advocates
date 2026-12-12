@@ -2,13 +2,13 @@ import '../globals.css';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
+import type { ReactNode } from 'react';
 import {
   Cormorant_Garamond,
   Inter,
   Noto_Sans_Devanagari,
   Noto_Serif_Devanagari,
 } from 'next/font/google';
-import type { ReactNode } from 'react';
 import { getContent } from '@/content';
 import { getContactChannels } from '@/lib/contact-directory';
 import { LOCALES, getSiteUrl } from '@/lib/constants';

@@ -24,7 +24,7 @@ export function EntityQuickFacts({ locale, heading, facts }: EntityQuickFactsPro
     heading ?? (isMr ? 'सत्यापित मुख्य तपशील (Quick Facts)' : 'Verified Practice Quick Facts');
 
   return (
-    <div className="border border-charcoal/14 bg-ivory/60 p-6">
+    <div className="border border-charcoal/14 bg-ivory-soft p-6">
       <h2 className="font-serif text-xl font-medium text-charcoal">{resolvedHeading}</h2>
       <div aria-hidden="true" className="mt-2.5 h-px w-10 bg-gold/75" />
       <dl className="mt-4 divide-y divide-charcoal/12 border-t border-charcoal/12 text-xs">

@@ -227,7 +227,7 @@ export function PracticeLocationPage({
                     <li key={topic.slug}>
                       <Link
                         href={topic.href}
-                        className="group flex min-h-[44px] items-center justify-between gap-2 border border-charcoal/14 bg-ivory/40 px-4 py-3 font-sans text-sm font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                        className="group flex min-h-[44px] items-center justify-between gap-2 border border-charcoal/14 bg-ivory-soft px-4 py-3 font-sans text-sm font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
                       >
                         <span>{topic.title}</span>
                         <ArrowRight

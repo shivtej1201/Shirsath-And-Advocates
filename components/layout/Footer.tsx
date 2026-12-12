@@ -61,14 +61,15 @@ export function Footer({ content }: FooterProps) {
                 {channels.phoneHref ? (
                   <a
                     href={channels.phoneHref}
-                    className="inline-flex min-h-[44px] items-center text-ivory underline decoration-gold/60 underline-offset-4 hover:text-gold"
+                    className="inline-flex min-h-[44px] items-center whitespace-nowrap text-ivory underline decoration-gold/60 underline-offset-4 hover:text-gold"
                   >
                     {office.phoneValue}
                   </a>
                 ) : (
                   office.phoneValue
                 )}
-                <span className="mx-2 text-ivory/35">·</span>
+              </p>
+              <p>
                 <span className="text-ivory/65">{office.timingsLabel}: </span>
                 <span>{office.timingsValue}</span>
               </p>

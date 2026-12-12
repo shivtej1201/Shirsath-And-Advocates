@@ -1,9 +1,11 @@
 import React from 'react';
+import { requireSeoAdminSession } from '@/lib/seo-intelligence/auth';
 import { getTechnicalMonitorSnapshot } from '@/lib/seo-intelligence/technical-monitor';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminSeoTechnicalPage() {
+  await requireSeoAdminSession('canViewDashboard');
   const tech = getTechnicalMonitorSnapshot();
 
   return (

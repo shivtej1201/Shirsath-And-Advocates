@@ -9,6 +9,12 @@ import type { Locale } from '@/lib/constants';
 import type { ContactFieldLabels } from '@/lib/types';
 import { createContactSchema, type ContactFormValues } from '@/lib/validation';
 import { Button } from '@/components/common/Button';
+import {
+  PUBLIC_INPUT_CLASSES,
+  PUBLIC_LABEL_CLASSES,
+  PUBLIC_SELECT_CLASSES,
+  PUBLIC_TEXTAREA_CLASSES,
+} from '@/components/common/FormPrimitives';
 
 interface ContactFormProps {
   locale: Locale;
@@ -116,13 +122,6 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
 
   const validatedSubmit = handleSubmit(onSubmit);
 
-  const inputControlClasses =
-    'mt-2 block min-h-[44px] w-full border border-charcoal/30 bg-ivory/35 px-3.5 py-2.5 font-sans text-sm text-charcoal placeholder:text-muted focus:border-charcoal focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold';
-  const selectControlClasses =
-    'mt-2 block min-h-[44px] w-full border border-charcoal/30 bg-ivory/35 px-3.5 py-2.5 font-sans text-sm text-charcoal focus:border-charcoal focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold';
-  const textareaControlClasses =
-    'mt-2 block w-full border border-charcoal/30 bg-ivory/35 px-3.5 py-3 font-sans text-sm leading-relaxed text-charcoal placeholder:text-muted focus:border-charcoal focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold';
-
   return (
     <div className="border border-charcoal/14 bg-white p-6 sm:p-10">
       <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
@@ -213,7 +212,7 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
           <div>
             <label
               htmlFor="contact-name"
-              className="block font-sans text-xs font-medium uppercase tracking-[0.14em] text-charcoal"
+              className={PUBLIC_LABEL_CLASSES}
             >
               {fields.name} <span aria-hidden="true">*</span>
             </label>
@@ -226,7 +225,7 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? 'contact-name-error' : undefined}
               {...register('name')}
-              className={inputControlClasses}
+              className={PUBLIC_INPUT_CLASSES}
             />
             {errors.name ? (
               <p id="contact-name-error" role="alert" className="mt-1.5 font-sans text-xs text-red-800">
@@ -238,7 +237,7 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
           <div>
             <label
               htmlFor="contact-email"
-              className="block font-sans text-xs font-medium uppercase tracking-[0.14em] text-charcoal"
+              className={PUBLIC_LABEL_CLASSES}
             >
               {fields.email} <span aria-hidden="true">*</span>
             </label>
@@ -251,7 +250,7 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? 'contact-email-error' : undefined}
               {...register('email')}
-              className={inputControlClasses}
+              className={PUBLIC_INPUT_CLASSES}
             />
             {errors.email ? (
               <p id="contact-email-error" role="alert" className="mt-1.5 font-sans text-xs text-red-800">
@@ -265,7 +264,7 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
           <div>
             <label
               htmlFor="contact-phone"
-              className="block font-sans text-xs font-medium uppercase tracking-[0.14em] text-charcoal"
+              className={PUBLIC_LABEL_CLASSES}
             >
               {fields.phone} <span aria-hidden="true">*</span>
             </label>
@@ -278,7 +277,7 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
               aria-invalid={Boolean(errors.phone)}
               aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
               {...register('phone')}
-              className={inputControlClasses}
+              className={PUBLIC_INPUT_CLASSES}
             />
             {errors.phone ? (
               <p id="contact-phone-error" role="alert" className="mt-1.5 font-sans text-xs text-red-800">
@@ -290,7 +289,7 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
           <div>
             <label
               htmlFor="contact-preferred-language"
-              className="block font-sans text-xs font-medium uppercase tracking-[0.14em] text-charcoal"
+              className={PUBLIC_LABEL_CLASSES}
             >
               {fields.preferredLanguage} <span aria-hidden="true">*</span>
             </label>
@@ -301,7 +300,7 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
                 errors.preferredLanguage ? 'contact-language-error' : undefined
               }
               {...register('preferredLanguage')}
-              className={selectControlClasses}
+              className={PUBLIC_SELECT_CLASSES}
             >
               <option value="en">{fields.preferredLanguageOptions.en}</option>
               <option value="mr">{fields.preferredLanguageOptions.mr}</option>
@@ -317,7 +316,7 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
         <div>
           <label
             htmlFor="contact-subject"
-            className="block font-sans text-xs font-medium uppercase tracking-[0.14em] text-charcoal"
+            className={PUBLIC_LABEL_CLASSES}
           >
             {fields.subject}
           </label>
@@ -328,7 +327,7 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
             aria-invalid={Boolean(errors.subject)}
             aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
             {...register('subject')}
-            className={inputControlClasses}
+            className={PUBLIC_INPUT_CLASSES}
           />
           {errors.subject ? (
             <p id="contact-subject-error" role="alert" className="mt-1.5 font-sans text-xs text-red-800">
@@ -340,7 +339,7 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
         <div>
           <label
             htmlFor="contact-message"
-            className="block font-sans text-xs font-medium uppercase tracking-[0.14em] text-charcoal"
+            className={PUBLIC_LABEL_CLASSES}
           >
             {fields.message} <span aria-hidden="true">*</span>
           </label>
@@ -352,7 +351,7 @@ export function ContactForm({ locale, heading, fields }: ContactFormProps) {
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? 'contact-message-error' : undefined}
             {...register('message')}
-            className={textareaControlClasses}
+            className={PUBLIC_TEXTAREA_CLASSES}
           />
           {errors.message ? (
             <p id="contact-message-error" role="alert" className="mt-1.5 font-sans text-xs text-red-800">

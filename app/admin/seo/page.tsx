@@ -1,5 +1,6 @@
 import React from 'react';
 import { HorizontalDistributionChart } from '@/components/admin/AdminCharts';
+import { requireSeoAdminSession } from '@/lib/seo-intelligence/auth';
 import { getCommandCenterOverviewData } from '@/lib/seo-intelligence/inventory-service';
 import { detectContentOpportunities } from '@/lib/seo-intelligence/content-gap';
 import { getTechnicalMonitorSnapshot } from '@/lib/seo-intelligence/technical-monitor';
@@ -8,6 +9,7 @@ import { buildUnifiedSearchIntelligenceDashboard } from '@/lib/seo/phase9-produc
 export const dynamic = 'force-dynamic';
 
 export default async function AdminSeoOverviewPage() {
+  await requireSeoAdminSession('canViewDashboard');
   const overview = await getCommandCenterOverviewData();
   const opportunities = detectContentOpportunities({});
   const technical = getTechnicalMonitorSnapshot();

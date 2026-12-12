@@ -396,4 +396,74 @@ describe('Phase 4 API Security, Rate Limiting, Privacy & Header Hardening', () =
     expect(extractClientIp(malformedHeaders)).toBe('198.51.100.77');
     expect(extractClientIp(new Headers({ 'x-forwarded-for': 'not an ip' }))).toBe('127.0.0.1');
   });
+
+  it('C-01 regression: fails closed at proxy boundary and requires early server session guards on all admin SEO pages', () => {
+    for (const protectedPath of [
+      '/admin',
+      '/admin/seo',
+      '/admin/seo/drafts',
+      '/admin/seo/drafts/P9_2-DRAFT-WILLS-SUCCESSION',
+      '/admin/seo/operations',
+      '/admin/seo/queries',
+      '/admin//seo/drafts/',
+    ]) {
+      const req = new NextRequest(new URL(`https://shirsathassociates.in${protectedPath}`));
+      const res = proxy(req);
+      expect(res.status, protectedPath).toBe(307);
+      expect(res.headers.get('location'), protectedPath).toBe(
+        'https://shirsathassociates.in/admin/login'
+      );
+      expect(res.headers.get('x-robots-tag')).toBe('noindex, nofollow');
+      expect(res.headers.get('cache-control')).toBe('no-store, max-age=0');
+    }
+
+    const loginRes = proxy(new NextRequest(new URL('https://shirsathassociates.in/admin/login')));
+    expect(loginRes.status).toBe(200);
+    expect(loginRes.headers.get('x-robots-tag')).toBe('noindex, nofollow');
+
+    const withCookieRes = proxy(
+      new NextRequest(new URL('https://shirsathassociates.in/admin/seo/drafts'), {
+        headers: { cookie: 'sb-test-auth-token=candidate-token' },
+      })
+    );
+    expect(withCookieRes.status).toBe(200);
+    expect(withCookieRes.headers.get('x-robots-tag')).toBe('noindex, nofollow');
+
+    const seoAdminRoutes = [
+      'app/admin/seo/layout.tsx',
+      'app/admin/seo/page.tsx',
+      'app/admin/seo/authority/page.tsx',
+      'app/admin/seo/drafts/page.tsx',
+      'app/admin/seo/drafts/[draftId]/page.tsx',
+      'app/admin/seo/geo/page.tsx',
+      'app/admin/seo/impact/page.tsx',
+      'app/admin/seo/local/page.tsx',
+      'app/admin/seo/operations/page.tsx',
+      'app/admin/seo/opportunities/page.tsx',
+      'app/admin/seo/pages/page.tsx',
+      'app/admin/seo/queries/page.tsx',
+      'app/admin/seo/technical/page.tsx',
+    ];
+
+    for (const rel of seoAdminRoutes) {
+      const src = fs.readFileSync(path.join(process.cwd(), rel), 'utf8');
+      const authPos = src.indexOf('await requireSeoAdminSession(');
+      expect(authPos, `${rel} must invoke requireSeoAdminSession`).toBeGreaterThan(-1);
+
+      for (const gatedCall of [
+        'getPhase92RenderableDraftItem(',
+        'createSupabaseServiceClient(',
+        'recordSeoAuditLog(',
+        'listAuditLogsFromDb(',
+        'getAllProviderStatuses(',
+      ]) {
+        const callPos = src.indexOf(gatedCall);
+        if (callPos !== -1) {
+          expect(callPos, `${rel} must guard ${gatedCall} behind requireSeoAdminSession`).toBeGreaterThan(
+            authPos
+          );
+        }
+      }
+    }
+  });
 });

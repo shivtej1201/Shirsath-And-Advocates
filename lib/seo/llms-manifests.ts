@@ -386,12 +386,12 @@ export function inspectPublicLlmsOriginConflicts(rootDir = process.cwd()): Array
 }> {
   const conflicts: Array<{ file: string; offendingHosts: string[] }> = [];
   for (const rel of ['public/llms.txt', 'public/llms-full.txt']) {
-    const abs = path.join(rootDir, rel);
-    if (!fs.existsSync(abs)) {
+    const abs = path.join(/*turbopackIgnore: true*/ rootDir, rel);
+    if (!fs.existsSync(/*turbopackIgnore: true*/ abs)) {
       conflicts.push({ file: rel, offendingHosts: ['MISSING_FILE'] });
       continue;
     }
-    const content = fs.readFileSync(abs, 'utf8');
+    const content = fs.readFileSync(/*turbopackIgnore: true*/ abs, 'utf8');
     DISALLOWED_CONTENT_ORIGIN_PATTERN.lastIndex = 0;
     const hits = Array.from(new Set(content.match(DISALLOWED_CONTENT_ORIGIN_PATTERN) ?? []));
     if (hits.length > 0) {

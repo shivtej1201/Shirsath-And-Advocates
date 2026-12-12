@@ -131,7 +131,7 @@ export default async function PracticeDetailPage({
       <Section surface="white">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="space-y-10 lg:col-span-8">
-            <aside className="border-l-2 border-gold bg-ivory/60 p-5 sm:p-6">
+            <aside className="border-l-2 border-gold bg-ivory-soft p-5 sm:p-6">
               <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-gold-accessible">
                 {locale === 'mr' ? 'संक्षिप्त विधी सारांश' : 'Practice Summary'}
               </p>
@@ -226,7 +226,7 @@ export default async function PracticeDetailPage({
                     return (
                       <div
                         key={district.slug}
-                        className="border border-charcoal/14 bg-ivory/40 p-5"
+                        className="border border-charcoal/14 bg-ivory-soft p-5"
                       >
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
                           <h3 className="font-serif text-lg font-medium text-charcoal">
@@ -266,7 +266,7 @@ export default async function PracticeDetailPage({
                 </div>
               </article>
             ) : area.slug === 'high-court-matters' ? (
-              <article className="border border-charcoal/14 bg-ivory/40 p-6">
+              <article className="border border-charcoal/14 bg-ivory-soft p-6">
                 <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
                   {locale === 'mr'
                     ? 'संबंधित खंडपीठ व प्रादेशिक संदर्भ'
@@ -318,7 +318,7 @@ export default async function PracticeDetailPage({
                 </div>
               </article>
             ) : (
-              <article className="border border-charcoal/14 bg-ivory/40 p-6">
+              <article className="border border-charcoal/14 bg-ivory-soft p-6">
                 <h2 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
                   {locale === 'mr'
                     ? 'प्रादेशिक समन्वय व दस्तऐवज परीक्षण'
@@ -381,7 +381,7 @@ export default async function PracticeDetailPage({
                       <li key={topic.slug}>
                         <Link
                           href={topic.href}
-                          className="flex min-h-[44px] flex-col justify-between border border-charcoal/14 bg-ivory/40 p-4 transition-colors hover:border-gold"
+                          className="flex min-h-[44px] flex-col justify-between border border-charcoal/14 bg-ivory-soft p-4 transition-colors hover:border-gold"
                         >
                           <span className="font-serif text-base font-medium text-charcoal hover:text-gold-accessible">
                             {topic.title}

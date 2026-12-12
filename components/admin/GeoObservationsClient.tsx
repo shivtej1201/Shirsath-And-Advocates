@@ -2,7 +2,15 @@
 
 import React, { useState } from 'react';
 import { Button } from '@/components/common/Button';
-import { SurfaceCard } from '@/components/common/SurfaceCard';
+import {
+  ADMIN_FIELD_CLASSES,
+  ADMIN_SELECT_CLASSES,
+  ADMIN_TABLE_BODY_CLASSES,
+  ADMIN_TABLE_HEAD_CLASSES,
+  adminFieldClass,
+  adminSelectClass,
+} from '@/components/common/FormPrimitives';
+import { NoticeCallout, StatusBadge, SurfaceCard } from '@/components/common/SurfaceCard';
 import type { GeoBenchmarkSummaryItem } from '@/lib/seo-intelligence/geo-monitor';
 
 export function GeoObservationsClient({
@@ -61,10 +69,10 @@ export function GeoObservationsClient({
           onSubmit={handleRecordObservation}
           className="border border-charcoal/14 bg-white p-5"
         >
-          <h2 className="font-serif text-xl font-medium text-[#171717]">
+          <h2 className="font-serif text-xl font-medium text-charcoal">
             Log Verified Manual AI Visibility Observation
           </h2>
-          <p className="mt-1 text-xs text-[#6F6A62]">
+          <p className="mt-1 text-xs text-muted">
             External evidence URLs are strictly validated via SSRF HTTPS-only safeguards. Only manual
             human-checked AI search results should be logged.
           </p>
@@ -74,7 +82,7 @@ export function GeoObservationsClient({
               aria-label="Benchmark query"
               value={benchmarkQueryId}
               onChange={(e) => setBenchmarkQueryId(e.target.value)}
-              className="min-h-[44px] rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className={ADMIN_SELECT_CLASSES}
             >
               {benchmarks.slice(0, 120).map((b) => (
                 <option key={b.id} value={b.id}>
@@ -87,7 +95,7 @@ export function GeoObservationsClient({
               aria-label="AI Platform"
               value={provider}
               onChange={(e) => setProvider(e.target.value)}
-              className="min-h-[44px] rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className={ADMIN_SELECT_CLASSES}
             >
               <option value="google_ai_overviews">Google AI Overviews</option>
               <option value="chatgpt_search">ChatGPT Search</option>
@@ -99,28 +107,31 @@ export function GeoObservationsClient({
 
             <input
               type="url"
+              aria-label="Cited source HTTPS URL"
               placeholder="https://... cited source URL"
               value={citedSourceUrl}
               onChange={(e) => setCitedSourceUrl(e.target.value)}
-              className="min-h-[44px] rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className={ADMIN_FIELD_CLASSES}
             />
 
             <input
               type="url"
+              aria-label="Optional AI search result URL"
               placeholder="https://... optional search result URL"
               value={resultUrl}
               onChange={(e) => setResultUrl(e.target.value)}
-              className="min-h-[44px] rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className={ADMIN_FIELD_CLASSES}
             />
 
             <input
               type="text"
+              aria-label="Evidence verification note"
               required
               minLength={8}
               placeholder="Evidence verification note (min 8 chars)"
               value={evidenceNote}
               onChange={(e) => setEvidenceNote(e.target.value)}
-              className="min-h-[44px] rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal sm:col-span-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className={adminFieldClass('sm:col-span-2')}
             />
           </div>
 
@@ -149,20 +160,22 @@ export function GeoObservationsClient({
           </div>
 
           {statusMsg ? (
-            <p className="mt-3 text-xs font-medium text-[#7D5F32]">{statusMsg}</p>
+            <NoticeCallout as="p" role="status" tone="gold" className="mt-3 px-3 py-2 text-xs font-medium">
+              {statusMsg}
+            </NoticeCallout>
           ) : null}
         </form>
       ) : null}
 
-      <div className="flex items-center justify-between">
-        <h2 className="font-serif text-xl font-medium text-[#171717]">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-serif text-xl font-medium text-charcoal">
           Bilingual Benchmark Ledger ({benchmarks.length} Queries)
         </h2>
         <select
           aria-label="Filter GEO benchmarks by locale"
           value={locale}
           onChange={(e) => setLocale(e.target.value as 'all' | 'en' | 'mr')}
-          className="min-h-[44px] border border-charcoal/25 bg-white px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          className={adminSelectClass('w-auto')}
         >
           <option value="all">All ({benchmarks.length})</option>
           <option value="en">English Only</option>
@@ -171,33 +184,36 @@ export function GeoObservationsClient({
       </div>
 
       <SurfaceCard className="overflow-x-auto p-0 sm:p-0">
-        <table className="w-full border-collapse text-left text-xs">
-          <thead className="border-b border-charcoal/14 bg-ivory-deep/60 text-[11px] uppercase tracking-wider text-muted">
+        <table className="w-full min-w-[640px] border-collapse text-left text-xs">
+          <caption className="sr-only">
+            Bilingual GEO and AI search benchmark prompt verification ledger
+          </caption>
+          <thead className={ADMIN_TABLE_HEAD_CLASSES}>
             <tr>
-              <th className="px-4 py-3 font-semibold">Query</th>
-              <th className="px-3 py-3 font-semibold">Locale</th>
-              <th className="px-3 py-3 font-semibold">Expected Page</th>
-              <th className="px-3 py-3 font-semibold">SSR &amp; Crawl</th>
-              <th className="px-3 py-3 font-semibold">AI Citation State</th>
+              <th scope="col" className="px-4 py-3 font-semibold">Query</th>
+              <th scope="col" className="px-3 py-3 font-semibold">Locale</th>
+              <th scope="col" className="px-3 py-3 font-semibold">Expected Page</th>
+              <th scope="col" className="px-3 py-3 font-semibold">SSR &amp; Crawl</th>
+              <th scope="col" className="px-3 py-3 font-semibold">AI Citation State</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-charcoal/10">
+          <tbody className={ADMIN_TABLE_BODY_CLASSES}>
             {visibleBenchmarks.map((b) => (
-              <tr key={b.id}>
+              <tr key={b.id} className="hover:bg-ivory-soft">
                 <td className="px-4 py-2.5 text-charcoal">{b.query}</td>
                 <td className="px-3 py-2.5 uppercase text-muted">{b.locale}</td>
                 <td className="px-3 py-2.5 font-mono text-[11px] text-muted">
                   {b.expectedPath}
                 </td>
                 <td className="px-3 py-2.5">
-                  <span className="border border-emerald-700/20 bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-900">
+                  <StatusBadge tone="success" className="px-2 py-0.5 text-[10px]">
                     SSR Ready
-                  </span>
+                  </StatusBadge>
                 </td>
                 <td className="px-3 py-2.5">
-                  <span className="bg-ivory-deep px-2 py-0.5 text-[10px] font-medium text-gold-accessible">
+                  <StatusBadge tone="gold" className="px-2 py-0.5 text-[10px]">
                     {b.aiCitationStatus}
-                  </span>
+                  </StatusBadge>
                 </td>
               </tr>
             ))}

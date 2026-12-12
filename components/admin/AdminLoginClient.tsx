@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/common/Button';
+import { ADMIN_LABEL_CLASSES, adminFieldClass } from '@/components/common/FormPrimitives';
 import { NoticeCallout, SurfaceCard } from '@/components/common/SurfaceCard';
 import { createClient } from '@/lib/supabase/client';
 
@@ -74,7 +75,7 @@ export function AdminLoginClient({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="admin-email" className="block text-xs font-medium text-charcoal">
+            <label htmlFor="admin-email" className={ADMIN_LABEL_CLASSES}>
               Allowlisted Work Email
             </label>
             <input
@@ -86,12 +87,12 @@ export function AdminLoginClient({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="advocate@shirsathassociates.in"
-              className="mt-1.5 min-h-[44px] w-full rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2.5 text-sm text-charcoal focus:border-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className={adminFieldClass('mt-1.5 py-2.5 text-sm')}
             />
           </div>
 
           <div>
-            <label htmlFor="admin-password" className="block text-xs font-medium text-charcoal">
+            <label htmlFor="admin-password" className={ADMIN_LABEL_CLASSES}>
               Password
             </label>
             <input
@@ -102,7 +103,7 @@ export function AdminLoginClient({
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1.5 min-h-[44px] w-full rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2.5 text-sm text-charcoal focus:border-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className={adminFieldClass('mt-1.5 py-2.5 text-sm')}
             />
           </div>
 

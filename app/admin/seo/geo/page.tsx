@@ -1,12 +1,12 @@
 import React from 'react';
 import { GeoObservationsClient } from '@/components/admin/GeoObservationsClient';
-import { getOptionalSeoSession } from '@/lib/seo-intelligence/auth';
+import { requireSeoAdminSession } from '@/lib/seo-intelligence/auth';
 import { getGeoBenchmarkSummary } from '@/lib/seo-intelligence/geo-monitor';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminSeoGeoPage() {
-  const session = await getOptionalSeoSession();
+  const session = await requireSeoAdminSession('canViewDashboard');
   const geo = getGeoBenchmarkSummary();
 
   return (
@@ -17,9 +17,12 @@ export default async function AdminSeoGeoPage() {
         </h1>
         <p className="mt-1 text-xs text-muted">
           {geo.totalQueries} benchmark prompts ({geo.enCount} EN · {geo.mrCount} MR). SSR retrieval
-          and `/llms.txt` + `/llms-full.txt` readiness are verified automatically; AI citations on
-          ChatGPT, Perplexity, Gemini, Claude, and AI Overviews are recorded exclusively via manual
-          evidence inspection (`UNMEASURED_PENDING_VERIFIED_OBSERVATION` until logged).
+          and <code className="font-mono text-charcoal">/llms.txt</code> +{' '}
+          <code className="font-mono text-charcoal">/llms-full.txt</code> readiness are verified
+          automatically; AI citations on ChatGPT, Perplexity, Gemini, Claude, and AI Overviews are
+          recorded exclusively via manual evidence inspection (
+          <code className="font-mono text-charcoal">UNMEASURED_PENDING_VERIFIED_OBSERVATION</code>{' '}
+          until logged).
         </p>
       </div>
 

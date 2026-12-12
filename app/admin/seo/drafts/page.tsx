@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, FileText, ShieldCheck } from 'lucide-react';
 import { LinkButton } from '@/components/common/Button';
 import { SurfaceCard } from '@/components/common/SurfaceCard';
+import { requireSeoAdminSession } from '@/lib/seo-intelligence/auth';
 import {
   PHASE9_2_BILINGUAL_DRAFTS,
   PHASE9_2_EXPAND_BLUEPRINTS,
@@ -16,6 +17,7 @@ import {
 export const dynamic = 'force-dynamic';
 
 export default async function AdminSeoDraftsPage() {
+  await requireSeoAdminSession('canViewDashboard');
   const summary = summarizePhase92Expansion();
   const draftAudits = auditPhase92DraftQualityAndCompliance();
   const blueprintAudits = auditPhase92ExpandBlueprints();
@@ -48,7 +50,7 @@ export default async function AdminSeoDraftsPage() {
               Detailed, BCI Rule 36–compliant bilingual previews generated from verified workbook
               clusters ({summary.reconciledKeywordsTotal}/{summary.workbookKeywordsTotal} keywords,{' '}
               {summary.reconciledCombosTotal} doorway combos blocked cleanly). Every preview remains
-              non-indexable (`noindex, nofollow`) and strictly outside the{' '}
+              non-indexable (<code className="font-mono text-charcoal">noindex, nofollow</code>) and strictly outside the{' '}
               {summary.existingPublicSitemapUrlsPreserved}-URL public sitemap until Advocate + Owner
               Stage-5 approval.
             </p>

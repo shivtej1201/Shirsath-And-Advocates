@@ -781,53 +781,128 @@ export function computeJaccardSimilarity(a: Set<string>, b: Set<string>): number
   return union === 0 ? 0 : intersection / union;
 }
 
+function internShingleDocs(texts: string[], shingleSize = 4): {
+  docIds: Uint32Array[];
+  docSizes: Uint32Array;
+  postings: number[][];
+} {
+  const shingleToId = new Map<string, number>();
+  const postings: number[][] = [];
+  const docIds: Uint32Array[] = new Array(texts.length);
+  const docSizes = new Uint32Array(texts.length);
+
+  for (let docIdx = 0; docIdx < texts.length; docIdx += 1) {
+    const shingleSet = computeShingleSet(texts[docIdx], shingleSize);
+    const ids = new Uint32Array(shingleSet.size);
+    let pos = 0;
+    for (const s of shingleSet) {
+      let id = shingleToId.get(s);
+      if (id === undefined) {
+        id = postings.length;
+        shingleToId.set(s, id);
+        postings.push([docIdx]);
+      } else {
+        postings[id].push(docIdx);
+      }
+      ids[pos] = id;
+      pos += 1;
+    }
+    docIds[docIdx] = ids;
+    docSizes[docIdx] = ids.length;
+  }
+
+  return { docIds, docSizes, postings };
+}
+
+function accumulateMaxPairwiseSimilarity(
+  docIds: Uint32Array[],
+  docSizes: Uint32Array,
+  postings: number[][]
+): { maxScores: Float64Array; bestPeers: Int32Array } {
+  const n = docIds.length;
+  const maxScores = new Float64Array(n);
+  const bestPeers = new Int32Array(n).fill(-1);
+  const inter = new Uint32Array(n);
+
+  for (let i = 0; i < n; i += 1) {
+    const sizeI = docSizes[i];
+    if (sizeI === 0) continue;
+    const ids = docIds[i];
+    for (let k = 0; k < ids.length; k += 1) {
+      const docs = postings[ids[k]];
+      for (let p = 0; p < docs.length; p += 1) {
+        const j = docs[p];
+        if (j > i) {
+          inter[j] += 1;
+        }
+      }
+    }
+    for (let j = i + 1; j < n; j += 1) {
+      const shared = inter[j];
+      if (shared === 0) continue;
+      inter[j] = 0;
+      const union = sizeI + docSizes[j] - shared;
+      if (union === 0) continue;
+      const sim = shared / union;
+      if (sim > maxScores[i]) {
+        maxScores[i] = sim;
+        bestPeers[i] = j;
+      }
+      if (sim > maxScores[j]) {
+        maxScores[j] = sim;
+        bestPeers[j] = i;
+      }
+    }
+  }
+
+  return { maxScores, bestPeers };
+}
+
 /**
  * Evaluates 4-gram Jaccard content fingerprints across sibling Service × Location
  * candidates within a single locale so template reuse never degrades into doorway pages.
+ * Uses an integer-interned inverted shingle index for exact O(pairs) computation.
  */
 export function evaluateMatrixContentSimilarity(
   items: FingerprintCheckInput[],
   thresholds: { maxProseSimilarity: number; maxFullSimilarity: number }
 ): Map<string, FingerprintSimilarityResult> {
-  const prepared = items.map((item) => ({
-    key: item.key,
-    proseShingles: computeShingleSet(item.prose, 4),
-    fullShingles: computeShingleSet(item.fullText, 4),
-  }));
+  const proseIndex = internShingleDocs(
+    items.map((item) => item.prose),
+    4
+  );
+  const fullIndex = internShingleDocs(
+    items.map((item) => item.fullText),
+    4
+  );
+
+  const proseSim = accumulateMaxPairwiseSimilarity(
+    proseIndex.docIds,
+    proseIndex.docSizes,
+    proseIndex.postings
+  );
+  const fullSim = accumulateMaxPairwiseSimilarity(
+    fullIndex.docIds,
+    fullIndex.docSizes,
+    fullIndex.postings
+  );
 
   const results = new Map<string, FingerprintSimilarityResult>();
-
-  for (let i = 0; i < prepared.length; i += 1) {
-    const current = prepared[i];
-    let maxProse = 0;
-    let closestProsePeer: string | null = null;
-    let maxFull = 0;
-    let closestFullPeer: string | null = null;
-
-    for (let j = 0; j < prepared.length; j += 1) {
-      if (i === j) continue;
-      const peer = prepared[j];
-      const proseSim = computeJaccardSimilarity(current.proseShingles, peer.proseShingles);
-      if (proseSim > maxProse) {
-        maxProse = proseSim;
-        closestProsePeer = peer.key;
-      }
-      const fullSim = computeJaccardSimilarity(current.fullShingles, peer.fullShingles);
-      if (fullSim > maxFull) {
-        maxFull = fullSim;
-        closestFullPeer = peer.key;
-      }
-    }
+  for (let i = 0; i < items.length; i += 1) {
+    const maxProse = proseSim.maxScores[i];
+    const maxFull = fullSim.maxScores[i];
+    const closestProseIdx = proseSim.bestPeers[i];
+    const closestFullIdx = fullSim.bestPeers[i];
 
     const isUnique =
       maxProse <= thresholds.maxProseSimilarity && maxFull <= thresholds.maxFullSimilarity;
 
-    results.set(current.key, {
-      key: current.key,
+    results.set(items[i].key, {
+      key: items[i].key,
       maxProseSimilarity: Number(maxProse.toFixed(4)),
-      closestProsePeer,
+      closestProsePeer: closestProseIdx >= 0 ? items[closestProseIdx].key : null,
       maxFullSimilarity: Number(maxFull.toFixed(4)),
-      closestFullPeer,
+      closestFullPeer: closestFullIdx >= 0 ? items[closestFullIdx].key : null,
       isUnique,
     });
   }

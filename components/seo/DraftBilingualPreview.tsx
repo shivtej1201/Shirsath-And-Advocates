@@ -216,46 +216,46 @@ function LocalizedContentArticle({
             robots: noindex, nofollow
           </span>
         </div>
-        <p className="mt-3 text-xs font-medium uppercase tracking-[0.16em] text-[#7D5F32]">
+        <p className="mt-3 text-xs font-medium uppercase tracking-[0.16em] text-gold-accessible">
           {content.subsummary}
         </p>
-        <h2 className="mt-1 font-serif text-2xl font-medium leading-snug text-[#171717]">
+        <h2 className="mt-1 font-serif text-2xl font-medium leading-snug text-charcoal">
           {content.heading}
         </h2>
-        <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-[#6F6A62]">
+        <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-muted">
           {content.targetPaths.map((p) => (
-            <span key={p} className="rounded bg-[#FAF7F2] px-2 py-0.5 font-mono text-[#171717]">
+            <span key={p} className="border border-charcoal/10 bg-ivory-soft px-2 py-0.5 font-mono text-charcoal">
               {p}
             </span>
           ))}
         </div>
         {content.targetCanonicalDisplay ? (
-          <p className="mt-1 font-mono text-[11px] text-[#6F6A62]">
+          <p className="mt-1 font-mono text-[11px] text-muted">
             Proposed Canonical: {content.targetCanonicalDisplay}
           </p>
         ) : null}
       </div>
 
-      <div className="space-y-3 font-sans text-sm leading-relaxed text-[#171717]/90">
+      <div className="space-y-3 font-sans text-sm leading-relaxed text-charcoal/90">
         {content.introductionParagraphs.map((para, i) => (
           <p key={i}>{para}</p>
         ))}
       </div>
 
       {content.dlsaNote ? (
-        <aside className="rounded border-l-2 border-[#B08D57] bg-[#FAF7F2] p-4 text-xs leading-relaxed text-[#171717]">
+        <NoticeCallout tone="gold" className="p-4 text-xs leading-relaxed">
           {content.dlsaNote}
-        </aside>
+        </NoticeCallout>
       ) : null}
 
       <section>
-        <h3 className="font-serif text-lg font-medium text-[#171717]">
+        <h3 className="font-serif text-lg font-medium text-charcoal">
           {content.frameworkHeading}
         </h3>
-        <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-[#171717]/90">
+        <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-charcoal/90">
           {content.frameworkItems.map((item, idx) => (
-            <li key={idx} className="flex items-start gap-2 rounded border border-[#171717]/10 bg-[#FAF9F6] p-3">
-              <span className="font-mono font-semibold text-[#7D5F32]">{idx + 1}.</span>
+            <li key={idx} className="flex items-start gap-2 border border-charcoal/12 bg-ivory-soft p-3">
+              <span className="font-mono font-semibold text-gold-accessible">{idx + 1}.</span>
               <span>{item}</span>
             </li>
           ))}
@@ -263,10 +263,10 @@ function LocalizedContentArticle({
       </section>
 
       <section>
-        <h3 className="font-serif text-lg font-medium text-[#171717]">{content.stepsHeading}</h3>
-        <ol className="mt-2.5 space-y-2 text-xs leading-relaxed text-[#171717]/90">
+        <h3 className="font-serif text-lg font-medium text-charcoal">{content.stepsHeading}</h3>
+        <ol className="mt-2.5 space-y-2 text-xs leading-relaxed text-charcoal/90">
           {content.steps.map((step, idx) => (
-            <li key={idx} className="flex items-start gap-2.5 rounded border border-[#171717]/10 bg-white p-3">
+            <li key={idx} className="flex items-start gap-2.5 border border-charcoal/12 bg-white p-3">
               <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center bg-charcoal text-[10px] font-semibold text-white">
                 {idx + 1}
               </span>
@@ -277,33 +277,33 @@ function LocalizedContentArticle({
       </section>
 
       <section>
-        <h3 className="font-serif text-lg font-medium text-[#171717]">{content.docsHeading}</h3>
-        <ul className="mt-2.5 grid gap-2 sm:grid-cols-2 text-xs leading-relaxed text-[#171717]/90">
+        <h3 className="font-serif text-lg font-medium text-charcoal">{content.docsHeading}</h3>
+        <ul className="mt-2.5 grid gap-2 text-xs leading-relaxed text-charcoal/90 sm:grid-cols-2">
           {content.documents.map((doc, idx) => (
             <li
               key={idx}
-              className="flex items-start gap-2 rounded border border-[#171717]/10 bg-[#FAF7F2]/50 p-3"
+              className="flex items-start gap-2 border border-charcoal/12 bg-ivory-soft p-3"
             >
-              <CheckCircle2 aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7D5F32]" />
+              <CheckCircle2 aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-accessible" />
               <span>{doc}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="rounded border border-[#171717]/12 bg-white p-4 text-xs">
-        <h3 className="font-serif text-base font-medium text-[#171717]">{content.courtHeading}</h3>
-        <p className="mt-1.5 leading-relaxed text-[#6F6A62]">{content.courtSummary}</p>
-      </section>
+      <SurfaceCard as="section" padding="compact" className="text-xs">
+        <h3 className="font-serif text-base font-medium text-charcoal">{content.courtHeading}</h3>
+        <p className="mt-1.5 leading-relaxed text-muted">{content.courtSummary}</p>
+      </SurfaceCard>
 
       <DistrictForumMatrixCard rows={districtMatrix} locale={content.locale} />
 
       <section>
-        <h3 className="font-serif text-lg font-medium text-[#171717]">{content.limitsHeading}</h3>
-        <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-[#6F6A62]">
+        <h3 className="font-serif text-lg font-medium text-charcoal">{content.limitsHeading}</h3>
+        <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-muted">
           {content.limitations.map((lim, idx) => (
             <li key={idx} className="flex items-start gap-2">
-              <span className="font-bold text-[#7D5F32]">•</span>
+              <span aria-hidden="true" className="font-bold text-gold-accessible">•</span>
               <span>{lim}</span>
             </li>
           ))}
@@ -311,22 +311,22 @@ function LocalizedContentArticle({
       </section>
 
       <section>
-        <h3 className="font-serif text-lg font-medium text-[#171717]">{content.faqsHeading}</h3>
+        <h3 className="font-serif text-lg font-medium text-charcoal">{content.faqsHeading}</h3>
         <div className="mt-2.5 space-y-2.5">
           {content.faqs.map((faq, idx) => (
-            <div key={idx} className="rounded border border-[#171717]/12 bg-[#FAF9F6] p-3.5 text-xs">
-              <p className="font-semibold text-[#171717]">
+            <div key={idx} className="border border-charcoal/12 bg-ivory-soft p-3.5 text-xs">
+              <p className="font-semibold text-charcoal">
                 Q{idx + 1}. {faq.question}
               </p>
-              <p className="mt-1 leading-relaxed text-[#6F6A62]">{faq.answer}</p>
+              <p className="mt-1 leading-relaxed text-muted">{faq.answer}</p>
             </div>
           ))}
         </div>
       </section>
 
       {content.relatedLinks.length > 0 ? (
-        <section className="border-t border-[#171717]/10 pt-4">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6F6A62]">
+        <section className="border-t border-charcoal/12 pt-4">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
             {isMr ? 'संबंधित प्रमाणित अंतर्गत दुवे' : 'Related Canonical Pages'}
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -334,19 +334,19 @@ function LocalizedContentArticle({
               <Link
                 key={lnk.href}
                 href={lnk.href}
-                className="inline-flex items-center gap-1 rounded border border-[#171717]/15 bg-[#FAF7F2] px-2.5 py-1 text-xs font-medium text-[#171717] hover:border-[#B08D57]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 border border-charcoal/15 bg-ivory-soft px-3 py-1.5 text-xs font-medium text-charcoal transition-colors hover:border-gold"
               >
                 <span>{lnk.label}</span>
-                <ArrowRight aria-hidden="true" className="h-3 w-3" />
+                <ArrowRight aria-hidden="true" className="h-3 w-3 shrink-0" />
               </Link>
             ))}
           </div>
         </section>
       ) : null}
 
-      <footer className="rounded border border-[#171717]/12 bg-[#F2EADF]/50 p-4 text-xs text-[#6F6A62]">
+      <footer className="border border-charcoal/12 bg-ivory-deep/55 p-4 text-xs text-muted">
         <p>{content.disclaimerNote}</p>
-        <p className="mt-1.5 font-medium text-[#171717]">
+        <p className="mt-1.5 font-medium text-charcoal">
           {isMr
             ? 'अधिकृत कार्यालय: पिंपळनेर, ता. साक्री, जि. धुळे, महाराष्ट्र ४२४३०६ · दूरध्वनी / व्हॉट्सअ‍ॅप: +91 7887512383'
             : 'Verified Office: Pimpalner, Tal. Sakri, Dist. Dhule, Maharashtra 424306 · Phone / WhatsApp: +91 7887512383'}
@@ -395,7 +395,7 @@ export function DraftBilingualPreview({
             <ShieldAlert aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-amber-800" />
             <div className="text-xs">
               <p className="font-semibold uppercase tracking-wider text-amber-900">
-                {workflowState} · Non-Indexable (`noindex, nofollow`) · Excluded from 742-URL Public Sitemap
+                {workflowState} · Non-Indexable (noindex, nofollow) · Excluded from 742-URL Public Sitemap
               </p>
               <p className="mt-1 text-charcoal">
                 Approval Gates: Advocate Legal Review <span className="font-semibold">PENDING</span>{' '}
@@ -481,7 +481,7 @@ export function DraftBilingualPreview({
         <section className="grid gap-4 lg:grid-cols-2">
           <SurfaceCard padding="compact">
             <h3 className="font-serif text-base font-medium text-charcoal">
-              English JSON-LD `@graph` ({item.draft.en.schemaGraphTypes.join(', ')})
+              English JSON-LD @graph ({item.draft.en.schemaGraphTypes.join(', ')})
             </h3>
             <pre className="mt-2 max-h-80 overflow-auto border border-charcoal/10 bg-ivory-soft p-3 text-[11px] text-charcoal">
               {serializeSafePreviewJsonLd(item.draft.en.schemaJsonLd)}
@@ -489,7 +489,7 @@ export function DraftBilingualPreview({
           </SurfaceCard>
           <SurfaceCard padding="compact">
             <h3 className="font-serif text-base font-medium text-charcoal">
-              Marathi JSON-LD `@graph` ({item.draft.mr.schemaGraphTypes.join(', ')})
+              Marathi JSON-LD @graph ({item.draft.mr.schemaGraphTypes.join(', ')})
             </h3>
             <pre className="mt-2 max-h-80 overflow-auto border border-charcoal/10 bg-ivory-soft p-3 text-[11px] text-charcoal">
               {serializeSafePreviewJsonLd(item.draft.mr.schemaJsonLd)}
@@ -510,35 +510,35 @@ export function DraftBilingualPreview({
       {adjudicationProps ? <LegalFindingAdjudicationPanel {...adjudicationProps} /> : null}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="border border-charcoal/14 bg-white p-5">
-          <h3 className="font-serif text-lg font-medium text-[#171717]">
+        <SurfaceCard as="section">
+          <h3 className="font-serif text-lg font-medium text-charcoal">
             Verified Statutory Sources &amp; Official Portals ({legalSources.length})
           </h3>
           <ul className="mt-3 space-y-2 text-xs">
             {legalSources
               .filter((src) => isSafeHttpsExternalUrl(src.url))
               .map((src) => (
-              <li key={src.url} className="flex items-center justify-between gap-2 rounded border border-[#171717]/10 bg-[#FAF7F2]/40 p-2.5">
-                <span className="font-medium text-[#171717]">{src.label}</span>
+              <li key={src.url} className="flex flex-wrap items-center justify-between gap-2 border border-charcoal/12 bg-ivory-soft p-2.5">
+                <span className="font-medium text-charcoal">{src.label}</span>
                 <a
                   href={src.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-mono text-[11px] text-[#7D5F32] underline"
+                  className="inline-flex min-h-[44px] items-center gap-1 font-mono text-[11px] text-gold-accessible underline"
                 >
                   <span>{src.url}</span>
-                  <ExternalLink aria-hidden="true" className="h-3 w-3" />
+                  <ExternalLink aria-hidden="true" className="h-3 w-3 shrink-0" />
                 </a>
               </li>
             ))}
           </ul>
-        </section>
+        </SurfaceCard>
 
-        <section className="border border-charcoal/14 bg-white p-5">
-          <h3 className="font-serif text-lg font-medium text-[#171717]">
+        <SurfaceCard as="section">
+          <h3 className="font-serif text-lg font-medium text-charcoal">
             Workbook Queries Mapped Cleanly Here ({item.mappedWorkbookKeywords.length})
           </h3>
-          <p className="mt-1 text-xs text-[#6F6A62]">
+          <p className="mt-1 text-xs text-muted">
             These imported spreadsheet queries resolve directly to this bilingual draft/enrichment
             without spawning duplicate Hinglish doorway pages.
           </p>
@@ -546,13 +546,13 @@ export function DraftBilingualPreview({
             {item.mappedWorkbookKeywords.map((kw) => (
               <span
                 key={`${kw.rowNumber}-${kw.rawKeyword}`}
-                className="rounded border border-[#171717]/12 bg-[#FAF7F2] px-2 py-0.5 text-[11px] text-[#171717]"
+                className="border border-charcoal/12 bg-ivory-soft px-2 py-0.5 text-[11px] text-charcoal"
               >
-                {kw.rawKeyword} <span className="text-[#6F6A62]">({kw.phase92Action})</span>
+                {kw.rawKeyword} <span className="text-muted">({kw.phase92Action})</span>
               </span>
             ))}
           </div>
-        </section>
+        </SurfaceCard>
       </div>
     </div>
   );

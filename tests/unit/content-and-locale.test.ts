@@ -7,7 +7,8 @@ import { areasServedMr } from '@/content/locations/mr';
 import { ALL_LOCATION_SEEDS } from '@/content/locations/service-locations';
 import { practiceLocationEn } from '@/content/practice-location/en';
 import { practiceLocationMr } from '@/content/practice-location/mr';
-import { PRACTICE_SLUGS } from '@/lib/constants';
+import { LOCALES, PRACTICE_SLUGS, SITE_CONFIG } from '@/lib/constants';
+import { OFFICE_CONFIG } from '@/lib/office';
 import { isValidLocale, localizedPath, switchLocaleInPath } from '@/lib/utils';
 
 const BANNED_PROMOTIONAL_PHRASES = [
@@ -184,5 +185,54 @@ describe('Bilingual content, structural parity, and compliance checks', () => {
       practiceLocationMr,
     });
     expect(areasAndPracticeDump).not.toMatch(/\bBaglan\b|बागलाण/);
+  });
+
+  it('verifies Day 3 firm identity, bilingual structural parity, single-office details, and strict EN/MR locale boundaries', () => {
+    const en = getContent('en');
+    const mr = getContent('mr');
+
+    expect(LOCALES).toEqual(['en', 'mr']);
+    expect(isValidLocale('hi')).toBe(false);
+    expect(OFFICE_CONFIG.email).toBe('shirsathassociates@gmail.com');
+    expect(SITE_CONFIG.officeEmail).toBe('shirsathassociates@gmail.com');
+    expect(OFFICE_CONFIG.phoneDisplay).toBe('+91 7887512383');
+    expect(OFFICE_CONFIG.postalCode).toBe('424306');
+    expect(OFFICE_CONFIG.officeHoursEn).toBe('08:00 AM – 7:00 PM, All days');
+    expect(en.office.languagesValue).toBe('English, Hindi and Marathi');
+    expect(mr.office.languagesValue).toBe('इंग्रजी, हिंदी आणि मराठी');
+    expect(mr.directConnect.channelsPendingNote).toContain('+91 7887512383');
+    expect(en.practice.areas).toHaveLength(8);
+    expect(mr.practice.areas).toHaveLength(8);
+    expect(ALL_LOCATION_SEEDS).toHaveLength(39);
+    expect(LEGAL_TOPIC_DEFINITIONS).toHaveLength(26);
+    expect(SELECTIVE_TOPIC_LOCATION_SEEDS).toHaveLength(32);
+
+    for (const areaEn of en.practice.areas) {
+      const areaMr = mr.practice.areas.find((a) => a.slug === areaEn.slug);
+      expect(areaMr).toBeDefined();
+      expect(areaMr?.natureOfWork.length).toBe(areaEn.natureOfWork.length);
+      expect(areaMr?.servicesProvided.length).toBe(areaEn.servicesProvided.length);
+      expect(areaMr?.typicalDocuments.length).toBe(areaEn.typicalDocuments.length);
+    }
+
+    for (const loc of ALL_LOCATION_SEEDS) {
+      expect(loc.faqsEn?.length).toBeGreaterThan(0);
+      expect(loc.faqsEn?.length).toBe(loc.faqsMr?.length);
+      const blob = JSON.stringify(loc);
+      if (loc.districtSlug === 'nashik') {
+        expect(blob).not.toMatch(/Chandan|Yugandhara|चंदन|युगंधरा/i);
+      } else if (loc.districtSlug === 'pune') {
+        expect(blob).not.toMatch(/Chandan|Himanshu|चंदन|हिमांशू/i);
+      } else {
+        expect(blob).not.toMatch(/Himanshu|Yugandhara|हिमांशू|युगंधरा/i);
+      }
+    }
+
+    for (const topic of LEGAL_TOPIC_DEFINITIONS) {
+      expect(topic.en.generalMeaning.length).toBe(topic.mr.generalMeaning.length);
+      expect(topic.en.commonSituations.length).toBe(topic.mr.commonSituations.length);
+      expect(topic.en.relevantDocuments.length).toBe(topic.mr.relevantDocuments.length);
+      expect(topic.en.faqs.length).toBe(topic.mr.faqs.length);
+    }
   });
 });

@@ -113,7 +113,7 @@ export default async function AboutPage({
           </div>
 
           <aside className="space-y-8 lg:col-span-5">
-            <div className="border border-gold/55 border-l-2 border-l-gold bg-ivory/75 p-7">
+            <div className="border border-gold/65 border-l-2 border-l-gold bg-ivory-soft p-7">
               <h2 className="font-serif text-2xl font-medium text-charcoal">
                 {about.identityHeading}
               </h2>
@@ -178,7 +178,7 @@ export default async function AboutPage({
 
             <AuthoritativeSources locale={locale} sources={aboutSources} />
 
-            <div className="border-l-2 border-gold bg-ivory/50 p-6">
+            <div className="border-l-2 border-gold bg-ivory-soft p-6">
               <h2 className="font-serif text-xl font-medium text-charcoal">
                 {about.disclaimerHeading}
               </h2>

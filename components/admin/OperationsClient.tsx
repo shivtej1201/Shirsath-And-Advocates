@@ -2,6 +2,11 @@
 
 import React, { useState } from 'react';
 import { Button } from '@/components/common/Button';
+import {
+  ADMIN_FIELD_CLASSES,
+  ADMIN_TABLE_BODY_CLASSES,
+  ADMIN_TABLE_HEAD_CLASSES,
+} from '@/components/common/FormPrimitives';
 import { NoticeCallout, StatusBadge, SurfaceCard } from '@/components/common/SurfaceCard';
 import type { ProviderStatusSummary, WorkerRunRecord } from '@/lib/seo-intelligence/types';
 
@@ -152,17 +157,19 @@ export function OperationsClient({
               <form onSubmit={connectBing} className="mt-4 space-y-2 text-xs">
                 <input
                   type="password"
+                  aria-label="Bing Webmaster API Key"
                   placeholder="Bing Webmaster API Key"
                   value={bingApiKey}
                   onChange={(e) => setBingApiKey(e.target.value)}
-                  className="min-h-[44px] w-full rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  className={ADMIN_FIELD_CLASSES}
                 />
                 <input
                   type="url"
+                  aria-label="Bing Webmaster Site URL"
                   placeholder="https://shirsathassociates.in"
                   value={bingSiteUrl}
                   onChange={(e) => setBingSiteUrl(e.target.value)}
-                  className="min-h-[44px] w-full rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  className={ADMIN_FIELD_CLASSES}
                 />
                 <div className="flex flex-wrap gap-2">
                   <Button type="submit" variant="primary" size="sm">
@@ -189,8 +196,8 @@ export function OperationsClient({
             Native CSV &amp; Multi-Sheet Excel (.xlsx) Reports
           </h2>
           <p className="mt-1 text-xs text-muted">
-            All workbooks enforce UTF-8 Devanagari rendering, formula-injection neutralization, and
-            `X-Robots-Tag: noindex, nofollow`.
+            All workbooks enforce UTF-8 Devanagari rendering, formula-injection neutralization, and{' '}
+            <code className="font-mono text-charcoal">X-Robots-Tag: noindex, nofollow</code>.
           </p>
           <div className="mt-4 flex flex-wrap gap-2 text-xs">
             {(['all', 'pages', 'queries', 'opportunities', 'recommendations', 'geo', 'local', 'technical', 'growth', 'authority'] as const).map(
@@ -217,7 +224,7 @@ export function OperationsClient({
               PostgreSQL Background Workers &amp; Vercel Cron
             </h2>
             <p className="mt-1 text-xs text-muted">
-              Idempotent job queue backed by `seo_worker_runs` with checkpoints and retry backoff.
+              Idempotent job queue backed by <code className="font-mono text-charcoal">seo_worker_runs</code> with checkpoints and retry backoff.
             </p>
           </div>
           {!persisted ? (
@@ -246,32 +253,46 @@ export function OperationsClient({
         ) : null}
 
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full border-collapse text-left text-xs">
-            <thead className="border-b border-[#171717]/12 bg-[#F2EADF]/60 text-[11px] uppercase text-[#6F6A62]">
+          <table className="w-full min-w-[640px] border-collapse text-left text-xs">
+            <caption className="sr-only">PostgreSQL background worker run history</caption>
+            <thead className={ADMIN_TABLE_HEAD_CLASSES}>
               <tr>
-                <th className="px-3 py-2">Job</th>
-                <th className="px-3 py-2">Source</th>
-                <th className="px-3 py-2">Status</th>
-                <th className="px-3 py-2">Rows</th>
-                <th className="px-3 py-2">Started</th>
-                <th className="px-3 py-2">Action</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Job</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Source</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Status</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Rows</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Started</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#171717]/8">
+            <tbody className={ADMIN_TABLE_BODY_CLASSES}>
               {runs.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-3 py-6 text-center text-[#6F6A62]">
+                  <td colSpan={6} className="px-3 py-6 text-center text-muted">
                     No worker runs recorded yet. Connect Supabase &amp; run cron/manual sync to populate history.
                   </td>
                 </tr>
               ) : (
                 runs.map((run) => (
-                  <tr key={run.id}>
-                    <td className="px-3 py-2 font-mono">{run.jobName}</td>
-                    <td className="px-3 py-2">{run.triggerSource}</td>
-                    <td className="px-3 py-2">{run.status}</td>
-                    <td className="px-3 py-2 tabular-nums">{run.rowsProcessed}</td>
-                    <td className="px-3 py-2 text-[#6F6A62]">{run.startedAt}</td>
+                  <tr key={run.id} className="hover:bg-ivory-soft">
+                    <td className="px-3 py-2 font-mono text-charcoal">{run.jobName}</td>
+                    <td className="px-3 py-2 text-charcoal">{run.triggerSource}</td>
+                    <td className="px-3 py-2">
+                      <StatusBadge
+                        tone={
+                          run.status === 'completed'
+                            ? 'success'
+                            : run.status === 'failed' || run.status === 'cancelled'
+                              ? 'danger'
+                              : 'warning'
+                        }
+                        className="px-2 py-0.5 text-[10px] uppercase"
+                      >
+                        {run.status}
+                      </StatusBadge>
+                    </td>
+                    <td className="px-3 py-2 tabular-nums text-charcoal">{run.rowsProcessed}</td>
+                    <td className="px-3 py-2 text-muted">{run.startedAt}</td>
                     <td className="px-3 py-2">
                       {canRunWorkers && (run.status === 'queued' || run.status === 'running') ? (
                         <Button

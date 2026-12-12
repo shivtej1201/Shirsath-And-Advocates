@@ -95,7 +95,7 @@ export default async function HomePage({
                 className={
                   member.isPrincipal
                     ? 'flex flex-col justify-between border border-gold/65 border-t-2 border-t-gold bg-white p-6 shadow-sm ring-1 ring-gold/15 sm:p-7 md:col-span-2 lg:col-span-1'
-                    : 'flex flex-col justify-between border border-charcoal/14 border-t-2 border-t-charcoal bg-ivory/50 p-6 sm:p-7'
+                    : 'flex flex-col justify-between border border-charcoal/14 border-t-2 border-t-charcoal bg-ivory-soft p-6 sm:p-7'
                 }
               >
                 <div>

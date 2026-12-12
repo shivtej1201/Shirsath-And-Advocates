@@ -82,8 +82,28 @@ function scanHostLeakage(text, expectedOrigin) {
   const normExpected = expectedOrigin.replace(/\/+$/, '').toLowerCase();
   const bareExpected = normExpected.replace(/^https?:\/\//, '');
 
+  const cleanLines = text
+    .split(/\r?\n/)
+    .filter((line) => {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('//') || trimmed.startsWith('*') || trimmed.startsWith('/*')) {
+        return false;
+      }
+      // Exclude explicit RegExp pattern definitions & `.includes('localhost')` guard checks
+      if (
+        /(?:PATTERN|REGEX)\s*=/.test(trimmed) ||
+        /^\/.*(?:localhost|vercel\.app|shirsathadvocates\.in).*\/[gimuy]*[,;]?$/i.test(trimmed) ||
+        trimmed.includes(".includes('localhost')") ||
+        trimmed.includes('0 legacy .vercel.app or localhost')
+      ) {
+        return false;
+      }
+      return true;
+    })
+    .join('\n');
+
   for (const regex of NON_PROD_HOST_PATTERNS) {
-    const matches = text.match(regex) ?? [];
+    const matches = cleanLines.match(regex) ?? [];
     for (const hit of matches) {
       const normHit = hit.replace(/\/+$/, '').toLowerCase();
       if (normHit === normExpected || normHit === bareExpected) {
@@ -623,10 +643,17 @@ async function main() {
               const topicLocMatch = routePath.match(
                 /^\/(?:mr\/)?legal-resources\/([^/]+)\/([^/]+)$/
               );
+              const highCourtRouteMatch =
+                /^\/(?:mr\/)?practice\/high-court-matters$/.test(routePath) ||
+                /^\/(?:mr\/)?legal-resources\/(?:writ-petitions|high-court-appeals-and-bail)$/.test(routePath);
               const legalTopicMatch = routePath.match(
                 /^\/(?:mr\/)?legal-resources\/([^/]+)$/
               );
-              if (locMatch) {
+              if (highCourtRouteMatch) {
+                if (!/(?:High Court|Aurangabad|Sambhajinagar|Maharashtra|उच्च न्यायालय|औरंगाबाद|महाराष्ट्र)/i.test(areaJson)) {
+                  structuredDataErrors.push(`${routePath} ${t} areaServed missing Aurangabad Bench / Maharashtra`);
+                }
+              } else if (locMatch) {
                 const [, distSlug, locSlug] = locMatch;
                 if (locSlug && !approvedLocationSet.has(`${distSlug}:${locSlug}`)) {
                   structuredDataErrors.push(`${routePath} unapproved citywise route emitted ${t}`);

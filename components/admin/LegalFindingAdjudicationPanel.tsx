@@ -3,6 +3,12 @@
 import React, { useState } from 'react';
 import { Lock, Scale, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/common/Button';
+import {
+  ADMIN_LABEL_CLASSES,
+  adminFieldClass,
+  adminSelectClass,
+  adminTextareaClass,
+} from '@/components/common/FormPrimitives';
 import { NoticeCallout, StatusBadge, SurfaceCard } from '@/components/common/SurfaceCard';
 import type {
   BilingualDraftApprovalWorkflowState,
@@ -34,7 +40,7 @@ function decisionBadgeClass(decision: LegalFindingDecision): string {
   if (decision === 'APPROVED') return 'border-emerald-800/30 bg-emerald-50 text-emerald-900';
   if (decision === 'REJECTED') return 'border-rose-800/30 bg-rose-50 text-rose-900';
   if (decision === 'REVISION_REQUIRED') return 'border-amber-800/30 bg-amber-50 text-amber-900';
-  return 'border-[#171717]/20 bg-[#FAF7F2] text-[#171717]';
+  return 'border-charcoal/20 bg-ivory-soft text-charcoal';
 }
 
 export function LegalFindingAdjudicationPanel({
@@ -254,7 +260,7 @@ export function LegalFindingAdjudicationPanel({
       ) : null}
 
       {findings.length === 0 ? (
-        <p className="rounded border border-[#171717]/10 bg-[#FAF9F6] p-4 text-xs text-[#6F6A62]">
+        <p className="rounded-none border border-charcoal/12 bg-ivory-soft p-4 text-xs text-muted">
           No unresolved Phase 16 legal or parity findings are attached directly to this preview item.
           Standard dual Advocate + Owner review gates still apply prior to promotion.
         </p>
@@ -272,64 +278,64 @@ export function LegalFindingAdjudicationPanel({
               <article
                 key={finding.findingId}
                 aria-labelledby={`finding-title-${finding.findingId}`}
-                className="space-y-4 border border-charcoal/14 bg-ivory-soft p-5"
+                className="space-y-4 rounded-none border border-charcoal/14 bg-ivory-soft p-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded bg-[#171717] px-2 py-0.5 font-mono text-[11px] font-semibold text-white">
+                      <StatusBadge tone="charcoal" className="font-mono text-[11px] font-semibold">
                         {finding.findingId}
-                      </span>
-                      <span className="rounded border border-[#171717]/15 bg-white px-2 py-0.5 text-[11px] font-semibold text-[#7D5F32]">
+                      </StatusBadge>
+                      <StatusBadge tone="gold" className="text-[11px] font-semibold">
                         {finding.severity}
-                      </span>
-                      <span className="text-[11px] text-[#6F6A62]">
+                      </StatusBadge>
+                      <span className="text-[11px] text-muted">
                         v{finding.adjudicationVersion} · {finding.finalRemediationStatus}
                       </span>
                     </div>
                     <h3
                       id={`finding-title-${finding.findingId}`}
-                      className="mt-2 font-serif text-base font-semibold text-[#171717]"
+                      className="mt-2 font-serif text-base font-semibold text-charcoal"
                     >
                       {finding.category}
                     </h3>
-                    <p className="mt-1 text-xs text-[#6F6A62]">
-                      EN Section(s): <code className="text-[#171717]">{finding.affectedSectionsEn}</code> · MR
-                      Section(s): <code className="text-[#171717]">{finding.affectedSectionsMr}</code>
+                    <p className="mt-1 text-xs text-muted">
+                      EN Section(s): <code className="text-charcoal">{finding.affectedSectionsEn}</code> · MR
+                      Section(s): <code className="text-charcoal">{finding.affectedSectionsMr}</code>
                     </p>
                   </div>
 
                   <div className="flex flex-wrap gap-2 text-[11px]">
-                    <span className={`rounded border px-2.5 py-1 font-semibold ${decisionBadgeClass(finding.advocateDecision)}`}>
+                    <span className={`rounded-none border px-2.5 py-1 font-semibold ${decisionBadgeClass(finding.advocateDecision)}`}>
                       Advocate: {finding.advocateDecision}
                     </span>
-                    <span className={`rounded border px-2.5 py-1 font-semibold ${decisionBadgeClass(finding.ownerDecision)}`}>
+                    <span className={`rounded-none border px-2.5 py-1 font-semibold ${decisionBadgeClass(finding.ownerDecision)}`}>
                       Owner: {finding.ownerDecision}
                     </span>
                   </div>
                 </div>
 
-                <div className="rounded border border-[#171717]/10 bg-white p-3 text-xs">
-                  <p className="font-semibold text-[#171717]">
+                <div className="rounded-none border border-charcoal/12 bg-white p-3 text-xs">
+                  <p className="font-semibold text-charcoal">
                     Verified Statutory Source ({finding.sourceVerificationStatus})
                   </p>
-                  <p className="mt-1 text-[#171717]/90">{finding.statutorySource}</p>
+                  <p className="mt-1 text-charcoal/90">{finding.statutorySource}</p>
                 </div>
 
                 <div className="grid gap-3 lg:grid-cols-2">
-                  <div className="rounded border border-[#171717]/15 bg-white p-3 text-xs">
-                    <p className="font-semibold uppercase tracking-wide text-[#6F6A62]">
+                  <div className="rounded-none border border-charcoal/15 bg-white p-3 text-xs">
+                    <p className="font-semibold uppercase tracking-wide text-muted">
                       Existing Wording (Preserved Until Approval)
                     </p>
-                    <p className="mt-1.5 whitespace-pre-wrap leading-relaxed text-[#171717]">
+                    <p className="mt-1.5 whitespace-pre-wrap leading-relaxed text-charcoal">
                       {finding.existingWording}
                     </p>
                   </div>
-                  <div className="rounded border border-amber-700/25 bg-amber-50/40 p-3 text-xs">
-                    <p className="font-semibold uppercase tracking-wide text-[#7D5F32]">
+                  <div className="rounded-none border border-amber-700/25 bg-amber-50/40 p-3 text-xs">
+                    <p className="font-semibold uppercase tracking-wide text-gold-accessible">
                       Proposed Legal / Parity Direction
                     </p>
-                    <p className="mt-1.5 whitespace-pre-wrap leading-relaxed text-[#171717]">
+                    <p className="mt-1.5 whitespace-pre-wrap leading-relaxed text-charcoal">
                       {finding.proposedWording}
                     </p>
                   </div>
@@ -341,9 +347,9 @@ export function LegalFindingAdjudicationPanel({
                       e.preventDefault();
                       void handleSubmitDecision(finding, defaultLane);
                     }}
-                    className="space-y-3 border border-charcoal/14 bg-white p-3.5"
+                    className="space-y-3 rounded-none border border-charcoal/14 bg-white p-3.5"
                   >
-                    <p className="text-xs font-semibold text-[#171717]">
+                    <p className="text-xs font-semibold text-charcoal">
                       Record Server-Verified {defaultLane === 'owner' ? 'Owner Confirmation' : 'Advocate Review'} Decision
                     </p>
 
@@ -351,7 +357,7 @@ export function LegalFindingAdjudicationPanel({
                       <div>
                         <label
                           htmlFor={`decision-${finding.findingId}`}
-                          className="block text-xs font-medium text-[#171717]"
+                          className={ADMIN_LABEL_CLASSES}
                         >
                           Reviewer Decision ({defaultLane})
                         </label>
@@ -363,7 +369,7 @@ export function LegalFindingAdjudicationPanel({
                               decision: e.target.value as SubmitDecision,
                             })
                           }
-                          className="mt-1 block min-h-[44px] w-full rounded border border-[#171717]/25 bg-white px-3 py-2 text-xs text-[#171717] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717]"
+                          className={adminSelectClass('mt-1')}
                         >
                           <option value="REVISION_REQUIRED">REVISION_REQUIRED — Request clarification/revision</option>
                           <option value="APPROVED">APPROVED — Approve exact wording below</option>
@@ -374,7 +380,7 @@ export function LegalFindingAdjudicationPanel({
                       <div>
                         <label
                           htmlFor={`reason-${finding.findingId}`}
-                          className="block text-xs font-medium text-[#171717]"
+                          className={ADMIN_LABEL_CLASSES}
                         >
                           Decision Rationale (minimum 8 characters, required)
                         </label>
@@ -388,7 +394,7 @@ export function LegalFindingAdjudicationPanel({
                             updateForm(finding.findingId, { decisionReason: e.target.value })
                           }
                           placeholder="State legal/statutory basis for your decision"
-                          className="mt-1 block min-h-[44px] w-full rounded border border-[#171717]/25 bg-white px-3 py-2 text-xs text-[#171717] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717]"
+                          className={adminFieldClass('mt-1')}
                         />
                       </div>
                     </div>
@@ -397,7 +403,7 @@ export function LegalFindingAdjudicationPanel({
                       <div>
                         <label
                           htmlFor={`wording-en-${finding.findingId}`}
-                          className="block text-xs font-medium text-[#171717]"
+                          className={ADMIN_LABEL_CLASSES}
                         >
                           Exact Approved English Wording {form.decision === 'APPROVED' && defaultLane === 'advocate' ? '(Required for APPROVED)' : '(Optional)'}
                         </label>
@@ -410,13 +416,13 @@ export function LegalFindingAdjudicationPanel({
                             updateForm(finding.findingId, { approvedWordingEn: e.target.value })
                           }
                           placeholder="Exact advocate-approved English text..."
-                          className="mt-1 block min-h-[44px] w-full rounded border border-[#171717]/25 bg-white px-3 py-2 text-xs text-[#171717] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717]"
+                          className={adminTextareaClass('mt-1')}
                         />
                       </div>
                       <div>
                         <label
                           htmlFor={`wording-mr-${finding.findingId}`}
-                          className="block text-xs font-medium text-[#171717]"
+                          className={ADMIN_LABEL_CLASSES}
                         >
                           Exact Approved Marathi Wording {form.decision === 'APPROVED' && defaultLane === 'advocate' ? '(Required for APPROVED)' : '(Optional)'}
                         </label>
@@ -429,7 +435,7 @@ export function LegalFindingAdjudicationPanel({
                             updateForm(finding.findingId, { approvedWordingMr: e.target.value })
                           }
                           placeholder="पडताळलेला अचूक मराठी मजकूर..."
-                          className="mt-1 block min-h-[44px] w-full rounded border border-[#171717]/25 bg-white px-3 py-2 text-xs text-[#171717] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717]"
+                          className={adminTextareaClass('mt-1')}
                         />
                       </div>
                     </div>
@@ -450,7 +456,7 @@ export function LegalFindingAdjudicationPanel({
                     </div>
                   </form>
                 ) : (
-                  <p className="rounded border border-[#171717]/10 bg-white px-3 py-2 text-xs text-[#6F6A62]">
+                  <p className="rounded-none border border-charcoal/12 bg-white px-3 py-2 text-xs text-muted">
                     Read-only view ({reviewerRole} role). Only authorized non-author Advocate reviewers
                     and the Firm Owner can submit adjudication decisions.
                   </p>

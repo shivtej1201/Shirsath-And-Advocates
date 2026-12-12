@@ -187,7 +187,7 @@ async function main() {
     const sitemapLocs = Array.from(sitemapXml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)).map((m) =>
       m[1].trim()
     );
-    const configuredOrigin = sitemapLocs[0] ? new URL(sitemapLocs[0]).origin : 'https://shirsathadvocates.in';
+    const configuredOrigin = sitemapLocs[0] ? new URL(sitemapLocs[0]).origin : 'https://shirsathassociates.in';
     const sitemapPathSet = new Set(sitemapLocs.map((u) => normalizePath(new URL(u).pathname)));
 
     if (sitemapLocs.length !== 742) {

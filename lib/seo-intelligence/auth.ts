@@ -1,5 +1,7 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
+import { redirect } from 'next/navigation';
 import { NextResponse } from 'next/server';
+import { cache } from 'react';
 import { getSiteUrl } from '@/lib/constants';
 import { createClient, createSupabaseServiceClient, isSupabaseConfigured } from '@/lib/supabase/server';
 import { resolveRequestId, REQUEST_ID_HEADER } from '@/lib/observability/request-id';
@@ -376,4 +378,32 @@ export async function getOptionalSeoSession(): Promise<{
   } catch {
     return { configured: true, user: null, permissions: null };
   }
+}
+
+const getCachedSeoSession = cache(getOptionalSeoSession);
+
+/**
+ * Enforces an authenticated, allowlisted SEO admin session on every protected
+ * `/admin/seo` layout and leaf page before running database queries or
+ * serializing internal JSX/RSC props.
+ */
+export async function requireSeoAdminSession(
+  requiredPermission?: keyof SeoRolePermissions
+): Promise<{
+  configured: true;
+  user: SeoAdminUser;
+  permissions: SeoRolePermissions;
+}> {
+  const session = await getCachedSeoSession();
+  if (!session.configured || !session.user || !session.permissions) {
+    redirect('/admin/login');
+  }
+  if (requiredPermission && !session.permissions[requiredPermission]) {
+    redirect('/admin/login');
+  }
+  return {
+    configured: true,
+    user: session.user,
+    permissions: session.permissions,
+  };
 }

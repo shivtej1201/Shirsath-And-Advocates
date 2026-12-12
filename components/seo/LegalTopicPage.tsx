@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, Mail, Phone } from 'lucide-react';
 import { getContactChannels } from '@/lib/contact-directory';
 import type { LegalTopicEntry, TopicLocationEntry } from '@/lib/legal-topics';
 import { getLegalResourcesUi } from '@/lib/legal-topics';
@@ -105,7 +105,7 @@ export function LegalTopicPage({
                 {entry.commonSituations.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 border border-charcoal/12 bg-ivory/40 p-4 font-sans text-sm leading-relaxed text-charcoal/90"
+                    className="flex items-start gap-2.5 border border-charcoal/12 bg-ivory-soft p-4 font-sans text-sm leading-relaxed text-charcoal/90"
                   >
                     <span
                       aria-hidden="true"
@@ -165,7 +165,7 @@ export function LegalTopicPage({
                     <Link
                       key={guide.key}
                       href={guide.href}
-                      className="group flex flex-col justify-between border border-charcoal/14 bg-ivory/40 p-4 transition-colors hover:border-gold"
+                      className="group flex flex-col justify-between border border-charcoal/14 bg-ivory-soft p-4 transition-colors hover:border-gold"
                     >
                       <div>
                         <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-gold-accessible">
@@ -197,7 +197,7 @@ export function LegalTopicPage({
                   {entry.faqs.map((faq) => (
                     <div
                       key={faq.question}
-                      className="border border-charcoal/14 bg-ivory/40 p-5"
+                      className="border border-charcoal/14 bg-ivory-soft p-5"
                     >
                       <h3 className="font-serif text-lg font-medium text-charcoal">
                         {faq.question}
@@ -222,7 +222,7 @@ export function LegalTopicPage({
           </div>
 
           <aside className="space-y-8 lg:col-span-4">
-            <div className="border-t-2 border-charcoal bg-ivory/60 p-6">
+            <div className="border-t-2 border-charcoal bg-ivory-soft p-6">
               <p className="font-sans text-xs font-medium uppercase tracking-[0.2em] text-gold-accessible">
                 {ui.relatedPracticeHeading}
               </p>
@@ -276,7 +276,7 @@ export function LegalTopicPage({
                     <li key={loc.slug}>
                       <Link
                         href={isMr ? loc.mrHref : loc.enHref}
-                        className="inline-flex min-h-[44px] items-center border border-charcoal/14 bg-ivory/40 px-3 py-2 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                        className="inline-flex min-h-[44px] items-center border border-charcoal/14 bg-ivory-soft px-3 py-2 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
                       >
                         {isMr ? loc.nameMr : loc.name}
                       </Link>
@@ -335,7 +335,7 @@ export function LegalTopicPage({
               </div>
             ) : null}
 
-            <div className="border border-charcoal/14 bg-ivory/60 p-6">
+            <div className="border border-charcoal/14 bg-ivory-soft p-6">
               <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-gold-accessible">
                 {ui.statutoryReviewLabel}
               </p>
@@ -356,7 +356,8 @@ export function LegalTopicPage({
                     size="sm"
                     className="tracking-[0.12em]"
                   >
-                    {channels.phoneDisplay}
+                    <Phone aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                    <span>{siteContent.office.phoneValue}</span>
                   </LinkButton>
                 ) : null}
                 {channels.hasVerifiedEmail && channels.emailHref ? (

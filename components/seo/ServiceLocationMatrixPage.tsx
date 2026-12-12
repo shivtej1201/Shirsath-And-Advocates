@@ -314,7 +314,7 @@ export function ServiceLocationMatrixPage({
                     <li key={peerLoc.key}>
                       <Link
                         href={peerLoc.href}
-                        className="inline-flex min-h-[44px] items-center border border-charcoal/14 bg-ivory/40 px-3 py-2 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                        className="inline-flex min-h-[44px] items-center border border-charcoal/14 bg-ivory-soft px-3 py-2 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
                       >
                         {peerLoc.locationDisplay}
                       </Link>

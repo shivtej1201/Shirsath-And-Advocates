@@ -65,7 +65,7 @@ export function GrowthDiffsClient({
               Phase 4 · 11-State Before/After Optimization Diffs &amp; Version Ledger
             </h2>
             <p className="mt-1 text-xs text-muted">
-              Scored using `25/20/15/15/10/10/5` priority model separately from the mandatory Bar
+              Scored using the 25/20/15/15/10/10/5 priority model separately from the mandatory Bar
               Council compliance gate. Optimistic version checks prevent concurrent overwrite races.
             </p>
           </div>
@@ -93,12 +93,12 @@ export function GrowthDiffsClient({
                   <StatusBadge tone={diff.complianceStatus === 'blocked' ? 'danger' : 'success'}>
                     Compliance: {diff.complianceStatus}
                   </StatusBadge>
-                  <span className="bg-ivory-soft px-2 py-0.5 font-mono text-muted">
+                  <StatusBadge tone="neutral" className="font-mono text-[11px]">
                     Field: {diff.targetField}
-                  </span>
-                  <span className="bg-ivory-deep px-2 py-0.5 font-semibold text-charcoal">
+                  </StatusBadge>
+                  <StatusBadge tone="gold" className="font-semibold text-charcoal">
                     Priority Score: {diff.opportunityScore}/100
-                  </span>
+                  </StatusBadge>
                 </div>
                 <p className="font-mono text-xs text-muted">
                   {diff.canonicalPath}

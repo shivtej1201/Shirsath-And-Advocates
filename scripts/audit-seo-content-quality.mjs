@@ -151,7 +151,7 @@ async function main() {
     );
     const configuredOrigin = sitemapLocs[0]
       ? new URL(sitemapLocs[0]).origin
-      : 'https://shirsathadvocates.in';
+      : 'https://shirsathassociates.in';
     const sitemapPaths = sitemapLocs.map((u) => normalizePath(new URL(u).pathname));
     const sitemapSet = new Set(sitemapPaths);
 

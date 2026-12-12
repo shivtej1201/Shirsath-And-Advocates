@@ -33,12 +33,12 @@ describe('US-04 technical SEO hardening & validation', () => {
   it('derives production base URL safely and prefers production domain over deployment URL', () => {
     delete process.env.NEXT_PUBLIC_SITE_URL;
     process.env.VERCEL_ENV = 'production';
-    process.env.VERCEL_PROJECT_PRODUCTION_URL = 'shirsathadvocates.in/';
+    process.env.VERCEL_PROJECT_PRODUCTION_URL = 'shirsathassociates.in/';
     process.env.VERCEL_URL = 'shirsath-git-main.vercel.app';
-    expect(getSiteUrl()).toBe('https://shirsathadvocates.in');
+    expect(getSiteUrl()).toBe('https://shirsathassociates.in');
 
-    process.env.NEXT_PUBLIC_SITE_URL = 'https://www.shirsathadvocates.in///';
-    expect(getSiteUrl()).toBe('https://www.shirsathadvocates.in');
+    process.env.NEXT_PUBLIC_SITE_URL = 'https://www.shirsathassociates.in///';
+    expect(getSiteUrl()).toBe('https://www.shirsathassociates.in');
   });
 
   it('normalizes legacy /en/, uppercase, duplicate slashes, and missing trailing slashes in one idempotent pass', () => {
@@ -80,7 +80,7 @@ describe('US-04 technical SEO hardening & validation', () => {
   });
 
   it('validates canonical URLs and rejects query params, HTTP on HTTPS origin, or /en/ leakage', () => {
-    process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsathadvocates.in';
+    process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsathassociates.in';
     const meta = buildPageMetadata({
       locale: 'en',
       subpath: 'about',
@@ -89,40 +89,40 @@ describe('US-04 technical SEO hardening & validation', () => {
     });
 
     const ok = validateCanonicalUrl({
-      requestedUrl: 'https://shirsathadvocates.in/about/?utm_source=test&page=1',
+      requestedUrl: 'https://shirsathassociates.in/about/?utm_source=test&page=1',
       canonicalUrl: String(meta.alternates?.canonical),
-      expectedOrigin: 'https://shirsathadvocates.in',
+      expectedOrigin: 'https://shirsathassociates.in',
       requireHttps: true,
     });
     expect(ok.valid).toBe(true);
 
     const withEn = validateCanonicalUrl({
-      requestedUrl: 'https://shirsathadvocates.in/about/',
-      canonicalUrl: 'https://shirsathadvocates.in/en/about/',
-      expectedOrigin: 'https://shirsathadvocates.in',
+      requestedUrl: 'https://shirsathassociates.in/about/',
+      canonicalUrl: 'https://shirsathassociates.in/en/about/',
+      expectedOrigin: 'https://shirsathassociates.in',
       requireHttps: true,
     });
     expect(withEn.valid).toBe(false);
 
     const withQuery = validateCanonicalUrl({
-      requestedUrl: 'https://shirsathadvocates.in/about/?utm_source=test',
-      canonicalUrl: 'https://shirsathadvocates.in/about/?utm_source=test',
-      expectedOrigin: 'https://shirsathadvocates.in',
+      requestedUrl: 'https://shirsathassociates.in/about/?utm_source=test',
+      canonicalUrl: 'https://shirsathassociates.in/about/?utm_source=test',
+      expectedOrigin: 'https://shirsathassociates.in',
       requireHttps: true,
     });
     expect(withQuery.valid).toBe(false);
 
     const withTrailingSlash = validateCanonicalUrl({
-      requestedUrl: 'https://shirsathadvocates.in/about/',
-      canonicalUrl: 'https://shirsathadvocates.in/about/',
-      expectedOrigin: 'https://shirsathadvocates.in',
+      requestedUrl: 'https://shirsathassociates.in/about/',
+      canonicalUrl: 'https://shirsathassociates.in/about/',
+      expectedOrigin: 'https://shirsathassociates.in',
       requireHttps: true,
     });
     expect(withTrailingSlash.valid).toBe(false);
   });
 
   it('validates robots.txt and sitemap XML alternates cleanly', () => {
-    process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsathadvocates.in';
+    process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsathassociates.in';
     process.env.VERCEL_ENV = 'production';
 
     const rConfig = robots();
@@ -138,15 +138,15 @@ describe('US-04 technical SEO hardening & validation', () => {
     ].join('\n');
 
     expect(
-      validateRobotsTxt(renderedRobots, 'https://shirsathadvocates.in/sitemap.xml', true).valid
+      validateRobotsTxt(renderedRobots, 'https://shirsathassociates.in/sitemap.xml', true).valid
     ).toBe(true);
     expect(
-      validateRobotsTxt('User-agent: *\nDisallow: /', 'https://shirsathadvocates.in/sitemap.xml', true).valid
+      validateRobotsTxt('User-agent: *\nDisallow: /', 'https://shirsathassociates.in/sitemap.xml', true).valid
     ).toBe(false);
     expect(
       validateRobotsTxt(
         'User-agent: *\nAllow: /\nDisallow: /_next/',
-        'https://shirsathadvocates.in/sitemap.xml',
+        'https://shirsathassociates.in/sitemap.xml',
         true
       ).valid
     ).toBe(false);
@@ -162,7 +162,7 @@ describe('US-04 technical SEO hardening & validation', () => {
       })
       .join('')}</urlset>`;
 
-    const sitemapReport = validateSitemapXml(xml, 'https://shirsathadvocates.in');
+    const sitemapReport = validateSitemapXml(xml, 'https://shirsathassociates.in');
     expect(sitemapReport.valid).toBe(true);
     expect(sitemapReport.entries).toHaveLength(742);
   });
@@ -171,10 +171,10 @@ describe('US-04 technical SEO hardening & validation', () => {
     expect(detectHostLeakage('https://shirsath-git.vercel.app/about/')).toContain(
       'https://shirsath-git.vercel.app'
     );
-    expect(detectHostLeakage('https://qa.shirsathadvocates.in/')).toContain(
-      'https://qa.shirsathadvocates.in'
+    expect(detectHostLeakage('https://qa.shirsathassociates.in/')).toContain(
+      'https://qa.shirsathassociates.in'
     );
-    expect(detectHostLeakage('https://shirsathadvocates.in/about/')).toEqual([]);
+    expect(detectHostLeakage('https://shirsathassociates.in/about/')).toEqual([]);
 
     expect(
       validateExternalLink('https://www.google.com/maps/search/?api=1&query=Dhule,+Maharashtra').valid
@@ -354,16 +354,16 @@ describe('US-04 technical SEO hardening & validation', () => {
         { label: 'Criminal Lawyers in Dhule' },
       ],
       [
-        { position: 1, name: 'Home', item: 'https://shirsathadvocates.in/' },
-        { position: 2, name: 'Areas', item: 'https://shirsathadvocates.in/areas/' },
-        { position: 3, name: 'Dhule', item: 'https://shirsathadvocates.in/areas-served/dhule/' },
+        { position: 1, name: 'Home', item: 'https://shirsathassociates.in/' },
+        { position: 2, name: 'Areas', item: 'https://shirsathassociates.in/areas/' },
+        { position: 3, name: 'Dhule', item: 'https://shirsathassociates.in/areas-served/dhule/' },
         {
           position: 4,
           name: 'Criminal Lawyers in Dhule',
-          item: 'https://shirsathadvocates.in/criminal-lawyers-in-dhule/',
+          item: 'https://shirsathassociates.in/criminal-lawyers-in-dhule/',
         },
       ],
-      'https://shirsathadvocates.in/criminal-lawyers-in-dhule/'
+      'https://shirsathassociates.in/criminal-lawyers-in-dhule/'
     );
     expect(parity.valid).toBe(true);
 

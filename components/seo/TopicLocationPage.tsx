@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, Mail, Phone } from 'lucide-react';
 import { getVerifiedAdvocatesForCoverage } from '@/lib/advocate-directory';
 import { getContactChannels } from '@/lib/contact-directory';
 import { getOfficeSnapshot } from '@/lib/office';
@@ -111,7 +111,7 @@ export function TopicLocationPage({
                 {entry.localForumConsiderations.map((note) => (
                   <li
                     key={note}
-                    className="flex items-start gap-3 border border-charcoal/12 bg-ivory/40 p-4 font-sans text-sm leading-relaxed text-charcoal/90"
+                    className="flex items-start gap-3 border border-charcoal/12 bg-ivory-soft p-4 font-sans text-sm leading-relaxed text-charcoal/90"
                   >
                     <span
                       aria-hidden="true"
@@ -134,7 +134,7 @@ export function TopicLocationPage({
                 {entry.commonSituations.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 border border-charcoal/12 bg-ivory/40 p-4 font-sans text-sm leading-relaxed text-charcoal/90"
+                    className="flex items-start gap-2.5 border border-charcoal/12 bg-ivory-soft p-4 font-sans text-sm leading-relaxed text-charcoal/90"
                   >
                     <span
                       aria-hidden="true"
@@ -190,7 +190,7 @@ export function TopicLocationPage({
                   {entry.faqs.map((faq) => (
                     <div
                       key={faq.question}
-                      className="border border-charcoal/14 bg-ivory/40 p-5"
+                      className="border border-charcoal/14 bg-ivory-soft p-5"
                     >
                       <h3 className="font-serif text-lg font-medium text-charcoal">
                         {faq.question}
@@ -314,7 +314,7 @@ export function TopicLocationPage({
               </div>
             ) : null}
 
-            <div className="border border-charcoal/14 bg-ivory/60 p-6">
+            <div className="border border-charcoal/14 bg-ivory-soft p-6">
               <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-gold-accessible">
                 {ui.statutoryReviewLabel}
               </p>
@@ -335,7 +335,8 @@ export function TopicLocationPage({
                     size="sm"
                     className="tracking-[0.12em]"
                   >
-                    {siteContent.office.phoneValue}
+                    <Phone aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                    <span>{channels.phoneDisplay}</span>
                   </LinkButton>
                 ) : null}
                 {channels.hasVerifiedEmail && channels.emailHref ? (

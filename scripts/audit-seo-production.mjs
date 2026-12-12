@@ -309,7 +309,7 @@ async function main() {
       );
     }
 
-    const configuredOrigin = sitemapEntries[0] ? new URL(sitemapEntries[0].loc).origin : 'https://shirsathadvocates.in';
+    const configuredOrigin = sitemapEntries[0] ? new URL(sitemapEntries[0].loc).origin : 'https://shirsathassociates.in';
     const seenLocs = new Set();
     const sitemapMap = new Map();
 
@@ -345,7 +345,7 @@ async function main() {
       criticalFailures.push(`SITEMAP_LOCALE_PARITY_ERROR: EN=${enSitemapCount}, MR=${mrSitemapCount}`);
     }
 
-    // 3. Audit ALL 694 live pages cleanly and verify canonical, metadata, hreflang, OG URL, JSON-LD, internal links, and robots
+    // 3. Audit ALL 742 live pages cleanly and verify canonical, metadata, hreflang, OG URL, JSON-LD, internal links, and robots
     const entriesList = [...sitemapMap.entries()];
     const pageRecords = new Map();
     const linkStatusCache = new Map();
@@ -485,7 +485,7 @@ async function main() {
 
     await Promise.all(Array.from({ length: concurrency }, runPageWorker));
 
-    // Reciprocal hreflang check across all 694 pages
+    // Reciprocal hreflang check across all 742 pages
     for (const [routePath, rec] of pageRecords.entries()) {
       for (const reqLang of ['en-IN', 'mr-IN', 'x-default']) {
         const altHref = rec.alternates[reqLang];

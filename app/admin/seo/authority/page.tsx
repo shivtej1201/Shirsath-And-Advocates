@@ -1,6 +1,7 @@
 import React from 'react';
 import { AuthorityWorkspaceClient } from '@/components/admin/AuthorityWorkspaceClient';
-import { getOptionalSeoSession } from '@/lib/seo-intelligence/auth';
+import { ADMIN_TABLE_BODY_CLASSES, ADMIN_TABLE_HEAD_CLASSES } from '@/components/common/FormPrimitives';
+import { requireSeoAdminSession } from '@/lib/seo-intelligence/auth';
 import {
   auditEntityParityAgainstObserved,
   buildCanonicalAuthorityEntityGraph,
@@ -11,7 +12,7 @@ import { buildBaselineExternalActionsQueue } from '@/lib/seo-intelligence/author
 export const dynamic = 'force-dynamic';
 
 export default async function AdminSeoAuthorityPage() {
-  const session = await getOptionalSeoSession();
+  const session = await requireSeoAdminSession('canViewDashboard');
   const graph = buildCanonicalAuthorityEntityGraph();
   const siteParity = auditEntityParityAgainstObserved({
     firmName: graph.verifiedFacts.firmName,
@@ -36,10 +37,10 @@ export default async function AdminSeoAuthorityPage() {
               Entity Consistency, NAP Audits &amp; Official Source Verification
             </h1>
             <p className="mt-1 text-xs text-muted">
-              {graph.nodes.length} canonical entity nodes (`firm`, `3 advocates`, `8 practices`,
-              `4 districts`, `39 locations`, `26 legal topics`, `1 central office`) and{' '}
-              {graph.edges.length} verified relationships anchored on `{graph.verifiedFacts.verifiedAddress}`
-              (last verified: {graph.verifiedFacts.verifiedAt.slice(0, 10)}).
+              {graph.nodes.length} canonical entity nodes (firm, 3 advocates, 8 practices, 4
+              districts, 39 locations, 26 legal topics, 1 central office) and {graph.edges.length}{' '}
+              verified relationships anchored on {graph.verifiedFacts.verifiedAddress} (last
+              verified: {graph.verifiedFacts.verifiedAt.slice(0, 10)}).
             </p>
           </div>
           <span className="border border-emerald-700/20 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900">
@@ -90,18 +91,19 @@ export default async function AdminSeoAuthorityPage() {
           Third-Party NAP Consistency &amp; Pimpalner PIN Audits
         </h2>
         <div className="mt-3 overflow-x-auto">
-          <table className="w-full border-collapse text-left text-xs">
-            <thead className="border-b border-charcoal/14 bg-ivory-deep/60 text-[11px] uppercase text-muted">
+          <table className="w-full min-w-[680px] border-collapse text-left text-xs">
+            <caption className="sr-only">Third-party NAP consistency and Pimpalner PIN audit table</caption>
+            <thead className={ADMIN_TABLE_HEAD_CLASSES}>
               <tr>
-                <th className="px-3 py-2">Directory / Platform</th>
-                <th className="px-3 py-2">Observed PIN</th>
-                <th className="px-3 py-2">Branch Claim</th>
-                <th className="px-3 py-2">Status</th>
-                <th className="px-3 py-2">Last Checked</th>
-                <th className="px-3 py-2">Evidence &amp; Notes</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Directory / Platform</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Observed PIN</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Branch Claim</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Status</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Last Checked</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Evidence &amp; Notes</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-charcoal/10">
+            <tbody className={ADMIN_TABLE_BODY_CLASSES}>
               {napAndSources.baselineNap.map((item) => (
                 <tr key={item.directoryName}>
                   <td className="px-3 py-2 font-medium text-charcoal">{item.directoryName}</td>

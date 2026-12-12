@@ -127,12 +127,18 @@ export function getContactChannels(
   const approvedEmail = sanitizeApprovedEmail(envEmail);
   const approvedWhatsApp = sanitizeWhatsAppNumber(envWhatsApp);
 
-  const phoneDisplayValue =
-    approvedPhone === SITE_CONFIG.officePhoneE164 || approvedPhone === SITE_CONFIG.officePhone
-      ? SITE_CONFIG.officePhone
-      : approvedPhone;
-  const canonicalPhoneHrefTarget =
-    approvedPhone === SITE_CONFIG.officePhone ? SITE_CONFIG.officePhoneE164 : approvedPhone;
+  const normalizedBare = approvedPhone?.replace(/^\+?91/, '') ?? null;
+  const canonicalBare = SITE_CONFIG.officePhoneE164.replace(/^\+91/, '');
+  const isCanonicalFirmPhone = Boolean(
+    approvedPhone &&
+      (approvedPhone === SITE_CONFIG.officePhoneE164 ||
+        approvedPhone === SITE_CONFIG.officePhone ||
+        normalizedBare === canonicalBare)
+  );
+  const phoneDisplayValue = isCanonicalFirmPhone ? SITE_CONFIG.officePhone : approvedPhone;
+  const canonicalPhoneHrefTarget = isCanonicalFirmPhone
+    ? SITE_CONFIG.officePhoneE164
+    : approvedPhone;
 
   return {
     hasVerifiedPhone: Boolean(approvedPhone),

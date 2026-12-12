@@ -2,6 +2,12 @@
 
 import React, { useMemo, useState } from 'react';
 import { Button } from '@/components/common/Button';
+import {
+  ADMIN_FIELD_CLASSES,
+  ADMIN_SELECT_CLASSES,
+  ADMIN_TABLE_BODY_CLASSES,
+  ADMIN_TABLE_HEAD_CLASSES,
+} from '@/components/common/FormPrimitives';
 import { StatusBadge, SurfaceCard } from '@/components/common/SurfaceCard';
 import type { SeoPageInventoryRecord } from '@/lib/seo-intelligence/types';
 
@@ -52,7 +58,7 @@ export function PagesDirectoryClient({
             setPageNum(1);
           }}
           placeholder="Search path, title, Marathi heading..."
-          className="min-h-[44px] rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          className={ADMIN_FIELD_CLASSES}
         />
 
         <select
@@ -62,10 +68,10 @@ export function PagesDirectoryClient({
             setLocale(e.target.value as 'all' | 'en' | 'mr');
             setPageNum(1);
           }}
-          className="min-h-[44px] rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          className={ADMIN_SELECT_CLASSES}
         >
           <option value="all">All Locales (EN + MR)</option>
-          <option value="en">English (/en)</option>
+          <option value="en">English (/)</option>
           <option value="mr">Marathi (/mr)</option>
         </select>
 
@@ -76,7 +82,7 @@ export function PagesDirectoryClient({
             setPageType(e.target.value);
             setPageNum(1);
           }}
-          className="min-h-[44px] rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          className={ADMIN_SELECT_CLASSES}
         >
           <option value="all">All Page Types</option>
           {facets.pageTypes.map((pt) => (
@@ -93,7 +99,7 @@ export function PagesDirectoryClient({
             setDistrict(e.target.value);
             setPageNum(1);
           }}
-          className="min-h-[44px] rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          className={ADMIN_SELECT_CLASSES}
         >
           <option value="all">All 4 Districts</option>
           {facets.districts.map((d) => (
@@ -110,7 +116,7 @@ export function PagesDirectoryClient({
             setPractice(e.target.value);
             setPageNum(1);
           }}
-          className="min-h-[44px] rounded-none border border-charcoal/25 bg-ivory-soft px-3 py-2 text-xs text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          className={ADMIN_SELECT_CLASSES}
         >
           <option value="all">All 8 Practices</option>
           {facets.practices.map((pr) => (
@@ -152,32 +158,41 @@ export function PagesDirectoryClient({
       </div>
 
       <SurfaceCard className="overflow-x-auto p-0 sm:p-0">
-        <table className="w-full border-collapse text-left text-xs">
-          <thead className="border-b border-charcoal/14 bg-ivory-deep/70 text-[11px] uppercase tracking-wider text-muted">
+        <table className="w-full min-w-[720px] border-collapse text-left text-xs">
+          <caption className="sr-only">
+            Canonical indexable pages and structural health directory
+          </caption>
+          <thead className={ADMIN_TABLE_HEAD_CLASSES}>
             <tr>
-              <th className="px-4 py-3 font-semibold">Canonical Path</th>
-              <th className="px-3 py-3 font-semibold">Locale</th>
-              <th className="px-3 py-3 font-semibold">Type</th>
-              <th className="px-3 py-3 font-semibold">Title / Heading</th>
-              <th className="px-3 py-3 font-semibold">Health</th>
-              <th className="px-3 py-3 font-semibold">Search Data</th>
-              <th className="px-3 py-3 font-semibold">Inspect</th>
+              <th scope="col" className="px-4 py-3 font-semibold">Canonical Path</th>
+              <th scope="col" className="px-3 py-3 font-semibold">Locale</th>
+              <th scope="col" className="px-3 py-3 font-semibold">Type</th>
+              <th scope="col" className="px-3 py-3 font-semibold">Title / Heading</th>
+              <th scope="col" className="px-3 py-3 font-semibold">Health</th>
+              <th scope="col" className="px-3 py-3 font-semibold">Search Data</th>
+              <th scope="col" className="px-3 py-3 font-semibold">Inspect</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#171717]/8">
-            {rows.map((p) => (
-              <tr key={p.canonicalPath} className="hover:bg-[#FAF9F6]">
-                <td className="px-4 py-2.5 font-mono text-[11px] text-[#171717]">
+          <tbody className={ADMIN_TABLE_BODY_CLASSES}>
+            {rows.length === 0 ? (
+              <tr>
+                <td colSpan={7} className="px-4 py-6 text-center text-muted">
+                  No canonical pages match the selected filters.
+                </td>
+              </tr>
+            ) : rows.map((p) => (
+              <tr key={p.canonicalPath} className="hover:bg-ivory-soft">
+                <td className="px-4 py-2.5 font-mono text-[11px] text-charcoal">
                   {p.canonicalPath}
                 </td>
-                <td className="px-3 py-2.5 uppercase text-[#6F6A62]">{p.locale}</td>
-                <td className="px-3 py-2.5 text-[#6F6A62]">{p.pageType}</td>
-                <td className="max-w-sm truncate px-3 py-2.5 text-[#171717]" title={p.title}>
+                <td className="px-3 py-2.5 uppercase text-muted">{p.locale}</td>
+                <td className="px-3 py-2.5 text-muted">{p.pageType}</td>
+                <td className="max-w-sm truncate px-3 py-2.5 text-charcoal" title={p.title}>
                   {p.title}
                 </td>
-                <td className="px-3 py-2.5 tabular-nums font-semibold text-[#171717]">
+                <td className="px-3 py-2.5 tabular-nums font-semibold text-charcoal">
                   {p.healthScore}
-                  <span className="font-normal text-[#6F6A62]">/100</span>
+                  <span className="font-normal text-muted">/100</span>
                 </td>
                 <td className="px-3 py-2.5">
                   <StatusBadge tone="gold" className="px-2 py-0.5 text-[10px]">

@@ -4,7 +4,7 @@ import {
   ExpansionReviewClient,
   type EnrichedExpansionCluster,
 } from '@/components/admin/ExpansionReviewClient';
-import { getOptionalSeoSession } from '@/lib/seo-intelligence/auth';
+import { requireSeoAdminSession } from '@/lib/seo-intelligence/auth';
 import { querySeedCatalogWithFilters } from '@/lib/seo-intelligence/inventory-service';
 import { detectCannibalizationGroups } from '@/lib/seo-intelligence/cannibalization';
 import {
@@ -38,7 +38,7 @@ import { createSupabaseServiceClient, isSupabaseConfigured } from '@/lib/supabas
 export const dynamic = 'force-dynamic';
 
 export default async function AdminSeoQueriesPage() {
-  const session = await getOptionalSeoSession();
+  const session = await requireSeoAdminSession('canViewDashboard');
   const catalog = querySeedCatalogWithFilters({ limit: 150 });
   const clusters = buildTopicalAuthorityClusters();
   const candidateEvaluations = evaluateAllExpansionCandidates();

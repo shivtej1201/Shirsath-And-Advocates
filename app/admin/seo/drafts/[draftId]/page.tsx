@@ -1,7 +1,7 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { DraftBilingualPreview } from '@/components/seo/DraftBilingualPreview';
-import { getOptionalSeoSession } from '@/lib/seo-intelligence/auth';
+import { requireSeoAdminSession } from '@/lib/seo-intelligence/auth';
 import { recordSeoAuditLog } from '@/lib/seo-intelligence/db';
 import {
   createInitialBilingualDraftWorkflow,
@@ -24,13 +24,12 @@ export default async function AdminSeoDraftDetailPage({
 }: {
   params: Promise<{ draftId: string }>;
 }) {
+  const session = await requireSeoAdminSession('canViewDashboard');
   const { draftId } = await params;
   const item = getPhase92RenderableDraftItem(draftId);
   if (!item) {
     notFound();
   }
-
-  const session = await getOptionalSeoSession();
   const contentHash = getBilingualItemContentHash(item.id)!;
   const parityResult = auditPhase17BilingualSemanticParity().find((p) => p.targetId === item.id)!;
   const seedFindings = buildPhase17FindingAdjudicationRegister().filter(
@@ -131,7 +130,7 @@ export default async function AdminSeoDraftDetailPage({
         findings,
         parityResult,
         workflowState,
-        reviewerRole: session.user?.role ?? 'analyst',
+        reviewerRole: session.user.role,
       }}
     />
   );

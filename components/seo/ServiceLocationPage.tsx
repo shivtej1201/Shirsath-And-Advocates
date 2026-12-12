@@ -163,14 +163,18 @@ export function ServiceLocationPage({
                 {isPending ? ui.practiceAreasDescription : ui.practiceAreasDescriptionVerified}
               </p>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                {siteContent.practice.areas
-                  .filter((area) => isDistrictMatrixPracticeSlug(area.slug))
-                  .map((area) => {
-                  const matrixEntries = getServiceLocationEntriesForLocation(locale, location.slug);
-                  const locServiceEntry = matrixEntries.find(
-                    (entry) => entry.serviceSlug === area.slug
+                {(() => {
+                  const matrixEntriesByService = new Map(
+                    getServiceLocationEntriesForLocation(locale, location.slug).map((entry) => [
+                      entry.serviceSlug,
+                      entry,
+                    ])
                   );
-                  return (
+                  return siteContent.practice.areas
+                    .filter((area) => isDistrictMatrixPracticeSlug(area.slug))
+                    .map((area) => {
+                      const locServiceEntry = matrixEntriesByService.get(area.slug);
+                      return (
                     <li
                       key={area.slug}
                       className="flex flex-col justify-between border border-charcoal/14 bg-white px-4 py-3"
@@ -199,7 +203,8 @@ export function ServiceLocationPage({
                       </Link>
                     </li>
                   );
-                })}
+                });
+                })()}
               </ul>
               <div className="mt-4 flex flex-wrap gap-3 border-t border-charcoal/12 pt-4">
                 <Link
@@ -239,7 +244,7 @@ export function ServiceLocationPage({
                       <li key={pl.slug}>
                         <Link
                           href={pl.href}
-                          className="inline-flex min-h-[44px] items-center gap-1.5 border border-charcoal/14 bg-ivory/40 px-3.5 py-2 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                          className="inline-flex min-h-[44px] items-center gap-1.5 border border-charcoal/14 bg-ivory-soft px-3.5 py-2 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
                         >
                           <span>{pl.copy?.h1 ?? pl.practiceAreaTitle}</span>
                           <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-gold-accessible" />
@@ -279,7 +284,7 @@ export function ServiceLocationPage({
                         <li key={guide.key}>
                           <Link
                             href={guide.href}
-                            className="flex min-h-[44px] items-center justify-between border border-gold/40 bg-ivory/60 px-4 py-3 font-sans text-sm font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                            className="flex min-h-[44px] items-center justify-between border border-gold/45 bg-ivory-soft px-4 py-3 font-sans text-sm font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
                           >
                             <span>{guide.h1}</span>
                             <ArrowRight
@@ -412,7 +417,7 @@ export function ServiceLocationPage({
 
             <section
               aria-labelledby="location-coverage-status-heading"
-              className="border-t-2 border-charcoal bg-ivory/60 p-6"
+              className="border-t-2 border-charcoal bg-ivory-soft p-6"
             >
               <h2
                 id="location-coverage-status-heading"
@@ -459,7 +464,7 @@ export function ServiceLocationPage({
                     {channels.phoneHref ? (
                       <a
                         href={channels.phoneHref}
-                        className="underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                        className="inline-flex min-h-[44px] items-center underline decoration-gold underline-offset-4 hover:text-gold-accessible"
                       >
                         {ui.coverageStatusValues.indexableValue}
                       </a>

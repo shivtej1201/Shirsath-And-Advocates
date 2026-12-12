@@ -51,7 +51,7 @@ export function AdvocateProfile({
     { label: advocate.addressLabel, value: officeAddress },
     {
       label: isMr ? 'संपर्क क्रमांक व व्हॉट्सअ‍ॅप' : 'Mobile & WhatsApp',
-      value: channels.phoneDisplay,
+      value: channels.hasVerifiedPhone ? content.office.phoneValue : channels.phoneDisplay,
       href: channels.phoneHref,
     },
     ...(channels.hasVerifiedEmail && channels.emailHref
@@ -102,7 +102,7 @@ export function AdvocateProfile({
                 alt={advocate.portraitAlt || `${member.name} — ${content.brand.name}`}
                 width={512}
                 height={640}
-                sizes="(max-width: 1024px) 100vw, 384px"
+                sizes="(max-width: 432px) calc(100vw - 48px), 384px"
                 priority
                 className="h-full w-full object-cover"
               />
@@ -141,7 +141,7 @@ export function AdvocateProfile({
                     key={row.label}
                     className={
                       isAddressRow
-                        ? 'grid gap-1 border-l-2 border-l-gold bg-ivory/60 py-4 pl-3 pr-2 sm:grid-cols-12 sm:gap-6'
+                        ? 'grid gap-1 border-l-2 border-l-gold bg-ivory-soft py-4 pl-3 pr-2 sm:grid-cols-12 sm:gap-6'
                         : 'grid gap-1 py-4 sm:grid-cols-12 sm:gap-6'
                     }
                   >
@@ -208,7 +208,7 @@ export function AdvocateProfile({
               {coveredDistricts.map((district) => {
                 const distLocs = coveredLocations.filter((l) => l.districtId === district.slug);
                 return (
-                  <div key={district.slug} className="border border-charcoal/14 bg-ivory/40 p-5">
+                  <div key={district.slug} className="border border-charcoal/14 bg-ivory-soft p-5">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <h3 className="font-serif text-xl font-medium text-charcoal">
                         <Link
@@ -250,7 +250,7 @@ export function AdvocateProfile({
                                   <li key={svc.key}>
                                     <Link
                                       href={svc.href}
-                                      className="inline-flex min-h-[44px] items-center border border-charcoal/12 bg-ivory/40 px-2.5 py-1 font-sans text-xs text-charcoal/85 transition-colors hover:border-gold hover:text-gold-accessible"
+                                      className="inline-flex min-h-[44px] items-center border border-charcoal/14 bg-white px-2.5 py-1 font-sans text-xs text-charcoal/85 transition-colors hover:border-gold hover:text-gold-accessible"
                                     >
                                       {svc.serviceTitle}
                                     </Link>
@@ -297,7 +297,7 @@ export function AdvocateProfile({
                       <li key={guide.key}>
                         <Link
                           href={guide.href}
-                          className="flex min-h-[44px] items-center justify-between border border-charcoal/14 bg-ivory/40 px-3.5 py-2.5 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                          className="flex min-h-[44px] items-center justify-between border border-charcoal/14 bg-ivory-soft px-3.5 py-2.5 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
                         >
                           <span>{guide.h1}</span>
                           <ArrowRight

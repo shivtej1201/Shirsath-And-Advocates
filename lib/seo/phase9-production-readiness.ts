@@ -466,7 +466,7 @@ export function buildPhase9ProductionMonitoringSnapshot(): Phase9MonitoringCheck
       alertMessage:
         brokenCanonicalOrHreflang === 0
           ? envStatus.canonicalOrigin.includes('localhost')
-            ? 'WARNING: All 742 canonical/hreflang pairs valid, but NEXT_PUBLIC_SITE_URL is still http://localhost:3000 in local env.'
+            ? 'WARNING: All 742 canonical/hreflang pairs valid, but NEXT_PUBLIC_SITE_URL is still a local loopback host in local env.'
             : 'OK: All 742 canonical/hreflang pairs and indexability controls pass cleanly.'
           : `CRITICAL: Found ${brokenCanonicalOrHreflang} canonical/hreflang pairing error(s).`,
       recoveryAction:

@@ -21,7 +21,7 @@ export function AdvocateCoverageCard({
       className={
         advocate.isPrincipal
           ? 'border border-gold/65 border-t-2 border-t-gold bg-white p-6 shadow-sm ring-1 ring-gold/15'
-          : 'border border-charcoal/14 border-t-2 border-t-charcoal bg-ivory/60 p-6'
+          : 'border border-charcoal/14 border-t-2 border-t-charcoal bg-ivory-soft p-6'
       }
     >
       {advocate.isPrincipal ? (

@@ -1,7 +1,7 @@
 import React from 'react';
 import { GrowthDiffsClient } from '@/components/admin/GrowthDiffsClient';
 import { RecommendationsClient } from '@/components/admin/RecommendationsClient';
-import { getOptionalSeoSession } from '@/lib/seo-intelligence/auth';
+import { requireSeoAdminSession } from '@/lib/seo-intelligence/auth';
 import { detectContentOpportunities } from '@/lib/seo-intelligence/content-gap';
 import { buildBaselineGrowthDiffCatalog } from '@/lib/seo-intelligence/growth/diff-workflow';
 import { generateRecommendationsFromOpportunities } from '@/lib/seo-intelligence/recommendations';
@@ -9,7 +9,7 @@ import { generateRecommendationsFromOpportunities } from '@/lib/seo-intelligence
 export const dynamic = 'force-dynamic';
 
 export default async function AdminSeoOpportunitiesPage() {
-  const session = await getOptionalSeoSession();
+  const session = await requireSeoAdminSession('canViewDashboard');
   const opportunities = detectContentOpportunities({});
   const recommendations = generateRecommendationsFromOpportunities(opportunities);
   const baselineDiffs = buildBaselineGrowthDiffCatalog();

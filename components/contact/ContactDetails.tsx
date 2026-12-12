@@ -33,7 +33,7 @@ export function ContactDetails({ content }: ContactDetailsProps) {
   const isMr = locale === 'mr';
 
   return (
-    <aside className="flex flex-col justify-between border-t-2 border-charcoal pt-6">
+    <aside className="flex flex-col border-t-2 border-charcoal pt-6">
       <div>
         <p className="font-sans text-xs font-medium uppercase tracking-[0.2em] text-gold-accessible">
           {office.name}
@@ -43,7 +43,7 @@ export function ContactDetails({ content }: ContactDetailsProps) {
         </h2>
         <div aria-hidden="true" className="mt-4 h-px w-12 bg-gold/75" />
 
-        <div className="mt-7 border border-gold/60 border-l-2 border-l-gold bg-ivory/75 p-4 sm:p-5">
+        <div className="mt-7 border border-gold/65 border-l-2 border-l-gold bg-ivory-soft p-4 sm:p-5">
           <div className="flex items-start gap-3">
             <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border border-gold/45 bg-white text-gold-accessible">
               <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 stroke-[1.75]" />
@@ -169,7 +169,7 @@ export function ContactDetails({ content }: ContactDetailsProps) {
         </dl>
       </div>
 
-      <div className="mt-7 flex flex-col gap-1">
+      <div className="mt-8 flex flex-col gap-1 border-t border-charcoal/14 pt-6">
         <Link
           href={localizedPath(locale, 'office')}
           className="group inline-flex min-h-[44px] items-center gap-1.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"

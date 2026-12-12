@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
-import { redirect } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { AdminShell } from '@/components/admin/AdminShell';
-import { getOptionalSeoSession } from '@/lib/seo-intelligence/auth';
+import { requireSeoAdminSession } from '@/lib/seo-intelligence/auth';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,11 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminSeoLayout({ children }: { children: ReactNode }) {
-  const session = await getOptionalSeoSession();
-
-  if (!session.configured || !session.user || !session.permissions) {
-    redirect('/admin/login');
-  }
+  const session = await requireSeoAdminSession('canViewDashboard');
 
   return (
     <AdminShell user={session.user} permissions={session.permissions}>

@@ -44,7 +44,7 @@ export function OfficePreview({ content }: OfficePreviewProps) {
               return (
                 <li
                   key={district.slug}
-                  className="border border-charcoal/14 bg-ivory/40 px-4 py-3"
+                  className="border border-charcoal/14 bg-ivory-soft px-4 py-3"
                 >
                   <Link
                     href={district.hubHref}
@@ -69,7 +69,7 @@ export function OfficePreview({ content }: OfficePreviewProps) {
               );
             })}
           </ul>
-          <div className="mt-5 border-l-2 border-gold bg-ivory/60 px-4 py-3">
+          <div className="mt-5 border-l-2 border-gold bg-ivory-soft px-4 py-3">
             <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-gold-accessible">
               {isMr ? 'उच्च न्यायालय — औरंगाबाद' : 'High Court — Aurangabad'}
             </p>
@@ -87,7 +87,7 @@ export function OfficePreview({ content }: OfficePreviewProps) {
         </div>
 
         <div className="flex flex-col gap-6 border-t border-charcoal/14 pt-7 lg:col-span-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
-          <div className="border border-gold/55 border-l-2 border-l-gold bg-ivory/75 p-5 sm:p-6">
+          <div className="border border-gold/65 border-l-2 border-l-gold bg-ivory-soft p-5 sm:p-6">
             <div className="flex items-start gap-3.5">
               <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-gold/45 bg-white text-gold-accessible">
                 <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 stroke-[1.75]" />
@@ -117,7 +117,7 @@ export function OfficePreview({ content }: OfficePreviewProps) {
                   {channels.phoneHref ? (
                     <a
                       href={channels.phoneHref}
-                      className="font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                      className="inline-flex min-h-[44px] items-center font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
                     >
                       {office.phoneValue}
                     </a>

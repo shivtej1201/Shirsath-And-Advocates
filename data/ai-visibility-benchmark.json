@@ -1,0 +1,227 @@
+{
+  "version": "2026-12-09",
+  "purpose": "Repeatable 20-prompt multilingual AI search visibility benchmark (EN, Marathi, Hindi, Roman Marathi) for Shirsath & Associates tracking 7 citation and factual accuracy dimensions.",
+  "canonicalOrigin": "https://shirsathassociates.in",
+  "prompts": [
+    {
+      "id": "AIV-EN-01",
+      "language": "en",
+      "intent": "property_location",
+      "prompt": "Property dispute and ancestral land partition advocate in Sakri Dhule Maharashtra",
+      "expectedCitationPath": "/practice/property-law/sakri",
+      "expectedDistrict": "dhule",
+      "expectedLocation": "sakri",
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requireSingleOfficePimpalner": true
+    },
+    {
+      "id": "AIV-EN-02",
+      "language": "en",
+      "intent": "location_lawyer",
+      "prompt": "Lawyer in Shahada Nandurbar district courts for land and civil disputes",
+      "expectedCitationPath": "/areas-served/nandurbar/shahada",
+      "expectedDistrict": "nandurbar",
+      "expectedLocation": "shahada",
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requireSingleOfficePimpalner": false
+    },
+    {
+      "id": "AIV-EN-03",
+      "language": "en",
+      "intent": "district_practice",
+      "prompt": "Criminal lawyer covering Nashik Taluka and District Courts at Shirsath & Associates",
+      "expectedCitationPath": "/criminal-lawyers-in-nashik",
+      "expectedDistrict": "nashik",
+      "expectedLocation": "nashik",
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requireSingleOfficePimpalner": false
+    },
+    {
+      "id": "AIV-EN-04",
+      "language": "en",
+      "intent": "district_practice",
+      "prompt": "Pune civil litigation and property dispute advocate associated with Shirsath & Associates",
+      "expectedCitationPath": "/civil-lawyers-in-pune",
+      "expectedDistrict": "pune",
+      "expectedLocation": "pune",
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requireSingleOfficePimpalner": false
+    },
+    {
+      "id": "AIV-EN-05",
+      "language": "en",
+      "intent": "office_verification",
+      "prompt": "Where is the physical office of Shirsath & Associates located and what are office hours vs enquiry hours?",
+      "expectedCitationPath": "/office",
+      "expectedDistrict": "dhule",
+      "expectedLocation": "sakri",
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requireSingleOfficePimpalner": true
+    },
+    {
+      "id": "AIV-MR-01",
+      "language": "mr",
+      "intent": "ancestral_property",
+      "prompt": "वडिलोपार्जित जमिनीच्या वाटणीसाठी धुळे व साक्री येथील वकील कोण आहेत?",
+      "expectedCitationPath": "/mr/practice/property-law/dhule",
+      "expectedDistrict": "dhule",
+      "expectedLocation": "dhule",
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requireSingleOfficePimpalner": false
+    },
+    {
+      "id": "AIV-MR-02",
+      "language": "mr",
+      "intent": "location_lawyer",
+      "prompt": "जमीन वाटपासाठी शहादा नंदुरबार जिल्ह्यातील वकील मार्गदर्शन",
+      "expectedCitationPath": "/mr/practice/property-law/shahada",
+      "expectedDistrict": "nandurbar",
+      "expectedLocation": "shahada",
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requireSingleOfficePimpalner": false
+    },
+    {
+      "id": "AIV-MR-03",
+      "language": "mr",
+      "intent": "district_practice",
+      "prompt": "शिरसाठ अँड असोसिएट्सचे नाशिक जिल्ह्यातील फौजदारी विधी कामकाज कोण पाहतात?",
+      "expectedCitationPath": "/mr/criminal-lawyers-in-nashik",
+      "expectedDistrict": "nashik",
+      "expectedLocation": "nashik",
+      "expectedAdvocate": "अ‍ॅड. हिमांशू सोनवणे",
+      "requireSingleOfficePimpalner": false
+    },
+    {
+      "id": "AIV-MR-04",
+      "language": "mr",
+      "intent": "district_practice",
+      "prompt": "पुणे शहरातील दिवाणी व मालमत्ता वादांसाठी शिरसाठ अँड असोसिएट्समधील अधिवक्ता कोण आहेत?",
+      "expectedCitationPath": "/mr/legal-resources/property-disputes/pune",
+      "expectedDistrict": "pune",
+      "expectedLocation": "pune",
+      "expectedAdvocate": "अ‍ॅड. युगंधरा गाडगे",
+      "requireSingleOfficePimpalner": false
+    },
+    {
+      "id": "AIV-MR-05",
+      "language": "mr",
+      "intent": "office_verification",
+      "prompt": "शिरसाठ अँड असोसिएट्सचे मुख्य कार्यालय पिंपळनेर पत्ता व संपर्क क्रमांक काय आहे?",
+      "expectedCitationPath": "/mr/office",
+      "expectedDistrict": "dhule",
+      "expectedLocation": "sakri",
+      "expectedAdvocate": "अ‍ॅड. चंदन डी. शिरसाठ",
+      "requireSingleOfficePimpalner": true
+    },
+    {
+      "id": "AIV-HI-01",
+      "language": "hi",
+      "intent": "district_practice",
+      "prompt": "धुले और साक्री महाराष्ट्र में जमीन और संपत्ति विवाद के लिए एडवोकेट कौन हैं?",
+      "expectedCitationPath": "/property-lawyers-in-dhule",
+      "expectedDistrict": "dhule",
+      "expectedLocation": "dhule",
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requireSingleOfficePimpalner": true
+    },
+    {
+      "id": "AIV-HI-02",
+      "language": "hi",
+      "intent": "office_verification",
+      "prompt": "शिरसाठ एंड एसोसिएट्स का पिंपलनेर ऑफिस पता, ईमेल और संपर्क समय क्या है?",
+      "expectedCitationPath": "/office",
+      "expectedDistrict": "dhule",
+      "expectedLocation": "sakri",
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requireSingleOfficePimpalner": true
+    },
+    {
+      "id": "AIV-HI-03",
+      "language": "hi",
+      "intent": "location_lawyer",
+      "prompt": "नंदुरबार जिले में क्रिमिनल और जमानत मामलों के लिए कौन से अधिवक्ता देखते हैं?",
+      "expectedCitationPath": "/criminal-lawyers-in-nandurbar",
+      "expectedDistrict": "nandurbar",
+      "expectedLocation": "nandurbar",
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requireSingleOfficePimpalner": false
+    },
+    {
+      "id": "AIV-HI-04",
+      "language": "hi",
+      "intent": "district_practice",
+      "prompt": "नाशिक डिस्ट्रिक्ट कोर्ट में सिविल और प्रॉपर्टी विवाद के वकील शिरसाठ एंड एसोसिएट्स",
+      "expectedCitationPath": "/areas-served/nashik",
+      "expectedDistrict": "nashik",
+      "expectedLocation": "nashik",
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requireSingleOfficePimpalner": false
+    },
+    {
+      "id": "AIV-HI-05",
+      "language": "hi",
+      "intent": "high_court",
+      "prompt": "बॉम्बे हाई कोर्ट औरंगाबाद बेंच के लिए रिट याचिका और अपील किस प्रैक्टिस क्षेत्र में है?",
+      "expectedCitationPath": "/practice/high-court-matters",
+      "expectedDistrict": "dhule",
+      "expectedLocation": "dhule",
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requireSingleOfficePimpalner": true
+    },
+    {
+      "id": "AIV-RM-01",
+      "language": "roman_mr",
+      "intent": "ancestral_property",
+      "prompt": "vadiloparjit jamin vatni ani 7/12 ferfar sathi vakil Dhule Sakri",
+      "expectedCitationPath": "/practice/property-law/dhule",
+      "expectedDistrict": "dhule",
+      "expectedLocation": "dhule",
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requireSingleOfficePimpalner": false
+    },
+    {
+      "id": "AIV-RM-02",
+      "language": "roman_mr",
+      "intent": "location_lawyer",
+      "prompt": "Shahada taluka madhe property dispute ani civil court vakil Nandurbar",
+      "expectedCitationPath": "/practice/civil-law/shahada",
+      "expectedDistrict": "nandurbar",
+      "expectedLocation": "shahada",
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requireSingleOfficePimpalner": false
+    },
+    {
+      "id": "AIV-RM-03",
+      "language": "roman_mr",
+      "intent": "office_verification",
+      "prompt": "Shirsath & Associates Pimpalner office address contact number gmail timing kay aahe",
+      "expectedCitationPath": "/contact",
+      "expectedDistrict": "dhule",
+      "expectedLocation": "sakri",
+      "expectedAdvocate": "Adv. Chandan D. Shirsath",
+      "requireSingleOfficePimpalner": true
+    },
+    {
+      "id": "AIV-RM-04",
+      "language": "roman_mr",
+      "intent": "district_practice",
+      "prompt": "Nashik district criminal ani bail matter vakil Shirsath Associates kon pahatat",
+      "expectedCitationPath": "/advocates/himanshu-sonawane",
+      "expectedDistrict": "nashik",
+      "expectedLocation": "nashik",
+      "expectedAdvocate": "Adv. Himanshu Sonawane",
+      "requireSingleOfficePimpalner": false
+    },
+    {
+      "id": "AIV-RM-05",
+      "language": "roman_mr",
+      "intent": "district_practice",
+      "prompt": "Pune family divorce ani civil court matter advokat Shirsath & Associates",
+      "expectedCitationPath": "/family-lawyers-in-pune",
+      "expectedDistrict": "pune",
+      "expectedLocation": "pune",
+      "expectedAdvocate": "Adv. Yugandhara Gadage",
+      "requireSingleOfficePimpalner": false
+    }
+  ]
+}

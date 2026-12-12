@@ -254,7 +254,7 @@ export default async function OfficePage({
               </h2>
               <div aria-hidden="true" className="mt-3 h-px w-12 bg-gold/75" />
 
-              <div className="mt-6 border border-gold/60 border-l-2 border-l-gold bg-ivory/75 p-5">
+              <div className="mt-6 border border-gold/65 border-l-2 border-l-gold bg-ivory-soft p-5">
                 <div className="flex items-start gap-3.5">
                   <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-gold/45 bg-white text-gold-accessible">
                     <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 stroke-[1.75]" />
@@ -302,7 +302,7 @@ export default async function OfficePage({
               </dl>
             </div>
 
-            <p className="border-l-2 border-gold bg-ivory/60 px-4 py-3 font-sans text-xs leading-relaxed text-charcoal/85">
+            <p className="border-l-2 border-gold bg-ivory-soft px-4 py-3 font-sans text-xs leading-relaxed text-charcoal/85">
               {office.verificationNotice}
             </p>
 

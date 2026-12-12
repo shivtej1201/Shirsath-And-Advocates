@@ -1,4 +1,6 @@
 import React from 'react';
+import { ADMIN_TABLE_BODY_CLASSES, ADMIN_TABLE_HEAD_CLASSES } from '@/components/common/FormPrimitives';
+import { requireSeoAdminSession } from '@/lib/seo-intelligence/auth';
 import { buildBaselineGrowthDiffCatalog } from '@/lib/seo-intelligence/growth/diff-workflow';
 import { discoverGrowthOpportunities } from '@/lib/seo-intelligence/growth/discovery-and-intent';
 import { evaluatePostPublicationImpact } from '@/lib/seo-intelligence/growth/impact-tracker';
@@ -11,6 +13,7 @@ import {
 export const dynamic = 'force-dynamic';
 
 export default async function AdminSeoGrowthImpactPage() {
+  await requireSeoAdminSession('canViewDashboard');
   const signals = discoverGrowthOpportunities(20);
   const diffs = buildBaselineGrowthDiffCatalog();
   const measurements = diffs.map((diff) => evaluatePostPublicationImpact({ diff, windowDays: 28 }));
@@ -25,7 +28,8 @@ export default async function AdminSeoGrowthImpactPage() {
           Phase 4 · Discovery Signals, Internal Linking &amp; Measured Impact Attribution
         </h1>
         <p className="mt-1 text-xs text-muted">
-          Fair before/after impact evaluation (`unmeasured_pending_provider` until GSC/Bing
+          Fair before/after impact evaluation (
+          <code className="font-mono text-charcoal">unmeasured_pending_provider</code> until GSC/Bing
           telemetry connects), multi-signal Stage 1 opportunity discovery ({signals.length} signals),
           Stage 5 statutory/Marathi verification, and Stage 7 internal link graph diagnostics.
         </p>
@@ -57,18 +61,19 @@ export default async function AdminSeoGrowthImpactPage() {
           Post-Publication Impact &amp; Causal Evidence Guard ({measurements.length})
         </h2>
         <div className="mt-3 overflow-x-auto">
-          <table className="w-full border-collapse text-left text-xs">
-            <thead className="border-b border-charcoal/14 bg-ivory-deep/60 text-[11px] uppercase text-muted">
+          <table className="w-full min-w-[680px] border-collapse text-left text-xs">
+            <caption className="sr-only">Post-publication growth impact evaluation table</caption>
+            <thead className={ADMIN_TABLE_HEAD_CLASSES}>
               <tr>
-                <th className="px-3 py-2">Diff Code</th>
-                <th className="px-3 py-2">Canonical Path</th>
-                <th className="px-3 py-2">Window</th>
-                <th className="px-3 py-2">Status</th>
-                <th className="px-3 py-2">Causal Confidence</th>
-                <th className="px-3 py-2">Outcome</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Diff Code</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Canonical Path</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Window</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Status</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Causal Confidence</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Outcome</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-charcoal/10">
+            <tbody className={ADMIN_TABLE_BODY_CLASSES}>
               {measurements.map((m) => (
                 <tr key={m.diffCode}>
                   <td className="px-3 py-2 font-mono">{m.diffCode}</td>

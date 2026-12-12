@@ -1,6 +1,6 @@
 import React from 'react';
 import { OperationsClient } from '@/components/admin/OperationsClient';
-import { getOptionalSeoSession } from '@/lib/seo-intelligence/auth';
+import { requireSeoAdminSession } from '@/lib/seo-intelligence/auth';
 import { listAuditLogsFromDb } from '@/lib/seo-intelligence/db';
 import { getAllProviderStatuses } from '@/lib/seo-intelligence/providers/status';
 import {
@@ -16,7 +16,7 @@ import {
 export const dynamic = 'force-dynamic';
 
 export default async function AdminSeoOperationsPage() {
-  const session = await getOptionalSeoSession();
+  const session = await requireSeoAdminSession('canViewDashboard');
   const providers = await getAllProviderStatuses();
   const workerData = await listRecentWorkerRuns({ limit: 30 });
   const auditLogs = await listAuditLogsFromDb(25);

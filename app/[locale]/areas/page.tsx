@@ -116,7 +116,7 @@ export default async function AreasPage({
       <Section surface="white">
         <div className="space-y-14">
           {copy.courtHierarchyHeading ? (
-            <div className="border border-charcoal/14 bg-ivory/40 p-6 sm:p-8">
+            <div className="border border-charcoal/14 bg-ivory-soft p-6 sm:p-8">
               <p className="font-sans text-xs font-medium uppercase tracking-[0.2em] text-gold-accessible">
                 {copy.courtHierarchyEyebrow}
               </p>
@@ -172,7 +172,7 @@ export default async function AreasPage({
                   <article
                     key={district.slug}
                     id={district.slug}
-                    className="border-t-2 border-charcoal bg-ivory/40 p-6 sm:p-7"
+                    className="border-t-2 border-charcoal bg-ivory-soft p-6 sm:p-7"
                   >
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-gold-accessible">

@@ -285,6 +285,10 @@ test.describe('Master Task & US-12 Full Indexation & Advocate Mapping Verificati
       expect(res.status()).toBe(307);
       expect(res.headers()['location'] ?? '').toContain('/admin/login');
       expect(res.headers()['x-robots-tag'] ?? '').toMatch(/noindex,\s*nofollow/i);
+      const rawBody = await res.text();
+      expect(rawBody).not.toMatch(
+        /Section 63|Indian Succession Act|statutoryFramework|P16-LEG-001|DraftBilingualPreview|P9_2-DRAFT-WILLS-SUCCESSION|P9_2-EXP-ANCESTRAL-PARTITION/i
+      );
     }
 
     // Phase 17: adjudication API must fail closed when unauthenticated with noindex + no-store headers

@@ -35,6 +35,35 @@ test.describe('Admin SEO Command Center Security & Access Control', () => {
       const location = res.headers()['location'] ?? '';
       expect(location).toContain('/admin/login');
       expect(location).not.toContain('/en/');
+      expect(res.headers()['x-robots-tag']).toBe('noindex, nofollow');
+      expect(res.headers()['cache-control'] ?? '').toContain('no-store');
+      const rawBody = await res.text();
+      expect(rawBody).not.toMatch(/Supabase Host:|ExpansionReviewClient|__next_error__/i);
+    }
+
+    // Spoofed auth cookie must still fail closed on server without leaking held drafts or DB metadata
+    for (const sensitiveRoute of [
+      '/admin/seo/drafts',
+      '/admin/seo/drafts/P9_2-DRAFT-WILLS-SUCCESSION',
+      '/admin/seo/drafts/P9_2-EXP-MARATHI-GLOSSARY',
+      '/admin/seo/operations',
+      '/admin/seo/queries',
+    ]) {
+      const spoofedRes = await request.get(sensitiveRoute, {
+        maxRedirects: 0,
+        headers: { cookie: 'sb-pdsszcbepiqfhdpdjzln-auth-token=forged-spoofed-token' },
+      });
+      expect([307, 303, 302]).toContain(spoofedRes.status());
+      expect(spoofedRes.headers()['location'] ?? '').toContain('/admin/login');
+      expect(spoofedRes.headers()['x-robots-tag']).toBe('noindex, nofollow');
+      expect(spoofedRes.headers()['cache-control'] ?? '').toContain('no-store');
+      const spoofedBody = await spoofedRes.text();
+      expect(spoofedBody).not.toMatch(
+        /Section 63|Indian Succession Act|statutoryFramework|P16-LEG-001|Supabase Host:|pdsszcbepiqfhdpdjzln\.supabase\.co|DraftBilingualPreview|ExpansionReviewClient|LegalFindingAdjudicationPanel/i
+      );
+      if (sensitiveRoute === '/admin/seo/drafts') {
+        expect(spoofedBody).not.toContain('P9_2-DRAFT-WILLS-SUCCESSION');
+      }
     }
 
     for (const apiPath of [

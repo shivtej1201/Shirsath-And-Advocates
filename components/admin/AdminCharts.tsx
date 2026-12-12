@@ -1,4 +1,5 @@
 import React from 'react';
+import { SurfaceCard } from '@/components/common/SurfaceCard';
 
 export interface DistributionBarItem {
   label: string;
@@ -8,11 +9,11 @@ export interface DistributionBarItem {
 }
 
 const TONE_FILL: Record<NonNullable<DistributionBarItem['tone']>, string> = {
-  charcoal: '#171717',
-  gold: '#B08D57',
+  charcoal: 'var(--color-charcoal)',
+  gold: 'var(--color-gold)',
   emerald: '#2E6F4E',
   amber: '#A86214',
-  slate: '#6F6A62',
+  slate: 'var(--color-muted)',
 };
 
 /**
@@ -30,10 +31,7 @@ export function HorizontalDistributionChart({
   const maxValue = Math.max(1, ...items.map((item) => item.value));
 
   return (
-    <section
-      aria-label={title}
-      className="rounded-none border border-charcoal/14 bg-white p-5 sm:p-6"
-    >
+    <SurfaceCard as="section" aria-label={title}>
       <div className="mb-4">
         <h2 className="font-serif text-xl font-medium text-charcoal">{title}</h2>
         {subtitle ? <p className="mt-1 text-xs text-muted">{subtitle}</p> : null}
@@ -45,9 +43,9 @@ export function HorizontalDistributionChart({
           const fill = TONE_FILL[item.tone ?? 'charcoal'];
           return (
             <div key={item.label} className="space-y-1">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-medium text-[#171717]">{item.label}</span>
-                <span className="tabular-nums text-[#6F6A62]">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-medium text-charcoal">{item.label}</span>
+                <span className="tabular-nums text-muted">
                   {item.value.toLocaleString('en-IN')}
                   {item.hint ? ` · ${item.hint}` : ''}
                 </span>
@@ -71,6 +69,6 @@ export function HorizontalDistributionChart({
           );
         })}
       </div>
-    </section>
+    </SurfaceCard>
   );
 }
