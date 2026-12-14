@@ -3,6 +3,7 @@ import { ArrowRight, Mail, Phone } from 'lucide-react';
 import { getContactChannels } from '@/lib/contact-directory';
 import type { LegalTopicEntry, TopicLocationEntry } from '@/lib/legal-topics';
 import { getLegalResourcesUi } from '@/lib/legal-topics';
+import { SITE_ENTITY } from '@/lib/site-entity';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
 import { LinkButton } from '@/components/common/Button';
@@ -75,7 +76,9 @@ export function LegalTopicPage({
               aria-label={isMr ? 'संक्षिप्त कायदेशीर सारांश' : 'Direct Legal Reference Summary'}
             >
               <h2 className="font-serif text-xl font-medium text-charcoal sm:text-2xl">
-                {isMr ? `${entry.title} — संक्षिप्त माहिती` : `What does ${entry.title} involve?`}
+                {isMr
+                  ? `${entry.title} म्हणजे काय आणि यात कोणत्या कायदेशीर बाबी येतात?`
+                  : `What does ${entry.title} involve?`}
               </h2>
               <p className="mt-2 font-sans text-sm leading-relaxed text-charcoal/90">
                 {entry.introduction}
@@ -342,6 +345,11 @@ export function LegalTopicPage({
               <p className="mt-1 font-sans text-xs leading-relaxed text-charcoal/85">
                 {ui.statutoryReviewStatus}
               </p>
+              <p className="mt-2 font-sans text-[11px] font-medium text-muted">
+                {isMr
+                  ? SITE_ENTITY.editorialGovernance.reviewLabelMr
+                  : SITE_ENTITY.editorialGovernance.reviewLabelEn}
+              </p>
               <p className="mt-3 border-t border-charcoal/12 pt-3 font-sans text-xs leading-relaxed text-charcoal/85">
                 {ui.disclaimerNote}
               </p>
@@ -378,6 +386,12 @@ export function LegalTopicPage({
                   className="inline-flex min-h-[44px] items-center font-sans text-xs font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
                 >
                   {ui.backToHubLabel}
+                </Link>
+                <Link
+                  href={localizedPath(locale, 'office')}
+                  className="inline-flex min-h-[44px] items-center font-sans text-xs font-medium text-charcoal underline decoration-gold/70 underline-offset-4 hover:text-gold-accessible"
+                >
+                  {siteContent.home.officeLinkLabel}
                 </Link>
                 <Link
                   href={localizedPath(locale, 'declaration')}

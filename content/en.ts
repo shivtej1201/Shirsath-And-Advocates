@@ -779,7 +779,7 @@ export const en: SiteContent = {
       home: {
         title: 'Shirsath & Associates | Serving Legal Needs Across Maharashtra',
         description:
-          'Legal practice in Maharashtra covering Civil & Criminal Law across Taluka Courts, District Courts, and the High Court at Aurangabad (Chhatrapati Sambhajinagar).',
+          'Informational directory of Shirsath & Associates covering Taluka & District Courts in Dhule, Nandurbar, Nashik & Pune, plus Bombay High Court at Aurangabad.',
       },
       about: {
         title: 'About Shirsath & Associates | Maharashtra Advocates & Courts',

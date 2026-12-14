@@ -1,3 +1,8 @@
+export interface DistrictFaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface DistrictLocalizedCopy {
   slug: 'dhule' | 'nashik' | 'pune' | 'nandurbar';
   name: string;
@@ -8,6 +13,7 @@ export interface DistrictLocalizedCopy {
   judicialContextHeading: string;
   judicialContext: string;
   talukaNames: Record<string, string>;
+  faqs?: DistrictFaqItem[];
   seoTitle: string;
   seoDescription: string;
 }
@@ -100,6 +106,18 @@ export const areasServedEn: AreasServedContent = {
         shirpur: 'Shirpur',
         shindkheda: 'Shindkheda',
       },
+      faqs: [
+        {
+          question: 'Which courts and talukas in Dhule District are covered, and which advocate oversees them?',
+          answer:
+            'Principal Advocate Adv. Chandan D. Shirsath oversees civil, criminal, family, property, legal drafting, and banking matters across Dhule, Sakri, Shirpur, and Shindkheda Taluka Courts, the District & Sessions Court at Dhule, and related Bombay High Court matters at the Aurangabad Bench.',
+        },
+        {
+          question: 'Where is the firm office for Dhule District enquiries located?',
+          answer:
+            'Shirsath & Associates operates from a single physical office at Pimpalner, Tal. Sakri, Dist. Dhule 424306 (08:00 AM – 7:00 PM, all days). Appearance across Dhule District courts does not claim a separate branch at other towns.',
+        },
+      ],
       seoTitle: 'Dhule District Coverage | Shirsath & Associates',
       seoDescription:
         'Verified advocate representation and approved practice-area overview for Shirsath & Associates in Dhule District, Maharashtra.',
@@ -132,6 +150,18 @@ export const areasServedEn: AreasServedContent = {
         igatpuri: 'Igatpuri',
         trimbakeshwar: 'Trimbakeshwar',
       },
+      faqs: [
+        {
+          question: 'Which talukas and courts in Nashik District are covered by Adv. Himanshu Sonawane?',
+          answer:
+            'Adv. Himanshu Sonawane handles civil, criminal, family, property, legal drafting, and banking matters across all 15 covered talukas — Nashik, Malegaon, Sinnar, Niphad, Yeola, Nandgaon, Chandwad, Deola, Satana, Kalwan, Dindori, Peth, Surgana, Igatpuri, and Trimbakeshwar — progressing through Taluka Courts and the District & Sessions Court at Nashik.',
+        },
+        {
+          question: 'Does Shirsath & Associates maintain a local branch office in Nashik District?',
+          answer:
+            'No separate branch office is maintained in Nashik. The sole physical office is located at Pimpalner, Tal. Sakri, Dist. Dhule 424306, while court representation in Nashik District is coordinated through Adv. Himanshu Sonawane.',
+        },
+      ],
       seoTitle: 'Nashik District Coverage | Shirsath & Associates',
       seoDescription:
         'Nashik District legal coverage by Adv. Himanshu Sonawane of Shirsath & Associates across Nashik City and taluka courts in Maharashtra.',
@@ -163,6 +193,18 @@ export const areasServedEn: AreasServedContent = {
         junnar: 'Junnar',
         ambegaon: 'Ambegaon',
       },
+      faqs: [
+        {
+          question: 'Which talukas and courts in Pune District are covered by Adv. Yugandhara Gadage?',
+          answer:
+            'Adv. Yugandhara Gadage covers civil, criminal, family, property, legal drafting, and banking proceedings across Pune City and 13 covered Pune District talukas — Haveli, Maval, Mulshi, Shirur, Baramati, Daund, Indapur, Bhor, Velhe, Purandar, Khed, Junnar, and Ambegaon — across Taluka Courts and the Pune District & Family Courts.',
+        },
+        {
+          question: 'Is there a standalone physical office of Shirsath & Associates in Pune?',
+          answer:
+            'No standalone branch office is claimed in Pune. Shirsath & Associates maintains one physical office at Pimpalner, Tal. Sakri, Dist. Dhule 424306, and Pune District court representation is assigned exclusively to Adv. Yugandhara Gadage.',
+        },
+      ],
       seoTitle: 'Pune District Coverage | Shirsath & Associates',
       seoDescription:
         'Pune District legal coverage by Adv. Yugandhara Gadage of Shirsath & Associates across Pune City and Pune taluka courts.',
@@ -186,6 +228,18 @@ export const areasServedEn: AreasServedContent = {
         akkalkuwa: 'Akkalkuwa',
         akrani: 'Akrani',
       },
+      faqs: [
+        {
+          question: 'Which talukas and courts in Nandurbar District are overseen by Adv. Chandan D. Shirsath?',
+          answer:
+            'Principal Advocate Adv. Chandan D. Shirsath oversees civil, criminal, family, property, legal drafting, and banking matters across all 6 approved talukas — Nandurbar, Shahada, Taloda, Navapur, Akkalkuwa, and Akrani — across Taluka Courts, the District Court at Nandurbar, and related Bombay High Court matters at the Aurangabad Bench.',
+        },
+        {
+          question: 'Does Shirsath & Associates have a separate office in Nandurbar or Shahada?',
+          answer:
+            'No separate branch office exists in Nandurbar or Shahada. Written enquiries and office appointments operate from the single physical office at Pimpalner, Tal. Sakri, Dist. Dhule 424306 (08:00 AM – 7:00 PM, all days).',
+        },
+      ],
       seoTitle: 'Nandurbar District Coverage | Shirsath & Associates',
       seoDescription:
         'Nandurbar District and Khandesh legal coverage by Adv. Chandan D. Shirsath of Shirsath & Associates across Nandurbar courts.',

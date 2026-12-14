@@ -309,7 +309,9 @@ async function main() {
       );
     }
 
-    const configuredOrigin = sitemapEntries[0] ? new URL(sitemapEntries[0].loc).origin : 'https://shirsathassociates.in';
+    const configuredOrigin = sitemapEntries[0]
+      ? new URL(sitemapEntries[0].loc).origin
+      : process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://shirsath-and-advocates.vercel.app';
     const seenLocs = new Set();
     const sitemapMap = new Map();
 

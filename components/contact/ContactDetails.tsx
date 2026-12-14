@@ -9,7 +9,7 @@ import {
   Phone,
   ShieldCheck,
 } from 'lucide-react';
-import { getContactChannels } from '@/lib/contact-directory';
+import { formatEnquiryAvailabilityDisplay, getContactChannels } from '@/lib/contact-directory';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
 import { buildContextualWhatsAppHref } from '@/lib/whatsapp';
@@ -136,7 +136,7 @@ export function ContactDetails({ content }: ContactDetailsProps) {
                 <span>{office.availabilityLabel}</span>
               </dt>
               <dd className="mt-1 pl-7 font-sans text-sm leading-relaxed text-charcoal">
-                {office.availabilityValue}
+                {formatEnquiryAvailabilityDisplay(locale, office.availabilityValue)}
               </dd>
             </div>
           ) : null}

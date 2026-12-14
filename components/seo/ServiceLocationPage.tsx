@@ -11,6 +11,7 @@ import {
   getTopicLocationEntriesForLocation,
 } from '@/lib/legal-topics';
 import { getServiceLocationEntriesForLocation } from '@/lib/service-location-matrix';
+import { SITE_ENTITY } from '@/lib/site-entity';
 import type { SiteContent } from '@/lib/types';
 import { localizedPath } from '@/lib/utils';
 import { AdvocateCoverageCard } from '@/components/advocate/AdvocateCoverageCard';
@@ -508,6 +509,11 @@ export function ServiceLocationPage({
               </h2>
               <p className="mt-2 font-sans text-xs leading-relaxed text-muted">
                 {siteContent.footer.disclaimerNote}
+              </p>
+              <p className="mt-2 font-sans text-[11px] font-medium text-charcoal/80">
+                {isMr
+                  ? SITE_ENTITY.editorialGovernance.reviewLabelMr
+                  : SITE_ENTITY.editorialGovernance.reviewLabelEn}
               </p>
               <div className="mt-3">
                 <Link

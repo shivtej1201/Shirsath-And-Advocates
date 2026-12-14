@@ -97,6 +97,20 @@ function sanitizeApprovedEmail(raw?: string | null): string | null {
 }
 
 /**
+ * Qualifies enquiry intake hours so 24/7 intake is never read as 24/7 physical
+ * office or outstation advocate presence.
+ */
+export function formatEnquiryAvailabilityDisplay(locale: Locale, rawValue?: string): string {
+  const baseValue =
+    rawValue?.trim() || (locale === 'mr' ? SITE_CONFIG.availabilityMr : SITE_CONFIG.availability);
+  const qualifier =
+    locale === 'mr'
+      ? 'फक्त चौकशी समन्वय — प्रत्यक्ष भेट पिंपळनेर कार्यालयात पूर्वनियोजित वेळेनुसार'
+      : 'Enquiry intake only — personal consultations by appointment via Pimpalner office';
+  return `${baseValue} (${qualifier})`;
+}
+
+/**
  * Resolves approved office communication channels.
  * Only exposes `tel:`, `mailto:`, and WhatsApp links when owner-approved values exist.
  * Never derives a WhatsApp number from a general office voice line.

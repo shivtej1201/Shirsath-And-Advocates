@@ -5,7 +5,9 @@ import { execSync, spawn } from 'node:child_process';
 
 const ROOT = process.cwd();
 const DEFAULT_PORT = Number(process.env.GEO_INVENTORY_PORT || 3129);
-const PRODUCTION_ORIGIN = 'https://shirsathassociates.in';
+const PRODUCTION_ORIGIN = (
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://shirsath-and-advocates.vercel.app'
+).replace(/\/+$/, '');
 const BENCHMARK_PATH = path.join(ROOT, 'data', 'geo-query-benchmark.json');
 const CSV_OUTPUT_PATH = path.join(ROOT, 'docs', 'SEO_URL_INVENTORY.csv');
 const MASTER_INVENTORY_CSV_PATH = path.join(ROOT, 'SEO_PAGE_INVENTORY.csv');

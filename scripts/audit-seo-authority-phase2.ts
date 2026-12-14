@@ -12,7 +12,9 @@ import { buildLegalSourceCoverageMatrix } from '@/lib/seo/legal-source-registry'
 import { SITE_ENTITY } from '@/lib/site-entity';
 
 const ROOT = process.cwd();
-const PRODUCTION_ORIGIN = 'https://shirsathassociates.in';
+const PRODUCTION_ORIGIN = (
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://shirsath-and-advocates.vercel.app'
+).replace(/\/+$/, '');
 const PORT_PREFERENCE = Number(process.env.PHASE2_AUDIT_PORT || 3138);
 
 interface PageCrawlRecord {

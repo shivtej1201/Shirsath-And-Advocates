@@ -1,9 +1,8 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import sitemap from '@/app/sitemap';
 import { getContent, getPracticeArea, getRelatedPracticeAreas } from '@/content';
 import {
+  CURRENT_DEPLOYED_PRODUCTION_ORIGIN,
   DISTRICT_MATRIX_PRACTICE_SLUGS,
   LOCALES,
   PRACTICE_SLUGS,
@@ -12,12 +11,14 @@ import {
 } from '@/lib/constants';
 import { getSourcesForPractice } from '@/lib/content-sources';
 import { validatePageEntityConsistency } from '@/lib/entities/entity-consistency';
+import { buildFaqPageEntity } from '@/lib/entities/entity-jsonld';
 import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
   buildPracticeAreaServiceJsonLd,
   buildWebPageJsonLd,
 } from '@/lib/seo';
+import { buildLlmsFullTxt, buildLlmsTxt } from '@/lib/seo/llms-manifests';
 import { DEFAULT_SEO_LINT_RULES, lintSiteSnapshots, type PageSeoSnapshot } from '@/lib/seo-content-linter';
 import { getServiceLocationEntriesForService } from '@/lib/service-location-matrix';
 import { SITE_ENTITY } from '@/lib/site-entity';
@@ -173,6 +174,11 @@ describe('8 Approved Practice Areas Integration, SEO, GEO, Schema & Compliance',
           );
         }
 
+        const faqNode = buildFaqPageEntity([
+          { question: area.geoQuestion, answer: area.geoAnswer },
+        ]);
+        expect(faqNode?.['@type']).toBe('FAQPage');
+
         const graph = [
           buildWebPageJsonLd({
             locale,
@@ -185,6 +191,7 @@ describe('8 Approved Practice Areas Integration, SEO, GEO, Schema & Compliance',
             citations: sources.map((s) => s.url),
           }),
           serviceNode,
+          ...(faqNode ? [faqNode] : []),
           buildBreadcrumbJsonLd([
             { name: content.breadcrumbs.home, path: localizedPath(locale) },
             { name: content.breadcrumbs.practice, path: localizedPath(locale, 'practice') },
@@ -252,11 +259,13 @@ describe('8 Approved Practice Areas Integration, SEO, GEO, Schema & Compliance',
       expect(sitemapPaths).not.toContain(bad);
     }
 
+    const baseLlms = buildLlmsTxt(CURRENT_DEPLOYED_PRODUCTION_ORIGIN);
+    const fullLlms = buildLlmsFullTxt(baseLlms, CURRENT_DEPLOYED_PRODUCTION_ORIGIN);
     const corpus = [
       JSON.stringify(getContent('en').practice),
       JSON.stringify(getContent('mr').practice),
-      fs.readFileSync(path.join(process.cwd(), 'public/llms.txt'), 'utf8'),
-      fs.readFileSync(path.join(process.cwd(), 'public/llms-full.txt'), 'utf8'),
+      baseLlms,
+      fullLlms,
     ].join('\n');
 
     for (const pattern of FORBIDDEN_PROMO_AND_UNSUPPORTED) {

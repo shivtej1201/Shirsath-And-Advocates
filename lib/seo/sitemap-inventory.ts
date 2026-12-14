@@ -899,8 +899,8 @@ export function buildCompleteUrlReconciliationInventory(params?: {
   const protocolMeta: Record<string, { src: string; type: string }> = {
     '/sitemap.xml': { src: 'app/sitemap.ts', type: 'XML Sitemap Endpoint' },
     '/robots.txt': { src: 'app/robots.ts', type: 'Robots Directive Endpoint' },
-    '/llms.txt': { src: 'public/llms.txt', type: 'AI Discovery Manifest' },
-    '/llms-full.txt': { src: 'public/llms-full.txt', type: 'Extended AI Discovery Manifest' },
+    '/llms.txt': { src: 'app/llms.txt/route.ts', type: 'AI Discovery Manifest' },
+    '/llms-full.txt': { src: 'app/llms-full.txt/route.ts', type: 'Extended AI Discovery Manifest' },
   };
   for (const sysPath of appRecon.structure.protocolAssets) {
     const meta = protocolMeta[sysPath] ?? { src: sysPath, type: 'Protocol Asset' };
@@ -1000,8 +1000,8 @@ export function buildCompleteUrlReconciliationInventory(params?: {
     duplicateUrls.push({
       urlOrKey: `${conflict.file} (${conflict.offendingHosts.join(', ')})`,
       duplicateType: 'DOCUMENTED_ORIGIN_CONFLICT',
-      source: 'public/llms*.txt vs canonical https://shirsathassociates.in',
-      resolution: 'Regenerate public/llms.txt & public/llms-full.txt using NEXT_PUBLIC_SITE_URL=https://shirsathassociates.in',
+      source: `public/llms*.txt vs canonical ${baseUrl}`,
+      resolution: `Serve /llms.txt & /llms-full.txt dynamically via app/llms*.txt/route.ts for ${baseUrl}`,
     });
   }
 
@@ -1035,7 +1035,7 @@ export function buildCompleteUrlReconciliationInventory(params?: {
               `Origin registry discrepancy detected in ${llmsConflicts.map((c) => c.file).join(', ')} (${llmsConflicts.flatMap((c) => c.offendingHosts).join(', ')}).`,
             ]
           : [
-              'AI discovery manifests (public/llms.txt & public/llms-full.txt) align with https://shirsathassociates.in (0 legacy .vercel.app or localhost URLs).',
+              `AI discovery endpoints (/llms.txt & /llms-full.txt) align dynamically with ${baseUrl} (0 stale host conflicts).`,
             ]),
         'Workbook Dondaicha Taluka label conflicts with verified Shindkheda Taluka (flagged cleanly; excluded from sitemap).',
         '32 Practice × District friendly slugs (/criminal-lawyers-in-<district>) coexist intentionally alongside 468 /practice/<service>/<location> matrix pages without duplicate content (<65% full similarity verified).',

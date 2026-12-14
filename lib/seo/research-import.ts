@@ -1192,6 +1192,9 @@ function resolveSpecificCanonicalTargetUrl(
   if (kw.includes('जवळचा') || kw.includes('jawal')) return '/areas';
   if (kw.includes('free legal aid')) return '/legal-resources/legal-opinion-and-case-assessment';
   if (kw.includes('anticipatory bail')) return '/legal-resources/anticipatory-bail';
+  if (kw.includes('bail') || kw.includes('जामीन') || /\bjamin\s+vakil\b/.test(kw)) {
+    return '/legal-resources/bail';
+  }
   if (kw.includes('quash fir') || kw.includes('writ')) return '/legal-resources/writ-petitions';
   if (kw.includes('charge sheet') || kw.includes('302')) return '/legal-resources/discharge-and-trial-process';
   if (kw.includes('fir') || kw.includes('police') || kw.includes('arrest') || kw.includes('एफआयआर')) {
@@ -1218,7 +1221,12 @@ function resolveSpecificCanonicalTargetUrl(
   if (kw.includes('affidavit')) return '/legal-resources/affidavits';
   if (kw.includes('agreement') || kw.includes('power of attorney')) return '/legal-resources/agreements';
   if (kw.includes('cheque') || kw.includes('धनादेश')) return '/legal-resources/banking-disputes';
-  if (kw.includes('zameen') || kw.includes('जमीन') || kw.includes('property')) {
+  if (
+    kw.includes('zameen') ||
+    kw.includes('जमीन') ||
+    kw.includes('jamin vad') ||
+    (kw.includes('property') && cluster.decision !== 'HOLD FOR LEGAL REVIEW')
+  ) {
     return '/legal-resources/property-disputes';
   }
   if (kw.includes('high court')) return '/practice/high-court-matters';
@@ -1339,15 +1347,30 @@ export function mapImportedKeywordsToExisting742Pages(): KeywordToExistingUrlMap
       }
     }
 
-    // Refine district hint if keyword specifies Pune/Nashik/Malegaon/Dhule/Nandurbar
     const lower = row.normalizedKeyword;
+    const catLower = row.rawCategory.toLowerCase();
     let geographicRelevance = 'pan_maharashtra_4_districts';
     if (lower.includes('pune')) geographicRelevance = 'pune';
     else if (lower.includes('nashik')) geographicRelevance = 'nashik';
-    else if (lower.includes('malegaon')) geographicRelevance = 'nashik (malegaon)';
-    else if (lower.includes('baglan') || lower.includes('satana')) geographicRelevance = 'nashik (baglan)';
-    else if (lower.includes('nandurbar')) geographicRelevance = 'nandurbar';
+    else if (lower.includes('malegaon') || catLower.includes('malegaon')) {
+      geographicRelevance = 'nashik (malegaon)';
+    } else if (
+      lower.includes('baglan') ||
+      lower.includes('satana') ||
+      catLower.includes('satana') ||
+      catLower.includes('baglan')
+    ) {
+      geographicRelevance = 'nashik (baglan)';
+    } else if (lower.includes('nandurbar')) geographicRelevance = 'nandurbar';
     else if (lower.includes('dhule')) geographicRelevance = 'dhule';
+
+    if (
+      cluster.decision === 'HOLD FOR LEGAL REVIEW' &&
+      geographicRelevance === 'nashik (baglan)' &&
+      targetUrl === '/areas-served/dhule'
+    ) {
+      targetUrl = isMr ? '/mr/areas-served/nashik/baglan' : '/areas-served/nashik/baglan';
+    }
 
     let currentPageCoverage: KeywordToExistingUrlMapRow['currentPageCoverage'];
     if (cluster.decision === 'REJECT') {

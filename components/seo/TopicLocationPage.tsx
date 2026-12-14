@@ -3,6 +3,7 @@ import { ArrowRight, Mail, Phone } from 'lucide-react';
 import { getVerifiedAdvocatesForCoverage } from '@/lib/advocate-directory';
 import { getContactChannels } from '@/lib/contact-directory';
 import { getOfficeSnapshot } from '@/lib/office';
+import { SITE_ENTITY } from '@/lib/site-entity';
 import {
   getLegalResourcesUi,
   type TopicLocationEntry,
@@ -92,8 +93,14 @@ export function TopicLocationPage({
               </p>
               <p className="mt-2 font-sans text-xs leading-relaxed text-charcoal/85">
                 {isMr
-                  ? `संपर्क व व्हॉट्सअ‍ॅप: ${officeSnapshot.phoneDisplay} · ईमेल: ${officeSnapshot.email} · उपलब्धता: ${officeSnapshot.availability} · कार्यालय वेळ: ${officeSnapshot.officeHours} · अधिकृत कार्यालय तपशील कार्यालय पृष्ठावर पहा.`
-                  : `Mobile & WhatsApp: ${officeSnapshot.phoneDisplay} · Email: ${officeSnapshot.email} · Availability: ${officeSnapshot.availability} · Office Hours: ${officeSnapshot.officeHours} · Central office particulars on the Office page.`}
+                  ? `संपर्क व व्हॉट्सअ‍ॅप: ${officeSnapshot.phoneDisplay} · ईमेल: ${officeSnapshot.email} · उपलब्धता: ${officeSnapshot.availability} · कार्यालय वेळ: ${officeSnapshot.officeHours} · `
+                  : `Mobile & WhatsApp: ${officeSnapshot.phoneDisplay} · Email: ${officeSnapshot.email} · Availability: ${officeSnapshot.availability} · Office Hours: ${officeSnapshot.officeHours} · `}
+                <Link
+                  href={localizedPath(locale, 'office')}
+                  className="font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                >
+                  {isMr ? 'मुख्य कार्यालय तपशील (पिंपळनेर) पहा' : 'View Pimpalner Central Office Particulars'}
+                </Link>
               </p>
             </NoticeCallout>
 
@@ -320,6 +327,11 @@ export function TopicLocationPage({
               </p>
               <p className="mt-1 font-sans text-xs leading-relaxed text-charcoal/85">
                 {ui.statutoryReviewStatus}
+              </p>
+              <p className="mt-2 font-sans text-[11px] font-medium text-muted">
+                {isMr
+                  ? SITE_ENTITY.editorialGovernance.reviewLabelMr
+                  : SITE_ENTITY.editorialGovernance.reviewLabelEn}
               </p>
               <p className="mt-3 border-t border-charcoal/12 pt-3 font-sans text-xs leading-relaxed text-charcoal/85">
                 {ui.disclaimerNote}

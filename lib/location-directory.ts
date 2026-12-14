@@ -1,5 +1,5 @@
 import matrix from '@/content/approval-matrix.json';
-import { areasServedEn, type AreasServedContent, type DistrictLocalizedCopy } from '@/content/locations/en';
+import { areasServedEn, type AreasServedContent, type DistrictFaqItem, type DistrictLocalizedCopy } from '@/content/locations/en';
 import { areasServedMr } from '@/content/locations/mr';
 import {
   ALL_LOCATION_SEEDS,
@@ -50,6 +50,7 @@ export interface ResolvedDistrict {
     name: string;
     isActive: boolean;
   }[];
+  faqs: DistrictFaqItem[];
   seoTitle: string;
   seoDescription: string;
 }
@@ -139,6 +140,7 @@ export function getDistrictBySlug(locale: Locale, slug: string): ResolvedDistric
       name: localized.talukaNames[talukaSlug] ?? talukaSlug,
       isActive: record.activeTalukas.includes(talukaSlug),
     })),
+    faqs: localized.faqs ?? [],
     seoTitle: localized.seoTitle,
     seoDescription: localized.seoDescription,
   };

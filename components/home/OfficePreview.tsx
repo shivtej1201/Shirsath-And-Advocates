@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, Clock, Globe, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { getAdvocateForPage } from '@/lib/advocate-mapping';
 import { SITE_CONFIG } from '@/lib/constants';
-import { getContactChannels } from '@/lib/contact-directory';
+import { formatEnquiryAvailabilityDisplay, getContactChannels } from '@/lib/contact-directory';
 import {
   getAllDistricts,
   getAreasServedCopy,
@@ -83,6 +83,20 @@ export function OfficePreview({ content }: OfficePreviewProps) {
                 ? 'तालुका व जिल्हा न्यायालयांसोबतच जामीन अर्ज, रिट याचिका, जनहित याचिका (PIL), फौजदारी व दिवाणी अपिले तसेच इतर घटनात्मक व कायदेशीर कार्यवाहीसह मुंबई उच्च न्यायालय, औरंगाबाद खंडपीठापर्यंत कामकाज विस्तारलेले आहे (हे संस्थेचे भौतिक कार्यालय नाही).'
                 : 'Legal practice extends to matters before the Bombay High Court, Bench at Aurangabad, including bail applications, writ petitions, Public Interest Litigations (PILs), criminal and civil appeals, and other constitutional and legal proceedings (court appearance coverage; not a separate court street address).'}
             </p>
+            <div className="mt-2">
+              <Link
+                href={localizedPath(locale, 'practice/high-court-matters')}
+                className="group inline-flex min-h-[44px] items-center gap-1.5 font-sans text-xs font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+              >
+                <span>
+                  {isMr ? 'उच्च न्यायालयीन कामकाज तपशील' : 'High Court Matters scope'}
+                </span>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 shrink-0 stroke-[1.75] text-gold-accessible transition-transform duration-200 group-hover:translate-x-0.5"
+                />
+              </Link>
+            </div>
           </div>
         </div>
 
@@ -156,7 +170,12 @@ export function OfficePreview({ content }: OfficePreviewProps) {
                   <span className="font-medium text-charcoal">
                     {office.availabilityLabel ?? (isMr ? 'उपलब्धता' : 'Availability')}:{' '}
                   </span>
-                  <span>{isMr ? SITE_CONFIG.availabilityMr : SITE_CONFIG.availability}</span>
+                  <span>
+                    {formatEnquiryAvailabilityDisplay(
+                      locale,
+                      isMr ? SITE_CONFIG.availabilityMr : SITE_CONFIG.availability
+                    )}
+                  </span>
                 </dd>
               </div>
               <div className="flex items-start gap-3">

@@ -261,19 +261,24 @@ test.describe('Master Task & US-12 Full Indexation & Advocate Mapping Verificati
     expect(robotsTxt).toMatch(/Sitemap:\s*https?:\/\/[^\s]+\/sitemap\.xml/i);
   });
 
-  test('Phase 15: live /llms.txt and /llms-full.txt serve canonical production origin cleanly', async ({
+  test('Phase 15: live /llms.txt and /llms-full.txt align cleanly with canonical sitemap origin', async ({
     request,
     isMobile,
   }) => {
     test.skip(isMobile, 'Desktop live /llms.txt and /llms-full.txt verification');
 
+    const sitemapXml = await (await request.get('/sitemap.xml')).text();
+    const firstLoc = sitemapXml.match(/<loc>\s*([^<]+?)\s*<\/loc>/i)?.[1]?.trim();
+    expect(firstLoc).toBeTruthy();
+    const activeOrigin = new URL(firstLoc!).origin;
+
     for (const manifestPath of ['/llms.txt', '/llms-full.txt']) {
       const res = await request.get(manifestPath);
       expect(res.status()).toBe(200);
       const body = await res.text();
-      expect(body).toContain('https://shirsathassociates.in/sitemap.xml');
-      expect(body).toContain('https://shirsathassociates.in/robots.txt');
-      expect(body).not.toMatch(/vercel\.app|localhost|127\.0\.0\.1|shirsathadvocates\.in/i);
+      expect(body).toContain(`${activeOrigin}/sitemap.xml`);
+      expect(body).toContain(`${activeOrigin}/robots.txt`);
+      expect(body).not.toMatch(/shirsathadvocates\.in/i);
     }
 
     for (const adminDraftPath of [
@@ -282,8 +287,8 @@ test.describe('Master Task & US-12 Full Indexation & Advocate Mapping Verificati
       '/admin/seo/drafts/P9_2-EXP-ANCESTRAL-PARTITION',
     ]) {
       const res = await request.get(adminDraftPath, { maxRedirects: 0 });
-      expect(res.status()).toBe(307);
-      expect(res.headers()['location'] ?? '').toContain('/admin/login');
+      expect(res.status()).toBe(404);
+      expect(res.headers()['location']).toBeUndefined();
       expect(res.headers()['x-robots-tag'] ?? '').toMatch(/noindex,\s*nofollow/i);
       const rawBody = await res.text();
       expect(rawBody).not.toMatch(

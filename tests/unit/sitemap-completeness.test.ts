@@ -9,7 +9,13 @@ import { generateStaticParams as generateTopicLocationParams } from '@/app/[loca
 import { generateStaticParams as generatePracticeParams } from '@/app/[locale]/practice/[slug]/page';
 import { generateStaticParams as generateServiceLocationParams } from '@/app/[locale]/practice/[slug]/[location]/page';
 import { generateStaticParams as generatePracticeDistrictParams } from '@/app/[locale]/[seoSlug]/page';
-import { LOCALES, PRACTICE_SLUGS, getSiteUrl, type Locale } from '@/lib/constants';
+import {
+  CURRENT_DEPLOYED_PRODUCTION_ORIGIN,
+  LOCALES,
+  PRACTICE_SLUGS,
+  getSiteUrl,
+  type Locale,
+} from '@/lib/constants';
 import {
   getAllLegalTopics,
   getAllTopicLocationEntries,
@@ -215,14 +221,20 @@ describe('Phase 13 Dynamic Sitemap Completeness, App Router Parity & Regression 
     expect(recon.eligibleUrls.every((r) => r.internalLinkDiscoverable)).toBe(true);
     expect(recon.localeCoverage.every((lc) => lc.pairedCorrectly)).toBe(true);
 
+    const expectedOrigin = new URL(baseUrl).origin;
     const sitemapUrlSet = new Set(run1.map((e) => e.url));
     for (const entry of run1) {
       const parsed = new URL(entry.url);
+      expect(parsed.origin).toBe(expectedOrigin);
       if (parsed.pathname !== '/') {
         expect(parsed.pathname.endsWith('/')).toBe(false);
       }
       expect(parsed.pathname.startsWith('/en')).toBe(false);
-      expect(entry.url).not.toContain('vercel.app');
+      expect(
+        parsed.origin === CURRENT_DEPLOYED_PRODUCTION_ORIGIN ||
+          !parsed.hostname.endsWith('.vercel.app'),
+      ).toBe(true);
+      expect(entry.url).not.toContain('shirsathadvocates.in');
 
       const langs = entry.alternates?.languages as Record<string, string>;
       expect(langs['en-IN']).toBeTruthy();

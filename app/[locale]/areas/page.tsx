@@ -148,6 +148,20 @@ export default async function AreasPage({
                   <p className="mt-1.5 font-sans text-xs leading-relaxed text-charcoal/85">
                     {copy.highCourtDetail}
                   </p>
+                  <div className="mt-2">
+                    <Link
+                      href={localizedPath(locale, 'practice/high-court-matters')}
+                      className="group inline-flex min-h-[44px] items-center gap-1.5 font-sans text-xs font-medium text-charcoal underline decoration-gold underline-offset-4 hover:text-gold-accessible"
+                    >
+                      <span>
+                        {isMr ? 'उच्च न्यायालयीन कामकाज' : 'High Court Matters'}
+                      </span>
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="h-3.5 w-3.5 shrink-0 text-gold-accessible transition-transform group-hover:translate-x-0.5"
+                      />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -265,7 +279,7 @@ export default async function AreasPage({
               <EntityQuickFacts locale={locale} facts={areasQuickFacts} />
             </div>
             <div className="lg:col-span-7">
-              <AuthoritativeSources locale={locale} sources={areasSources} />
+              <AuthoritativeSources locale={locale} sources={areasSources} includeReviewStamp />
             </div>
           </div>
 

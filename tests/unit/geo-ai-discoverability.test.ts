@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import { GET as getLlmsTxt } from '@/app/llms.txt/route';
+import { GET as getLlmsFullTxt } from '@/app/llms-full.txt/route';
 import robots from '@/app/robots';
 import sitemap from '@/app/sitemap';
 import benchmarkData from '@/data/geo-query-benchmark.json';
@@ -10,7 +12,7 @@ import {
   getPublishedTeamMembers,
 } from '@/lib/advocate-directory';
 import { getAdvocateForDistrict, getAdvocateForPage } from '@/lib/advocate-mapping';
-import { SITE_CONFIG } from '@/lib/constants';
+import { CURRENT_DEPLOYED_PRODUCTION_ORIGIN, SITE_CONFIG } from '@/lib/constants';
 import { AUTHORITATIVE_SOURCES, getSourcesForDistrict, getSourcesForPractice } from '@/lib/content-sources';
 import { validatePageEntityConsistency } from '@/lib/entities/entity-consistency';
 import {
@@ -169,34 +171,44 @@ describe('SEO + GEO + AI-Agent Discoverability Quality Gates', () => {
     }
   });
 
-  it('publishes compact, compliant public/llms.txt and public/llms-full.txt with 100% valid canonical sitemap URLs', () => {
-    process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsathassociates.in';
+  it('publishes compact, compliant /llms.txt and /llms-full.txt routes with 100% valid canonical sitemap URLs for active production host', async () => {
+    process.env.NEXT_PUBLIC_SITE_URL = CURRENT_DEPLOYED_PRODUCTION_ORIGIN;
     process.env.VERCEL_ENV = 'production';
+    delete process.env.NEXT_PUBLIC_ALLOW_INDEXING;
 
     const sitemapEntries = sitemap();
     const sitemapPathSet = new Set(sitemapEntries.map((e) => new URL(e.url).pathname));
     const allowedSpecialPaths = new Set(['/sitemap.xml', '/robots.txt', '/llms.txt', '/llms-full.txt']);
 
-    for (const rel of ['public/llms.txt', 'public/llms-full.txt']) {
-      const fullPath = path.join(ROOT, rel);
-      expect(fs.existsSync(fullPath)).toBe(true);
-      const size = fs.statSync(fullPath).size;
+    const summaryRes = getLlmsTxt();
+    const fullRes = getLlmsFullTxt();
+    expect(summaryRes.status).toBe(200);
+    expect(fullRes.status).toBe(200);
+
+    const summaryBody = await summaryRes.text();
+    const fullBody = await fullRes.text();
+    const escapedOrigin = CURRENT_DEPLOYED_PRODUCTION_ORIGIN.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const urlPattern = new RegExp(`${escapedOrigin}[^\\s)\\]>\`]*`, 'g');
+
+    for (const [label, content] of [
+      ['/llms.txt', summaryBody],
+      ['/llms-full.txt', fullBody],
+    ] as const) {
+      const size = Buffer.byteLength(content, 'utf8');
       expect(size).toBeGreaterThan(500);
       expect(size).toBeLessThanOrEqual(100 * 1024);
 
-      const content = fs.readFileSync(fullPath, 'utf8');
       expect(content).toContain('Shirsath & Associates');
       expect(content).toContain('Pimpalner, Tal. Sakri, Dist. Dhule 424306');
       expect(content).toContain('7887512383');
       expect(content).not.toMatch(/\bchambers?\b|चेंबर|Shirsath\s*(?:&|and)\s*Advocates?/i);
-      expect(content).not.toMatch(/localhost|127\.0\.0\.1|\.vercel\.app/i);
+      expect(content).not.toMatch(/localhost|127\.0\.0\.1|shirsathadvocates\.in|shirsathassociates\.in/i);
 
       for (const p of PROHIBITED_SEO_PATTERNS) {
         expect(content).not.toMatch(p);
       }
 
-      // Extract all canonical on-site URLs listed cleanly without surrounding punctuation/backticks
-      const urlMatches = content.match(/https:\/\/shirsathassociates\.in[^\s)\]>`]*/g) ?? [];
+      const urlMatches = content.match(urlPattern) ?? [];
       expect(urlMatches.length).toBeGreaterThanOrEqual(15);
       for (const urlStr of urlMatches) {
         const parsed = new URL(urlStr);
@@ -206,13 +218,12 @@ describe('SEO + GEO + AI-Agent Discoverability Quality Gates', () => {
         }
         expect(
           sitemapPathSet.has(parsed.pathname) || allowedSpecialPaths.has(parsed.pathname),
-          `${rel} contains unindexed/unknown URL ${urlStr}`
+          `${label} contains unindexed/unknown URL ${urlStr}`
         ).toBe(true);
       }
     }
 
-    const llmsSummary = fs.readFileSync(path.join(ROOT, 'public/llms.txt'), 'utf8');
-    expect(llmsSummary.toLowerCase()).toContain('not a google search ranking signal');
+    expect(summaryBody.toLowerCase()).toContain('not a google search ranking signal');
 
     const proxySource = fs.readFileSync(path.join(ROOT, 'proxy.ts'), 'utf8');
     expect(proxySource).toMatch(/llms\\\\\.txt/);

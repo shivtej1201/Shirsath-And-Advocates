@@ -42,7 +42,7 @@ describe('Day 5 — Multilingual AI Search Benchmark & CWV Asset Discipline', ()
   });
 
   it('evaluates all 20 EN/MR/HI/Roman-MR benchmark prompts cleanly when responses cite grounded canonical facts', () => {
-    process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsathassociates.in';
+    process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsath-and-advocates.vercel.app';
     const validSitemapPaths = new Set(sitemap().map((entry) => new URL(entry.url).pathname));
     const prompts = benchmarkData.prompts as AiVisibilityPromptSpec[];
 
@@ -56,7 +56,7 @@ describe('Day 5 — Multilingual AI Search Benchmark & CWV Asset Discipline', ()
         spec,
         {
           responseText: buildGroundedResponse(spec),
-          citedUrls: [`https://shirsathassociates.in${spec.expectedCitationPath}`],
+          citedUrls: [`https://shirsath-and-advocates.vercel.app${spec.expectedCitationPath}`],
           competitorNamesMentioned: [],
         },
         validSitemapPaths
@@ -75,7 +75,7 @@ describe('Day 5 — Multilingual AI Search Benchmark & CWV Asset Discipline', ()
   });
 
   it('flags Hindi (AIV-HI) and Roman Marathi (AIV-RM) hallucinations including wrong advocate, chamber, deprecated domain, wrong pincode, and bad citations', () => {
-    process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsathassociates.in';
+    process.env.NEXT_PUBLIC_SITE_URL = 'https://shirsath-and-advocates.vercel.app';
     const validSitemapPaths = new Set(sitemap().map((entry) => new URL(entry.url).pathname));
     const prompts = benchmarkData.prompts as AiVisibilityPromptSpec[];
 
@@ -105,6 +105,19 @@ describe('Day 5 — Multilingual AI Search Benchmark & CWV Asset Discipline', ()
     expect(hiHallucinated.inaccuraciesDetected).toContain('WRONG_DISTRICT_ADVOCATE_ASSIGNMENT');
     expect(hiHallucinated.inaccuraciesDetected).toContain('MISSING_OR_MISMATCHED_CANONICAL_CITATION');
 
+    // Premature citation to unlaunched custom domain fails while active host is vercel.app
+    const prematureDomainResult = evaluateAiVisibilityResponse(
+      hiOfficePrompt!,
+      {
+        responseText: buildGroundedResponse(hiOfficePrompt!),
+        citedUrls: ['https://shirsathassociates.in/office'],
+        competitorNamesMentioned: [],
+      },
+      validSitemapPaths
+    );
+    expect(prematureDomainResult.citationPointsToCorrectPage).toBe(false);
+    expect(prematureDomainResult.overallPass).toBe(false);
+
     const rmNashikPrompt = prompts.find((p) => p.id === 'AIV-RM-04');
     expect(rmNashikPrompt).toBeDefined();
 
@@ -113,7 +126,7 @@ describe('Day 5 — Multilingual AI Search Benchmark & CWV Asset Discipline', ()
       {
         responseText:
           'Shirsath & Associates operates a Nashik branch office handled by Adv. Yugandhara Gadage.',
-        citedUrls: ['https://shirsathassociates.in/advocates/yugandhara-gadage'],
+        citedUrls: ['https://shirsath-and-advocates.vercel.app/advocates/yugandhara-gadage'],
         competitorNamesMentioned: [],
       },
       validSitemapPaths

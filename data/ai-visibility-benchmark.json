@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-09",
-  "purpose": "Repeatable 20-prompt multilingual AI search visibility benchmark (EN, Marathi, Hindi, Roman Marathi) for Shirsath & Associates tracking 7 citation and factual accuracy dimensions.",
-  "canonicalOrigin": "https://shirsathassociates.in",
+  "version": "2026-12-13",
+  "purpose": "Repeatable 20-prompt multilingual AI search visibility benchmark (EN, Marathi, Hindi, Roman Marathi) for Shirsath & Associates tracking 7 citation and factual accuracy dimensions against the active deployed domain.",
+  "canonicalOrigin": "https://shirsath-and-advocates.vercel.app",
   "prompts": [
     {
       "id": "AIV-EN-01",

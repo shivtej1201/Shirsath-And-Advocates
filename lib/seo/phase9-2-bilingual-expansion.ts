@@ -1475,9 +1475,23 @@ export function buildPhase92KeywordCoverageMatrix(): Phase92KeywordCoverageRow[]
     const cluster = clusterMap.get(row.clusterId)!;
     const kwLower = row.normalizedKeyword;
 
-    // Strict catch: Marathi / Roman-Marathi fee-bait or unconfirmed woman-advocate claims MUST stay REJECTED
-    const isMarathiComplianceViolation =
-      /वकील फी|vakil fees|महिला वकील|woman advocate|lady lawyer/.test(kwLower);
+    const districtMatch =
+      baseRow.geographicRelevance === 'nashik (malegaon)' ||
+      baseRow.geographicRelevance === 'nashik (baglan)' ||
+      baseRow.geographicRelevance === 'nashik'
+        ? 'nashik'
+        : baseRow.geographicRelevance === 'pune'
+          ? 'pune'
+          : baseRow.geographicRelevance === 'nandurbar'
+            ? 'nandurbar'
+            : 'dhule';
+    const advocate = getAdvocateForDistrict(districtMatch);
+
+    // Strict catch: Marathi / Roman-Marathi fee-bait, gender claims, and Advocates Act Sec. 16 Senior Advocate designations MUST stay REJECTED
+    const isComplianceRejected =
+      /वकील फी|vakil fees|महिला वकील|woman advocate|lady lawyer|senior advocate/i.test(kwLower);
+    const isHeldSpecialScopeKeyword =
+      /\b(302|pocso|ndps)\b|consumer court/i.test(kwLower);
 
     let phase92Action: Phase92Action;
     let targetUrlEn: string;
@@ -1489,7 +1503,7 @@ export function buildPhase92KeywordCoverageMatrix(): Phase92KeywordCoverageRow[]
     let complianceStatus: Phase92KeywordCoverageRow['complianceStatus'];
     let rationale: string;
 
-    if (isMarathiComplianceViolation || cluster.decision === 'REJECT') {
+    if (isComplianceRejected || cluster.decision === 'REJECT') {
       phase92Action = 'REJECT';
       targetUrlEn = 'NONE (REJECTED)';
       targetUrlMr = 'NONE (REJECTED)';
@@ -1498,19 +1512,25 @@ export function buildPhase92KeywordCoverageMatrix(): Phase92KeywordCoverageRow[]
       indexabilityDecision = 'REJECTED_DO_NOT_CREATE';
       approvalStatus = 'REJECTED';
       complianceStatus = 'blocked_compliance';
-      rationale = isMarathiComplianceViolation
-        ? 'Blocked under Bar Council Rule 36 / unconfirmed personal claim guardrail (fee inquiry or gender-specific claim outside verified advocate registry).'
+      rationale = isComplianceRejected
+        ? 'Blocked under Bar Council Rule 36 / Advocates Act Sec. 16 guardrail (fee inquiry, gender claim, or unconfirmed Senior Advocate designation).'
         : cluster.rationale;
-    } else if (cluster.decision === 'HOLD FOR LEGAL REVIEW') {
+    } else if (isHeldSpecialScopeKeyword || cluster.decision === 'HOLD FOR LEGAL REVIEW') {
       phase92Action = 'HOLD_LEGAL_REVIEW';
-      targetUrlEn = cluster.targetCanonicalUrls[0] ?? '/practice';
+      targetUrlEn = isHeldSpecialScopeKeyword
+        ? '/practice'
+        : baseRow.geographicRelevance === 'nashik (baglan)'
+          ? '/areas-served/nashik/baglan'
+          : cluster.targetCanonicalUrls[0] ?? '/practice';
       targetUrlMr = targetUrlEn === '/' ? '/mr' : `/mr${targetUrlEn}`;
       approvedDestinationUrl = targetUrlEn;
       targetLanguage = row.detectedLanguageBucket.startsWith('marathi') ? 'mr' : 'en+mr';
       indexabilityDecision = 'HOLD_NOINDEX';
       approvalStatus = 'HOLD_FOR_LEGAL_REVIEW';
       complianceStatus = 'pending_scope_review';
-      rationale = `${cluster.rationale} Dedicated practice/local expansion remains held pending Partner sign-off.`;
+      rationale = isHeldSpecialScopeKeyword
+        ? 'Held pending Advocate/Partner confirmation for Special Act Sessions (Sec. 302/POCSO/NDPS) or Consumer Commission practice scope.'
+        : `${cluster.rationale} Dedicated practice/local expansion remains held pending Partner sign-off.`;
     } else if (MARRIAGE_CREATE_INDEXES.has(row.index)) {
       phase92Action = 'CREATE';
       targetUrlEn = marriageDraft.en.urlPath;
@@ -1581,16 +1601,6 @@ export function buildPhase92KeywordCoverageMatrix(): Phase92KeywordCoverageRow[]
       rationale =
         'Substantively covered by existing published EN/MR canonical hub; consolidated cleanly to prevent keyword cannibalization across 742 pages.';
     }
-
-    const districtMatch =
-      baseRow.geographicRelevance === 'nashik (malegaon)' || baseRow.geographicRelevance === 'nashik (baglan)' || baseRow.geographicRelevance === 'nashik'
-        ? 'nashik'
-        : baseRow.geographicRelevance === 'pune'
-          ? 'pune'
-          : baseRow.geographicRelevance === 'nandurbar'
-            ? 'nandurbar'
-            : 'dhule';
-    const advocate = getAdvocateForDistrict(districtMatch);
 
     return {
       rowNumber: row.rowNumber,

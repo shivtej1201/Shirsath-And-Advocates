@@ -107,7 +107,7 @@ export function evaluateAiVisibilityResponse(
 
   const siteOrigin = getSiteUrl();
   const expectedOrigin = new URL(siteOrigin).origin;
-  const allowedOrigins = new Set([expectedOrigin, 'https://shirsathassociates.in']);
+  const allowedOrigins = new Set([expectedOrigin]);
   const normalizedCitedPaths = observed.citedUrls.flatMap((raw) => {
     try {
       const parsed = new URL(raw, siteOrigin);

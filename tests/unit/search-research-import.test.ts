@@ -73,7 +73,16 @@ describe('Search Research Import & Controlled Page Expansion (Stages 1-9)', () =
     expect(mapped.find((r) => r.index === 183)?.targetUrl).toBe('/mr/advocates');
     expect(mapped.find((r) => r.index === 192)?.targetUrl).toBe('/mr/legal-resources/divorce');
     expect(mapped.find((r) => r.index === 193)?.targetUrl).toBe('/mr/legal-resources/maintenance');
+    expect(mapped.find((r) => r.index === 194)?.targetUrl).toBe('/mr/legal-resources/bail');
     expect(mapped.find((r) => r.index === 199)?.targetUrl).toBe('/mr/areas');
+    expect(mapped.find((r) => r.index === 202)?.targetUrl).toBe('/mr/legal-resources/property-disputes');
+    expect(mapped.find((r) => r.index === 209)?.targetUrl).toBe('/mr/legal-resources/bail');
+    expect(mapped.find((r) => r.index === 212)?.targetUrl).toBe('/areas-served/dhule');
+    expect(mapped.find((r) => r.index === 214)?.targetUrl).toBe('/areas-served/dhule');
+    expect(mapped.find((r) => r.index === 226)?.targetUrl).toBe('/areas-served/nashik/malegaon');
+    expect(mapped.find((r) => r.index === 226)?.geographicRelevance).toBe('nashik (malegaon)');
+    expect(mapped.find((r) => r.index === 232)?.targetUrl).toBe('/areas-served/nashik/baglan');
+    expect(mapped.find((r) => r.index === 232)?.geographicRelevance).toBe('nashik (baglan)');
   });
 
   it('audits advocate page template.pdf and rejects non-compliant elements and 40% thin rule (Stage 5)', () => {

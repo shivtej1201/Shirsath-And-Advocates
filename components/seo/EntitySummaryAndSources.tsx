@@ -2,6 +2,7 @@ import { ExternalLink } from 'lucide-react';
 import type { Locale } from '@/lib/constants';
 import type { LocalizedSourceCitation } from '@/lib/content-sources';
 import type { EntityQuickFact } from '@/lib/site-entity';
+import { SITE_ENTITY } from '@/lib/site-entity';
 
 interface EntityQuickFactsProps {
   locale: Locale;
@@ -48,6 +49,7 @@ interface AuthoritativeSourcesProps {
   heading?: string;
   intro?: string;
   sources: LocalizedSourceCitation[];
+  includeReviewStamp?: boolean;
 }
 
 /**
@@ -59,6 +61,7 @@ export function AuthoritativeSources({
   heading,
   intro,
   sources,
+  includeReviewStamp = false,
 }: AuthoritativeSourcesProps) {
   if (sources.length === 0) {
     return null;
@@ -101,6 +104,13 @@ export function AuthoritativeSources({
           </li>
         ))}
       </ul>
+      {includeReviewStamp ? (
+        <p className="mt-3 font-sans text-[11px] font-medium text-muted">
+          {isMr
+            ? SITE_ENTITY.editorialGovernance.reviewLabelMr
+            : SITE_ENTITY.editorialGovernance.reviewLabelEn}
+        </p>
+      ) : null}
     </div>
   );
 }

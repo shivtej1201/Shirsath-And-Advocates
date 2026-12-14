@@ -14,7 +14,9 @@ import { getIndexablePracticeLocationEntries } from '@/lib/practice-directory';
 import { getIndexableServiceLocationMatrixEntries } from '@/lib/service-location-matrix';
 
 const ROOT = process.cwd();
-const PRODUCTION_ORIGIN = 'https://shirsathassociates.in';
+const PRODUCTION_ORIGIN = (
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://shirsath-and-advocates.vercel.app'
+).replace(/\/+$/, '');
 const PORT_PREFERENCE = Number(process.env.ALL_PAGE_AUDIT_PORT || 3145);
 
 const GENERIC_ANCHOR_REGEX =
@@ -814,12 +816,14 @@ async function main(): Promise<void> {
       kwCounts.set(kKey, (kwCounts.get(kKey) || 0) + 1);
     }
 
+    const escapedOrigin = PRODUCTION_ORIGIN.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const originPathRegex = new RegExp(`${escapedOrigin}([^\\s)>]*)`, 'g');
     const llmsUrls = new Set<string>(
-      [...(llmsText.matchAll(/https:\/\/shirsathassociates\.in([^\s)>]*)/g) || [])]
+      [...(llmsText.matchAll(originPathRegex) || [])]
         .map((m) => normalizePath(m[1] || '/'))
     );
     const llmsFullUrls = new Set<string>(
-      [...(llmsFullText.matchAll(/https:\/\/shirsathassociates\.in([^\s)>]*)/g) || [])]
+      [...(llmsFullText.matchAll(originPathRegex) || [])]
         .map((m) => normalizePath(m[1] || '/'))
     );
 

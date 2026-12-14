@@ -197,7 +197,7 @@ test.describe('US-08 Accessibility & UX Quality Verification', () => {
     await expect(page.locator('#contact-name')).toBeVisible();
   });
 
-  test('Phase 11 regression: Marathi district touch targets >=44px, mobile hero clears floating CTAs, and /admin/login hides internal keys', async ({
+  test('Phase 11 regression: Marathi district touch targets >=44px, mobile hero clears floating CTAs, and /admin/login returns 404 without keys', async ({
     page,
     isMobile,
   }) => {
@@ -229,9 +229,10 @@ test.describe('US-08 Accessibility & UX Quality Verification', () => {
       ctaBox!.y < callBox!.y + callBox!.height && ctaBox!.y + ctaBox!.height > callBox!.y;
     expect(overlapsHorizontally && overlapsVertically).toBe(false);
 
-    await page.goto('/admin/login');
-    const bodyText = await page.locator('main').innerText();
+    const removedLoginRes = await page.goto('/admin/login');
+    expect(removedLoginRes?.status()).toBe(404);
+    const bodyText = await page.locator('body').innerText();
     expect(bodyText).not.toContain('SUPABASE_SERVICE_ROLE_KEY');
-    expect(bodyText).not.toContain('`owner`');
+    expect(bodyText).not.toContain('SEO Command Center');
   });
 });

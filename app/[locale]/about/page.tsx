@@ -176,7 +176,7 @@ export default async function AboutPage({
               </dl>
             </div>
 
-            <AuthoritativeSources locale={locale} sources={aboutSources} />
+            <AuthoritativeSources locale={locale} sources={aboutSources} includeReviewStamp />
 
             <div className="border-l-2 border-gold bg-ivory-soft p-6">
               <h2 className="font-serif text-xl font-medium text-charcoal">

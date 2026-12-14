@@ -18,6 +18,7 @@ import {
 import { isValidLocale, localizedPath } from '@/lib/utils';
 import { Breadcrumb } from '@/components/common/Breadcrumb';
 import { JsonLd } from '@/components/common/JsonLd';
+import { buildFaqPageEntity } from '@/lib/entities/entity-jsonld';
 import { Section } from '@/components/common/Section';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { AuthoritativeSources } from '@/components/seo/EntitySummaryAndSources';
@@ -87,6 +88,9 @@ export default async function PracticeDetailPage({
     description: area.seoDescription,
   });
   const practiceSources = getSourcesForPractice(area.slug, locale);
+  const faqJsonLd = buildFaqPageEntity([
+    { question: area.geoQuestion, answer: area.geoAnswer },
+  ]);
 
   return (
     <>
@@ -103,6 +107,7 @@ export default async function PracticeDetailPage({
             citations: practiceSources.map((s) => s.url),
           }),
           serviceJsonLd,
+          ...(faqJsonLd ? [faqJsonLd] : []),
           buildBreadcrumbJsonLd([
             { name: breadcrumbs.home, path: homePath },
             { name: breadcrumbs.practice, path: practicePath },
@@ -351,6 +356,32 @@ export default async function PracticeDetailPage({
                     </span>
                     <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-gold-accessible" />
                   </Link>
+                  {area.slug !== 'legal-consultation' ? (
+                    <>
+                      <Link
+                        href={localizedPath(locale, 'legal-resources/legal-opinion-and-case-assessment')}
+                        className="flex min-h-[44px] items-center justify-between border border-charcoal/14 bg-white px-4 py-2.5 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                      >
+                        <span>
+                          {locale === 'mr'
+                            ? 'प्रकरण मूल्यांकन व दस्तऐवज तपासणी मार्गदर्शक'
+                            : 'Legal Opinion & Case Assessment Guide'}
+                        </span>
+                        <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-gold-accessible" />
+                      </Link>
+                      <Link
+                        href={localizedPath(locale, 'legal-resources/limitation-and-jurisdiction-assessment')}
+                        className="flex min-h-[44px] items-center justify-between border border-charcoal/14 bg-white px-4 py-2.5 font-sans text-xs font-medium text-charcoal transition-colors hover:border-gold hover:text-gold-accessible"
+                      >
+                        <span>
+                          {locale === 'mr'
+                            ? 'कालमर्यादा व न्यायालयीन अधिकारक्षेत्र मार्गदर्शक'
+                            : 'Limitation & Jurisdiction Assessment Guide'}
+                        </span>
+                        <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-gold-accessible" />
+                      </Link>
+                    </>
+                  ) : null}
                 </div>
               </article>
             )}
@@ -398,7 +429,7 @@ export default async function PracticeDetailPage({
               );
             })()}
 
-            <AuthoritativeSources locale={locale} sources={practiceSources} />
+            <AuthoritativeSources locale={locale} sources={practiceSources} includeReviewStamp />
 
             <div className="border-t border-charcoal/12 pt-6">
               <Link

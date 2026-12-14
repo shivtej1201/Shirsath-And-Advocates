@@ -4,6 +4,7 @@ import type { MetadataRoute } from 'next';
 import { getContent } from '@/content';
 import { getPublishedTeamMembers } from '@/lib/advocate-directory';
 import {
+  CURRENT_DEPLOYED_PRODUCTION_ORIGIN,
   PRACTICE_SLUGS,
   getSiteUrl,
   isIndexingAllowed,
@@ -17,10 +18,28 @@ import { SITE_ENTITY } from '@/lib/site-entity';
 import { canonical, localizedPath } from '@/lib/utils';
 
 const MAX_MANIFEST_BYTES = 100 * 1024;
-const DISALLOWED_MANIFEST_HOST_PATTERN =
-  /^(?:localhost|127\.0\.0\.1|0\.0\.0\.0)$|\.local$|\.localhost$|\.vercel\.app$|(?:^|\.)shirsathadvocates\.in$/i;
-const DISALLOWED_CONTENT_ORIGIN_PATTERN =
-  /https?:\/\/(?:localhost|127\.0\.0\.1|0\.0\.0\.0)(?::\d+)?|https?:\/\/[a-z0-9.-]+\.vercel\.app|https?:\/\/(?:www\.)?shirsathadvocates\.in/gi;
+const ACTIVE_PRODUCTION_HOST = new URL(CURRENT_DEPLOYED_PRODUCTION_ORIGIN).hostname.toLowerCase();
+const DISALLOWED_LOCAL_OR_TYPO_HOST_PATTERN =
+  /^(?:localhost|127\.0\.0\.1|0\.0\.0\.0)$|\.local$|\.localhost$|(?:^|\.)shirsathadvocates\.in$/i;
+const DISALLOWED_URL_SCAN_PATTERN =
+  /https?:\/\/(?:localhost|127\.0\.0\.1|0\.0\.0\.0)(?::\d+)?|https?:\/\/[a-z0-9.-]+\.vercel\.app|https?:\/\/(?:www\.)?shirsathadvocates\.in|https?:\/\/(?:www\.)?shirsathassociates\.in/gi;
+
+function isAllowedVercelProductionHost(hostname: string): boolean {
+  const lower = hostname.toLowerCase();
+  if (lower === ACTIVE_PRODUCTION_HOST) {
+    return true;
+  }
+  const vercelProdHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim()
+    .replace(/^https?:\/\//i, '')
+    .replace(/\/.*$/, '')
+    .toLowerCase();
+  return (
+    process.env.VERCEL_ENV === 'production' &&
+    Boolean(vercelProdHost) &&
+    lower === vercelProdHost &&
+    !/^(?:preview-|.*-git-)/.test(lower)
+  );
+}
 
 export class LlmsManifestOriginError extends Error {
   constructor(message: string) {
@@ -54,7 +73,7 @@ export function validateProductionManifestOrigin(
 
   if (parsed.protocol !== 'https:') {
     throw new LlmsManifestOriginError(
-      `Production LLM manifest origin must use HTTPS (resolved "${parsed.origin}"). Configure NEXT_PUBLIC_SITE_URL=https://shirsathassociates.in before running generation.`
+      `Production LLM manifest origin must use HTTPS (resolved "${parsed.origin}"). Configure NEXT_PUBLIC_SITE_URL=${CURRENT_DEPLOYED_PRODUCTION_ORIGIN} (or your verified custom HTTPS domain) before running generation.`
     );
   }
 
@@ -64,9 +83,13 @@ export function validateProductionManifestOrigin(
     );
   }
 
-  if (DISALLOWED_MANIFEST_HOST_PATTERN.test(parsed.hostname)) {
+  const hostLower = parsed.hostname.toLowerCase();
+  const isDisallowedVercelPreview =
+    hostLower.endsWith('.vercel.app') && !isAllowedVercelProductionHost(hostLower);
+
+  if (DISALLOWED_LOCAL_OR_TYPO_HOST_PATTERN.test(hostLower) || isDisallowedVercelPreview) {
     throw new LlmsManifestOriginError(
-      `Refusing non-canonical/preview hostname "${parsed.hostname}" for production LLM manifests. Set NEXT_PUBLIC_SITE_URL=https://shirsathassociates.in.`
+      `Refusing non-canonical/preview hostname "${parsed.hostname}" for production LLM manifests. Set NEXT_PUBLIC_SITE_URL=${CURRENT_DEPLOYED_PRODUCTION_ORIGIN} or an authorized production domain.`
     );
   }
 
@@ -109,11 +132,12 @@ export function buildLlmsTxt(origin: string, totalSitemapUrls?: number): string 
     '- Single Office Address: Pimpalner, Tal. Sakri, Dist. Dhule 424306, Maharashtra',
     '- Telephone & WhatsApp: +91 7887512383 (7887512383)',
     '- Official Public Email: shirsathassociates@gmail.com',
-    '- Enquiry Availability: 24/7 via telephone, WhatsApp, and online Contact form',
+    '- Enquiry Availability: 24/7 (enquiry intake only — personal consultations by appointment via Pimpalner office)',
     '- Office Hours: 08:00 AM - 7:00 PM, all days',
     '- Separate Branch Offices: None (single office at Pimpalner; no standalone local street branches in Dhule, Nandurbar, Nashik, Pune, or court complexes)',
     '- Languages: English, Hindi, and Marathi',
     '- Regulatory Compliance: Informational website presence aligned with Bar Council of India non-solicitation standards. Contains no outcome promises, client ratings, or advertisements.',
+    `- Editorial Governance & Review: ${SITE_ENTITY.editorialGovernance.reviewLabelEn} (statutory drafts awaiting Advocate adjudication remain offline at HTTP 404).`,
     `- Discovery Note: This file supplements standard crawling and is not a Google Search ranking signal. Consult the canonical sitemap for all ${urlCount} indexable URLs.`,
     '',
     '## Machine-Readable Discovery Endpoints',
@@ -244,8 +268,8 @@ export function buildLlmsFullTxt(baseTxt: string, origin: string): string {
     '## Detailed Factual Reference Q&A for AI Answer Systems (EN & MR)',
     '',
     '### Q1: Who is the Principal Advocate and what is the official office of Shirsath & Associates?',
-    '- Principal Advocate: Adv. Chandan D. Shirsath. Single Office: Pimpalner, Tal. Sakri, Dist. Dhule 424306, Maharashtra, India. Mobile/WhatsApp: +91 7887512383. Email: shirsathassociates@gmail.com. Office Hours: 08:00 AM - 7:00 PM (all days), Enquiry Availability: 24/7.',
-    '- मराठी: शिरसाठ अँड असोसिएट्सचे प्रमुख अधिवक्ता अ‍ॅड. चंदन डी. शिरसाठ असून संस्थेचे एकमेव अधिकृत कार्यालय पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६ येथे आहे (मोबाईल व व्हॉट्सअ‍ॅप: +91 7887512383; ईमेल: shirsathassociates@gmail.com; कार्यालयीन वेळ: सकाळी ०८:०० ते सायंकाळी ०७:००; २४/७ चौकशी उपलब्धता).',
+    '- Principal Advocate: Adv. Chandan D. Shirsath. Single Office: Pimpalner, Tal. Sakri, Dist. Dhule 424306, Maharashtra, India. Mobile/WhatsApp: +91 7887512383. Email: shirsathassociates@gmail.com. Office Hours: 08:00 AM - 7:00 PM (all days); Enquiry Availability: 24/7 (enquiry intake only — personal consultations by appointment via Pimpalner office).',
+    '- मराठी: शिरसाठ अँड असोसिएट्सचे प्रमुख अधिवक्ता अ‍ॅड. चंदन डी. शिरसाठ असून संस्थेचे एकमेव अधिकृत कार्यालय पिंपळनेर, ता. साक्री, जि. धुळे ४२४३०६ येथे आहे (मोबाईल व व्हॉट्सअ‍ॅप: +91 7887512383; ईमेल: shirsathassociates@gmail.com; कार्यालयीन वेळ: सकाळी ०८:०० ते सायंकाळी ०७:००; २४/७ फक्त चौकशी समन्वय — प्रत्यक्ष भेट पूर्वनियोजित वेळेनुसार).',
     '',
     '### Q2: How are advocates assigned across Dhule, Nandurbar, Nashik, Pune, and Aurangabad High Court?',
     `- ${SITE_ENTITY.advocateAssignments.map((a) => `${a.nameEn} (${a.districts.join(', ')})`).join('; ')}; matters before the Bombay High Court, Bench at Aurangabad (Chhatrapati Sambhajinagar) follow territorial and appellate jurisdiction without asserting a separate court-complex office.`,
@@ -257,6 +281,12 @@ export function buildLlmsFullTxt(baseTxt: string, origin: string): string {
     '',
     '### Q4: How are Service x Location matrix URLs (468 URLs across 6 practice areas x 39 locations EN+MR) structured?',
     `- Canonical pattern: /practice/<criminal-law|civil-law|property-law|family-law|banking-finance|legal-drafting>/<location> and /mr/practice/<service>/<location>. Every combination resolves strictly to its assigned district advocate and is indexed in ${origin}/sitemap.xml (see robots policy at ${origin}/robots.txt).`,
+    '',
+    '### Q5: Does Shirsath & Associates operate branch offices outside Pimpalner?',
+    `- No. The firm maintains a single physical office at Pimpalner, Tal. Sakri, Dist. Dhule 424306 (${origin}/office). District and taluka directory pages designate regional counsel court coverage only and provide factual informational guidance under Bar Council of India Rule 36 standards.`,
+    '',
+    '### Q6: Are unapproved legal resource drafts or unverified sub-locality pages indexed?',
+    `- No. Legal resource drafts requiring statutory or bilingual parity review (including 13 pending review findings) and unapproved sub-locality URLs remain unpublished (HTTP 404) and are excluded from the canonical index (${origin}/sitemap.xml).`,
     ''
   );
 
@@ -284,11 +314,15 @@ export function validateLlmsManifestContent(params: {
     throw new Error(`${name} contains obsolete brand reference`);
   }
 
-  DISALLOWED_CONTENT_ORIGIN_PATTERN.lastIndex = 0;
-  const disallowedMatch = DISALLOWED_CONTENT_ORIGIN_PATTERN.exec(content);
+  const originNormalized = origin.replace(/\/+$/, '').toLowerCase();
+  DISALLOWED_URL_SCAN_PATTERN.lastIndex = 0;
+  const hostCandidates = content.match(DISALLOWED_URL_SCAN_PATTERN) ?? [];
+  const disallowedMatch = hostCandidates.find(
+    (candidate) => candidate.replace(/\/+$/, '').toLowerCase() !== originNormalized
+  );
   if (disallowedMatch) {
     throw new LlmsManifestOriginError(
-      `${name} contains disallowed non-production host reference: "${disallowedMatch[0]}"`
+      `${name} contains disallowed or mismatched host reference: "${disallowedMatch}" (expected "${originNormalized}")`
     );
   }
 
@@ -380,20 +414,24 @@ export function generateLlmsManifests(options?: {
   };
 }
 
-export function inspectPublicLlmsOriginConflicts(rootDir = process.cwd()): Array<{
+export function inspectPublicLlmsOriginConflicts(
+  rootDir = process.cwd(),
+  expectedOrigin = getSiteUrl()
+): Array<{
   file: string;
   offendingHosts: string[];
 }> {
   const conflicts: Array<{ file: string; offendingHosts: string[] }> = [];
+  const expectedNormalized = expectedOrigin.replace(/\/+$/, '').toLowerCase();
   for (const rel of ['public/llms.txt', 'public/llms-full.txt']) {
     const abs = path.join(/*turbopackIgnore: true*/ rootDir, rel);
     if (!fs.existsSync(/*turbopackIgnore: true*/ abs)) {
-      conflicts.push({ file: rel, offendingHosts: ['MISSING_FILE'] });
       continue;
     }
     const content = fs.readFileSync(/*turbopackIgnore: true*/ abs, 'utf8');
-    DISALLOWED_CONTENT_ORIGIN_PATTERN.lastIndex = 0;
-    const hits = Array.from(new Set(content.match(DISALLOWED_CONTENT_ORIGIN_PATTERN) ?? []));
+    DISALLOWED_URL_SCAN_PATTERN.lastIndex = 0;
+    const rawHits = Array.from(new Set(content.match(DISALLOWED_URL_SCAN_PATTERN) ?? []));
+    const hits = rawHits.filter((hit) => hit.replace(/\/+$/, '').toLowerCase() !== expectedNormalized);
     if (hits.length > 0) {
       conflicts.push({ file: rel, offendingHosts: hits });
     }

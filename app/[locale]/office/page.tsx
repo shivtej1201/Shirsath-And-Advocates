@@ -16,7 +16,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
 import { getAdvocateForPage } from '@/lib/advocate-mapping';
-import { getContactChannels } from '@/lib/contact-directory';
+import { formatEnquiryAvailabilityDisplay, getContactChannels } from '@/lib/contact-directory';
 import { getEntityIds } from '@/lib/entities/canonical-entities';
 import {
   buildLegalServiceEntity,
@@ -125,7 +125,7 @@ export default async function OfficePage({
   if (office.availabilityLabel && office.availabilityValue) {
     officeRows.push({
       label: office.availabilityLabel,
-      value: office.availabilityValue,
+      value: formatEnquiryAvailabilityDisplay(locale, office.availabilityValue),
       Icon: ShieldCheck,
     });
   }
@@ -306,7 +306,7 @@ export default async function OfficePage({
               {office.verificationNotice}
             </p>
 
-            <AuthoritativeSources locale={locale} sources={officeSources} />
+            <AuthoritativeSources locale={locale} sources={officeSources} includeReviewStamp />
 
             <div className="border-t border-charcoal/14 pt-6">
               <h2 className="font-serif text-lg font-medium text-charcoal">

@@ -178,6 +178,7 @@ export default async function PracticeIndexPage({
           <AuthoritativeSources
             locale={locale}
             sources={getSourcesForCoreScope('legal-resources', locale)}
+            includeReviewStamp
           />
         </div>
       </Section>

@@ -5,6 +5,7 @@ import type { PracticeLocationEntry, PracticeLocationPendingUi } from '@/lib/pra
 import { getContactChannels } from '@/lib/contact-directory';
 import { getSourcesForTopicLocation } from '@/lib/content-sources';
 import { getLegalTopicsForPractice } from '@/lib/legal-topics';
+import { SITE_ENTITY } from '@/lib/site-entity';
 import { localizedPath } from '@/lib/utils';
 import { LinkButton } from '@/components/common/Button';
 import { NoticeCallout } from '@/components/common/SurfaceCard';
@@ -316,7 +317,12 @@ export function PracticeLocationPage({
             ) : null}
 
             <div className="border-l-2 border-gold py-1 pl-4">
-              <p className="font-sans text-xs leading-relaxed text-muted">
+              <p className="font-sans text-[11px] font-medium text-charcoal/80">
+                {locale === 'mr'
+                  ? SITE_ENTITY.editorialGovernance.reviewLabelMr
+                  : SITE_ENTITY.editorialGovernance.reviewLabelEn}
+              </p>
+              <p className="mt-2 font-sans text-xs leading-relaxed text-muted">
                 {ui.declarationDisclaimer}
               </p>
               <div className="mt-3 flex flex-col gap-1">

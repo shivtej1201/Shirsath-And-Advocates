@@ -67,6 +67,12 @@ function normalizeBaseUrl(rawUrl: string): string {
   return withScheme.replace(/\/+$/, '');
 }
 
+/**
+ * Currently active live deployment origin (used as the baseline production host
+ * until an explicit custom-domain migration is authorized).
+ */
+export const CURRENT_DEPLOYED_PRODUCTION_ORIGIN = 'https://shirsath-and-advocates.vercel.app';
+
 export function getSiteUrl(): string {
   const explicitUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (explicitUrl && explicitUrl !== 'undefined' && explicitUrl !== 'null') {

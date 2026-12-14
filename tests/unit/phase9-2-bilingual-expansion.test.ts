@@ -73,10 +73,19 @@ describe('Phase 9.2 — Controlled Bilingual (EN + MR) SEO Expansion Suite', () 
     // All 6 Phase 9.2 action classes must be actively exercised
     expect(observedActions.size).toBe(6);
 
-    // Every single Marathi fee/woman-advocate query caught cleanly as REJECT
+    // Every single Marathi fee/woman-advocate & unverified Senior Advocate query caught cleanly as REJECT
     expect(keywordRows.find((r) => r.rawKeyword === 'वकील फी किती असते')?.phase92Action).toBe('REJECT');
     expect(keywordRows.find((r) => r.rawKeyword === 'vakil fees kiti')?.phase92Action).toBe('REJECT');
     expect(keywordRows.find((r) => r.rawKeyword === 'महिला वकील')?.phase92Action).toBe('REJECT');
+    expect(keywordRows.find((r) => r.rawKeyword === 'senior advocate Pune')?.phase92Action).toBe('REJECT');
+    expect(keywordRows.find((r) => r.rawKeyword === 'जामीन वकील')?.targetUrlMr).toBe('/mr/legal-resources/bail');
+    expect(keywordRows.find((r) => r.rawKeyword === 'jamin vad vakil')?.targetUrlMr).toBe('/mr/legal-resources/property-disputes');
+    expect(keywordRows.find((r) => r.rawKeyword === 'jamin vakil')?.targetUrlMr).toBe('/mr/legal-resources/bail');
+    expect(keywordRows.find((r) => r.rawKeyword === 'POCSO case lawyer')?.phase92Action).toBe('HOLD_LEGAL_REVIEW');
+    expect(keywordRows.find((r) => r.rawKeyword === 'consumer court advocate')?.phase92Action).toBe('HOLD_LEGAL_REVIEW');
+    expect(keywordRows.find((r) => r.rawKeyword === 'wakf property dispute lawyer')?.assignedAdvocateSlug).toBe('himanshu-sonawane');
+    expect(keywordRows.find((r) => r.rawKeyword === 'APMC trader dues lawyer')?.assignedAdvocateSlug).toBe('himanshu-sonawane');
+    expect(keywordRows.find((r) => r.rawKeyword === 'APMC trader dues lawyer')?.targetUrlEn).toBe('/areas-served/nashik/baglan');
 
     // Every single one of 920 workbook combos reconciles deterministically
     const combos = evaluateAll920WorkbookCombinations();

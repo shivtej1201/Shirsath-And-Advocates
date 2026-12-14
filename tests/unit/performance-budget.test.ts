@@ -52,7 +52,7 @@ describe('US-05 deterministic performance & bundle regression guards', () => {
     }
 
     expect(publicUiClientFiles.length).toBeLessThanOrEqual(9);
-    expect(adminUiClientFiles.length).toBeLessThanOrEqual(10);
+    expect(adminUiClientFiles).toHaveLength(0);
     expect(errorBoundaryClientFiles.length).toBeLessThanOrEqual(2);
   });
 
@@ -129,7 +129,7 @@ describe('US-05 deterministic performance & bundle regression guards', () => {
     expect(nextConfigSource).toContain('no-store');
   });
 
-  it('prevents 404 bundle bloat, preserves admin Suspense fallback, and keeps framer-motion removed', () => {
+  it('prevents 404 bundle bloat, confirms Admin UI removal, and keeps framer-motion removed', () => {
     const notFoundSource = fs.readFileSync(
       path.join(ROOT, 'components', 'common', 'NotFoundView.tsx'),
       'utf8'
@@ -137,13 +137,8 @@ describe('US-05 deterministic performance & bundle regression guards', () => {
     expect(notFoundSource).not.toContain("from '@/content'");
     expect(notFoundSource).toContain('NOT_FOUND_COPY');
 
-    const adminLoadingSource = fs.readFileSync(
-      path.join(ROOT, 'app', 'admin', 'seo', 'loading.tsx'),
-      'utf8'
-    );
-    expect(adminLoadingSource).not.toContain("'use client'");
-    expect(adminLoadingSource).toContain('role="status"');
-    expect(adminLoadingSource).toContain('aria-busy="true"');
+    expect(fs.existsSync(path.join(ROOT, 'app', 'admin'))).toBe(false);
+    expect(fs.existsSync(path.join(ROOT, 'components', 'admin'))).toBe(false);
 
     const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')) as {
       dependencies?: Record<string, string>;

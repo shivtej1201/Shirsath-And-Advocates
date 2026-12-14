@@ -76,6 +76,41 @@ export function allCreatePreconditionsSatisfied(preconditions: ApprovalPrecondit
   return { satisfied: missing.length === 0, missing };
 }
 
+const EXPECTED_DECISION_BY_RELEASE_STATUS: Record<
+  ExpansionReleaseStatus,
+  ResearchClusterDecision
+> = {
+  DRAFT_AWAITING_APPROVAL: 'CREATE',
+  APPROVED_FOR_AUTHORING: 'CREATE',
+  EXPAND_EXISTING_TARGET: 'EXPAND',
+  MERGED_INTO_CANONICAL: 'MERGE',
+  REJECTED_DO_NOT_CREATE: 'REJECT',
+  HOLD_FOR_LEGAL_REVIEW: 'HOLD FOR LEGAL REVIEW',
+};
+
+const OWNER_ONLY_EXPANSION_RELEASE_STATUSES = new Set<ExpansionReleaseStatus>([
+  'APPROVED_FOR_AUTHORING',
+  'EXPAND_EXISTING_TARGET',
+  'MERGED_INTO_CANONICAL',
+]);
+
+function sameAdminActor(
+  actor: Pick<SeoAdminUser, 'id' | 'email'>,
+  candidateId?: string | null,
+  candidateEmail?: string | null
+): boolean {
+  if (candidateId && candidateId === actor.id) {
+    return true;
+  }
+  if (
+    candidateEmail &&
+    candidateEmail.trim().toLowerCase() === actor.email.trim().toLowerCase()
+  ) {
+    return true;
+  }
+  return false;
+}
+
 export function applyClusterApprovalTransition(params: {
   cluster: SearchIntentClusterEvaluation;
   currentRecord?: ExpansionApprovalRecord;
@@ -107,8 +142,58 @@ export function applyClusterApprovalTransition(params: {
       ok: false,
       status: 403,
       errorCode: 'INSUFFICIENT_ROLE',
-      message: 'Only reviewer, admin, or owner roles may approve or reject expansion opportunities.',
+      message: 'Only reviewer, admin, or owner roles may approve, hold, or reject expansion opportunities.',
     };
+  }
+
+  const expectedDecision = EXPECTED_DECISION_BY_RELEASE_STATUS[targetReleaseStatus];
+  if (expectedDecision !== targetDecision) {
+    return {
+      ok: false,
+      status: 400,
+      errorCode: 'VALIDATION_ERROR',
+      message: `Release status '${targetReleaseStatus}' requires targetDecision '${expectedDecision}'.`,
+    };
+  }
+
+  if (
+    OWNER_ONLY_EXPANSION_RELEASE_STATUSES.has(targetReleaseStatus) &&
+    actorUser.role !== 'owner'
+  ) {
+    return {
+      ok: false,
+      status: 403,
+      errorCode: 'OWNER_ROLE_REQUIRED',
+      message: `Only the firm owner may authorize '${targetReleaseStatus}' expansion transitions.`,
+    };
+  }
+
+  if (
+    OWNER_ONLY_EXPANSION_RELEASE_STATUSES.has(targetReleaseStatus) &&
+    currentRecord &&
+    (currentRecord.releaseStatus === 'DRAFT_AWAITING_APPROVAL' ||
+      currentRecord.releaseStatus === 'HOLD_FOR_LEGAL_REVIEW')
+  ) {
+    const priorPendingEntry =
+      currentRecord.approvalHistory.find(
+        (entry) =>
+          entry.newReleaseStatus === 'DRAFT_AWAITING_APPROVAL' ||
+          entry.newReleaseStatus === 'HOLD_FOR_LEGAL_REVIEW'
+      ) ?? null;
+
+    if (
+      priorPendingEntry
+        ? sameAdminActor(actorUser, priorPendingEntry.actorUserId, priorPendingEntry.actorEmail)
+        : sameAdminActor(actorUser, currentRecord.reviewedByUserId, currentRecord.reviewedByEmail)
+    ) {
+      return {
+        ok: false,
+        status: 409,
+        errorCode: 'SELF_APPROVAL_FORBIDDEN',
+        message:
+          'A user who submitted a pending draft or hold review entry cannot self-approve final owner authorization.',
+      };
+    }
   }
 
   if (
@@ -125,15 +210,6 @@ export function applyClusterApprovalTransition(params: {
 
   // Enforce strict 6-precondition Stage 6 gate before leaving DRAFT_AWAITING_APPROVAL
   if (targetReleaseStatus === 'APPROVED_FOR_AUTHORING') {
-    if (targetDecision !== 'CREATE') {
-      return {
-        ok: false,
-        status: 400,
-        errorCode: 'VALIDATION_ERROR',
-        message: 'APPROVED_FOR_AUTHORING release status is restricted strictly to CREATE decisions.',
-      };
-    }
-
     if (!cluster.confirmedPracticeRelevance) {
       return {
         ok: false,
@@ -467,6 +543,78 @@ const OWNER_STAGE_TARGETS = new Set<BilingualDraftApprovalState>([
   'READY_FOR_PUBLICATION',
   'PUBLISHED',
 ]);
+
+export const PUBLICATION_LIFECYCLE_STATES = [
+  'DRAFT_READY',
+  'PUBLICATION_APPROVED',
+  'PUBLISHED',
+] as const;
+
+export type PublicationLifecycleState = (typeof PUBLICATION_LIFECYCLE_STATES)[number];
+
+export interface DraftLifecycleResolution {
+  lifecycleState: PublicationLifecycleState;
+  indexable: boolean;
+  inSitemap: boolean;
+  publiclyPromoted: boolean;
+  blockingReasons: string[];
+}
+
+export function resolveDraftLifecycleState(
+  workflow: BilingualDraftApprovalWorkflowState,
+  preconditions: BilingualPublicationPreconditions
+): DraftLifecycleResolution {
+  const precheck = checkBilingualPublicationPreconditions(preconditions);
+  const hasAdvocateSignOff = Boolean(workflow.advocateApproval);
+  const hasOwnerSignOff = Boolean(workflow.ownerApproval);
+  const blockingReasons: string[] = [];
+
+  if (!hasAdvocateSignOff) blockingReasons.push('Missing Advocate legal approval');
+  if (!hasOwnerSignOff) blockingReasons.push('Missing Owner approval');
+  if (!precheck.satisfied) {
+    blockingReasons.push(`Missing preconditions: ${precheck.missing.join(', ')}`);
+  }
+
+  if (
+    workflow.currentState === 'PUBLISHED' &&
+    hasAdvocateSignOff &&
+    hasOwnerSignOff &&
+    precheck.satisfied &&
+    workflow.isPublicIndexable &&
+    workflow.inSitemap
+  ) {
+    return {
+      lifecycleState: 'PUBLISHED',
+      indexable: true,
+      inSitemap: true,
+      publiclyPromoted: true,
+      blockingReasons: [],
+    };
+  }
+
+  if (
+    (workflow.currentState === 'OWNER_APPROVED' || workflow.currentState === 'READY_FOR_PUBLICATION') &&
+    hasAdvocateSignOff &&
+    hasOwnerSignOff &&
+    precheck.satisfied
+  ) {
+    return {
+      lifecycleState: 'PUBLICATION_APPROVED',
+      indexable: false,
+      inSitemap: false,
+      publiclyPromoted: false,
+      blockingReasons,
+    };
+  }
+
+  return {
+    lifecycleState: 'DRAFT_READY',
+    indexable: false,
+    inSitemap: false,
+    publiclyPromoted: false,
+    blockingReasons,
+  };
+}
 
 export function checkBilingualPublicationPreconditions(
   preconditions: BilingualPublicationPreconditions

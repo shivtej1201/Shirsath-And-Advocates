@@ -62,6 +62,57 @@ function buildPostalAddress(model: CanonicalEntityModel) {
   };
 }
 
+function buildEnquiriesContactPoint(
+  model: CanonicalEntityModel,
+  options: { includeContext?: boolean; includeIdAndUrl?: boolean; includeHours?: boolean } = {}
+): Record<string, unknown> {
+  const contactPoint: Record<string, unknown> = {
+    ...(options.includeContext ? { '@context': SCHEMA_CONTEXT } : {}),
+    '@type': 'ContactPoint',
+    ...(options.includeIdAndUrl
+      ? {
+          '@id': model.ids.contactPoint(model.contact.contactPageUrl),
+        }
+      : {}),
+    contactType: 'enquiries',
+    ...(options.includeIdAndUrl ? { url: model.contact.contactPageUrl } : {}),
+    availableLanguage: ['English', 'Hindi', 'Marathi'],
+    ...(options.includeHours ? { hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC } : {}),
+  };
+
+  if (model.contact.telephone) {
+    contactPoint.telephone = model.contact.telephone;
+  }
+  if (model.contact.email) {
+    contactPoint.email = model.contact.email;
+  }
+
+  return contactPoint;
+}
+
+/**
+ * Builds a Schema.org `FAQPage` JSON-LD node strictly from visible, approved Q&A pairs.
+ */
+export function buildFaqPageEntity(
+  faqs: ReadonlyArray<{ question: string; answer: string }>
+): Record<string, unknown> | null {
+  if (!faqs || faqs.length === 0) {
+    return null;
+  }
+  return {
+    '@context': SCHEMA_CONTEXT,
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+}
+
 function buildEnquiryAvailableChannel(model: CanonicalEntityModel): Record<string, unknown> {
   const channel: Record<string, unknown> = {
     '@type': 'ServiceChannel',
@@ -71,18 +122,7 @@ function buildEnquiryAvailableChannel(model: CanonicalEntityModel): Record<strin
   };
 
   if (model.contact.telephone || model.contact.email) {
-    const contactPoint: Record<string, unknown> = {
-      '@type': 'ContactPoint',
-      contactType: 'enquiries',
-      availableLanguage: ['English', 'Hindi', 'Marathi'],
-    };
-    if (model.contact.telephone) {
-      contactPoint.telephone = model.contact.telephone;
-    }
-    if (model.contact.email) {
-      contactPoint.email = model.contact.email;
-    }
-    channel.servicePhone = contactPoint;
+    channel.servicePhone = buildEnquiriesContactPoint(model);
   }
 
   return channel;
@@ -299,6 +339,13 @@ export function buildOrganizationEntity(
 
   if (model.contact.email) {
     organization.email = model.contact.email;
+  }
+
+  if (model.contact.telephone || model.contact.email) {
+    organization.contactPoint = buildEnquiriesContactPoint(model, {
+      includeIdAndUrl: true,
+      includeHours: true,
+    });
   }
 
   if (model.sameAs.length > 0) {
@@ -541,19 +588,9 @@ export function buildHomeEntityGraph(params: {
     })),
   ];
 
-  if (faqs && faqs.length > 0) {
-    graph.push({
-      '@context': SCHEMA_CONTEXT,
-      '@type': 'FAQPage',
-      mainEntity: faqs.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.answer,
-        },
-      })),
-    });
+  const faqEntity = buildFaqPageEntity(faqs ?? []);
+  if (faqEntity) {
+    graph.push(faqEntity);
   }
 
   return graph;
@@ -596,23 +633,11 @@ export function buildContactPageEntityGraph(params: {
   const { locale, title, description, breadcrumbs } = params;
   const model = buildCanonicalEntityModel(locale);
   const contactUrl = model.contact.contactPageUrl;
-
-  const contactPoint: Record<string, unknown> = {
-    '@context': SCHEMA_CONTEXT,
-    '@type': 'ContactPoint',
-    '@id': model.ids.contactPoint(contactUrl),
-    contactType: 'enquiries',
-    url: contactUrl,
-    availableLanguage: ['English', 'Hindi', 'Marathi'],
-    hoursAvailable: VERIFIED_OFFICE_HOURS_SPEC,
-  };
-
-  if (model.contact.telephone) {
-    contactPoint.telephone = model.contact.telephone;
-  }
-  if (model.contact.email) {
-    contactPoint.email = model.contact.email;
-  }
+  const contactPoint = buildEnquiriesContactPoint(model, {
+    includeContext: true,
+    includeIdAndUrl: true,
+    includeHours: true,
+  });
 
   return [
     buildWebPageEntity(
@@ -705,6 +730,8 @@ export function buildAreasServedDistrictEntityGraph(params: {
     districtLegalService.sameAs = model.sameAs;
   }
 
+  const districtFaqNode = buildFaqPageEntity(district.faqs);
+
   return [
     buildWebPageEntity(
       {
@@ -726,6 +753,7 @@ export function buildAreasServedDistrictEntityGraph(params: {
     districtLegalService,
     ...providers.map((member) => buildPersonNode(member, model)),
     buildBreadcrumbEntity(breadcrumbs),
+    ...(districtFaqNode ? [districtFaqNode] : []),
   ];
 }
 
@@ -945,20 +973,9 @@ export function buildServiceLocationEntityGraph(params: {
     ...verifiedProviders.map((member) => buildPersonNode(member, model)),
   ];
 
-  const locationFaqs = location.faqs[locale];
-  if (locationFaqs.length > 0) {
-    graph.push({
-      '@context': SCHEMA_CONTEXT,
-      '@type': 'FAQPage',
-      mainEntity: locationFaqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
-        },
-      })),
-    });
+  const locationFaqEntity = buildFaqPageEntity(location.faqs[locale]);
+  if (locationFaqEntity) {
+    graph.push(locationFaqEntity);
   }
 
   graph.push(buildBreadcrumbEntity(breadcrumbs));
@@ -1090,19 +1107,9 @@ export function buildServiceLocationMatrixEntityGraph(params: {
     buildPersonNode(primaryProvider, model),
   ];
 
-  if (entry.faqs.length > 0) {
-    graph.push({
-      '@context': SCHEMA_CONTEXT,
-      '@type': 'FAQPage',
-      mainEntity: entry.faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
-        },
-      })),
-    });
+  const entryFaqEntity = buildFaqPageEntity(entry.faqs);
+  if (entryFaqEntity) {
+    graph.push(entryFaqEntity);
   }
 
   graph.push(buildBreadcrumbEntity(breadcrumbs));
@@ -1302,19 +1309,9 @@ export function buildLegalTopicEntityGraph(params: {
     topicLegalService,
   ];
 
-  if (entry.faqs.length > 0) {
-    graph.push({
-      '@context': SCHEMA_CONTEXT,
-      '@type': 'FAQPage',
-      mainEntity: entry.faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
-        },
-      })),
-    });
+  const entryFaqEntity = buildFaqPageEntity(entry.faqs);
+  if (entryFaqEntity) {
+    graph.push(entryFaqEntity);
   }
 
   graph.push(buildBreadcrumbEntity(breadcrumbs));
@@ -1439,19 +1436,9 @@ export function buildTopicLocationEntityGraph(params: {
     buildPersonNode(primaryProvider, model),
   ];
 
-  if (entry.faqs.length > 0) {
-    graph.push({
-      '@context': SCHEMA_CONTEXT,
-      '@type': 'FAQPage',
-      mainEntity: entry.faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
-        },
-      })),
-    });
+  const entryFaqEntity = buildFaqPageEntity(entry.faqs);
+  if (entryFaqEntity) {
+    graph.push(entryFaqEntity);
   }
 
   graph.push(buildBreadcrumbEntity(breadcrumbs));

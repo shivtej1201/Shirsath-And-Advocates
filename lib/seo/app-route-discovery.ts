@@ -135,8 +135,18 @@ export function discoverAppRouterStructure(
   const protocolAssets: string[] = [];
   if (fs.existsSync(path.join(appDir, 'sitemap.ts'))) protocolAssets.push('/sitemap.xml');
   if (fs.existsSync(path.join(appDir, 'robots.ts'))) protocolAssets.push('/robots.txt');
-  if (fs.existsSync(path.join(publicDir, 'llms.txt'))) protocolAssets.push('/llms.txt');
-  if (fs.existsSync(path.join(publicDir, 'llms-full.txt'))) protocolAssets.push('/llms-full.txt');
+  if (
+    fs.existsSync(path.join(appDir, 'llms.txt', 'route.ts')) ||
+    fs.existsSync(path.join(publicDir, 'llms.txt'))
+  ) {
+    protocolAssets.push('/llms.txt');
+  }
+  if (
+    fs.existsSync(path.join(appDir, 'llms-full.txt', 'route.ts')) ||
+    fs.existsSync(path.join(publicDir, 'llms-full.txt'))
+  ) {
+    protocolAssets.push('/llms-full.txt');
+  }
 
   const systemErrorRoutes = [...catchAllLocaleTemplates.sort()];
   if (

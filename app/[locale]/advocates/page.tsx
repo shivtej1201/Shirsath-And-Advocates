@@ -248,7 +248,7 @@ export default async function AdvocatesDirectoryPage({
             <EntityQuickFacts locale={locale} facts={advocateQuickFacts} />
           </div>
           <div className="lg:col-span-6">
-            <AuthoritativeSources locale={locale} sources={advocateSources} />
+            <AuthoritativeSources locale={locale} sources={advocateSources} includeReviewStamp />
           </div>
         </div>
       </Section>

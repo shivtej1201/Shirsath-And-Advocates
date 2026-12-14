@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react';
 import type { AdvocateTeamMember } from '@/lib/advocate-directory';
-import { getContactChannels } from '@/lib/contact-directory';
+import { formatEnquiryAvailabilityDisplay, getContactChannels } from '@/lib/contact-directory';
 import { DISTRICT_MATRIX_PRACTICE_SLUGS, PRACTICE_SLUGS, SITE_CONFIG, type PracticeSlug } from '@/lib/constants';
 import type { ResolvedDistrict, ServiceLocation } from '@/lib/location-directory';
 import type { ResponsibleAdvocateId } from '@/lib/advocate-mapping';
@@ -37,7 +37,10 @@ export function AdvocateProfile({
 
   const officeAddress = isMr ? SITE_CONFIG.officeAddressMr : SITE_CONFIG.officeAddress;
   const officeHours = isMr ? SITE_CONFIG.officeHoursMr : SITE_CONFIG.officeHours;
-  const availability = isMr ? SITE_CONFIG.availabilityMr : SITE_CONFIG.availability;
+  const availability = formatEnquiryAvailabilityDisplay(
+    locale,
+    isMr ? SITE_CONFIG.availabilityMr : SITE_CONFIG.availability
+  );
 
   const particulars = [
     ...(member.qualifications
@@ -350,6 +353,16 @@ export function AdvocateProfile({
               />
             </Link>
             <Link
+              href={localizedPath(locale, 'office')}
+              className="group inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-gold/70 underline-offset-8 transition-colors hover:text-gold-accessible"
+            >
+              <span>{content.home.officeLinkLabel}</span>
+              <ArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5"
+              />
+            </Link>
+            <Link
               href={localizedPath(locale, 'advocates')}
               className="group inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-8 transition-colors hover:decoration-charcoal"
             >
@@ -364,6 +377,7 @@ export function AdvocateProfile({
           <AuthoritativeSources
             locale={locale}
             sources={getSourcesForCoreScope('advocates', locale)}
+            includeReviewStamp
           />
         </div>
       </div>
