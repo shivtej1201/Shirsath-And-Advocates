@@ -1,7 +1,5 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { redirect } from 'next/navigation';
 import { NextResponse } from 'next/server';
-import { cache } from 'react';
 import { getSiteUrl } from '@/lib/constants';
 import { createClient, createSupabaseServiceClient, isSupabaseConfigured } from '@/lib/supabase/server';
 import { resolveRequestId, REQUEST_ID_HEADER } from '@/lib/observability/request-id';
@@ -320,7 +318,7 @@ export async function authenticateSeoAdmin(params?: {
     }
 
     if (!matched?.auth_user_id) {
-      await service
+      const bindRes = await service
         .from('seo_admin_users')
         .update({
           auth_user_id: authUser.id,
@@ -328,6 +326,20 @@ export async function authenticateSeoAdmin(params?: {
           updated_at: new Date().toISOString(),
         })
         .eq('id', resolution.user.id);
+      if (bindRes?.error) {
+        return {
+          ok: false,
+          response: buildSeoApiResponse(
+            {
+              ok: false,
+              errorCode: 'REQUEST_FAILED',
+              message: 'Unable to bind authenticated admin identity.',
+            },
+            requestId,
+            500
+          ),
+        };
+      }
     }
 
     return {
@@ -352,58 +364,22 @@ export async function authenticateSeoAdmin(params?: {
   }
 }
 
-export async function getOptionalSeoSession(): Promise<{
-  configured: boolean;
-  user: SeoAdminUser | null;
-  permissions: SeoRolePermissions | null;
-}> {
-  if (
-    !isSupabaseConfigured() ||
-    !process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ||
-    !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim()
-  ) {
-    return { configured: false, user: null, permissions: null };
-  }
-
-  try {
-    const authResult = await authenticateSeoAdmin();
-    if (!authResult.ok) {
-      return { configured: true, user: null, permissions: null };
-    }
-    return {
-      configured: true,
-      user: authResult.user,
-      permissions: authResult.permissions,
-    };
-  } catch {
-    return { configured: true, user: null, permissions: null };
-  }
+/**
+ * Central switch for temporarily disabling Admin UI-only and Admin OAuth APIs
+ * while keeping reusable backend authentication and internal SEO engines intact.
+ */
+export function isAdminPanelEnabled(): boolean {
+  return false;
 }
 
-const getCachedSeoSession = cache(getOptionalSeoSession);
-
-/**
- * Enforces an authenticated, allowlisted SEO admin session on every protected
- * `/admin/seo` layout and leaf page before running database queries or
- * serializing internal JSX/RSC props.
- */
-export async function requireSeoAdminSession(
-  requiredPermission?: keyof SeoRolePermissions
-): Promise<{
-  configured: true;
-  user: SeoAdminUser;
-  permissions: SeoRolePermissions;
-}> {
-  const session = await getCachedSeoSession();
-  if (!session.configured || !session.user || !session.permissions) {
-    redirect('/admin/login');
-  }
-  if (requiredPermission && !session.permissions[requiredPermission]) {
-    redirect('/admin/login');
-  }
-  return {
-    configured: true,
-    user: session.user,
-    permissions: session.permissions,
-  };
+export function buildAdminPanelDisabledResponse(requestId: string) {
+  return buildSeoApiResponse(
+    {
+      ok: false,
+      errorCode: 'ADMIN_PANEL_DISABLED',
+      message: 'Administrative interface and UI endpoints are temporarily disabled.',
+    },
+    requestId,
+    503
+  );
 }

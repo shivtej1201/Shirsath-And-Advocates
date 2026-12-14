@@ -1,6 +1,8 @@
 import {
   authenticateSeoAdmin,
+  buildAdminPanelDisabledResponse,
   buildSeoApiResponse,
+  isAdminPanelEnabled,
 } from '@/lib/seo-intelligence/auth';
 import { detectContentOpportunities } from '@/lib/seo-intelligence/content-gap';
 import { recordSeoAuditLog } from '@/lib/seo-intelligence/db';
@@ -14,6 +16,9 @@ export async function POST(request: Request) {
   });
   if (!auth.ok) {
     return auth.response;
+  }
+  if (!isAdminPanelEnabled()) {
+    return buildAdminPanelDisabledResponse(auth.requestId);
   }
 
   const opportunities = detectContentOpportunities({});

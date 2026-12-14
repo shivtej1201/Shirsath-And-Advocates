@@ -2,7 +2,9 @@ import { NextResponse } from 'next/server';
 import { getSiteUrl } from '@/lib/constants';
 import {
   authenticateSeoAdmin,
+  buildAdminPanelDisabledResponse,
   buildSeoApiResponse,
+  isAdminPanelEnabled,
   SEO_ADMIN_NOINDEX_HEADER,
 } from '@/lib/seo-intelligence/auth';
 import { recordSeoAuditLog } from '@/lib/seo-intelligence/db';
@@ -18,6 +20,9 @@ export async function GET(request: Request) {
   const auth = await authenticateSeoAdmin({ request, requiredPermission: 'canManageProviders' });
   if (!auth.ok) {
     return auth.response;
+  }
+  if (!isAdminPanelEnabled()) {
+    return buildAdminPanelDisabledResponse(auth.requestId);
   }
 
   const reqUrl = new URL(request.url);

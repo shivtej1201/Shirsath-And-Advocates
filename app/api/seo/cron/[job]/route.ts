@@ -17,7 +17,7 @@ async function handleCronInvocation(
 
   if (!verifyCronSecret(request)) {
     return buildSeoApiResponse(
-      { ok: false, errorCode: 'CRON_UNAUTHORIZED', message: 'Valid CRON_SECRET bearer token is required.' },
+      { ok: false, errorCode: 'CRON_UNAUTHORIZED', message: 'Valid bearer authorization token is required.' },
       requestId,
       401
     );
@@ -26,7 +26,7 @@ async function handleCronInvocation(
   const { job } = await context.params;
   if (!isValidWorkerJobName(job)) {
     return buildSeoApiResponse(
-      { ok: false, errorCode: 'INVALID_JOB_NAME', message: `Unsupported cron job: ${job}` },
+      { ok: false, errorCode: 'INVALID_JOB_NAME', message: 'Unsupported or invalid scheduled job name.' },
       requestId,
       400
     );

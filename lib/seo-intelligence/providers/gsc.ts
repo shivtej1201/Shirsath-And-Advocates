@@ -504,7 +504,7 @@ export async function saveEncryptedGscConnection(params: {
   const service = createSupabaseServiceClient();
   const nowIso = new Date().toISOString();
 
-  await service.from('seo_provider_connections').upsert(
+  const connWriteRes = await service.from('seo_provider_connections').upsert(
     {
       provider_code: 'google_search_console',
       status: 'connected',
@@ -519,6 +519,9 @@ export async function saveEncryptedGscConnection(params: {
     },
     { onConflict: 'provider_code' }
   );
+  if (connWriteRes?.error) {
+    throw new GscApiError('Failed to persist GSC provider connection.', 500, 'GSC_DB_ERROR', true);
+  }
 }
 
 export async function loadEncryptedGscCredentials(): Promise<GscStoredCredentials | null> {
@@ -616,12 +619,15 @@ export async function selectPrimaryGscProperty(params: {
   }
 
   const nowIso = new Date().toISOString();
-  await service
+  const clearPrimaryRes = await service
     .from('seo_search_properties')
     .update({ is_primary: false, updated_at: nowIso })
     .eq('provider_code', 'google_search_console');
+  if (clearPrimaryRes?.error) {
+    throw new GscApiError('Failed to update primary GSC properties.', 500, 'GSC_DB_ERROR', true);
+  }
 
-  await service.from('seo_search_properties').upsert(
+  const upsertPropRes = await service.from('seo_search_properties').upsert(
     {
       connection_id: conn.id,
       provider_code: 'google_search_console',
@@ -632,4 +638,7 @@ export async function selectPrimaryGscProperty(params: {
     },
     { onConflict: 'provider_code,property_uri' }
   );
+  if (upsertPropRes?.error) {
+    throw new GscApiError('Failed to persist selected GSC property.', 500, 'GSC_DB_ERROR', true);
+  }
 }

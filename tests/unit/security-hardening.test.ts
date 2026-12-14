@@ -350,19 +350,19 @@ describe('Phase 4 API Security, Rate Limiting, Privacy & Header Hardening', () =
     expect(middlewareSource).not.toContain('/auth/login');
   });
 
-  it('prevents unauthenticated /admin/login env key exposure and anchors proxy rewrites to request.url', () => {
-    const loginPage = fs.readFileSync(
-      path.join(process.cwd(), 'app', 'admin', 'login', 'page.tsx'),
+  it('confirms obsolete Admin UI login page and client component are removed and proxy rewrites anchor to request.url', () => {
+    expect(
+      fs.existsSync(path.join(process.cwd(), 'app', 'admin', 'login', 'page.tsx'))
+    ).toBe(false);
+    expect(
+      fs.existsSync(path.join(process.cwd(), 'components', 'admin', 'AdminLoginClient.tsx'))
+    ).toBe(false);
+    const authModule = fs.readFileSync(
+      path.join(process.cwd(), 'lib', 'seo-intelligence', 'auth.ts'),
       'utf8'
     );
-    const loginClient = fs.readFileSync(
-      path.join(process.cwd(), 'components', 'admin', 'AdminLoginClient.tsx'),
-      'utf8'
-    );
-    expect(loginPage).not.toContain('missingEnvKeys');
-    expect(loginPage).not.toContain('SUPABASE_SERVICE_ROLE_KEY');
-    expect(loginClient).not.toContain('missingEnvKeys');
-    expect(loginClient).not.toContain('`owner`');
+    expect(authModule).not.toContain('requireSeoAdminSession');
+    expect(authModule).not.toContain('getOptionalSeoSession');
 
     const rootReq = new NextRequest(new URL('http://127.0.0.1:3000/'), {
       headers: { host: '127.0.0.1:3000' },
@@ -397,9 +397,15 @@ describe('Phase 4 API Security, Rate Limiting, Privacy & Header Hardening', () =
     expect(extractClientIp(new Headers({ 'x-forwarded-for': 'not an ip' }))).toBe('127.0.0.1');
   });
 
-  it('C-01 regression: fails closed at proxy boundary and requires early server session guards on all admin SEO pages', () => {
-    for (const protectedPath of [
+  it('Admin Panel removal regression: returns non-indexable 404 for all removed admin paths regardless of cookies', () => {
+    expect(fs.existsSync(path.join(process.cwd(), 'app', 'admin'))).toBe(false);
+    expect(fs.existsSync(path.join(process.cwd(), 'components', 'admin'))).toBe(false);
+
+    for (const removedAdminPath of [
       '/admin',
+      '/Admin',
+      '/admin/',
+      '/admin/login',
       '/admin/seo',
       '/admin/seo/drafts',
       '/admin/seo/drafts/P9_2-DRAFT-WILLS-SUCCESSION',
@@ -407,63 +413,22 @@ describe('Phase 4 API Security, Rate Limiting, Privacy & Header Hardening', () =
       '/admin/seo/queries',
       '/admin//seo/drafts/',
     ]) {
-      const req = new NextRequest(new URL(`https://shirsathassociates.in${protectedPath}`));
+      const req = new NextRequest(new URL(`https://shirsathassociates.in${removedAdminPath}`));
       const res = proxy(req);
-      expect(res.status, protectedPath).toBe(307);
-      expect(res.headers.get('location'), protectedPath).toBe(
-        'https://shirsathassociates.in/admin/login'
-      );
+      expect(res.status, removedAdminPath).toBe(404);
+      expect(res.headers.get('location'), removedAdminPath).toBeNull();
       expect(res.headers.get('x-robots-tag')).toBe('noindex, nofollow');
       expect(res.headers.get('cache-control')).toBe('no-store, max-age=0');
-    }
 
-    const loginRes = proxy(new NextRequest(new URL('https://shirsathassociates.in/admin/login')));
-    expect(loginRes.status).toBe(200);
-    expect(loginRes.headers.get('x-robots-tag')).toBe('noindex, nofollow');
-
-    const withCookieRes = proxy(
-      new NextRequest(new URL('https://shirsathassociates.in/admin/seo/drafts'), {
-        headers: { cookie: 'sb-test-auth-token=candidate-token' },
-      })
-    );
-    expect(withCookieRes.status).toBe(200);
-    expect(withCookieRes.headers.get('x-robots-tag')).toBe('noindex, nofollow');
-
-    const seoAdminRoutes = [
-      'app/admin/seo/layout.tsx',
-      'app/admin/seo/page.tsx',
-      'app/admin/seo/authority/page.tsx',
-      'app/admin/seo/drafts/page.tsx',
-      'app/admin/seo/drafts/[draftId]/page.tsx',
-      'app/admin/seo/geo/page.tsx',
-      'app/admin/seo/impact/page.tsx',
-      'app/admin/seo/local/page.tsx',
-      'app/admin/seo/operations/page.tsx',
-      'app/admin/seo/opportunities/page.tsx',
-      'app/admin/seo/pages/page.tsx',
-      'app/admin/seo/queries/page.tsx',
-      'app/admin/seo/technical/page.tsx',
-    ];
-
-    for (const rel of seoAdminRoutes) {
-      const src = fs.readFileSync(path.join(process.cwd(), rel), 'utf8');
-      const authPos = src.indexOf('await requireSeoAdminSession(');
-      expect(authPos, `${rel} must invoke requireSeoAdminSession`).toBeGreaterThan(-1);
-
-      for (const gatedCall of [
-        'getPhase92RenderableDraftItem(',
-        'createSupabaseServiceClient(',
-        'recordSeoAuditLog(',
-        'listAuditLogsFromDb(',
-        'getAllProviderStatuses(',
-      ]) {
-        const callPos = src.indexOf(gatedCall);
-        if (callPos !== -1) {
-          expect(callPos, `${rel} must guard ${gatedCall} behind requireSeoAdminSession`).toBeGreaterThan(
-            authPos
-          );
-        }
-      }
+      const withCookieRes = proxy(
+        new NextRequest(new URL(`https://shirsathassociates.in${removedAdminPath}`), {
+          headers: { cookie: 'sb-pdsszcbepiqfhdpdjzln-auth-token=forged-token' },
+        })
+      );
+      expect(withCookieRes.status, `cookie:${removedAdminPath}`).toBe(404);
+      expect(withCookieRes.headers.get('location')).toBeNull();
+      expect(withCookieRes.headers.get('x-robots-tag')).toBe('noindex, nofollow');
+      expect(withCookieRes.headers.get('cache-control')).toBe('no-store, max-age=0');
     }
   });
 });

@@ -1,5 +1,5 @@
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import fs from 'node:fs';
+import path from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockState = vi.hoisted(() => ({
@@ -171,7 +171,6 @@ vi.mock('@/lib/supabase/server', () => ({
 }));
 
 import { GET, PATCH } from '@/app/api/seo/expansion/adjudication/route';
-import { DraftBilingualPreview } from '@/components/seo/DraftBilingualPreview';
 import { resetRateLimitStore } from '@/lib/rate-limit';
 import { createInitialBilingualDraftWorkflow } from '@/lib/seo/expansion-governance';
 import {
@@ -596,7 +595,7 @@ describe('Phase 18 — Server-Side Identity, Transaction Atomicity, Limits & Rev
     expect(Number(retryAfterHeader)).toBeGreaterThanOrEqual(1);
   });
 
-  it('keeps 6/8 semantic parity clean, 2/8 targets blocked, and renders accessible EN/MR adjudication workbench without fabricated identities or premature publish action', () => {
+  it('keeps 6/8 semantic parity clean, 2/8 targets blocked, preserves pending adjudication register, and confirms Admin UI preview removal', () => {
     const parity = auditPhase17BilingualSemanticParity();
     expect(parity).toHaveLength(getAllPhase92DraftPreviewIds().length);
     expect(parity.filter((p) => p.overallSemanticParityPassed)).toHaveLength(6);
@@ -609,85 +608,27 @@ describe('Phase 18 — Server-Side Identity, Transaction Atomicity, Limits & Rev
 
     const marriageItem = getPhase92RenderableDraftItem('P9_2-DRAFT-MARRIAGE-CONJUGAL-RIGHTS')!;
     const marriageHash = getBilingualItemContentHash(marriageItem.id)!;
-    const marriageFindings = buildPhase17FindingAdjudicationRegister().filter(
-      (f) => f.targetId === marriageItem.id
-    );
-    const marriageParity = parity.find((p) => p.targetId === marriageItem.id)!;
-
-    const html = renderToStaticMarkup(
-      React.createElement(DraftBilingualPreview, {
-        item: marriageItem,
-        adjudicationProps: {
-          targetId: marriageItem.id,
-          contentHash: marriageHash,
-          findings: marriageFindings,
-          parityResult: marriageParity,
-          workflowState: createInitialBilingualDraftWorkflow({
-            targetId: marriageItem.id,
-            versionReviewed: 'p18-v1',
-            contentHash: marriageHash,
-            authorUserId: '',
-          }),
-          reviewerRole: 'reviewer',
-        },
-      })
+    const register = buildPhase17FindingAdjudicationRegister();
+    expect(register).toHaveLength(13);
+    expect(register.every((f) => f.advocateDecision === 'PENDING' && f.ownerDecision === 'PENDING')).toBe(
+      true
     );
 
-    // Side-by-side EN + MR shown together immediately
-    expect(html).toContain('English Edition (en-IN · DRAFT)');
-    expect(html).toContain('मराठी आवृत्ती (mr-IN · DRAFT)');
-    // Pending count, hash, existing vs proposed wording, statutory source, separate Advocate & Owner states
-    expect(html).toContain('Adjudication Status (2 Unresolved Findings)');
-    expect(html).toContain(marriageHash);
-    expect(html).toContain('Existing Wording (Preserved Until Approval)');
-    expect(html).toContain('Proposed Legal / Parity Direction');
-    expect(html).toContain('P16-LEG-003');
-    expect(html).toContain('Maharashtra Regulation of Marriage Bureaus and Registration of Marriages Act, 1998');
-    expect(html).toContain('Advocate: PENDING');
-    expect(html).toContain('Owner: PENDING');
-    // Accessible labels, focus outlines, 44px touch targets, and toggle controls
-    expect(html).toContain('for="decision-P16-LEG-003"');
-    expect(html).toContain('id="decision-P16-LEG-003"');
-    expect(html).toContain('for="reason-P16-LEG-003"');
-    expect(html).toContain('for="wording-en-P16-LEG-003"');
-    expect(html).toContain('for="wording-mr-P16-LEG-003"');
-    expect(html).toContain('min-h-[44px]');
-    expect(html).toContain('focus-visible:outline-2');
-    expect(html).toContain('aria-labelledby="adjudication-workbench-heading"');
-    // Blocked publication notice & zero publish CTA / zero fabricated approvals
-    expect(html).toContain('Publication Blocked (742-URL Sitemap Locked)');
-    expect(html).toContain('Record Advocate Decision');
-    expect(html).not.toContain('Publish Live');
-    expect(html).not.toContain('UNASSIGNED_PENDING');
+    const wf = createInitialBilingualDraftWorkflow({
+      targetId: marriageItem.id,
+      versionReviewed: 'p18-v1',
+      contentHash: marriageHash,
+      authorUserId: '',
+    });
+    expect(wf.isPublicIndexable).toBe(false);
+    expect(wf.inSitemap).toBe(false);
 
-    // Enrichment workbench (P9_2-EXP-MARATHI-GLOSSARY) renders P16-PAR-001 & read-only analyst lock
-    const glossaryItem = getPhase92RenderableDraftItem('P9_2-EXP-MARATHI-GLOSSARY')!;
-    const glossaryHash = getBilingualItemContentHash(glossaryItem.id)!;
-    const glossaryFindings = buildPhase17FindingAdjudicationRegister().filter(
-      (f) => f.targetId === glossaryItem.id
-    );
-    const glossaryParity = parity.find((p) => p.targetId === glossaryItem.id)!;
-    const glossaryHtml = renderToStaticMarkup(
-      React.createElement(DraftBilingualPreview, {
-        item: glossaryItem,
-        adjudicationProps: {
-          targetId: glossaryItem.id,
-          contentHash: glossaryHash,
-          findings: glossaryFindings,
-          parityResult: glossaryParity,
-          workflowState: createInitialBilingualDraftWorkflow({
-            targetId: glossaryItem.id,
-            versionReviewed: 'p18-v1',
-            contentHash: glossaryHash,
-            authorUserId: '',
-          }),
-          reviewerRole: 'analyst',
-        },
-      })
-    );
-    expect(glossaryHtml).toContain('P16-PAR-001');
-    expect(glossaryHtml).toContain('धनादेश अनादर');
-    expect(glossaryHtml).toContain('Read-only view (analyst role)');
-    expect(glossaryHtml).not.toContain('Record Advocate Decision');
+    // Admin UI preview and interactive adjudication panels are removed temporarily without altering backend governance
+    expect(
+      fs.existsSync(path.join(process.cwd(), 'components', 'seo', 'DraftBilingualPreview.tsx'))
+    ).toBe(false);
+    expect(
+      fs.existsSync(path.join(process.cwd(), 'components', 'admin', 'LegalFindingAdjudicationPanel.tsx'))
+    ).toBe(false);
   }, 15_000);
 });

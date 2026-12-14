@@ -398,7 +398,7 @@ export const defaultWorkerJobHandlers: Record<SeoWorkerJobName, WorkerJobHandler
     if (isSupabaseConfigured() && propertyId) {
       const service = createSupabaseServiceClient();
       if (queryObs.length > 0) {
-        await service.from('seo_search_query_observations').upsert(
+        const queryRes = await service.from('seo_search_query_observations').upsert(
           queryObs.slice(0, 2000).map((o) => ({
             provider_code: 'google_search_console',
             property_id: propertyId,
@@ -418,9 +418,14 @@ export const defaultWorkerJobHandlers: Record<SeoWorkerJobName, WorkerJobHandler
               'provider_code,property_id,observed_date,query_text,canonical_path,country,device,search_appearance',
           }
         );
+        if (queryRes?.error) {
+          throw Object.assign(new Error('Failed persisting GSC query observations.'), {
+            code: 'DB_WRITE_FAILED',
+          });
+        }
       }
       if (pageObs.length > 0) {
-        await service.from('seo_page_performance_observations').upsert(
+        const pageRes = await service.from('seo_page_performance_observations').upsert(
           pageObs.slice(0, 2000).map((o) => ({
             provider_code: 'google_search_console',
             property_id: propertyId,
@@ -435,6 +440,11 @@ export const defaultWorkerJobHandlers: Record<SeoWorkerJobName, WorkerJobHandler
             onConflict: 'provider_code,property_id,observed_date,canonical_path',
           }
         );
+        if (pageRes?.error) {
+          throw Object.assign(new Error('Failed persisting GSC page observations.'), {
+            code: 'DB_WRITE_FAILED',
+          });
+        }
       }
     }
 
@@ -482,7 +492,7 @@ export const defaultWorkerJobHandlers: Record<SeoWorkerJobName, WorkerJobHandler
         .eq('property_uri', creds.siteUrl)
         .maybeSingle();
       if (prop?.id && pageObs.length > 0) {
-        await service.from('seo_page_performance_observations').upsert(
+        const bingRes = await service.from('seo_page_performance_observations').upsert(
           pageObs.slice(0, 1500).map((o) => ({
             provider_code: 'bing_webmaster',
             property_id: prop.id,
@@ -495,6 +505,11 @@ export const defaultWorkerJobHandlers: Record<SeoWorkerJobName, WorkerJobHandler
           })),
           { onConflict: 'provider_code,property_id,observed_date,canonical_path' }
         );
+        if (bingRes?.error) {
+          throw Object.assign(new Error('Failed persisting Bing page observations.'), {
+            code: 'DB_WRITE_FAILED',
+          });
+        }
       }
     }
 
@@ -573,7 +588,7 @@ export const defaultWorkerJobHandlers: Record<SeoWorkerJobName, WorkerJobHandler
 
     if (isSupabaseConfigured() && propertyId && records.length > 0) {
       const service = createSupabaseServiceClient();
-      await service.from('seo_url_inspection_records').insert(
+      const inspectRes = await service.from('seo_url_inspection_records').insert(
         records.map((rec) => ({
           property_id: propertyId,
           canonical_path: rec.canonicalPath,
@@ -589,6 +604,11 @@ export const defaultWorkerJobHandlers: Record<SeoWorkerJobName, WorkerJobHandler
           quota_batch_id: rec.quotaBatchId,
         }))
       );
+      if (inspectRes?.error) {
+        throw Object.assign(new Error('Failed persisting URL inspection records.'), {
+          code: 'DB_WRITE_FAILED',
+        });
+      }
     }
 
     const nextCursor =
@@ -684,7 +704,7 @@ export const defaultWorkerJobHandlers: Record<SeoWorkerJobName, WorkerJobHandler
       });
 
       if (openIssues.length > 0) {
-        await service.from('seo_technical_issues').upsert(
+        const issueRes = await service.from('seo_technical_issues').upsert(
           openIssues.map((issue) => ({
             issue_key: issue.issueKey,
             issue_type: issue.issueType,
@@ -698,6 +718,11 @@ export const defaultWorkerJobHandlers: Record<SeoWorkerJobName, WorkerJobHandler
           })),
           { onConflict: 'issue_key,affected_path' }
         );
+        if (issueRes?.error) {
+          throw Object.assign(new Error('Failed persisting technical SEO issues.'), {
+            code: 'DB_WRITE_FAILED',
+          });
+        }
       }
     }
 
@@ -730,7 +755,7 @@ export const defaultWorkerJobHandlers: Record<SeoWorkerJobName, WorkerJobHandler
 
     if (isSupabaseConfigured() && groups.length > 0) {
       const service = createSupabaseServiceClient();
-      await service.from('seo_cannibalization_groups').upsert(
+      const groupRes = await service.from('seo_cannibalization_groups').upsert(
         groups.map((g) => ({
           provider_code: g.providerCode,
           query_text: g.queryText,
@@ -745,6 +770,11 @@ export const defaultWorkerJobHandlers: Record<SeoWorkerJobName, WorkerJobHandler
         })),
         { onConflict: 'provider_code,query_text,locale' }
       );
+      if (groupRes?.error) {
+        throw Object.assign(new Error('Failed persisting cannibalization groups.'), {
+          code: 'DB_WRITE_FAILED',
+        });
+      }
     }
 
     return {

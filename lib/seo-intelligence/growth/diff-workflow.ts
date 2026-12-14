@@ -1,6 +1,6 @@
 import { buildCanonicalSeoPageRecords } from '../page-sync';
 import { screenRecommendationCompliance } from '../recommendations';
-import type { SeoRolePermissions } from '../types';
+import type { SeoAdminRole, SeoRolePermissions } from '../types';
 import { computeGrowthOpportunityScore } from './scorer';
 import type {
   GrowthDiffState,
@@ -105,11 +105,34 @@ export function buildComplianceScreenedDiff(params: {
   };
 }
 
+const OWNER_ONLY_DIFF_TARGET_STATES = new Set<GrowthDiffState>([
+  'scheduled',
+  'published',
+  'rolled_back',
+]);
+
+function matchesDiffActor(
+  actorId: string,
+  actorEmail: string | undefined,
+  candidate: string | null | undefined
+): boolean {
+  if (!candidate) return false;
+  const trimmed = candidate.trim();
+  if (!trimmed || trimmed === 'system-growth-engine') return false;
+  if (trimmed === actorId) return true;
+  if (actorEmail && trimmed.toLowerCase() === actorEmail.trim().toLowerCase()) return true;
+  return false;
+}
+
 export function transitionGrowthDiffState(params: {
   diff: GrowthRecommendationDiffRecord;
   targetState: GrowthDiffState;
   permissions: SeoRolePermissions;
   actorId?: string;
+  actorRole?: SeoAdminRole;
+  actorEmail?: string;
+  proposedByUserId?: string | null;
+  proposedByEmail?: string | null;
   expectedVersion?: number;
   expectedCurrentState?: GrowthDiffState;
   allowDestructiveNoindex?: boolean;
@@ -127,12 +150,18 @@ export function transitionGrowthDiffState(params: {
     targetState,
     permissions,
     actorId = 'authorized-operator',
+    actorRole,
+    actorEmail,
+    proposedByUserId,
+    proposedByEmail,
     expectedVersion,
     expectedCurrentState,
     allowDestructiveNoindex = false,
     nowIso = new Date().toISOString(),
     restoreReason,
   } = params;
+
+  const isOwner = actorRole ? actorRole === 'owner' : permissions.canManageAdminUsers;
 
   // Optimistic locking against concurrent approvals/mutations
   if (
@@ -183,6 +212,11 @@ export function transitionGrowthDiffState(params: {
   }
 
   if (
+    targetState === 'analyzed' ||
+    targetState === 'draft_generated' ||
+    targetState === 'compliance_review' ||
+    targetState === 'awaiting_approval' ||
+    targetState === 'detected' ||
     targetState === 'approved' ||
     targetState === 'rejected' ||
     targetState === 'scheduled' ||
@@ -195,6 +229,34 @@ export function transitionGrowthDiffState(params: {
         ok: false,
         errorCode: 'FORBIDDEN_ROLE',
         message: 'Role lacks canApproveChanges permission.',
+      };
+    }
+  }
+
+  // Only firm owner may execute terminal release, scheduling, rollback, or undo scheduled states
+  if (
+    (OWNER_ONLY_DIFF_TARGET_STATES.has(targetState) || diff.workflowState === 'scheduled') &&
+    !isOwner
+  ) {
+    return {
+      ok: false,
+      errorCode: 'OWNER_ROLE_REQUIRED',
+      message: `Only the firm owner may transition diffs to '${targetState}' or modify scheduled releases.`,
+    };
+  }
+
+  // Prevent self-approval and self-publication by the diff's original proposer
+  if (targetState === 'approved' || targetState === 'scheduled' || targetState === 'published') {
+    const initialHistoryProposer = diff.versionHistory[0]?.changedBy;
+    if (
+      matchesDiffActor(actorId, actorEmail, proposedByUserId) ||
+      matchesDiffActor(actorId, actorEmail, proposedByEmail) ||
+      matchesDiffActor(actorId, actorEmail, initialHistoryProposer)
+    ) {
+      return {
+        ok: false,
+        errorCode: 'SELF_APPROVAL_FORBIDDEN',
+        message: 'The author/proposer of a growth diff cannot self-approve or self-publish it.',
       };
     }
   }

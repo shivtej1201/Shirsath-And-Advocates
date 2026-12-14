@@ -89,7 +89,7 @@ export async function POST(request: Request) {
   }
 
   const service = createSupabaseServiceClient();
-  await service.from('seo_source_verifications').upsert(
+  const sourceRes = await service.from('seo_source_verifications').upsert(
     {
       canonical_path: validated.record.canonicalPath,
       source_title: validated.record.sourceTitle,
@@ -105,6 +105,13 @@ export async function POST(request: Request) {
     },
     { onConflict: 'canonical_path,source_url' }
   );
+  if (sourceRes?.error) {
+    return buildSeoApiResponse(
+      { ok: false, errorCode: 'DB_ERROR', message: 'Failed to persist source verification.' },
+      auth.requestId,
+      500
+    );
+  }
 
   await recordSeoAuditLog({
     actorUserId: auth.user.id,

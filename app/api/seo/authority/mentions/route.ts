@@ -110,7 +110,7 @@ export async function POST(request: Request) {
       );
     }
 
-    await service.from('seo_brand_mentions').upsert(
+    const mentionRes = await service.from('seo_brand_mentions').upsert(
       {
         source_domain: res.mention.sourceDomain,
         source_url: res.mention.sourceUrl,
@@ -123,6 +123,13 @@ export async function POST(request: Request) {
       },
       { onConflict: 'source_url' }
     );
+    if (mentionRes?.error) {
+      return buildSeoApiResponse(
+        { ok: false, errorCode: 'DB_ERROR', message: 'Failed to persist brand mention.' },
+        auth.requestId,
+        500
+      );
+    }
 
     await recordSeoAuditLog({
       actorUserId: auth.user.id,
@@ -144,7 +151,7 @@ export async function POST(request: Request) {
     );
   }
 
-  await service.from('seo_backlinks').upsert(
+  const backlinkRes = await service.from('seo_backlinks').upsert(
     {
       source_url: linkRes.assessment.sourceUrl,
       target_path: linkRes.assessment.targetPath,
@@ -159,6 +166,13 @@ export async function POST(request: Request) {
     },
     { onConflict: 'source_url,target_path' }
   );
+  if (backlinkRes?.error) {
+    return buildSeoApiResponse(
+      { ok: false, errorCode: 'DB_ERROR', message: 'Failed to persist backlink assessment.' },
+      auth.requestId,
+      500
+    );
+  }
 
   await recordSeoAuditLog({
     actorUserId: auth.user.id,

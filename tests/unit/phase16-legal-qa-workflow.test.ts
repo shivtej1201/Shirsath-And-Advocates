@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { NextRequest } from 'next/server';
 import { GET as getExpansionRoute } from '@/app/api/seo/expansion/route';
-import { metadata as adminLayoutMetadata } from '@/app/admin/seo/layout';
 import sitemap from '@/app/sitemap';
 import {
   isSafeHttpsExternalUrl,
   serializeSafePreviewJsonLd,
-} from '@/components/seo/DraftBilingualPreview';
+} from '@/lib/seo/preview-security';
+import { proxy } from '@/proxy';
 import { getAdvocateForDistrict } from '@/lib/advocate-mapping';
 import { getRolePermissions } from '@/lib/seo-intelligence/auth';
 import type { SeoAdminUser } from '@/lib/seo-intelligence/types';
@@ -332,9 +332,12 @@ describe('Phase 16 — Bilingual Legal QA, Security & Advocate Approval Workflow
     if (!sSelfOwner.ok) expect(sSelfOwner.errorCode).toBe('SELF_APPROVAL_FORBIDDEN');
   });
 
-  it('enforces preview security, safe URL filtering, JSON-LD XSS escaping, admin noindex, and 742 sitemap lock', async () => {
-    // 1. Admin SEO layout declares explicit noindex, nofollow metadata
-    expect(adminLayoutMetadata.robots).toEqual({ index: false, follow: false });
+  it('enforces preview security, safe URL filtering, JSON-LD XSS escaping, removed-admin noindex 404, and 742 sitemap lock', async () => {
+    // 1. Removed Admin SEO draft route returns non-indexable 404 via proxy
+    const draftProxyRes = proxy(new NextRequest('https://shirsathassociates.in/admin/seo/drafts'));
+    expect(draftProxyRes.status).toBe(404);
+    expect(draftProxyRes.headers.get('x-robots-tag')).toBe('noindex, nofollow');
+    expect(draftProxyRes.headers.get('cache-control')).toContain('no-store');
 
     // 2. Unauthenticated request to /api/seo/expansion never leaks draft payloads (401/503 fail closed)
     const req = new NextRequest('https://shirsathassociates.in/api/seo/expansion');

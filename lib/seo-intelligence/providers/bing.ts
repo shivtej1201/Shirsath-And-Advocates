@@ -248,7 +248,7 @@ export async function saveEncryptedBingConnection(params: {
   const service = createSupabaseServiceClient();
   const nowIso = new Date().toISOString();
 
-  const { data: connRow } = await service
+  const { data: connRow, error: connErr } = await service
     .from('seo_provider_connections')
     .upsert(
       {
@@ -267,18 +267,23 @@ export async function saveEncryptedBingConnection(params: {
     .select('id')
     .single();
 
-  if (connRow?.id) {
-    await service.from('seo_search_properties').upsert(
-      {
-        connection_id: connRow.id,
-        provider_code: 'bing_webmaster',
-        property_uri: params.siteUrl,
-        verification_state: 'verified',
-        is_primary: true,
-        updated_at: nowIso,
-      },
-      { onConflict: 'provider_code,property_uri' }
-    );
+  if (connErr || !connRow?.id) {
+    throw new Error('Failed to persist Bing Webmaster provider connection.');
+  }
+
+  const propWriteRes = await service.from('seo_search_properties').upsert(
+    {
+      connection_id: connRow.id,
+      provider_code: 'bing_webmaster',
+      property_uri: params.siteUrl,
+      verification_state: 'verified',
+      is_primary: true,
+      updated_at: nowIso,
+    },
+    { onConflict: 'provider_code,property_uri' }
+  );
+  if (propWriteRes?.error) {
+    throw new Error('Failed to persist Bing Webmaster site property.');
   }
 }
 

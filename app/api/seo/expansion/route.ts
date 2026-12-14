@@ -380,7 +380,7 @@ export async function POST(request: Request) {
 
   const batchId = String(batchRow.id);
 
-  await service.from('seo_research_location_reconciliations').upsert(
+  const locRes = await service.from('seo_research_location_reconciliations').upsert(
     locations.map((l) => ({
       batch_id: batchId,
       row_number: l.rowNumber,
@@ -400,9 +400,16 @@ export async function POST(request: Request) {
     })),
     { onConflict: 'batch_id,row_number' }
   );
+  if (locRes?.error) {
+    return buildSeoApiResponse(
+      { ok: false, errorCode: 'DB_ERROR', message: 'Failed to persist location reconciliations.' },
+      auth.requestId,
+      500
+    );
+  }
 
   const mappedByIdx = new Map(mapped.map((m) => [m.index, m]));
-  await service.from('seo_research_keyword_records').upsert(
+  const kwRes = await service.from('seo_research_keyword_records').upsert(
     normalized.map((k) => {
       const m = mappedByIdx.get(k.index);
       return {
@@ -425,8 +432,15 @@ export async function POST(request: Request) {
     }),
     { onConflict: 'batch_id,row_number' }
   );
+  if (kwRes?.error) {
+    return buildSeoApiResponse(
+      { ok: false, errorCode: 'DB_ERROR', message: 'Failed to persist keyword research records.' },
+      auth.requestId,
+      500
+    );
+  }
 
-  await service.from('seo_expansion_opportunities').upsert(
+  const oppRes = await service.from('seo_expansion_opportunities').upsert(
     clusters.map((c) => {
       const pre = createDefaultApprovalPreconditions(c);
       return {
@@ -450,6 +464,13 @@ export async function POST(request: Request) {
     }),
     { onConflict: 'cluster_id', ignoreDuplicates: true }
   );
+  if (oppRes?.error) {
+    return buildSeoApiResponse(
+      { ok: false, errorCode: 'DB_ERROR', message: 'Failed to persist expansion opportunity records.' },
+      auth.requestId,
+      500
+    );
+  }
 
   await recordSeoAuditLog({
     actorUserId: auth.user.id,
@@ -536,11 +557,19 @@ export async function PATCH(request: Request) {
   }
 
   const service = createSupabaseServiceClient();
-  const { data: existingRow } = await service
+  const { data: existingRow, error: lookupError } = await service
     .from('seo_expansion_opportunities')
     .select('*')
     .eq('cluster_id', cluster.clusterId)
     .maybeSingle();
+
+  if (lookupError) {
+    return buildSeoApiResponse(
+      { ok: false, errorCode: 'DB_ERROR', message: 'Failed to load expansion opportunity record.' },
+      auth.requestId,
+      500
+    );
+  }
 
   const currentRecord: ExpansionApprovalRecord | undefined = existingRow
     ? {
@@ -590,7 +619,7 @@ export async function PATCH(request: Request) {
     );
   }
 
-  await service.from('seo_expansion_opportunities').upsert(
+  const upsertRes = await service.from('seo_expansion_opportunities').upsert(
     {
       cluster_id: cluster.clusterId,
       priority_order: cluster.priorityOrder,
@@ -616,6 +645,14 @@ export async function PATCH(request: Request) {
     },
     { onConflict: 'cluster_id' }
   );
+
+  if (upsertRes?.error) {
+    return buildSeoApiResponse(
+      { ok: false, errorCode: 'DB_ERROR', message: 'Failed to persist expansion approval transition.' },
+      auth.requestId,
+      500
+    );
+  }
 
   await recordSeoAuditLog({
     actorUserId: auth.user.id,

@@ -1,5 +1,5 @@
 import { screenRecommendationCompliance } from '../recommendations';
-import type { SeoRolePermissions } from '../types';
+import type { SeoAdminRole, SeoRolePermissions } from '../types';
 import type {
   ExternalReviewActionRecord,
   ExternalReviewActionState,
@@ -51,6 +51,24 @@ export function screenExternalActionEthics(instruction: string): {
   };
 }
 
+const OWNER_ONLY_EXTERNAL_ACTION_STATES = new Set<ExternalReviewActionState>([
+  'approved',
+  'action_completed',
+]);
+
+function matchesExternalActionActor(
+  actorId: string,
+  actorEmail: string | undefined,
+  candidate: unknown
+): boolean {
+  if (typeof candidate !== 'string') return false;
+  const trimmed = candidate.trim();
+  if (!trimmed || trimmed === 'system-authority-engine') return false;
+  if (trimmed === actorId) return true;
+  if (actorEmail && trimmed.toLowerCase() === actorEmail.trim().toLowerCase()) return true;
+  return false;
+}
+
 export function buildScreenedExternalReviewAction(input: {
   actionCode: string;
   actionType: ExternalReviewActionRecord['actionType'];
@@ -59,6 +77,8 @@ export function buildScreenedExternalReviewAction(input: {
   beforeValue?: string;
   afterValue?: string;
   evidence?: Record<string, unknown>;
+  proposedByUserId?: string;
+  proposedByEmail?: string;
 }): ExternalReviewActionRecord {
   const ethics = screenExternalActionEthics(input.proposedInstruction);
   const nowIso = new Date().toISOString();
@@ -66,6 +86,11 @@ export function buildScreenedExternalReviewAction(input: {
   const workflowState: ExternalReviewActionState = ethics.allowed
     ? 'awaiting_approval'
     : 'review_required';
+  const mergedEvidence: Record<string, unknown> = {
+    ...(input.evidence ?? { platformOrUrl: input.platformOrUrl.trim() }),
+    ...(input.proposedByUserId ? { proposedByUserId: input.proposedByUserId } : {}),
+    ...(input.proposedByEmail ? { proposedByEmail: input.proposedByEmail } : {}),
+  };
 
   return {
     actionCode: input.actionCode,
@@ -74,7 +99,7 @@ export function buildScreenedExternalReviewAction(input: {
     proposedInstruction: input.proposedInstruction.trim(),
     beforeValue: input.beforeValue ?? 'Unverified external listing state',
     afterValue: input.afterValue ?? input.proposedInstruction.trim(),
-    evidence: input.evidence ?? { platformOrUrl: input.platformOrUrl.trim() },
+    evidence: mergedEvidence,
     complianceStatus,
     workflowState,
     complianceNotes: ethics.allowed
@@ -85,7 +110,7 @@ export function buildScreenedExternalReviewAction(input: {
     actionHistory: [
       {
         workflowState,
-        changedBy: 'system-authority-engine',
+        changedBy: input.proposedByUserId ?? 'system-authority-engine',
         changedAt: nowIso,
         note: `Screened (${complianceStatus}).`,
       },
@@ -98,6 +123,8 @@ export function transitionExternalReviewAction(params: {
   targetState: ExternalReviewActionState;
   permissions: SeoRolePermissions;
   reviewerId?: string;
+  actorRole?: SeoAdminRole;
+  actorEmail?: string;
   note?: string;
   nowIso?: string;
 }):
@@ -108,9 +135,21 @@ export function transitionExternalReviewAction(params: {
     targetState,
     permissions,
     reviewerId = 'authorized-reviewer',
+    actorRole,
+    actorEmail,
     note,
     nowIso = new Date().toISOString(),
   } = params;
+
+  const isOwner = actorRole ? actorRole === 'owner' : permissions.canManageAdminUsers;
+
+  if (!permissions.canApproveChanges) {
+    return {
+      ok: false,
+      errorCode: 'FORBIDDEN_ROLE',
+      message: 'External review actions require reviewer or owner approval authority.',
+    };
+  }
 
   const allowedNext = ALLOWED_EXTERNAL_ACTION_TRANSITIONS[action.workflowState];
   if (!allowedNext.includes(targetState)) {
@@ -138,16 +177,32 @@ export function transitionExternalReviewAction(params: {
   }
 
   if (
-    targetState === 'approved' ||
-    targetState === 'rejected' ||
-    targetState === 'action_completed' ||
-    targetState === 'monitoring'
+    OWNER_ONLY_EXTERNAL_ACTION_STATES.has(targetState) ||
+    OWNER_ONLY_EXTERNAL_ACTION_STATES.has(action.workflowState)
   ) {
-    if (!permissions.canApproveChanges) {
+    if (!isOwner) {
       return {
         ok: false,
-        errorCode: 'FORBIDDEN_ROLE',
-        message: 'External review actions require reviewer/owner approval authority.',
+        errorCode: 'OWNER_ROLE_REQUIRED',
+        message: 'Human firm owner approval is required for authorizing or modifying approved off-site external actions.',
+      };
+    }
+  }
+
+  if (OWNER_ONLY_EXTERNAL_ACTION_STATES.has(targetState)) {
+    const evidenceProposerId = action.evidence?.proposedByUserId;
+    const evidenceProposerEmail = action.evidence?.proposedByEmail;
+    const initialHistoryActor = action.actionHistory[0]?.changedBy;
+
+    if (
+      matchesExternalActionActor(reviewerId, actorEmail, evidenceProposerId) ||
+      matchesExternalActionActor(reviewerId, actorEmail, evidenceProposerEmail) ||
+      matchesExternalActionActor(reviewerId, actorEmail, initialHistoryActor)
+    ) {
+      return {
+        ok: false,
+        errorCode: 'SELF_APPROVAL_FORBIDDEN',
+        message: 'The user who proposed an external review action cannot self-approve or self-complete it.',
       };
     }
   }

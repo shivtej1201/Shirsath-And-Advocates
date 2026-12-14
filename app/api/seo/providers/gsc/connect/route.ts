@@ -1,6 +1,8 @@
 import {
   authenticateSeoAdmin,
+  buildAdminPanelDisabledResponse,
   buildSeoApiResponse,
+  isAdminPanelEnabled,
 } from '@/lib/seo-intelligence/auth';
 import { recordSeoAuditLog } from '@/lib/seo-intelligence/db';
 import {
@@ -13,6 +15,9 @@ export async function POST(request: Request) {
   const auth = await authenticateSeoAdmin({ request, requiredPermission: 'canManageProviders' });
   if (!auth.ok) {
     return auth.response;
+  }
+  if (!isAdminPanelEnabled()) {
+    return buildAdminPanelDisabledResponse(auth.requestId);
   }
 
   try {

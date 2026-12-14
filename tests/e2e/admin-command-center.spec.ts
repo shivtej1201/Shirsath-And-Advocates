@@ -1,47 +1,40 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('Admin SEO Command Center Security & Access Control', () => {
-  test('unauthenticated requests to /admin/seo redirect cleanly to /admin/login with noindex headers', async ({
+test.describe('Admin Panel Removal & Residual Security Regression', () => {
+  test('all removed /admin routes return non-indexable 404 without login forms or redirects', async ({
     page,
+    request,
   }) => {
-    const response = await page.goto('/admin/seo', { waitUntil: 'domcontentloaded' });
-    expect(response).not.toBeNull();
-    expect(page.url()).toContain('/admin/login');
+    const res = await page.goto('/admin/seo', { waitUntil: 'domcontentloaded' });
+    expect(res).not.toBeNull();
+    expect(res?.status()).toBe(404);
+    expect(page.url()).not.toContain('/admin/login');
 
     const robotsMeta = await page.locator('meta[name="robots"]').getAttribute('content');
     expect(robotsMeta?.toLowerCase()).toContain('noindex');
     expect(robotsMeta?.toLowerCase()).toContain('nofollow');
+    await expect(page.locator('input[type="password"]')).toHaveCount(0);
 
-    // No public signup UI exists on login page
-    await expect(page.getByRole('heading', { name: /SEO Command Center/i })).toBeVisible();
-    await expect(page.getByRole('link', { name: /sign up|register|create account/i })).toHaveCount(0);
-    await expect(page.getByRole('button', { name: /sign up|register|create account/i })).toHaveCount(
-      0
-    );
-  });
-
-  test('/admin/seo/* sub-routes do not get rewritten to /en/* and fail closed when unauthenticated', async ({
-    request,
-  }) => {
-    for (const protectedRoute of [
+    for (const removedRoute of [
+      '/admin',
+      '/Admin',
+      '/admin/login',
       '/admin/seo/pages',
       '/admin/seo/queries',
       '/admin/seo/opportunities',
       '/admin/seo/impact',
       '/admin/seo/authority',
     ]) {
-      const res = await request.get(protectedRoute, { maxRedirects: 0 });
-      expect([307, 303, 302]).toContain(res.status());
-      const location = res.headers()['location'] ?? '';
-      expect(location).toContain('/admin/login');
-      expect(location).not.toContain('/en/');
-      expect(res.headers()['x-robots-tag']).toBe('noindex, nofollow');
-      expect(res.headers()['cache-control'] ?? '').toContain('no-store');
-      const rawBody = await res.text();
-      expect(rawBody).not.toMatch(/Supabase Host:|ExpansionReviewClient|__next_error__/i);
+      const routeRes = await request.get(removedRoute, { maxRedirects: 0 });
+      expect(routeRes.status()).toBe(404);
+      expect(routeRes.headers()['location']).toBeUndefined();
+      expect(routeRes.headers()['x-robots-tag']).toBe('noindex, nofollow');
+      expect(routeRes.headers()['cache-control'] ?? '').toContain('no-store');
+      const rawBody = await routeRes.text();
+      expect(rawBody).not.toMatch(/Supabase Host:|ExpansionReviewClient|AdminLoginClient|Sign In/i);
     }
 
-    // Spoofed auth cookie must still fail closed on server without leaking held drafts or DB metadata
+    // Spoofed auth cookies must also receive non-indexable 404 with zero held draft or DB disclosures
     for (const sensitiveRoute of [
       '/admin/seo/drafts',
       '/admin/seo/drafts/P9_2-DRAFT-WILLS-SUCCESSION',
@@ -53,8 +46,8 @@ test.describe('Admin SEO Command Center Security & Access Control', () => {
         maxRedirects: 0,
         headers: { cookie: 'sb-pdsszcbepiqfhdpdjzln-auth-token=forged-spoofed-token' },
       });
-      expect([307, 303, 302]).toContain(spoofedRes.status());
-      expect(spoofedRes.headers()['location'] ?? '').toContain('/admin/login');
+      expect(spoofedRes.status()).toBe(404);
+      expect(spoofedRes.headers()['location']).toBeUndefined();
       expect(spoofedRes.headers()['x-robots-tag']).toBe('noindex, nofollow');
       expect(spoofedRes.headers()['cache-control'] ?? '').toContain('no-store');
       const spoofedBody = await spoofedRes.text();
@@ -72,6 +65,7 @@ test.describe('Admin SEO Command Center Security & Access Control', () => {
       '/api/seo/reports/export?format=xlsx&scope=all',
       '/api/seo/growth/diffs',
       '/api/seo/authority/entity',
+      '/api/seo/providers/gsc/callback?code=fake&state=fake',
     ]) {
       const apiRes = await request.get(apiPath);
       expect([401, 503]).toContain(apiRes.status());
@@ -84,11 +78,19 @@ test.describe('Admin SEO Command Center Security & Access Control', () => {
     expect(methodCheck.headers()['x-robots-tag']).toBe('noindex, nofollow');
   });
 
-  test('/robots.txt blocks search indexing of /admin/ and /api/', async ({ request }) => {
+  test('/robots.txt blocks search indexing of /admin/ and /api/ and public pages omit admin links', async ({
+    page,
+    request,
+  }) => {
     const res = await request.get('/robots.txt');
     expect(res.status()).toBe(200);
     const body = await res.text();
     expect(body).toContain('/admin/');
     expect(body).toContain('/api/');
+
+    for (const pubPath of ['/', '/mr']) {
+      await page.goto(pubPath, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('a[href*="/admin"]')).toHaveCount(0);
+    }
   });
 });

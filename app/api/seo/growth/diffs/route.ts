@@ -19,32 +19,36 @@ import {
 } from '@/lib/seo-intelligence/growth/types';
 import { createSupabaseServiceClient, isSupabaseConfigured } from '@/lib/supabase/server';
 
-const CreateDiffSchema = z.object({
-  diffCode: z.string().trim().min(3).max(64).optional(),
-  recCode: z.string().trim().min(3).max(64).nullable().optional(),
-  canonicalPath: z.string().trim().min(1).max(300),
-  targetField: z.enum([
-    'meta_title',
-    'meta_description',
-    'h1_subheading',
-    'page_intro',
-    'legal_section',
-    'faq_answer',
-    'internal_links',
-    'schema_facts',
-  ]),
-  afterContent: z.string().trim().min(10).max(2500),
-  evidence: z.record(z.string(), z.unknown()).optional(),
-});
+const CreateDiffSchema = z
+  .object({
+    diffCode: z.string().trim().min(3).max(64).optional(),
+    recCode: z.string().trim().min(3).max(64).nullable().optional(),
+    canonicalPath: z.string().trim().min(1).max(300),
+    targetField: z.enum([
+      'meta_title',
+      'meta_description',
+      'h1_subheading',
+      'page_intro',
+      'legal_section',
+      'faq_answer',
+      'internal_links',
+      'schema_facts',
+    ]),
+    afterContent: z.string().trim().min(10).max(2500),
+    evidence: z.record(z.string(), z.unknown()).optional(),
+  })
+  .strict();
 
-const PatchDiffSchema = z.object({
-  diffCode: z.string().trim().min(3).max(64),
-  targetState: z.enum(GROWTH_DIFF_STATES),
-  expectedVersion: z.number().int().positive().optional(),
-  expectedCurrentState: z.enum(GROWTH_DIFF_STATES).optional(),
-  allowDestructiveNoindex: z.boolean().optional(),
-  restoreReason: z.string().trim().max(400).optional(),
-});
+const PatchDiffSchema = z
+  .object({
+    diffCode: z.string().trim().min(3).max(64),
+    targetState: z.enum(GROWTH_DIFF_STATES),
+    expectedVersion: z.number().int().positive().optional(),
+    expectedCurrentState: z.enum(GROWTH_DIFF_STATES).optional(),
+    allowDestructiveNoindex: z.boolean().optional(),
+    restoreReason: z.string().trim().max(400).optional(),
+  })
+  .strict();
 
 function mapRowToDiffRecord(row: Record<string, unknown>): GrowthRecommendationDiffRecord {
   const complianceRaw = row.compliance_status;
@@ -253,11 +257,19 @@ export async function PATCH(request: Request) {
   }
 
   const service = createSupabaseServiceClient();
-  const { data: existingRow } = await service
+  const { data: existingRow, error: lookupErr } = await service
     .from('seo_recommendation_diffs')
     .select('*')
     .eq('diff_code', parsed.data.diffCode)
     .maybeSingle();
+
+  if (lookupErr) {
+    return buildSeoApiResponse(
+      { ok: false, errorCode: 'DB_ERROR', message: 'Failed to load growth diff record.' },
+      auth.requestId,
+      500
+    );
+  }
 
   if (!existingRow) {
     return buildSeoApiResponse(
@@ -273,6 +285,10 @@ export async function PATCH(request: Request) {
     targetState: parsed.data.targetState,
     permissions: auth.permissions,
     actorId: auth.user.id,
+    actorRole: auth.user.role,
+    actorEmail: auth.user.email,
+    proposedByUserId:
+      typeof existingRow.proposed_by_user_id === 'string' ? existingRow.proposed_by_user_id : null,
     expectedVersion: parsed.data.expectedVersion,
     expectedCurrentState: parsed.data.expectedCurrentState,
     allowDestructiveNoindex: parsed.data.allowDestructiveNoindex,
@@ -281,9 +297,10 @@ export async function PATCH(request: Request) {
 
   if (!transition.ok) {
     const status =
-      transition.errorCode === 'FORBIDDEN_ROLE'
+      transition.errorCode === 'FORBIDDEN_ROLE' || transition.errorCode === 'OWNER_ROLE_REQUIRED'
         ? 403
-        : transition.errorCode === 'CONCURRENT_STATE_CONFLICT'
+        : transition.errorCode === 'CONCURRENT_STATE_CONFLICT' ||
+            transition.errorCode === 'SELF_APPROVAL_FORBIDDEN'
           ? 409
           : 422;
     return buildSeoApiResponse(
@@ -311,7 +328,15 @@ export async function PATCH(request: Request) {
     .eq('version', existing.version)
     .select('id');
 
-  if (updateErr || !updatedRows?.length) {
+  if (updateErr) {
+    return buildSeoApiResponse(
+      { ok: false, errorCode: 'DB_ERROR', message: 'Failed to persist diff transition.' },
+      auth.requestId,
+      500
+    );
+  }
+
+  if (!updatedRows?.length) {
     return buildSeoApiResponse(
       {
         ok: false,
@@ -323,8 +348,27 @@ export async function PATCH(request: Request) {
     );
   }
 
+  const revertDiffUpdate = async (): Promise<boolean> => {
+    const revertRes = await service
+      .from('seo_recommendation_diffs')
+      .update({
+        workflow_state: existingRow.workflow_state,
+        version: existingRow.version,
+        version_history: existingRow.version_history,
+        approved_by_user_id: existingRow.approved_by_user_id,
+        approved_at: existingRow.approved_at,
+        published_at: existingRow.published_at,
+        rolled_back_at: existingRow.rolled_back_at,
+        updated_at: existingRow.updated_at,
+      })
+      .eq('id', existingRow.id)
+      .eq('version', transition.diff.version)
+      .select('id');
+    return !revertRes?.error;
+  };
+
   if (transition.rollbackSnapshot) {
-    await service.from('seo_rollback_snapshots').insert({
+    const snapRes = await service.from('seo_rollback_snapshots').insert({
       diff_id: existingRow.id,
       snapshot_payload: transition.rollbackSnapshot,
       restored_by_user_id:
@@ -332,10 +376,24 @@ export async function PATCH(request: Request) {
       restored_at: transition.rollbackSnapshot.restoredAt,
       restore_reason: transition.rollbackSnapshot.restoreReason,
     });
+    if (snapRes?.error) {
+      const reverted = await revertDiffUpdate();
+      return buildSeoApiResponse(
+        {
+          ok: false,
+          errorCode: 'DB_ERROR',
+          message: reverted
+            ? 'Failed to persist rollback snapshot; diff state reverted cleanly.'
+            : 'Failed to persist rollback snapshot and diff rollback compensation.',
+        },
+        auth.requestId,
+        500
+      );
+    }
   }
 
   if (transition.diff.workflowState === 'published') {
-    await service.from('seo_change_publications').insert({
+    const pubRes = await service.from('seo_change_publications').insert({
       diff_id: existingRow.id,
       publication_mode: 'patch_manifest',
       published_by_user_id: auth.user.id,
@@ -343,6 +401,20 @@ export async function PATCH(request: Request) {
       bundle_reference: `growth-patch-${transition.diff.diffCode}-v${transition.diff.version}`,
       verification_status: 'pending_deploy',
     });
+    if (pubRes?.error) {
+      const reverted = await revertDiffUpdate();
+      return buildSeoApiResponse(
+        {
+          ok: false,
+          errorCode: 'DB_ERROR',
+          message: reverted
+            ? 'Failed to record publication manifest; diff state reverted cleanly.'
+            : 'Failed to record publication manifest and diff rollback compensation.',
+        },
+        auth.requestId,
+        500
+      );
+    }
   }
 
   await recordSeoAuditLog({

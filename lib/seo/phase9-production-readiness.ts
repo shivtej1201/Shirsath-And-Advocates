@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sitemap from '@/app/sitemap';
-import { getSiteUrl, isIndexingAllowed } from '@/lib/constants';
+import { CURRENT_DEPLOYED_PRODUCTION_ORIGIN, getSiteUrl, isIndexingAllowed } from '@/lib/constants';
 import { getBaselineNapListingsAndSources } from '@/lib/seo-intelligence/authority/nap-and-backlinks';
 import { detectCannibalizationGroups } from '@/lib/seo-intelligence/cannibalization';
 import { getProviderEnvStatus } from '@/lib/seo-intelligence/providers/status';
@@ -469,8 +469,7 @@ export function buildPhase9ProductionMonitoringSnapshot(): Phase9MonitoringCheck
             ? 'WARNING: All 742 canonical/hreflang pairs valid, but NEXT_PUBLIC_SITE_URL is still a local loopback host in local env.'
             : 'OK: All 742 canonical/hreflang pairs and indexability controls pass cleanly.'
           : `CRITICAL: Found ${brokenCanonicalOrHreflang} canonical/hreflang pairing error(s).`,
-      recoveryAction:
-        'Set NEXT_PUBLIC_SITE_URL=https://shirsathassociates.in in production Vercel environment before live indexing.',
+      recoveryAction: `Set NEXT_PUBLIC_SITE_URL to the verified production HTTPS origin (e.g. ${CURRENT_DEPLOYED_PRODUCTION_ORIGIN}) in the Vercel environment before live indexing.`,
     },
     {
       monitorKey: 'provider_failures',
@@ -483,9 +482,9 @@ export function buildPhase9ProductionMonitoringSnapshot(): Phase9MonitoringCheck
       alertMessage:
         envStatus.gscConfigured && envStatus.bingConfigured
           ? 'OK: GSC OAuth and Bing Webmaster credentials configured.'
-          : 'BLOCKED / NOT_CONFIGURED: Missing GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SEO_TOKEN_ENCRYPTION_KEY, BING_WEBMASTER_API_KEY, BING_WEBMASTER_SITE_URL.',
+          : 'BLOCKED / NOT_CONFIGURED: External search-provider credentials are unset in this environment (GSC & Bing sync skipped safely).',
       recoveryAction:
-        'Configure Google Cloud OAuth credentials, Bing API key, and 32-byte SEO_TOKEN_ENCRYPTION_KEY on server, then authorize via /admin/seo/operations.',
+        'Configure Google Cloud OAuth, Bing API key, and token encryption credentials in authorized Vercel server environment variables before enabling provider cron jobs.',
     },
     {
       monitorKey: 'authentication_failures',
@@ -494,10 +493,10 @@ export function buildPhase9ProductionMonitoringSnapshot(): Phase9MonitoringCheck
       observedState: `cronSecretConfigured=${envStatus.cronSecretConfigured}, rbacDbAvailable=${envStatus.supabaseServiceRoleConfigured}`,
       alertMessage:
         envStatus.cronSecretConfigured && envStatus.supabaseServiceRoleConfigured
-          ? 'OK: Supabase Auth RBAC allowlist and CRON_SECRET bearer guard are active.'
-          : 'ALERT: CRON_SECRET or SUPABASE_SERVICE_ROLE_KEY unset; protected routes fail closed cleanly (401/503), blocking cron execution and admin sign-in.',
+          ? 'OK: Supabase Auth RBAC allowlist and cron bearer guard are active.'
+          : 'ALERT: Cron secret or Supabase service-role credentials unset; protected routes fail closed cleanly (401/503) while public website stays unaffected.',
       recoveryAction:
-        'Provision CRON_SECRET (>= 32 random chars) in Vercel env and seed owner account in public.seo_admin_users.',
+        'Provision deployment cron bearer token (>= 32 random chars) and Supabase server credentials in Vercel when authorizing backend telemetry persistence.',
     },
     {
       monitorKey: 'failed_background_jobs',
@@ -506,9 +505,9 @@ export function buildPhase9ProductionMonitoringSnapshot(): Phase9MonitoringCheck
       observedState: `cronJobsDefined=10, dbWorkerReady=${envStatus.supabaseServiceRoleConfigured}`,
       alertMessage: envStatus.supabaseServiceRoleConfigured
         ? 'OK: PostgreSQL worker queue ready across 10 scheduled cron jobs in vercel.json.'
-        : 'DEGRADED: Worker runner operational offline, but live cron jobs return 503 CONFIGURATION_ERROR until Supabase service role & CRON_SECRET are set.',
+        : 'DEGRADED: Worker runner operational offline, but live cron jobs return 503 CONFIGURATION_ERROR safely until Supabase & cron credentials are authorized.',
       recoveryAction:
-        'Inspect seo_worker_runs via /admin/seo/operations; cancel stalled runs with POST /api/seo/workers/[runId]/cancel.',
+        'Inspect seo_worker_runs via authorized Supabase SQL view / backend API logs when database persistence is enabled.',
     },
     {
       monitorKey: 'database_errors',
@@ -517,9 +516,9 @@ export function buildPhase9ProductionMonitoringSnapshot(): Phase9MonitoringCheck
       observedState: `host=${envStatus.supabaseUrlHost ?? 'NONE'}, serviceRoleConfigured=${envStatus.supabaseServiceRoleConfigured}, sqlFilesValidated=${envStatus.migrations.filter((m) => m.localSqlValidated).length}/${envStatus.migrations.length}`,
       alertMessage: envStatus.supabaseServiceRoleConfigured
         ? 'OK: Supabase service client configured and migrations validated.'
-        : `CRITICAL / BLOCKED: Host ${envStatus.supabaseUrlHost ?? 'unset'} detected, but SUPABASE_SERVICE_ROLE_KEY is placeholder/missing. Live migrations (001..005) cannot be verified or applied remotely.`,
+        : `CRITICAL / BLOCKED: Supabase host=${envStatus.supabaseUrlHost ?? 'unset'}, service-role key placeholder/missing; all ${envStatus.migrations.length} ordered SQL migrations await owner authorization before production execution.`,
       recoveryAction:
-        'Set valid server-only SUPABASE_SERVICE_ROLE_KEY, apply supabase/migrations/*.sql in exact timestamp order, then verify GET /api/ready returns 200.',
+        'Set valid server-only Supabase service-role credentials, apply all ordered supabase/migrations/*.sql files, and verify GET /api/ready returns 200.',
     },
     {
       monitorKey: 'unexpected_publication_changes',
@@ -541,7 +540,7 @@ export function buildPhase9ProductionMonitoringSnapshot(): Phase9MonitoringCheck
       alertMessage:
         'STALE / NOT_CONFIGURED: No live GSC or Bing snapshots synced; all impression/click/CTR/position fields remain null.',
       recoveryAction:
-        'Connect GSC & Bing in /admin/seo/operations and trigger gsc_sync + bing_sync worker runs once live DB & secrets are configured.',
+        'Authorize GSC & Bing provider configuration and verified deployment before running gsc_sync and bing_sync scheduled cron jobs.',
     },
   ];
 }

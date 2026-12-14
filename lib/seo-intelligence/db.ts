@@ -24,7 +24,7 @@ export async function recordSeoAuditLog(params: {
 
   try {
     const service = createSupabaseServiceClient();
-    await service.from('seo_audit_logs').insert({
+    const auditRes = await service.from('seo_audit_logs').insert({
       actor_user_id: params.actorUserId ?? null,
       action: params.action,
       resource_type: params.resourceType,
@@ -32,6 +32,16 @@ export async function recordSeoAuditLog(params: {
       metadata: params.metadata ?? {},
       request_id: params.requestId ?? null,
     });
+    if (auditRes?.error) {
+      logger.warn({
+        event: 'SEO_AUDIT_LOG_FAILED',
+        route: '/api/seo/audit',
+        meta: {
+          action: params.action,
+          error: auditRes.error.message || 'db_insert_error',
+        },
+      });
+    }
   } catch (err) {
     logger.warn({
       event: 'SEO_AUDIT_LOG_FAILED',

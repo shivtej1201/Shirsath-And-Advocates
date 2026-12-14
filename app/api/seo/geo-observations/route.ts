@@ -2,7 +2,9 @@ import { z } from 'zod';
 import type { Locale } from '@/lib/constants';
 import {
   authenticateSeoAdmin,
+  buildAdminPanelDisabledResponse,
   buildSeoApiResponse,
+  isAdminPanelEnabled,
 } from '@/lib/seo-intelligence/auth';
 import { recordSeoAuditLog } from '@/lib/seo-intelligence/db';
 import {
@@ -35,6 +37,9 @@ export async function GET(request: Request) {
   const auth = await authenticateSeoAdmin({ request, requiredPermission: 'canViewDashboard' });
   if (!auth.ok) {
     return auth.response;
+  }
+  if (!isAdminPanelEnabled()) {
+    return buildAdminPanelDisabledResponse(auth.requestId);
   }
 
   const url = new URL(request.url);
@@ -75,6 +80,9 @@ export async function POST(request: Request) {
   });
   if (!auth.ok) {
     return auth.response;
+  }
+  if (!isAdminPanelEnabled()) {
+    return buildAdminPanelDisabledResponse(auth.requestId);
   }
 
   let body: unknown;

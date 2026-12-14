@@ -1,7 +1,9 @@
 import { z } from 'zod';
 import {
   authenticateSeoAdmin,
+  buildAdminPanelDisabledResponse,
   buildSeoApiResponse,
+  isAdminPanelEnabled,
 } from '@/lib/seo-intelligence/auth';
 import { recordSeoAuditLog } from '@/lib/seo-intelligence/db';
 import { detectContentOpportunities } from '@/lib/seo-intelligence/content-gap';
@@ -24,6 +26,9 @@ export async function GET(request: Request) {
   const auth = await authenticateSeoAdmin({ request, requiredPermission: 'canViewDashboard' });
   if (!auth.ok) {
     return auth.response;
+  }
+  if (!isAdminPanelEnabled()) {
+    return buildAdminPanelDisabledResponse(auth.requestId);
   }
 
   if (!isSupabaseConfigured()) {
@@ -51,6 +56,9 @@ export async function PATCH(request: Request) {
   const auth = await authenticateSeoAdmin({ request, requiredPermission: 'canApproveChanges' });
   if (!auth.ok) {
     return auth.response;
+  }
+  if (!isAdminPanelEnabled()) {
+    return buildAdminPanelDisabledResponse(auth.requestId);
   }
 
   let body: unknown;

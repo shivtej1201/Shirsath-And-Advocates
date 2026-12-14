@@ -1,5 +1,6 @@
 import dns from 'node:dns/promises';
 import net from 'node:net';
+import { CURRENT_DEPLOYED_PRODUCTION_ORIGIN } from '@/lib/constants';
 
 const PRIVATE_HOSTNAME_PATTERN =
   /^(?:localhost|.*\.localhost|.*\.local|.*\.internal|metadata\.google\.internal|169\.254\.\d+\.\d+)$/i;
@@ -212,7 +213,7 @@ export async function fetchSafeExternalResource(params: {
         redirect: 'manual',
         signal: controller.signal,
         headers: {
-          'User-Agent': 'ShirsathAssociatesAuthorityAudit/1.0 (+https://shirsathassociates.in)',
+          'User-Agent': `ShirsathAssociatesAuthorityAudit/1.0 (+${CURRENT_DEPLOYED_PRODUCTION_ORIGIN})`,
         },
       });
       clearTimeout(timer);

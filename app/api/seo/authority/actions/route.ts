@@ -17,26 +17,30 @@ import {
 import { recordSeoAuditLog } from '@/lib/seo-intelligence/db';
 import { createSupabaseServiceClient, isSupabaseConfigured } from '@/lib/supabase/server';
 
-const CreateActionSchema = z.object({
-  actionCode: z.string().trim().min(3).max(64).optional(),
-  actionType: z.enum([
-    'nap_correction',
-    'profile_update',
-    'toxic_link_review',
-    'citation_verification',
-    'bar_listing_submission',
-  ]),
-  platformOrUrl: z.string().trim().min(3).max(350),
-  proposedInstruction: z.string().trim().min(10).max(1500),
-  beforeValue: z.string().trim().max(500).optional(),
-  afterValue: z.string().trim().max(500).optional(),
-});
+const CreateActionSchema = z
+  .object({
+    actionCode: z.string().trim().min(3).max(64).optional(),
+    actionType: z.enum([
+      'nap_correction',
+      'profile_update',
+      'toxic_link_review',
+      'citation_verification',
+      'bar_listing_submission',
+    ]),
+    platformOrUrl: z.string().trim().min(3).max(350),
+    proposedInstruction: z.string().trim().min(10).max(1500),
+    beforeValue: z.string().trim().max(500).optional(),
+    afterValue: z.string().trim().max(500).optional(),
+  })
+  .strict();
 
-const PatchActionSchema = z.object({
-  actionCode: z.string().trim().min(3).max(64),
-  targetState: z.enum(EXTERNAL_REVIEW_ACTION_STATES),
-  note: z.string().trim().max(400).optional(),
-});
+const PatchActionSchema = z
+  .object({
+    actionCode: z.string().trim().min(3).max(64),
+    targetState: z.enum(EXTERNAL_REVIEW_ACTION_STATES),
+    note: z.string().trim().max(400).optional(),
+  })
+  .strict();
 
 function mapRowToAction(row: Record<string, unknown>): ExternalReviewActionRecord {
   const complianceRaw = row.compliance_status;
@@ -140,10 +144,12 @@ export async function POST(request: Request) {
     proposedInstruction: parsed.data.proposedInstruction,
     beforeValue: parsed.data.beforeValue,
     afterValue: parsed.data.afterValue,
+    proposedByUserId: auth.user.id,
+    proposedByEmail: auth.user.email,
   });
 
   const service = createSupabaseServiceClient();
-  await service.from('seo_external_review_actions').upsert(
+  const upsertRes = await service.from('seo_external_review_actions').upsert(
     {
       action_code: record.actionCode,
       action_type: record.actionType,
@@ -160,6 +166,14 @@ export async function POST(request: Request) {
     },
     { onConflict: 'action_code' }
   );
+
+  if (upsertRes?.error) {
+    return buildSeoApiResponse(
+      { ok: false, errorCode: 'DB_ERROR', message: 'Failed to persist external review action.' },
+      auth.requestId,
+      500
+    );
+  }
 
   await recordSeoAuditLog({
     actorUserId: auth.user.id,
@@ -211,11 +225,19 @@ export async function PATCH(request: Request) {
   }
 
   const service = createSupabaseServiceClient();
-  const { data: existingRow } = await service
+  const { data: existingRow, error: lookupError } = await service
     .from('seo_external_review_actions')
     .select('*')
     .eq('action_code', parsed.data.actionCode)
     .maybeSingle();
+
+  if (lookupError) {
+    return buildSeoApiResponse(
+      { ok: false, errorCode: 'DB_ERROR', message: 'Failed to load external review action.' },
+      auth.requestId,
+      500
+    );
+  }
 
   if (!existingRow) {
     return buildSeoApiResponse(
@@ -231,11 +253,18 @@ export async function PATCH(request: Request) {
     targetState: parsed.data.targetState,
     permissions: auth.permissions,
     reviewerId: auth.user.id,
+    actorRole: auth.user.role,
+    actorEmail: auth.user.email,
     note: parsed.data.note,
   });
 
   if (!result.ok) {
-    const status = result.errorCode === 'FORBIDDEN_ROLE' ? 403 : 422;
+    const status =
+      result.errorCode === 'FORBIDDEN_ROLE' || result.errorCode === 'OWNER_ROLE_REQUIRED'
+        ? 403
+        : result.errorCode === 'SELF_APPROVAL_FORBIDDEN'
+          ? 409
+          : 422;
     return buildSeoApiResponse(
       { ok: false, errorCode: result.errorCode, message: result.message },
       auth.requestId,
@@ -243,7 +272,7 @@ export async function PATCH(request: Request) {
     );
   }
 
-  await service
+  const updateRes = await service
     .from('seo_external_review_actions')
     .update({
       workflow_state: result.action.workflowState,
@@ -253,7 +282,29 @@ export async function PATCH(request: Request) {
       approved_at: result.action.approvedAt,
       updated_at: new Date().toISOString(),
     })
-    .eq('id', existingRow.id);
+    .eq('id', existingRow.id)
+    .eq('workflow_state', existing.workflowState)
+    .select('id');
+
+  if (updateRes?.error) {
+    return buildSeoApiResponse(
+      { ok: false, errorCode: 'DB_ERROR', message: 'Failed to persist external action transition.' },
+      auth.requestId,
+      500
+    );
+  }
+
+  if (Array.isArray(updateRes?.data) && updateRes.data.length === 0) {
+    return buildSeoApiResponse(
+      {
+        ok: false,
+        errorCode: 'CONCURRENT_STATE_CONFLICT',
+        message: 'External action state changed concurrently; reload and retry.',
+      },
+      auth.requestId,
+      409
+    );
+  }
 
   await recordSeoAuditLog({
     actorUserId: auth.user.id,

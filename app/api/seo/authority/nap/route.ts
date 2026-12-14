@@ -95,7 +95,7 @@ export async function POST(request: Request) {
   }
 
   const service = createSupabaseServiceClient();
-  await service.from('seo_nap_listings').upsert(
+  const napRes = await service.from('seo_nap_listings').upsert(
     {
       directory_name: audited.record.directoryName,
       listing_url: audited.record.listingUrl,
@@ -110,6 +110,13 @@ export async function POST(request: Request) {
     },
     { onConflict: 'listing_url' }
   );
+  if (napRes?.error) {
+    return buildSeoApiResponse(
+      { ok: false, errorCode: 'DB_ERROR', message: 'Failed to persist NAP directory audit.' },
+      auth.requestId,
+      500
+    );
+  }
 
   await recordSeoAuditLog({
     actorUserId: auth.user.id,

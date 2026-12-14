@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from '@/lib/constants';
+import { CURRENT_DEPLOYED_PRODUCTION_ORIGIN, SITE_CONFIG, getSiteUrl } from '@/lib/constants';
 import { validateExternalHttpsUrl } from '../url-safety';
 import type {
   BacklinkAssessmentRecord,
@@ -107,6 +107,10 @@ export function getBaselineNapListingsAndSources(): {
   reputationObservations: ReputationRiskObservationRecord[];
 } {
   const checkedIso = '2026-12-06T00:00:00.000Z';
+  const rawOrigin = getSiteUrl();
+  const officialOrigin = rawOrigin.startsWith('https://')
+    ? rawOrigin
+    : CURRENT_DEPLOYED_PRODUCTION_ORIGIN;
   const baselineNap: NapDirectoryAuditRecord[] = [
     {
       directoryName: 'Justdial (Pimpalner)',
@@ -125,12 +129,12 @@ export function getBaselineNapListingsAndSources(): {
     },
     {
       directoryName: 'Official Website Canonical Office',
-      listingUrl: 'https://shirsathassociates.in/office',
+      listingUrl: `${officialOrigin}/office`,
       observedName: SITE_CONFIG.siteName,
       observedAddress: SITE_CONFIG.officeAddress,
       observedPin: '424306',
       observedPhone: SITE_CONFIG.officePhoneDisplay,
-      observedWebsiteUrl: 'https://shirsathassociates.in/',
+      observedWebsiteUrl: `${officialOrigin}/`,
       isDuplicateListing: false,
       claimsExternalBranch: false,
       discrepancyStatus: 'consistent',
